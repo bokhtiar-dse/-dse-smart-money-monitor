@@ -269,6 +269,147 @@ if st.button("Load SQURPHARMA Historical Data"):
                     xaxis_rangeslider_visible=False,
                     height=600
                 )
+                
+                st.divider()
+                st.subheader("📈 SMC Structure Analysis")
+
+                smc = chart_data.copy().reset_index(drop=True)
+
+                swing_high = [False] * len(smc)
+                swing_low = [False] * len(smc)
+
+                # Identify swing points
+                for i in range(2, len(smc) - 2):
+                    high_window = smc["high"].iloc[i-2:i+3]
+                    low_window = smc["low"].iloc[i-2:i+3]
+
+                    if smc["high"].iloc[i] == high_window.max():
+                        swing_high[i] = True
+
+                    if smc["low"].iloc[i] == low_window.min():
+                        swing_low[i] = True
+
+                smc["swing_high"] = swing_high
+                smc["swing_low"] = swing_low
+
+                last_high = None
+                last_low = None
+                broken_high = None
+                broken_low = None
+                trend = 0
+
+                events = []
+
+                for i in range(len(smc)):
+
+                    if smc.loc[i, "swing_high"]:
+                        last_high = smc.loc[i, "high"]
+
+                    if smc.loc[i, "swing_low"]:
+                        last_low = smc.loc[i, "low"]
+
+                    close = smc.loc[i, "close"]
+
+                    if (
+                        last_high is not None
+                        and close > last_high
+                        and broken_high != last_high
+                    ):
+                        event = "CHoCH" if trend == -1 else "BOS"
+
+                        events.append({
+                            "date": smc.loc[i, "date"],
+                            "price": close,
+                            "type": event,
+                            "direction": "Bullish"
+                        })
+
+                        trend = 1
+                        broken_high = last_high
+
+                    elif (
+                        last_low is not None
+                        and close < last_low
+                        and broken_low != last_low
+                    ):
+                        event = "CHoCH" if trend == 1 else "BOS"
+
+                        events.append({
+                            "date": smc.loc[i, "date"],
+                            "price": close,
+                            "type": event,
+                            "direction": "Bearish"
+                        })
+
+                        trend = -1
+                        broken_low = last_low
+
+                events_df = pd.DataFrame(events)
+
+                if not events_df.empty:
+
+                    st.success(
+                        "Structure analysis completed."
+                    )
+
+                    st.dataframe(
+                        events_df,
+                        use_container_width=True,
+                        hide_index=True
+                    )
+
+                    smc_fig = go.Figure()
+
+                    smc_fig.add_trace(
+                        go.Candlestick(
+                            x=smc["date"],
+                            open=smc["open"],
+                            high=smc["high"],
+                            low=smc["low"],
+                            close=smc["close"],
+                            name="SQURPHARMA"
+                        )
+                    )
+
+                    for event_type, color in [
+                        ("BOS", "blue"),
+                        ("CHoCH", "orange")
+                    ]:
+
+                        subset = events_df[
+                            events_df["type"] == event_type
+                        ]
+
+                        smc_fig.add_trace(
+                            go.Scatter(
+                                x=subset["date"],
+                                y=subset["price"],
+                                mode="markers+text",
+                                name=event_type,
+                                text=subset["type"],
+                                textposition="top center",
+                                marker=dict(
+                                    size=11,
+                                    color=color
+                                )
+                            )
+                        )
+
+                    smc_fig.update_layout(
+                        title="SQURPHARMA BOS / CHoCH",
+                        xaxis_rangeslider_visible=False,
+                        height=600
+                    )
+
+                    st.plotly_chart(
+                        smc_fig,
+                        use_container_width=True
+                    )
+
+                else:
+                    st.info(
+                        "এই ডেটায় এখনো কোনো Structure Break শনাক্ত হয়নি।"
+                    )
 
                 st.plotly_chart(
                     fig,
