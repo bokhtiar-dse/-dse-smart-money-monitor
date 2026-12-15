@@ -248,26 +248,89 @@ if st.button("Load SQURPHARMA Historical Data"):
 
                 chart_data = chart_data.sort_values("date")
 
-                fig = go.Figure(
-                    data=[
-                        go.Candlestick(
-                            x=chart_data["date"],
-                            open=chart_data["open"],
-                            high=chart_data["high"],
-                            low=chart_data["low"],
-                            close=chart_data["close"],
-                            increasing_line_color="green",
-                            decreasing_line_color="red"
-                        )
-                    ]
+                
+                from plotly.subplots import make_subplots
+
+                fig = make_subplots(
+                    rows=2,
+                    cols=1,
+                    shared_xaxes=True,
+                    vertical_spacing=0.03,
+                    row_heights=[0.75, 0.25]
                 )
 
+                fig.add_trace(
+                    go.Candlestick(
+                        x=chart_data["date"],
+                        open=chart_data["open"],
+                        high=chart_data["high"],
+                        low=chart_data["low"],
+                        close=chart_data["close"],
+                        name="SQURPHARMA",
+                        increasing_line_color="#089981",
+                        decreasing_line_color="#F23645"
+                    ),
+                    row=1,
+                    col=1
+                )
+
+                if "volume" in chart_data.columns:
+                    fig.add_trace(
+                        go.Bar(
+                            x=chart_data["date"],
+                            y=chart_data["volume"],
+                            name="Volume",
+                            marker_color="#64748b"
+                        ),
+                        row=2,
+                        col=1
+                    )
+
                 fig.update_layout(
-                    title="SQURPHARMA Daily Candlestick",
-                    xaxis_title="Trading Date",
-                    yaxis_title="Price (BDT)",
-                    xaxis_rangeslider_visible=False,
-                    height=600
+                    title="SQURPHARMA | Daily Trading Chart",
+                    template="plotly_white",
+                    height=750,
+                    hovermode="x unified",
+                    dragmode="pan",
+                    xaxis_rangeslider_visible=True,
+                    margin=dict(l=10, r=10, t=60, b=30),
+                    legend=dict(
+                        orientation="h",
+                        y=1.02,
+                        x=0
+                    )
+                )
+
+                fig.update_xaxes(
+                    rangeselector=dict(
+                        buttons=[
+                            dict(count=1, label="1M",
+                                 step="month", stepmode="backward"),
+                            dict(count=3, label="3M",
+                                 step="month", stepmode="backward"),
+                            dict(count=6, label="6M",
+                                 step="month", stepmode="backward"),
+                            dict(count=1, label="1Y",
+                                 step="year", stepmode="backward"),
+                            dict(step="all", label="ALL")
+                        ]
+                    ),
+                    row=1,
+                    col=1
+                )
+
+                fig.update_yaxes(title_text="Price (BDT)", row=1, col=1)
+                fig.update_yaxes(title_text="Volume", row=2, col=1)
+
+                st.plotly_chart(
+                    fig,
+                    use_container_width=True,
+                    config={
+                        "displayModeBar": True,
+                        "scrollZoom": True,
+                        "displaylogo": False,
+                        "responsive": True
+                    }
                 )
                 
                 st.divider()
