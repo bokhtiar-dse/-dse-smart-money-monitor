@@ -180,3 +180,55 @@ st.divider()
 st.caption(
     "DSE Smart Money Monitor | Development Version 2.0"
 )
+
+from datetime import date, timedelta
+from bdshare import get_basic_historical_data
+
+st.divider()
+
+st.header("📊 SQURPHARMA Historical OHLCV")
+
+st.write("Selected Trading Code: SQURPHARMA")
+st.write("Period: Last 1 Year")
+
+if st.button("Load SQURPHARMA Historical Data"):
+
+    try:
+        end_date = date.today()
+        start_date = end_date - timedelta(days=365)
+
+        history = get_basic_historical_data(
+            str(start_date),
+            str(end_date),
+            "SQURPHARMA"
+        )
+
+        if history is None or history.empty:
+            st.warning("এই সময়ের Historical Data পাওয়া যায়নি।")
+
+        else:
+            st.success("Historical Data successfully received!")
+
+            st.write("Total Records:", len(history))
+
+            st.subheader("Historical OHLCV Table")
+
+            st.dataframe(
+                history,
+                use_container_width=True
+            )
+
+            st.subheader("Closing Price Chart")
+
+            if "close" in history.columns:
+                st.line_chart(history["close"])
+
+            st.subheader("Volume Chart")
+
+            if "volume" in history.columns:
+                st.bar_chart(history["volume"])
+
+    except Exception as e:
+        st.error("Historical Data Connection Failed")
+        st.write(str(e))
+        
