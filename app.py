@@ -227,6 +227,60 @@ if st.button("Load SQURPHARMA Historical Data"):
 
             if "volume" in history.columns:
                 st.bar_chart(history["volume"])
+                
+            st.divider()
+
+            st.subheader("🕯️ SQURPHARMA Candlestick Chart")
+
+            import plotly.graph_objects as go
+
+            required_columns = [
+                "date", "open", "high", "low", "close"
+            ]
+
+            if all(col in history.columns for col in required_columns):
+
+                chart_data = history.copy()
+
+                chart_data["date"] = pd.to_datetime(
+                    chart_data["date"]
+                )
+
+                chart_data = chart_data.sort_values("date")
+
+                fig = go.Figure(
+                    data=[
+                        go.Candlestick(
+                            x=chart_data["date"],
+                            open=chart_data["open"],
+                            high=chart_data["high"],
+                            low=chart_data["low"],
+                            close=chart_data["close"],
+                            increasing_line_color="green",
+                            decreasing_line_color="red"
+                        )
+                    ]
+                )
+
+                fig.update_layout(
+                    title="SQURPHARMA Daily Candlestick",
+                    xaxis_title="Trading Date",
+                    yaxis_title="Price (BDT)",
+                    xaxis_rangeslider_visible=False,
+                    height=600
+                )
+
+                st.plotly_chart(
+                    fig,
+                    use_container_width=True
+                )
+
+            else:
+                st.warning(
+                    "Candlestick chart-এর জন্য প্রয়োজনীয় "
+                    "OHLC কলাম পাওয়া যায়নি।"
+                )
+                
 
     except Exception as e:
         st.error("Historical Data Connection Failed")
