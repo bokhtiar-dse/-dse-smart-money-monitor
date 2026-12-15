@@ -1,6 +1,7 @@
 
 import streamlit as st
 import pandas as pd
+from datetime import datetime, timezone
 
 st.set_page_config(
     page_title="DSE Smart Money Monitor",
@@ -11,60 +12,163 @@ st.set_page_config(
 st.title("🇧🇩 DSE Smart Money Monitor")
 st.caption("Bangladesh Stock Market Analytics")
 
-st.warning(
-    "DEMO MODE: নিচের তথ্য কাল্পনিক। "
-    "এগুলো বাস্তব DSE Market Price নয়।"
+st.info(
+    "Data Source: DSE market data through bdshare. "
+    "Data availability and publication delay depend on DSE."
 )
+
+@st.cache_data(ttl=30)
+def load_market_data():
+    from bdshare import (
+        get_current_trade_data,
+        get_market_status,
+        fetched_at
+    )
+
+    market_status = get_market_status()
+    data = get_current_trade_data()
+
+    if data is None or data.empty:
+        raise ValueError("DSE থেকে কোনো শেয়ার ডেটা পাওয়া যায়নি।")
+
+    data_time = fetched_at(data)
+
+    return data, market_status, data_time
+
 
 st.subheader("Market Overview")
 
-c1, c2, c3 = st.columns(3)
+if st.button("🔄 Refresh Market Data"):
+    st.cache_data.clear()
+    st.rerun()
 
-c1.metric("Market Index", "Demo", "—")
-c2.metric("Market Status", "Demo")
-c3.metric("Data Source", "Sample Data")
+try:
+    df, market_status, data_time = load_market_data()
+
+    st.success("DSE data successfully received")
+
+    c1, c2, c3 = st.columns(3)
+
+    c1.metric("Market Status", str(market_status))
+    c2.metric("Listed Instruments Received", len(df))
+    c3.metric("Data Source", "DSE / bdshare")
+
+    if data_time:
+        st.caption(
+            "Data fetched at (UTC): "
+            + data_time.astimezone(timezone.utc).strftime(
+                "%Y-%m-%d %H:%M:%S"
+            )
+        )
+    else:
+        st.caption("Data fetch timestamp unavailable.")
+
+    st.warning(
+        "Fetch time is not the same as DSE trade time. "
+        "Real-time publication delay has not been independently verified."
+    )
+
+    st.divider()
+
+    st.subheader("Latest Share Prices")
+
+    if "symbol" in df.columns:
+        search = st.text_input(
+            "Search Trading Code",
+            placeholder="Example: GP, ACI, SQURPHARMA"
+        )
+
+        if search:
+            df = df[
+                df["symbol"].astype(str).str.contains(
+                    search.strip(),
+                    case=False,
+                    na=False
+                )
+            ]
+
+    st.dataframe(
+        df,
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption("Source: DSE data accessed through bdshare.")
+
+    st.divider()
+
+    st.subheader("Individual Share Analysis")
+
+    if "symbol" in df.columns and not df.empty:
+
+        selected = st.selectbox(
+            "Select Trading Code",
+            sorted(df["symbol"].dropna().astype(str).unique())
+        )
+
+        selected_data = df[
+            df["symbol"].astype(str) == selected
+        ]
+
+        if not selected_data.empty:
+
+            share = selected_data.iloc[0]
+
+            col1, col2, col3 = st.columns(3)
+
+            if "ltp" in df.columns:
+                col1.metric(
+                    "Last Trade Price",
+                    str(share["ltp"])
+                )
+
+            if "high" in df.columns:
+                col2.metric(
+                    "Day High",
+                    str(share["high"])
+                )
+
+            if "low" in df.columns:
+                col3.metric(
+                    "Day Low",
+                    str(share["low"])
+                )
+
+            st.write("Selected Share Information")
+            st.dataframe(
+                selected_data,
+                use_container_width=True,
+                hide_index=True
+            )
+
+    else:
+        st.info("Searchable trading codes are not available.")
+
+except ImportError:
+    st.error(
+        "bdshare library পাওয়া যায়নি। "
+        "requirements.txt এবং Streamlit build log পরীক্ষা করো।"
+    )
+
+except Exception as e:
+    st.error("DSE Data Connection Failed")
+    st.write("Error details:", str(e))
+
+    st.info(
+        "DSE server, network, data format অথবা library "
+        "সংক্রান্ত সমস্যার কারণে ডেটা পাওয়া যায়নি। "
+        "পরে Refresh করে আবার চেষ্টা করো।"
+    )
 
 st.divider()
-
-st.subheader("My Share Watchlist")
-
-data = {
-    "Company": ["Company A", "Company B", "Company C"],
-    "Trading Code": ["DEMO1", "DEMO2", "DEMO3"],
-    "Price (৳)": [100, 125, 80],
-    "Change (%)": [2.5, -1.2, 0.8],
-    "Volume": [50000, 32000, 45000]
-}
-
-df = pd.DataFrame(data)
-
-st.dataframe(
-    df,
-    use_container_width=True,
-    hide_index=True
-)
-
-st.subheader("Price Analysis")
-
-selected = st.selectbox(
-    "Select Demo Company",
-    df["Trading Code"]
-)
-
-company_data = df[df["Trading Code"] == selected]
-
-st.metric(
-    "Demo Share Price",
-    f"৳{company_data['Price (৳)'].iloc[0]}"
-)
 
 st.subheader("Smart Money Concept (SMC)")
 
 st.info(
-    "SMC Engine will be added in the next development stage."
+    "SMC Engine এখনো তৈরি করা হচ্ছে। "
+    "প্রথমে নির্ভরযোগ্য Historical OHLCV Data যুক্ত করা হবে।"
 )
 
-st.write("Planned features:")
 st.write("- Break of Structure (BOS)")
 st.write("- Change of Character (CHoCH)")
 st.write("- Order Blocks")
@@ -74,5 +178,5 @@ st.write("- Liquidity Sweep")
 st.divider()
 
 st.caption(
-    "DSE Smart Money Monitor | Development Version 1.0"
+    "DSE Smart Money Monitor | Development Version 2.0"
 )
