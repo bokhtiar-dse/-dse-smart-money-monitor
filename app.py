@@ -463,11 +463,10 @@ if st.button("Load SQURPHARMA Historical Data"):
 
                 events_df = pd.DataFrame(events)
 
+                
                 if not events_df.empty:
 
-                    st.success(
-                        "Structure analysis completed."
-                    )
+                    st.success("Structure analysis completed.")
 
                     st.dataframe(
                         events_df,
@@ -475,74 +474,8 @@ if st.button("Load SQURPHARMA Historical Data"):
                         hide_index=True
                     )
 
-                    smc_fig = go.Figure()
-
-                    smc_fig.add_trace(
-                        go.Candlestick(
-                            x=smc["date"],
-                            open=smc["open"],
-                            high=smc["high"],
-                            low=smc["low"],
-                            close=smc["close"],
-                            name="SQURPHARMA"
-                        )
-                    )
-
-                    for event_type, color in [
-                        ("BOS", "blue"),
-                        ("CHoCH", "orange")
-                    ]:
-
-                        subset = events_df[
-                            events_df["type"] == event_type
-                        ]
-
-                        smc_fig.add_trace(
-                            go.Scatter(
-                                x=subset["date"],
-                                y=subset["price"],
-                                mode="markers+text",
-                                name=event_type,
-                                text=subset["type"],
-                                textposition="top center",
-                                marker=dict(
-                                    size=11,
-                                    color=color
-                                )
-                            )
-                        )
-
-                    smc_fig.update_layout(
-                        title="SQURPHARMA BOS / CHoCH",
-                        xaxis_rangeslider_visible=False,
-                        height=600
-                    )
-
-                    st.plotly_chart(
-                        smc_fig,
-                        use_container_width=True
-                    )
-
                 else:
                     st.info(
                         "এই ডেটায় এখনো কোনো Structure Break শনাক্ত হয়নি।"
                     )
 
-                st.plotly_chart(
-                    fig,
-                    use_container_width=True
-                )
-
-            else:
-                st.warning(
-                    "Candlestick chart-এর জন্য প্রয়োজনীয় "
-                    "OHLC কলাম পাওয়া যায়নি।"
-                )
-    except Exception as e:
-        st.error("Historical Data Connection Failed")
-        st.write(str(e))
-
-else:
-    st.warning("Historical OHLC data is not available.")
-
-        
