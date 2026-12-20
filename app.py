@@ -183,297 +183,274 @@ st.caption(
 
 from datetime import date, timedelta
 from bdshare import get_basic_historical_data
+import plotly.graph_objects as go
+from plotly.subplots import make_subplots
 
 st.divider()
-
 st.header("📊 SQURPHARMA Historical OHLCV")
-
 st.write("Selected Trading Code: SQURPHARMA")
-st.write("Period: Last 1 Year")
 
-if st.button("Load SQURPHARMA Historical Data"):
+if "squrpharma_history" not in st.session_state:
+    st.session_state["squrpharma_history"] = None
 
+if st.button("Load SQURPHARMA Historical Data", type="primary"):
     try:
         end_date = date.today()
         start_date = end_date - timedelta(days=365)
 
-        history = get_basic_historical_data(
-            str(start_date),
-            str(end_date),
-            "SQURPHARMA"
-        )
+        with st.spinner("Historical data লোড হচ্ছে..."):
+            history = get_basic_historical_data(
+                str(start_date),
+                str(end_date),
+                "SQURPHARMA"
+            )
 
         if history is None or history.empty:
             st.warning("এই সময়ের Historical Data পাওয়া যায়নি।")
-
+            st.session_state["squrpharma_history"] = None
         else:
+            st.session_state["squrpharma_history"] = history.copy()
             st.success("Historical Data successfully received!")
-
-            st.write("Total Records:", len(history))
-
-            st.subheader("Historical OHLCV Table")
-
-            st.dataframe(
-                history,
-                use_container_width=True
-            )
-
-            st.divider()
-
-            
-            st.subheader("🕯️ SQURPHARMA Candlestick Chart")
-
-            import plotly.graph_objects as go
-            from plotly.subplots import make_subplots
-
-            required_columns = ["date", "open", "high", "low", "close"]
-
-            if all(col in history.columns for col in required_columns):
-
-                
-                chart_data = history.copy()
-
-                chart_data["date"] = pd.to_datetime(
-                    chart_data["date"], errors="coerce"
-                )
-
-                price_columns = ["open", "high", "low", "close"]
-
-                for col in price_columns:
-                    chart_data[col] = pd.to_numeric(
-                        chart_data[col], errors="coerce"
-                    )
-
-                # Invalid OHLC records শনাক্ত
-                valid = (
-                    chart_data["date"].notna()
-                    & chart_data[price_columns].notna().all(axis=1)
-                    & (chart_data["low"] > 0)
-                    & (chart_data["high"] >= chart_data["low"])
-                    & (chart_data["high"] >= chart_data["open"])
-                    & (chart_data["high"] >= chart_data["close"])
-                    & (chart_data["low"] <= chart_data["open"])
-                    & (chart_data["low"] <= chart_data["close"])
-                )
-
-                rejected_data = chart_data[~valid].copy()
-                chart_data = chart_data[valid].copy()
-
-                chart_data = chart_data.sort_values("date")
-
-                st.caption(
-                    f"Valid candles: {len(chart_data)} | "
-                    f"Rejected records: {len(rejected_data)}"
-                )
-
-                if not rejected_data.empty:
-                    st.warning(
-                        "কিছু OHLC রেকর্ড যাচাইয়ের জন্য বাদ রাখা হয়েছে।"
-                    )
-                    st.dataframe(rejected_data, use_container_width=True)
-
-                fig = make_subplots(
-                    rows=2,
-                    cols=1,
-                    shared_xaxes=True,
-                    vertical_spacing=0.02,
-                    row_heights=[0.78, 0.22]
-                )
-
-                volume_colors = [
-                    "#089981" if c >= o else "#F23645"
-                    for o, c in zip(chart_data["open"], chart_data["close"])
-                ]
-
-                fig.add_trace(
-                    go.Candlestick(
-                        x=chart_data["date"],
-                        open=chart_data["open"],
-                        high=chart_data["high"],
-                        low=chart_data["low"],
-                        close=chart_data["close"],
-                        name="SQURPHARMA",
-                        increasing_line_color="#089981",
-                        increasing_fillcolor="#089981",
-                        decreasing_line_color="#F23645",
-                        decreasing_fillcolor="#F23645",
-                        whiskerwidth=0.5
-                    ),
-                    row=1,
-                    col=1
-                )
-
-                if "volume" in chart_data.columns:
-                    fig.add_trace(
-                        go.Bar(
-                            x=chart_data["date"],
-                            y=chart_data["volume"],
-                            marker_color=volume_colors,
-                            name="Volume"
-                        ),
-                        row=2,
-                        col=1
-                    )
-
-                fig.update_layout(
-                    title="SQURPHARMA · DSE",
-                    template="plotly_dark",
-                    paper_bgcolor="#131722",
-                    plot_bgcolor="#131722",
-                    font=dict(color="#D1D4DC"),
-                    height=780,
-                    hovermode="x unified",
-                    dragmode="pan",
-                    margin=dict(l=10, r=60, t=55, b=20),
-                    showlegend=False,
-                    xaxis_rangeslider_visible=False
-                )
-
-                fig.update_xaxes(
-                    showgrid=True,
-                    gridcolor="#2A2E39",
-                    showspikes=True,
-                    spikemode="across",
-                    spikesnap="cursor",
-                    rangeslider_visible=False,
-                    rangeselector=dict(
-                        buttons=[
-                            dict(count=1, label="1M", step="month", stepmode="backward"),
-                            dict(count=3, label="3M", step="month", stepmode="backward"),
-                            dict(count=6, label="6M", step="month", stepmode="backward"),
-                            dict(count=1, label="1Y", step="year", stepmode="backward"),
-                            dict(step="all", label="ALL")
-                        ]
-                    )
-                )
-
-                fig.update_yaxes(
-                    title_text="Price (BDT)",
-                    showgrid=True,
-                    gridcolor="#2A2E39",
-                    side="right",
-                    row=1,
-                    col=1
-                )
-
-                fig.update_yaxes(
-                    title_text="Volume",
-                    showgrid=True,
-                    gridcolor="#2A2E39",
-                    side="right",
-                    row=2,
-                    col=1
-                )
-
-                st.plotly_chart(
-                    fig,
-                    use_container_width=True,
-                    config={
-                        "displayModeBar": True,
-                        "scrollZoom": True,
-                        "displaylogo": False,
-                        "responsive": True
-                    },
-                    key="squrpharma_candlestick"
-                )
-
-                st.divider()
-                st.subheader("📈 SMC Structure Analysis")
-
-                smc = chart_data.copy().reset_index(drop=True)
-
-                swing_high = [False] * len(smc)
-                swing_low = [False] * len(smc)
-
-                # Identify swing points
-                for i in range(2, len(smc) - 2):
-                    high_window = smc["high"].iloc[i-2:i+3]
-                    low_window = smc["low"].iloc[i-2:i+3]
-
-                    if smc["high"].iloc[i] == high_window.max():
-                        swing_high[i] = True
-
-                    if smc["low"].iloc[i] == low_window.min():
-                        swing_low[i] = True
-
-                smc["swing_high"] = swing_high
-                smc["swing_low"] = swing_low
-
-                last_high = None
-                last_low = None
-                broken_high = None
-                broken_low = None
-                trend = 0
-
-                events = []
-
-                for i in range(len(smc)):
-
-                    if smc.loc[i, "swing_high"]:
-                        last_high = smc.loc[i, "high"]
-
-                    if smc.loc[i, "swing_low"]:
-                        last_low = smc.loc[i, "low"]
-
-                    close = smc.loc[i, "close"]
-
-                    if (
-                        last_high is not None
-                        and close > last_high
-                        and broken_high != last_high
-                    ):
-                        event = "CHoCH" if trend == -1 else "BOS"
-
-                        events.append({
-                            "date": smc.loc[i, "date"],
-                            "price": close,
-                            "type": event,
-                            "direction": "Bullish"
-                        })
-
-                        trend = 1
-                        broken_high = last_high
-
-                    elif (
-                        last_low is not None
-                        and close < last_low
-                        and broken_low != last_low
-                    ):
-                        event = "CHoCH" if trend == 1 else "BOS"
-
-                        events.append({
-                            "date": smc.loc[i, "date"],
-                            "price": close,
-                            "type": event,
-                            "direction": "Bearish"
-                        })
-
-                        trend = -1
-                        broken_low = last_low
-
-                events_df = pd.DataFrame(events)
-
-                
-                if not events_df.empty:
-
-                    st.success("Structure analysis completed.")
-
-                    st.dataframe(
-                        events_df,
-                        use_container_width=True,
-                        hide_index=True
-                    )
-
-                else:
-                    st.info(
-                        "এই ডেটায় এখনো কোনো Structure Break শনাক্ত হয়নি।"
-                    )
-            else:
-                st.warning(
-                    "Candlestick chart-এর জন্য প্রয়োজনীয় "
-                    "OHLC কলাম পাওয়া যায়নি।"
-                )
 
     except Exception as e:
         st.error("Historical Data Connection Failed")
         st.write(str(e))
+
+history = st.session_state.get("squrpharma_history")
+
+if history is not None and not history.empty:
+    st.write("Total Records:", len(history))
+    with st.expander("Historical OHLCV Table দেখুন"):
+        st.dataframe(history, use_container_width=True, hide_index=True)
+
+    st.divider()
+    st.subheader("🕯️ SQURPHARMA Candlestick Chart")
+
+    required_columns = ["date", "open", "high", "low", "close"]
+
+    if all(col in history.columns for col in required_columns):
+        chart_data = history.copy()
+        chart_data["date"] = pd.to_datetime(chart_data["date"], errors="coerce")
+
+        price_columns = ["open", "high", "low", "close"]
+        for col in price_columns:
+            chart_data[col] = pd.to_numeric(chart_data[col], errors="coerce")
+
+        valid = (
+            chart_data["date"].notna()
+            & chart_data[price_columns].notna().all(axis=1)
+            & (chart_data["low"] > 0)
+            & (chart_data["high"] >= chart_data["low"])
+            & (chart_data["high"] >= chart_data["open"])
+            & (chart_data["high"] >= chart_data["close"])
+            & (chart_data["low"] <= chart_data["open"])
+            & (chart_data["low"] <= chart_data["close"])
+        )
+
+        rejected_data = chart_data[~valid].copy()
+        chart_data = chart_data[valid].copy().sort_values("date").reset_index(drop=True)
+
+        st.caption(
+            f"Valid candles: {len(chart_data)}  |  "
+            f"Rejected records: {len(rejected_data)}"
+        )
+
+        if not rejected_data.empty:
+            with st.expander("বাদ পড়া OHLC রেকর্ড দেখুন"):
+                st.dataframe(rejected_data, use_container_width=True)
+
+        if not chart_data.empty:
+            # Plotly-এর duplicated range selector বাদ দিয়ে Streamlit-এর একটি selector
+            period = st.radio(
+                "চার্টের সময়সীমা নির্বাচন করুন",
+                ["1M", "3M", "6M", "1Y", "ALL"],
+                index=1,
+                horizontal=True,
+                key="squrpharma_period"
+            )
+
+            last_date = chart_data["date"].max()
+            period_days = {"1M": 30, "3M": 90, "6M": 180, "1Y": 365}
+            if period != "ALL":
+                first_date = last_date - pd.Timedelta(days=period_days[period])
+                view_data = chart_data[chart_data["date"] >= first_date].copy()
+                if view_data.empty:
+                    view_data = chart_data.tail(30).copy()
+            else:
+                view_data = chart_data.copy()
+
+            volume_colors = [
+                "#089981" if c >= o else "#F23645"
+                for o, c in zip(view_data["open"], view_data["close"])
+            ]
+
+            fig = make_subplots(
+                rows=2,
+                cols=1,
+                shared_xaxes=True,
+                vertical_spacing=0.035,
+                row_heights=[0.78, 0.22]
+            )
+
+            fig.add_trace(
+                go.Candlestick(
+                    x=view_data["date"],
+                    open=view_data["open"],
+                    high=view_data["high"],
+                    low=view_data["low"],
+                    close=view_data["close"],
+                    name="SQURPHARMA",
+                    increasing_line_color="#089981",
+                    increasing_fillcolor="#089981",
+                    decreasing_line_color="#F23645",
+                    decreasing_fillcolor="#F23645",
+                    whiskerwidth=0.7
+                ),
+                row=1, col=1
+            )
+
+            if "volume" in view_data.columns:
+                view_data["volume"] = pd.to_numeric(view_data["volume"], errors="coerce").fillna(0)
+                fig.add_trace(
+                    go.Bar(
+                        x=view_data["date"],
+                        y=view_data["volume"],
+                        marker_color=volume_colors,
+                        name="Volume",
+                        hovertemplate="Volume: %{y:,.0f}<extra></extra>"
+                    ),
+                    row=2, col=1
+                )
+
+            fig.update_layout(
+                title=dict(
+                    text=f"<b>SQURPHARMA · DSE</b> — {period}",
+                    x=0.02,
+                    font=dict(size=20, color="#F0F3FA")
+                ),
+                template="plotly_dark",
+                paper_bgcolor="#131722",
+                plot_bgcolor="#131722",
+                font=dict(family="Arial, sans-serif", size=14, color="#E6EAF2"),
+                height=820,
+                hovermode="x unified",
+                dragmode="pan",
+                margin=dict(l=20, r=85, t=75, b=45),
+                showlegend=False,
+                bargap=0.15
+            )
+
+            common_axis = dict(
+                showgrid=True,
+                gridcolor="#303642",
+                gridwidth=1,
+                showline=True,
+                linecolor="#596273",
+                linewidth=1,
+                tickfont=dict(size=13, color="#E6EAF2"),
+                ticks="outside",
+                tickcolor="#8A93A3",
+                showspikes=True,
+                spikemode="across",
+                spikesnap="cursor",
+                spikecolor="#AAB4C5",
+                spikethickness=1
+            )
+
+            fig.update_xaxes(**common_axis, rangeslider_visible=False, row=1, col=1)
+            fig.update_xaxes(
+                **common_axis,
+                rangeslider_visible=False,
+                tickformat="%d %b\n%Y",
+                row=2, col=1
+            )
+
+            fig.update_yaxes(
+                title=dict(text="Price (BDT)", font=dict(size=14, color="#F0F3FA")),
+                side="right",
+                **common_axis,
+                row=1, col=1
+            )
+            fig.update_yaxes(
+                title=dict(text="Volume", font=dict(size=14, color="#F0F3FA")),
+                side="right",
+                **common_axis,
+                row=2, col=1
+            )
+
+            st.plotly_chart(
+                fig,
+                use_container_width=True,
+                config={
+                    "displayModeBar": True,
+                    "scrollZoom": True,
+                    "displaylogo": False,
+                    "responsive": True
+                },
+                key="squrpharma_candlestick"
+            )
+
+            st.caption(
+                "Mouse wheel: Zoom  |  Drag: Pan  |  "
+                "Double-click: Reset chart"
+            )
+
+            st.divider()
+            st.subheader("📈 SMC Structure Analysis")
+
+            smc = chart_data.copy().reset_index(drop=True)
+            swing_high = [False] * len(smc)
+            swing_low = [False] * len(smc)
+
+            for i in range(2, len(smc) - 2):
+                high_window = smc["high"].iloc[i-2:i+3]
+                low_window = smc["low"].iloc[i-2:i+3]
+                if smc["high"].iloc[i] == high_window.max():
+                    swing_high[i] = True
+                if smc["low"].iloc[i] == low_window.min():
+                    swing_low[i] = True
+
+            smc["swing_high"] = swing_high
+            smc["swing_low"] = swing_low
+            last_high = last_low = broken_high = broken_low = None
+            trend = 0
+            events = []
+
+            for i in range(len(smc)):
+                if smc.loc[i, "swing_high"]:
+                    last_high = smc.loc[i, "high"]
+                if smc.loc[i, "swing_low"]:
+                    last_low = smc.loc[i, "low"]
+
+                close = smc.loc[i, "close"]
+                if last_high is not None and close > last_high and broken_high != last_high:
+                    event = "CHoCH" if trend == -1 else "BOS"
+                    events.append({
+                        "date": smc.loc[i, "date"],
+                        "price": close,
+                        "type": event,
+                        "direction": "Bullish"
+                    })
+                    trend = 1
+                    broken_high = last_high
+                elif last_low is not None and close < last_low and broken_low != last_low:
+                    event = "CHoCH" if trend == 1 else "BOS"
+                    events.append({
+                        "date": smc.loc[i, "date"],
+                        "price": close,
+                        "type": event,
+                        "direction": "Bearish"
+                    })
+                    trend = -1
+                    broken_low = last_low
+
+            events_df = pd.DataFrame(events)
+            if not events_df.empty:
+                st.success("Structure analysis completed.")
+                st.dataframe(events_df, use_container_width=True, hide_index=True)
+            else:
+                st.info("এই ডেটায় এখনো কোনো Structure Break শনাক্ত হয়নি।")
+        else:
+            st.warning("যাচাইয়ের পর কোনো বৈধ OHLC ডেটা পাওয়া যায়নি।")
+    else:
+        st.warning("Candlestick chart-এর জন্য প্রয়োজনীয় OHLC কলাম পাওয়া যায়নি।")
