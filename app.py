@@ -187,6 +187,24 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 
 
+def fetch_stocknow_raw_json(symbol="SQURPHARMA"):
+    """Return the first unmodified StockNow API response for format inspection."""
+    url = f"https://stocknow.com.bd/api/v1/instruments/{symbol}/history"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; DSE-Smart-Money-Monitor/1.0)",
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://stocknow.com.bd/",
+    }
+    response = requests.get(
+        url,
+        params={"data2": "true", "resolution": "1D", "skip": 0},
+        headers=headers,
+        timeout=25,
+    )
+    response.raise_for_status()
+    return response.json()
+
+
 def fetch_stocknow_history(symbol="SQURPHARMA", batch_size=400, max_batches=20):
     """
     Fetch daily OHLCV from StockNow's publicly referenced JSON history endpoint.
@@ -312,6 +330,25 @@ st.caption("Data Source: StockNow JSON history endpoint | Daily OHLCV")
 
 if "squrpharma_history" not in st.session_state:
     st.session_state["squrpharma_history"] = None
+
+with st.expander("StockNow-এর Raw JSON পরীক্ষা করুন"):
+    st.caption(
+        "এটি StockNow সার্ভার থেকে আসা অপরিবর্তিত JSON। "
+        "ডেটার সঠিক কাঠামো বোঝার জন্য এই অংশটি ব্যবহার করা হবে।"
+    )
+    if st.button("Fetch Raw JSON", key="fetch_stocknow_raw"):
+        try:
+            with st.spinner("StockNow-এর আসল JSON আনা হচ্ছে..."):
+                raw_payload = fetch_stocknow_raw_json("SQURPHARMA")
+            st.session_state["stocknow_raw_json"] = raw_payload
+            st.success("Raw JSON পাওয়া গেছে।")
+        except Exception as e:
+            st.error("Raw JSON আনা যায়নি।")
+            st.code(str(e))
+
+    if st.session_state.get("stocknow_raw_json") is not None:
+        st.json(st.session_state["stocknow_raw_json"], expanded=True)
+
 
 if st.button("Load SQURPHARMA Historical Data", type="primary"):
     try:
