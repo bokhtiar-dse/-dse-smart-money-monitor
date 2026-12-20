@@ -205,122 +205,190 @@ def fetch_stocknow_raw_json(symbol="SQURPHARMA"):
     return response.json()
 
 
+def _flatten_numeric_column(value):
+    """Flatten nested numeric arrays while preserving order."""
+    out = []
+    if isinstance(value, (list, tuple)):
+        for item in value:
+            out.extend(_flatten_numeric_column(item))
+    else:
+        out.append(value)
+    return out
+
+
+def _extract_stocknow_columns(payload):
+    """
+    StockNow data2=true may return column-oriented arrays.
+    Return each top-level column as a flat list.
+    """
+    if isinstance(payload, dict):
+        # Common named-array response variants.
+        for key in ("data", "result", "history", "bars", "candles"):
+            if key in payload:
+                found = _extract_stocknow_columns(payload[key])
+                if found:
+                    return found
+        # Named OHLCV arrays.
+        lowered = {str(k).lower(): v for k, v in payload.items()}
+        aliases = {
+            "open": ("open", "o"),
+            "high": ("high", "h"),
+            "low": ("low", "l"),
+            "close": ("close", "c"),
+            "volume": ("volume", "vol", "v"),
+            "time": ("time", "timestamp", "t", "date"),
+        }
+        result = {}
+        for name, keys in aliases.items():
+            for key in keys:
+                if key in lowered and isinstance(lowered[key], list):
+                    result[name] = _flatten_numeric_column(lowered[key])
+                    break
+        return result if result else {}
+
+    if isinstance(payload, list):
+        # Column-oriented: each top-level item is one full series.
+        columns = []
+        for item in payload:
+            if isinstance(item, list):
+                flat = _flatten_numeric_column(item)
+                if flat and all(x is None or isinstance(x, (int, float, str)) for x in flat):
+                    columns.append(flat)
+        return columns
+
+    return {}
+
+
 def fetch_stocknow_history(symbol="SQURPHARMA", batch_size=400, max_batches=20):
     """
-    Fetch daily OHLCV from StockNow's publicly referenced JSON history endpoint.
-    Supports common JSON shapes (list of dicts, nested lists, or TradingView-style arrays).
+    Fetch StockNow daily OHLCV. Handles column-oriented arrays and
+    refuses to fabricate dates or candle values when the schema is unclear.
     """
-    base_url = "https://stocknow.com.bd/api/v1/instruments/{}/history"
+    base_url = f"https://stocknow.com.bd/api/v1/instruments/{symbol}/history"
     headers = {
         "User-Agent": "Mozilla/5.0 (compatible; DSE-Smart-Money-Monitor/1.0)",
         "Accept": "application/json, text/plain, */*",
         "Referer": "https://stocknow.com.bd/",
     }
 
-    def find_records(obj):
-        if isinstance(obj, list):
-            if not obj:
-                return []
-            if all(isinstance(x, dict) for x in obj):
-                return obj
-            if all(isinstance(x, (list, tuple)) and len(x) >= 5 for x in obj):
-                return obj
-            for item in obj:
-                found = find_records(item)
-                if found:
-                    return found
-        elif isinstance(obj, dict):
-            # Prefer common history/data containers.
-            for key in ("data", "history", "result", "bars", "candles", "items", "rows"):
-                if key in obj:
-                    found = find_records(obj[key])
-                    if found:
-                        return found
-            for value in obj.values():
-                found = find_records(value)
-                if found:
-                    return found
-        return []
-
-    def normalize(records):
-        rows = []
-        for item in records:
-            if isinstance(item, dict):
-                lower = {str(k).lower(): v for k, v in item.items()}
-                def pick(*names):
-                    for name in names:
-                        if name in lower:
-                            return lower[name]
-                    return None
-                dt = pick("date", "datetime", "time", "timestamp", "t")
-                op = pick("open", "o")
-                hi = pick("high", "h")
-                lo = pick("low", "l")
-                cl = pick("close", "c")
-                vol = pick("volume", "vol", "v")
-            else:
-                # Common chart-bar order: time, open, high, low, close, volume.
-                dt, op, hi, lo, cl = item[:5]
-                vol = item[5] if len(item) > 5 else 0
-
-            if dt is None or any(v is None for v in (op, hi, lo, cl)):
-                continue
-
-            # Unix timestamps are usually seconds; convert milliseconds if necessary.
-            try:
-                numeric_dt = float(dt)
-                if numeric_dt > 10**12:
-                    dt = pd.to_datetime(numeric_dt, unit="ms", utc=True).tz_convert(None)
-                elif numeric_dt > 10**9:
-                    dt = pd.to_datetime(numeric_dt, unit="s", utc=True).tz_convert(None)
-            except (TypeError, ValueError, OverflowError):
-                pass
-
-            rows.append({
-                "date": dt,
-                "open": op,
-                "high": hi,
-                "low": lo,
-                "close": cl,
-                "volume": 0 if vol is None else vol,
-            })
-        return rows
-
-    all_rows = []
+    all_frames = []
     session = requests.Session()
+    detected_layout = None
+
     for batch in range(max_batches):
-        skip = batch * batch_size
-        url = base_url.format(symbol)
         response = session.get(
-            url,
-            params={"data2": "true", "resolution": "1D", "skip": skip},
+            base_url,
+            params={"data2": "true", "resolution": "1D", "skip": batch * batch_size},
             headers=headers,
             timeout=25,
         )
         response.raise_for_status()
         payload = response.json()
-        records = find_records(payload)
-        rows = normalize(records)
-        if not rows:
-            if batch == 0:
+        columns = _extract_stocknow_columns(payload)
+
+        if isinstance(columns, dict):
+            # Named arrays: require all six fields.
+            required = ("time", "open", "high", "low", "close", "volume")
+            if not all(k in columns for k in required):
                 raise ValueError(
-                    "StockNow API থেকে পরিচিত OHLCV format পাওয়া যায়নি। "
-                    f"Response keys: {list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__}"
+                    "StockNow-এর named JSON-এ time/open/high/low/close/volume "
+                    f"সব পাওয়া যায়নি। পাওয়া keys: {list(columns.keys())}"
                 )
-            break
-        all_rows.extend(rows)
-        if len(records) < batch_size:
+            mapped = {k: columns[k] for k in required}
+            detected_layout = "named OHLCV arrays"
+        else:
+            if len(columns) < 6:
+                raise ValueError(
+                    "StockNow JSON-এ ৬টি column array পাওয়া যায়নি। "
+                    f"শনাক্ত হয়েছে {len(columns)}টি। Raw JSON-এর পূর্ণ কাঠামো দরকার।"
+                )
+
+            # StockNow data2 column-series layout:
+            # [open, high, low, close, volume, time].
+            # The first two expanded arrays in the user's Raw JSON are price series;
+            # verify the expected OHLC relationship before accepting this mapping.
+            if len(columns) != 6:
+                raise ValueError(
+                    f"StockNow থেকে {len(columns)}টি array এসেছে; "
+                    "OHLCV + timestamp-এর জন্য ৬টি array প্রত্যাশিত।"
+                )
+
+            numeric_cols = [
+                pd.to_numeric(pd.Series(col), errors="coerce")
+                for col in columns
+            ]
+            lengths = [len(col) for col in numeric_cols]
+            if len(set(lengths)) != 1:
+                raise ValueError(f"StockNow array-গুলোর দৈর্ঘ্য এক নয়: {lengths}")
+
+            mapped = {
+                "open": numeric_cols[0],
+                "high": numeric_cols[1],
+                "low": numeric_cols[2],
+                "close": numeric_cols[3],
+                "volume": numeric_cols[4],
+                "time": numeric_cols[5],
+            }
+
+            # Reject an unexpected field order instead of drawing false candles.
+            o, h, l, c = (
+                mapped["open"], mapped["high"], mapped["low"], mapped["close"]
+            )
+            check = pd.concat([o, h, l, c], axis=1).dropna()
+            if check.empty:
+                raise ValueError("প্রথম চারটি array থেকে OHLC সংখ্যা পাওয়া যায়নি।")
+            valid_ratio = (
+                (check.iloc[:, 1] >= check[[0, 2, 3]].max(axis=1))
+                & (check.iloc[:, 2] <= check[[0, 1, 3]].min(axis=1))
+                & (check > 0).all(axis=1)
+            ).mean()
+            if valid_ratio < 0.90:
+                raise ValueError(
+                    "StockNow-এর array order [open, high, low, close, volume, time] "
+                    f"হিসেবে মেলেনি (OHLC validation {valid_ratio:.0%})। "
+                    "ভুল candle তৈরি না করে ডেটা থামানো হয়েছে।"
+                )
+
+            time_values = mapped["time"]
+            detected_layout = "column arrays [open, high, low, close, volume, time]"
+
+        frame = pd.DataFrame(mapped)
+        # StockNow timestamps are Unix seconds or milliseconds.
+        ts = pd.to_numeric(frame["time"], errors="coerce")
+        if ts.dropna().empty:
+            raise ValueError("Timestamp array-তে বৈধ সংখ্যা নেই।")
+        unit = "ms" if ts.dropna().median() > 10**12 else "s"
+        frame["date"] = pd.to_datetime(ts, unit=unit, errors="coerce", utc=True).dt.tz_convert(None)
+
+        for col in ("open", "high", "low", "close", "volume"):
+            frame[col] = pd.to_numeric(frame[col], errors="coerce")
+
+        frame = frame.dropna(subset=["date", "open", "high", "low", "close"])
+        valid = (
+            (frame["high"] >= frame[["open", "close", "low"]].max(axis=1))
+            & (frame["low"] <= frame[["open", "close", "high"]].min(axis=1))
+            & (frame[["open", "high", "low", "close"]] > 0).all(axis=1)
+        )
+        frame = frame.loc[valid, ["date", "open", "high", "low", "close", "volume"]]
+        if not frame.empty:
+            all_frames.append(frame)
+
+        # Stop when this page is shorter than the requested batch size.
+        page_len = len(mapped["time"])
+        if page_len < batch_size:
             break
 
-    if not all_rows:
-        return pd.DataFrame(columns=["date", "open", "high", "low", "close", "volume"])
+    if not all_frames:
+        raise ValueError("StockNow থেকে কোনো যাচাইকৃত OHLC candle পাওয়া যায়নি।")
 
-    df = pd.DataFrame(all_rows)
-    df["date"] = pd.to_datetime(df["date"], errors="coerce", utc=True).dt.tz_convert(None)
-    for col in ("open", "high", "low", "close", "volume"):
-        df[col] = pd.to_numeric(df[col], errors="coerce")
-    df = df.dropna(subset=["date", "open", "high", "low", "close"])
-    return df.drop_duplicates(subset=["date"]).sort_values("date").reset_index(drop=True)
+    result = pd.concat(all_frames, ignore_index=True)
+    result = (
+        result.drop_duplicates(subset=["date"])
+        .sort_values("date")
+        .reset_index(drop=True)
+    )
+    result.attrs["stocknow_layout"] = detected_layout
+    return result
 
 
 st.divider()
@@ -361,8 +429,10 @@ if st.button("Load SQURPHARMA Historical Data", type="primary"):
         else:
             st.session_state["squrpharma_history"] = history.copy()
             st.success(
-                f"StockNow থেকে {len(history):,}টি daily OHLCV record পাওয়া গেছে।"
+                f"StockNow থেকে {len(history):,}টি যাচাইকৃত daily OHLCV candle পাওয়া গেছে।"
             )
+            if history.attrs.get("stocknow_layout"):
+                st.caption(f"JSON parser: {history.attrs['stocknow_layout']}")
 
     except requests.exceptions.RequestException as e:
         st.error("StockNow API-তে সংযোগ করা যায়নি।")
