@@ -218,16 +218,6 @@ if st.button("Load SQURPHARMA Historical Data"):
                 use_container_width=True
             )
 
-            st.subheader("Closing Price Chart")
-
-            if "close" in history.columns:
-                st.line_chart(history["close"])
-
-            st.subheader("Volume Chart")
-
-            if "volume" in history.columns:
-                st.bar_chart(history["volume"])
-                
             st.divider()
 
             
@@ -478,7 +468,7 @@ if st.button("Load SQURPHARMA Historical Data"):
                     st.info(
                         "এই ডেটায় এখনো কোনো Structure Break শনাক্ত হয়নি।"
                     )
-                            else:
+            else:
                 st.warning(
                     "Candlestick chart-এর জন্য প্রয়োজনীয় "
                     "OHLC কলাম পাওয়া যায়নি।"
