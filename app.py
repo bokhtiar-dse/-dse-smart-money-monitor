@@ -240,40 +240,47 @@ if st.button("Load SQURPHARMA Historical Data"):
 
             if all(col in history.columns for col in required_columns):
 
+                
                 chart_data = history.copy()
-                chart_data["date"] = pd.to_datetime(chart_data["date"])
-                
-                st.write("OHLC Data Check")
 
-                st.dataframe(
-                    chart_data[
-                        ["date", "open", "high", "low", "close"]
-                    ].describe(),
-                    use_container_width=True
+                chart_data["date"] = pd.to_datetime(
+                    chart_data["date"], errors="coerce"
                 )
 
-                st.write("Highest High:", chart_data["high"].max())
-                st.write("Lowest Low:", chart_data["low"].min())
-                
-                chart_data["candle_range"] = (
-                    chart_data["high"] - chart_data["low"]
+                price_columns = ["open", "high", "low", "close"]
+
+                for col in price_columns:
+                    chart_data[col] = pd.to_numeric(
+                        chart_data[col], errors="coerce"
+                    )
+
+                # Invalid OHLC records শনাক্ত
+                valid = (
+                    chart_data["date"].notna()
+                    & chart_data[price_columns].notna().all(axis=1)
+                    & (chart_data["low"] > 0)
+                    & (chart_data["high"] >= chart_data["low"])
+                    & (chart_data["high"] >= chart_data["open"])
+                    & (chart_data["high"] >= chart_data["close"])
+                    & (chart_data["low"] <= chart_data["open"])
+                    & (chart_data["low"] <= chart_data["close"])
                 )
 
-                st.subheader("🔍 Unusual Candlestick Data Check")
+                rejected_data = chart_data[~valid].copy()
+                chart_data = chart_data[valid].copy()
 
-                unusual = chart_data.nlargest(
-                    10, "candle_range"
-                )
-
-                st.dataframe(
-                    unusual[
-                        ["date", "open", "high", "low", "close",
-                         "candle_range"]
-                    ],
-                    use_container_width=True,
-                    hide_index=True
-                )
                 chart_data = chart_data.sort_values("date")
+
+                st.caption(
+                    f"Valid candles: {len(chart_data)} | "
+                    f"Rejected records: {len(rejected_data)}"
+                )
+
+                if not rejected_data.empty:
+                    st.warning(
+                        "কিছু OHLC রেকর্ড যাচাইয়ের জন্য বাদ রাখা হয়েছে।"
+                    )
+                    st.dataframe(rejected_data, use_container_width=True)
 
                 fig = make_subplots(
                     rows=2,
