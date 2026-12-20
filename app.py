@@ -259,7 +259,7 @@ def _extract_stocknow_columns(payload):
     return {}
 
 
-def fetch_stocknow_history(symbol="SQURPHARMA", batch_size=400, max_batches=20):
+def fetch_stocknow_history(symbol="SQURPHARMA", batch_size=400, max_batches=50):
     """
     Fetch StockNow daily OHLCV. Handles column-oriented arrays and
     refuses to fabricate dates or candle values when the schema is unclear.
@@ -387,6 +387,11 @@ def fetch_stocknow_history(symbol="SQURPHARMA", batch_size=400, max_batches=20):
         .sort_values("date")
         .reset_index(drop=True)
     )
+
+    # Bangladesh independence date: keep only the requested historical period.
+    # If SQURPHARMA was listed later, its first available trading date will naturally be later.
+    result = result[result["date"] >= pd.Timestamp("1971-03-26")].reset_index(drop=True)
+
     result.attrs["stocknow_layout"] = detected_layout
     return result
 
@@ -394,7 +399,7 @@ def fetch_stocknow_history(symbol="SQURPHARMA", batch_size=400, max_batches=20):
 st.divider()
 st.header("📊 SQURPHARMA Historical OHLCV")
 st.write("Selected Trading Code: SQURPHARMA")
-st.caption("Data Source: StockNow JSON history endpoint | Daily OHLCV")
+st.caption("Data Source: StockNow | Daily OHLCV | Bangladesh independence (26 Mar 1971) to latest available data")
 
 if "squrpharma_history" not in st.session_state:
     st.session_state["squrpharma_history"] = None
