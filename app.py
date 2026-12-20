@@ -189,6 +189,7 @@ from plotly.subplots import make_subplots
 st.divider()
 st.header("📊 SQURPHARMA Historical OHLCV")
 st.write("Selected Trading Code: SQURPHARMA")
+st.caption("Lifetime mode: bdshare উৎসে যত পুরোনো OHLCV ডেটা পাওয়া যায়, সব লোড করার চেষ্টা করা হবে।")
 
 if "squrpharma_history" not in st.session_state:
     st.session_state["squrpharma_history"] = None
@@ -196,7 +197,8 @@ if "squrpharma_history" not in st.session_state:
 if st.button("Load SQURPHARMA Historical Data", type="primary"):
     try:
         end_date = date.today()
-        start_date = end_date - timedelta(days=365)
+        # 1990 থেকে শুরু: উৎসে যত পুরোনো রেকর্ড আছে, সব আনার চেষ্টা
+        start_date = date(1990, 1, 1)
 
         with st.spinner("Historical data লোড হচ্ছে..."):
             history = get_basic_historical_data(
@@ -263,21 +265,27 @@ if history is not None and not history.empty:
             # Plotly-এর duplicated range selector বাদ দিয়ে Streamlit-এর একটি selector
             period = st.radio(
                 "চার্টের সময়সীমা নির্বাচন করুন",
-                ["1M", "3M", "6M", "1Y", "ALL"],
-                index=1,
+                ["1M", "3M", "6M", "1Y", "Lifetime"],
+                index=4,
                 horizontal=True,
                 key="squrpharma_period"
             )
 
             last_date = chart_data["date"].max()
             period_days = {"1M": 30, "3M": 90, "6M": 180, "1Y": 365}
-            if period != "ALL":
+            if period != "Lifetime":
                 first_date = last_date - pd.Timedelta(days=period_days[period])
                 view_data = chart_data[chart_data["date"] >= first_date].copy()
                 if view_data.empty:
                     view_data = chart_data.tail(30).copy()
             else:
                 view_data = chart_data.copy()
+
+            st.caption(
+                f"ডেটার সময়সীমা: {chart_data['date'].min().date()} থেকে "
+                f"{chart_data['date'].max().date()} | "
+                f"মোট পাওয়া রেকর্ড: {len(chart_data):,}"
+            )
 
             volume_colors = [
                 "#089981" if c >= o else "#F23645"
