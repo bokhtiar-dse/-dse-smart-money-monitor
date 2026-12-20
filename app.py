@@ -242,6 +242,18 @@ if st.button("Load SQURPHARMA Historical Data"):
 
                 chart_data = history.copy()
                 chart_data["date"] = pd.to_datetime(chart_data["date"])
+                
+                st.write("OHLC Data Check")
+
+                st.dataframe(
+                    chart_data[
+                        ["date", "open", "high", "low", "close"]
+                    ].describe(),
+                    use_container_width=True
+                )
+
+                st.write("Highest High:", chart_data["high"].max())
+                st.write("Lowest Low:", chart_data["low"].min())
                 chart_data = chart_data.sort_values("date")
 
                 fig = make_subplots(
