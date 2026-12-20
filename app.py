@@ -230,34 +230,32 @@ if st.button("Load SQURPHARMA Historical Data"):
                 
             st.divider()
 
+            
             st.subheader("🕯️ SQURPHARMA Candlestick Chart")
 
             import plotly.graph_objects as go
+            from plotly.subplots import make_subplots
 
-            required_columns = [
-                "date", "open", "high", "low", "close"
-            ]
+            required_columns = ["date", "open", "high", "low", "close"]
 
             if all(col in history.columns for col in required_columns):
 
                 chart_data = history.copy()
-
-                chart_data["date"] = pd.to_datetime(
-                    chart_data["date"]
-                )
-
+                chart_data["date"] = pd.to_datetime(chart_data["date"])
                 chart_data = chart_data.sort_values("date")
-
-                
-                from plotly.subplots import make_subplots
 
                 fig = make_subplots(
                     rows=2,
                     cols=1,
                     shared_xaxes=True,
-                    vertical_spacing=0.03,
-                    row_heights=[0.75, 0.25]
+                    vertical_spacing=0.02,
+                    row_heights=[0.78, 0.22]
                 )
+
+                volume_colors = [
+                    "#089981" if c >= o else "#F23645"
+                    for o, c in zip(chart_data["open"], chart_data["close"])
+                ]
 
                 fig.add_trace(
                     go.Candlestick(
@@ -268,7 +266,10 @@ if st.button("Load SQURPHARMA Historical Data"):
                         close=chart_data["close"],
                         name="SQURPHARMA",
                         increasing_line_color="#089981",
-                        decreasing_line_color="#F23645"
+                        increasing_fillcolor="#089981",
+                        decreasing_line_color="#F23645",
+                        decreasing_fillcolor="#F23645",
+                        whiskerwidth=0.5
                     ),
                     row=1,
                     col=1
@@ -279,48 +280,62 @@ if st.button("Load SQURPHARMA Historical Data"):
                         go.Bar(
                             x=chart_data["date"],
                             y=chart_data["volume"],
-                            name="Volume",
-                            marker_color="#64748b"
+                            marker_color=volume_colors,
+                            name="Volume"
                         ),
                         row=2,
                         col=1
                     )
 
                 fig.update_layout(
-                    title="SQURPHARMA | Daily Trading Chart",
-                    template="plotly_white",
-                    height=750,
+                    title="SQURPHARMA · DSE",
+                    template="plotly_dark",
+                    paper_bgcolor="#131722",
+                    plot_bgcolor="#131722",
+                    font=dict(color="#D1D4DC"),
+                    height=780,
                     hovermode="x unified",
                     dragmode="pan",
-                    xaxis_rangeslider_visible=True,
-                    margin=dict(l=10, r=10, t=60, b=30),
-                    legend=dict(
-                        orientation="h",
-                        y=1.02,
-                        x=0
-                    )
+                    margin=dict(l=10, r=60, t=55, b=20),
+                    showlegend=False,
+                    xaxis_rangeslider_visible=False
                 )
 
                 fig.update_xaxes(
+                    showgrid=True,
+                    gridcolor="#2A2E39",
+                    showspikes=True,
+                    spikemode="across",
+                    spikesnap="cursor",
+                    rangeslider_visible=False,
                     rangeselector=dict(
                         buttons=[
-                            dict(count=1, label="1M",
-                                 step="month", stepmode="backward"),
-                            dict(count=3, label="3M",
-                                 step="month", stepmode="backward"),
-                            dict(count=6, label="6M",
-                                 step="month", stepmode="backward"),
-                            dict(count=1, label="1Y",
-                                 step="year", stepmode="backward"),
+                            dict(count=1, label="1M", step="month", stepmode="backward"),
+                            dict(count=3, label="3M", step="month", stepmode="backward"),
+                            dict(count=6, label="6M", step="month", stepmode="backward"),
+                            dict(count=1, label="1Y", step="year", stepmode="backward"),
                             dict(step="all", label="ALL")
                         ]
-                    ),
+                    )
+                )
+
+                fig.update_yaxes(
+                    title_text="Price (BDT)",
+                    showgrid=True,
+                    gridcolor="#2A2E39",
+                    side="right",
                     row=1,
                     col=1
                 )
 
-                fig.update_yaxes(title_text="Price (BDT)", row=1, col=1)
-                fig.update_yaxes(title_text="Volume", row=2, col=1)
+                fig.update_yaxes(
+                    title_text="Volume",
+                    showgrid=True,
+                    gridcolor="#2A2E39",
+                    side="right",
+                    row=2,
+                    col=1
+                )
 
                 st.plotly_chart(
                     fig,
@@ -330,9 +345,10 @@ if st.button("Load SQURPHARMA Historical Data"):
                         "scrollZoom": True,
                         "displaylogo": False,
                         "responsive": True
-                    }
+                    },
+                    key="squrpharma_candlestick"
                 )
-                
+
                 st.divider()
                 st.subheader("📈 SMC Structure Analysis")
 
