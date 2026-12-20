@@ -478,4 +478,12 @@ if st.button("Load SQURPHARMA Historical Data"):
                     st.info(
                         "এই ডেটায় এখনো কোনো Structure Break শনাক্ত হয়নি।"
                     )
+                            else:
+                st.warning(
+                    "Candlestick chart-এর জন্য প্রয়োজনীয় "
+                    "OHLC কলাম পাওয়া যায়নি।"
+                )
 
+    except Exception as e:
+        st.error("Historical Data Connection Failed")
+        st.write(str(e))
