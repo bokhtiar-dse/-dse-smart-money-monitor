@@ -254,6 +254,25 @@ if st.button("Load SQURPHARMA Historical Data"):
 
                 st.write("Highest High:", chart_data["high"].max())
                 st.write("Lowest Low:", chart_data["low"].min())
+                
+                chart_data["candle_range"] = (
+                    chart_data["high"] - chart_data["low"]
+                )
+
+                st.subheader("🔍 Unusual Candlestick Data Check")
+
+                unusual = chart_data.nlargest(
+                    10, "candle_range"
+                )
+
+                st.dataframe(
+                    unusual[
+                        ["date", "open", "high", "low", "close",
+                         "candle_range"]
+                    ],
+                    use_container_width=True,
+                    hide_index=True
+                )
                 chart_data = chart_data.sort_values("date")
 
                 fig = make_subplots(
