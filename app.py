@@ -484,7 +484,10 @@ if st.button("Load SQURPHARMA Historical Data"):
                     "Candlestick chart-এর জন্য প্রয়োজনীয় "
                     "OHLC কলাম পাওয়া যায়নি।"
                 )
-                
+    except Exception as e:
+        st.error("Historical Data Connection Failed")
+        st.write(str(e))
+              
 st.divider()
 st.subheader("🕯️ SQURPHARMA Candlestick Chart")
 
@@ -625,7 +628,4 @@ if all(col in history.columns for col in required_columns):
 else:
     st.warning("Historical OHLC data is not available.")
 
-    except Exception as e:
-        st.error("Historical Data Connection Failed")
-        st.write(str(e))
         
