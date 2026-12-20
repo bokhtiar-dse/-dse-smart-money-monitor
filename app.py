@@ -490,32 +490,59 @@ if history is not None and not history.empty:
                 st.dataframe(rejected_data, use_container_width=True)
 
         if not chart_data.empty:
-            # Plotly-এর duplicated range selector বাদ দিয়ে Streamlit-এর একটি selector
-            period = st.radio(
-                "চার্টের সময়সীমা নির্বাচন করুন",
-                ["1M", "3M", "6M", "1Y", "Lifetime"],
-                index=4,
+            # এখানে সময়সীমা নয়, প্রতিটি candle কত সময়ের হবে তা নির্বাচন করা হবে।
+            candle_interval = st.radio(
+                "প্রতিটি ক্যান্ডেলের সময় (Candle Interval) নির্বাচন করুন",
+                ["মিনিট", "দিন", "সপ্তাহ", "মাস", "৬ মাস", "বছর"],
+                index=1,
                 horizontal=True,
-                key="squrpharma_period"
+                key="squrpharma_candle_interval"
             )
 
-            last_date = chart_data["date"].max()
-            period_days = {"1M": 30, "3M": 90, "6M": 180, "1Y": 365}
-            if period != "Lifetime":
-                first_date = last_date - pd.Timedelta(days=period_days[period])
-                view_data = chart_data[chart_data["date"] >= first_date].copy()
-                if view_data.empty:
-                    view_data = chart_data.tail(30).copy()
+            base_data = chart_data.copy().sort_values("date").set_index("date")
+
+            if candle_interval == "মিনিট":
+                st.warning(
+                    "বর্তমানে StockNow থেকে Daily (1D) OHLCV ডেটা লোড হচ্ছে। "
+                    "এই ডেটা দিয়ে সত্যিকারের Minute candle তৈরি করা যায় না। "
+                    "Minute candle চালু করতে StockNow-এর Intraday resolution/API "
+                    "থেকে আলাদা ডেটা আনতে হবে। আপাতত Day নির্বাচন করো।"
+                )
+                view_data = base_data.reset_index()
             else:
-                view_data = chart_data.copy()
+                rule_map = {
+                    "দিন": "1D",
+                    "সপ্তাহ": "1W",
+                    "মাস": "1MS",
+                    "৬ মাস": "6MS",
+                    "বছর": "1YS",
+                }
+                rule = rule_map[candle_interval]
+                view_data = (
+                    base_data.resample(rule)
+                    .agg({
+                        "open": "first",
+                        "high": "max",
+                        "low": "min",
+                        "close": "last",
+                        "volume": "sum",
+                    })
+                    .dropna(subset=["open", "high", "low", "close"])
+                    .reset_index()
+                )
 
             st.caption(
-                f"ডেটার সময়সীমা: {chart_data['date'].min().date()} থেকে "
+                f"মূল ডেটা: {chart_data['date'].min().date()} থেকে "
                 f"{chart_data['date'].max().date()} | "
-                f"মোট পাওয়া রেকর্ড: {len(chart_data):,}"
+                f"Daily record: {len(chart_data):,} | "
+                f"চার্টে candle: {len(view_data):,}"
             )
             if len(chart_data) >= 400:
-                st.info("StockNow API-তে প্রতিটি অনুরোধে ৪০০টি daily bar উল্লেখ আছে; pagination দিয়ে আরও ডেটা আনার চেষ্টা করা হয়েছে। পাওয়া রেকর্ডই চার্টে দেখানো হচ্ছে।")
+                st.info(
+                    "StockNow থেকে পাওয়া Daily data-কে নির্বাচিত interval অনুযায়ী "
+                    "একত্র করা হচ্ছে। ৬ মাস ও বছর নির্বাচন করলে প্রতিটি candle "
+                    "যথাক্রমে ছয় মাস ও এক বছরের OHLCV দেখাবে।"
+                )
 
             volume_colors = [
                 "#089981" if c >= o else "#F23645"
@@ -562,7 +589,7 @@ if history is not None and not history.empty:
 
             fig.update_layout(
                 title=dict(
-                    text=f"<b>SQURPHARMA · DSE</b> — {period}",
+                    text=f"<b>SQURPHARMA · DSE</b> — {candle_interval} Candle",
                     x=0.02,
                     font=dict(size=20, color="#F0F3FA")
                 ),
