@@ -182,40 +182,156 @@ st.caption(
 )
 
 from datetime import date, timedelta
-from bdshare import get_basic_historical_data
+import requests
 import plotly.graph_objects as go
 from plotly.subplots import make_subplots
+
+
+def fetch_stocknow_history(symbol="SQURPHARMA", batch_size=400, max_batches=20):
+    """
+    Fetch daily OHLCV from StockNow's publicly referenced JSON history endpoint.
+    Supports common JSON shapes (list of dicts, nested lists, or TradingView-style arrays).
+    """
+    base_url = "https://stocknow.com.bd/api/v1/instruments/{}/history"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; DSE-Smart-Money-Monitor/1.0)",
+        "Accept": "application/json, text/plain, */*",
+        "Referer": "https://stocknow.com.bd/",
+    }
+
+    def find_records(obj):
+        if isinstance(obj, list):
+            if not obj:
+                return []
+            if all(isinstance(x, dict) for x in obj):
+                return obj
+            if all(isinstance(x, (list, tuple)) and len(x) >= 5 for x in obj):
+                return obj
+            for item in obj:
+                found = find_records(item)
+                if found:
+                    return found
+        elif isinstance(obj, dict):
+            # Prefer common history/data containers.
+            for key in ("data", "history", "result", "bars", "candles", "items", "rows"):
+                if key in obj:
+                    found = find_records(obj[key])
+                    if found:
+                        return found
+            for value in obj.values():
+                found = find_records(value)
+                if found:
+                    return found
+        return []
+
+    def normalize(records):
+        rows = []
+        for item in records:
+            if isinstance(item, dict):
+                lower = {str(k).lower(): v for k, v in item.items()}
+                def pick(*names):
+                    for name in names:
+                        if name in lower:
+                            return lower[name]
+                    return None
+                dt = pick("date", "datetime", "time", "timestamp", "t")
+                op = pick("open", "o")
+                hi = pick("high", "h")
+                lo = pick("low", "l")
+                cl = pick("close", "c")
+                vol = pick("volume", "vol", "v")
+            else:
+                # Common chart-bar order: time, open, high, low, close, volume.
+                dt, op, hi, lo, cl = item[:5]
+                vol = item[5] if len(item) > 5 else 0
+
+            if dt is None or any(v is None for v in (op, hi, lo, cl)):
+                continue
+
+            # Unix timestamps are usually seconds; convert milliseconds if necessary.
+            try:
+                numeric_dt = float(dt)
+                if numeric_dt > 10**12:
+                    dt = pd.to_datetime(numeric_dt, unit="ms", utc=True).tz_convert(None)
+                elif numeric_dt > 10**9:
+                    dt = pd.to_datetime(numeric_dt, unit="s", utc=True).tz_convert(None)
+            except (TypeError, ValueError, OverflowError):
+                pass
+
+            rows.append({
+                "date": dt,
+                "open": op,
+                "high": hi,
+                "low": lo,
+                "close": cl,
+                "volume": 0 if vol is None else vol,
+            })
+        return rows
+
+    all_rows = []
+    session = requests.Session()
+    for batch in range(max_batches):
+        skip = batch * batch_size
+        url = base_url.format(symbol)
+        response = session.get(
+            url,
+            params={"data2": "true", "resolution": "1D", "skip": skip},
+            headers=headers,
+            timeout=25,
+        )
+        response.raise_for_status()
+        payload = response.json()
+        records = find_records(payload)
+        rows = normalize(records)
+        if not rows:
+            if batch == 0:
+                raise ValueError(
+                    "StockNow API থেকে পরিচিত OHLCV format পাওয়া যায়নি। "
+                    f"Response keys: {list(payload.keys()) if isinstance(payload, dict) else type(payload).__name__}"
+                )
+            break
+        all_rows.extend(rows)
+        if len(records) < batch_size:
+            break
+
+    if not all_rows:
+        return pd.DataFrame(columns=["date", "open", "high", "low", "close", "volume"])
+
+    df = pd.DataFrame(all_rows)
+    df["date"] = pd.to_datetime(df["date"], errors="coerce", utc=True).dt.tz_convert(None)
+    for col in ("open", "high", "low", "close", "volume"):
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    df = df.dropna(subset=["date", "open", "high", "low", "close"])
+    return df.drop_duplicates(subset=["date"]).sort_values("date").reset_index(drop=True)
+
 
 st.divider()
 st.header("📊 SQURPHARMA Historical OHLCV")
 st.write("Selected Trading Code: SQURPHARMA")
-st.caption("Lifetime mode: bdshare উৎসে যত পুরোনো OHLCV ডেটা পাওয়া যায়, সব লোড করার চেষ্টা করা হবে।")
+st.caption("Data Source: StockNow JSON history endpoint | Daily OHLCV")
 
 if "squrpharma_history" not in st.session_state:
     st.session_state["squrpharma_history"] = None
 
 if st.button("Load SQURPHARMA Historical Data", type="primary"):
     try:
-        end_date = date.today()
-        # 1990 থেকে শুরু: উৎসে যত পুরোনো রেকর্ড আছে, সব আনার চেষ্টা
-        start_date = date(1990, 1, 1)
-
-        with st.spinner("Historical data লোড হচ্ছে..."):
-            history = get_basic_historical_data(
-                str(start_date),
-                str(end_date),
-                "SQURPHARMA"
-            )
+        with st.spinner("StockNow থেকে Historical OHLCV ডেটা লোড হচ্ছে..."):
+            history = fetch_stocknow_history("SQURPHARMA")
 
         if history is None or history.empty:
-            st.warning("এই সময়ের Historical Data পাওয়া যায়নি।")
+            st.warning("StockNow থেকে SQURPHARMA-এর Historical Data পাওয়া যায়নি।")
             st.session_state["squrpharma_history"] = None
         else:
             st.session_state["squrpharma_history"] = history.copy()
-            st.success("Historical Data successfully received!")
+            st.success(
+                f"StockNow থেকে {len(history):,}টি daily OHLCV record পাওয়া গেছে।"
+            )
 
+    except requests.exceptions.RequestException as e:
+        st.error("StockNow API-তে সংযোগ করা যায়নি।")
+        st.write(str(e))
     except Exception as e:
-        st.error("Historical Data Connection Failed")
+        st.error("StockNow Historical Data লোড করা যায়নি।")
         st.write(str(e))
 
 history = st.session_state.get("squrpharma_history")
@@ -286,6 +402,8 @@ if history is not None and not history.empty:
                 f"{chart_data['date'].max().date()} | "
                 f"মোট পাওয়া রেকর্ড: {len(chart_data):,}"
             )
+            if len(chart_data) >= 400:
+                st.info("StockNow API-তে প্রতিটি অনুরোধে ৪০০টি daily bar উল্লেখ আছে; pagination দিয়ে আরও ডেটা আনার চেষ্টা করা হয়েছে। পাওয়া রেকর্ডই চার্টে দেখানো হচ্ছে।")
 
             volume_colors = [
                 "#089981" if c >= o else "#F23645"
@@ -365,11 +483,23 @@ if history is not None and not history.empty:
                 spikethickness=1
             )
 
-            fig.update_xaxes(**common_axis, rangeslider_visible=False, row=1, col=1)
+            # Keep the visible date axis limited to dates actually returned by the data source.
+            actual_date_range = [
+                view_data["date"].min(),
+                view_data["date"].max()
+            ]
+
             fig.update_xaxes(
                 **common_axis,
+                range=actual_date_range,
                 rangeslider_visible=False,
-                tickformat="%d %b\n%Y",
+                row=1, col=1
+            )
+            fig.update_xaxes(
+                **common_axis,
+                range=actual_date_range,
+                rangeslider_visible=False,
+                tickformat="%d %b\\n%Y",
                 row=2, col=1
             )
 
