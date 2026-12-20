@@ -490,59 +490,13 @@ if history is not None and not history.empty:
                 st.dataframe(rejected_data, use_container_width=True)
 
         if not chart_data.empty:
-            # এখানে সময়সীমা নয়, প্রতিটি candle কত সময়ের হবে তা নির্বাচন করা হবে।
-            candle_interval = st.radio(
-                "প্রতিটি ক্যান্ডেলের সময় (Candle Interval) নির্বাচন করুন",
-                ["মিনিট", "দিন", "সপ্তাহ", "মাস", "৬ মাস", "বছর"],
-                index=1,
-                horizontal=True,
-                key="squrpharma_candle_interval"
-            )
-
-            base_data = chart_data.copy().sort_values("date").set_index("date")
-
-            if candle_interval == "মিনিট":
-                st.warning(
-                    "বর্তমানে StockNow থেকে Daily (1D) OHLCV ডেটা লোড হচ্ছে। "
-                    "এই ডেটা দিয়ে সত্যিকারের Minute candle তৈরি করা যায় না। "
-                    "Minute candle চালু করতে StockNow-এর Intraday resolution/API "
-                    "থেকে আলাদা ডেটা আনতে হবে। আপাতত Day নির্বাচন করো।"
-                )
-                view_data = base_data.reset_index()
-            else:
-                rule_map = {
-                    "দিন": "1D",
-                    "সপ্তাহ": "1W",
-                    "মাস": "1MS",
-                    "৬ মাস": "6MS",
-                    "বছর": "1YS",
-                }
-                rule = rule_map[candle_interval]
-                view_data = (
-                    base_data.resample(rule)
-                    .agg({
-                        "open": "first",
-                        "high": "max",
-                        "low": "min",
-                        "close": "last",
-                        "volume": "sum",
-                    })
-                    .dropna(subset=["open", "high", "low", "close"])
-                    .reset_index()
-                )
-
+            # Keep daily candles; adapt only the date labels as the user zooms.
+            view_data = chart_data.copy().sort_values("date").reset_index(drop=True)
             st.caption(
-                f"মূল ডেটা: {chart_data['date'].min().date()} থেকে "
-                f"{chart_data['date'].max().date()} | "
-                f"Daily record: {len(chart_data):,} | "
-                f"চার্টে candle: {len(view_data):,}"
+                f"Daily candles: {len(view_data):,} | "
+                f"ডেটা: {view_data['date'].min().date()} থেকে "
+                f"{view_data['date'].max().date()}"
             )
-            if len(chart_data) >= 400:
-                st.info(
-                    "StockNow থেকে পাওয়া Daily data-কে নির্বাচিত interval অনুযায়ী "
-                    "একত্র করা হচ্ছে। ৬ মাস ও বছর নির্বাচন করলে প্রতিটি candle "
-                    "যথাক্রমে ছয় মাস ও এক বছরের OHLCV দেখাবে।"
-                )
 
             volume_colors = [
                 "#089981" if c >= o else "#F23645"
@@ -589,7 +543,7 @@ if history is not None and not history.empty:
 
             fig.update_layout(
                 title=dict(
-                    text=f"<b>SQURPHARMA · DSE</b> — {candle_interval} Candle",
+                    text="<b>SQURPHARMA · DSE</b> — Daily Candles",
                     x=0.02,
                     font=dict(size=20, color="#F0F3FA")
                 ),
@@ -628,17 +582,27 @@ if history is not None and not history.empty:
                 view_data["date"].max()
             ]
 
+            dynamic_date_ticks = [
+                dict(dtickrange=[None, 2 * 24 * 60 * 60 * 1000], value="%-d"),
+                dict(dtickrange=[2 * 24 * 60 * 60 * 1000, 32 * 24 * 60 * 60 * 1000], value="%-d %b"),
+                dict(dtickrange=[32 * 24 * 60 * 60 * 1000, 370 * 24 * 60 * 60 * 1000], value="%b\n%Y"),
+                dict(dtickrange=[370 * 24 * 60 * 60 * 1000, None], value="%Y"),
+            ]
+
             fig.update_xaxes(
                 **common_axis,
+                type="date",
                 range=actual_date_range,
                 rangeslider_visible=False,
+                tickformatstops=dynamic_date_ticks,
                 row=1, col=1
             )
             fig.update_xaxes(
                 **common_axis,
+                type="date",
                 range=actual_date_range,
                 rangeslider_visible=False,
-                tickformat="%d %b\\n%Y",
+                tickformatstops=dynamic_date_ticks,
                 row=2, col=1
             )
 
