@@ -3649,6 +3649,8 @@ def run_final_smc_dashboard(df, symbol):
 
     # RUN STRUCTURE ENGINE
 
+    smc_total_started = time.perf_counter()
+
     with st.spinner(
         "Calculating Smart Money Structure..."
     ):
@@ -3689,6 +3691,8 @@ def run_final_smc_dashboard(df, symbol):
 
         )
 
+    smc_engine_seconds = time.perf_counter() - smc_total_started
+
     if not structure_result or not advanced_result:
 
         st.error(
@@ -3703,6 +3707,8 @@ def run_final_smc_dashboard(df, symbol):
 
     # CONFLUENCE
 
+    smc_confluence_started = time.perf_counter()
+
     confluence = calculate_smc_confluence(
 
         structure_result,
@@ -3712,6 +3718,8 @@ def run_final_smc_dashboard(df, symbol):
         current_price
 
     )
+
+    smc_confluence_seconds = time.perf_counter() - smc_confluence_started
 
     st.divider()
 
@@ -3829,9 +3837,13 @@ def run_final_smc_dashboard(df, symbol):
         "🕒 Multi-Timeframe Market Structure"
     )
 
+    smc_mtf_started = time.perf_counter()
+
     mtf_results = run_multi_timeframe_analysis(
         df
     )
+
+    smc_mtf_seconds = time.perf_counter() - smc_mtf_started
 
     mtf_columns = st.columns(3)
 
@@ -3878,6 +3890,8 @@ def run_final_smc_dashboard(df, symbol):
         "📈 Advanced SMC Chart"
     )
 
+    smc_chart_started = time.perf_counter()
+
     fig = create_smc_chart(
 
         df,
@@ -3900,6 +3914,15 @@ def run_final_smc_dashboard(df, symbol):
 
         show_volume=show_volume
 
+    )
+
+    smc_chart_seconds = time.perf_counter() - smc_chart_started
+
+    st.caption(
+        f"Performance: SMC Engines {smc_engine_seconds:.2f}s | "
+        f"Confluence {smc_confluence_seconds:.2f}s | "
+        f"Multi-timeframe {smc_mtf_seconds:.2f}s | "
+        f"Chart build {smc_chart_seconds:.2f}s"
     )
 
     if fig is not None:
