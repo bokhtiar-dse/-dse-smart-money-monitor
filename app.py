@@ -626,6 +626,7 @@ if history is not None and not history.empty:
                 row=2, col=1
             )
 
+            
             st.plotly_chart(
                 fig,
                 use_container_width=True,
@@ -634,6 +635,12 @@ if history is not None and not history.empty:
                     "scrollZoom": True,
                     "displaylogo": False,
                     "responsive": True,
+                    "doubleClick": "reset+autosize",
+
+                    # Enable horizontal and vertical axis dragging
+                    "showAxisDragHandles": True,
+                    "showAxisRangeEntryBoxes": False,
+
                     "modeBarButtonsToAdd": [
                         "zoom2d",
                         "pan2d",
@@ -644,9 +651,12 @@ if history is not None and not history.empty:
             )
 
             st.caption(
-                "Mouse wheel: Zoom  |  Drag: Pan  |  "
-                "Double-click: Reset chart"
+                "Mouse wheel: Zoom | Chart drag: Pan | "
+                "Bottom Axis drag: Horizontal Zoom | "
+                "Right Price Axis drag: Vertical Zoom | "
+                "Double-click: Reset / Auto-Fit"
             )
+
 
             st.divider()
             st.subheader("📈 SMC Structure Analysis")
