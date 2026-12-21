@@ -807,6 +807,58 @@ if load_history:
                         st.warning(f"Diagnostic request failed: {diagnostic_error}")
 
 
+# Restore directly from Backblaze B2, bypassing the Supabase fast cache.
+restore_b2 = st.button(
+    "♻️ Restore from Backblaze B2",
+    use_container_width=True,
+    disabled=not _storage["r2"]
+)
+
+if restore_b2:
+    restore_symbol = normalize_symbol(
+        st.session_state.get("history_symbol", selected_symbol)
+    )
+    with st.spinner(f"Restoring {restore_symbol} directly from Backblaze B2..."):
+        try:
+            if not _storage["r2"]:
+                st.error("Backblaze B2 is not connected.")
+            else:
+                restored_df = load_r2_history(restore_symbol)
+                if restored_df.empty:
+                    st.warning(
+                        f"Backblaze B2 archive-এ {restore_symbol}-এর কোনো Historical Data পাওয়া যায়নি।"
+                    )
+                else:
+                    clean_restore_df, invalid_restore_df, restore_error = (
+                        separate_invalid_ohlc_candles(restored_df)
+                    )
+                    if restore_error:
+                        st.error(restore_error)
+                    else:
+                        restore_valid, restore_message = validate_ohlcv_data(
+                            clean_restore_df
+                        )
+                        if restore_valid:
+                            st.session_state.raw_historical_data = restored_df.copy()
+                            st.session_state.historical_data = clean_restore_df
+                            st.session_state.invalid_ohlc_data = invalid_restore_df
+                            st.session_state.selected_symbol = restore_symbol
+                            st.success(
+                                f"Restored {len(clean_restore_df)} valid candles for "
+                                f"{restore_symbol} directly from Backblaze B2."
+                            )
+                            st.info(
+                                f"Archive rows: {len(restored_df)} | "
+                                f"Invalid rows excluded: {len(invalid_restore_df)}. "
+                                "No StockNow refresh or Supabase read was used."
+                            )
+                            st.info(restore_message)
+                        else:
+                            st.error(restore_message)
+        except Exception as restore_error:
+            st.error(f"Backblaze B2 restore failed: {restore_error}")
+
+
 # ============================================================
 # DISPLAY HISTORICAL DATA
 # ============================================================
