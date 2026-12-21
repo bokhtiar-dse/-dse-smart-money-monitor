@@ -658,62 +658,206 @@ if history is not None and not history.empty:
             )
 
 
+            
             st.divider()
             st.subheader("📈 SMC Structure Analysis")
 
             smc = chart_data.copy().reset_index(drop=True)
+
+            # =====================================
+            # 1. SWING HIGH / SWING LOW
+            # =====================================
+
             swing_high = [False] * len(smc)
             swing_low = [False] * len(smc)
 
             for i in range(2, len(smc) - 2):
                 high_window = smc["high"].iloc[i-2:i+3]
                 low_window = smc["low"].iloc[i-2:i+3]
+
                 if smc["high"].iloc[i] == high_window.max():
                     swing_high[i] = True
+
                 if smc["low"].iloc[i] == low_window.min():
                     swing_low[i] = True
 
             smc["swing_high"] = swing_high
             smc["swing_low"] = swing_low
-            last_high = last_low = broken_high = broken_low = None
+
+            # =====================================
+            # 2. BOS / CHoCH
+            # =====================================
+
+            last_high = None
+            last_low = None
+            broken_high = None
+            broken_low = None
             trend = 0
             events = []
 
             for i in range(len(smc)):
+
                 if smc.loc[i, "swing_high"]:
                     last_high = smc.loc[i, "high"]
+
                 if smc.loc[i, "swing_low"]:
                     last_low = smc.loc[i, "low"]
 
                 close = smc.loc[i, "close"]
-                if last_high is not None and close > last_high and broken_high != last_high:
+
+                if (
+                    last_high is not None
+                    and close > last_high
+                    and broken_high != last_high
+                ):
                     event = "CHoCH" if trend == -1 else "BOS"
+
                     events.append({
-                        "date": smc.loc[i, "date"],
-                        "price": close,
-                        "type": event,
-                        "direction": "Bullish"
+                        "Date": smc.loc[i, "date"],
+                        "Price": close,
+                        "Type": event,
+                        "Direction": "Bullish"
                     })
+
                     trend = 1
                     broken_high = last_high
-                elif last_low is not None and close < last_low and broken_low != last_low:
+
+                elif (
+                    last_low is not None
+                    and close < last_low
+                    and broken_low != last_low
+                ):
                     event = "CHoCH" if trend == 1 else "BOS"
+
                     events.append({
-                        "date": smc.loc[i, "date"],
-                        "price": close,
-                        "type": event,
-                        "direction": "Bearish"
+                        "Date": smc.loc[i, "date"],
+                        "Price": close,
+                        "Type": event,
+                        "Direction": "Bearish"
                     })
+
                     trend = -1
                     broken_low = last_low
 
             events_df = pd.DataFrame(events)
+
+            st.markdown("### Market Structure")
+
             if not events_df.empty:
                 st.success("Structure analysis completed.")
-                st.dataframe(events_df, use_container_width=True, hide_index=True)
+                st.dataframe(
+                    events_df,
+                    use_container_width=True,
+                    hide_index=True
+                )
             else:
                 st.info("এই ডেটায় এখনো কোনো Structure Break শনাক্ত হয়নি।")
+
+            # =====================================
+            # 3. FAIR VALUE GAP (FVG)
+            # =====================================
+
+            st.markdown("### Fair Value Gap (FVG)")
+
+            fvg_list = []
+
+            for i in range(1, len(smc) - 1):
+
+                # ---------------------------------
+                # BULLISH FVG
+                # ---------------------------------
+
+                if smc.loc[i+1, "low"] > smc.loc[i-1, "high"]:
+
+                    upper = smc.loc[i+1, "low"]
+                    lower = smc.loc[i-1, "high"]
+
+                    # Check candles AFTER FVG formation
+                    future = smc.iloc[i+2:]
+
+                    bullish_filled = (
+                        not future.empty
+                        and future["low"].min() <= lower
+                    )
+
+                    fvg_list.append({
+                        "Date": smc.loc[i+1, "date"],
+                        "Direction": "Bullish",
+                        "Upper": upper,
+                        "Lower": lower,
+                        "Gap Size": upper - lower,
+                        "Status": (
+                            "Filled" if bullish_filled else "Open"
+                        )
+                    })
+
+                # ---------------------------------
+                # BEARISH FVG
+                # ---------------------------------
+
+                if smc.loc[i+1, "high"] < smc.loc[i-1, "low"]:
+
+                    upper = smc.loc[i-1, "low"]
+                    lower = smc.loc[i+1, "high"]
+
+                    # Check candles AFTER FVG formation
+                    future = smc.iloc[i+2:]
+
+                    bearish_filled = (
+                        not future.empty
+                        and future["high"].max() >= upper
+                    )
+
+                    fvg_list.append({
+                        "Date": smc.loc[i+1, "date"],
+                        "Direction": "Bearish",
+                        "Upper": upper,
+                        "Lower": lower,
+                        "Gap Size": upper - lower,
+                        "Status": (
+                            "Filled" if bearish_filled else "Open"
+                        )
+                    })
+
+            fvg_df = pd.DataFrame(fvg_list)
+
+            if not fvg_df.empty:
+
+                st.success(
+                    f"মোট {len(fvg_df)}টি FVG শনাক্ত হয়েছে।"
+                )
+
+                col1, col2, col3 = st.columns(3)
+
+                bullish_count = (
+                    fvg_df["Direction"] == "Bullish"
+                ).sum()
+
+                bearish_count = (
+                    fvg_df["Direction"] == "Bearish"
+                ).sum()
+
+                open_count = (
+                    fvg_df["Status"] == "Open"
+                ).sum()
+
+                col1.metric("Bullish FVG", bullish_count)
+                col2.metric("Bearish FVG", bearish_count)
+                col3.metric("Open FVG", open_count)
+
+                st.dataframe(
+                    fvg_df.sort_values(
+                        "Date",
+                        ascending=False
+                    ),
+                    use_container_width=True,
+                    hide_index=True
+                )
+
+            else:
+                st.info("এই ডেটায় কোনো FVG শনাক্ত হয়নি।")
         else:
             st.warning("যাচাইয়ের পর কোনো বৈধ OHLC ডেটা পাওয়া যায়নি।")
     else:
         st.warning("Candlestick chart-এর জন্য প্রয়োজনীয় OHLC কলাম পাওয়া যায়নি।")
+
