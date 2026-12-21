@@ -698,15 +698,20 @@ if load_history:
 
             history_df = pd.DataFrame()
             _is_priority = history_symbol in _priority_selection
-            _archive_found = False
+            _archive_df = load_r2_history(history_symbol) if _storage["r2"] else pd.DataFrame()
 
-            # 1. Priority fast copy, then the R2 lifetime archive.
+            # R2 remains the archive source of truth; Supabase is the fast copy.
             if _is_priority and _storage["supabase"]:
                 history_df = load_supabase_history(history_symbol)
-            if history_df.empty and _storage["r2"]:
-                history_df = load_r2_history(history_symbol)
-                _archive_found = not history_df.empty
-            elif not history_df.empty:
+            if history_df.empty and not _archive_df.empty:
+                history_df = _archive_df.copy()
+
+            _archive_found = not _archive_df.empty
+
+            # If a priority cache exists but the R2 archive is empty, seed R2
+            # with the complete available history before incremental refresh.
+            if not history_df.empty and _storage["r2"] and _archive_df.empty:
+                save_r2_history(history_symbol, history_df)
                 _archive_found = True
 
             if _archive_found:
