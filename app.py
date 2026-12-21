@@ -3460,28 +3460,28 @@ def create_smc_chart(
                 line_dash = "solid" if not is_choch else "dash"
                 level = event.get("Break Level", event.get("Break Price"))
                 if pd.notna(level):
-                    # Draw only from the broken swing candle to the break candle.
+                    # A single horizontal segment: broken swing level -> breakout candle.
+                    # No rectangle, fill, or bordered label box.
                     line_start = event.get("Break Start Date")
                     if pd.isna(line_start) or line_start is None:
                         line_start = event["Date"]
                     line_end = event["Date"]
-                    fig.add_shape(
-                        type="line",
-                        x0=line_start, x1=line_end,
-                        y0=float(level), y1=float(level),
-                        line=dict(color=line_color, width=1.9, dash=line_dash),
-                        layer="above", row=1, col=1
-                    )
-                    midpoint = pd.to_datetime(line_start) + (
-                        pd.to_datetime(line_end) - pd.to_datetime(line_start)
-                    ) / 2
+                    if pd.to_datetime(line_end) > pd.to_datetime(line_start):
+                        fig.add_shape(
+                            type="line",
+                            x0=line_start, x1=line_end,
+                            y0=float(level), y1=float(level),
+                            line=dict(color=line_color, width=2.2, dash=line_dash),
+                            layer="above", row=1, col=1
+                        )
                     fig.add_annotation(
-                        x=midpoint, y=float(level),
+                        x=line_end, y=float(level),
                         text="CHoCH" if is_choch else "BOS",
-                        showarrow=False, xanchor="center", yanchor="bottom",
+                        showarrow=False, xanchor="left", yanchor="bottom",
+                        xshift=4,
                         font=dict(color=line_color, size=10),
-                        bgcolor="rgba(15,23,42,0.90)",
-                        bordercolor=line_color, borderwidth=1, borderpad=3,
+                        bgcolor="rgba(0,0,0,0)",
+                        borderwidth=0,
                         row=1, col=1
                     )
 
