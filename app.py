@@ -1274,6 +1274,8 @@ def detect_structure_breaks(
         bearish_break = False
 
         break_price = None
+        break_start_date = None
+        break_start_index = None
 
         if current_high is not None:
 
@@ -1296,6 +1298,8 @@ def detect_structure_breaks(
                 if bullish_break:
 
                     break_price = current_high["Price"]
+                    break_start_date = current_high["Date"]
+                    break_start_index = high_index
 
                     broken_highs.add(high_index)
 
@@ -1320,6 +1324,8 @@ def detect_structure_breaks(
                 if bearish_break:
 
                     break_price = current_low["Price"]
+                    break_start_date = current_low["Date"]
+                    break_start_index = low_index
 
                     broken_lows.add(low_index)
 
@@ -1404,6 +1410,10 @@ def detect_structure_breaks(
             "Structure": structure_type,
 
             "Break Level": break_price,
+
+            "Break Start Date": break_start_date,
+
+            "Break Start Index": break_start_index,
 
             "Break Price": (
                 candle["Close"]
@@ -3447,19 +3457,27 @@ def create_smc_chart(
                 line_dash = "solid" if not is_choch else "dash"
                 level = event.get("Break Level", event.get("Break Price"))
                 if pd.notna(level):
+                    # Draw only from the broken swing candle to the break candle.
+                    line_start = event.get("Break Start Date")
+                    if pd.isna(line_start) or line_start is None:
+                        line_start = event["Date"]
+                    line_end = event["Date"]
                     fig.add_shape(
                         type="line",
-                        x0=event["Date"], x1=end_date,
+                        x0=line_start, x1=line_end,
                         y0=float(level), y1=float(level),
-                        line=dict(color=line_color, width=1.7, dash=line_dash),
+                        line=dict(color=line_color, width=1.9, dash=line_dash),
                         layer="above", row=1, col=1
                     )
+                    midpoint = pd.to_datetime(line_start) + (
+                        pd.to_datetime(line_end) - pd.to_datetime(line_start)
+                    ) / 2
                     fig.add_annotation(
-                        x=event["Date"], y=float(level),
+                        x=midpoint, y=float(level),
                         text="CHoCH" if is_choch else "BOS",
-                        showarrow=False, xanchor="left", yanchor="bottom",
+                        showarrow=False, xanchor="center", yanchor="bottom",
                         font=dict(color=line_color, size=10),
-                        bgcolor="rgba(15,23,42,0.88)",
+                        bgcolor="rgba(15,23,42,0.90)",
                         bordercolor=line_color, borderwidth=1, borderpad=3,
                         row=1, col=1
                     )
