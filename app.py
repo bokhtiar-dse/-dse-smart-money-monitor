@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import requests
@@ -8,9 +7,9 @@ from datetime import timezone
 from plotly.subplots import make_subplots
 
 
-# ==========================================
-# DSE SMART MONEY MONITOR - VERSION 4.0
-# ==========================================
+# ============================================================
+# DSE SMART MONEY MONITOR - VERSION 5.0
+# ============================================================
 
 st.set_page_config(
     page_title="DSE Smart Money Monitor",
@@ -21,16 +20,15 @@ st.set_page_config(
 st.title("🇧🇩 DSE Smart Money Monitor")
 st.caption("Bangladesh Stock Market Analytics")
 
-
-# ==========================================
-# 1. DSE MARKET DATA
-# ==========================================
-
 st.info(
-    "Data Source: DSE market data through bdshare. "
-    "Data availability and publication delay depend on DSE."
+    "Market Data: DSE / bdshare | Historical Data: StockNow. "
+    "Data availability and publication delay depend on the source."
 )
 
+
+# ============================================================
+# 1. DSE MARKET DATA
+# ============================================================
 
 @st.cache_data(ttl=30)
 def load_market_data():
@@ -45,7 +43,7 @@ def load_market_data():
     data = get_current_trade_data()
 
     if data is None or data.empty:
-        raise ValueError("DSE থেকে কোনো শেয়ার ডেটা পাওয়া যায়নি।")
+        raise ValueError("DSE থেকে কোনো ডেটা পাওয়া যায়নি।")
 
     data_time = fetched_at(data)
 
@@ -58,22 +56,19 @@ if st.button("🔄 Refresh Market Data"):
     st.cache_data.clear()
     st.rerun()
 
-
 try:
 
     df, market_status, data_time = load_market_data()
 
-    st.success("DSE data successfully received")
-
     c1, c2, c3 = st.columns(3)
 
     c1.metric("Market Status", str(market_status))
-    c2.metric("Listed Instruments Received", len(df))
+    c2.metric("Listed Instruments", len(df))
     c3.metric("Data Source", "DSE / bdshare")
 
     if data_time:
         st.caption(
-            "Data fetched at (UTC): "
+            "Fetched at UTC: "
             + data_time.astimezone(timezone.utc).strftime(
                 "%Y-%m-%d %H:%M:%S"
             )
@@ -105,83 +100,39 @@ try:
         hide_index=True
     )
 
-    st.divider()
-
-    st.subheader("Individual Share Analysis")
-
-    if "symbol" in df.columns and not df.empty:
-
-        selected = st.selectbox(
-            "Select Trading Code",
-            sorted(df["symbol"].dropna().astype(str).unique())
-        )
-
-        selected_data = df[
-            df["symbol"].astype(str) == selected
-        ]
-
-        if not selected_data.empty:
-
-            share = selected_data.iloc[0]
-
-            col1, col2, col3 = st.columns(3)
-
-            if "ltp" in df.columns:
-                col1.metric("Last Trade Price", str(share["ltp"]))
-
-            if "high" in df.columns:
-                col2.metric("Day High", str(share["high"]))
-
-            if "low" in df.columns:
-                col3.metric("Day Low", str(share["low"]))
-
-            st.dataframe(
-                selected_data,
-                use_container_width=True,
-                hide_index=True
-            )
-
-except ImportError:
-
-    st.error(
-        "bdshare library পাওয়া যায়নি। "
-        "requirements.txt পরীক্ষা করো।"
-    )
-
 except Exception as e:
 
-    st.error("DSE Data Connection Failed")
-    st.write(str(e))
+    st.warning("DSE Market Data পাওয়া যায়নি।")
+    st.caption(str(e))
 
 
-# ==========================================
+# ============================================================
 # 2. STOCKNOW HISTORICAL DATA
-# ==========================================
+# ============================================================
 
-def fetch_stocknow_history(
-    symbol="SQURPHARMA",
-    batch_size=400,
-    max_batches=50
-):
+def fetch_stocknow_history(symbol="SQURPHARMA"):
 
-    base_url = (
-        f"https://stocknow.com.bd/api/v1/instruments/"
-        f"{symbol}/history"
+    url = (
+        f"https://stocknow.com.bd/api/v1/"
+        f"instruments/{symbol}/history"
     )
 
     headers = {
         "User-Agent": "Mozilla/5.0",
-        "Accept": "application/json",
+        "Accept": "application/json, text/plain, */*",
         "Referer": "https://stocknow.com.bd/"
     }
 
-    session = requests.Session()
-    all_frames = []
+    all_data = []
 
-    for batch in range(max_batches):
+    session = requests.Session()
+
+    batch_size = 400
+
+    for batch in range(50):
 
         response = session.get(
-            base_url,
+            url,
             params={
                 "data2": "true",
                 "resolution": "1D",
@@ -192,25 +143,46 @@ def fetch_stocknow_history(
         )
 
         response.raise_for_status()
+
         payload = response.json()
 
-        if not isinstance(payload, list) or len(payload) < 6:
+        if isinstance(payload, dict):
+
+            for key in (
+                "data",
+                "result",
+                "history",
+                "bars",
+                "candles"
+            ):
+                if key in payload:
+                    payload = payload[key]
+                    break
+
+        if not isinstance(payload, list):
+            raise ValueError("StockNow JSON format পরিবর্তিত হয়েছে।")
+
+        # Column format:
+        # Open, High, Low, Close, Volume, Time
+
+        if len(payload) != 6:
             raise ValueError(
-                "StockNow API-এর ডেটা কাঠামো প্রত্যাশিত নয়।"
+                "StockNow থেকে প্রত্যাশিত ৬টি data array পাওয়া যায়নি।"
             )
 
         columns = []
 
         for item in payload:
-            if isinstance(item, list):
-                columns.append(item)
 
-        if len(columns) != 6:
-            raise ValueError(
-                "StockNow থেকে ৬টি OHLCV array পাওয়া যায়নি।"
-            )
+            if not isinstance(item, list):
+                raise ValueError("Invalid StockNow data array.")
 
-        frame = pd.DataFrame({
+            columns.append(item)
+
+        if len(set(len(x) for x in columns)) != 1:
+            raise ValueError("StockNow data array length mismatch.")
+
+        page = pd.DataFrame({
             "open": columns[0],
             "high": columns[1],
             "low": columns[2],
@@ -219,86 +191,480 @@ def fetch_stocknow_history(
             "time": columns[5]
         })
 
-        for col in ["open", "high", "low", "close", "volume", "time"]:
-            frame[col] = pd.to_numeric(
-                frame[col],
+        if page.empty:
+            break
+
+        for col in [
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume",
+            "time"
+        ]:
+            page[col] = pd.to_numeric(
+                page[col],
                 errors="coerce"
             )
 
-        if frame["time"].dropna().empty:
-            raise ValueError("StockNow timestamp পাওয়া যায়নি।")
+        timestamp = page["time"].dropna()
 
-        unit = (
-            "ms"
-            if frame["time"].median() > 10**12
-            else "s"
-        )
+        if timestamp.empty:
+            raise ValueError("Valid timestamp পাওয়া যায়নি।")
 
-        frame["date"] = pd.to_datetime(
-            frame["time"],
+        unit = "ms" if timestamp.median() > 10**12 else "s"
+
+        page["date"] = pd.to_datetime(
+            page["time"],
             unit=unit,
             errors="coerce",
             utc=True
         ).dt.tz_convert(None)
 
         valid = (
-            frame["date"].notna()
-            & frame[["open", "high", "low", "close"]].notna().all(axis=1)
-            & (frame["high"] >= frame[["open", "close", "low"]].max(axis=1))
-            & (frame["low"] <= frame[["open", "close", "high"]].min(axis=1))
-            & (frame[["open", "high", "low", "close"]] > 0).all(axis=1)
+            page["date"].notna()
+            & page[["open", "high", "low", "close"]].notna().all(axis=1)
+            & (page[["open", "high", "low", "close"]] > 0).all(axis=1)
+            & (
+                page["high"]
+                >= page[["open", "close", "low"]].max(axis=1)
+            )
+            & (
+                page["low"]
+                <= page[["open", "close", "high"]].min(axis=1)
+            )
         )
 
-        frame = frame.loc[
+        page = page.loc[
             valid,
-            ["date", "open", "high", "low", "close", "volume"]
+            [
+                "date",
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume"
+            ]
         ]
 
-        if not frame.empty:
-            all_frames.append(frame)
+        if not page.empty:
+            all_data.append(page)
 
         if len(columns[0]) < batch_size:
             break
 
-    if not all_frames:
-        raise ValueError("যাচাইকৃত Historical OHLCV পাওয়া যায়নি।")
+    if not all_data:
+        raise ValueError("কোনো বৈধ Historical OHLCV পাওয়া যায়নি।")
 
-    result = pd.concat(all_frames, ignore_index=True)
+    result = pd.concat(
+        all_data,
+        ignore_index=True
+    )
 
     result = (
-        result.drop_duplicates(subset=["date"])
+        result
+        .drop_duplicates(subset=["date"])
         .sort_values("date")
         .reset_index(drop=True)
     )
 
+    result["volume"] = result["volume"].fillna(0)
+
     return result
 
 
-# ==========================================
-# 3. LOAD HISTORICAL DATA
-# ==========================================
+# ============================================================
+# 3. ATR
+# ============================================================
+
+def calculate_atr(data, period=14):
+
+    previous_close = data["close"].shift(1)
+
+    tr = pd.concat(
+        [
+            data["high"] - data["low"],
+            (data["high"] - previous_close).abs(),
+            (data["low"] - previous_close).abs()
+        ],
+        axis=1
+    ).max(axis=1)
+
+    return tr.rolling(
+        period,
+        min_periods=1
+    ).mean()
+
+
+# ============================================================
+# 4. SWING HIGH / LOW
+# ============================================================
+
+def detect_swings(data, left=3, right=3):
+
+    highs = []
+    lows = []
+
+    for i in range(left, len(data) - right):
+
+        high_window = data["high"].iloc[
+            i-left:i+right+1
+        ]
+
+        low_window = data["low"].iloc[
+            i-left:i+right+1
+        ]
+
+        if data.loc[i, "high"] == high_window.max():
+
+            highs.append({
+                "index": i,
+                "confirm_index": i + right,
+                "date": data.loc[i, "date"],
+                "price": float(data.loc[i, "high"])
+            })
+
+        if data.loc[i, "low"] == low_window.min():
+
+            lows.append({
+                "index": i,
+                "confirm_index": i + right,
+                "date": data.loc[i, "date"],
+                "price": float(data.loc[i, "low"])
+            })
+
+    return highs, lows
+
+
+# ============================================================
+# 5. BOS / CHoCH
+# ============================================================
+
+def detect_structure(data, swing_highs, swing_lows):
+
+    events = []
+
+    highs_by_confirm = {}
+    lows_by_confirm = {}
+
+    for p in swing_highs:
+        highs_by_confirm.setdefault(
+            p["confirm_index"], []
+        ).append(p)
+
+    for p in swing_lows:
+        lows_by_confirm.setdefault(
+            p["confirm_index"], []
+        ).append(p)
+
+    last_high = None
+    last_low = None
+
+    broken_high = None
+    broken_low = None
+
+    trend = 0
+
+    for i in range(len(data)):
+
+        for p in highs_by_confirm.get(i, []):
+            last_high = p
+
+        for p in lows_by_confirm.get(i, []):
+            last_low = p
+
+        close = float(data.loc[i, "close"])
+
+        if (
+            last_high is not None
+            and close > last_high["price"]
+            and broken_high != last_high["index"]
+        ):
+
+            event = "CHoCH" if trend == -1 else "BOS"
+
+            events.append({
+                "Date": data.loc[i, "date"],
+                "Type": event,
+                "Direction": "Bullish",
+                "Level": last_high["price"],
+                "Close": close
+            })
+
+            trend = 1
+            broken_high = last_high["index"]
+
+        elif (
+            last_low is not None
+            and close < last_low["price"]
+            and broken_low != last_low["index"]
+        ):
+
+            event = "CHoCH" if trend == 1 else "BOS"
+
+            events.append({
+                "Date": data.loc[i, "date"],
+                "Type": event,
+                "Direction": "Bearish",
+                "Level": last_low["price"],
+                "Close": close
+            })
+
+            trend = -1
+            broken_low = last_low["index"]
+
+    return events
+
+
+# ============================================================
+# 6. FAIR VALUE GAP
+# ============================================================
+
+def detect_fvg(data, atr, minimum_gap=0.10):
+
+    zones = []
+
+    for i in range(2, len(data)):
+
+        current_atr = float(atr.iloc[i])
+
+        if current_atr <= 0:
+            continue
+
+        # Bullish FVG
+
+        lower = float(data.loc[i-2, "high"])
+        upper = float(data.loc[i, "low"])
+
+        gap = upper - lower
+
+        if gap > 0 and gap >= current_atr * minimum_gap:
+
+            future = data.iloc[i+1:]
+
+            bullish_filled = (
+                not future.empty
+                and future["low"].min() <= lower
+            )
+
+            bullish_partial = (
+                not future.empty
+                and future["low"].min() < upper
+                and not bullish_filled
+            )
+
+            if bullish_filled:
+                status = "Filled"
+            elif bullish_partial:
+                status = "Partial"
+            else:
+                status = "Open"
+
+            zones.append({
+                "Date": data.loc[i, "date"],
+                "Direction": "Bullish",
+                "Lower": lower,
+                "Upper": upper,
+                "Status": status,
+                "Formation Index": i
+            })
+
+        # Bearish FVG
+
+        lower = float(data.loc[i, "high"])
+        upper = float(data.loc[i-2, "low"])
+
+        gap = upper - lower
+
+        if gap > 0 and gap >= current_atr * minimum_gap:
+
+            future = data.iloc[i+1:]
+
+            bearish_filled = (
+                not future.empty
+                and future["high"].max() >= upper
+            )
+
+            bearish_partial = (
+                not future.empty
+                and future["high"].max() > lower
+                and not bearish_filled
+            )
+
+            if bearish_filled:
+                status = "Filled"
+            elif bearish_partial:
+                status = "Partial"
+            else:
+                status = "Open"
+
+            zones.append({
+                "Date": data.loc[i, "date"],
+                "Direction": "Bearish",
+                "Lower": lower,
+                "Upper": upper,
+                "Status": status,
+                "Formation Index": i
+            })
+
+    return zones
+
+
+# ============================================================
+# 7. ORDER BLOCK
+# ============================================================
+
+def detect_order_blocks(data, events, lookback=12):
+
+    zones = []
+    used = set()
+
+    for event in events:
+
+        positions = data.index[
+            data["date"] == event["Date"]
+        ].tolist()
+
+        if not positions:
+            continue
+
+        break_index = positions[0]
+
+        direction = event["Direction"]
+
+        start = max(0, break_index - lookback)
+
+        candidate = None
+
+        for j in range(break_index - 1, start - 1, -1):
+
+            o = float(data.loc[j, "open"])
+            c = float(data.loc[j, "close"])
+
+            if direction == "Bullish" and c < o:
+                candidate = j
+                break
+
+            if direction == "Bearish" and c > o:
+                candidate = j
+                break
+
+        if candidate is None or candidate in used:
+            continue
+
+        used.add(candidate)
+
+        if direction == "Bullish":
+
+            lower = float(data.loc[candidate, "low"])
+            upper = float(data.loc[candidate, "open"])
+
+        else:
+
+            lower = float(data.loc[candidate, "open"])
+            upper = float(data.loc[candidate, "high"])
+
+        future = data.iloc[break_index + 1:]
+
+        if direction == "Bullish":
+            invalid = (
+                not future.empty
+                and future["close"].min() < lower
+            )
+        else:
+            invalid = (
+                not future.empty
+                and future["close"].max() > upper
+            )
+
+        zones.append({
+            "Date": data.loc[candidate, "date"],
+            "Direction": direction,
+            "Lower": lower,
+            "Upper": upper,
+            "Status": "Invalidated" if invalid else "Active"
+        })
+
+    return zones
+
+
+# ============================================================
+# 8. SUPPLY / DEMAND ZONES
+# ============================================================
+
+def detect_supply_demand(data, swing_highs, swing_lows, atr):
+
+    zones = []
+
+    for p in swing_highs:
+
+        i = p["index"]
+
+        candle_range = (
+            float(data.loc[i, "high"])
+            - float(data.loc[i, "low"])
+        )
+
+        if candle_range > float(atr.iloc[i]) * 2.5:
+            continue
+
+        zones.append({
+            "Date": data.loc[i, "date"],
+            "Direction": "Supply",
+            "Lower": float(data.loc[i, "low"]),
+            "Upper": float(data.loc[i, "high"]),
+            "Status": "Candidate"
+        })
+
+    for p in swing_lows:
+
+        i = p["index"]
+
+        candle_range = (
+            float(data.loc[i, "high"])
+            - float(data.loc[i, "low"])
+        )
+
+        if candle_range > float(atr.iloc[i]) * 2.5:
+            continue
+
+        zones.append({
+            "Date": data.loc[i, "date"],
+            "Direction": "Demand",
+            "Lower": float(data.loc[i, "low"]),
+            "Upper": float(data.loc[i, "high"]),
+            "Status": "Candidate"
+        })
+
+    return zones
+
+
+# ============================================================
+# 9. CHART INPUT
+# ============================================================
 
 st.divider()
 
-st.header("📊 Historical OHLCV")
+st.header("📊 Historical Chart & Smart Money Analysis")
 
 symbol = st.text_input(
     "Trading Code",
     value="SQURPHARMA"
 ).strip().upper()
 
-if "history_data" not in st.session_state:
-    st.session_state["history_data"] = None
+if "history_v5" not in st.session_state:
+    st.session_state["history_v5"] = None
 
-if st.button("Load Historical Data", type="primary"):
+if st.button("📥 Load Historical Data", type="primary"):
 
     try:
 
-        with st.spinner("Historical Data লোড হচ্ছে..."):
+        with st.spinner("Historical OHLCV লোড হচ্ছে..."):
 
             history = fetch_stocknow_history(symbol)
 
-        st.session_state["history_data"] = history
+        st.session_state["history_v5"] = history
+        st.session_state["history_symbol_v5"] = symbol
 
         st.success(
             f"{len(history):,}টি Daily Candle পাওয়া গেছে।"
@@ -306,332 +672,561 @@ if st.button("Load Historical Data", type="primary"):
 
     except Exception as e:
 
-        st.error("Historical Data Load Failed")
-        st.write(str(e))
+        st.error("Historical Data লোড করা যায়নি।")
+        st.code(str(e))
 
 
-history = st.session_state["history_data"]
-
-
-# ==========================================
-# 4. CANDLESTICK + SMC
-# ==========================================
+history = st.session_state.get("history_v5")
 
 if history is not None and not history.empty:
 
     chart_data = history.copy()
 
-    chart_data["date"] = pd.to_datetime(chart_data["date"])
+    chart_data = chart_data.sort_values(
+        "date"
+    ).reset_index(drop=True)
 
-    chart_data = (
-        chart_data.dropna(
-            subset=["date", "open", "high", "low", "close"]
-        )
-        .sort_values("date")
-        .reset_index(drop=True)
+    if len(chart_data) < 30:
+        st.warning("আরও বেশি Historical Candle থাকলে SMC Analysis উন্নত হবে।")
+
+    atr = calculate_atr(chart_data)
+
+    swing_highs, swing_lows = detect_swings(
+        chart_data,
+        left=3,
+        right=3
     )
 
-    if len(chart_data) < 3:
+    structure_events = detect_structure(
+        chart_data,
+        swing_highs,
+        swing_lows
+    )
 
-        st.warning("SMC বিশ্লেষণের জন্য পর্যাপ্ত Candle নেই।")
+    fvg_zones = detect_fvg(
+        chart_data,
+        atr
+    )
 
-    else:
+    order_blocks = detect_order_blocks(
+        chart_data,
+        structure_events
+    )
 
-        st.divider()
-        st.subheader("🕯️ Candlestick Chart")
+    sd_zones = detect_supply_demand(
+        chart_data,
+        swing_highs,
+        swing_lows,
+        atr
+    )
 
-        # =====================================
-        # FVG DETECTION
-        # =====================================
 
-        fvg_list = []
+    # ========================================================
+    # 10. CHART FILTERS
+    # ========================================================
 
-        for i in range(1, len(chart_data) - 1):
+    st.subheader("Chart Layers")
 
-            # Bullish FVG
-            if (
-                chart_data.loc[i + 1, "low"]
-                > chart_data.loc[i - 1, "high"]
-            ):
+    col1, col2, col3, col4 = st.columns(4)
 
-                upper = chart_data.loc[i + 1, "low"]
-                lower = chart_data.loc[i - 1, "high"]
+    show_bull_fvg = col1.checkbox(
+        "Bullish FVG",
+        value=True
+    )
 
-                future = chart_data.iloc[i + 2:]
+    show_bear_fvg = col2.checkbox(
+        "Bearish FVG",
+        value=True
+    )
 
-                bullish_filled = (
-                    not future.empty
-                    and future["low"].min() <= lower
-                )
+    show_ob = col3.checkbox(
+        "Order Blocks",
+        value=True
+    )
 
-                fvg_list.append({
-                    "Date": chart_data.loc[i + 1, "date"],
-                    "Direction": "Bullish",
-                    "Upper": upper,
-                    "Lower": lower,
-                    "Gap Size": upper - lower,
-                    "Status": (
-                        "Filled" if bullish_filled else "Open"
-                    )
-                })
+    show_sd = col4.checkbox(
+        "Supply / Demand",
+        value=True
+    )
 
-            # Bearish FVG
-            if (
-                chart_data.loc[i + 1, "high"]
-                < chart_data.loc[i - 1, "low"]
-            ):
+    col5, col6, col7 = st.columns(3)
 
-                upper = chart_data.loc[i - 1, "low"]
-                lower = chart_data.loc[i + 1, "high"]
+    show_partial = col5.checkbox(
+        "Partial FVG",
+        value=True
+    )
 
-                future = chart_data.iloc[i + 2:]
+    show_filled = col6.checkbox(
+        "Filled FVG",
+        value=False
+    )
 
-                bearish_filled = (
-                    not future.empty
-                    and future["high"].max() >= upper
-                )
+    show_structure = col7.checkbox(
+        "BOS / CHoCH",
+        value=True
+    )
 
-                fvg_list.append({
-                    "Date": chart_data.loc[i + 1, "date"],
-                    "Direction": "Bearish",
-                    "Upper": upper,
-                    "Lower": lower,
-                    "Gap Size": upper - lower,
-                    "Status": (
-                        "Filled" if bearish_filled else "Open"
-                    )
-                })
+    max_zones = st.slider(
+        "প্রতি Layer-এ সর্বোচ্চ Zone",
+        min_value=1,
+        max_value=10,
+        value=4
+    )
 
-        fvg_df = pd.DataFrame(fvg_list)
 
-        # =====================================
-        # FVG DISPLAY FILTER
-        # =====================================
+    # ========================================================
+    # 11. PREPARE CHART
+    # ========================================================
 
-        st.markdown("### FVG Chart Filters")
+    plot_data = chart_data.tail(1500).copy()
 
-        fc1, fc2, fc3 = st.columns(3)
+    first_date = plot_data["date"].min()
+    last_date = plot_data["date"].max()
 
-        show_bullish = fc1.checkbox(
-            "Bullish FVG",
-            value=True
+    fig = make_subplots(
+        rows=2,
+        cols=1,
+        shared_xaxes=True,
+        vertical_spacing=0.035,
+        row_heights=[0.78, 0.22]
+    )
+
+    volume_colors = [
+        "#26A69A" if c >= o else "#EF5350"
+        for o, c in zip(
+            plot_data["open"],
+            plot_data["close"]
         )
+    ]
 
-        show_bearish = fc2.checkbox(
-            "Bearish FVG",
-            value=True
-        )
+    # Candlestick
 
-        show_filled = fc3.checkbox(
-            "Show Filled FVG",
-            value=False
-        )
+    fig.add_trace(
+        go.Candlestick(
+            x=plot_data["date"],
+            open=plot_data["open"],
+            high=plot_data["high"],
+            low=plot_data["low"],
+            close=plot_data["close"],
+            name=symbol,
+            increasing_line_color="#26A69A",
+            increasing_fillcolor="#26A69A",
+            decreasing_line_color="#EF5350",
+            decreasing_fillcolor="#EF5350"
+        ),
+        row=1,
+        col=1
+    )
 
-        if not fvg_df.empty:
+    # Volume
 
-            visible_fvg = fvg_df.copy()
+    fig.add_trace(
+        go.Bar(
+            x=plot_data["date"],
+            y=plot_data["volume"],
+            marker_color=volume_colors,
+            name="Volume"
+        ),
+        row=2,
+        col=1
+    )
 
-            if not show_bullish:
-                visible_fvg = visible_fvg[
-                    visible_fvg["Direction"] != "Bullish"
-                ]
 
-            if not show_bearish:
-                visible_fvg = visible_fvg[
-                    visible_fvg["Direction"] != "Bearish"
-                ]
+    # ========================================================
+    # 12. SUPPLY / DEMAND ZONES
+    # ========================================================
 
-            if not show_filled:
-                visible_fvg = visible_fvg[
-                    visible_fvg["Status"] == "Open"
-                ]
+    if show_sd:
 
-            visible_fvg = (
-                visible_fvg.sort_values("Date")
-                .tail(20)
-            )
+        visible_sd = sorted(
+            sd_zones,
+            key=lambda x: x["Date"]
+        )[-max_zones * 2:]
 
-        else:
-            visible_fvg = pd.DataFrame()
+        for zone in visible_sd:
 
-        # =====================================
-        # CREATE CHART
-        # =====================================
+            if zone["Date"] < first_date:
+                continue
 
-        volume_colors = [
-            "#089981" if c >= o else "#F23645"
-            for o, c in zip(
-                chart_data["open"],
-                chart_data["close"]
-            )
-        ]
+            if zone["Direction"] == "Supply":
 
-        fig = make_subplots(
-            rows=2,
-            cols=1,
-            shared_xaxes=True,
-            vertical_spacing=0.035,
-            row_heights=[0.78, 0.22]
-        )
-
-        fig.add_trace(
-            go.Candlestick(
-                x=chart_data["date"],
-                open=chart_data["open"],
-                high=chart_data["high"],
-                low=chart_data["low"],
-                close=chart_data["close"],
-                name=symbol,
-                increasing_line_color="#089981",
-                decreasing_line_color="#F23645"
-            ),
-            row=1,
-            col=1
-        )
-
-        fig.add_trace(
-            go.Bar(
-                x=chart_data["date"],
-                y=chart_data["volume"],
-                marker_color=volume_colors,
-                name="Volume"
-            ),
-            row=2,
-            col=1
-        )
-
-        # =====================================
-        # DRAW FVG RECTANGLES
-        # =====================================
-
-        for _, zone in visible_fvg.iterrows():
-
-            is_bullish = zone["Direction"] == "Bullish"
-            is_filled = zone["Status"] == "Filled"
-
-            if is_bullish:
-
-                fill_color = (
-                    "rgba(8,153,129,0.10)"
-                    if not is_filled
-                    else "rgba(8,153,129,0.035)"
-                )
-
-                line_color = "#089981"
+                color = "#EF5350"
+                fill = "rgba(239,83,80,0.10)"
 
             else:
 
-                fill_color = (
-                    "rgba(242,54,69,0.10)"
-                    if not is_filled
-                    else "rgba(242,54,69,0.035)"
-                )
-
-                line_color = "#F23645"
+                color = "#42A5F5"
+                fill = "rgba(66,165,245,0.12)"
 
             fig.add_shape(
                 type="rect",
                 x0=zone["Date"],
-                x1=chart_data["date"].max(),
+                x1=last_date,
                 y0=zone["Lower"],
                 y1=zone["Upper"],
-                xref="x",
-                yref="y",
-                fillcolor=fill_color,
+                fillcolor=fill,
                 line=dict(
-                    color=line_color,
+                    color=color,
                     width=1
                 ),
-                layer="below"
+                layer="below",
+                row=1,
+                col=1
             )
 
-        fig.update_layout(
-            title=f"{symbol} — Daily Candlestick + FVG",
-            template="plotly_dark",
-            paper_bgcolor="#131722",
-            plot_bgcolor="#131722",
-            height=820,
-            hovermode="x unified",
-            dragmode="pan",
-            margin=dict(l=20, r=85, t=70, b=45),
-            showlegend=False,
-            uirevision=f"{symbol}-daily-chart"
-        )
 
-        fig.update_xaxes(
-            type="date",
-            rangeslider_visible=False,
-            showgrid=True,
-            gridcolor="#303642",
-            fixedrange=False
-        )
+    # ========================================================
+    # 13. ORDER BLOCK ZONES
+    # ========================================================
 
-        fig.update_yaxes(
-            title="Price (BDT)",
-            side="right",
-            showgrid=True,
-            gridcolor="#303642",
-            fixedrange=False,
+    if show_ob:
+
+        active_obs = [
+            z for z in order_blocks
+            if z["Status"] == "Active"
+        ][-max_zones:]
+
+        for zone in active_obs:
+
+            if zone["Date"] < first_date:
+                continue
+
+            if zone["Direction"] == "Bullish":
+
+                color = "#00C853"
+                fill = "rgba(0,200,83,0.16)"
+
+            else:
+
+                color = "#FF1744"
+                fill = "rgba(255,23,68,0.16)"
+
+            fig.add_shape(
+                type="rect",
+                x0=zone["Date"],
+                x1=last_date,
+                y0=zone["Lower"],
+                y1=zone["Upper"],
+                fillcolor=fill,
+                line=dict(
+                    color=color,
+                    width=1.5
+                ),
+                layer="below",
+                row=1,
+                col=1
+            )
+
+
+    # ========================================================
+    # 14. FAIR VALUE GAP ZONES
+    # ========================================================
+
+    visible_fvg = []
+
+    for zone in fvg_zones:
+
+        if zone["Direction"] == "Bullish" and not show_bull_fvg:
+            continue
+
+        if zone["Direction"] == "Bearish" and not show_bear_fvg:
+            continue
+
+        if zone["Status"] == "Partial" and not show_partial:
+            continue
+
+        if zone["Status"] == "Filled" and not show_filled:
+            continue
+
+        visible_fvg.append(zone)
+
+    open_fvg = [
+        z for z in visible_fvg
+        if z["Status"] == "Open"
+    ][-max_zones * 2:]
+
+    partial_fvg = [
+        z for z in visible_fvg
+        if z["Status"] == "Partial"
+    ][-max_zones:]
+
+    filled_fvg = [
+        z for z in visible_fvg
+        if z["Status"] == "Filled"
+    ][-max_zones:]
+
+    visible_fvg = open_fvg + partial_fvg + filled_fvg
+
+    for zone in visible_fvg:
+
+        if zone["Date"] < first_date:
+            continue
+
+        bullish = zone["Direction"] == "Bullish"
+
+        if bullish:
+
+            color = "#00E5A8"
+
+            fill = (
+                "rgba(0,229,168,0.16)"
+                if zone["Status"] == "Open"
+                else "rgba(0,229,168,0.07)"
+            )
+
+        else:
+
+            color = "#FF4560"
+
+            fill = (
+                "rgba(255,69,96,0.16)"
+                if zone["Status"] == "Open"
+                else "rgba(255,69,96,0.07)"
+            )
+
+        x_end = last_date
+
+        if zone["Status"] == "Filled":
+
+            formation_index = zone["Formation Index"]
+
+            future = chart_data.iloc[
+                formation_index + 1:
+            ]
+
+            if bullish:
+
+                filled_rows = future[
+                    future["low"] <= zone["Lower"]
+                ]
+
+            else:
+
+                filled_rows = future[
+                    future["high"] >= zone["Upper"]
+                ]
+
+            if not filled_rows.empty:
+                x_end = filled_rows.iloc[0]["date"]
+
+        fig.add_shape(
+            type="rect",
+            x0=zone["Date"],
+            x1=x_end,
+            y0=zone["Lower"],
+            y1=zone["Upper"],
+            fillcolor=fill,
+            line=dict(
+                color=color,
+                width=1.3
+            ),
+            layer="below",
             row=1,
             col=1
         )
 
-        fig.update_yaxes(
-            title="Volume",
-            side="right",
-            showgrid=True,
-            gridcolor="#303642",
-            fixedrange=False,
-            row=2,
-            col=1
-        )
 
-        st.plotly_chart(
-            fig,
-            use_container_width=True,
-            config={
-                "displayModeBar": True,
-                "scrollZoom": True,
-                "displaylogo": False,
-                "responsive": True,
-                "modeBarButtonsToAdd": [
-                    "zoom2d",
-                    "pan2d",
-                    "resetScale2d"
-                ]
-            },
-            key=f"{symbol}_chart"
-        )
+    # ========================================================
+    # 15. BOS / CHoCH LABELS
+    # ========================================================
 
-        st.caption(
-            "Green Zone = Bullish FVG | Red Zone = Bearish FVG | "
-            "Light Zone = Filled FVG"
-        )
+    if show_structure:
 
-        # =====================================
-        # FVG TABLE
-        # =====================================
+        for event in structure_events[-60:]:
 
-        st.divider()
-        st.subheader("📦 Fair Value Gap Analysis")
+            if event["Date"] < first_date:
+                continue
 
-        if not fvg_df.empty:
+            bullish = event["Direction"] == "Bullish"
 
-            c1, c2, c3 = st.columns(3)
+            color = "#00E5A8" if bullish else "#FF4560"
 
-            c1.metric(
-                "Total FVG",
-                len(fvg_df)
+            marker = (
+                "triangle-up"
+                if bullish
+                else "triangle-down"
             )
 
-            c2.metric(
-                "Bullish FVG",
-                int((fvg_df["Direction"] == "Bullish").sum())
+            fig.add_trace(
+                go.Scatter(
+                    x=[event["Date"]],
+                    y=[event["Close"]],
+                    mode="markers+text",
+                    marker=dict(
+                        symbol=marker,
+                        size=8,
+                        color=color
+                    ),
+                    text=[event["Type"]],
+                    textposition=(
+                        "top center"
+                        if bullish
+                        else "bottom center"
+                    ),
+                    textfont=dict(
+                        size=9,
+                        color=color
+                    ),
+                    showlegend=False,
+                    hovertemplate=(
+                        "%{x|%Y-%m-%d}"
+                        "<br>Price: %{y:.2f}"
+                        "<extra></extra>"
+                    )
+                ),
+                row=1,
+                col=1
             )
 
-            c3.metric(
-                "Bearish FVG",
-                int((fvg_df["Direction"] == "Bearish").sum())
+
+    # ========================================================
+    # 16. CHART DESIGN
+    # ========================================================
+
+    fig.update_layout(
+        title=dict(
+            text=f"<b>{symbol}</b> · Daily Candlestick / SMC",
+            x=0.02,
+            font=dict(
+                size=19,
+                color="#E8EDF5"
+            )
+        ),
+        template="plotly_dark",
+        paper_bgcolor="#131722",
+        plot_bgcolor="#131722",
+        font=dict(
+            family="Arial",
+            size=12,
+            color="#DCE3ED"
+        ),
+        height=800,
+        hovermode="x unified",
+        dragmode="pan",
+        margin=dict(
+            l=20,
+            r=80,
+            t=65,
+            b=35
+        ),
+        showlegend=False,
+        uirevision=f"{symbol}-v5"
+    )
+
+    axis_style = dict(
+        showgrid=True,
+        gridcolor="#29313D",
+        zeroline=False,
+        showline=True,
+        linecolor="#465160",
+        fixedrange=False,
+        tickfont=dict(
+            size=11,
+            color="#C5CEDA"
+        )
+    )
+
+    fig.update_xaxes(
+        **axis_style,
+        type="date",
+        rangeslider_visible=False,
+        row=1,
+        col=1
+    )
+
+    fig.update_xaxes(
+        **axis_style,
+        type="date",
+        rangeslider_visible=False,
+        row=2,
+        col=1
+    )
+
+    fig.update_yaxes(
+        **axis_style,
+        title_text="Price (BDT)",
+        side="right",
+        row=1,
+        col=1
+    )
+
+    fig.update_yaxes(
+        **axis_style,
+        title_text="Volume",
+        side="right",
+        row=2,
+        col=1
+    )
+
+    st.plotly_chart(
+        fig,
+        use_container_width=True,
+        config={
+            "displayModeBar": True,
+            "scrollZoom": True,
+            "displaylogo": False,
+            "responsive": True,
+            "doubleClick": "reset+autosize",
+            "modeBarButtonsToAdd": [
+                "zoom2d",
+                "pan2d",
+                "resetScale2d"
+            ]
+        },
+        key=f"{symbol}_v5_chart"
+    )
+
+    st.caption(
+        "Green = Bullish FVG / Bullish OB | "
+        "Red = Bearish FVG / Bearish OB | "
+        "Blue = Demand | Red/Pink = Supply"
+    )
+
+
+    # ========================================================
+    # 17. SMC DASHBOARD
+    # ========================================================
+
+    st.divider()
+
+    st.subheader("📌 Smart Money Dashboard")
+
+    open_count = sum(
+        1 for z in fvg_zones
+        if z["Status"] == "Open"
+    )
+
+    partial_count = sum(
+        1 for z in fvg_zones
+        if z["Status"] == "Partial"
+    )
+
+    filled_count = sum(
+        1 for z in fvg_zones
+        if z["Status"] == "Filled"
+    )
+
+    d1, d2, d3, d4 = st.columns(4)
+
+    d1.metric("Open FVG", open_count)
+    d2.metric("Partial FVG", partial_count)
+    d3.metric("Filled FVG", filled_count)
+    d4.metric("BOS / CHoCH", len(structure_events))
+
+
+    # ========================================================
+    # 18. DETAIL TABLES
+    # ========================================================
+
+    with st.expander("📦 FVG Details"):
+
+        if fvg_zones:
+
+            fvg_df = pd.DataFrame(fvg_zones)
+
+            fvg_df = fvg_df.drop(
+                columns=["Formation Index"],
+                errors="ignore"
             )
 
             st.dataframe(
@@ -645,122 +1240,126 @@ if history is not None and not history.empty:
 
         else:
 
-            st.info("কোনো FVG শনাক্ত হয়নি।")
+            st.info("FVG পাওয়া যায়নি।")
 
-        # =====================================
-        # BOS / CHoCH
-        # =====================================
 
-        st.divider()
-        st.subheader("📈 Market Structure Analysis")
+    with st.expander("🧱 Order Block Details"):
 
-        smc = chart_data.copy()
-
-        swing_high = [False] * len(smc)
-        swing_low = [False] * len(smc)
-
-        for i in range(2, len(smc) - 2):
-
-            if (
-                smc["high"].iloc[i]
-                == smc["high"].iloc[i-2:i+3].max()
-            ):
-                swing_high[i] = True
-
-            if (
-                smc["low"].iloc[i]
-                == smc["low"].iloc[i-2:i+3].min()
-            ):
-                swing_low[i] = True
-
-        smc["swing_high"] = swing_high
-        smc["swing_low"] = swing_low
-
-        last_high = None
-        last_low = None
-        broken_high = None
-        broken_low = None
-        trend = 0
-
-        events = []
-
-        for i in range(len(smc)):
-
-            if smc.loc[i, "swing_high"]:
-                last_high = smc.loc[i, "high"]
-
-            if smc.loc[i, "swing_low"]:
-                last_low = smc.loc[i, "low"]
-
-            close = smc.loc[i, "close"]
-
-            if (
-                last_high is not None
-                and close > last_high
-                and broken_high != last_high
-            ):
-
-                event = (
-                    "CHoCH" if trend == -1 else "BOS"
-                )
-
-                events.append({
-                    "Date": smc.loc[i, "date"],
-                    "Price": close,
-                    "Type": event,
-                    "Direction": "Bullish"
-                })
-
-                trend = 1
-                broken_high = last_high
-
-            elif (
-                last_low is not None
-                and close < last_low
-                and broken_low != last_low
-            ):
-
-                event = (
-                    "CHoCH" if trend == 1 else "BOS"
-                )
-
-                events.append({
-                    "Date": smc.loc[i, "date"],
-                    "Price": close,
-                    "Type": event,
-                    "Direction": "Bearish"
-                })
-
-                trend = -1
-                broken_low = last_low
-
-        events_df = pd.DataFrame(events)
-
-        if not events_df.empty:
-
-            st.success("Structure analysis completed.")
+        if order_blocks:
 
             st.dataframe(
-                events_df,
+                pd.DataFrame(order_blocks).sort_values(
+                    "Date",
+                    ascending=False
+                ),
                 use_container_width=True,
                 hide_index=True
             )
 
         else:
 
-            st.info(
-                "এই ডেটায় কোনো Structure Break শনাক্ত হয়নি।"
+            st.info("Order Block পাওয়া যায়নি।")
+
+
+    with st.expander("🟦 Supply / Demand Details"):
+
+        if sd_zones:
+
+            st.dataframe(
+                pd.DataFrame(sd_zones).sort_values(
+                    "Date",
+                    ascending=False
+                ),
+                use_container_width=True,
+                hide_index=True
             )
+
+        else:
+
+            st.info("Supply / Demand Zone পাওয়া যায়নি।")
+
+
+    with st.expander("📈 BOS / CHoCH Details"):
+
+        if structure_events:
+
+            st.dataframe(
+                pd.DataFrame(structure_events).sort_values(
+                    "Date",
+                    ascending=False
+                ),
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+
+            st.info("কোনো Structure Break পাওয়া যায়নি।")
+
+
+    with st.expander("🔺 Swing High / Swing Low"):
+
+        swing_rows = []
+
+        for p in swing_highs:
+
+            swing_rows.append({
+                "Date": p["date"],
+                "Type": "Swing High",
+                "Price": p["price"],
+                "Confirmation Date": chart_data.loc[
+                    p["confirm_index"],
+                    "date"
+                ]
+            })
+
+        for p in swing_lows:
+
+            swing_rows.append({
+                "Date": p["date"],
+                "Type": "Swing Low",
+                "Price": p["price"],
+                "Confirmation Date": chart_data.loc[
+                    p["confirm_index"],
+                    "date"
+                ]
+            })
+
+        if swing_rows:
+
+            st.dataframe(
+                pd.DataFrame(swing_rows).sort_values(
+                    "Date",
+                    ascending=False
+                ),
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+
+            st.info("Swing point পাওয়া যায়নি।")
+
+
+    st.warning(
+        "এটি Daily OHLCV-ভিত্তিক প্রাথমিক rule-based SMC Engine। "
+        "এটি institutional order flow নিশ্চিত করে না এবং "
+        "কোনো নিশ্চিত buy/sell signal নয়।"
+    )
 
 else:
 
     st.info(
-        "Historical Data লোড করলে Candlestick Chart ও SMC Analysis দেখা যাবে।"
+        "প্রথমে Trading Code লিখে Load Historical Data চাপো।"
     )
 
+
+# ============================================================
+# FOOTER
+# ============================================================
 
 st.divider()
 
 st.caption(
-    "DSE Smart Money Monitor | Version 4.0 | Development Build"
+    "DSE Smart Money Monitor | Version 5.0 | Development Build"
 )
