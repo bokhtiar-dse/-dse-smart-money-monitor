@@ -541,7 +541,7 @@ if history is not None and not history.empty:
                     row=2, col=1
                 )
 
-            fig.update_layout(
+                        fig.update_layout(
                 title=dict(
                     text="<b>SQURPHARMA · DSE</b> — Daily Candles",
                     x=0.02,
@@ -576,7 +576,6 @@ if history is not None and not history.empty:
                 spikethickness=1
             )
 
-            # Keep the visible date axis limited to dates actually returned by the data source.
             actual_date_range = [
                 view_data["date"].min(),
                 view_data["date"].max()
@@ -588,7 +587,8 @@ if history is not None and not history.empty:
                 dict(dtickrange=[32 * 24 * 60 * 60 * 1000, 370 * 24 * 60 * 60 * 1000], value="%b\n%Y"),
                 dict(dtickrange=[370 * 24 * 60 * 60 * 1000, None], value="%Y"),
             ]
-                        fig.update_xaxes(
+
+            fig.update_xaxes(
                 **common_axis,
                 type="date",
                 rangeslider_visible=False,
