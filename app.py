@@ -15,7 +15,7 @@ import uuid
 
 # ============================================================
 # DSE SMART MONEY MONITOR
-# VERSION 6.1
+# VERSION 6.2
 # PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
 # ============================================================
 
@@ -26,7 +26,7 @@ st.set_page_config(
 )
 
 st.title("🇧🇩 DSE Smart Money Monitor")
-st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.1")
+st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.2")
 
 st.info(
     "Data Source: DSE market data and StockNow historical OHLCV. "
@@ -53,6 +53,12 @@ REQUEST_TIMEOUT = 25
 
 if "historical_data" not in st.session_state:
     st.session_state.historical_data = pd.DataFrame()
+
+if "raw_historical_data" not in st.session_state:
+    st.session_state.raw_historical_data = pd.DataFrame()
+
+if "invalid_ohlc_data" not in st.session_state:
+    st.session_state.invalid_ohlc_data = pd.DataFrame()
 
 if "selected_symbol" not in st.session_state:
     st.session_state.selected_symbol = DEFAULT_SYMBOL
@@ -551,9 +557,46 @@ def fetch_stocknow_history(
 # OHLCV DATA VALIDATION
 # ============================================================
 
+def separate_invalid_ohlc_candles(df):
+    """Keep source values unchanged and quarantine structurally invalid candles."""
+    if df is None or df.empty:
+        return pd.DataFrame(), pd.DataFrame(), "No historical data available."
+
+    required = ["Date", "Open", "High", "Low", "Close", "Volume"]
+    missing = [column for column in required if column not in df.columns]
+    if missing:
+        return pd.DataFrame(), pd.DataFrame(), f"Missing required columns: {missing}"
+
+    data = df.copy()
+    for column in ["Open", "High", "Low", "Close", "Volume"]:
+        data[column] = pd.to_numeric(data[column], errors="coerce")
+
+    if data[required].isna().any().any():
+        bad = data[data[required].isna().any(axis=1)].head(5)
+        return pd.DataFrame(), pd.DataFrame(), (
+            "Missing/non-numeric OHLCV values found:\\n" + bad[required].to_string(index=False)
+        )
+    if data["Date"].duplicated().any():
+        return pd.DataFrame(), pd.DataFrame(), "Duplicate timestamps found."
+    if not data["Date"].is_monotonic_increasing:
+        return pd.DataFrame(), pd.DataFrame(), "Dates are not sorted."
+    if (data["Volume"] < 0).any():
+        return pd.DataFrame(), pd.DataFrame(), "Negative volume found."
+
+    invalid_mask = (
+        (data["High"] < data[["Open", "Low", "Close"]].max(axis=1))
+        | (data["Low"] > data[["Open", "High", "Close"]].min(axis=1))
+        | (data["High"] < data["Low"])
+        | (data[["Open", "High", "Low", "Close"]] <= 0).any(axis=1)
+    )
+    invalid = data.loc[invalid_mask].copy().reset_index(drop=True)
+    valid = data.loc[~invalid_mask].copy().reset_index(drop=True)
+    return valid, invalid, None
+
+
 def validate_ohlcv_data(df):
     if df is None or df.empty:
-        return False, "No historical data available."
+        return False, "No valid historical OHLCV candles available."
 
     required = ["Date", "Open", "High", "Low", "Close", "Volume"]
     missing = [column for column in required if column not in df.columns]
@@ -563,39 +606,17 @@ def validate_ohlcv_data(df):
     data = df.copy()
     for column in ["Open", "High", "Low", "Close", "Volume"]:
         data[column] = pd.to_numeric(data[column], errors="coerce")
-
     if data[required].isna().any().any():
-        bad = data[data[required].isna().any(axis=1)].head(5)
-        return False, (
-            "Missing/non-numeric OHLCV values found. First affected rows:\n"
-            + bad[required].to_string(index=False)
-        )
-
+        return False, "Missing/non-numeric OHLCV values found."
     if data["Date"].duplicated().any():
         return False, "Duplicate timestamps found."
     if not data["Date"].is_monotonic_increasing:
         return False, "Dates are not sorted."
-
-    invalid = (
-        (data["High"] < data[["Open", "Low", "Close"]].max(axis=1))
-        | (data["Low"] > data[["Open", "High", "Close"]].min(axis=1))
-        | (data["High"] < data["Low"])
-        | (data[["Open", "High", "Low", "Close"]] <= 0).any(axis=1)
-    )
-    if invalid.any():
-        bad = data.loc[invalid, ["Date", "Open", "High", "Low", "Close"]].head(10)
-        return False, (
-            "Invalid OHLC candles detected. Data was NOT auto-corrected. "
-            "First affected rows:\n" + bad.to_string(index=False)
-        )
-
     if (data["Volume"] < 0).any():
         return False, "Negative volume found."
-
     return True, "OHLCV validation successful."
 
 
-# ============================================================
 # LOAD HISTORICAL DATA
 # ============================================================
 
@@ -638,25 +659,49 @@ if load_history:
                 symbol=history_symbol
             )
 
-            valid, message = validate_ohlcv_data(
-                history_df
+            # Preserve the untouched provider response for audit.
+            st.session_state.raw_historical_data = history_df.copy()
+
+            clean_history_df, invalid_candles, separation_error = (
+                separate_invalid_ohlc_candles(history_df)
             )
 
-            if valid:
-
-                st.session_state.historical_data = history_df
-
-                st.session_state.selected_symbol = history_symbol
-
-                st.success(
-                    f"{history_symbol}: {len(history_df)} candles loaded."
-                )
-
-                st.info(message)
-
+            if separation_error:
+                st.error(separation_error)
             else:
+                valid, message = validate_ohlcv_data(clean_history_df)
 
-                st.error(message)
+                if valid:
+                    # Only valid candles enter charting and every SMC calculation.
+                    st.session_state.historical_data = clean_history_df
+                    st.session_state.invalid_ohlc_data = invalid_candles
+                    st.session_state.selected_symbol = history_symbol
+
+                    st.success(
+                        f"{history_symbol}: {len(clean_history_df)} valid candles loaded "
+                        "for chart and SMC analysis."
+                    )
+                    st.info(message)
+
+                    if not invalid_candles.empty:
+                        st.warning(
+                            f"Data Quality Warning: {len(invalid_candles)} invalid source candle(s) "
+                            "auto-correct করা হয়নি; chart ও SMC calculation থেকে বাদ রাখা হয়েছে।"
+                        )
+                        with st.expander("View excluded source candles", expanded=False):
+                            st.dataframe(
+                                invalid_candles,
+                                use_container_width=True,
+                                hide_index=True
+                            )
+                            st.download_button(
+                                "Download excluded candles CSV",
+                                data=invalid_candles.to_csv(index=False).encode("utf-8"),
+                                file_name=f"{history_symbol}_invalid_source_candles.csv",
+                                mime="text/csv"
+                            )
+                else:
+                    st.error(message)
 
         except Exception as error:
 
@@ -4342,7 +4387,7 @@ else:
 st.divider()
 
 st.caption(
-    "DSE Smart Money Monitor Version 6.0 | "
+    "DSE Smart Money Monitor Version 6.2 | "
     "Research & Analytical Tool | "
     "Not Investment Advice"
 )
