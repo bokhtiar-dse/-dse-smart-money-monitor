@@ -1440,6 +1440,7 @@ def detect_structure_breaks(
 # INTERNAL + EXTERNAL STRUCTURE
 # ------------------------------------------------------------
 
+@st.cache_data(show_spinner=False)
 def run_market_structure_engine(
     df,
     external_left=5,
@@ -2634,6 +2635,7 @@ def build_displacement_history(
 # 8. ADVANCED SMC ENGINE INTEGRATION
 # ------------------------------------------------------------
 
+@st.cache_data(show_spinner=False)
 def run_advanced_smc_engine(
     df,
     structure_result,
