@@ -715,6 +715,24 @@ if load_history:
                 f"Historical data loading failed: {error}"
             )
 
+            # Diagnostic-only preview: show the actual provider response
+            # so positional OHLC mapping can be corrected from evidence.
+            if "positional OHLC layout" in str(error) or "timestamp column" in str(error):
+                with st.expander("🔎 StockNow API response diagnostic (first 5 candles)", expanded=True):
+                    try:
+                        raw_preview = fetch_stocknow_raw_json(
+                            symbol=history_symbol,
+                            skip=0,
+                            limit=5
+                        )
+                        st.caption(
+                            "এই JSON-টি StockNow API থেকে সরাসরি এসেছে। "
+                            "এটি দেখে Open/High/Low/Close/Volume/Time-এর সঠিক ক্রম নির্ধারণ করা যাবে।"
+                        )
+                        st.json(raw_preview)
+                    except Exception as diagnostic_error:
+                        st.warning(f"Diagnostic request failed: {diagnostic_error}")
+
 
 # ============================================================
 # DISPLAY HISTORICAL DATA
