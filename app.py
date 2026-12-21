@@ -3706,28 +3706,6 @@ def run_final_smc_dashboard(df, symbol):
             value=True
         )
 
-    # CHART DISPLAY SETTINGS
-
-    with st.expander(
-        "Chart Display Controls",
-        expanded=True
-    ):
-
-        chart_col1, chart_col2, chart_col3 = st.columns(3)
-
-        with chart_col1:
-            show_swings = st.checkbox("Swing High / Low", value=True)
-            show_bos = st.checkbox("BOS", value=True)
-            show_choch_mss = st.checkbox("CHoCH / MSS", value=True)
-
-        with chart_col2:
-            show_order_blocks = st.checkbox("Demand / Supply (Order Blocks)", value=True)
-            show_fvg = st.checkbox("Fair Value Gaps (FVG)", value=True)
-
-        with chart_col3:
-            show_liquidity = st.checkbox("Liquidity Sweeps", value=True)
-            st.caption("Volume-এর অন/অফ উপরের SMC Analysis Settings-এ আছে।")
-
     # RUN STRUCTURE ENGINE
 
     smc_total_started = time.perf_counter()
@@ -3970,6 +3948,22 @@ def run_final_smc_dashboard(df, symbol):
     st.subheader(
         "📈 Advanced SMC Chart"
     )
+
+    # Keep all chart visibility switches together immediately above the chart.
+    with st.container(border=True):
+        st.markdown("**🎛️ Chart Indicators — ON / OFF**")
+        indicator_col1, indicator_col2 = st.columns(2)
+
+        with indicator_col1:
+            show_swings = st.checkbox("Swing High / Low", value=True, key="chart_show_swings")
+            show_bos = st.checkbox("BOS", value=True, key="chart_show_bos")
+            show_choch_mss = st.checkbox("CHoCH / MSS", value=True, key="chart_show_choch_mss")
+            show_order_blocks = st.checkbox("Demand / Supply (Order Blocks)", value=True, key="chart_show_order_blocks")
+
+        with indicator_col2:
+            show_fvg = st.checkbox("Fair Value Gaps (FVG)", value=True, key="chart_show_fvg")
+            show_liquidity = st.checkbox("Liquidity Sweeps", value=True, key="chart_show_liquidity")
+            show_volume = st.checkbox("Volume", value=True, key="chart_show_volume")
 
     smc_chart_started = time.perf_counter()
 
