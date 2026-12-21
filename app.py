@@ -3370,7 +3370,7 @@ def create_smc_chart(
     show_fvg=True,
     show_liquidity=True,
     show_volume=True,
-    chart_bars=1250
+    chart_bars=None
 ):
     """Render a readable chart; calculations still use the full history."""
     if df is None or df.empty:
