@@ -3440,16 +3440,29 @@ def create_smc_chart(
         if not events.empty:
             visible_events = events[events["Date"].between(start_date, end_date)].tail(30)
             for _, event in visible_events.iterrows():
-                color = "#00B386" if event["Direction"] == "Bullish" else "#EF5350"
-                fig.add_annotation(
-                    x=event["Date"], y=event["Break Price"],
-                    text=str(event["Event Type"]),
-                    showarrow=True, arrowhead=2, arrowsize=0.8,
-                    arrowcolor=color, ax=0, ay=-24,
-                    font=dict(color=color, size=9),
-                    bgcolor="rgba(15,23,42,0.72)",
-                    borderpad=2, row=1, col=1
-                )
+                event_type = str(event.get("Event Type", "")).upper()
+                is_choch = "CHOCH" in event_type or "CHoCH" in str(event.get("Event Type", ""))
+                # BOS = blue solid line; CHoCH = orange dashed line.
+                line_color = "#38BDF8" if not is_choch else "#F59E0B"
+                line_dash = "solid" if not is_choch else "dash"
+                level = event.get("Break Level", event.get("Break Price"))
+                if pd.notna(level):
+                    fig.add_shape(
+                        type="line",
+                        x0=event["Date"], x1=end_date,
+                        y0=float(level), y1=float(level),
+                        line=dict(color=line_color, width=1.7, dash=line_dash),
+                        layer="above", row=1, col=1
+                    )
+                    fig.add_annotation(
+                        x=event["Date"], y=float(level),
+                        text="CHoCH" if is_choch else "BOS",
+                        showarrow=False, xanchor="left", yanchor="bottom",
+                        font=dict(color=line_color, size=10),
+                        bgcolor="rgba(15,23,42,0.88)",
+                        bordercolor=line_color, borderwidth=1, borderpad=3,
+                        row=1, col=1
+                    )
 
     if show_order_blocks and advanced_result:
         obs = advanced_result.get("order_blocks", pd.DataFrame())
@@ -3460,12 +3473,23 @@ def create_smc_chart(
             ].tail(12)
             for _, ob in visible_obs.iterrows():
                 bullish = ob["Direction"] == "Bullish"
+                zone_color = "#22C55E" if bullish else "#EF4444"
+                zone_fill = "rgba(34,197,94,0.16)" if bullish else "rgba(239,68,68,0.16)"
                 fig.add_shape(
                     type="rect", x0=ob["Date"], x1=end_date,
                     y0=ob["Zone Low"], y1=ob["Zone High"],
-                    fillcolor="rgba(0,179,134,0.13)" if bullish else "rgba(239,83,80,0.13)",
-                    line=dict(color="rgba(0,179,134,0.65)" if bullish else "rgba(239,83,80,0.65)", width=1),
+                    fillcolor=zone_fill,
+                    line=dict(color=zone_color, width=1.5),
                     layer="below", row=1, col=1
+                )
+                fig.add_annotation(
+                    x=ob["Date"], y=(float(ob["Zone High"]) + float(ob["Zone Low"])) / 2,
+                    text="DEMAND" if bullish else "SUPPLY",
+                    showarrow=False, xanchor="left", yanchor="middle",
+                    font=dict(color=zone_color, size=9),
+                    bgcolor="rgba(15,23,42,0.82)",
+                    bordercolor=zone_color, borderwidth=1, borderpad=2,
+                    row=1, col=1
                 )
 
     if show_fvg and advanced_result:
