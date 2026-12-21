@@ -12,10 +12,12 @@ import json
 import time
 import uuid
 
+from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history)
+
 
 # ============================================================
 # DSE SMART MONEY MONITOR
-# VERSION 6.3
+# VERSION 6.4
 # PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
 # ============================================================
 
@@ -26,7 +28,7 @@ st.set_page_config(
 )
 
 st.title("🇧🇩 DSE Smart Money Monitor")
-st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.3")
+st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.4")
 
 st.info(
     "Data Source: DSE market data and StockNow historical OHLCV. "
@@ -617,6 +619,45 @@ def validate_ohlcv_data(df):
     return True, "OHLCV validation successful."
 
 
+# CLOUD STORAGE + PRIORITY SHARES
+# ============================================================
+
+st.divider()
+st.header("☁️ Cloud Data Storage")
+_storage = storage_status()
+_sc1, _sc2 = st.columns(2)
+_sc1.metric("Cloudflare R2 Archive", "Connected" if _storage["r2"] else "Not configured")
+_sc2.metric("Supabase Fast Store", "Connected" if _storage["supabase"] else "Not configured")
+if not (_storage["r2"] and _storage["supabase"]):
+    st.warning("Cloud storage চালু করতে Supabase SQL schema এবং Streamlit Secrets configure করতে হবে।")
+
+st.subheader("⭐ Priority Shares (সর্বোচ্চ ২০টি)")
+try:
+    _saved_priority = get_priority_symbols() if _storage["supabase"] else []
+except Exception as _err:
+    _saved_priority = []
+    st.error(f"Priority list load error: {_err}")
+if not _saved_priority:
+    _saved_priority = [DEFAULT_SYMBOL]
+_priority_options = sorted(set([DEFAULT_SYMBOL, selected_symbol] +
+    (market_data[code_columns[0]].dropna().astype(str).str.upper().tolist()
+     if not market_data.empty and 'code_columns' in globals() and code_columns else [])))
+_priority_selection = st.multiselect(
+    "দ্রুত Load করার জন্য শেয়ার নির্বাচন",
+    _priority_options,
+    default=[x for x in _saved_priority if x in _priority_options][:20],
+    max_selections=20
+)
+if st.button("Save Priority Shares"):
+    try:
+        if not _storage["supabase"]:
+            st.error("Supabase credentials configure করা হয়নি।")
+        else:
+            set_priority_symbols(_priority_selection)
+            st.success(f"{len(_priority_selection)}টি Priority Share সংরক্ষিত হয়েছে।")
+    except Exception as _err:
+        st.error(f"Save failed: {_err}")
+
 # LOAD HISTORICAL DATA
 # ============================================================
 
@@ -655,11 +696,44 @@ if load_history:
 
         try:
 
-            history_df = fetch_stocknow_history(
-                symbol=history_symbol
-            )
+            history_df = pd.DataFrame()
+            _is_priority = history_symbol in _priority_selection
+            _archive_found = False
 
-            # Preserve the untouched provider response for audit.
+            # 1. Priority fast copy, then the R2 lifetime archive.
+            if _is_priority and _storage["supabase"]:
+                history_df = load_supabase_history(history_symbol)
+            if history_df.empty and _storage["r2"]:
+                history_df = load_r2_history(history_symbol)
+                _archive_found = not history_df.empty
+            elif not history_df.empty:
+                _archive_found = True
+
+            if _archive_found:
+                # Refresh only the latest 400 daily candles, not the full history.
+                _latest = fetch_stocknow_history(symbol=history_symbol, max_batches=1)
+                if not _latest.empty:
+                    _new_data = _latest.copy()
+                    history_df = pd.concat([history_df, _latest], ignore_index=True)
+                    history_df = history_df.drop_duplicates(subset=["Date"], keep="last").sort_values("Date").reset_index(drop=True)
+                    if _storage["r2"]:
+                        save_r2_history(history_symbol, _new_data)
+                    if _is_priority and _storage["supabase"]:
+                        save_supabase_history(history_symbol, _new_data)
+            else:
+                # First-time bootstrap: fetch full available history once.
+                st.info(f"{history_symbol}: cloud archive-এ নেই; প্রথমবার সম্পূর্ণ Historical Data সংগ্রহ হচ্ছে।")
+                history_df = fetch_stocknow_history(symbol=history_symbol)
+                if not history_df.empty:
+                    if _storage["r2"]:
+                        save_r2_history(history_symbol, history_df)
+                    if _is_priority and _storage["supabase"]:
+                        save_supabase_history(history_symbol, history_df)
+
+            # If a priority symbol was loaded from R2, seed its fast Supabase copy.
+            if _is_priority and _storage["supabase"] and not history_df.empty:
+                save_supabase_history(history_symbol, history_df)
+
             st.session_state.raw_historical_data = history_df.copy()
 
             clean_history_df, invalid_candles, separation_error = (
@@ -4123,7 +4197,7 @@ else:
 st.divider()
 
 st.caption(
-    "DSE Smart Money Monitor Version 6.3 | "
+    "DSE Smart Money Monitor Version 6.4 | "
     "Research & Analytical Tool | "
     "Not Investment Advice"
 )
