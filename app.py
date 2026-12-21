@@ -1,14 +1,22 @@
+
 import streamlit as st
 import pandas as pd
+import numpy as np
 import requests
 import plotly.graph_objects as go
 
-from datetime import timezone
 from plotly.subplots import make_subplots
+from datetime import datetime, date, timedelta, timezone
+from functools import lru_cache
+import json
+import time
+import uuid
 
 
 # ============================================================
-# DSE SMART MONEY MONITOR - VERSION 5.0
+# DSE SMART MONEY MONITOR
+# VERSION 6.0
+# PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
 # ============================================================
 
 st.set_page_config(
@@ -18,1348 +26,4311 @@ st.set_page_config(
 )
 
 st.title("🇧🇩 DSE Smart Money Monitor")
-st.caption("Bangladesh Stock Market Analytics")
+st.caption("Advanced Smart Money Concepts & Market Structure Analysis")
 
 st.info(
-    "Market Data: DSE / bdshare | Historical Data: StockNow. "
+    "Data Source: DSE market data and StockNow historical OHLCV. "
     "Data availability and publication delay depend on the source."
 )
 
 
 # ============================================================
-# 1. DSE MARKET DATA
+# GLOBAL SETTINGS
 # ============================================================
 
-@st.cache_data(ttl=30)
-def load_market_data():
+BANGLADESH_TZ = timezone(timedelta(hours=6))
 
-    from bdshare import (
-        get_current_trade_data,
-        get_market_status,
-        fetched_at
+DEFAULT_SYMBOL = "SQURPHARMA"
+
+STOCKNOW_BASE_URL = "https://stocknow.com.bd/api/v1/instruments"
+
+REQUEST_TIMEOUT = 25
+
+
+# ============================================================
+# SESSION STATE
+# ============================================================
+
+if "historical_data" not in st.session_state:
+    st.session_state.historical_data = pd.DataFrame()
+
+if "selected_symbol" not in st.session_state:
+    st.session_state.selected_symbol = DEFAULT_SYMBOL
+
+if "smc_events" not in st.session_state:
+    st.session_state.smc_events = pd.DataFrame()
+
+
+# ============================================================
+# HELPER FUNCTIONS
+# ============================================================
+
+def current_bd_time():
+
+    return datetime.now(BANGLADESH_TZ)
+
+
+def safe_float(value, default=np.nan):
+
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def normalize_symbol(symbol):
+
+    return str(symbol).strip().upper()
+
+
+def format_number(value):
+
+    try:
+        if pd.isna(value):
+            return "N/A"
+
+        return f"{float(value):,.2f}"
+
+    except (TypeError, ValueError):
+        return "N/A"
+
+
+# ============================================================
+# DSE DATA ENGINE
+# ============================================================
+
+@st.cache_data(ttl=60, show_spinner=False)
+def get_current_trade_data():
+
+    try:
+
+        from bdshare import get_current_trade_data as dse_current_data
+
+        data = dse_current_data()
+
+        if data is None:
+            return pd.DataFrame()
+
+        if not isinstance(data, pd.DataFrame):
+            data = pd.DataFrame(data)
+
+        return data
+
+    except Exception as error:
+
+        return pd.DataFrame()
+
+
+@st.cache_data(ttl=60, show_spinner=False)
+def get_market_status():
+
+    try:
+
+        from bdshare import get_market_status as dse_market_status
+
+        return dse_market_status()
+
+    except Exception:
+
+        return None
+
+
+# ============================================================
+# DSE MARKET OVERVIEW
+# ============================================================
+
+st.divider()
+st.header("📊 DSE Market Overview")
+
+market_data = get_current_trade_data()
+
+if not market_data.empty:
+
+    st.success(
+        f"Market data loaded successfully. "
+        f"Total securities: {len(market_data)}"
     )
 
-    market_status = get_market_status()
-    data = get_current_trade_data()
+    numeric_columns = market_data.select_dtypes(
+        include=np.number
+    ).columns.tolist()
 
-    if data is None or data.empty:
-        raise ValueError("DSE থেকে কোনো ডেটা পাওয়া যায়নি।")
+    metric_columns = st.columns(4)
 
-    data_time = fetched_at(data)
+    metric_columns[0].metric(
+        "Total Securities",
+        len(market_data)
+    )
 
-    return data, market_status, data_time
+    if "LTP" in market_data.columns:
 
-
-st.subheader("Market Overview")
-
-if st.button("🔄 Refresh Market Data"):
-    st.cache_data.clear()
-    st.rerun()
-
-try:
-
-    df, market_status, data_time = load_market_data()
-
-    c1, c2, c3 = st.columns(3)
-
-    c1.metric("Market Status", str(market_status))
-    c2.metric("Listed Instruments", len(df))
-    c3.metric("Data Source", "DSE / bdshare")
-
-    if data_time:
-        st.caption(
-            "Fetched at UTC: "
-            + data_time.astimezone(timezone.utc).strftime(
-                "%Y-%m-%d %H:%M:%S"
-            )
+        metric_columns[1].metric(
+            "Average LTP",
+            format_number(market_data["LTP"].mean())
         )
 
-    st.divider()
+    if "VOLUME" in market_data.columns:
 
-    st.subheader("Latest Share Prices")
-
-    if "symbol" in df.columns:
-
-        search = st.text_input(
-            "Search Trading Code",
-            placeholder="Example: GP, ACI, SQURPHARMA"
+        metric_columns[2].metric(
+            "Total Volume",
+            format_number(market_data["VOLUME"].sum())
         )
 
-        if search:
-            df = df[
-                df["symbol"].astype(str).str.contains(
-                    search.strip(),
-                    case=False,
-                    na=False
-                )
-            ]
+    if "TRADE" in market_data.columns:
+
+        metric_columns[3].metric(
+            "Total Trades",
+            format_number(market_data["TRADE"].sum())
+        )
 
     st.dataframe(
-        df,
+        market_data,
         use_container_width=True,
         hide_index=True
     )
 
-except Exception as e:
+else:
 
-    st.warning("DSE Market Data পাওয়া যায়নি।")
-    st.caption(str(e))
+    st.warning(
+        "DSE market data পাওয়া যাচ্ছে না। "
+        "Source availability অথবা connection পরীক্ষা করুন।"
+    )
 
 
 # ============================================================
-# 2. STOCKNOW HISTORICAL DATA
+# MARKET STATUS
 # ============================================================
 
-def fetch_stocknow_history(symbol="SQURPHARMA"):
+st.subheader("🕒 Market Status")
+
+market_status = get_market_status()
+
+if market_status is not None:
+
+    st.write(market_status)
+
+else:
+
+    st.caption(
+        "Market status information is currently unavailable."
+    )
+
+
+# ============================================================
+# SHARE SEARCH
+# ============================================================
+
+st.divider()
+st.header("🔎 Share Search")
+
+search_col1, search_col2 = st.columns([3, 1])
+
+with search_col1:
+
+    search_symbol = st.text_input(
+        "Enter DSE Trading Code",
+        value=st.session_state.selected_symbol,
+        placeholder="Example: SQURPHARMA"
+    )
+
+with search_col2:
+
+    st.write("")
+    st.write("")
+
+    search_button = st.button(
+        "Search Share",
+        use_container_width=True
+    )
+
+if search_button:
+
+    st.session_state.selected_symbol = normalize_symbol(
+        search_symbol
+    )
+
+selected_symbol = normalize_symbol(
+    st.session_state.selected_symbol
+)
+
+st.write(
+    f"Selected Security: **{selected_symbol}**"
+)
+
+
+# ============================================================
+# SELECTED SHARE INFORMATION
+# ============================================================
+
+if not market_data.empty:
+
+    code_columns = [
+        column for column in market_data.columns
+        if column.upper() in [
+            "TRADING CODE",
+            "TRADING_CODE",
+            "SYMBOL",
+            "CODE"
+        ]
+    ]
+
+    if code_columns:
+
+        code_column = code_columns[0]
+
+        selected_row = market_data[
+            market_data[code_column].astype(str).str.upper()
+            == selected_symbol
+        ]
+
+        if not selected_row.empty:
+
+            st.subheader(
+                f"📌 {selected_symbol} - Latest Market Information"
+            )
+
+            st.dataframe(
+                selected_row,
+                use_container_width=True,
+                hide_index=True
+            )
+
+
+# ============================================================
+# STOCKNOW HISTORICAL DATA FETCHER
+# ============================================================
+
+def fetch_stocknow_raw_json(symbol=DEFAULT_SYMBOL, skip=0, limit=400):
+
+    symbol = normalize_symbol(symbol)
 
     url = (
-        f"https://stocknow.com.bd/api/v1/"
-        f"instruments/{symbol}/history"
+        f"{STOCKNOW_BASE_URL}/{symbol}/history"
     )
+
+    params = {
+        "data2": "true",
+        "resolution": "1D",
+        "skip": skip,
+        "limit": limit
+    }
 
     headers = {
         "User-Agent": "Mozilla/5.0",
-        "Accept": "application/json, text/plain, */*",
-        "Referer": "https://stocknow.com.bd/"
+        "Accept": "application/json"
     }
 
-    all_data = []
+    response = requests.get(
+        url,
+        params=params,
+        headers=headers,
+        timeout=REQUEST_TIMEOUT
+    )
 
-    session = requests.Session()
+    response.raise_for_status()
 
-    batch_size = 400
+    return response.json()
 
-    for batch in range(50):
 
-        response = session.get(
-            url,
-            params={
-                "data2": "true",
-                "resolution": "1D",
-                "skip": batch * batch_size
-            },
-            headers=headers,
-            timeout=25
-        )
+# ============================================================
+# FLATTEN NUMERIC DATA
+# ============================================================
 
-        response.raise_for_status()
+def flatten_numeric_column(values):
 
-        payload = response.json()
+    if values is None:
+        return []
 
-        if isinstance(payload, dict):
+    if isinstance(values, np.ndarray):
+        values = values.tolist()
 
-            for key in (
-                "data",
-                "result",
-                "history",
-                "bars",
-                "candles"
-            ):
-                if key in payload:
-                    payload = payload[key]
-                    break
+    if not isinstance(values, list):
+        values = [values]
 
-        if not isinstance(payload, list):
-            raise ValueError("StockNow JSON format পরিবর্তিত হয়েছে।")
+    result = []
 
-        # Column format:
-        # Open, High, Low, Close, Volume, Time
+    for value in values:
 
-        if len(payload) != 6:
-            raise ValueError(
-                "StockNow থেকে প্রত্যাশিত ৬টি data array পাওয়া যায়নি।"
+        if isinstance(value, (list, tuple)):
+
+            result.extend(
+                flatten_numeric_column(value)
             )
 
-        columns = []
+        else:
 
-        for item in payload:
+            result.append(value)
 
-            if not isinstance(item, list):
-                raise ValueError("Invalid StockNow data array.")
+    return result
 
-            columns.append(item)
 
-        if len(set(len(x) for x in columns)) != 1:
-            raise ValueError("StockNow data array length mismatch.")
+# ============================================================
+# STOCKNOW RESPONSE EXTRACTION
+# ============================================================
 
-        page = pd.DataFrame({
-            "open": columns[0],
-            "high": columns[1],
-            "low": columns[2],
-            "close": columns[3],
-            "volume": columns[4],
-            "time": columns[5]
-        })
+def extract_stocknow_columns(raw):
 
-        if page.empty:
-            break
+    if isinstance(raw, dict):
 
-        for col in [
+        if "data" in raw:
+            raw = raw["data"]
+
+        elif "result" in raw:
+            raw = raw["result"]
+
+    if isinstance(raw, dict):
+
+        possible_keys = [
             "open",
             "high",
             "low",
             "close",
             "volume",
             "time"
-        ]:
-            page[col] = pd.to_numeric(
-                page[col],
-                errors="coerce"
-            )
+        ]
 
-        timestamp = page["time"].dropna()
+        if all(key in raw for key in possible_keys):
 
-        if timestamp.empty:
-            raise ValueError("Valid timestamp পাওয়া যায়নি।")
+            return {
+                key: flatten_numeric_column(raw[key])
+                for key in possible_keys
+            }
 
-        unit = "ms" if timestamp.median() > 10**12 else "s"
+    if isinstance(raw, list):
 
-        page["date"] = pd.to_datetime(
-            page["time"],
-            unit=unit,
-            errors="coerce",
-            utc=True
-        ).dt.tz_convert(None)
+        if len(raw) >= 6:
 
-        valid = (
-            page["date"].notna()
-            & page[["open", "high", "low", "close"]].notna().all(axis=1)
-            & (page[["open", "high", "low", "close"]] > 0).all(axis=1)
-            & (
-                page["high"]
-                >= page[["open", "close", "low"]].max(axis=1)
-            )
-            & (
-                page["low"]
-                <= page[["open", "close", "high"]].min(axis=1)
-            )
+            return {
+                "open": flatten_numeric_column(raw[0]),
+                "high": flatten_numeric_column(raw[1]),
+                "low": flatten_numeric_column(raw[2]),
+                "close": flatten_numeric_column(raw[3]),
+                "volume": flatten_numeric_column(raw[4]),
+                "time": flatten_numeric_column(raw[5])
+            }
+
+    raise ValueError(
+        "StockNow response format is not recognized."
+    )
+
+
+# ============================================================
+# STOCKNOW HISTORICAL OHLCV
+# ============================================================
+
+@st.cache_data(ttl=900, show_spinner=False)
+def fetch_stocknow_history(
+    symbol=DEFAULT_SYMBOL,
+    batch_size=400,
+    max_batches=50
+):
+
+    symbol = normalize_symbol(symbol)
+
+    all_records = []
+
+    for batch in range(max_batches):
+
+        skip = batch * batch_size
+
+        raw = fetch_stocknow_raw_json(
+            symbol=symbol,
+            skip=skip,
+            limit=batch_size
         )
 
-        page = page.loc[
-            valid,
-            [
-                "date",
+        columns = extract_stocknow_columns(raw)
+
+        lengths = [
+            len(columns[key])
+            for key in [
                 "open",
                 "high",
                 "low",
                 "close",
-                "volume"
+                "volume",
+                "time"
             ]
         ]
 
-        if not page.empty:
-            all_data.append(page)
-
-        if len(columns[0]) < batch_size:
+        if not lengths or min(lengths) == 0:
             break
 
-    if not all_data:
-        raise ValueError("কোনো বৈধ Historical OHLCV পাওয়া যায়নি।")
-
-    result = pd.concat(
-        all_data,
-        ignore_index=True
-    )
-
-    result = (
-        result
-        .drop_duplicates(subset=["date"])
-        .sort_values("date")
-        .reset_index(drop=True)
-    )
-
-    result["volume"] = result["volume"].fillna(0)
-
-    return result
-
-
-# ============================================================
-# 3. ATR
-# ============================================================
-
-def calculate_atr(data, period=14):
-
-    previous_close = data["close"].shift(1)
-
-    tr = pd.concat(
-        [
-            data["high"] - data["low"],
-            (data["high"] - previous_close).abs(),
-            (data["low"] - previous_close).abs()
-        ],
-        axis=1
-    ).max(axis=1)
-
-    return tr.rolling(
-        period,
-        min_periods=1
-    ).mean()
-
-
-# ============================================================
-# 4. SWING HIGH / LOW
-# ============================================================
-
-def detect_swings(data, left=3, right=3):
-
-    highs = []
-    lows = []
-
-    for i in range(left, len(data) - right):
-
-        high_window = data["high"].iloc[
-            i-left:i+right+1
-        ]
-
-        low_window = data["low"].iloc[
-            i-left:i+right+1
-        ]
-
-        if data.loc[i, "high"] == high_window.max():
-
-            highs.append({
-                "index": i,
-                "confirm_index": i + right,
-                "date": data.loc[i, "date"],
-                "price": float(data.loc[i, "high"])
-            })
-
-        if data.loc[i, "low"] == low_window.min():
-
-            lows.append({
-                "index": i,
-                "confirm_index": i + right,
-                "date": data.loc[i, "date"],
-                "price": float(data.loc[i, "low"])
-            })
-
-    return highs, lows
-
-
-# ============================================================
-# 5. BOS / CHoCH
-# ============================================================
-
-def detect_structure(data, swing_highs, swing_lows):
-
-    events = []
-
-    highs_by_confirm = {}
-    lows_by_confirm = {}
-
-    for p in swing_highs:
-        highs_by_confirm.setdefault(
-            p["confirm_index"], []
-        ).append(p)
-
-    for p in swing_lows:
-        lows_by_confirm.setdefault(
-            p["confirm_index"], []
-        ).append(p)
-
-    last_high = None
-    last_low = None
-
-    broken_high = None
-    broken_low = None
-
-    trend = 0
-
-    for i in range(len(data)):
-
-        for p in highs_by_confirm.get(i, []):
-            last_high = p
-
-        for p in lows_by_confirm.get(i, []):
-            last_low = p
-
-        close = float(data.loc[i, "close"])
-
-        if (
-            last_high is not None
-            and close > last_high["price"]
-            and broken_high != last_high["index"]
-        ):
-
-            event = "CHoCH" if trend == -1 else "BOS"
-
-            events.append({
-                "Date": data.loc[i, "date"],
-                "Type": event,
-                "Direction": "Bullish",
-                "Level": last_high["price"],
-                "Close": close
-            })
-
-            trend = 1
-            broken_high = last_high["index"]
-
-        elif (
-            last_low is not None
-            and close < last_low["price"]
-            and broken_low != last_low["index"]
-        ):
-
-            event = "CHoCH" if trend == 1 else "BOS"
-
-            events.append({
-                "Date": data.loc[i, "date"],
-                "Type": event,
-                "Direction": "Bearish",
-                "Level": last_low["price"],
-                "Close": close
-            })
-
-            trend = -1
-            broken_low = last_low["index"]
-
-    return events
-
-
-# ============================================================
-# 6. FAIR VALUE GAP
-# ============================================================
-
-def detect_fvg(data, atr, minimum_gap=0.10):
-
-    zones = []
-
-    for i in range(2, len(data)):
-
-        current_atr = float(atr.iloc[i])
-
-        if current_atr <= 0:
-            continue
-
-        # Bullish FVG
-
-        lower = float(data.loc[i-2, "high"])
-        upper = float(data.loc[i, "low"])
-
-        gap = upper - lower
-
-        if gap > 0 and gap >= current_atr * minimum_gap:
-
-            future = data.iloc[i+1:]
-
-            bullish_filled = (
-                not future.empty
-                and future["low"].min() <= lower
-            )
-
-            bullish_partial = (
-                not future.empty
-                and future["low"].min() < upper
-                and not bullish_filled
-            )
-
-            if bullish_filled:
-                status = "Filled"
-            elif bullish_partial:
-                status = "Partial"
-            else:
-                status = "Open"
-
-            zones.append({
-                "Date": data.loc[i, "date"],
-                "Direction": "Bullish",
-                "Lower": lower,
-                "Upper": upper,
-                "Status": status,
-                "Formation Index": i
-            })
-
-        # Bearish FVG
-
-        lower = float(data.loc[i, "high"])
-        upper = float(data.loc[i-2, "low"])
-
-        gap = upper - lower
-
-        if gap > 0 and gap >= current_atr * minimum_gap:
-
-            future = data.iloc[i+1:]
-
-            bearish_filled = (
-                not future.empty
-                and future["high"].max() >= upper
-            )
-
-            bearish_partial = (
-                not future.empty
-                and future["high"].max() > lower
-                and not bearish_filled
-            )
-
-            if bearish_filled:
-                status = "Filled"
-            elif bearish_partial:
-                status = "Partial"
-            else:
-                status = "Open"
-
-            zones.append({
-                "Date": data.loc[i, "date"],
-                "Direction": "Bearish",
-                "Lower": lower,
-                "Upper": upper,
-                "Status": status,
-                "Formation Index": i
-            })
-
-    return zones
-
-
-# ============================================================
-# 7. ORDER BLOCK
-# ============================================================
-
-def detect_order_blocks(data, events, lookback=12):
-
-    zones = []
-    used = set()
-
-    for event in events:
-
-        positions = data.index[
-            data["date"] == event["Date"]
-        ].tolist()
-
-        if not positions:
-            continue
-
-        break_index = positions[0]
-
-        direction = event["Direction"]
-
-        start = max(0, break_index - lookback)
-
-        candidate = None
-
-        for j in range(break_index - 1, start - 1, -1):
-
-            o = float(data.loc[j, "open"])
-            c = float(data.loc[j, "close"])
-
-            if direction == "Bullish" and c < o:
-                candidate = j
-                break
-
-            if direction == "Bearish" and c > o:
-                candidate = j
-                break
-
-        if candidate is None or candidate in used:
-            continue
-
-        used.add(candidate)
-
-        if direction == "Bullish":
-
-            lower = float(data.loc[candidate, "low"])
-            upper = float(data.loc[candidate, "open"])
-
-        else:
-
-            lower = float(data.loc[candidate, "open"])
-            upper = float(data.loc[candidate, "high"])
-
-        future = data.iloc[break_index + 1:]
-
-        if direction == "Bullish":
-            invalid = (
-                not future.empty
-                and future["close"].min() < lower
-            )
-        else:
-            invalid = (
-                not future.empty
-                and future["close"].max() > upper
-            )
-
-        zones.append({
-            "Date": data.loc[candidate, "date"],
-            "Direction": direction,
-            "Lower": lower,
-            "Upper": upper,
-            "Status": "Invalidated" if invalid else "Active"
-        })
-
-    return zones
-
-
-# ============================================================
-# 8. SUPPLY / DEMAND ZONES
-# ============================================================
-
-def detect_supply_demand(data, swing_highs, swing_lows, atr):
-
-    zones = []
-
-    for p in swing_highs:
-
-        i = p["index"]
-
-        candle_range = (
-            float(data.loc[i, "high"])
-            - float(data.loc[i, "low"])
+        count = min(lengths)
+
+        for index in range(count):
+
+            try:
+
+                timestamp = float(
+                    columns["time"][index]
+                )
+
+                if timestamp > 10**12:
+                    timestamp = timestamp / 1000
+
+                candle_time = pd.to_datetime(
+                    timestamp,
+                    unit="s",
+                    utc=True
+                )
+
+                record = {
+                    "Date": candle_time,
+                    "Open": safe_float(columns["open"][index]),
+                    "High": safe_float(columns["high"][index]),
+                    "Low": safe_float(columns["low"][index]),
+                    "Close": safe_float(columns["close"][index]),
+                    "Volume": safe_float(columns["volume"][index])
+                }
+
+                all_records.append(record)
+
+            except (TypeError, ValueError, IndexError):
+                continue
+
+        if count < batch_size:
+            break
+
+    if not all_records:
+
+        return pd.DataFrame(
+            columns=[
+                "Date",
+                "Open",
+                "High",
+                "Low",
+                "Close",
+                "Volume"
+            ]
         )
 
-        if candle_range > float(atr.iloc[i]) * 2.5:
-            continue
+    df = pd.DataFrame(all_records)
 
-        zones.append({
-            "Date": data.loc[i, "date"],
-            "Direction": "Supply",
-            "Lower": float(data.loc[i, "low"]),
-            "Upper": float(data.loc[i, "high"]),
-            "Status": "Candidate"
-        })
+    df = df.dropna(
+        subset=[
+            "Date",
+            "Open",
+            "High",
+            "Low",
+            "Close"
+        ]
+    )
 
-    for p in swing_lows:
+    df = df.drop_duplicates(
+        subset=["Date"],
+        keep="last"
+    )
 
-        i = p["index"]
+    df = df.sort_values("Date")
 
-        candle_range = (
-            float(data.loc[i, "high"])
-            - float(data.loc[i, "low"])
-        )
+    df = df.reset_index(drop=True)
 
-        if candle_range > float(atr.iloc[i]) * 2.5:
-            continue
-
-        zones.append({
-            "Date": data.loc[i, "date"],
-            "Direction": "Demand",
-            "Lower": float(data.loc[i, "low"]),
-            "Upper": float(data.loc[i, "high"]),
-            "Status": "Candidate"
-        })
-
-    return zones
+    return df
 
 
 # ============================================================
-# 9. CHART INPUT
+# OHLCV DATA VALIDATION
+# ============================================================
+
+def validate_ohlcv_data(df):
+
+    if df is None or df.empty:
+
+        return False, "No historical data available."
+
+    required = [
+        "Date",
+        "Open",
+        "High",
+        "Low",
+        "Close",
+        "Volume"
+    ]
+
+    missing = [
+        column for column in required
+        if column not in df.columns
+    ]
+
+    if missing:
+
+        return False, (
+            f"Missing required columns: {missing}"
+        )
+
+    if df["Date"].duplicated().any():
+
+        return False, "Duplicate timestamps found."
+
+    if not df["Date"].is_monotonic_increasing:
+
+        return False, "Dates are not sorted."
+
+    invalid_high = (
+        df["High"]
+        < df[["Open", "Low", "Close"]].max(axis=1)
+    )
+
+    invalid_low = (
+        df["Low"]
+        > df[["Open", "High", "Close"]].min(axis=1)
+    )
+
+    if invalid_high.any():
+
+        return False, "Invalid OHLC: High value error."
+
+    if invalid_low.any():
+
+        return False, "Invalid OHLC: Low value error."
+
+    if (df["Volume"] < 0).any():
+
+        return False, "Negative volume found."
+
+    return True, "OHLCV validation successful."
+
+
+# ============================================================
+# LOAD HISTORICAL DATA
 # ============================================================
 
 st.divider()
+st.header("📥 Historical Market Data")
 
-st.header("📊 Historical Chart & Smart Money Analysis")
+data_col1, data_col2 = st.columns([2, 1])
 
-symbol = st.text_input(
-    "Trading Code",
-    value="SQURPHARMA"
-).strip().upper()
+with data_col1:
 
-if "history_v5" not in st.session_state:
-    st.session_state["history_v5"] = None
-
-if st.button("📥 Load Historical Data", type="primary"):
-
-    try:
-
-        with st.spinner("Historical OHLCV লোড হচ্ছে..."):
-
-            history = fetch_stocknow_history(symbol)
-
-        st.session_state["history_v5"] = history
-        st.session_state["history_symbol_v5"] = symbol
-
-        st.success(
-            f"{len(history):,}টি Daily Candle পাওয়া গেছে।"
-        )
-
-    except Exception as e:
-
-        st.error("Historical Data লোড করা যায়নি।")
-        st.code(str(e))
-
-
-history = st.session_state.get("history_v5")
-
-if history is not None and not history.empty:
-
-    chart_data = history.copy()
-
-    chart_data = chart_data.sort_values(
-        "date"
-    ).reset_index(drop=True)
-
-    if len(chart_data) < 30:
-        st.warning("আরও বেশি Historical Candle থাকলে SMC Analysis উন্নত হবে।")
-
-    atr = calculate_atr(chart_data)
-
-    swing_highs, swing_lows = detect_swings(
-        chart_data,
-        left=3,
-        right=3
+    history_symbol = st.text_input(
+        "Historical Data Trading Code",
+        value=selected_symbol,
+        key="history_symbol"
     )
 
-    structure_events = detect_structure(
-        chart_data,
-        swing_highs,
-        swing_lows
+with data_col2:
+
+    st.write("")
+    st.write("")
+
+    load_history = st.button(
+        "Load Historical Data",
+        use_container_width=True
     )
 
-    fvg_zones = detect_fvg(
-        chart_data,
-        atr
+if load_history:
+
+    history_symbol = normalize_symbol(
+        history_symbol
     )
 
-    order_blocks = detect_order_blocks(
-        chart_data,
-        structure_events
-    )
+    with st.spinner(
+        f"Loading {history_symbol} historical data..."
+    ):
 
-    sd_zones = detect_supply_demand(
-        chart_data,
-        swing_highs,
-        swing_lows,
-        atr
-    )
+        try:
 
+            history_df = fetch_stocknow_history(
+                symbol=history_symbol
+            )
 
-    # ========================================================
-    # 10. CHART FILTERS
-    # ========================================================
+            valid, message = validate_ohlcv_data(
+                history_df
+            )
 
-    st.subheader("Chart Layers")
+            if valid:
 
-    col1, col2, col3, col4 = st.columns(4)
+                st.session_state.historical_data = history_df
 
-    show_bull_fvg = col1.checkbox(
-        "Bullish FVG",
-        value=True
-    )
+                st.session_state.selected_symbol = history_symbol
 
-    show_bear_fvg = col2.checkbox(
-        "Bearish FVG",
-        value=True
-    )
+                st.success(
+                    f"{history_symbol}: {len(history_df)} candles loaded."
+                )
 
-    show_ob = col3.checkbox(
-        "Order Blocks",
-        value=True
-    )
-
-    show_sd = col4.checkbox(
-        "Supply / Demand",
-        value=True
-    )
-
-    col5, col6, col7 = st.columns(3)
-
-    show_partial = col5.checkbox(
-        "Partial FVG",
-        value=True
-    )
-
-    show_filled = col6.checkbox(
-        "Filled FVG",
-        value=False
-    )
-
-    show_structure = col7.checkbox(
-        "BOS / CHoCH",
-        value=True
-    )
-
-    max_zones = st.slider(
-        "প্রতি Layer-এ সর্বোচ্চ Zone",
-        min_value=1,
-        max_value=10,
-        value=4
-    )
-
-
-    # ========================================================
-    # 11. PREPARE CHART
-    # ========================================================
-
-    plot_data = chart_data.tail(1500).copy()
-
-    first_date = plot_data["date"].min()
-    last_date = plot_data["date"].max()
-
-    fig = make_subplots(
-        rows=2,
-        cols=1,
-        shared_xaxes=True,
-        vertical_spacing=0.035,
-        row_heights=[0.78, 0.22]
-    )
-
-    volume_colors = [
-        "#26A69A" if c >= o else "#EF5350"
-        for o, c in zip(
-            plot_data["open"],
-            plot_data["close"]
-        )
-    ]
-
-    # Candlestick
-
-    fig.add_trace(
-        go.Candlestick(
-            x=plot_data["date"],
-            open=plot_data["open"],
-            high=plot_data["high"],
-            low=plot_data["low"],
-            close=plot_data["close"],
-            name=symbol,
-            increasing_line_color="#26A69A",
-            increasing_fillcolor="#26A69A",
-            decreasing_line_color="#EF5350",
-            decreasing_fillcolor="#EF5350"
-        ),
-        row=1,
-        col=1
-    )
-
-    # Volume
-
-    fig.add_trace(
-        go.Bar(
-            x=plot_data["date"],
-            y=plot_data["volume"],
-            marker_color=volume_colors,
-            name="Volume"
-        ),
-        row=2,
-        col=1
-    )
-
-
-    # ========================================================
-    # 12. SUPPLY / DEMAND ZONES
-    # ========================================================
-
-    if show_sd:
-
-        visible_sd = sorted(
-            sd_zones,
-            key=lambda x: x["Date"]
-        )[-max_zones * 2:]
-
-        for zone in visible_sd:
-
-            if zone["Date"] < first_date:
-                continue
-
-            if zone["Direction"] == "Supply":
-
-                color = "#EF5350"
-                fill = "rgba(239,83,80,0.10)"
+                st.info(message)
 
             else:
 
-                color = "#42A5F5"
-                fill = "rgba(66,165,245,0.12)"
+                st.error(message)
 
-            fig.add_shape(
-                type="rect",
-                x0=zone["Date"],
-                x1=last_date,
-                y0=zone["Lower"],
-                y1=zone["Upper"],
-                fillcolor=fill,
-                line=dict(
-                    color=color,
-                    width=1
-                ),
-                layer="below",
-                row=1,
-                col=1
+        except Exception as error:
+
+            st.error(
+                f"Historical data loading failed: {error}"
             )
 
 
-    # ========================================================
-    # 13. ORDER BLOCK ZONES
-    # ========================================================
+# ============================================================
+# DISPLAY HISTORICAL DATA
+# ============================================================
 
-    if show_ob:
+historical_df = st.session_state.historical_data
 
-        active_obs = [
-            z for z in order_blocks
-            if z["Status"] == "Active"
-        ][-max_zones:]
+if not historical_df.empty:
 
-        for zone in active_obs:
-
-            if zone["Date"] < first_date:
-                continue
-
-            if zone["Direction"] == "Bullish":
-
-                color = "#00C853"
-                fill = "rgba(0,200,83,0.16)"
-
-            else:
-
-                color = "#FF1744"
-                fill = "rgba(255,23,68,0.16)"
-
-            fig.add_shape(
-                type="rect",
-                x0=zone["Date"],
-                x1=last_date,
-                y0=zone["Lower"],
-                y1=zone["Upper"],
-                fillcolor=fill,
-                line=dict(
-                    color=color,
-                    width=1.5
-                ),
-                layer="below",
-                row=1,
-                col=1
-            )
-
-
-    # ========================================================
-    # 14. FAIR VALUE GAP ZONES
-    # ========================================================
-
-    visible_fvg = []
-
-    for zone in fvg_zones:
-
-        if zone["Direction"] == "Bullish" and not show_bull_fvg:
-            continue
-
-        if zone["Direction"] == "Bearish" and not show_bear_fvg:
-            continue
-
-        if zone["Status"] == "Partial" and not show_partial:
-            continue
-
-        if zone["Status"] == "Filled" and not show_filled:
-            continue
-
-        visible_fvg.append(zone)
-
-    open_fvg = [
-        z for z in visible_fvg
-        if z["Status"] == "Open"
-    ][-max_zones * 2:]
-
-    partial_fvg = [
-        z for z in visible_fvg
-        if z["Status"] == "Partial"
-    ][-max_zones:]
-
-    filled_fvg = [
-        z for z in visible_fvg
-        if z["Status"] == "Filled"
-    ][-max_zones:]
-
-    visible_fvg = open_fvg + partial_fvg + filled_fvg
-
-    for zone in visible_fvg:
-
-        if zone["Date"] < first_date:
-            continue
-
-        bullish = zone["Direction"] == "Bullish"
-
-        if bullish:
-
-            color = "#00E5A8"
-
-            fill = (
-                "rgba(0,229,168,0.16)"
-                if zone["Status"] == "Open"
-                else "rgba(0,229,168,0.07)"
-            )
-
-        else:
-
-            color = "#FF4560"
-
-            fill = (
-                "rgba(255,69,96,0.16)"
-                if zone["Status"] == "Open"
-                else "rgba(255,69,96,0.07)"
-            )
-
-        x_end = last_date
-
-        if zone["Status"] == "Filled":
-
-            formation_index = zone["Formation Index"]
-
-            future = chart_data.iloc[
-                formation_index + 1:
-            ]
-
-            if bullish:
-
-                filled_rows = future[
-                    future["low"] <= zone["Lower"]
-                ]
-
-            else:
-
-                filled_rows = future[
-                    future["high"] >= zone["Upper"]
-                ]
-
-            if not filled_rows.empty:
-                x_end = filled_rows.iloc[0]["date"]
-
-        fig.add_shape(
-            type="rect",
-            x0=zone["Date"],
-            x1=x_end,
-            y0=zone["Lower"],
-            y1=zone["Upper"],
-            fillcolor=fill,
-            line=dict(
-                color=color,
-                width=1.3
-            ),
-            layer="below",
-            row=1,
-            col=1
-        )
-
-
-    # ========================================================
-    # 15. BOS / CHoCH LABELS
-    # ========================================================
-
-    if show_structure:
-
-        for event in structure_events[-60:]:
-
-            if event["Date"] < first_date:
-                continue
-
-            bullish = event["Direction"] == "Bullish"
-
-            color = "#00E5A8" if bullish else "#FF4560"
-
-            marker = (
-                "triangle-up"
-                if bullish
-                else "triangle-down"
-            )
-
-            fig.add_trace(
-                go.Scatter(
-                    x=[event["Date"]],
-                    y=[event["Close"]],
-                    mode="markers+text",
-                    marker=dict(
-                        symbol=marker,
-                        size=8,
-                        color=color
-                    ),
-                    text=[event["Type"]],
-                    textposition=(
-                        "top center"
-                        if bullish
-                        else "bottom center"
-                    ),
-                    textfont=dict(
-                        size=9,
-                        color=color
-                    ),
-                    showlegend=False,
-                    hovertemplate=(
-                        "%{x|%Y-%m-%d}"
-                        "<br>Price: %{y:.2f}"
-                        "<extra></extra>"
-                    )
-                ),
-                row=1,
-                col=1
-            )
-
-
-    # ========================================================
-    # 16. CHART DESIGN
-    # ========================================================
-
-    fig.update_layout(
-        title=dict(
-            text=f"<b>{symbol}</b> · Daily Candlestick / SMC",
-            x=0.02,
-            font=dict(
-                size=19,
-                color="#E8EDF5"
-            )
-        ),
-        template="plotly_dark",
-        paper_bgcolor="#131722",
-        plot_bgcolor="#131722",
-        font=dict(
-            family="Arial",
-            size=12,
-            color="#DCE3ED"
-        ),
-        height=800,
-        hovermode="x unified",
-        dragmode="pan",
-        margin=dict(
-            l=20,
-            r=80,
-            t=65,
-            b=35
-        ),
-        showlegend=False,
-        uirevision=f"{symbol}-v5"
-    )
-
-    axis_style = dict(
-        showgrid=True,
-        gridcolor="#29313D",
-        zeroline=False,
-        showline=True,
-        linecolor="#465160",
-        fixedrange=False,
-        tickfont=dict(
-            size=11,
-            color="#C5CEDA"
-        )
-    )
-
-    fig.update_xaxes(
-        **axis_style,
-        type="date",
-        rangeslider_visible=False,
-        row=1,
-        col=1
-    )
-
-    fig.update_xaxes(
-        **axis_style,
-        type="date",
-        rangeslider_visible=False,
-        row=2,
-        col=1
-    )
-
-    fig.update_yaxes(
-        **axis_style,
-        title_text="Price (BDT)",
-        side="right",
-        row=1,
-        col=1
-    )
-
-    fig.update_yaxes(
-        **axis_style,
-        title_text="Volume",
-        side="right",
-        row=2,
-        col=1
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True,
-        config={
-            "displayModeBar": True,
-            "scrollZoom": True,
-            "displaylogo": False,
-            "responsive": True,
-            "doubleClick": "reset+autosize",
-            "modeBarButtonsToAdd": [
-                "zoom2d",
-                "pan2d",
-                "resetScale2d"
-            ]
-        },
-        key=f"{symbol}_v5_chart"
+    st.subheader(
+        f"📅 {st.session_state.selected_symbol} Historical OHLCV"
     )
 
     st.caption(
-        "Green = Bullish FVG / Bullish OB | "
-        "Red = Bearish FVG / Bearish OB | "
-        "Blue = Demand | Red/Pink = Supply"
+        f"Total candles: {len(historical_df)}"
     )
 
-
-    # ========================================================
-    # 17. SMC DASHBOARD
-    # ========================================================
-
-    st.divider()
-
-    st.subheader("📌 Smart Money Dashboard")
-
-    open_count = sum(
-        1 for z in fvg_zones
-        if z["Status"] == "Open"
+    st.dataframe(
+        historical_df.tail(100),
+        use_container_width=True,
+        hide_index=True
     )
 
-    partial_count = sum(
-        1 for z in fvg_zones
-        if z["Status"] == "Partial"
-    )
-
-    filled_count = sum(
-        1 for z in fvg_zones
-        if z["Status"] == "Filled"
-    )
-
-    d1, d2, d3, d4 = st.columns(4)
-
-    d1.metric("Open FVG", open_count)
-    d2.metric("Partial FVG", partial_count)
-    d3.metric("Filled FVG", filled_count)
-    d4.metric("BOS / CHoCH", len(structure_events))
-
-
-    # ========================================================
-    # 18. DETAIL TABLES
-    # ========================================================
-
-    with st.expander("📦 FVG Details"):
-
-        if fvg_zones:
-
-            fvg_df = pd.DataFrame(fvg_zones)
-
-            fvg_df = fvg_df.drop(
-                columns=["Formation Index"],
-                errors="ignore"
-            )
-
-            st.dataframe(
-                fvg_df.sort_values(
-                    "Date",
-                    ascending=False
-                ),
-                use_container_width=True,
-                hide_index=True
-            )
-
-        else:
-
-            st.info("FVG পাওয়া যায়নি।")
-
-
-    with st.expander("🧱 Order Block Details"):
-
-        if order_blocks:
-
-            st.dataframe(
-                pd.DataFrame(order_blocks).sort_values(
-                    "Date",
-                    ascending=False
-                ),
-                use_container_width=True,
-                hide_index=True
-            )
-
-        else:
-
-            st.info("Order Block পাওয়া যায়নি।")
-
-
-    with st.expander("🟦 Supply / Demand Details"):
-
-        if sd_zones:
-
-            st.dataframe(
-                pd.DataFrame(sd_zones).sort_values(
-                    "Date",
-                    ascending=False
-                ),
-                use_container_width=True,
-                hide_index=True
-            )
-
-        else:
-
-            st.info("Supply / Demand Zone পাওয়া যায়নি।")
-
-
-    with st.expander("📈 BOS / CHoCH Details"):
-
-        if structure_events:
-
-            st.dataframe(
-                pd.DataFrame(structure_events).sort_values(
-                    "Date",
-                    ascending=False
-                ),
-                use_container_width=True,
-                hide_index=True
-            )
-
-        else:
-
-            st.info("কোনো Structure Break পাওয়া যায়নি।")
-
-
-    with st.expander("🔺 Swing High / Swing Low"):
-
-        swing_rows = []
-
-        for p in swing_highs:
-
-            swing_rows.append({
-                "Date": p["date"],
-                "Type": "Swing High",
-                "Price": p["price"],
-                "Confirmation Date": chart_data.loc[
-                    p["confirm_index"],
-                    "date"
-                ]
-            })
-
-        for p in swing_lows:
-
-            swing_rows.append({
-                "Date": p["date"],
-                "Type": "Swing Low",
-                "Price": p["price"],
-                "Confirmation Date": chart_data.loc[
-                    p["confirm_index"],
-                    "date"
-                ]
-            })
-
-        if swing_rows:
-
-            st.dataframe(
-                pd.DataFrame(swing_rows).sort_values(
-                    "Date",
-                    ascending=False
-                ),
-                use_container_width=True,
-                hide_index=True
-            )
-
-        else:
-
-            st.info("Swing point পাওয়া যায়নি।")
-
-
-    st.warning(
-        "এটি Daily OHLCV-ভিত্তিক প্রাথমিক rule-based SMC Engine। "
-        "এটি institutional order flow নিশ্চিত করে না এবং "
-        "কোনো নিশ্চিত buy/sell signal নয়।"
+    st.download_button(
+        label="Download Historical Data CSV",
+        data=historical_df.to_csv(index=False).encode("utf-8"),
+        file_name=(
+            f"{st.session_state.selected_symbol}_OHLCV.csv"
+        ),
+        mime="text/csv"
     )
 
 else:
 
     st.info(
-        "প্রথমে Trading Code লিখে Load Historical Data চাপো।"
+        "Historical data এখনো Load করা হয়নি।"
     )
 
 
 # ============================================================
-# FOOTER
+# END OF PART 1
+# PART 2 WILL ADD COMPLETE MARKET STRUCTURE ENGINE
+# ============================================================
+
+# ============================================================
+# PART 2: COMPLETE SMC MARKET STRUCTURE ENGINE
+# ============================================================
+
+# ------------------------------------------------------------
+# STRUCTURE CONFIGURATION
+# ------------------------------------------------------------
+
+SMC_DEFAULT_SETTINGS = {
+    "external_left": 5,
+    "external_right": 5,
+    "internal_left": 2,
+    "internal_right": 2,
+    "break_method": "Close",
+    "enable_mss_displacement": True,
+    "displacement_multiplier": 1.5,
+    "atr_period": 14
+}
+
+
+# ------------------------------------------------------------
+# ATR CALCULATION
+# ------------------------------------------------------------
+
+def calculate_atr(df, period=14):
+
+    data = df.copy()
+
+    previous_close = data["Close"].shift(1)
+
+    tr1 = data["High"] - data["Low"]
+
+    tr2 = (
+        data["High"] - previous_close
+    ).abs()
+
+    tr3 = (
+        data["Low"] - previous_close
+    ).abs()
+
+    true_range = pd.concat(
+        [tr1, tr2, tr3],
+        axis=1
+    ).max(axis=1)
+
+    return true_range.rolling(
+        period,
+        min_periods=1
+    ).mean()
+
+
+# ------------------------------------------------------------
+# SWING HIGH / LOW DETECTION
+# ------------------------------------------------------------
+
+def detect_swing_points(
+    df,
+    left=5,
+    right=5,
+    structure_type="External"
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    data["ATR"] = calculate_atr(data)
+
+    swings = []
+
+    if len(data) < left + right + 1:
+        return pd.DataFrame()
+
+    for i in range(left, len(data) - right):
+
+        current_high = data.loc[i, "High"]
+        current_low = data.loc[i, "Low"]
+
+        left_highs = data.loc[
+            i-left:i-1,
+            "High"
+        ]
+
+        right_highs = data.loc[
+            i+1:i+right,
+            "High"
+        ]
+
+        left_lows = data.loc[
+            i-left:i-1,
+            "Low"
+        ]
+
+        right_lows = data.loc[
+            i+1:i+right,
+            "Low"
+        ]
+
+        is_swing_high = (
+            current_high > left_highs.max()
+            and current_high >= right_highs.max()
+        )
+
+        is_swing_low = (
+            current_low < left_lows.min()
+            and current_low <= right_lows.min()
+        )
+
+        confirmation_index = i + right
+
+        confirmation_time = data.loc[
+            confirmation_index,
+            "Date"
+        ]
+
+        if is_swing_high:
+
+            swings.append({
+                "Index": i,
+                "Date": data.loc[i, "Date"],
+                "Confirmation Date": confirmation_time,
+                "Price": current_high,
+                "Type": "Swing High",
+                "Structure": structure_type,
+                "Status": "Confirmed"
+            })
+
+        if is_swing_low:
+
+            swings.append({
+                "Index": i,
+                "Date": data.loc[i, "Date"],
+                "Confirmation Date": confirmation_time,
+                "Price": current_low,
+                "Type": "Swing Low",
+                "Structure": structure_type,
+                "Status": "Confirmed"
+            })
+
+    return pd.DataFrame(swings)
+
+
+# ------------------------------------------------------------
+# PROVISIONAL SWING DETECTION
+# ------------------------------------------------------------
+
+def detect_provisional_swings(
+    df,
+    left=5,
+    structure_type="External"
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    provisional = []
+
+    if len(data) < left + 1:
+        return pd.DataFrame()
+
+    i = len(data) - 1
+
+    previous = data.iloc[i-left:i]
+
+    current = data.iloc[i]
+
+    if current["High"] > previous["High"].max():
+
+        provisional.append({
+            "Index": i,
+            "Date": current["Date"],
+            "Confirmation Date": None,
+            "Price": current["High"],
+            "Type": "Swing High",
+            "Structure": structure_type,
+            "Status": "Provisional"
+        })
+
+    if current["Low"] < previous["Low"].min():
+
+        provisional.append({
+            "Index": i,
+            "Date": current["Date"],
+            "Confirmation Date": None,
+            "Price": current["Low"],
+            "Type": "Swing Low",
+            "Structure": structure_type,
+            "Status": "Provisional"
+        })
+
+    return pd.DataFrame(provisional)
+
+
+# ------------------------------------------------------------
+# CLASSIFY HIGHER HIGH / LOWER HIGH
+# ------------------------------------------------------------
+
+def classify_swing_points(swings):
+
+    if swings is None or swings.empty:
+
+        return pd.DataFrame()
+
+    data = swings.copy()
+
+    data = data.sort_values(
+        "Index"
+    ).reset_index(drop=True)
+
+    data["Classification"] = ""
+
+    previous_high = None
+    previous_low = None
+
+    for i, row in data.iterrows():
+
+        if row["Type"] == "Swing High":
+
+            if previous_high is None:
+
+                classification = "Initial High"
+
+            elif row["Price"] > previous_high:
+
+                classification = "HH"
+
+            else:
+
+                classification = "LH"
+
+            previous_high = row["Price"]
+
+            data.loc[
+                i,
+                "Classification"
+            ] = classification
+
+        elif row["Type"] == "Swing Low":
+
+            if previous_low is None:
+
+                classification = "Initial Low"
+
+            elif row["Price"] > previous_low:
+
+                classification = "HL"
+
+            else:
+
+                classification = "LL"
+
+            previous_low = row["Price"]
+
+            data.loc[
+                i,
+                "Classification"
+            ] = classification
+
+    return data
+
+
+# ------------------------------------------------------------
+# DISPLACEMENT DETECTION
+# ------------------------------------------------------------
+
+def detect_displacement(
+    df,
+    index,
+    multiplier=1.5,
+    atr_period=14
+):
+
+    if index < 0 or index >= len(df):
+        return False
+
+    atr = calculate_atr(
+        df,
+        period=atr_period
+    )
+
+    candle = df.iloc[index]
+
+    candle_body = abs(
+        candle["Close"] - candle["Open"]
+    )
+
+    candle_range = (
+        candle["High"] - candle["Low"]
+    )
+
+    if pd.isna(atr.iloc[index]):
+        return False
+
+    if atr.iloc[index] <= 0:
+        return False
+
+    body_displacement = (
+        candle_body >= atr.iloc[index] * multiplier
+    )
+
+    range_displacement = (
+        candle_range >= atr.iloc[index] * multiplier
+    )
+
+    return bool(
+        body_displacement and range_displacement
+    )
+
+
+# ------------------------------------------------------------
+# STRUCTURE BREAK ENGINE
+# ------------------------------------------------------------
+
+def detect_structure_breaks(
+    df,
+    swings,
+    break_method="Close",
+    structure_type="External",
+    displacement_multiplier=1.5,
+    require_displacement=False
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    events = []
+
+    if swings is None or swings.empty:
+        return pd.DataFrame()
+
+    swing_data = swings.copy()
+
+    if "Confirmation Date" not in swing_data.columns:
+        return pd.DataFrame()
+
+    swing_data = swing_data.sort_values(
+        "Index"
+    ).reset_index(drop=True)
+
+    broken_highs = set()
+    broken_lows = set()
+
+    trend = "Neutral"
+
+    protected_high = None
+    protected_low = None
+
+    for i in range(len(data)):
+
+        candle = data.iloc[i]
+
+        available_swings = swing_data[
+            swing_data["Confirmation Date"] < candle["Date"]
+        ]
+
+        available_highs = available_swings[
+            available_swings["Type"] == "Swing High"
+        ]
+
+        available_lows = available_swings[
+            available_swings["Type"] == "Swing Low"
+        ]
+
+        current_high = None
+        current_low = None
+
+        if not available_highs.empty:
+
+            current_high = available_highs.iloc[-1]
+
+        if not available_lows.empty:
+
+            current_low = available_lows.iloc[-1]
+
+        bullish_break = False
+        bearish_break = False
+
+        break_price = None
+
+        if current_high is not None:
+
+            high_index = int(current_high["Index"])
+
+            if high_index not in broken_highs:
+
+                if break_method == "Close":
+
+                    bullish_break = (
+                        candle["Close"] > current_high["Price"]
+                    )
+
+                else:
+
+                    bullish_break = (
+                        candle["High"] > current_high["Price"]
+                    )
+
+                if bullish_break:
+
+                    break_price = current_high["Price"]
+
+                    broken_highs.add(high_index)
+
+        if current_low is not None:
+
+            low_index = int(current_low["Index"])
+
+            if low_index not in broken_lows:
+
+                if break_method == "Close":
+
+                    bearish_break = (
+                        candle["Close"] < current_low["Price"]
+                    )
+
+                else:
+
+                    bearish_break = (
+                        candle["Low"] < current_low["Price"]
+                    )
+
+                if bearish_break:
+
+                    break_price = current_low["Price"]
+
+                    broken_lows.add(low_index)
+
+        if not bullish_break and not bearish_break:
+            continue
+
+        if bullish_break and bearish_break:
+
+            continue
+
+        direction = (
+            "Bullish"
+            if bullish_break
+            else "Bearish"
+        )
+
+        index = i
+
+        displacement = detect_displacement(
+            data,
+            index,
+            multiplier=displacement_multiplier
+        )
+
+        if require_displacement and not displacement:
+            continue
+
+        previous_trend = trend
+
+        if previous_trend == "Neutral":
+
+            event_type = "BOS"
+
+        elif previous_trend == direction:
+
+            event_type = "BOS"
+
+        else:
+
+            event_type = "CHoCH"
+
+        if event_type == "CHoCH" and displacement:
+
+            event_type = "MSS"
+
+        if direction == "Bullish":
+
+            protected_low = (
+                current_low["Price"]
+                if current_low is not None
+                else protected_low
+            )
+
+            protected_high = None
+
+            trend = "Bullish"
+
+        else:
+
+            protected_high = (
+                current_high["Price"]
+                if current_high is not None
+                else protected_high
+            )
+
+            protected_low = None
+
+            trend = "Bearish"
+
+        events.append({
+
+            "Event ID": str(uuid.uuid4())[:8],
+
+            "Date": candle["Date"],
+
+            "Index": index,
+
+            "Event Type": event_type,
+
+            "Direction": direction,
+
+            "Structure": structure_type,
+
+            "Break Level": break_price,
+
+            "Break Price": (
+                candle["Close"]
+                if break_method == "Close"
+                else (
+                    candle["High"]
+                    if direction == "Bullish"
+                    else candle["Low"]
+                )
+            ),
+
+            "Previous Trend": previous_trend,
+
+            "New Trend": trend,
+
+            "Displacement": displacement,
+
+            "Protected High": protected_high,
+
+            "Protected Low": protected_low,
+
+            "Confirmation Status": "Confirmed",
+
+            "Break Method": break_method
+
+        })
+
+    return pd.DataFrame(events)
+
+
+# ------------------------------------------------------------
+# INTERNAL + EXTERNAL STRUCTURE
+# ------------------------------------------------------------
+
+def run_market_structure_engine(
+    df,
+    external_left=5,
+    external_right=5,
+    internal_left=2,
+    internal_right=2,
+    break_method="Close",
+    displacement_multiplier=1.5
+):
+
+    result = {}
+
+    if df is None or df.empty:
+
+        return result
+
+    data = df.copy()
+
+    data = data.sort_values(
+        "Date"
+    ).reset_index(drop=True)
+
+    # EXTERNAL STRUCTURE
+
+    external_swings = detect_swing_points(
+        data,
+        left=external_left,
+        right=external_right,
+        structure_type="External"
+    )
+
+    external_swings = classify_swing_points(
+        external_swings
+    )
+
+    external_events = detect_structure_breaks(
+        data,
+        external_swings,
+        break_method=break_method,
+        structure_type="External",
+        displacement_multiplier=displacement_multiplier
+    )
+
+    # INTERNAL STRUCTURE
+
+    internal_swings = detect_swing_points(
+        data,
+        left=internal_left,
+        right=internal_right,
+        structure_type="Internal"
+    )
+
+    internal_swings = classify_swing_points(
+        internal_swings
+    )
+
+    internal_events = detect_structure_breaks(
+        data,
+        internal_swings,
+        break_method=break_method,
+        structure_type="Internal",
+        displacement_multiplier=displacement_multiplier
+    )
+
+    # PROVISIONAL SWINGS
+
+    provisional_external = detect_provisional_swings(
+        data,
+        left=external_left,
+        structure_type="External"
+    )
+
+    provisional_internal = detect_provisional_swings(
+        data,
+        left=internal_left,
+        structure_type="Internal"
+    )
+
+    result["external_swings"] = external_swings
+
+    result["external_events"] = external_events
+
+    result["internal_swings"] = internal_swings
+
+    result["internal_events"] = internal_events
+
+    result["provisional_external"] = provisional_external
+
+    result["provisional_internal"] = provisional_internal
+
+    return result
+
+
+# ------------------------------------------------------------
+# PROTECTED HIGH / LOW SUMMARY
+# ------------------------------------------------------------
+
+def get_protected_levels(events):
+
+    if events is None or events.empty:
+
+        return {
+            "Protected High": None,
+            "Protected Low": None,
+            "Trend": "Neutral"
+        }
+
+    latest = events.iloc[-1]
+
+    return {
+
+        "Protected High": latest.get(
+            "Protected High",
+            None
+        ),
+
+        "Protected Low": latest.get(
+            "Protected Low",
+            None
+        ),
+
+        "Trend": latest.get(
+            "New Trend",
+            "Neutral"
+        )
+
+    }
+
+
+# ------------------------------------------------------------
+# STRUCTURE ENGINE DISPLAY
+# ------------------------------------------------------------
+
+def display_structure_analysis(df):
+
+    st.divider()
+
+    st.header(
+        "🏗️ Smart Money Market Structure"
+    )
+
+    if df is None or df.empty:
+
+        st.warning(
+            "Structure analysis-এর জন্য Historical OHLCV data প্রয়োজন।"
+        )
+
+        return {}
+
+    settings_col1, settings_col2, settings_col3 = st.columns(3)
+
+    with settings_col1:
+
+        external_sensitivity = st.number_input(
+            "External Swing Sensitivity",
+            min_value=2,
+            max_value=20,
+            value=5
+        )
+
+    with settings_col2:
+
+        internal_sensitivity = st.number_input(
+            "Internal Swing Sensitivity",
+            min_value=1,
+            max_value=10,
+            value=2
+        )
+
+    with settings_col3:
+
+        break_method = st.selectbox(
+            "Structure Break Method",
+            ["Close", "Wick"]
+        )
+
+    with st.expander("Advanced Structure Settings"):
+
+        displacement_multiplier = st.slider(
+            "Displacement Multiplier",
+            min_value=1.0,
+            max_value=4.0,
+            value=1.5,
+            step=0.1
+        )
+
+    result = run_market_structure_engine(
+
+        df,
+
+        external_left=external_sensitivity,
+
+        external_right=external_sensitivity,
+
+        internal_left=internal_sensitivity,
+
+        internal_right=internal_sensitivity,
+
+        break_method=break_method,
+
+        displacement_multiplier=displacement_multiplier
+
+    )
+
+    if not result:
+
+        st.warning(
+            "Structure calculation could not be completed."
+        )
+
+        return {}
+
+    external_events = result["external_events"]
+
+    internal_events = result["internal_events"]
+
+    external_swings = result["external_swings"]
+
+    internal_swings = result["internal_swings"]
+
+    # MARKET DIRECTION
+
+    protected = get_protected_levels(
+        external_events
+    )
+
+    st.subheader(
+        "📌 External Market Structure"
+    )
+
+    metric1, metric2, metric3 = st.columns(3)
+
+    metric1.metric(
+        "Market Trend",
+        protected["Trend"]
+    )
+
+    metric2.metric(
+        "Protected High",
+        format_number(protected["Protected High"])
+    )
+
+    metric3.metric(
+        "Protected Low",
+        format_number(protected["Protected Low"])
+    )
+
+    # EXTERNAL EVENTS
+
+    st.subheader(
+        "External BOS / CHoCH / MSS"
+    )
+
+    if external_events.empty:
+
+        st.info(
+            "No confirmed external structure break detected."
+        )
+
+    else:
+
+        st.dataframe(
+            external_events.sort_values(
+                "Date",
+                ascending=False
+            ),
+            use_container_width=True,
+            hide_index=True
+        )
+
+    # INTERNAL EVENTS
+
+    st.subheader(
+        "Internal Structure Events"
+    )
+
+    if internal_events.empty:
+
+        st.info(
+            "No confirmed internal structure break detected."
+        )
+
+    else:
+
+        st.dataframe(
+            internal_events.sort_values(
+                "Date",
+                ascending=False
+            ),
+            use_container_width=True,
+            hide_index=True
+        )
+
+    # SWING POINTS
+
+    with st.expander(
+        "External Swing High / Low"
+    ):
+
+        st.dataframe(
+            external_swings.sort_values(
+                "Index",
+                ascending=False
+            ) if not external_swings.empty else external_swings,
+            use_container_width=True,
+            hide_index=True
+        )
+
+    with st.expander(
+        "Internal Swing High / Low"
+    ):
+
+        st.dataframe(
+            internal_swings.sort_values(
+                "Index",
+                ascending=False
+            ) if not internal_swings.empty else internal_swings,
+            use_container_width=True,
+            hide_index=True
+        )
+
+    # PROVISIONAL SWINGS
+
+    with st.expander(
+        "Unconfirmed / Provisional Swing Points"
+    ):
+
+        st.write(
+            "এই পয়েন্টগুলো এখনো right-side confirmation পায়নি। "
+            "তাই এগুলো confirmed historical signal নয়।"
+        )
+
+        st.write(
+            "External Provisional Swings"
+        )
+
+        st.dataframe(
+            result["provisional_external"],
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.write(
+            "Internal Provisional Swings"
+        )
+
+        st.dataframe(
+            result["provisional_internal"],
+            use_container_width=True,
+            hide_index=True
+        )
+
+    return result
+
+
+# ============================================================
+# END OF PART 2
+# ============================================================
+
+# ============================================================
+# PART 3: ADVANCED SMART MONEY CONCEPTS ENGINE
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. ORDER BLOCK DETECTION
+# ------------------------------------------------------------
+
+def detect_order_blocks(
+    df,
+    structure_events,
+    lookback=10,
+    zone_method="Full Candle"
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    order_blocks = []
+
+    if data.empty or structure_events is None:
+        return pd.DataFrame()
+
+    if structure_events.empty:
+        return pd.DataFrame()
+
+    for _, event in structure_events.iterrows():
+
+        event_index = int(event["Index"])
+
+        direction = event["Direction"]
+
+        search_start = max(
+            0,
+            event_index - lookback
+        )
+
+        candidates = []
+
+        for j in range(search_start, event_index):
+
+            candle = data.iloc[j]
+
+            if direction == "Bullish":
+
+                if candle["Close"] < candle["Open"]:
+                    candidates.append(j)
+
+            elif direction == "Bearish":
+
+                if candle["Close"] > candle["Open"]:
+                    candidates.append(j)
+
+        if not candidates:
+            continue
+
+        ob_index = candidates[-1]
+
+        ob_candle = data.iloc[ob_index]
+
+        if zone_method == "Body Only":
+
+            zone_high = max(
+                ob_candle["Open"],
+                ob_candle["Close"]
+            )
+
+            zone_low = min(
+                ob_candle["Open"],
+                ob_candle["Close"]
+            )
+
+        else:
+
+            zone_high = ob_candle["High"]
+
+            zone_low = ob_candle["Low"]
+
+        if zone_high <= zone_low:
+            continue
+
+        order_blocks.append({
+
+            "OB ID": str(uuid.uuid4())[:8],
+
+            "Date": ob_candle["Date"],
+
+            "Index": ob_index,
+
+            "Direction": direction,
+
+            "Zone High": zone_high,
+
+            "Zone Low": zone_low,
+
+            "Midpoint": (
+                zone_high + zone_low
+            ) / 2,
+
+            "Related Event": event["Event Type"],
+
+            "Structure": event["Structure"],
+
+            "Break Date": event["Date"],
+
+            "Status": "Fresh"
+
+        })
+
+    return pd.DataFrame(order_blocks)
+
+
+# ------------------------------------------------------------
+# ORDER BLOCK STATUS
+# ------------------------------------------------------------
+
+def update_order_block_status(
+    df,
+    order_blocks
+):
+
+    if order_blocks is None or order_blocks.empty:
+        return pd.DataFrame()
+
+    data = df.copy().reset_index(drop=True)
+
+    result = order_blocks.copy()
+
+    for idx, ob in result.iterrows():
+
+        start_index = int(ob["Index"]) + 1
+
+        direction = ob["Direction"]
+
+        zone_high = float(ob["Zone High"])
+
+        zone_low = float(ob["Zone Low"])
+
+        status = "Fresh"
+
+        for i in range(start_index, len(data)):
+
+            candle = data.iloc[i]
+
+            if direction == "Bullish":
+
+                if candle["Low"] <= zone_high:
+
+                    status = "Mitigated"
+
+                if candle["Close"] < zone_low:
+
+                    status = "Invalidated"
+                    break
+
+            else:
+
+                if candle["High"] >= zone_low:
+
+                    status = "Mitigated"
+
+                if candle["Close"] > zone_high:
+
+                    status = "Invalidated"
+                    break
+
+        result.loc[idx, "Status"] = status
+
+    return result
+
+
+# ------------------------------------------------------------
+# 2. FAIR VALUE GAP DETECTION
+# ------------------------------------------------------------
+
+def detect_fair_value_gaps(
+    df,
+    minimum_gap_percent=0.0
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    gaps = []
+
+    if len(data) < 3:
+        return pd.DataFrame()
+
+    for i in range(2, len(data)):
+
+        first = data.iloc[i - 2]
+
+        middle = data.iloc[i - 1]
+
+        third = data.iloc[i]
+
+        # BULLISH FVG
+
+        if first["High"] < third["Low"]:
+
+            gap_low = first["High"]
+
+            gap_high = third["Low"]
+
+            gap_size = gap_high - gap_low
+
+            reference_price = abs(
+                middle["Close"]
+            )
+
+            gap_percent = (
+                gap_size / reference_price * 100
+                if reference_price > 0
+                else 0
+            )
+
+            if gap_percent >= minimum_gap_percent:
+
+                gaps.append({
+
+                    "FVG ID": str(uuid.uuid4())[:8],
+
+                    "Date": third["Date"],
+
+                    "Index": i,
+
+                    "Direction": "Bullish",
+
+                    "Zone High": gap_high,
+
+                    "Zone Low": gap_low,
+
+                    "Gap Size": gap_size,
+
+                    "Gap Percent": gap_percent,
+
+                    "Middle Candle Date": middle["Date"],
+
+                    "Status": "Fresh"
+
+                })
+
+        # BEARISH FVG
+
+        if first["Low"] > third["High"]:
+
+            gap_high = first["Low"]
+
+            gap_low = third["High"]
+
+            gap_size = gap_high - gap_low
+
+            reference_price = abs(
+                middle["Close"]
+            )
+
+            gap_percent = (
+                gap_size / reference_price * 100
+                if reference_price > 0
+                else 0
+            )
+
+            if gap_percent >= minimum_gap_percent:
+
+                gaps.append({
+
+                    "FVG ID": str(uuid.uuid4())[:8],
+
+                    "Date": third["Date"],
+
+                    "Index": i,
+
+                    "Direction": "Bearish",
+
+                    "Zone High": gap_high,
+
+                    "Zone Low": gap_low,
+
+                    "Gap Size": gap_size,
+
+                    "Gap Percent": gap_percent,
+
+                    "Middle Candle Date": middle["Date"],
+
+                    "Status": "Fresh"
+
+                })
+
+    return pd.DataFrame(gaps)
+
+
+# ------------------------------------------------------------
+# FVG MITIGATION AND INVALIDATION
+# ------------------------------------------------------------
+
+def update_fvg_status(
+    df,
+    fvgs
+):
+
+    if fvgs is None or fvgs.empty:
+        return pd.DataFrame()
+
+    data = df.copy().reset_index(drop=True)
+
+    result = fvgs.copy()
+
+    for idx, fvg in result.iterrows():
+
+        start_index = int(fvg["Index"]) + 1
+
+        direction = fvg["Direction"]
+
+        zone_high = float(fvg["Zone High"])
+
+        zone_low = float(fvg["Zone Low"])
+
+        status = "Fresh"
+
+        for i in range(start_index, len(data)):
+
+            candle = data.iloc[i]
+
+            if direction == "Bullish":
+
+                if candle["Low"] <= zone_high:
+
+                    status = "Partially Mitigated"
+
+                if candle["Low"] <= zone_low:
+
+                    status = "Fully Mitigated"
+
+                if candle["Close"] < zone_low:
+
+                    status = "Invalidated"
+                    break
+
+            else:
+
+                if candle["High"] >= zone_low:
+
+                    status = "Partially Mitigated"
+
+                if candle["High"] >= zone_high:
+
+                    status = "Fully Mitigated"
+
+                if candle["Close"] > zone_high:
+
+                    status = "Invalidated"
+                    break
+
+        result.loc[idx, "Status"] = status
+
+    return result
+
+
+# ------------------------------------------------------------
+# 3. EQUAL HIGH / EQUAL LOW DETECTION
+# ------------------------------------------------------------
+
+def detect_equal_highs_lows(
+    swings,
+    tolerance_percent=0.15
+):
+
+    if swings is None or swings.empty:
+        return pd.DataFrame()
+
+    data = swings.copy()
+
+    results = []
+
+    highs = data[
+        data["Type"] == "Swing High"
+    ].sort_values("Index")
+
+    lows = data[
+        data["Type"] == "Swing Low"
+    ].sort_values("Index")
+
+    # EQUAL HIGHS
+
+    high_records = highs.to_dict("records")
+
+    for i in range(len(high_records)):
+
+        first = high_records[i]
+
+        for j in range(i + 1, len(high_records)):
+
+            second = high_records[j]
+
+            base = abs(first["Price"])
+
+            if base == 0:
+                continue
+
+            difference = abs(
+                first["Price"] - second["Price"]
+            )
+
+            tolerance = (
+                base * tolerance_percent / 100
+            )
+
+            if difference <= tolerance:
+
+                results.append({
+
+                    "Type": "Equal High",
+
+                    "Direction": "BSL",
+
+                    "First Date": first["Date"],
+
+                    "Second Date": second["Date"],
+
+                    "First Price": first["Price"],
+
+                    "Second Price": second["Price"],
+
+                    "Level": (
+                        first["Price"] + second["Price"]
+                    ) / 2,
+
+                    "Tolerance %": tolerance_percent
+
+                })
+
+                break
+
+    # EQUAL LOWS
+
+    low_records = lows.to_dict("records")
+
+    for i in range(len(low_records)):
+
+        first = low_records[i]
+
+        for j in range(i + 1, len(low_records)):
+
+            second = low_records[j]
+
+            base = abs(first["Price"])
+
+            if base == 0:
+                continue
+
+            difference = abs(
+                first["Price"] - second["Price"]
+            )
+
+            tolerance = (
+                base * tolerance_percent / 100
+            )
+
+            if difference <= tolerance:
+
+                results.append({
+
+                    "Type": "Equal Low",
+
+                    "Direction": "SSL",
+
+                    "First Date": first["Date"],
+
+                    "Second Date": second["Date"],
+
+                    "First Price": first["Price"],
+
+                    "Second Price": second["Price"],
+
+                    "Level": (
+                        first["Price"] + second["Price"]
+                    ) / 2,
+
+                    "Tolerance %": tolerance_percent
+
+                })
+
+                break
+
+    return pd.DataFrame(results)
+
+
+# ------------------------------------------------------------
+# 4. LIQUIDITY POOLS
+# ------------------------------------------------------------
+
+def detect_liquidity_pools(
+    swings,
+    tolerance_percent=0.15
+):
+
+    if swings is None or swings.empty:
+        return pd.DataFrame()
+
+    equal_levels = detect_equal_highs_lows(
+        swings,
+        tolerance_percent
+    )
+
+    pools = []
+
+    if not equal_levels.empty:
+
+        for _, row in equal_levels.iterrows():
+
+            pools.append({
+
+                "Pool ID": str(uuid.uuid4())[:8],
+
+                "Date": row["Second Date"],
+
+                "Liquidity Type": row["Direction"],
+
+                "Pool Type": row["Type"],
+
+                "Level": row["Level"],
+
+                "Status": "Potential Liquidity",
+
+                "Source": "Equal High / Equal Low"
+
+            })
+
+    # INDIVIDUAL SWING LIQUIDITY
+
+    for _, swing in swings.iterrows():
+
+        if swing["Type"] == "Swing High":
+
+            liquidity_type = "BSL"
+
+        else:
+
+            liquidity_type = "SSL"
+
+        pools.append({
+
+            "Pool ID": str(uuid.uuid4())[:8],
+
+            "Date": swing["Date"],
+
+            "Liquidity Type": liquidity_type,
+
+            "Pool Type": swing["Type"],
+
+            "Level": swing["Price"],
+
+            "Status": "Potential Liquidity",
+
+            "Source": "Confirmed Swing"
+
+        })
+
+    return pd.DataFrame(pools)
+
+
+# ------------------------------------------------------------
+# 5. LIQUIDITY SWEEP DETECTION
+# ------------------------------------------------------------
+
+def detect_liquidity_sweeps(
+    df,
+    liquidity_pools
+):
+
+    if (
+        df is None
+        or df.empty
+        or liquidity_pools is None
+        or liquidity_pools.empty
+    ):
+
+        return pd.DataFrame()
+
+    data = df.copy().reset_index(drop=True)
+
+    sweeps = []
+
+    for _, pool in liquidity_pools.iterrows():
+
+        level = float(pool["Level"])
+
+        liquidity_type = pool["Liquidity Type"]
+
+        pool_date = pool["Date"]
+
+        for i in range(len(data)):
+
+            candle = data.iloc[i]
+
+            if candle["Date"] <= pool_date:
+                continue
+
+            if liquidity_type == "BSL":
+
+                swept = (
+                    candle["High"] > level
+                    and candle["Close"] < level
+                )
+
+                if swept:
+
+                    sweeps.append({
+
+                        "Date": candle["Date"],
+
+                        "Index": i,
+
+                        "Liquidity Type": "BSL",
+
+                        "Direction": "Bearish",
+
+                        "Swept Level": level,
+
+                        "Sweep Price": candle["High"],
+
+                        "Close Price": candle["Close"],
+
+                        "Confirmation": "Wick Sweep + Close Back"
+
+                    })
+
+                    break
+
+            elif liquidity_type == "SSL":
+
+                swept = (
+                    candle["Low"] < level
+                    and candle["Close"] > level
+                )
+
+                if swept:
+
+                    sweeps.append({
+
+                        "Date": candle["Date"],
+
+                        "Index": i,
+
+                        "Liquidity Type": "SSL",
+
+                        "Direction": "Bullish",
+
+                        "Swept Level": level,
+
+                        "Sweep Price": candle["Low"],
+
+                        "Close Price": candle["Close"],
+
+                        "Confirmation": "Wick Sweep + Close Back"
+
+                    })
+
+                    break
+
+    return pd.DataFrame(sweeps)
+
+
+# ------------------------------------------------------------
+# 6. PREMIUM / DISCOUNT / EQUILIBRIUM
+# ------------------------------------------------------------
+
+def calculate_premium_discount(
+    df,
+    swings
+):
+
+    if df is None or df.empty:
+
+        return {}
+
+    if swings is None or swings.empty:
+
+        return {}
+
+    highs = swings[
+        swings["Type"] == "Swing High"
+    ]
+
+    lows = swings[
+        swings["Type"] == "Swing Low"
+    ]
+
+    if highs.empty or lows.empty:
+
+        return {}
+
+    latest_high = highs.iloc[-1]
+
+    latest_low = lows.iloc[-1]
+
+    range_high = float(
+        latest_high["Price"]
+    )
+
+    range_low = float(
+        latest_low["Price"]
+    )
+
+    if range_high <= range_low:
+
+        return {}
+
+    equilibrium = (
+        range_high + range_low
+    ) / 2
+
+    current_price = float(
+        df.iloc[-1]["Close"]
+    )
+
+    if current_price > equilibrium:
+
+        zone = "Premium"
+
+    elif current_price < equilibrium:
+
+        zone = "Discount"
+
+    else:
+
+        zone = "Equilibrium"
+
+    return {
+
+        "Range High": range_high,
+
+        "Range Low": range_low,
+
+        "Equilibrium": equilibrium,
+
+        "Current Price": current_price,
+
+        "Current Zone": zone,
+
+        "Range Size": range_high - range_low
+
+    }
+
+
+# ------------------------------------------------------------
+# 7. DISPLACEMENT HISTORY
+# ------------------------------------------------------------
+
+def build_displacement_history(
+    df,
+    multiplier=1.5,
+    atr_period=14
+):
+
+    if df is None or df.empty:
+        return pd.DataFrame()
+
+    data = df.copy().reset_index(drop=True)
+
+    atr = calculate_atr(
+        data,
+        period=atr_period
+    )
+
+    records = []
+
+    for i in range(len(data)):
+
+        candle = data.iloc[i]
+
+        body = abs(
+            candle["Close"] - candle["Open"]
+        )
+
+        candle_range = (
+            candle["High"] - candle["Low"]
+        )
+
+        current_atr = atr.iloc[i]
+
+        if pd.isna(current_atr) or current_atr <= 0:
+            continue
+
+        if (
+            body >= current_atr * multiplier
+            and candle_range >= current_atr * multiplier
+        ):
+
+            if candle["Close"] > candle["Open"]:
+
+                direction = "Bullish"
+
+            elif candle["Close"] < candle["Open"]:
+
+                direction = "Bearish"
+
+            else:
+
+                direction = "Neutral"
+
+            records.append({
+
+                "Date": candle["Date"],
+
+                "Index": i,
+
+                "Direction": direction,
+
+                "Open": candle["Open"],
+
+                "High": candle["High"],
+
+                "Low": candle["Low"],
+
+                "Close": candle["Close"],
+
+                "Body Size": body,
+
+                "Candle Range": candle_range,
+
+                "ATR": current_atr,
+
+                "Displacement Ratio": (
+                    body / current_atr
+                )
+
+            })
+
+    return pd.DataFrame(records)
+
+
+# ------------------------------------------------------------
+# 8. ADVANCED SMC ENGINE INTEGRATION
+# ------------------------------------------------------------
+
+def run_advanced_smc_engine(
+    df,
+    structure_result,
+    ob_lookback=10,
+    ob_zone_method="Full Candle",
+    fvg_minimum_percent=0.0,
+    equal_tolerance=0.15,
+    displacement_multiplier=1.5
+):
+
+    result = {}
+
+    if df is None or df.empty:
+        return result
+
+    if not structure_result:
+        return result
+
+    external_swings = structure_result.get(
+        "external_swings",
+        pd.DataFrame()
+    )
+
+    external_events = structure_result.get(
+        "external_events",
+        pd.DataFrame()
+    )
+
+    # ORDER BLOCKS
+
+    obs = detect_order_blocks(
+        df,
+        external_events,
+        lookback=ob_lookback,
+        zone_method=ob_zone_method
+    )
+
+    obs = update_order_block_status(
+        df,
+        obs
+    )
+
+    # FAIR VALUE GAPS
+
+    fvgs = detect_fair_value_gaps(
+        df,
+        minimum_gap_percent=fvg_minimum_percent
+    )
+
+    fvgs = update_fvg_status(
+        df,
+        fvgs
+    )
+
+    # EQUAL HIGHS / LOWS
+
+    equal_levels = detect_equal_highs_lows(
+        external_swings,
+        tolerance_percent=equal_tolerance
+    )
+
+    # LIQUIDITY POOLS
+
+    liquidity = detect_liquidity_pools(
+        external_swings,
+        tolerance_percent=equal_tolerance
+    )
+
+    # LIQUIDITY SWEEPS
+
+    sweeps = detect_liquidity_sweeps(
+        df,
+        liquidity
+    )
+
+    # PREMIUM / DISCOUNT
+
+    premium_discount = calculate_premium_discount(
+        df,
+        external_swings
+    )
+
+    # DISPLACEMENT
+
+    displacement = build_displacement_history(
+        df,
+        multiplier=displacement_multiplier
+    )
+
+    result["order_blocks"] = obs
+
+    result["fvgs"] = fvgs
+
+    result["equal_levels"] = equal_levels
+
+    result["liquidity"] = liquidity
+
+    result["sweeps"] = sweeps
+
+    result["premium_discount"] = premium_discount
+
+    result["displacement"] = displacement
+
+    return result
+
+
+# ============================================================
+# END OF PART 3
+# ============================================================
+
+# ============================================================
+# PART 4: MTF + CONFLUENCE + CHART + EVENT HISTORY
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. MULTI-TIMEFRAME DATA
+# ------------------------------------------------------------
+
+def resample_ohlcv(df, timeframe="Weekly"):
+
+    if df is None or df.empty:
+        return pd.DataFrame()
+
+    data = df.copy()
+
+    data["Date"] = pd.to_datetime(data["Date"])
+
+    data = data.set_index("Date").sort_index()
+
+    if timeframe == "Weekly":
+        rule = "W-FRI"
+
+    elif timeframe == "Monthly":
+        rule = "ME"
+
+    else:
+        return data.reset_index()
+
+    try:
+
+        result = data.resample(rule).agg({
+
+            "Open": "first",
+            "High": "max",
+            "Low": "min",
+            "Close": "last",
+            "Volume": "sum"
+
+        })
+
+    except ValueError:
+
+        if timeframe == "Monthly":
+
+            result = data.resample("M").agg({
+
+                "Open": "first",
+                "High": "max",
+                "Low": "min",
+                "Close": "last",
+                "Volume": "sum"
+
+            })
+
+        else:
+            raise
+
+    result = result.dropna(
+        subset=["Open", "High", "Low", "Close"]
+    )
+
+    result = result.reset_index()
+
+    return result
+
+
+# ------------------------------------------------------------
+# 2. MULTI-TIMEFRAME STRUCTURE ANALYSIS
+# ------------------------------------------------------------
+
+def run_multi_timeframe_analysis(df):
+
+    results = {}
+
+    if df is None or df.empty:
+        return results
+
+    timeframe_data = {
+
+        "Daily": df.copy(),
+
+        "Weekly": resample_ohlcv(
+            df,
+            "Weekly"
+        ),
+
+        "Monthly": resample_ohlcv(
+            df,
+            "Monthly"
+        )
+
+    }
+
+    for timeframe, timeframe_df in timeframe_data.items():
+
+        if timeframe_df is None or len(timeframe_df) < 15:
+
+            results[timeframe] = {
+
+                "Status": "Insufficient Data",
+
+                "Trend": "Unavailable",
+
+                "Events": pd.DataFrame(),
+
+                "Candles": len(timeframe_df)
+
+            }
+
+            continue
+
+        structure = run_market_structure_engine(
+
+            timeframe_df,
+
+            external_left=5,
+
+            external_right=5,
+
+            internal_left=2,
+
+            internal_right=2,
+
+            break_method="Close"
+
+        )
+
+        external_events = structure.get(
+            "external_events",
+            pd.DataFrame()
+        )
+
+        protected = get_protected_levels(
+            external_events
+        )
+
+        results[timeframe] = {
+
+            "Status": "Available",
+
+            "Trend": protected["Trend"],
+
+            "Events": external_events,
+
+            "Structure": structure,
+
+            "Candles": len(timeframe_df)
+
+        }
+
+    return results
+
+
+# ------------------------------------------------------------
+# 3. SMC CONFLUENCE SCORE
+# ------------------------------------------------------------
+
+def calculate_smc_confluence(
+    structure_result,
+    advanced_result,
+    current_price
+):
+
+    bullish_score = 0
+    bearish_score = 0
+
+    bullish_reasons = []
+    bearish_reasons = []
+
+    if not structure_result or not advanced_result:
+
+        return {
+
+            "Bullish Score": 0,
+            "Bearish Score": 0,
+            "Bias": "Insufficient Data",
+            "Bullish Reasons": [],
+            "Bearish Reasons": []
+
+        }
+
+    external_events = structure_result.get(
+        "external_events",
+        pd.DataFrame()
+    )
+
+    order_blocks = advanced_result.get(
+        "order_blocks",
+        pd.DataFrame()
+    )
+
+    fvgs = advanced_result.get(
+        "fvgs",
+        pd.DataFrame()
+    )
+
+    sweeps = advanced_result.get(
+        "sweeps",
+        pd.DataFrame()
+    )
+
+    premium_discount = advanced_result.get(
+        "premium_discount",
+        {}
+    )
+
+    # EXTERNAL STRUCTURE
+
+    if not external_events.empty:
+
+        latest_event = external_events.iloc[-1]
+
+        if latest_event["Direction"] == "Bullish":
+
+            bullish_score += 25
+
+            bullish_reasons.append(
+                "Latest external structure is bullish."
+            )
+
+        elif latest_event["Direction"] == "Bearish":
+
+            bearish_score += 25
+
+            bearish_reasons.append(
+                "Latest external structure is bearish."
+            )
+
+    # ORDER BLOCKS
+
+    if not order_blocks.empty:
+
+        active_obs = order_blocks[
+            order_blocks["Status"].isin(
+                ["Fresh", "Mitigated"]
+            )
+        ]
+
+        if not active_obs.empty:
+
+            nearby_bullish = active_obs[
+                (active_obs["Direction"] == "Bullish")
+                & (current_price >= active_obs["Zone Low"])
+                & (current_price <= active_obs["Zone High"])
+            ]
+
+            nearby_bearish = active_obs[
+                (active_obs["Direction"] == "Bearish")
+                & (current_price >= active_obs["Zone Low"])
+                & (current_price <= active_obs["Zone High"])
+            ]
+
+            if not nearby_bullish.empty:
+
+                bullish_score += 20
+
+                bullish_reasons.append(
+                    "Price is inside a bullish Order Block."
+                )
+
+            if not nearby_bearish.empty:
+
+                bearish_score += 20
+
+                bearish_reasons.append(
+                    "Price is inside a bearish Order Block."
+                )
+
+    # FAIR VALUE GAP
+
+    if not fvgs.empty:
+
+        active_fvgs = fvgs[
+            fvgs["Status"].isin(
+                ["Fresh", "Partially Mitigated"]
+            )
+        ]
+
+        bullish_fvgs = active_fvgs[
+            (active_fvgs["Direction"] == "Bullish")
+            & (current_price >= active_fvgs["Zone Low"])
+            & (current_price <= active_fvgs["Zone High"])
+        ]
+
+        bearish_fvgs = active_fvgs[
+            (active_fvgs["Direction"] == "Bearish")
+            & (current_price >= active_fvgs["Zone Low"])
+            & (current_price <= active_fvgs["Zone High"])
+        ]
+
+        if not bullish_fvgs.empty:
+
+            bullish_score += 15
+
+            bullish_reasons.append(
+                "Price is inside a bullish FVG."
+            )
+
+        if not bearish_fvgs.empty:
+
+            bearish_score += 15
+
+            bearish_reasons.append(
+                "Price is inside a bearish FVG."
+            )
+
+    # LIQUIDITY SWEEPS
+
+    if not sweeps.empty:
+
+        recent_sweeps = sweeps.tail(5)
+
+        if (
+            recent_sweeps["Direction"] == "Bullish"
+        ).any():
+
+            bullish_score += 20
+
+            bullish_reasons.append(
+                "Recent bullish liquidity sweep detected."
+            )
+
+        if (
+            recent_sweeps["Direction"] == "Bearish"
+        ).any():
+
+            bearish_score += 20
+
+            bearish_reasons.append(
+                "Recent bearish liquidity sweep detected."
+            )
+
+    # PREMIUM / DISCOUNT
+
+    if premium_discount:
+
+        current_zone = premium_discount.get(
+            "Current Zone"
+        )
+
+        if current_zone == "Discount":
+
+            bullish_score += 10
+
+            bullish_reasons.append(
+                "Price is in the calculated Discount zone."
+            )
+
+        elif current_zone == "Premium":
+
+            bearish_score += 10
+
+            bearish_reasons.append(
+                "Price is in the calculated Premium zone."
+            )
+
+    bullish_score = min(
+        bullish_score,
+        100
+    )
+
+    bearish_score = min(
+        bearish_score,
+        100
+    )
+
+    if bullish_score > bearish_score:
+
+        bias = "Bullish"
+
+    elif bearish_score > bullish_score:
+
+        bias = "Bearish"
+
+    else:
+
+        bias = "Neutral / Conflicting"
+
+    return {
+
+        "Bullish Score": bullish_score,
+
+        "Bearish Score": bearish_score,
+
+        "Bias": bias,
+
+        "Bullish Reasons": bullish_reasons,
+
+        "Bearish Reasons": bearish_reasons
+
+    }
+
+
+# ------------------------------------------------------------
+# 4. SMC EVENT HISTORY
+# ------------------------------------------------------------
+
+def build_smc_event_history(
+    symbol,
+    structure_result,
+    advanced_result
+):
+
+    records = []
+
+    if structure_result:
+
+        for structure_name in [
+            "external_events",
+            "internal_events"
+        ]:
+
+            events = structure_result.get(
+                structure_name,
+                pd.DataFrame()
+            )
+
+            if events is not None and not events.empty:
+
+                for _, event in events.iterrows():
+
+                    records.append({
+
+                        "Event ID": event.get(
+                            "Event ID",
+                            str(uuid.uuid4())[:8]
+                        ),
+
+                        "Symbol": symbol,
+
+                        "Timeframe": "Daily",
+
+                        "Event Type": event.get(
+                            "Event Type",
+                            "Structure Event"
+                        ),
+
+                        "Direction": event.get(
+                            "Direction",
+                            "Unknown"
+                        ),
+
+                        "Date": event.get(
+                            "Date",
+                            None
+                        ),
+
+                        "Price": event.get(
+                            "Break Price",
+                            None
+                        ),
+
+                        "Zone High": None,
+
+                        "Zone Low": None,
+
+                        "Confirmation": event.get(
+                            "Confirmation Status",
+                            "Confirmed"
+                        ),
+
+                        "Status": "Historical",
+
+                        "Structure": event.get(
+                            "Structure",
+                            "Unknown"
+                        )
+
+                    })
+
+    if advanced_result:
+
+        # ORDER BLOCK EVENTS
+
+        obs = advanced_result.get(
+            "order_blocks",
+            pd.DataFrame()
+        )
+
+        if obs is not None and not obs.empty:
+
+            for _, ob in obs.iterrows():
+
+                records.append({
+
+                    "Event ID": ob.get(
+                        "OB ID",
+                        str(uuid.uuid4())[:8]
+                    ),
+
+                    "Symbol": symbol,
+
+                    "Timeframe": "Daily",
+
+                    "Event Type": "Order Block",
+
+                    "Direction": ob["Direction"],
+
+                    "Date": ob["Date"],
+
+                    "Price": ob["Midpoint"],
+
+                    "Zone High": ob["Zone High"],
+
+                    "Zone Low": ob["Zone Low"],
+
+                    "Confirmation": "Confirmed",
+
+                    "Status": ob["Status"],
+
+                    "Structure": ob["Structure"]
+
+                })
+
+        # FVG EVENTS
+
+        fvgs = advanced_result.get(
+            "fvgs",
+            pd.DataFrame()
+        )
+
+        if fvgs is not None and not fvgs.empty:
+
+            for _, fvg in fvgs.iterrows():
+
+                records.append({
+
+                    "Event ID": fvg.get(
+                        "FVG ID",
+                        str(uuid.uuid4())[:8]
+                    ),
+
+                    "Symbol": symbol,
+
+                    "Timeframe": "Daily",
+
+                    "Event Type": "FVG",
+
+                    "Direction": fvg["Direction"],
+
+                    "Date": fvg["Date"],
+
+                    "Price": (
+                        fvg["Zone High"] + fvg["Zone Low"]
+                    ) / 2,
+
+                    "Zone High": fvg["Zone High"],
+
+                    "Zone Low": fvg["Zone Low"],
+
+                    "Confirmation": "Confirmed",
+
+                    "Status": fvg["Status"],
+
+                    "Structure": "Price Imbalance"
+
+                })
+
+        # LIQUIDITY SWEEPS
+
+        sweeps = advanced_result.get(
+            "sweeps",
+            pd.DataFrame()
+        )
+
+        if sweeps is not None and not sweeps.empty:
+
+            for _, sweep in sweeps.iterrows():
+
+                records.append({
+
+                    "Event ID": str(uuid.uuid4())[:8],
+
+                    "Symbol": symbol,
+
+                    "Timeframe": "Daily",
+
+                    "Event Type": "Liquidity Sweep",
+
+                    "Direction": sweep["Direction"],
+
+                    "Date": sweep["Date"],
+
+                    "Price": sweep["Sweep Price"],
+
+                    "Zone High": None,
+
+                    "Zone Low": None,
+
+                    "Confirmation": "Confirmed",
+
+                    "Status": "Historical",
+
+                    "Structure": sweep["Liquidity Type"]
+
+                })
+
+    if not records:
+        return pd.DataFrame()
+
+    result = pd.DataFrame(records)
+
+    result = result.sort_values(
+        "Date",
+        ascending=False
+    )
+
+    return result.reset_index(drop=True)
+
+
+# ------------------------------------------------------------
+# 5. ADVANCED SMC CHART
+# ------------------------------------------------------------
+
+def create_smc_chart(
+    df,
+    symbol,
+    structure_result,
+    advanced_result,
+    show_swings=True,
+    show_structure=True,
+    show_order_blocks=True,
+    show_fvg=True,
+    show_liquidity=True,
+    show_volume=True
+):
+
+    if df is None or df.empty:
+        return None
+
+    data = df.copy()
+
+    rows = 2 if show_volume else 1
+
+    row_heights = (
+        [0.75, 0.25]
+        if show_volume
+        else [1.0]
+    )
+
+    fig = make_subplots(
+
+        rows=rows,
+
+        cols=1,
+
+        shared_xaxes=True,
+
+        vertical_spacing=0.04,
+
+        row_heights=row_heights
+
+    )
+
+    # CANDLESTICK
+
+    fig.add_trace(
+
+        go.Candlestick(
+
+            x=data["Date"],
+
+            open=data["Open"],
+
+            high=data["High"],
+
+            low=data["Low"],
+
+            close=data["Close"],
+
+            name="Price",
+
+            increasing_line_color="#00B386",
+
+            decreasing_line_color="#EF5350"
+
+        ),
+
+        row=1,
+
+        col=1
+
+    )
+
+    # VOLUME
+
+    if show_volume:
+
+        volume_colors = [
+
+            "#00B386"
+            if close >= open_
+            else "#EF5350"
+
+            for open_, close in zip(
+                data["Open"],
+                data["Close"]
+            )
+
+        ]
+
+        fig.add_trace(
+
+            go.Bar(
+
+                x=data["Date"],
+
+                y=data["Volume"],
+
+                name="Volume",
+
+                marker_color=volume_colors,
+
+                opacity=0.65
+
+            ),
+
+            row=2,
+
+            col=1
+
+        )
+
+    # SWING POINTS
+
+    if show_swings and structure_result:
+
+        swings = structure_result.get(
+            "external_swings",
+            pd.DataFrame()
+        )
+
+        if not swings.empty:
+
+            high_points = swings[
+                swings["Type"] == "Swing High"
+            ]
+
+            low_points = swings[
+                swings["Type"] == "Swing Low"
+            ]
+
+            if not high_points.empty:
+
+                fig.add_trace(
+
+                    go.Scatter(
+
+                        x=high_points["Date"],
+
+                        y=high_points["Price"],
+
+                        mode="markers+text",
+
+                        name="Swing High",
+
+                        text=high_points["Classification"],
+
+                        textposition="top center",
+
+                        marker=dict(
+                            symbol="triangle-down",
+                            size=10,
+                            color="#FF7043"
+                        )
+
+                    ),
+
+                    row=1,
+
+                    col=1
+
+                )
+
+            if not low_points.empty:
+
+                fig.add_trace(
+
+                    go.Scatter(
+
+                        x=low_points["Date"],
+
+                        y=low_points["Price"],
+
+                        mode="markers+text",
+
+                        name="Swing Low",
+
+                        text=low_points["Classification"],
+
+                        textposition="bottom center",
+
+                        marker=dict(
+                            symbol="triangle-up",
+                            size=10,
+                            color="#29B6F6"
+                        )
+
+                    ),
+
+                    row=1,
+
+                    col=1
+
+                )
+
+    # STRUCTURE LABELS
+
+    if show_structure and structure_result:
+
+        events = structure_result.get(
+            "external_events",
+            pd.DataFrame()
+        )
+
+        if not events.empty:
+
+            for _, event in events.iterrows():
+
+                color = (
+                    "#00B386"
+                    if event["Direction"] == "Bullish"
+                    else "#EF5350"
+                )
+
+                fig.add_annotation(
+
+                    x=event["Date"],
+
+                    y=event["Break Price"],
+
+                    text=event["Event Type"],
+
+                    showarrow=True,
+
+                    arrowhead=2,
+
+                    arrowcolor=color,
+
+                    font=dict(
+                        color=color,
+                        size=10
+                    ),
+
+                    row=1,
+
+                    col=1
+
+                )
+
+    # ORDER BLOCK ZONES
+
+    if show_order_blocks and advanced_result:
+
+        obs = advanced_result.get(
+            "order_blocks",
+            pd.DataFrame()
+        )
+
+        if not obs.empty:
+
+            for _, ob in obs.tail(20).iterrows():
+
+                if ob["Status"] == "Invalidated":
+                    continue
+
+                color = (
+                    "rgba(0,179,134,0.15)"
+                    if ob["Direction"] == "Bullish"
+                    else "rgba(239,83,80,0.15)"
+                )
+
+                fig.add_shape(
+
+                    type="rect",
+
+                    x0=ob["Date"],
+
+                    x1=data["Date"].iloc[-1],
+
+                    y0=ob["Zone Low"],
+
+                    y1=ob["Zone High"],
+
+                    fillcolor=color,
+
+                    line=dict(width=1),
+
+                    layer="below",
+
+                    row=1,
+
+                    col=1
+
+                )
+
+    # FVG ZONES
+
+    if show_fvg and advanced_result:
+
+        fvgs = advanced_result.get(
+            "fvgs",
+            pd.DataFrame()
+        )
+
+        if not fvgs.empty:
+
+            for _, fvg in fvgs.tail(20).iterrows():
+
+                if fvg["Status"] == "Invalidated":
+                    continue
+
+                color = (
+                    "rgba(41,182,246,0.14)"
+                    if fvg["Direction"] == "Bullish"
+                    else "rgba(255,167,38,0.14)"
+                )
+
+                fig.add_shape(
+
+                    type="rect",
+
+                    x0=fvg["Date"],
+
+                    x1=data["Date"].iloc[-1],
+
+                    y0=fvg["Zone Low"],
+
+                    y1=fvg["Zone High"],
+
+                    fillcolor=color,
+
+                    line=dict(width=1),
+
+                    layer="below",
+
+                    row=1,
+
+                    col=1
+
+                )
+
+    # LIQUIDITY SWEEP MARKERS
+
+    if show_liquidity and advanced_result:
+
+        sweeps = advanced_result.get(
+            "sweeps",
+            pd.DataFrame()
+        )
+
+        if not sweeps.empty:
+
+            for _, sweep in sweeps.iterrows():
+
+                fig.add_trace(
+
+                    go.Scatter(
+
+                        x=[sweep["Date"]],
+
+                        y=[sweep["Sweep Price"]],
+
+                        mode="markers+text",
+
+                        text=["SWEEP"],
+
+                        textposition="top center",
+
+                        name="Liquidity Sweep",
+
+                        marker=dict(
+
+                            symbol="diamond",
+
+                            size=11,
+
+                            color=(
+                                "#00B386"
+                                if sweep["Direction"] == "Bullish"
+                                else "#EF5350"
+                            )
+
+                        )
+
+                    ),
+
+                    row=1,
+
+                    col=1
+
+                )
+
+    fig.update_layout(
+
+        title=f"{symbol} — Smart Money Concepts Chart",
+
+        template="plotly_dark",
+
+        height=850,
+
+        xaxis_rangeslider_visible=False,
+
+        hovermode="x unified",
+
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="left",
+            x=0
+        ),
+
+        margin=dict(
+            l=50,
+            r=50,
+            t=90,
+            b=50
+        )
+
+    )
+
+    fig.update_yaxes(
+        title_text="Price",
+        row=1,
+        col=1
+    )
+
+    if show_volume:
+
+        fig.update_yaxes(
+            title_text="Volume",
+            row=2,
+            col=1
+        )
+
+    fig.update_xaxes(
+        showgrid=True,
+        gridcolor="rgba(150,150,150,0.15)"
+    )
+
+    fig.update_yaxes(
+        showgrid=True,
+        gridcolor="rgba(150,150,150,0.15)"
+    )
+
+    return fig
+
+
+# ------------------------------------------------------------
+# 6. FINAL SMC DASHBOARD
+# ------------------------------------------------------------
+
+def run_final_smc_dashboard(df, symbol):
+
+    if df is None or df.empty:
+
+        st.warning(
+            "SMC Dashboard চালানোর জন্য Historical Data Load করুন।"
+        )
+
+        return
+
+    st.divider()
+
+    st.header(
+        "🧠 Complete Smart Money Concepts Dashboard"
+    )
+
+    # DISPLAY SETTINGS
+
+    st.subheader(
+        "⚙️ SMC Analysis Settings"
+    )
+
+    settings_col1, settings_col2, settings_col3 = st.columns(3)
+
+    with settings_col1:
+
+        ob_lookback = st.number_input(
+            "Order Block Lookback",
+            min_value=3,
+            max_value=30,
+            value=10
+        )
+
+        ob_zone_method = st.selectbox(
+            "Order Block Zone",
+            ["Full Candle", "Body Only"]
+        )
+
+    with settings_col2:
+
+        fvg_minimum_percent = st.number_input(
+            "Minimum FVG Size (%)",
+            min_value=0.0,
+            max_value=5.0,
+            value=0.0,
+            step=0.05
+        )
+
+        equal_tolerance = st.number_input(
+            "Equal High/Low Tolerance (%)",
+            min_value=0.01,
+            max_value=2.0,
+            value=0.15,
+            step=0.01
+        )
+
+    with settings_col3:
+
+        displacement_multiplier = st.number_input(
+            "Displacement Multiplier",
+            min_value=1.0,
+            max_value=5.0,
+            value=1.5,
+            step=0.1
+        )
+
+        show_volume = st.checkbox(
+            "Show Volume",
+            value=True
+        )
+
+    # CHART DISPLAY SETTINGS
+
+    with st.expander(
+        "Chart Display Controls",
+        expanded=True
+    ):
+
+        chart_col1, chart_col2, chart_col3 = st.columns(3)
+
+        with chart_col1:
+
+            show_swings = st.checkbox(
+                "Show Swing Points",
+                value=True
+            )
+
+            show_structure = st.checkbox(
+                "Show BOS / CHoCH / MSS",
+                value=True
+            )
+
+        with chart_col2:
+
+            show_order_blocks = st.checkbox(
+                "Show Order Blocks",
+                value=True
+            )
+
+            show_fvg = st.checkbox(
+                "Show Fair Value Gaps",
+                value=True
+            )
+
+        with chart_col3:
+
+            show_liquidity = st.checkbox(
+                "Show Liquidity Sweeps",
+                value=True
+            )
+
+    # RUN STRUCTURE ENGINE
+
+    with st.spinner(
+        "Calculating Smart Money Structure..."
+    ):
+
+        structure_result = run_market_structure_engine(
+
+            df,
+
+            external_left=5,
+
+            external_right=5,
+
+            internal_left=2,
+
+            internal_right=2,
+
+            break_method="Close",
+
+            displacement_multiplier=displacement_multiplier
+
+        )
+
+        advanced_result = run_advanced_smc_engine(
+
+            df,
+
+            structure_result,
+
+            ob_lookback=ob_lookback,
+
+            ob_zone_method=ob_zone_method,
+
+            fvg_minimum_percent=fvg_minimum_percent,
+
+            equal_tolerance=equal_tolerance,
+
+            displacement_multiplier=displacement_multiplier
+
+        )
+
+    if not structure_result or not advanced_result:
+
+        st.error(
+            "SMC Engine could not generate analysis."
+        )
+
+        return
+
+    current_price = float(
+        df.iloc[-1]["Close"]
+    )
+
+    # CONFLUENCE
+
+    confluence = calculate_smc_confluence(
+
+        structure_result,
+
+        advanced_result,
+
+        current_price
+
+    )
+
+    st.divider()
+
+    st.subheader(
+        "🎯 SMC Confluence Analysis"
+    )
+
+    score_col1, score_col2, score_col3 = st.columns(3)
+
+    score_col1.metric(
+        "Bullish Score",
+        f'{confluence["Bullish Score"]}/100'
+    )
+
+    score_col2.metric(
+        "Bearish Score",
+        f'{confluence["Bearish Score"]}/100'
+    )
+
+    score_col3.metric(
+        "Overall Bias",
+        confluence["Bias"]
+    )
+
+    st.caption(
+        "Confluence Score একটি rule-based analytical score; "
+        "এটি win probability বা profit guarantee নয়।"
+    )
+
+    reason_col1, reason_col2 = st.columns(2)
+
+    with reason_col1:
+
+        st.markdown(
+            "**Bullish Factors**"
+        )
+
+        if confluence["Bullish Reasons"]:
+
+            for reason in confluence["Bullish Reasons"]:
+                st.write("🟢", reason)
+
+        else:
+
+            st.caption(
+                "No bullish confluence condition detected."
+            )
+
+    with reason_col2:
+
+        st.markdown(
+            "**Bearish Factors**"
+        )
+
+        if confluence["Bearish Reasons"]:
+
+            for reason in confluence["Bearish Reasons"]:
+                st.write("🔴", reason)
+
+        else:
+
+            st.caption(
+                "No bearish confluence condition detected."
+            )
+
+    # PREMIUM / DISCOUNT
+
+    st.divider()
+
+    st.subheader(
+        "📐 Premium / Discount Analysis"
+    )
+
+    pd_result = advanced_result.get(
+        "premium_discount",
+        {}
+    )
+
+    if pd_result:
+
+        pd_col1, pd_col2, pd_col3, pd_col4 = st.columns(4)
+
+        pd_col1.metric(
+            "Range High",
+            format_number(pd_result["Range High"])
+        )
+
+        pd_col2.metric(
+            "Equilibrium",
+            format_number(pd_result["Equilibrium"])
+        )
+
+        pd_col3.metric(
+            "Range Low",
+            format_number(pd_result["Range Low"])
+        )
+
+        pd_col4.metric(
+            "Current Zone",
+            pd_result["Current Zone"]
+        )
+
+    else:
+
+        st.info(
+            "Premium/Discount calculation-এর জন্য "
+            "যথেষ্ট confirmed swing পাওয়া যায়নি।"
+        )
+
+    # MULTI-TIMEFRAME
+
+    st.divider()
+
+    st.subheader(
+        "🕒 Multi-Timeframe Market Structure"
+    )
+
+    mtf_results = run_multi_timeframe_analysis(
+        df
+    )
+
+    mtf_columns = st.columns(3)
+
+    for column, timeframe in zip(
+        mtf_columns,
+        ["Daily", "Weekly", "Monthly"]
+    ):
+
+        result = mtf_results.get(
+            timeframe,
+            {}
+        )
+
+        with column:
+
+            st.markdown(
+                f"**{timeframe} Structure**"
+            )
+
+            st.metric(
+                "Trend",
+                result.get(
+                    "Trend",
+                    "Unavailable"
+                )
+            )
+
+            st.caption(
+                f'Candles: {result.get("Candles", 0)}'
+            )
+
+            st.caption(
+                result.get(
+                    "Status",
+                    "Unavailable"
+                )
+            )
+
+    # MAIN CHART
+
+    st.divider()
+
+    st.subheader(
+        "📈 Advanced SMC Chart"
+    )
+
+    fig = create_smc_chart(
+
+        df,
+
+        symbol,
+
+        structure_result,
+
+        advanced_result,
+
+        show_swings=show_swings,
+
+        show_structure=show_structure,
+
+        show_order_blocks=show_order_blocks,
+
+        show_fvg=show_fvg,
+
+        show_liquidity=show_liquidity,
+
+        show_volume=show_volume
+
+    )
+
+    if fig is not None:
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True,
+            config={
+                "scrollZoom": True,
+                "displaylogo": False,
+                "responsive": True
+            }
+        )
+
+    # ORDER BLOCK TABLE
+
+    st.divider()
+
+    st.subheader(
+        "🟩🟥 Order Block Analysis"
+    )
+
+    obs = advanced_result.get(
+        "order_blocks",
+        pd.DataFrame()
+    )
+
+    if not obs.empty:
+
+        st.dataframe(
+            obs.sort_values(
+                "Date",
+                ascending=False
+            ),
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+
+        st.info(
+            "No qualifying Order Block detected."
+        )
+
+    # FVG TABLE
+
+    st.subheader(
+        "🟦 Fair Value Gap Analysis"
+    )
+
+    fvgs = advanced_result.get(
+        "fvgs",
+        pd.DataFrame()
+    )
+
+    if not fvgs.empty:
+
+        st.dataframe(
+            fvgs.sort_values(
+                "Date",
+                ascending=False
+            ),
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+
+        st.info(
+            "No Fair Value Gap detected."
+        )
+
+    # LIQUIDITY ANALYSIS
+
+    st.divider()
+
+    st.subheader(
+        "💧 Liquidity Analysis"
+    )
+
+    liquidity_col1, liquidity_col2 = st.columns(2)
+
+    with liquidity_col1:
+
+        st.markdown(
+            "**Liquidity Pools**"
+        )
+
+        liquidity = advanced_result.get(
+            "liquidity",
+            pd.DataFrame()
+        )
+
+        if not liquidity.empty:
+
+            st.dataframe(
+                liquidity.sort_values(
+                    "Date",
+                    ascending=False
+                ),
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+
+            st.info(
+                "No liquidity pools detected."
+            )
+
+    with liquidity_col2:
+
+        st.markdown(
+            "**Liquidity Sweeps**"
+        )
+
+        sweeps = advanced_result.get(
+            "sweeps",
+            pd.DataFrame()
+        )
+
+        if not sweeps.empty:
+
+            st.dataframe(
+                sweeps.sort_values(
+                    "Date",
+                    ascending=False
+                ),
+                use_container_width=True,
+                hide_index=True
+            )
+
+        else:
+
+            st.info(
+                "No liquidity sweep detected."
+            )
+
+    # EQUAL HIGHS / LOWS
+
+    st.subheader(
+        "Equal Highs / Equal Lows"
+    )
+
+    equal_levels = advanced_result.get(
+        "equal_levels",
+        pd.DataFrame()
+    )
+
+    if not equal_levels.empty:
+
+        st.dataframe(
+            equal_levels,
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+
+        st.info(
+            "No Equal High / Equal Low cluster detected."
+        )
+
+    # DISPLACEMENT
+
+    st.divider()
+
+    st.subheader(
+        "⚡ Displacement Analysis"
+    )
+
+    displacement = advanced_result.get(
+        "displacement",
+        pd.DataFrame()
+    )
+
+    if not displacement.empty:
+
+        st.dataframe(
+            displacement.sort_values(
+                "Date",
+                ascending=False
+            ),
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+
+        st.info(
+            "No displacement candle detected."
+        )
+
+    # EVENT HISTORY
+
+    st.divider()
+
+    st.header(
+        "📚 SMC Event History"
+    )
+
+    history = build_smc_event_history(
+
+        symbol,
+
+        structure_result,
+
+        advanced_result
+
+    )
+
+    if not history.empty:
+
+        filter_col1, filter_col2, filter_col3 = st.columns(3)
+
+        with filter_col1:
+
+            event_types = sorted(
+                history["Event Type"].dropna().unique().tolist()
+            )
+
+            selected_types = st.multiselect(
+                "Event Type",
+                event_types,
+                default=event_types
+            )
+
+        with filter_col2:
+
+            directions = sorted(
+                history["Direction"].dropna().unique().tolist()
+            )
+
+            selected_directions = st.multiselect(
+                "Direction",
+                directions,
+                default=directions
+            )
+
+        with filter_col3:
+
+            statuses = sorted(
+                history["Status"].dropna().unique().tolist()
+            )
+
+            selected_statuses = st.multiselect(
+                "Status",
+                statuses,
+                default=statuses
+            )
+
+        filtered_history = history[
+
+            history["Event Type"].isin(selected_types)
+
+            & history["Direction"].isin(selected_directions)
+
+            & history["Status"].isin(selected_statuses)
+
+        ]
+
+        st.dataframe(
+            filtered_history,
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.download_button(
+
+            "Download SMC Event History CSV",
+
+            data=filtered_history.to_csv(
+                index=False
+            ).encode("utf-8"),
+
+            file_name=f"{symbol}_SMC_Event_History.csv",
+
+            mime="text/csv"
+
+        )
+
+    else:
+
+        st.info(
+            "No SMC events available for event history."
+        )
+
+    # DATA INFORMATION
+
+    st.divider()
+
+    st.subheader(
+        "ℹ️ Analysis Information"
+    )
+
+    st.write(
+        f"**Security:** {symbol}"
+    )
+
+    st.write(
+        f"**Historical Candles:** {len(df)}"
+    )
+
+    st.write(
+        f"**Latest Data Date:** {df['Date'].iloc[-1]}"
+    )
+
+    st.write(
+        f"**Current Analysis Price:** {format_number(current_price)}"
+    )
+
+    st.warning(
+        "SMC analysis is rule-based and uses historical OHLCV. "
+        "It does not confirm actual institutional orders, "
+        "future price direction, or trading profitability."
+    )
+
+
+# ============================================================
+# 7. FINAL APP EXECUTION
+# ============================================================
+
+st.divider()
+
+st.header(
+    "🚀 Run Complete SMC Analysis"
+)
+
+if not st.session_state.historical_data.empty:
+
+    final_symbol = st.session_state.selected_symbol
+
+    run_final_smc_dashboard(
+
+        st.session_state.historical_data,
+
+        final_symbol
+
+    )
+
+else:
+
+    st.info(
+        "প্রথমে উপরের Historical Market Data অংশ থেকে "
+        "একটি Share-এর Historical Data Load করুন। "
+        "তারপর Complete SMC Dashboard চালু হবে।"
+    )
+
+
+# ============================================================
+# APPLICATION FOOTER
 # ============================================================
 
 st.divider()
 
 st.caption(
-    "DSE Smart Money Monitor | Version 5.0 | Development Build"
+    "DSE Smart Money Monitor Version 6.0 | "
+    "Research & Analytical Tool | "
+    "Not Investment Advice"
 )
+
+st.caption(
+    f"Last application refresh: "
+    f"{current_bd_time().strftime('%d %B %Y, %I:%M:%S %p')}"
+)
+
+# ============================================================
+# END OF PART 4
+# ============================================================
