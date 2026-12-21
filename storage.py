@@ -73,9 +73,16 @@ def save_r2_history(symbol,df):
 def load_supabase_history(symbol):
  c=supabase_client()
  if c is None: return pd.DataFrame(columns=COLUMNS)
- r=c.table("daily_candles").select("trade_date,open,high,low,close,volume").eq("symbol",symbol.upper()).order("trade_date").execute()
- if not r.data: return pd.DataFrame(columns=COLUMNS)
- return normalise(pd.DataFrame(r.data).rename(columns={"trade_date":"Date","open":"Open","high":"High","low":"Low","close":"Close","volume":"Volume"}))
+ rows=[]
+ start=0
+ while True:
+  r=c.table("daily_candles").select("trade_date,open,high,low,close,volume").eq("symbol",symbol.upper()).order("trade_date").range(start,start+999).execute()
+  batch=r.data or []
+  rows.extend(batch)
+  if len(batch)<1000: break
+  start+=1000
+ if not rows: return pd.DataFrame(columns=COLUMNS)
+ return normalise(pd.DataFrame(rows).rename(columns={"trade_date":"Date","open":"Open","high":"High","low":"Low","close":"Close","volume":"Volume"}))
 def save_supabase_history(symbol,df):
  c=supabase_client()
  if c is None: return 0
