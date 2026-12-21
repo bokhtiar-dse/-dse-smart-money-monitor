@@ -178,7 +178,7 @@ st.write("- Liquidity Sweep")
 st.divider()
 
 st.caption(
-    "DSE Smart Money Monitor | Development Version 2.0"
+    "DSE Smart Money Monitor | Development Version 3.0"
 )
 
 from datetime import date, timedelta
@@ -541,7 +541,7 @@ if history is not None and not history.empty:
                     row=2, col=1
                 )
 
-                        fig.update_layout(
+            fig.update_layout(
                 title=dict(
                     text="<b>SQURPHARMA · DSE</b> — Daily Candles",
                     x=0.02,
@@ -556,7 +556,8 @@ if history is not None and not history.empty:
                 dragmode="pan",
                 margin=dict(l=20, r=85, t=75, b=45),
                 showlegend=False,
-                bargap=0.15
+                bargap=0.15,
+                uirevision="squrpharma-daily-chart"
             )
 
             common_axis = dict(
@@ -576,6 +577,7 @@ if history is not None and not history.empty:
                 spikethickness=1
             )
 
+            # Keep the visible date axis limited to dates actually returned by the data source.
             actual_date_range = [
                 view_data["date"].min(),
                 view_data["date"].max()
@@ -591,18 +593,19 @@ if history is not None and not history.empty:
             fig.update_xaxes(
                 **common_axis,
                 type="date",
+                range=actual_date_range,
                 rangeslider_visible=False,
+                fixedrange=False,
                 tickformatstops=dynamic_date_ticks,
-                matches="x",
                 row=1, col=1
             )
-
             fig.update_xaxes(
                 **common_axis,
                 type="date",
+                range=actual_date_range,
                 rangeslider_visible=False,
+                fixedrange=False,
                 tickformatstops=dynamic_date_ticks,
-                matches="x",
                 row=2, col=1
             )
 
@@ -614,7 +617,6 @@ if history is not None and not history.empty:
                 **common_axis,
                 row=1, col=1
             )
-
             fig.update_yaxes(
                 title=dict(text="Volume", font=dict(size=14, color="#F0F3FA")),
                 side="right",
@@ -631,7 +633,12 @@ if history is not None and not history.empty:
                     "displayModeBar": True,
                     "scrollZoom": True,
                     "displaylogo": False,
-                    "responsive": True
+                    "responsive": True,
+                    "modeBarButtonsToAdd": [
+                        "zoom2d",
+                        "pan2d",
+                        "resetScale2d"
+                    ]
                 },
                 key="squrpharma_candlestick"
             )
