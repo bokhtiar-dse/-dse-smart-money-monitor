@@ -3473,14 +3473,22 @@ def create_smc_chart(
                         line_start = event["Date"]
                     line_end = event["Date"]
                     if pd.to_datetime(line_end) > pd.to_datetime(line_start):
-                        fig.add_shape(
-                            type="line",
-                            x0=line_start, x1=line_end,
-                            y0=float(level), y1=float(level),
-                            line=dict(color=line_color, width=2.2, dash=line_dash),
-                            layer="above", row=1, col=1
+                        # Draw BOS/CHoCH as a data trace, never as a filled shape/rectangle.
+                        fig.add_trace(
+                            go.Scatter(
+                                x=[line_start, line_end],
+                                y=[float(level), float(level)],
+                                mode="lines",
+                                line=dict(color=line_color, width=2.2, dash=line_dash),
+                                showlegend=False,
+                                hovertemplate=(
+                                    ("CHoCH" if is_choch else "BOS")
+                                    + "<br>Level: %{y:.2f}<extra></extra>"
+                                )
+                            ),
+                            row=1, col=1
                         )
-                    # Plain text label (not a Plotly annotation box).
+                    # Plain text only; no annotation box or border.
                     fig.add_trace(
                         go.Scatter(
                             x=[line_end],
