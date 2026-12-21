@@ -626,7 +626,7 @@ st.divider()
 st.header("☁️ Cloud Data Storage")
 _storage = storage_status()
 _sc1, _sc2 = st.columns(2)
-_sc1.metric("Cloudflare R2 Archive", "Connected" if _storage["r2"] else "Not configured")
+_sc1.metric("Backblaze B2 Archive", "Connected" if _storage["r2"] else "Not configured")
 _sc2.metric("Supabase Fast Store", "Connected" if _storage["supabase"] else "Not configured")
 if not (_storage["r2"] and _storage["supabase"]):
     st.warning("Cloud storage চালু করতে Supabase SQL schema এবং Streamlit Secrets configure করতে হবে।")
@@ -700,7 +700,7 @@ if load_history:
             _is_priority = history_symbol in _priority_selection
             _archive_df = load_r2_history(history_symbol) if _storage["r2"] else pd.DataFrame()
 
-            # R2 remains the archive source of truth; Supabase is the fast copy.
+            # Backblaze B2 remains the archive source of truth; Supabase is the fast copy.
             if _is_priority and _storage["supabase"]:
                 history_df = load_supabase_history(history_symbol)
             if history_df.empty and not _archive_df.empty:
@@ -708,7 +708,7 @@ if load_history:
 
             _archive_found = not _archive_df.empty
 
-            # If a priority cache exists but the R2 archive is empty, seed R2
+            # If a priority cache exists but the Backblaze B2 archive is empty, seed Backblaze B2
             # with the complete available history before incremental refresh.
             if not history_df.empty and _storage["r2"] and _archive_df.empty:
                 save_r2_history(history_symbol, history_df)
