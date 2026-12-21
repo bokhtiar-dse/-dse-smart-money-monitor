@@ -3510,7 +3510,8 @@ def create_smc_chart(
     fig.update_layout(
         title=f"{symbol} — Smart Money Concepts",
         template="plotly_dark",
-        height=760,
+        height=600,
+        dragmode="pan",
         xaxis_rangeslider_visible=False,
         hovermode="x unified",
         showlegend=True,
@@ -3930,8 +3931,11 @@ def run_final_smc_dashboard(df, symbol):
             use_container_width=True,
             config={
                 "scrollZoom": True,
+                "displayModeBar": True,
                 "displaylogo": False,
-                "responsive": True
+                "responsive": True,
+                "doubleClick": "reset",
+                "modeBarButtonsToAdd": ["zoomIn2d", "zoomOut2d", "autoScale2d"]
             }
         )
 
