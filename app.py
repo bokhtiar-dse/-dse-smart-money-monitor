@@ -15,7 +15,7 @@ import uuid
 
 # ============================================================
 # DSE SMART MONEY MONITOR
-# VERSION 6.0
+# VERSION 6.1
 # PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
 # ============================================================
 
@@ -26,7 +26,7 @@ st.set_page_config(
 )
 
 st.title("🇧🇩 DSE Smart Money Monitor")
-st.caption("Advanced Smart Money Concepts & Market Structure Analysis")
+st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.1")
 
 st.info(
     "Data Source: DSE market data and StockNow historical OHLCV. "
@@ -369,49 +369,118 @@ def flatten_numeric_column(values):
 # ============================================================
 
 def extract_stocknow_columns(raw):
+    """
+    Normalize StockNow historical response.
+
+    Named OHLC fields are preferred. For positional arrays, identify the
+    timestamp and volume columns first, then infer High/Low using OHLC
+    invariants. This avoids silently treating timestamp as Open when the
+    provider changes the positional response order.
+    """
 
     if isinstance(raw, dict):
-
-        if "data" in raw:
-            raw = raw["data"]
-
-        elif "result" in raw:
-            raw = raw["result"]
+        # Unwrap common response envelopes without discarding named fields.
+        for wrapper in ("data", "result", "payload"):
+            if wrapper in raw and isinstance(raw[wrapper], (dict, list)):
+                raw = raw[wrapper]
+                break
 
     if isinstance(raw, dict):
+        lowered = {str(k).lower(): v for k, v in raw.items()}
+        aliases = {
+            "open": ("open", "o"),
+            "high": ("high", "h"),
+            "low": ("low", "l"),
+            "close": ("close", "c"),
+            "volume": ("volume", "vol", "v"),
+            "time": ("time", "timestamp", "datetime", "date", "t")
+        }
+        named = {}
+        for target, keys in aliases.items():
+            for key in keys:
+                if key in lowered:
+                    named[target] = flatten_numeric_column(lowered[key])
+                    break
+        if all(k in named for k in ("open", "high", "low", "close", "volume", "time")):
+            return named
 
-        possible_keys = [
-            "open",
-            "high",
-            "low",
-            "close",
-            "volume",
-            "time"
-        ]
+    if isinstance(raw, list) and len(raw) >= 6:
+        arrays = [flatten_numeric_column(x) for x in raw[:6]]
+        usable = [(i, a) for i, a in enumerate(arrays) if len(a) > 0]
+        if len(usable) < 6:
+            raise ValueError("StockNow returned fewer than six usable data columns.")
 
-        if all(key in raw for key in possible_keys):
+        # A Unix timestamp column is normally around 1e9 (seconds) or 1e12 (ms).
+        time_candidates = []
+        for i, arr in usable:
+            vals = pd.to_numeric(pd.Series(arr), errors="coerce").dropna()
+            if len(vals) and (vals.abs().between(8e8, 5e9).mean() > 0.8 or
+                              vals.abs().between(8e11, 5e12).mean() > 0.8):
+                time_candidates.append(i)
+        if len(time_candidates) != 1:
+            raise ValueError(
+                "Cannot reliably identify StockNow timestamp column. "
+                "Raw response layout needs inspection."
+            )
+        time_idx = time_candidates[0]
 
-            return {
-                key: flatten_numeric_column(raw[key])
-                for key in possible_keys
-            }
+        remaining = [i for i, _ in usable if i != time_idx]
+        # Volume is the remaining non-price series, commonly much larger and
+        # non-negative. Keep provider order as a tie-breaker.
+        volume_scores = []
+        for i in remaining:
+            vals = pd.to_numeric(pd.Series(arrays[i]), errors="coerce")
+            nonnegative = float((vals.dropna() >= 0).mean()) if vals.notna().any() else 0
+            integerish = float((vals.dropna().sub(vals.dropna().round()).abs() < 1e-8).mean()) if vals.notna().any() else 0
+            magnitude = float(vals.abs().median()) if vals.notna().any() else 0
+            volume_scores.append((i, nonnegative * 2 + integerish + (0.25 if magnitude > 1000 else 0)))
+        volume_idx = max(volume_scores, key=lambda x: x[1])[0]
+        price_idxs = [i for i in remaining if i != volume_idx]
+        if len(price_idxs) != 4:
+            raise ValueError("StockNow OHLC columns could not be isolated.")
 
-    if isinstance(raw, list):
+        price = {
+            i: pd.to_numeric(pd.Series(arrays[i]), errors="coerce")
+            for i in price_idxs
+        }
+        # Find the High/Low pair that satisfies candle bounds most often.
+        best_pair = None
+        best_score = -1.0
+        for hi in price_idxs:
+            for lo in price_idxs:
+                if hi == lo:
+                    continue
+                others = [i for i in price_idxs if i not in (hi, lo)]
+                h = price[hi]
+                l = price[lo]
+                bound = pd.concat([price[i] for i in others], axis=1)
+                valid = (h >= bound.max(axis=1)) & (l <= bound.min(axis=1)) & (h >= l)
+                score = float(valid.mean())
+                if score > best_score:
+                    best_score = score
+                    best_pair = (hi, lo, others)
 
-        if len(raw) >= 6:
+        if best_pair is None or best_score < 0.95:
+            raise ValueError(
+                "StockNow positional OHLC layout is ambiguous or invalid "
+                f"(best candle-bound score: {best_score:.1%})."
+            )
 
-            return {
-                "open": flatten_numeric_column(raw[0]),
-                "high": flatten_numeric_column(raw[1]),
-                "low": flatten_numeric_column(raw[2]),
-                "close": flatten_numeric_column(raw[3]),
-                "volume": flatten_numeric_column(raw[4]),
-                "time": flatten_numeric_column(raw[5])
-            }
+        high_idx, low_idx, open_close_idxs = best_pair
+        # The two remaining series retain their provider order: Open then Close
+        # in the common StockNow chart response layout.
+        open_idx, close_idx = open_close_idxs
 
-    raise ValueError(
-        "StockNow response format is not recognized."
-    )
+        return {
+            "open": arrays[open_idx],
+            "high": arrays[high_idx],
+            "low": arrays[low_idx],
+            "close": arrays[close_idx],
+            "volume": arrays[volume_idx],
+            "time": arrays[time_idx]
+        }
+
+    raise ValueError("StockNow response format is not recognized.")
 
 
 # ============================================================
@@ -534,59 +603,44 @@ def fetch_stocknow_history(
 # ============================================================
 
 def validate_ohlcv_data(df):
-
     if df is None or df.empty:
-
         return False, "No historical data available."
 
-    required = [
-        "Date",
-        "Open",
-        "High",
-        "Low",
-        "Close",
-        "Volume"
-    ]
-
-    missing = [
-        column for column in required
-        if column not in df.columns
-    ]
-
+    required = ["Date", "Open", "High", "Low", "Close", "Volume"]
+    missing = [column for column in required if column not in df.columns]
     if missing:
+        return False, f"Missing required columns: {missing}"
 
+    data = df.copy()
+    for column in ["Open", "High", "Low", "Close", "Volume"]:
+        data[column] = pd.to_numeric(data[column], errors="coerce")
+
+    if data[required].isna().any().any():
+        bad = data[data[required].isna().any(axis=1)].head(5)
         return False, (
-            f"Missing required columns: {missing}"
+            "Missing/non-numeric OHLCV values found. First affected rows:\n"
+            + bad[required].to_string(index=False)
         )
 
-    if df["Date"].duplicated().any():
-
+    if data["Date"].duplicated().any():
         return False, "Duplicate timestamps found."
-
-    if not df["Date"].is_monotonic_increasing:
-
+    if not data["Date"].is_monotonic_increasing:
         return False, "Dates are not sorted."
 
-    invalid_high = (
-        df["High"]
-        < df[["Open", "Low", "Close"]].max(axis=1)
+    invalid = (
+        (data["High"] < data[["Open", "Low", "Close"]].max(axis=1))
+        | (data["Low"] > data[["Open", "High", "Close"]].min(axis=1))
+        | (data["High"] < data["Low"])
+        | (data[["Open", "High", "Low", "Close"]] <= 0).any(axis=1)
     )
+    if invalid.any():
+        bad = data.loc[invalid, ["Date", "Open", "High", "Low", "Close"]].head(10)
+        return False, (
+            "Invalid OHLC candles detected. Data was NOT auto-corrected. "
+            "First affected rows:\n" + bad.to_string(index=False)
+        )
 
-    invalid_low = (
-        df["Low"]
-        > df[["Open", "High", "Close"]].min(axis=1)
-    )
-
-    if invalid_high.any():
-
-        return False, "Invalid OHLC: High value error."
-
-    if invalid_low.any():
-
-        return False, "Invalid OHLC: Low value error."
-
-    if (df["Volume"] < 0).any():
-
+    if (data["Volume"] < 0).any():
         return False, "Negative volume found."
 
     return True, "OHLCV validation successful."
