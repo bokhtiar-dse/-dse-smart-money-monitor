@@ -686,48 +686,34 @@ with data_col2:
 
 if load_history:
 
-    history_symbol = normalize_symbol(
-        history_symbol
-    )
+    history_symbol = normalize_symbol(history_symbol)
 
-    with st.spinner(
-        f"Loading {history_symbol} historical data..."
-    ):
-
+    with st.spinner(f"Loading {history_symbol} historical data..."):
         try:
-
             history_df = pd.DataFrame()
             _is_priority = history_symbol in _priority_selection
-            _archive_df = load_r2_history(history_symbol) if _storage["r2"] else pd.DataFrame()
+            _loaded_from_supabase = False
+            _loaded_from_b2 = False
 
-            # Backblaze B2 remains the archive source of truth; Supabase is the fast copy.
+            # Fast path: priority shares load from Supabase first.
+            # Do not read Backblaze when the complete Supabase copy exists.
             if _is_priority and _storage["supabase"]:
                 history_df = load_supabase_history(history_symbol)
-            if history_df.empty and not _archive_df.empty:
-                history_df = _archive_df.copy()
+                _loaded_from_supabase = not history_df.empty
 
-            _archive_found = not _archive_df.empty
+            # Cold-start fallback only: consult B2 when Supabase has no copy.
+            if history_df.empty and _storage["r2"]:
+                _archive_df = load_r2_history(history_symbol)
+                if not _archive_df.empty:
+                    history_df = _archive_df.copy()
+                    _loaded_from_b2 = True
 
-            # If a priority cache exists but the Backblaze B2 archive is empty, seed Backblaze B2
-            # with the complete available history before incremental refresh.
-            if not history_df.empty and _storage["r2"] and _archive_df.empty:
-                save_r2_history(history_symbol, history_df)
-                _archive_found = True
-
-            if _archive_found:
-                # Refresh only the latest 400 daily candles, not the full history.
-                _latest = fetch_stocknow_history(symbol=history_symbol, max_batches=1)
-                if not _latest.empty:
-                    _new_data = _latest.copy()
-                    history_df = pd.concat([history_df, _latest], ignore_index=True)
-                    history_df = history_df.drop_duplicates(subset=["Date"], keep="last").sort_values("Date").reset_index(drop=True)
-                    if _storage["r2"]:
-                        save_r2_history(history_symbol, _new_data)
-                    if _is_priority and _storage["supabase"]:
-                        save_supabase_history(history_symbol, _new_data)
-            else:
-                # First-time bootstrap: fetch full available history once.
-                st.info(f"{history_symbol}: cloud archive-এ নেই; প্রথমবার সম্পূর্ণ Historical Data সংগ্রহ হচ্ছে।")
+            # If neither cloud has history, bootstrap once from StockNow.
+            if history_df.empty:
+                st.info(
+                    f"{history_symbol}: cloud storage-এ Historical Data নেই; "
+                    "প্রথমবার সম্পূর্ণ ইতিহাস সংগ্রহ হচ্ছে।"
+                )
                 history_df = fetch_stocknow_history(symbol=history_symbol)
                 if not history_df.empty:
                     if _storage["r2"]:
@@ -735,9 +721,31 @@ if load_history:
                     if _is_priority and _storage["supabase"]:
                         save_supabase_history(history_symbol, history_df)
 
-            # If a priority symbol was loaded from R2, seed its fast Supabase copy.
-            if _is_priority and _storage["supabase"] and not history_df.empty:
-                save_supabase_history(history_symbol, history_df)
+            else:
+                # Refresh only the latest 400 daily candles.
+                _latest = fetch_stocknow_history(symbol=history_symbol, max_batches=1)
+                if not _latest.empty:
+                    history_df = pd.concat(
+                        [history_df, _latest], ignore_index=True
+                    )
+                    history_df = (
+                        history_df.drop_duplicates(subset=["Date"], keep="last")
+                        .sort_values("Date")
+                        .reset_index(drop=True)
+                    )
+                    # Keep the fast copy current. Routine refresh does NOT read or
+                    # write B2; archive maintenance is deliberately separate.
+                    if _is_priority and _storage["supabase"]:
+                        save_supabase_history(history_symbol, _latest)
+
+                # A one-time B2 restore can seed the missing Supabase fast copy.
+                if (
+                    _loaded_from_b2
+                    and _is_priority
+                    and _storage["supabase"]
+                    and not history_df.empty
+                ):
+                    save_supabase_history(history_symbol, history_df)
 
             st.session_state.raw_historical_data = history_df.copy()
 
@@ -749,19 +757,15 @@ if load_history:
                 st.error(separation_error)
             else:
                 valid, message = validate_ohlcv_data(clean_history_df)
-
                 if valid:
-                    # Only valid candles enter charting and every SMC calculation.
                     st.session_state.historical_data = clean_history_df
                     st.session_state.invalid_ohlc_data = invalid_candles
                     st.session_state.selected_symbol = history_symbol
-
                     st.success(
                         f"{history_symbol}: {len(clean_history_df)} valid candles loaded "
                         "for chart and SMC analysis."
                     )
                     st.info(message)
-
                     if not invalid_candles.empty:
                         st.warning(
                             f"Data Quality Warning: {len(invalid_candles)} invalid source candle(s) "
@@ -783,13 +787,8 @@ if load_history:
                     st.error(message)
 
         except Exception as error:
+            st.error(f"Historical data loading failed: {error}")
 
-            st.error(
-                f"Historical data loading failed: {error}"
-            )
-
-            # Diagnostic-only preview: show the actual provider response
-            # so positional OHLC mapping can be corrected from evidence.
             if "positional OHLC layout" in str(error) or "timestamp column" in str(error):
                 with st.expander("🔎 StockNow API response diagnostic (first 5 candles)", expanded=True):
                     try:
@@ -805,7 +804,6 @@ if load_history:
                         st.json(raw_preview)
                     except Exception as diagnostic_error:
                         st.warning(f"Diagnostic request failed: {diagnostic_error}")
-
 
 # Restore directly from Backblaze B2, bypassing the Supabase fast cache.
 restore_b2 = st.button(
