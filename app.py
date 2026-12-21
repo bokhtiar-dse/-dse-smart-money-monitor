@@ -1947,6 +1947,7 @@ def update_order_block_status(
         zone_low = float(ob["Zone Low"])
 
         status = "Fresh"
+        end_date = pd.NaT
 
         for i in range(start_index, len(data)):
 
@@ -1954,27 +1955,30 @@ def update_order_block_status(
 
             if direction == "Bullish":
 
-                if candle["Low"] <= zone_high:
-
-                    status = "Mitigated"
-
                 if candle["Close"] < zone_low:
-
                     status = "Invalidated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["Low"] <= zone_high:
+                    status = "Mitigated"
+                    end_date = candle["Date"]
                     break
 
             else:
 
-                if candle["High"] >= zone_low:
-
-                    status = "Mitigated"
-
                 if candle["Close"] > zone_high:
-
                     status = "Invalidated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["High"] >= zone_low:
+                    status = "Mitigated"
+                    end_date = candle["Date"]
                     break
 
         result.loc[idx, "Status"] = status
+        result.loc[idx, "End Date"] = end_date
 
     return result
 
@@ -2125,6 +2129,7 @@ def update_fvg_status(
         zone_low = float(fvg["Zone Low"])
 
         status = "Fresh"
+        end_date = pd.NaT
 
         for i in range(start_index, len(data)):
 
@@ -2132,35 +2137,36 @@ def update_fvg_status(
 
             if direction == "Bullish":
 
-                if candle["Low"] <= zone_high:
-
-                    status = "Partially Mitigated"
+                if candle["Close"] < zone_low:
+                    status = "Invalidated"
+                    end_date = candle["Date"]
+                    break
 
                 if candle["Low"] <= zone_low:
-
                     status = "Fully Mitigated"
-
-                if candle["Close"] < zone_low:
-
-                    status = "Invalidated"
+                    end_date = candle["Date"]
                     break
+
+                if candle["Low"] <= zone_high:
+                    status = "Partially Mitigated"
 
             else:
 
-                if candle["High"] >= zone_low:
-
-                    status = "Partially Mitigated"
-
-                if candle["High"] >= zone_high:
-
-                    status = "Fully Mitigated"
-
                 if candle["Close"] > zone_high:
-
                     status = "Invalidated"
+                    end_date = candle["Date"]
                     break
 
+                if candle["High"] >= zone_high:
+                    status = "Fully Mitigated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["High"] >= zone_low:
+                    status = "Partially Mitigated"
+
         result.loc[idx, "Status"] = status
+        result.loc[idx, "End Date"] = end_date
 
     return result
 
@@ -3500,8 +3506,12 @@ def create_smc_chart(
                 bullish = ob["Direction"] == "Bullish"
                 zone_color = "#22C55E" if bullish else "#EF4444"
                 zone_fill = "rgba(34,197,94,0.16)" if bullish else "rgba(239,68,68,0.16)"
+                zone_end = ob.get("End Date")
+                if pd.isna(zone_end):
+                    zone_end = end_date
+                zone_end = min(pd.to_datetime(zone_end), pd.to_datetime(end_date))
                 fig.add_shape(
-                    type="rect", x0=ob["Date"], x1=end_date,
+                    type="rect", x0=ob["Date"], x1=zone_end,
                     y0=ob["Zone Low"], y1=ob["Zone High"],
                     fillcolor=zone_fill,
                     line=dict(color=zone_color, width=1.5),
@@ -3526,8 +3536,12 @@ def create_smc_chart(
             ].tail(12)
             for _, fvg in visible_fvgs.iterrows():
                 bullish = fvg["Direction"] == "Bullish"
+                zone_end = fvg.get("End Date")
+                if pd.isna(zone_end):
+                    zone_end = end_date
+                zone_end = min(pd.to_datetime(zone_end), pd.to_datetime(end_date))
                 fig.add_shape(
-                    type="rect", x0=fvg["Date"], x1=end_date,
+                    type="rect", x0=fvg["Date"], x1=zone_end,
                     y0=fvg["Zone Low"], y1=fvg["Zone High"],
                     fillcolor="rgba(41,182,246,0.13)" if bullish else "rgba(255,167,38,0.13)",
                     line=dict(color="rgba(41,182,246,0.65)" if bullish else "rgba(255,167,38,0.65)", width=1),
