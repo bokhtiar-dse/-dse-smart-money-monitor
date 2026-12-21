@@ -3474,14 +3474,18 @@ def create_smc_chart(
                             line=dict(color=line_color, width=2.2, dash=line_dash),
                             layer="above", row=1, col=1
                         )
-                    fig.add_annotation(
-                        x=line_end, y=float(level),
-                        text="CHoCH" if is_choch else "BOS",
-                        showarrow=False, xanchor="left", yanchor="bottom",
-                        xshift=4,
-                        font=dict(color=line_color, size=10),
-                        bgcolor="rgba(0,0,0,0)",
-                        borderwidth=0,
+                    # Plain text label (not a Plotly annotation box).
+                    fig.add_trace(
+                        go.Scatter(
+                            x=[line_end],
+                            y=[float(level)],
+                            mode="text",
+                            text=["CHoCH" if is_choch else "BOS"],
+                            textposition="top right",
+                            textfont=dict(color=line_color, size=10),
+                            showlegend=False,
+                            hoverinfo="skip"
+                        ),
                         row=1, col=1
                     )
 
