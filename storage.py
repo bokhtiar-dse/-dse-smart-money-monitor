@@ -15,10 +15,10 @@ def supabase_client():
  from supabase import create_client
  return create_client(url,key)
 def r2_client():
- account,ak,sk,bucket=(setting(k) for k in ("R2_ACCOUNT_ID","R2_ACCESS_KEY_ID","R2_SECRET_ACCESS_KEY","R2_BUCKET"))
- if not all((account,ak,sk,bucket)): return None,None
+ key_id,app_key,bucket,endpoint=(setting(k) for k in ("B2_KEY_ID","B2_APPLICATION_KEY","B2_BUCKET","B2_ENDPOINT_URL"))
+ if not all((key_id,app_key,bucket,endpoint)): return None,None
  import boto3
- return boto3.client("s3",endpoint_url=f"https://{account}.r2.cloudflarestorage.com",aws_access_key_id=ak,aws_secret_access_key=sk,region_name="auto"),bucket
+ return boto3.client("s3",endpoint_url=endpoint,aws_access_key_id=key_id,aws_secret_access_key=app_key,region_name="us-east-005"),bucket
 def storage_status():
  try: sb=supabase_client() is not None
  except Exception: sb=False
