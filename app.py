@@ -3475,32 +3475,50 @@ def create_smc_chart(
                     # A single horizontal segment: broken swing level -> breakout candle.
                     # No rectangle, fill, or bordered label box.
                     line_start = event.get("Break Start Date")
-                    if pd.isna(line_start) or line_start is None:
-                        line_start = event["Date"]
                     line_end = event["Date"]
-                    if pd.to_datetime(line_end) > pd.to_datetime(line_start):
-                        # Draw BOS/CHoCH as a data trace, never as a filled shape/rectangle.
+
+                    # Keep the original broken swing date, but clip the visible
+                    # segment to the left edge of the currently displayed chart.
+                    if pd.isna(line_start) or line_start is None:
+                        start_index = event.get("Break Start Index")
+                        if pd.notna(start_index):
+                            start_index = int(start_index)
+                            if 0 <= start_index < len(full_data):
+                                line_start = full_data.iloc[start_index]["Date"]
+                    if pd.isna(line_start) or line_start is None:
+                        line_start = line_end
+
+                    line_start = max(pd.to_datetime(line_start), pd.to_datetime(start_date))
+                    line_end = pd.to_datetime(line_end)
+                    event_label = "CHoCH / MSS" if is_choch else "BOS"
+
+                    if line_end >= line_start:
+                        # Draw a clearly visible horizontal level ending at the break candle.
                         fig.add_trace(
                             go.Scatter(
                                 x=[line_start, line_end],
                                 y=[float(level), float(level)],
-                                mode="lines",
-                                line=dict(color=line_color, width=2.2, dash=line_dash),
+                                mode="lines+markers",
+                                line=dict(color=line_color, width=2.5, dash=line_dash),
+                                marker=dict(color=line_color, size=[3, 7]),
+                                name=event_label,
+                                legendgroup=event_label,
                                 showlegend=False,
                                 hovertemplate=(
-                                    ("CHoCH" if is_choch else "BOS")
-                                    + "<br>Level: %{y:.2f}<extra></extra>"
+                                    event_label
+                                    + "<br>Broken swing level: %{y:.2f}<extra></extra>"
                                 )
                             ),
                             row=1, col=1
                         )
+
                     # Plain text only; no annotation box or border.
                     fig.add_trace(
                         go.Scatter(
                             x=[line_end],
                             y=[float(level)],
                             mode="text",
-                            text=["CHoCH" if is_choch else "BOS"],
+                            text=[event_label],
                             textposition="top right",
                             textfont=dict(color=line_color, size=10),
                             showlegend=False,
