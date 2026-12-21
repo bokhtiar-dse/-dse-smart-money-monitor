@@ -372,10 +372,9 @@ def extract_stocknow_columns(raw):
     """
     Normalize StockNow historical response.
 
-    Named OHLC fields are preferred. For positional arrays, identify the
-    timestamp and volume columns first, then infer High/Low using OHLC
-    invariants. This avoids silently treating timestamp as Open when the
-    provider changes the positional response order.
+    Confirmed StockNow positional response layout:
+    [0] Open, [1] High, [2] Low, [3] Close, [4] Volume, [5] Unix Time.
+    Named OHLC fields are still preferred when the provider returns an object.
     """
 
     if isinstance(raw, dict):
@@ -405,79 +404,29 @@ def extract_stocknow_columns(raw):
             return named
 
     if isinstance(raw, list) and len(raw) >= 6:
-        arrays = [flatten_numeric_column(x) for x in raw[:6]]
-        usable = [(i, a) for i, a in enumerate(arrays) if len(a) > 0]
-        if len(usable) < 6:
-            raise ValueError("StockNow returned fewer than six usable data columns.")
-
-        # A Unix timestamp column is normally around 1e9 (seconds) or 1e12 (ms).
-        time_candidates = []
-        for i, arr in usable:
-            vals = pd.to_numeric(pd.Series(arr), errors="coerce").dropna()
-            if len(vals) and (vals.abs().between(8e8, 5e9).mean() > 0.8 or
-                              vals.abs().between(8e11, 5e12).mean() > 0.8):
-                time_candidates.append(i)
-        if len(time_candidates) != 1:
+        # StockNow's observed data2=true response is six parallel arrays.
+        # Do not infer or permute these columns: their order is confirmed
+        # from the provider's raw diagnostic response.
+        arrays = [flatten_numeric_column(raw[i]) for i in range(6)]
+        lengths = [len(column) for column in arrays]
+        if any(length == 0 for length in lengths):
             raise ValueError(
-                "Cannot reliably identify StockNow timestamp column. "
-                "Raw response layout needs inspection."
+                "StockNow returned an empty OHLCV/time array. "
+                f"Column lengths: {lengths}"
             )
-        time_idx = time_candidates[0]
-
-        remaining = [i for i, _ in usable if i != time_idx]
-        # Volume is the remaining non-price series, commonly much larger and
-        # non-negative. Keep provider order as a tie-breaker.
-        volume_scores = []
-        for i in remaining:
-            vals = pd.to_numeric(pd.Series(arrays[i]), errors="coerce")
-            nonnegative = float((vals.dropna() >= 0).mean()) if vals.notna().any() else 0
-            integerish = float((vals.dropna().sub(vals.dropna().round()).abs() < 1e-8).mean()) if vals.notna().any() else 0
-            magnitude = float(vals.abs().median()) if vals.notna().any() else 0
-            volume_scores.append((i, nonnegative * 2 + integerish + (0.25 if magnitude > 1000 else 0)))
-        volume_idx = max(volume_scores, key=lambda x: x[1])[0]
-        price_idxs = [i for i in remaining if i != volume_idx]
-        if len(price_idxs) != 4:
-            raise ValueError("StockNow OHLC columns could not be isolated.")
-
-        price = {
-            i: pd.to_numeric(pd.Series(arrays[i]), errors="coerce")
-            for i in price_idxs
-        }
-        # Find the High/Low pair that satisfies candle bounds most often.
-        best_pair = None
-        best_score = -1.0
-        for hi in price_idxs:
-            for lo in price_idxs:
-                if hi == lo:
-                    continue
-                others = [i for i in price_idxs if i not in (hi, lo)]
-                h = price[hi]
-                l = price[lo]
-                bound = pd.concat([price[i] for i in others], axis=1)
-                valid = (h >= bound.max(axis=1)) & (l <= bound.min(axis=1)) & (h >= l)
-                score = float(valid.mean())
-                if score > best_score:
-                    best_score = score
-                    best_pair = (hi, lo, others)
-
-        if best_pair is None or best_score < 0.95:
+        if len(set(lengths)) != 1:
             raise ValueError(
-                "StockNow positional OHLC layout is ambiguous or invalid "
-                f"(best candle-bound score: {best_score:.1%})."
+                "StockNow OHLCV/time arrays have different lengths. "
+                f"Column lengths: {lengths}"
             )
-
-        high_idx, low_idx, open_close_idxs = best_pair
-        # The two remaining series retain their provider order: Open then Close
-        # in the common StockNow chart response layout.
-        open_idx, close_idx = open_close_idxs
 
         return {
-            "open": arrays[open_idx],
-            "high": arrays[high_idx],
-            "low": arrays[low_idx],
-            "close": arrays[close_idx],
-            "volume": arrays[volume_idx],
-            "time": arrays[time_idx]
+            "open": arrays[0],
+            "high": arrays[1],
+            "low": arrays[2],
+            "close": arrays[3],
+            "volume": arrays[4],
+            "time": arrays[5]
         }
 
     raise ValueError("StockNow response format is not recognized.")
