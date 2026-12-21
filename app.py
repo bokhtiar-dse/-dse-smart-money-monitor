@@ -588,23 +588,23 @@ if history is not None and not history.empty:
                 dict(dtickrange=[32 * 24 * 60 * 60 * 1000, 370 * 24 * 60 * 60 * 1000], value="%b\n%Y"),
                 dict(dtickrange=[370 * 24 * 60 * 60 * 1000, None], value="%Y"),
             ]
+            fig.update_xaxes(
+    **common_axis,
+    type="date",
+    rangeslider_visible=False,
+    tickformatstops=dynamic_date_ticks,
+    matches="x",
+    row=1, col=1
+)
 
-            fig.update_xaxes(
-                **common_axis,
-                type="date",
-                range=actual_date_range,
-                rangeslider_visible=False,
-                tickformatstops=dynamic_date_ticks,
-                row=1, col=1
-            )
-            fig.update_xaxes(
-                **common_axis,
-                type="date",
-                range=actual_date_range,
-                rangeslider_visible=False,
-                tickformatstops=dynamic_date_ticks,
-                row=2, col=1
-            )
+fig.update_xaxes(
+    **common_axis,
+    type="date",
+    rangeslider_visible=False,
+    tickformatstops=dynamic_date_ticks,
+    matches="x",
+    row=2, col=1
+)
 
             fig.update_yaxes(
                 title=dict(text="Price (BDT)", font=dict(size=14, color="#F0F3FA")),
