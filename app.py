@@ -605,15 +605,20 @@ if history is not None and not history.empty:
                 matches="x",
                 row=2, col=1
             )
-            fig.update_yaxes(
+                        fig.update_yaxes(
                 title=dict(text="Price (BDT)", font=dict(size=14, color="#F0F3FA")),
                 side="right",
+                fixedrange=False,
+                autorange=True,
                 **common_axis,
                 row=1, col=1
             )
+
             fig.update_yaxes(
                 title=dict(text="Volume", font=dict(size=14, color="#F0F3FA")),
                 side="right",
+                fixedrange=False,
+                autorange=True,
                 **common_axis,
                 row=2, col=1
             )
