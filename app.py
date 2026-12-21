@@ -3382,6 +3382,8 @@ def create_smc_chart(
     advanced_result,
     show_swings=True,
     show_structure=True,
+    show_bos=True,
+    show_choch_mss=True,
     show_order_blocks=True,
     show_fvg=True,
     show_liquidity=True,
@@ -3460,8 +3462,12 @@ def create_smc_chart(
             visible_events = events[events["Date"].between(start_date, end_date)].tail(30)
             for _, event in visible_events.iterrows():
                 event_type = str(event.get("Event Type", "")).upper()
-                is_choch = "CHOCH" in event_type or "CHoCH" in str(event.get("Event Type", ""))
-                # BOS = blue solid line; CHoCH = orange dashed line.
+                is_bos = "BOS" in event_type and "CHOCH" not in event_type and "MSS" not in event_type
+                is_choch_mss = ("CHOCH" in event_type) or ("MSS" in event_type)
+                if (is_bos and not show_bos) or (is_choch_mss and not show_choch_mss):
+                    continue
+                is_choch = is_choch_mss
+                # BOS = blue solid line; CHoCH/MSS = orange dashed line.
                 line_color = "#38BDF8" if not is_choch else "#F59E0B"
                 line_dash = "solid" if not is_choch else "dash"
                 level = event.get("Break Level", event.get("Break Price"))
@@ -3710,35 +3716,17 @@ def run_final_smc_dashboard(df, symbol):
         chart_col1, chart_col2, chart_col3 = st.columns(3)
 
         with chart_col1:
-
-            show_swings = st.checkbox(
-                "Show Swing Points",
-                value=True
-            )
-
-            show_structure = st.checkbox(
-                "Show BOS / CHoCH / MSS",
-                value=True
-            )
+            show_swings = st.checkbox("Swing High / Low", value=True)
+            show_bos = st.checkbox("BOS", value=True)
+            show_choch_mss = st.checkbox("CHoCH / MSS", value=True)
 
         with chart_col2:
-
-            show_order_blocks = st.checkbox(
-                "Show Order Blocks",
-                value=True
-            )
-
-            show_fvg = st.checkbox(
-                "Show Fair Value Gaps",
-                value=True
-            )
+            show_order_blocks = st.checkbox("Demand / Supply (Order Blocks)", value=True)
+            show_fvg = st.checkbox("Fair Value Gaps (FVG)", value=True)
 
         with chart_col3:
-
-            show_liquidity = st.checkbox(
-                "Show Liquidity Sweeps",
-                value=True
-            )
+            show_liquidity = st.checkbox("Liquidity Sweeps", value=True)
+            st.caption("Volume-এর অন/অফ উপরের SMC Analysis Settings-এ আছে।")
 
     # RUN STRUCTURE ENGINE
 
@@ -3997,7 +3985,11 @@ def run_final_smc_dashboard(df, symbol):
 
         show_swings=show_swings,
 
-        show_structure=show_structure,
+        show_structure=(show_bos or show_choch_mss),
+
+        show_bos=show_bos,
+
+        show_choch_mss=show_choch_mss,
 
         show_order_blocks=show_order_blocks,
 
