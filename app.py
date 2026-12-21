@@ -3462,23 +3462,18 @@ def create_smc_chart(
             visible_events = events[events["Date"].between(start_date, end_date)].tail(30)
             for _, event in visible_events.iterrows():
                 event_type = str(event.get("Event Type", "")).upper()
-                is_bos = "BOS" in event_type and "CHOCH" not in event_type and "MSS" not in event_type
-                is_choch_mss = ("CHOCH" in event_type) or ("MSS" in event_type)
-                if (is_bos and not show_bos) or (is_choch_mss and not show_choch_mss):
+                is_choch = ("CHOCH" in event_type) or ("MSS" in event_type)
+                is_bos = ("BOS" in event_type) and not is_choch
+                if (is_bos and not show_bos) or (is_choch and not show_choch_mss):
                     continue
-                is_choch = is_choch_mss
-                # BOS = blue solid line; CHoCH/MSS = orange dashed line.
-                line_color = "#38BDF8" if not is_choch else "#F59E0B"
-                line_dash = "solid" if not is_choch else "dash"
+
+                line_color = "#38BDF8" if is_bos else "#F59E0B"
+                line_dash = "solid" if is_bos else "dash"
                 level = event.get("Break Level", event.get("Break Price"))
                 if pd.notna(level):
-                    # A single horizontal segment: broken swing level -> breakout candle.
-                    # No rectangle, fill, or bordered label box.
                     line_start = event.get("Break Start Date")
-                    line_end = event["Date"]
+                    line_end = pd.to_datetime(event["Date"])
 
-                    # Keep the original broken swing date, but clip the visible
-                    # segment to the left edge of the currently displayed chart.
                     if pd.isna(line_start) or line_start is None:
                         start_index = event.get("Break Start Index")
                         if pd.notna(start_index):
@@ -3489,30 +3484,32 @@ def create_smc_chart(
                         line_start = line_end
 
                     line_start = max(pd.to_datetime(line_start), pd.to_datetime(start_date))
-                    line_end = pd.to_datetime(line_end)
-                    event_label = "CHoCH / MSS" if is_choch else "BOS"
+                    event_label = "CHoCH" if is_choch else "BOS"
 
+                    # Explicit horizontal line shape for reliable rendering.
                     if line_end >= line_start:
-                        # Draw a clearly visible horizontal level ending at the break candle.
-                        fig.add_trace(
-                            go.Scatter(
-                                x=[line_start, line_end],
-                                y=[float(level), float(level)],
-                                mode="lines+markers",
-                                line=dict(color=line_color, width=2.5, dash=line_dash),
-                                marker=dict(color=line_color, size=[3, 7]),
-                                name=event_label,
-                                legendgroup=event_label,
-                                showlegend=False,
-                                hovertemplate=(
-                                    event_label
-                                    + "<br>Broken swing level: %{y:.2f}<extra></extra>"
-                                )
-                            ),
-                            row=1, col=1
+                        line_end_for_line = line_end
+                        if line_end == line_start:
+                            later_dates = data.loc[data["Date"] > line_end, "Date"]
+                            if not later_dates.empty:
+                                line_end_for_line = later_dates.iloc[0]
+                            else:
+                                earlier_dates = data.loc[data["Date"] < line_end, "Date"]
+                                if not earlier_dates.empty:
+                                    line_start = earlier_dates.iloc[-1]
+
+                        fig.add_shape(
+                            type="line",
+                            x0=line_start,
+                            x1=line_end_for_line,
+                            y0=float(level),
+                            y1=float(level),
+                            line=dict(color=line_color, width=3, dash=line_dash),
+                            layer="above",
+                            row=1,
+                            col=1
                         )
 
-                    # Plain text only; no annotation box or border.
                     fig.add_trace(
                         go.Scatter(
                             x=[line_end],
@@ -3975,7 +3972,7 @@ def run_final_smc_dashboard(df, symbol):
         with indicator_col1:
             show_swings = st.checkbox("Swing High / Low", value=True, key="chart_show_swings")
             show_bos = st.checkbox("BOS", value=True, key="chart_show_bos")
-            show_choch_mss = st.checkbox("CHoCH / MSS", value=True, key="chart_show_choch_mss")
+            show_choch_mss = st.checkbox("CHoCH", value=True, key="chart_show_choch_mss")
             show_order_blocks = st.checkbox("Demand / Supply (Order Blocks)", value=True, key="chart_show_order_blocks")
 
         with indicator_col2:
