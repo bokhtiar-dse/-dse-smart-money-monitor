@@ -619,6 +619,34 @@ def validate_ohlcv_data(df):
     return True, "OHLCV validation successful."
 
 
+def build_missing_session_report(df):
+    """Flag possible missing Bangladesh market weekdays; not a verified holiday calendar."""
+    columns = ["Missing Date", "Previous Candle", "Next Candle", "Gap Calendar Days"]
+    if df is None or df.empty or "Date" not in df.columns:
+        return pd.DataFrame(columns=columns)
+    dates = pd.to_datetime(df["Date"], errors="coerce").dropna()
+    if getattr(dates.dt, "tz", None) is not None:
+        dates = dates.dt.tz_localize(None)
+    dates = dates.dt.normalize().drop_duplicates().sort_values().reset_index(drop=True)
+    rows = []
+    for i in range(1, len(dates)):
+        prev_date, next_date = dates.iloc[i - 1], dates.iloc[i]
+        if (next_date - prev_date).days <= 1:
+            continue
+        candidates = pd.date_range(prev_date + pd.Timedelta(days=1),
+                                   next_date - pd.Timedelta(days=1), freq="D")
+        for missing_date in candidates:
+            # Bangladesh exchange regular weekdays: Sunday through Thursday.
+            if missing_date.weekday() in (6, 0, 1, 2, 3):
+                rows.append({
+                    "Missing Date": missing_date,
+                    "Previous Candle": prev_date,
+                    "Next Candle": next_date,
+                    "Gap Calendar Days": (next_date - prev_date).days
+                })
+    return pd.DataFrame(rows, columns=columns)
+
+
 # CLOUD STORAGE + PRIORITY SHARES
 # ============================================================
 
@@ -872,6 +900,27 @@ if not historical_df.empty:
     st.caption(
         f"Total candles: {len(historical_df)}"
     )
+
+    # Candidate missing-session audit; holidays need official DSE calendar verification.
+    gap_report = build_missing_session_report(historical_df)
+    if not gap_report.empty:
+        st.warning(
+            f"সম্ভাব্য Missing Session: {len(gap_report)}টি Sunday-Thursday তারিখে "
+            "ক্যান্ডেল নেই। এগুলো DSE holiday ছিল কি না অফিসিয়াল ছুটির তালিকা দিয়ে যাচাই করতে হবে।"
+        )
+        with st.expander("📅 Missing / Gap Date Report", expanded=False):
+            st.caption(
+                "শুক্র ও শনিবার বাদ। DSE-র সরকারি ছুটি বা বিশেষ বন্ধের দিনও এই তালিকায় থাকতে পারে।"
+            )
+            st.dataframe(gap_report, use_container_width=True, hide_index=True)
+            st.download_button(
+                "Download Gap Report CSV",
+                data=gap_report.to_csv(index=False).encode("utf-8"),
+                file_name=f"{st.session_state.selected_symbol}_candidate_missing_sessions.csv",
+                mime="text/csv"
+            )
+    else:
+        st.success("Observed candle dates-এর মধ্যে কোনো সম্ভাব্য Sunday-Thursday gap পাওয়া যায়নি।")
 
     st.dataframe(
         historical_df.tail(100),
@@ -3486,28 +3535,19 @@ def create_smc_chart(
                     line_start = max(pd.to_datetime(line_start), pd.to_datetime(start_date))
                     event_label = "CHoCH" if is_choch else "BOS"
 
-                    # Explicit horizontal line shape for reliable rendering.
-                    if line_end >= line_start:
-                        line_end_for_line = line_end
-                        if line_end == line_start:
-                            later_dates = data.loc[data["Date"] > line_end, "Date"]
-                            if not later_dates.empty:
-                                line_end_for_line = later_dates.iloc[0]
-                            else:
-                                earlier_dates = data.loc[data["Date"] < line_end, "Date"]
-                                if not earlier_dates.empty:
-                                    line_start = earlier_dates.iloc[-1]
-
-                        fig.add_shape(
-                            type="line",
-                            x0=line_start,
-                            x1=line_end_for_line,
-                            y0=float(level),
-                            y1=float(level),
-                            line=dict(color=line_color, width=3, dash=line_dash),
-                            layer="above",
-                            row=1,
-                            col=1
+                    # Data-anchored horizontal line between the broken swing and break candle.
+                    if line_end > line_start:
+                        fig.add_trace(
+                            go.Scatter(
+                                x=[line_start, line_end],
+                                y=[float(level), float(level)],
+                                mode="lines",
+                                line=dict(color=line_color, width=2.5, dash=line_dash),
+                                showlegend=False,
+                                connectgaps=False,
+                                hovertemplate="Structure Level: %{y:.2f}<extra></extra>"
+                            ),
+                            row=1, col=1
                         )
 
                     fig.add_trace(
