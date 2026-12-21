@@ -3553,7 +3553,7 @@ def create_smc_chart(
         title=f"{symbol} — Smart Money Concepts",
         template="plotly_dark",
         height=600,
-        dragmode="pan",
+        dragmode="zoom",
         xaxis_rangeslider_visible=False,
         hovermode="x unified",
         showlegend=True,
@@ -3564,9 +3564,32 @@ def create_smc_chart(
         margin=dict(l=55, r=30, t=95, b=45),
         uirevision=f"{symbol}-smc-chart"
     )
-    fig.update_yaxes(title_text="Price", row=1, col=1, automargin=True)
+    # Fit the initial visible price action tightly; avoid large empty space.
+    price_values = pd.concat(
+        [data["High"], data["Low"]], ignore_index=True
+    ).dropna()
+    if not price_values.empty:
+        price_min = float(price_values.min())
+        price_max = float(price_values.max())
+        price_span = max(price_max - price_min, abs(price_max) * 0.005, 0.01)
+        price_padding = price_span * 0.045
+        price_range = [price_min - price_padding, price_max + price_padding]
+    else:
+        price_range = None
+
+    fig.update_yaxes(
+        title_text="Price",
+        row=1, col=1,
+        automargin=True,
+        autorange=True,
+        rangemode="normal",
+        fixedrange=False,
+        zeroline=False
+    )
+    if price_range is not None:
+        fig.update_yaxes(range=price_range, row=1, col=1)
     if show_volume:
-        fig.update_yaxes(title_text="Volume", row=2, col=1, automargin=True)
+        fig.update_yaxes(title_text="Volume", row=2, col=1, automargin=True, rangemode="tozero")
     fig.update_xaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)")
     fig.update_yaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)")
     fig.update_xaxes(range=[start_date, end_date], row=1, col=1)
