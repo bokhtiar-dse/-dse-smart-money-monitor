@@ -15,7 +15,7 @@ import uuid
 
 # ============================================================
 # DSE SMART MONEY MONITOR
-# VERSION 6.2
+# VERSION 6.3
 # PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
 # ============================================================
 
@@ -26,7 +26,7 @@ st.set_page_config(
 )
 
 st.title("🇧🇩 DSE Smart Money Monitor")
-st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.2")
+st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.3")
 
 st.info(
     "Data Source: DSE market data and StockNow historical OHLCV. "
@@ -3238,428 +3238,164 @@ def create_smc_chart(
     show_order_blocks=True,
     show_fvg=True,
     show_liquidity=True,
-    show_volume=True
+    show_volume=True,
+    chart_bars=1250
 ):
-
+    """Render a readable chart; calculations still use the full history."""
     if df is None or df.empty:
         return None
 
-    data = df.copy()
+    full_data = df.copy().sort_values("Date").reset_index(drop=True)
+    data = full_data.tail(int(chart_bars)).copy() if chart_bars else full_data.copy()
+    start_date = data["Date"].iloc[0]
+    end_date = data["Date"].iloc[-1]
 
     rows = 2 if show_volume else 1
-
-    row_heights = (
-        [0.75, 0.25]
-        if show_volume
-        else [1.0]
-    )
-
     fig = make_subplots(
-
         rows=rows,
-
         cols=1,
-
         shared_xaxes=True,
-
-        vertical_spacing=0.04,
-
-        row_heights=row_heights
-
+        vertical_spacing=0.035,
+        row_heights=[0.78, 0.22] if show_volume else [1.0]
     )
-
-    # CANDLESTICK
 
     fig.add_trace(
-
         go.Candlestick(
-
-            x=data["Date"],
-
-            open=data["Open"],
-
-            high=data["High"],
-
-            low=data["Low"],
-
-            close=data["Close"],
-
-            name="Price",
-
+            x=data["Date"], open=data["Open"], high=data["High"],
+            low=data["Low"], close=data["Close"], name="Price",
             increasing_line_color="#00B386",
-
             decreasing_line_color="#EF5350"
-
         ),
-
-        row=1,
-
-        col=1
-
+        row=1, col=1
     )
 
-    # VOLUME
-
     if show_volume:
-
         volume_colors = [
-
-            "#00B386"
-            if close >= open_
-            else "#EF5350"
-
-            for open_, close in zip(
-                data["Open"],
-                data["Close"]
-            )
-
+            "#00B386" if c >= o else "#EF5350"
+            for o, c in zip(data["Open"], data["Close"])
         ]
-
         fig.add_trace(
-
             go.Bar(
-
-                x=data["Date"],
-
-                y=data["Volume"],
-
-                name="Volume",
-
-                marker_color=volume_colors,
-
-                opacity=0.65
-
+                x=data["Date"], y=data["Volume"], name="Volume",
+                marker_color=volume_colors, opacity=0.55,
+                showlegend=True
             ),
-
-            row=2,
-
-            col=1
-
+            row=2, col=1
         )
-
-    # SWING POINTS
 
     if show_swings and structure_result:
-
-        swings = structure_result.get(
-            "external_swings",
-            pd.DataFrame()
-        )
-
+        swings = structure_result.get("external_swings", pd.DataFrame())
         if not swings.empty:
-
-            high_points = swings[
-                swings["Type"] == "Swing High"
-            ]
-
-            low_points = swings[
-                swings["Type"] == "Swing Low"
-            ]
-
-            if not high_points.empty:
-
-                fig.add_trace(
-
-                    go.Scatter(
-
-                        x=high_points["Date"],
-
-                        y=high_points["Price"],
-
-                        mode="markers+text",
-
-                        name="Swing High",
-
-                        text=high_points["Classification"],
-
-                        textposition="top center",
-
-                        marker=dict(
-                            symbol="triangle-down",
-                            size=10,
-                            color="#FF7043"
-                        )
-
-                    ),
-
-                    row=1,
-
-                    col=1
-
-                )
-
-            if not low_points.empty:
-
-                fig.add_trace(
-
-                    go.Scatter(
-
-                        x=low_points["Date"],
-
-                        y=low_points["Price"],
-
-                        mode="markers+text",
-
-                        name="Swing Low",
-
-                        text=low_points["Classification"],
-
-                        textposition="bottom center",
-
-                        marker=dict(
-                            symbol="triangle-up",
-                            size=10,
-                            color="#29B6F6"
-                        )
-
-                    ),
-
-                    row=1,
-
-                    col=1
-
-                )
-
-    # STRUCTURE LABELS
+            visible = swings[swings["Date"].between(start_date, end_date)]
+            highs = visible[visible["Type"] == "Swing High"]
+            lows = visible[visible["Type"] == "Swing Low"]
+            if not highs.empty:
+                fig.add_trace(go.Scatter(
+                    x=highs["Date"], y=highs["Price"], mode="markers",
+                    name="Swing High", showlegend=True,
+                    marker=dict(symbol="triangle-down", size=7, color="#FF7043"),
+                    hovertemplate="Swing High<br>%{x|%d %b %Y}<br>Price: %{y:.2f}<extra></extra>"
+                ), row=1, col=1)
+            if not lows.empty:
+                fig.add_trace(go.Scatter(
+                    x=lows["Date"], y=lows["Price"], mode="markers",
+                    name="Swing Low", showlegend=True,
+                    marker=dict(symbol="triangle-up", size=7, color="#29B6F6"),
+                    hovertemplate="Swing Low<br>%{x|%d %b %Y}<br>Price: %{y:.2f}<extra></extra>"
+                ), row=1, col=1)
 
     if show_structure and structure_result:
-
-        events = structure_result.get(
-            "external_events",
-            pd.DataFrame()
-        )
-
+        events = structure_result.get("external_events", pd.DataFrame())
         if not events.empty:
-
-            for _, event in events.iterrows():
-
-                color = (
-                    "#00B386"
-                    if event["Direction"] == "Bullish"
-                    else "#EF5350"
-                )
-
+            visible_events = events[events["Date"].between(start_date, end_date)].tail(30)
+            for _, event in visible_events.iterrows():
+                color = "#00B386" if event["Direction"] == "Bullish" else "#EF5350"
                 fig.add_annotation(
-
-                    x=event["Date"],
-
-                    y=event["Break Price"],
-
-                    text=event["Event Type"],
-
-                    showarrow=True,
-
-                    arrowhead=2,
-
-                    arrowcolor=color,
-
-                    font=dict(
-                        color=color,
-                        size=10
-                    ),
-
-                    row=1,
-
-                    col=1
-
+                    x=event["Date"], y=event["Break Price"],
+                    text=str(event["Event Type"]),
+                    showarrow=True, arrowhead=2, arrowsize=0.8,
+                    arrowcolor=color, ax=0, ay=-24,
+                    font=dict(color=color, size=9),
+                    bgcolor="rgba(15,23,42,0.72)",
+                    borderpad=2, row=1, col=1
                 )
-
-    # ORDER BLOCK ZONES
 
     if show_order_blocks and advanced_result:
-
-        obs = advanced_result.get(
-            "order_blocks",
-            pd.DataFrame()
-        )
-
+        obs = advanced_result.get("order_blocks", pd.DataFrame())
         if not obs.empty:
-
-            for _, ob in obs.tail(20).iterrows():
-
-                if ob["Status"] == "Invalidated":
-                    continue
-
-                color = (
-                    "rgba(0,179,134,0.15)"
-                    if ob["Direction"] == "Bullish"
-                    else "rgba(239,83,80,0.15)"
-                )
-
+            visible_obs = obs[
+                obs["Date"].between(start_date, end_date)
+                & (obs["Status"] != "Invalidated")
+            ].tail(12)
+            for _, ob in visible_obs.iterrows():
+                bullish = ob["Direction"] == "Bullish"
                 fig.add_shape(
-
-                    type="rect",
-
-                    x0=ob["Date"],
-
-                    x1=data["Date"].iloc[-1],
-
-                    y0=ob["Zone Low"],
-
-                    y1=ob["Zone High"],
-
-                    fillcolor=color,
-
-                    line=dict(width=1),
-
-                    layer="below",
-
-                    row=1,
-
-                    col=1
-
+                    type="rect", x0=ob["Date"], x1=end_date,
+                    y0=ob["Zone Low"], y1=ob["Zone High"],
+                    fillcolor="rgba(0,179,134,0.13)" if bullish else "rgba(239,83,80,0.13)",
+                    line=dict(color="rgba(0,179,134,0.65)" if bullish else "rgba(239,83,80,0.65)", width=1),
+                    layer="below", row=1, col=1
                 )
-
-    # FVG ZONES
 
     if show_fvg and advanced_result:
-
-        fvgs = advanced_result.get(
-            "fvgs",
-            pd.DataFrame()
-        )
-
+        fvgs = advanced_result.get("fvgs", pd.DataFrame())
         if not fvgs.empty:
-
-            for _, fvg in fvgs.tail(20).iterrows():
-
-                if fvg["Status"] == "Invalidated":
-                    continue
-
-                color = (
-                    "rgba(41,182,246,0.14)"
-                    if fvg["Direction"] == "Bullish"
-                    else "rgba(255,167,38,0.14)"
-                )
-
+            visible_fvgs = fvgs[
+                fvgs["Date"].between(start_date, end_date)
+                & (fvgs["Status"] != "Invalidated")
+            ].tail(12)
+            for _, fvg in visible_fvgs.iterrows():
+                bullish = fvg["Direction"] == "Bullish"
                 fig.add_shape(
-
-                    type="rect",
-
-                    x0=fvg["Date"],
-
-                    x1=data["Date"].iloc[-1],
-
-                    y0=fvg["Zone Low"],
-
-                    y1=fvg["Zone High"],
-
-                    fillcolor=color,
-
-                    line=dict(width=1),
-
-                    layer="below",
-
-                    row=1,
-
-                    col=1
-
+                    type="rect", x0=fvg["Date"], x1=end_date,
+                    y0=fvg["Zone Low"], y1=fvg["Zone High"],
+                    fillcolor="rgba(41,182,246,0.13)" if bullish else "rgba(255,167,38,0.13)",
+                    line=dict(color="rgba(41,182,246,0.65)" if bullish else "rgba(255,167,38,0.65)", width=1),
+                    layer="below", row=1, col=1
                 )
 
-    # LIQUIDITY SWEEP MARKERS
-
+    # One combined trace prevents hundreds of repeated legend entries and text labels.
     if show_liquidity and advanced_result:
-
-        sweeps = advanced_result.get(
-            "sweeps",
-            pd.DataFrame()
-        )
-
+        sweeps = advanced_result.get("sweeps", pd.DataFrame())
         if not sweeps.empty:
-
-            for _, sweep in sweeps.iterrows():
-
-                fig.add_trace(
-
-                    go.Scatter(
-
-                        x=[sweep["Date"]],
-
-                        y=[sweep["Sweep Price"]],
-
-                        mode="markers+text",
-
-                        text=["SWEEP"],
-
-                        textposition="top center",
-
-                        name="Liquidity Sweep",
-
-                        marker=dict(
-
-                            symbol="diamond",
-
-                            size=11,
-
-                            color=(
-                                "#00B386"
-                                if sweep["Direction"] == "Bullish"
-                                else "#EF5350"
-                            )
-
-                        )
-
-                    ),
-
-                    row=1,
-
-                    col=1
-
-                )
+            visible_sweeps = sweeps[sweeps["Date"].between(start_date, end_date)]
+            if not visible_sweeps.empty:
+                sweep_colors = [
+                    "#00B386" if direction == "Bullish" else "#EF5350"
+                    for direction in visible_sweeps["Direction"]
+                ]
+                fig.add_trace(go.Scatter(
+                    x=visible_sweeps["Date"],
+                    y=visible_sweeps["Sweep Price"],
+                    mode="markers",
+                    name="Liquidity Sweep",
+                    showlegend=True,
+                    marker=dict(symbol="diamond", size=8, color=sweep_colors,
+                                line=dict(width=0.6, color="#FFFFFF")),
+                    customdata=visible_sweeps["Direction"],
+                    hovertemplate="Liquidity Sweep<br>%{x|%d %b %Y}<br>Price: %{y:.2f}<br>Direction: %{customdata}<extra></extra>"
+                ), row=1, col=1)
 
     fig.update_layout(
-
-        title=f"{symbol} — Smart Money Concepts Chart",
-
+        title=f"{symbol} — Smart Money Concepts",
         template="plotly_dark",
-
-        height=850,
-
+        height=760,
         xaxis_rangeslider_visible=False,
-
         hovermode="x unified",
-
+        showlegend=True,
         legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            xanchor="left",
-            x=0
+            orientation="h", yanchor="bottom", y=1.02,
+            xanchor="left", x=0, groupclick="togglegroup"
         ),
-
-        margin=dict(
-            l=50,
-            r=50,
-            t=90,
-            b=50
-        )
-
+        margin=dict(l=55, r=30, t=95, b=45),
+        uirevision=f"{symbol}-smc-chart"
     )
-
-    fig.update_yaxes(
-        title_text="Price",
-        row=1,
-        col=1
-    )
-
+    fig.update_yaxes(title_text="Price", row=1, col=1, automargin=True)
     if show_volume:
-
-        fig.update_yaxes(
-            title_text="Volume",
-            row=2,
-            col=1
-        )
-
-    fig.update_xaxes(
-        showgrid=True,
-        gridcolor="rgba(150,150,150,0.15)"
-    )
-
-    fig.update_yaxes(
-        showgrid=True,
-        gridcolor="rgba(150,150,150,0.15)"
-    )
-
+        fig.update_yaxes(title_text="Volume", row=2, col=1, automargin=True)
+    fig.update_xaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)")
+    fig.update_yaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)")
+    fig.update_xaxes(range=[start_date, end_date], row=1, col=1)
     return fig
 
 
@@ -4387,7 +4123,7 @@ else:
 st.divider()
 
 st.caption(
-    "DSE Smart Money Monitor Version 6.2 | "
+    "DSE Smart Money Monitor Version 6.3 | "
     "Research & Analytical Tool | "
     "Not Investment Advice"
 )
