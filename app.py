@@ -3404,8 +3404,11 @@ def create_smc_chart(
         go.Candlestick(
             x=data["Date"], open=data["Open"], high=data["High"],
             low=data["Low"], close=data["Close"], name="Price",
-            increasing_line_color="#00B386",
-            decreasing_line_color="#EF5350"
+            increasing_line_color="#008F68",
+            decreasing_line_color="#C62828",
+            increasing_fillcolor="#00A878",
+            decreasing_fillcolor="#D32F2F",
+            whiskerwidth=0
         ),
         row=1, col=1
     )
