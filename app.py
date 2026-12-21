@@ -3508,11 +3508,14 @@ def create_smc_chart(
     if show_structure and structure_result:
         events = structure_result.get("external_events", pd.DataFrame())
         if not events.empty:
-            visible_events = events[events["Date"].between(start_date, end_date)].tail(30)
-            for _, event in visible_events.iterrows():
+            # Keep every structure event whose swing-to-break segment overlaps
+            # the currently displayed chart window. Clip only the off-screen ends.
+            for _, event in events.iterrows():
                 event_type = str(event.get("Event Type", "")).upper()
                 is_choch = ("CHOCH" in event_type) or ("MSS" in event_type)
                 is_bos = ("BOS" in event_type) and not is_choch
+                if not (is_bos or is_choch):
+                    continue
                 if (is_bos and not show_bos) or (is_choch and not show_choch_mss):
                     continue
 
@@ -3532,20 +3535,27 @@ def create_smc_chart(
                     if pd.isna(line_start) or line_start is None:
                         line_start = line_end
 
-                    line_start = max(pd.to_datetime(line_start), pd.to_datetime(start_date))
+                    line_start = pd.to_datetime(line_start)
+                    # Do not draw events wholly outside the visible date range.
+                    if line_end < start_date or line_start > end_date:
+                        continue
+
+                    # Clip segment to visible chart boundaries, preserving the
+                    # actual horizontal price level and the true break endpoint.
+                    visible_line_start = max(line_start, pd.to_datetime(start_date))
+                    visible_line_end = min(line_end, pd.to_datetime(end_date))
                     event_label = "CHoCH" if is_choch else "BOS"
 
-                    # Data-anchored horizontal line between the broken swing and break candle.
-                    if line_end > line_start:
+                    if visible_line_end > visible_line_start:
                         fig.add_trace(
                             go.Scatter(
-                                x=[line_start, line_end],
+                                x=[visible_line_start, visible_line_end],
                                 y=[float(level), float(level)],
                                 mode="lines",
                                 line=dict(color=line_color, width=2.5, dash=line_dash),
                                 showlegend=False,
                                 connectgaps=False,
-                                hovertemplate="Structure Level: %{y:.2f}<extra></extra>"
+                                hovertemplate=event_label + " Level: %{y:.2f}<extra></extra>"
                             ),
                             row=1, col=1
                         )
