@@ -9,6 +9,15 @@
 Backblaze B2 is the long-term archive source of truth. Supabase is a rebuildable fast copy.
 The storage layer currently supports Daily OHLCV only, not intraday candles.
 
+## Historical data and corporate-action rules
+- **Per-symbol face-value conversion rule:** If a listed share's face value was changed to Tk 10 from another denomination (for example, Tk 100 or Tk 1), exclude candles before that symbol's verified first trading/resumption date under the Tk 10 denomination from the analysis dataset.
+- Do not apply one common cutoff date to every share. Shares that already had Tk 10 face value retain their available lifetime history.
+- Add a conversion date only after checking a reliable source (prefer official DSE/company/BSEC documents or disclosures). Store the symbol, effective date, action type, verification status, source URL, and notes in `data/corporate_actions.csv`.
+- Only rows marked `verified` are applied. Unverified or missing metadata must never trigger a cutoff; flag it for review instead.
+- Preserve the original OHLCV archive in Backblaze B2. Apply the rule to a separate analysis-ready copy used by charts and SMC; never delete or rewrite pre-conversion archive candles.
+- This face-value rule is not an automatic adjustment for bonus shares, rights issues, cash dividends, or other corporate actions. Those require separate verified rules and must not be inferred from a face-value change.
+- Example already verified: SQURPHARMA analysis starts from 2011-12-04; earlier raw candles remain archived.
+
 ## Setup
 1. Create a Supabase Free project and run supabase_schema.sql in its SQL Editor.
 2. Create a private Backblaze B2 bucket and an application key with read/write access to that bucket.
