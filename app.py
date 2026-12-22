@@ -22,7 +22,7 @@ from news_intelligence import get_symbol_news
 
 # ============================================================
 # DSE SMART MONEY MONITOR
-# VERSION 6.4
+# VERSION 6.5
 # PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
 # ============================================================
 
@@ -5214,7 +5214,10 @@ try:
                 st.markdown(f"**[{_news_title}]({_news_url})**")
             else:
                 st.markdown(f"**{_news_title}**")
-            st.caption(f"{_news_source} | {_news_date} | {_news_category} | Sentiment: {_news_sentiment}")
+            _news_source_type = str(_news_row.get("Source Type", "Media / Aggregator"))
+            _news_relevance = str(_news_row.get("Potential Price Relevance", "No directional inference"))
+            st.caption(f"{_news_source} | {_news_date} | {_news_category} | {_news_source_type} | Sentiment: {_news_sentiment}")
+            st.caption(_news_relevance)
         st.caption(
             "Sentiment is keyword-based and may be wrong in context. "
             "News sentiment is not a price target or a prediction of market impact."
@@ -5230,7 +5233,7 @@ except Exception as _news_error:
 st.divider()
 
 st.caption(
-    "DSE Smart Money Monitor Version 6.4 | "
+    "DSE Smart Money Monitor Version 6.5 | "
     "Research & Analytical Tool | "
     "Not Investment Advice"
 )
