@@ -12,7 +12,7 @@ import json
 import time
 import uuid
 
-from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats)
+from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats, get_symbols_with_history)
 from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
 from strategy_engine import evaluate_symbol, rank_opportunities
@@ -5449,6 +5449,93 @@ if _db_ready:
                             st.caption("Existing Supabase candles were retained by symbol/date upsert; duplicate dates were not added.")
             except Exception as _sq_error:
                 st.error(f"SQURPHARMA Supabase test failed: {str(_sq_error)[:400]}")
+
+    st.subheader("All-share Historical OHLCV Batch Sync")
+    st.caption(
+        "প্রতি ক্লিকে সর্বোচ্চ ৫টি নতুন শেয়ারের সম্পূর্ণ পাওয়া যায় এমন ইতিহাস Supabase-এ সংরক্ষণ হবে। "
+        "যে শেয়ারের candle আগে থেকেই আছে, সেটি আবার full download হবে না।"
+    )
+    _active_registry_symbols = sorted(
+        str(row.get("symbol", "")).upper()
+        for row in _all_storage_registry
+        if row.get("status") == "active" and row.get("symbol")
+    )
+    try:
+        _symbols_with_history = set(get_symbols_with_history())
+        _remaining_symbols = [
+            symbol for symbol in _active_registry_symbols
+            if symbol not in _symbols_with_history
+        ]
+        _sync_m1, _sync_m2, _sync_m3 = st.columns(3)
+        _sync_m1.metric("Active Registry", f"{len(_active_registry_symbols):,}")
+        _sync_m2.metric("Already Stored", f"{len(_symbols_with_history):,}")
+        _sync_m3.metric("Remaining", f"{len(_remaining_symbols):,}")
+        _run_history_batch = st.button(
+            "📥 Sync Next 5 Shares",
+            disabled=(not _storage.get("supabase", False) or not _remaining_symbols),
+            help="Only the next five active symbols without stored candles will be processed."
+        )
+        if _run_history_batch:
+            _batch_symbols = _remaining_symbols[:5]
+            _batch_success = []
+            _batch_issues = []
+            _batch_progress = st.progress(0, text="Starting historical data batch...")
+            for _batch_index, _batch_symbol in enumerate(_batch_symbols):
+                try:
+                    _batch_source = "Backblaze B2 archive"
+                    _batch_raw = load_r2_history(_batch_symbol) if _storage.get("r2") else pd.DataFrame()
+                    if _batch_raw.empty:
+                        _batch_source = "StockNow full-history extraction"
+                        _batch_raw = fetch_stocknow_history(_batch_symbol)
+                    _batch_valid, _batch_invalid, _batch_error = separate_invalid_ohlc_candles(_batch_raw)
+                    if _batch_error:
+                        raise ValueError(_batch_error)
+                    if _batch_valid.empty:
+                        raise ValueError("No valid historical candles returned.")
+                    _batch_ok, _batch_message = validate_ohlcv_data(_batch_valid)
+                    if not _batch_ok:
+                        raise ValueError(_batch_message)
+                    _batch_saved = save_supabase_history(_batch_symbol, _batch_valid)
+                    if _batch_saved <= 0:
+                        raise RuntimeError("Supabase did not confirm any candle upserts.")
+                    _batch_success.append({
+                        "Symbol": _batch_symbol,
+                        "Candles upserted": _batch_saved,
+                        "Invalid rows excluded": len(_batch_invalid),
+                        "Source": _batch_source
+                    })
+                except Exception as _batch_error:
+                    _batch_issues.append({
+                        "Symbol": _batch_symbol,
+                        "Reason": str(_batch_error)[:220]
+                    })
+                _batch_progress.progress(
+                    (_batch_index + 1) / len(_batch_symbols),
+                    text=f"Batch {_batch_index + 1}/{len(_batch_symbols)}: {_batch_symbol}"
+                )
+            _batch_progress.empty()
+            if _batch_success:
+                st.success(
+                    f"এই Batch-এ {len(_batch_success)}টি শেয়ারের ডেটা Supabase-এ সংরক্ষিত হয়েছে। "
+                    f"মোট {sum(item['Candles upserted'] for item in _batch_success):,}টি candle upsert হয়েছে।"
+                )
+                st.dataframe(pd.DataFrame(_batch_success), use_container_width=True, hide_index=True)
+            if _batch_issues:
+                st.warning(
+                    f"{len(_batch_issues)}টি শেয়ারের ডেটা সংরক্ষণ হয়নি। এগুলো পরে আবার চেষ্টা করা যাবে।"
+                )
+                st.dataframe(pd.DataFrame(_batch_issues), use_container_width=True, hide_index=True)
+            _batch_after = get_supabase_storage_stats()
+            st.info(
+                f"বর্তমান Database: {int(_batch_after.get('total_rows') or 0):,} candles, "
+                f"{int(_batch_after.get('total_symbols') or 0):,} symbols, "
+                f"size {_batch_after.get('total_size_pretty', 'N/A')}."
+            )
+    except Exception as _batch_setup_error:
+        st.error(
+            "Batch Sync চালুর আগে Supabase SQL schema update প্রয়োজন হতে পারে। "
+            f"Details: {str(_batch_setup_error)[:260]}"
+        )
 
     st.subheader("Share Universe Registry")
     st.caption("Status change does not delete historical candles. Excluded or suspended shares can be reactivated later.")
