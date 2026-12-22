@@ -15,7 +15,7 @@ import uuid
 from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats, get_symbols_with_history)
 from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
-from strategy_engine import evaluate_symbol, rank_opportunities
+from strategy_engine import evaluate_symbol, rank_opportunities, evaluate_trade_setup
 from market_universe import extract_symbols, quote_lookup
 from news_intelligence import get_symbol_news
 
@@ -4912,6 +4912,73 @@ def run_final_smc_dashboard(df, symbol):
         st.info(
             "No qualifying Order Block detected."
         )
+
+    # SMART MONEY TRADE CONFIRMATION ENGINE
+
+    st.divider()
+    st.subheader("🎯 Smart Money Trade Confirmation Engine")
+    st.caption(
+        "Zone touch alone is not an entry. The engine checks rejection, recent BOS/CHoCH/MSS, "
+        "liquidity sweep, displacement, multi-timeframe structure, and minimum 1:2 risk/reward."
+    )
+
+    trade_setup = evaluate_trade_setup(
+        symbol=st.session_state.get("selected_symbol", "Selected Share"),
+        data=df,
+        order_blocks=advanced_result.get("order_blocks", pd.DataFrame()),
+        structure_events=structure_result.get("external_events", pd.DataFrame()),
+        liquidity_sweeps=advanced_result.get("sweeps", pd.DataFrame()),
+        displacement=advanced_result.get("displacement", pd.DataFrame()),
+        mtf_results=mtf_results,
+        confluence=confluence,
+        data_as_of=current_bd_time(),
+        max_data_age_days=5
+    )
+
+    signal_label = {
+        "BUY_SETUP": "BUY SETUP — Confirmation passed",
+        "SELL_SETUP": "SELL SETUP — Confirmation passed",
+        "WAIT_CONFIRMATION": "WAIT — No confirmed entry",
+        "WAIT_DATA": "WAIT — Data is stale",
+        "INSUFFICIENT_DATA": "WAIT — Insufficient data"
+    }.get(trade_setup.get("signal"), "WAIT — No setup")
+
+    if trade_setup.get("signal") == "BUY_SETUP":
+        st.success(signal_label)
+    elif trade_setup.get("signal") == "SELL_SETUP":
+        st.error(signal_label)
+    else:
+        st.warning(signal_label)
+
+    setup_col1, setup_col2, setup_col3 = st.columns(3)
+    setup_col1.metric("Setup Score", f'{trade_setup.get("score", 0)}/100')
+    setup_col2.metric("Direction", trade_setup.get("direction", "None"))
+    setup_col3.metric("Data Age", f'{trade_setup.get("data_age_days", "N/A")} days')
+
+    price_col1, price_col2, price_col3, price_col4 = st.columns(4)
+    price_col1.metric("Entry Reference", format_number(trade_setup.get("entry", np.nan)))
+    price_col2.metric("Stop Loss", format_number(trade_setup.get("stop_loss", np.nan)))
+    price_col3.metric("Target 1", format_number(trade_setup.get("target_1", np.nan)))
+    rr_value = trade_setup.get("risk_reward", np.nan)
+    price_col4.metric("Risk / Reward", f"1:{rr_value:.2f}" if pd.notna(rr_value) and np.isfinite(rr_value) and rr_value > 0 else "N/A")
+
+    if pd.notna(trade_setup.get("zone_low", np.nan)) and pd.notna(trade_setup.get("zone_high", np.nan)):
+        st.caption(
+            f'Confirmation zone: {format_number(trade_setup["zone_low"])} – '
+            f'{format_number(trade_setup["zone_high"])} | Status: {trade_setup.get("zone_status", "N/A")}'
+        )
+
+    with st.expander("Trade confirmation checklist", expanded=True):
+        for check in trade_setup.get("checks", []):
+            st.write("•", check)
+        for warning in trade_setup.get("warnings", []):
+            st.warning(warning)
+
+    st.info(
+        "Entry Reference হলো সর্বশেষ candle close-ভিত্তিক analytical reference, live order নয়। "
+        "Target-এ নিকটবর্তী opposing Order Block ব্যবহার করা হয়; সেটি না থাকলে 1:2 fallback target দেখানো হয়। "
+        "Signal কোনো profit guarantee নয় এবং stale data বা অসম্পূর্ণ confirmation-এ trade block করা হয়।"
+    )
 
     # FVG TABLE
 
