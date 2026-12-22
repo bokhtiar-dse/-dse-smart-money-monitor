@@ -314,13 +314,17 @@ def evaluate_trade_setup(
             rr = (entry - target) / risk if risk > 0 else np.nan
 
         rr_ok = np.isfinite(rr) and rr >= 2.0
+        if sweep_ok or displacement_ok:
+            checks.append("Liquidity sweep or displacement confirmation present")
+        else:
+            checks.append("Neither matching liquidity sweep nor displacement; trade blocked")
         if rr_ok:
             checks.append("Risk / Reward is at least 1:2")
         else:
             checks.append("Risk / Reward is below 1:2; trade blocked")
 
         # Strict gates prevent a high score alone from generating an entry.
-        valid = zone_ok and structure_ok and rr_ok and score >= 70
+        valid = zone_ok and structure_ok and (sweep_ok or displacement_ok) and rr_ok and score >= 70
         if bullish:
             valid = valid and daily_trend != "Bearish"
         else:
