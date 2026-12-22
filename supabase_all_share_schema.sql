@@ -44,6 +44,18 @@ select
         )
     end as average_bytes_per_candle;
 
+-- Compact per-symbol coverage index for resumable batch sync selection.
+create or replace view public.daily_candles_symbol_stats as
+select
+    symbol,
+    count(*)::bigint as candle_count,
+    min(trade_date) as first_trade_date,
+    max(trade_date) as last_trade_date
+from public.daily_candles
+group by symbol;
+
+grant select on public.daily_candles_symbol_stats to service_role;
+
 -- Do not enable public access to this view or table. The app uses its
 -- server-side Supabase service-role key stored only in Streamlit Secrets.
 
