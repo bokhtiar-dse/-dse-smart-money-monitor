@@ -48,3 +48,11 @@ The storage layer currently supports Daily OHLCV only, not intraday candles.
 - The first import should be tested with SQURPHARMA and its actual table-size increase measured before a broad backfill.
 - Only newly available dates should be fetched during routine updates. Historical recovery is exceptional and must be audited.
 - The app must not claim a symbol's history is complete until row/date coverage has been checked.
+
+
+## SMC, chart performance, and news intelligence
+- The SMC dashboard analyses the full available validated history for external/internal structure, BOS, CHoCH, displacement-confirmed MSS, swing classifications, protected levels, Order Blocks, Fair Value Gaps, liquidity pools/sweeps, premium/discount, and Daily/Weekly/Monthly context.
+- Multi-timeframe structure and independent higher-timeframe zones use Streamlit caching so unchanged historical data is not recalculated on every UI rerun.
+- Chart rendering is limited to a user-selected visible candle window (150–1,500; default 600). This is a display optimisation only: SMC calculations continue to use the full analysis history.
+- News Intelligence discovers symbol and Bangladesh market headlines through Google News RSS, tags broad categories and keyword-based sentiment, and marks direct DSE/BSEC domain URLs when identifiable. It is not an official real-time DSE PSI API and does not replace checking the original DSE/BSEC/company disclosure. Sentiment and potential price relevance are informational heuristics, not forecasts.
+- News results are cached for 15 minutes; use Refresh News for an on-demand refresh.
