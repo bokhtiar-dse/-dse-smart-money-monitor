@@ -3508,16 +3508,18 @@ def create_smc_chart(
     if show_structure and structure_result:
         events = structure_result.get("external_events", pd.DataFrame())
         if not events.empty:
-            # Build a date-to-row lookup from the exact OHLCV dataframe.
-            # Event indexes can differ after filtering/restoring history, so dates are primary.
-            date_values = pd.to_datetime(full_data["Date"], errors="coerce")
-            if getattr(date_values.dt, "tz", None) is not None:
-                date_values = date_values.dt.tz_localize(None)
-            date_lookup = {
-                pd.Timestamp(value).normalize(): idx
-                for idx, value in enumerate(date_values)
-                if pd.notna(value)
-            }
+            # Draw from the event's stored swing date to its actual break date.
+            # Normalize all dates consistently; do not require exact date-map matches.
+            def _chart_naive_date(value):
+                parsed = pd.to_datetime(value, errors="coerce")
+                if pd.isna(parsed):
+                    return pd.NaT
+                if getattr(parsed, "tzinfo", None) is not None:
+                    parsed = parsed.tz_localize(None)
+                return pd.Timestamp(parsed)
+
+            chart_start = _chart_naive_date(start_date)
+            chart_end = _chart_naive_date(end_date)
 
             for _, event in events.iterrows():
                 event_type = str(event.get("Event Type", "")).upper()
@@ -3532,35 +3534,17 @@ def create_smc_chart(
                     pd.Series([event.get("Break Level", event.get("Break Price"))]),
                     errors="coerce"
                 ).iloc[0]
-                if pd.isna(level):
+                swing_date = _chart_naive_date(event.get("Break Start Date"))
+                break_date = _chart_naive_date(event.get("Date"))
+                if pd.isna(level) or pd.isna(swing_date) or pd.isna(break_date):
+                    continue
+                if break_date <= swing_date:
+                    continue
+                if break_date < chart_start or swing_date > chart_end:
                     continue
 
-                event_date = pd.to_datetime(event.get("Date"), errors="coerce")
-                swing_date = pd.to_datetime(event.get("Break Start Date"), errors="coerce")
-                if pd.isna(event_date) or pd.isna(swing_date):
-                    continue
-                if getattr(event_date, "tzinfo", None) is not None:
-                    event_date = event_date.tz_localize(None)
-                if getattr(swing_date, "tzinfo", None) is not None:
-                    swing_date = swing_date.tz_localize(None)
-
-                # Resolve dates against the actual candles and use their exact x values.
-                event_key = pd.Timestamp(event_date).normalize()
-                swing_key = pd.Timestamp(swing_date).normalize()
-                if event_key not in date_lookup or swing_key not in date_lookup:
-                    continue
-                break_row = date_lookup[event_key]
-                swing_row = date_lookup[swing_key]
-                if break_row <= swing_row:
-                    continue
-
-                actual_start = full_data.iloc[swing_row]["Date"]
-                actual_end = full_data.iloc[break_row]["Date"]
-                if actual_end < start_date or actual_start > end_date:
-                    continue
-
-                visible_start = max(pd.to_datetime(actual_start), pd.to_datetime(start_date))
-                visible_end = min(pd.to_datetime(actual_end), pd.to_datetime(end_date))
+                visible_start = max(swing_date, chart_start)
+                visible_end = min(break_date, chart_end)
                 if visible_end <= visible_start:
                     continue
 
@@ -3568,16 +3552,21 @@ def create_smc_chart(
                 line_color = "#F59E0B" if is_choch else "#38BDF8"
                 line_dash = "dash" if is_choch else "solid"
 
-                fig.add_shape(
-                    type="line",
-                    x0=visible_start,
-                    x1=visible_end,
-                    y0=float(level),
-                    y1=float(level),
-                    xref="x",
-                    yref="y",
-                    line=dict(color=line_color, width=3, dash=line_dash),
-                    layer="above",
+                # Use a scatter trace on the chart's date axis; this is robust
+                # across Plotly subplot axis references.
+                fig.add_trace(
+                    go.Scatter(
+                        x=[visible_start, visible_end],
+                        y=[float(level), float(level)],
+                        mode="lines",
+                        line=dict(color=line_color, width=3, dash=line_dash),
+                        name=event_label,
+                        showlegend=False,
+                        connectgaps=False,
+                        hovertemplate=(
+                            event_label + "<br>Level: %{y:.2f}<extra></extra>"
+                        )
+                    ),
                     row=1,
                     col=1
                 )
@@ -3592,6 +3581,12 @@ def create_smc_chart(
                     row=1,
                     col=1
                 )
+
+            st.caption(
+                f"Structure events found: {len(events)} | "
+                f"BOS: {(events['Event Type'].astype(str).str.upper().str.contains('BOS')).sum()} | "
+                f"CHoCH: {(events['Event Type'].astype(str).str.upper().str.contains('CHOCH|MSS', regex=True)).sum()}"
+            )
 
     if show_order_blocks and advanced_result:
         obs = advanced_result.get("order_blocks", pd.DataFrame())
