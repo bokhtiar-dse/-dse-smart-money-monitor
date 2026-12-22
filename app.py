@@ -13,7 +13,7 @@ import time
 import uuid
 
 from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history)
-from data_quality import prepare_analysis_data
+from data_quality import prepare_analysis_data, audit_trading_gaps
 
 
 # ============================================================
@@ -936,15 +936,25 @@ if not historical_df.empty:
     )
 
     # Candidate missing-session audit; holidays need official DSE calendar verification.
-    gap_report = build_missing_session_report(historical_df)
+    gap_report = audit_trading_gaps(
+        historical_df,
+        holidays="data/dse_holidays.csv",
+        suspensions="data/suspensions.csv",
+        symbol=st.session_state.selected_symbol,
+        date_col="Date"
+    )
     if not gap_report.empty:
+        _gap_counts = gap_report["classification"].value_counts().to_dict()
         st.warning(
-            f"সম্ভাব্য Missing Session: {len(gap_report)}টি Sunday-Thursday তারিখে "
-            "ক্যান্ডেল নেই। এগুলো DSE holiday ছিল কি না অফিসিয়াল ছুটির তালিকা দিয়ে যাচাই করতে হবে।"
+            f"Trading calendar audit: {len(gap_report)}টি non-weekend gap পাওয়া গেছে। "
+            f"Verified holiday: {_gap_counts.get('verified_exchange_holiday', 0)}, "
+            f"Verified share suspension: {_gap_counts.get('verified_symbol_suspension', 0)}, "
+            f"Candidate missing candle: {_gap_counts.get('candidate_missing_candle', 0)}."
         )
         with st.expander("📅 Missing / Gap Date Report", expanded=False):
             st.caption(
-                "শুক্র ও শনিবার বাদ। DSE-র সরকারি ছুটি বা বিশেষ বন্ধের দিনও এই তালিকায় থাকতে পারে।"
+                "শুক্র ও শনিবার বাদ। শুধু CSV-তে source_url-সহ Verified করা DSE holiday বা "
+                "share-specific suspension-ই আলাদা শ্রেণিতে দেখানো হবে; বাকি তারিখ Candidate Missing Candle।"
             )
             st.dataframe(gap_report, use_container_width=True, hide_index=True)
             st.download_button(
