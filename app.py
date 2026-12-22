@@ -14,6 +14,7 @@ import uuid
 
 from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history)
 from data_quality import prepare_analysis_data, audit_trading_gaps
+from corporate_action_engine import adjust_ohlcv
 
 
 # ============================================================
@@ -649,20 +650,34 @@ def build_missing_session_report(df):
 
 
 def apply_verified_data_rules(df, symbol):
-    """Apply only verified per-share metadata to a copy; raw archive remains untouched."""
+    """Apply verified corporate actions to an analysis copy; raw archive is immutable."""
     try:
+        # Apply suspension exclusions only here. Face-value and dividend/bonus
+        # adjustments are handled by the dedicated non-destructive engine below.
         analysis_df, audit = prepare_analysis_data(
             df,
             symbol,
-            corporate_actions="data/corporate_actions.csv",
+            corporate_actions=None,
             suspensions="data/suspensions.csv",
             date_col="Date"
         )
-        return analysis_df, audit, None
+        adjusted_df, event_audit = adjust_ohlcv(
+            analysis_df,
+            symbol,
+            events="data/corporate_action_events.csv",
+            date_col="Date",
+            close_col="Close"
+        )
+        audit["corporate_actions_total"] = int(len(event_audit))
+        audit["corporate_actions_applied"] = int(
+            event_audit["applied"].sum()
+        ) if not event_audit.empty else 0
+        audit["corporate_action_audit"] = event_audit.to_dict("records")
+        return adjusted_df, audit, None
     except FileNotFoundError as error:
         return df.copy(), {}, f"Metadata file unavailable: {error}"
     except Exception as error:
-        return df.copy(), {}, f"Metadata processing skipped safely: {error}"
+        return df.copy(), {}, f"Corporate-action adjustment skipped safely: {error}"
 
 
 
