@@ -3508,8 +3508,17 @@ def create_smc_chart(
     if show_structure and structure_result:
         events = structure_result.get("external_events", pd.DataFrame())
         if not events.empty:
-            # Resolve both endpoints from candle indexes in the exact chart dataset.
-            # This avoids timezone / timestamp representation mismatches.
+            # Build a date-to-row lookup from the exact OHLCV dataframe.
+            # Event indexes can differ after filtering/restoring history, so dates are primary.
+            date_values = pd.to_datetime(full_data["Date"], errors="coerce")
+            if getattr(date_values.dt, "tz", None) is not None:
+                date_values = date_values.dt.tz_localize(None)
+            date_lookup = {
+                pd.Timestamp(value).normalize(): idx
+                for idx, value in enumerate(date_values)
+                if pd.notna(value)
+            }
+
             for _, event in events.iterrows():
                 event_type = str(event.get("Event Type", "")).upper()
                 is_choch = ("CHOCH" in event_type) or ("MSS" in event_type)
@@ -3526,26 +3535,32 @@ def create_smc_chart(
                 if pd.isna(level):
                     continue
 
-                start_index = event.get("Break Start Index")
-                end_index = event.get("Index")
-                try:
-                    start_index = int(start_index)
-                    end_index = int(end_index)
-                except (TypeError, ValueError, OverflowError):
+                event_date = pd.to_datetime(event.get("Date"), errors="coerce")
+                swing_date = pd.to_datetime(event.get("Break Start Date"), errors="coerce")
+                if pd.isna(event_date) or pd.isna(swing_date):
                     continue
-                if not (0 <= start_index < len(full_data) and 0 <= end_index < len(full_data)):
+                if getattr(event_date, "tzinfo", None) is not None:
+                    event_date = event_date.tz_localize(None)
+                if getattr(swing_date, "tzinfo", None) is not None:
+                    swing_date = swing_date.tz_localize(None)
+
+                # Resolve dates against the actual candles and use their exact x values.
+                event_key = pd.Timestamp(event_date).normalize()
+                swing_key = pd.Timestamp(swing_date).normalize()
+                if event_key not in date_lookup or swing_key not in date_lookup:
                     continue
-                if end_index <= start_index:
+                break_row = date_lookup[event_key]
+                swing_row = date_lookup[swing_key]
+                if break_row <= swing_row:
                     continue
 
-                # Use actual candle timestamps from full_data, not stored event strings.
-                actual_start = pd.to_datetime(full_data.iloc[start_index]["Date"])
-                actual_end = pd.to_datetime(full_data.iloc[end_index]["Date"])
+                actual_start = full_data.iloc[swing_row]["Date"]
+                actual_end = full_data.iloc[break_row]["Date"]
                 if actual_end < start_date or actual_start > end_date:
                     continue
 
-                visible_start = max(actual_start, pd.to_datetime(start_date))
-                visible_end = min(actual_end, pd.to_datetime(end_date))
+                visible_start = max(pd.to_datetime(actual_start), pd.to_datetime(start_date))
+                visible_end = min(pd.to_datetime(actual_end), pd.to_datetime(end_date))
                 if visible_end <= visible_start:
                     continue
 
@@ -3553,36 +3568,29 @@ def create_smc_chart(
                 line_color = "#F59E0B" if is_choch else "#38BDF8"
                 line_dash = "dash" if is_choch else "solid"
 
-                fig.add_trace(
-                    go.Scatter(
-                        x=[visible_start.to_pydatetime(), visible_end.to_pydatetime()],
-                        y=[float(level), float(level)],
-                        mode="lines+markers",
-                        line=dict(color=line_color, width=4, dash=line_dash),
-                        marker=dict(size=[0, 5], color=line_color),
-                        name=event_label,
-                        showlegend=False,
-                        connectgaps=False,
-                        hovertemplate=(
-                            event_label + "<br>Level: %{y:.2f}"
-                            "<br>Date: %{x|%d %b %Y}<extra></extra>"
-                        )
-                    ),
-                    row=1, col=1
+                fig.add_shape(
+                    type="line",
+                    x0=visible_start,
+                    x1=visible_end,
+                    y0=float(level),
+                    y1=float(level),
+                    xref="x",
+                    yref="y",
+                    line=dict(color=line_color, width=3, dash=line_dash),
+                    layer="above",
+                    row=1,
+                    col=1
                 )
-
-                fig.add_trace(
-                    go.Scatter(
-                        x=[actual_end.to_pydatetime()],
-                        y=[float(level)],
-                        mode="text",
-                        text=[event_label],
-                        textposition="top right",
-                        textfont=dict(color=line_color, size=10),
-                        showlegend=False,
-                        hoverinfo="skip"
-                    ),
-                    row=1, col=1
+                fig.add_annotation(
+                    x=visible_end,
+                    y=float(level),
+                    text=event_label,
+                    showarrow=False,
+                    xanchor="left",
+                    yanchor="bottom",
+                    font=dict(color=line_color, size=10),
+                    row=1,
+                    col=1
                 )
 
     if show_order_blocks and advanced_result:
