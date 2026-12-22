@@ -47,8 +47,8 @@ def prepare_analysis_data(raw_df: pd.DataFrame, symbol: str,
 
     frame = raw_df.copy()
     col = _date_column(frame, date_col)
-    frame[col] = pd.to_datetime(frame[col], errors="coerce").dt.date
-    frame = frame.loc[frame[col].notna()].copy()
+    frame["_analysis_date"] = pd.to_datetime(frame[col], errors="coerce").dt.date
+    frame = frame.loc[frame["_analysis_date"].notna()].copy()
     symbol = str(symbol).strip().upper()
 
     actions = _load_metadata(
@@ -59,6 +59,9 @@ def prepare_analysis_data(raw_df: pd.DataFrame, symbol: str,
     actions = actions[(actions["symbol"] == symbol) &
                       (actions["action_type"].astype(str).str.lower() == "face_value_to_10")]
 
+    unverified_action_count = int(
+        (actions["status"].astype(str).str.lower() != "verified").sum()
+    )
     verified_actions = actions[actions["status"].astype(str).str.lower() == "verified"].copy()
     verified_actions["effective_date"] = pd.to_datetime(
         verified_actions["effective_date"], errors="coerce"
@@ -68,7 +71,7 @@ def prepare_analysis_data(raw_df: pd.DataFrame, symbol: str,
 
     before = len(frame)
     if cutoff is not None:
-        frame = frame[frame[col] >= cutoff].copy()
+        frame = frame[frame["_analysis_date"] >= cutoff].copy()
     conversion_excluded = before - len(frame)
 
     suspension = _load_metadata(
@@ -76,8 +79,13 @@ def prepare_analysis_data(raw_df: pd.DataFrame, symbol: str,
         {"symbol", "start_date", "end_date", "status", "source_url", "notes"}
     )
     suspension["symbol"] = suspension["symbol"].astype(str).str.strip().str.upper()
-    suspension = suspension[(suspension["symbol"] == symbol) &
-                            (suspension["status"].astype(str).str.lower() == "verified")].copy()
+    suspension = suspension[suspension["symbol"] == symbol].copy()
+    unverified_suspension_count = int(
+        (suspension["status"].astype(str).str.lower() != "verified").sum()
+    )
+    suspension = suspension[
+        suspension["status"].astype(str).str.lower() == "verified"
+    ].copy()
 
     suspension_excluded = 0
     for _, event in suspension.iterrows():
@@ -88,7 +96,7 @@ def prepare_analysis_data(raw_df: pd.DataFrame, symbol: str,
         start_date = start.date()
         end_date = end.date() if not pd.isna(end) else start_date
         old_len = len(frame)
-        frame = frame[~frame[col].between(start_date, end_date)].copy()
+        frame = frame[~frame["_analysis_date"].between(start_date, end_date)].copy()
         suspension_excluded += old_len - len(frame)
 
     audit = {
@@ -97,11 +105,9 @@ def prepare_analysis_data(raw_df: pd.DataFrame, symbol: str,
         "face_value_cutoff": str(cutoff) if cutoff else "Not applied (no verified event)",
         "excluded_conversion_rows": conversion_excluded,
         "excluded_suspension_rows": suspension_excluded,
-        "unverified_metadata_rows": int(
-            (actions["status"].astype(str).str.lower() != "verified").sum()
-            + (suspension["status"].astype(str).str.lower() != "verified").sum()
-        )
+        "unverified_metadata_rows": unverified_action_count + unverified_suspension_count
     }
+    frame = frame.drop(columns=["_analysis_date"])
     return frame.sort_values(col).reset_index(drop=True), audit
 
 
