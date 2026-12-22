@@ -2,6 +2,7 @@
 from __future__ import annotations
 import numpy as np
 import pandas as pd
+from adaptive_smc_rules import get_lookbacks, filter_events_by_candles
 
 REQUIRED = ["Date", "Open", "High", "Low", "Close", "Volume"]
 
@@ -107,28 +108,18 @@ def evaluate_trade_setup(
             obs = obs.dropna(subset=["Zone Low", "Zone High"])
             obs = obs[(obs["Zone Low"] > 0) & (obs["Zone High"] > obs["Zone Low"])]
 
+    # Daily execution uses trading-candle windows, not calendar-day windows.
+    lookbacks = get_lookbacks("Daily")
     events = structure_events.copy() if isinstance(structure_events, pd.DataFrame) else pd.DataFrame()
-    if not events.empty and {"Date", "Direction"}.issubset(events.columns):
-        events["Date"] = pd.to_datetime(events["Date"], errors="coerce", utc=True)
-        recent_events = events[events["Date"] >= (last.Date - pd.Timedelta(days=45))]
-        if "Event Type" in recent_events.columns:
-            recent_events = recent_events[recent_events["Event Type"].astype(str).str.upper().isin(["BOS", "CHOCH", "MSS"])]
-    else:
-        recent_events = pd.DataFrame()
+    recent_events = filter_events_by_candles(events, x, lookbacks["structure"])
+    if not recent_events.empty and "Event Type" in recent_events.columns:
+        recent_events = recent_events[recent_events["Event Type"].astype(str).str.upper().isin(["BOS", "CHOCH", "MSS"])]
 
     sweeps = liquidity_sweeps.copy() if isinstance(liquidity_sweeps, pd.DataFrame) else pd.DataFrame()
-    if not sweeps.empty and {"Date", "Direction"}.issubset(sweeps.columns):
-        sweeps["Date"] = pd.to_datetime(sweeps["Date"], errors="coerce", utc=True)
-        recent_sweeps = sweeps[sweeps["Date"] >= (last.Date - pd.Timedelta(days=20))]
-    else:
-        recent_sweeps = pd.DataFrame()
+    recent_sweeps = filter_events_by_candles(sweeps, x, lookbacks["sweep"])
 
     disp = displacement.copy() if isinstance(displacement, pd.DataFrame) else pd.DataFrame()
-    if not disp.empty and {"Date", "Direction"}.issubset(disp.columns):
-        disp["Date"] = pd.to_datetime(disp["Date"], errors="coerce", utc=True)
-        recent_disp = disp[disp["Date"] >= (last.Date - pd.Timedelta(days=20))]
-    else:
-        recent_disp = pd.DataFrame()
+    recent_disp = filter_events_by_candles(disp, x, lookbacks["displacement"])
 
     mtf = mtf_results or {}
     trend_map = {
@@ -200,10 +191,14 @@ def evaluate_trade_setup(
             checks.append("No recent matching structure confirmation")
         if sweep_ok:
             score += 15
-            checks.append("Recent matching liquidity sweep")
+            latest_sweep_date = direction_sweeps["Date"].max() if sweep_ok else None
+            sweep_age = int((len(x) - 1) - x.index[x["Date"] <= latest_sweep_date].max()) if sweep_ok and pd.notna(latest_sweep_date) else None
+            checks.append(f"Recent matching liquidity sweep: {pd.Timestamp(latest_sweep_date).date()} ({sweep_age} candles ago)")
         if displacement_ok:
             score += 10
-            checks.append("Recent matching displacement")
+            latest_disp_date = direction_disp["Date"].max() if displacement_ok else None
+            disp_age = int((len(x) - 1) - x.index[x["Date"] <= latest_disp_date].max()) if displacement_ok and pd.notna(latest_disp_date) else None
+            checks.append(f"Recent matching displacement: {pd.Timestamp(latest_disp_date).date()} ({disp_age} candles ago)")
         score += min(15, mtf_support * 5)
         if mtf_support:
             checks.append(f"{mtf_support}/3 timeframes support {direction.lower()} direction")
