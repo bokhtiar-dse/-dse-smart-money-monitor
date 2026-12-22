@@ -3845,8 +3845,26 @@ def create_smc_chart(
         fig.update_yaxes(range=price_range, row=1, col=1)
     if show_volume:
         fig.update_yaxes(title_text="Volume", row=2, col=1, automargin=True, rangemode="tozero")
-    fig.update_xaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)")
+    # Compress every date without an actual candle so available candles sit
+    # next to each other on the time axis. OHLC values are never fabricated.
+    _chart_dates = pd.to_datetime(data["Date"], errors="coerce", utc=True).dt.strftime("%Y-%m-%d")
+    _present_dates = set(_chart_dates.dropna().tolist())
+    _start_day = pd.to_datetime(start_date, errors="coerce", utc=True).normalize()
+    _end_day = pd.to_datetime(end_date, errors="coerce", utc=True).normalize()
+    _all_days = pd.date_range(_start_day, _end_day, freq="D", tz="UTC")
+    _missing_days = [
+        day.strftime("%Y-%m-%d")
+        for day in _all_days
+        if day.strftime("%Y-%m-%d") not in _present_dates
+    ]
+    _compact_breaks = [dict(values=_missing_days, dvalue=86400000)] if _missing_days else []
+
+    fig.update_xaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)",
+                     rangebreaks=_compact_breaks, row=1, col=1)
     fig.update_yaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)")
+    if show_volume:
+        fig.update_xaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)",
+                         rangebreaks=_compact_breaks, row=2, col=1)
     fig.update_xaxes(range=[start_date, end_date], row=1, col=1)
     return fig
 
