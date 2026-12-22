@@ -80,6 +80,7 @@ def _fetch_feed(query: str, limit: int) -> list[dict]:
         link = (item.findtext("link") or "").strip()
         source_node = item.find("source")
         source = (source_node.text or "").strip() if source_node is not None else "Google News source"
+        publisher_url = source_node.attrib.get("url", "") if source_node is not None else ""
         published = _parse_date(item.findtext("pubDate") or "")
         if not title or not link:
             continue
@@ -91,7 +92,7 @@ def _fetch_feed(query: str, limit: int) -> list[dict]:
             "Published": published,
             "Category": _category(combined),
             "Sentiment": _sentiment(combined),
-            "Source Type": ("Official / Regulator" if any(domain in urlparse(link).netloc.lower() for domain in ("dsebd.org", "sec.gov.bd", "bsec.gov.bd")) else "Media / Aggregator"),
+            "Source Type": ("Official / Regulator" if any(domain in (urlparse(publisher_url).netloc + " " + urlparse(link).netloc).lower() for domain in ("dsebd.org", "sec.gov.bd", "bsec.gov.bd")) else "Media / Aggregator"),
         })
     return items
 
@@ -99,7 +100,7 @@ def _fetch_feed(query: str, limit: int) -> list[dict]:
 def get_symbol_news(symbol: str, limit: int = 30) -> pd.DataFrame:
     symbol = re.sub(r"[^A-Z0-9&._-]", "", str(symbol).upper().strip())
     if not symbol:
-        return pd.DataFrame(columns=["Title", "URL", "Source", "Published", "Category", "Sentiment"])
+        return pd.DataFrame(columns=["Title", "URL", "Source", "Published", "Category", "Sentiment", "Source Type", "Potential Price Relevance"])
 
     queries = [
         f'"{symbol}" DSE Bangladesh share OR stock',
@@ -125,7 +126,7 @@ def get_symbol_news(symbol: str, limit: int = 30) -> pd.DataFrame:
     frame = frame.drop_duplicates(subset=["URL"]).reset_index(drop=True)
     # Prioritise exact-symbol headlines, then official-domain source labels.
     symbol_mask = frame["Title"].str.contains(re.escape(symbol), case=False, na=False)
-    official_mask = frame["Source"].str.contains(r"dse|bsec|sec\.gov", case=False, na=False)
+    official_mask = frame["Source Type"].eq("Official / Regulator")
     frame["_priority"] = symbol_mask.astype(int) * 2 + official_mask.astype(int)
     frame = frame.sort_values(["_priority", "Published"], ascending=[False, False])
     frame["Potential Price Relevance"] = frame["Sentiment"].map({"Positive": "Potentially supportive — verify the disclosure", "Negative": "Potentially adverse — verify the disclosure", "Neutral": "No directional inference"})
