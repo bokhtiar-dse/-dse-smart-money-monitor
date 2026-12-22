@@ -4620,9 +4620,14 @@ def run_final_smc_dashboard(df, symbol):
         "📈 Advanced SMC Chart"
     )
 
-    # Each tab selects its own candle timeframe and indicator visibility.
-    chart_tabs = st.tabs(["Daily", "Weekly", "Monthly", "Quarterly"])
-    chart_options = {}
+    # A horizontal radio selector behaves like tabs and directly controls the chart.
+    selected_chart_timeframe = st.radio(
+        "Chart timeframe",
+        ["Daily", "Weekly", "Monthly", "Quarterly"],
+        horizontal=True,
+        index=0,
+        key="selected_smc_chart_timeframe"
+    )
 
     indicator_defaults = {
         "BOS": False,
@@ -4633,8 +4638,6 @@ def run_final_smc_dashboard(df, symbol):
         "Liquidity Sweeps": False,
         "Volume": True
     }
-
-    # Daily defaults requested by the user.
     daily_defaults = {
         "BOS": True,
         "CHoCH": True,
@@ -4644,35 +4647,19 @@ def run_final_smc_dashboard(df, symbol):
         "Liquidity Sweeps": False,
         "Volume": True
     }
-
-    for tab, timeframe in zip(
-        chart_tabs,
-        ["Daily", "Weekly", "Monthly", "Quarterly"]
-    ):
-        with tab:
-            st.caption(f"{timeframe} candles and {timeframe}-based SMC indicators")
-            defaults = daily_defaults if timeframe == "Daily" else indicator_defaults
-            left, right = st.columns(2)
-            labels = list(defaults.keys())
-            values = {}
-            for index, label in enumerate(labels):
-                column = left if index < 4 else right
-                key_name = label.lower().replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
-                with column:
-                    values[label] = st.checkbox(
-                        label,
-                        value=defaults[label],
-                        key=f"chart_{timeframe.lower()}_{key_name}"
-                    )
-            chart_options[timeframe] = values
-
-    selected_chart_timeframe = st.radio(
-        "Chart timeframe",
-        ["Daily", "Weekly", "Monthly", "Quarterly"],
-        horizontal=True,
-        index=0,
-        key="selected_smc_chart_timeframe"
-    )
+    defaults = daily_defaults if selected_chart_timeframe == "Daily" else indicator_defaults
+    st.markdown(f"**{selected_chart_timeframe} Indicators — ON / OFF**")
+    left, right = st.columns(2)
+    selected_indicators = {}
+    for index, (label, default_value) in enumerate(defaults.items()):
+        column = left if index < 4 else right
+        key_name = label.lower().replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
+        with column:
+            selected_indicators[label] = st.checkbox(
+                label,
+                value=default_value,
+                key=f"chart_{selected_chart_timeframe.lower()}_{key_name}"
+            )
 
     chart_data_map = {
         "Daily": df.copy(),
