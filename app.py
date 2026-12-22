@@ -3897,7 +3897,11 @@ def create_smc_chart(
     show_liquidity=True,
     show_volume=True,
     htf_zones=None,
-    show_htf_zones=True,
+    show_weekly_zones=False,
+    show_monthly_zones=False,
+    mtf_results=None,
+    show_weekly_structure=False,
+    show_monthly_structure=False,
     chart_bars=None
 ):
     """Render a readable chart; calculations still use the full history."""
@@ -4049,6 +4053,39 @@ def create_smc_chart(
                 f"CHoCH: {(events['Event Type'].astype(str).str.upper().str.contains('CHOCH|MSS', regex=True)).sum()}"
             )
 
+    # Optional higher-timeframe structure overlays (their own confirmed TF events).
+    for timeframe, enabled in (("Weekly", show_weekly_structure), ("Monthly", show_monthly_structure)):
+        if not enabled or not mtf_results:
+            continue
+        tf_events = mtf_results.get(timeframe, {}).get("Events", pd.DataFrame())
+        if tf_events is None or tf_events.empty:
+            continue
+        for _, event in tf_events.iterrows():
+            event_type = str(event.get("Event Type", "")).upper()
+            is_choch = ("CHOCH" in event_type) or ("MSS" in event_type)
+            is_bos = ("BOS" in event_type) and not is_choch
+            if not (is_bos or is_choch):
+                continue
+            if (is_bos and not show_bos) or (is_choch and not show_choch_mss):
+                continue
+            level = pd.to_numeric(pd.Series([event.get("Break Level", event.get("Break Price"))]), errors="coerce").iloc[0]
+            event_date = pd.to_datetime(event.get("Date"), errors="coerce")
+            if pd.isna(level) or pd.isna(event_date):
+                continue
+            if getattr(event_date, "tzinfo", None) is not None:
+                event_date = event_date.tz_localize(None)
+            if event_date < pd.to_datetime(start_date) or event_date > pd.to_datetime(end_date):
+                continue
+            color = "#60A5FA" if timeframe == "Weekly" else "#C084FC"
+            label = f"{timeframe} {'CHoCH' if is_choch else 'BOS'}"
+            fig.add_trace(go.Scatter(
+                x=[event_date], y=[float(level)], mode="markers+text",
+                text=[label], textposition="top center",
+                marker=dict(symbol="diamond", size=9, color=color),
+                name=label, showlegend=False,
+                hovertemplate=label + "<br>Level: %{y:.2f}<extra></extra>"
+            ), row=1, col=1)
+
     if show_order_blocks and advanced_result:
         obs = advanced_result.get("order_blocks", pd.DataFrame())
         if not obs.empty:
@@ -4082,8 +4119,12 @@ def create_smc_chart(
                 )
 
     # Independent Weekly / Monthly zones are overlaid on the Daily chart.
-    if show_htf_zones and htf_zones is not None and not htf_zones.empty:
+    if htf_zones is not None and not htf_zones.empty:
         visible_htf = htf_zones[htf_zones["Status"].isin(["Fresh", "Mitigated"])]
+        visible_htf = visible_htf[
+            ((visible_htf["Timeframe"] == "Weekly") & bool(show_weekly_zones))
+            | ((visible_htf["Timeframe"] == "Monthly") & bool(show_monthly_zones))
+        ]
         for _, zone in visible_htf.iterrows():
             bullish = zone["Direction"] == "Bullish"
             timeframe = str(zone.get("Timeframe", "HTF"))
@@ -4573,14 +4614,20 @@ def run_final_smc_dashboard(df, symbol):
         indicator_col1, indicator_col2 = st.columns(2)
 
         with indicator_col1:
-            show_swings = st.checkbox("Swing High / Low", value=True, key="chart_show_swings")
             show_bos = st.checkbox("BOS", value=True, key="chart_show_bos")
             show_choch_mss = st.checkbox("CHoCH", value=True, key="chart_show_choch_mss")
-            show_order_blocks = st.checkbox("Demand / Supply (Order Blocks)", value=True, key="chart_show_order_blocks")
+            show_order_blocks = st.checkbox("Daily Demand / Supply Zones", value=True, key="chart_show_daily_zones")
+            show_swings = st.checkbox("Swing High / Low", value=False, key="chart_show_swings")
 
         with indicator_col2:
-            show_fvg = st.checkbox("Fair Value Gaps (FVG)", value=True, key="chart_show_fvg")
-            show_liquidity = st.checkbox("Liquidity Sweeps", value=True, key="chart_show_liquidity")
+            show_weekly_structure = st.checkbox("Weekly BOS / CHoCH", value=False, key="chart_show_weekly_structure")
+            show_monthly_structure = st.checkbox("Monthly BOS / CHoCH", value=False, key="chart_show_monthly_structure")
+            show_weekly_zones = st.checkbox("Weekly Demand / Supply Zones", value=False, key="chart_show_weekly_zones")
+            show_monthly_zones = st.checkbox("Monthly Demand / Supply Zones", value=False, key="chart_show_monthly_zones")
+
+        with st.columns(2)[0]:
+            show_fvg = st.checkbox("Fair Value Gaps (FVG)", value=False, key="chart_show_fvg")
+            show_liquidity = st.checkbox("Liquidity Sweeps", value=False, key="chart_show_liquidity")
             show_volume = st.checkbox("Volume", value=True, key="chart_show_volume")
 
     smc_chart_started = time.perf_counter()
@@ -4613,7 +4660,15 @@ def run_final_smc_dashboard(df, symbol):
 
         htf_zones=htf_zones,
 
-        show_htf_zones=True
+        show_weekly_zones=show_weekly_zones,
+
+        show_monthly_zones=show_monthly_zones,
+
+        mtf_results=mtf_results,
+
+        show_weekly_structure=show_weekly_structure,
+
+        show_monthly_structure=show_monthly_structure
 
     )
 
