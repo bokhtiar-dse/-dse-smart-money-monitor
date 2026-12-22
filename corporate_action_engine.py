@@ -42,6 +42,7 @@ def adjust_ohlcv(raw_df: pd.DataFrame, symbol: str, events,
     if date_col not in raw_df.columns or close_col not in raw_df.columns:
         raise ValueError(f"Required columns not found: {date_col}, {close_col}")
 
+    base = raw_df.copy()
     out = raw_df.copy()
     dates = pd.to_datetime(out[date_col], errors="coerce")
     out["_ca_date"] = dates
@@ -84,7 +85,9 @@ def adjust_ohlcv(raw_df: pd.DataFrame, symbol: str, events,
                 note = f"Face value {old:g} to {new:g}"
         elif kind in ("cash_dividend", "cash"):
             cash = pd.to_numeric(pd.Series([event.cash_amount]), errors="coerce").iloc[0]
-            prior = out.loc[out["_ca_date"] < ex_date].sort_values("_ca_date")
+            prior = base.loc[pd.to_datetime(base[date_col], errors="coerce") < ex_date].copy()
+            prior["_ca_date"] = pd.to_datetime(prior[date_col], errors="coerce")
+            prior = prior.sort_values("_ca_date")
             if pd.isna(cash) or prior.empty:
                 note = "Skipped: cash amount or pre-ex-date close unavailable"
             else:
