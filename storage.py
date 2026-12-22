@@ -91,3 +91,62 @@ def save_supabase_history(symbol,df):
  for i in range(0,len(records),500):
   c.table("daily_candles").upsert(records[i:i+500],on_conflict="symbol,trade_date").execute()
  return len(records)
+
+
+# ---------------------------------------------------------------------
+# ALL-SHARE PERMANENT SUPABASE STORAGE
+# ---------------------------------------------------------------------
+def get_share_universe():
+    """Return registered DSE symbols and their storage status."""
+    c = supabase_client()
+    if c is None:
+        raise RuntimeError("Supabase credentials missing.")
+    r = c.table("share_universe").select(
+        "symbol,status,first_seen_at,updated_at,note"
+    ).order("symbol").execute()
+    return r.data or []
+
+
+def upsert_share_universe(symbols, status="active", note=None):
+    """Register newly discovered symbols without changing existing statuses."""
+    c = supabase_client()
+    if c is None:
+        raise RuntimeError("Supabase credentials missing.")
+    values = sorted(set(str(s).strip().upper() for s in symbols if str(s).strip()))
+    if not values:
+        return 0
+    existing = {str(x["symbol"]).upper() for x in get_share_universe()}
+    new_values = [s for s in values if s not in existing]
+    if new_values:
+        records = [{"symbol": s, "status": status, "note": note} for s in new_values]
+        for i in range(0, len(records), 500):
+            c.table("share_universe").upsert(records[i:i+500], on_conflict="symbol", ignore_duplicates=True).execute()
+    return len(new_values)
+
+
+def set_share_status(symbol, status, note=None):
+    """Change a symbol's inclusion status; historical candles are preserved."""
+    allowed = {"active", "suspended", "excluded", "delisted"}
+    status = str(status).strip().lower()
+    if status not in allowed:
+        raise ValueError("Invalid share status.")
+    c = supabase_client()
+    if c is None:
+        raise RuntimeError("Supabase credentials missing.")
+    c.table("share_universe").upsert(
+        {"symbol": str(symbol).strip().upper(), "status": status, "note": note},
+        on_conflict="symbol"
+    ).execute()
+
+
+def get_active_share_symbols():
+    return [x["symbol"] for x in get_share_universe() if x.get("status") == "active"]
+
+
+def get_supabase_storage_stats():
+    """Read physical table size and row coverage from a SQL view."""
+    c = supabase_client()
+    if c is None:
+        raise RuntimeError("Supabase credentials missing.")
+    r = c.table("daily_candles_storage_stats").select("*").limit(1).execute()
+    return (r.data or [{}])[0]
