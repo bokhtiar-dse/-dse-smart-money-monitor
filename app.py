@@ -3203,6 +3203,9 @@ def resample_ohlcv(df, timeframe="Weekly"):
     elif timeframe == "Monthly":
         rule = "ME"
 
+    elif timeframe == "Quarterly":
+        rule = "QE-DEC"
+
     else:
         return data.reset_index()
 
@@ -3230,6 +3233,15 @@ def resample_ohlcv(df, timeframe="Weekly"):
                 "Close": "last",
                 "Volume": "sum"
 
+            })
+
+        elif timeframe == "Quarterly":
+            result = data.resample("Q-DEC").agg({
+                "Open": "first",
+                "High": "max",
+                "Low": "min",
+                "Close": "last",
+                "Volume": "sum"
             })
 
         else:
@@ -4608,68 +4620,125 @@ def run_final_smc_dashboard(df, symbol):
         "📈 Advanced SMC Chart"
     )
 
-    # Keep all chart visibility switches together immediately above the chart.
-    with st.container(border=True):
-        st.markdown("**🎛️ Chart Indicators — ON / OFF**")
-        indicator_col1, indicator_col2 = st.columns(2)
+    # Each tab selects its own candle timeframe and indicator visibility.
+    chart_tabs = st.tabs(["Daily", "Weekly", "Monthly", "Quarterly"])
+    chart_options = {}
 
-        with indicator_col1:
-            show_bos = st.checkbox("BOS", value=True, key="chart_show_bos")
-            show_choch_mss = st.checkbox("CHoCH", value=True, key="chart_show_choch_mss")
-            show_order_blocks = st.checkbox("Daily Demand / Supply Zones", value=True, key="chart_show_daily_zones")
-            show_swings = st.checkbox("Swing High / Low", value=False, key="chart_show_swings")
+    indicator_defaults = {
+        "BOS": False,
+        "CHoCH": False,
+        "Demand / Supply Zones": False,
+        "Swing High / Low": False,
+        "Fair Value Gaps (FVG)": False,
+        "Liquidity Sweeps": False,
+        "Volume": True
+    }
 
-        with indicator_col2:
-            show_weekly_structure = st.checkbox("Weekly BOS / CHoCH", value=False, key="chart_show_weekly_structure")
-            show_monthly_structure = st.checkbox("Monthly BOS / CHoCH", value=False, key="chart_show_monthly_structure")
-            show_weekly_zones = st.checkbox("Weekly Demand / Supply Zones", value=False, key="chart_show_weekly_zones")
-            show_monthly_zones = st.checkbox("Monthly Demand / Supply Zones", value=False, key="chart_show_monthly_zones")
+    # Daily defaults requested by the user.
+    daily_defaults = {
+        "BOS": True,
+        "CHoCH": True,
+        "Demand / Supply Zones": True,
+        "Swing High / Low": False,
+        "Fair Value Gaps (FVG)": False,
+        "Liquidity Sweeps": False,
+        "Volume": True
+    }
 
-        with st.columns(2)[0]:
-            show_fvg = st.checkbox("Fair Value Gaps (FVG)", value=False, key="chart_show_fvg")
-            show_liquidity = st.checkbox("Liquidity Sweeps", value=False, key="chart_show_liquidity")
-            show_volume = st.checkbox("Volume", value=True, key="chart_show_volume")
+    for tab, timeframe in zip(
+        chart_tabs,
+        ["Daily", "Weekly", "Monthly", "Quarterly"]
+    ):
+        with tab:
+            st.caption(f"{timeframe} candles and {timeframe}-based SMC indicators")
+            defaults = daily_defaults if timeframe == "Daily" else indicator_defaults
+            left, right = st.columns(2)
+            labels = list(defaults.keys())
+            values = {}
+            for index, label in enumerate(labels):
+                column = left if index < 4 else right
+                key_name = label.lower().replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
+                with column:
+                    values[label] = st.checkbox(
+                        label,
+                        value=defaults[label],
+                        key=f"chart_{timeframe.lower()}_{key_name}"
+                    )
+            chart_options[timeframe] = values
+
+    selected_chart_timeframe = st.radio(
+        "Chart timeframe",
+        ["Daily", "Weekly", "Monthly", "Quarterly"],
+        horizontal=True,
+        index=0,
+        key="selected_smc_chart_timeframe"
+    )
+
+    chart_data_map = {
+        "Daily": df.copy(),
+        "Weekly": resample_ohlcv(df, "Weekly"),
+        "Monthly": resample_ohlcv(df, "Monthly"),
+        "Quarterly": resample_ohlcv(df, "Quarterly")
+    }
+    chart_df = chart_data_map[selected_chart_timeframe]
+    selected_indicators = chart_options[selected_chart_timeframe]
+
+    if chart_df is None or chart_df.empty or len(chart_df) < 15:
+        st.warning(
+            f"{selected_chart_timeframe} timeframe-এ SMC analysis-এর জন্য "
+            "পর্যাপ্ত candle নেই। অন্য timeframe নির্বাচন করুন।"
+        )
+        return
+
+    # Reuse the existing Daily engine results; independently calculate other
+    # timeframe structures and indicators from their own aggregated candles.
+    if selected_chart_timeframe == "Daily":
+        chart_structure_result = structure_result
+        chart_advanced_result = advanced_result
+    else:
+        with st.spinner(f"Calculating {selected_chart_timeframe} SMC indicators..."):
+            chart_structure_result = run_market_structure_engine(
+                chart_df,
+                external_left=5,
+                external_right=5,
+                internal_left=2,
+                internal_right=2,
+                break_method="Close",
+                displacement_multiplier=displacement_multiplier
+            )
+            chart_advanced_result = run_advanced_smc_engine(
+                chart_df,
+                chart_structure_result,
+                ob_lookback=ob_lookback,
+                ob_zone_method=ob_zone_method,
+                fvg_minimum_percent=fvg_minimum_percent,
+                equal_tolerance=equal_tolerance,
+                displacement_multiplier=displacement_multiplier
+            )
 
     smc_chart_started = time.perf_counter()
 
     fig = create_smc_chart(
-
-        df,
-
+        chart_df,
         symbol,
-
-        structure_result,
-
-        advanced_result,
-
-        show_swings=show_swings,
-
-        show_structure=(show_bos or show_choch_mss),
-
-        show_bos=show_bos,
-
-        show_choch_mss=show_choch_mss,
-
-        show_order_blocks=show_order_blocks,
-
-        show_fvg=show_fvg,
-
-        show_liquidity=show_liquidity,
-
-        show_volume=show_volume,
-
-        htf_zones=htf_zones,
-
-        show_weekly_zones=show_weekly_zones,
-
-        show_monthly_zones=show_monthly_zones,
-
-        mtf_results=mtf_results,
-
-        show_weekly_structure=show_weekly_structure,
-
-        show_monthly_structure=show_monthly_structure
-
+        chart_structure_result,
+        chart_advanced_result,
+        show_swings=selected_indicators["Swing High / Low"],
+        show_structure=(
+            selected_indicators["BOS"] or selected_indicators["CHoCH"]
+        ),
+        show_bos=selected_indicators["BOS"],
+        show_choch_mss=selected_indicators["CHoCH"],
+        show_order_blocks=selected_indicators["Demand / Supply Zones"],
+        show_fvg=selected_indicators["Fair Value Gaps (FVG)"],
+        show_liquidity=selected_indicators["Liquidity Sweeps"],
+        show_volume=selected_indicators["Volume"],
+        htf_zones=None,
+        show_weekly_zones=False,
+        show_monthly_zones=False,
+        mtf_results=None,
+        show_weekly_structure=False,
+        show_monthly_structure=False
     )
 
     smc_chart_seconds = time.perf_counter() - smc_chart_started
