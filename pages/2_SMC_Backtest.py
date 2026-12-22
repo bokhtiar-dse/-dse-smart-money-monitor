@@ -32,7 +32,7 @@ with st.expander("SMC Backtest Settings", expanded=True):
     fee = c8.number_input("Brokerage + fees per side (%)", min_value=0.0, max_value=2.0, value=0.40, step=0.05,
                           help="Default 0.40% is an illustrative assumption. Replace with your actual total cost per side.")
 
-st.info("Entry rule: confirmed bullish liquidity sweep + bullish BOS/CHoCH + displacement + prior bearish-candle Order Block. Entry next session open; stop below OB; target by R multiple. Long-only. This is a simplified mechanical SMC definition.")
+st.info("Entry rule: confirmed bullish liquidity sweep + bullish BOS/CHoCH + displacement + prior bearish-candle Order Block as the stop reference. Entry is next session open after the confirmed signal; this version does not wait for an OB retest. Long-only. This is a simplified mechanical SMC definition.")
 if st.button("Run Causal SMC Backtest", type="primary"):
     with st.spinner("Recomputing confirmed pivots, sweeps, structure breaks and OBs through historical candles..."):
         result = run_smc_backtest(data, pivot_left=left, pivot_right=right,
