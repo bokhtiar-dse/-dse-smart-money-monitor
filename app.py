@@ -17,6 +17,7 @@ from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
 from strategy_engine import evaluate_symbol, rank_opportunities
 from market_universe import extract_symbols, quote_lookup
+from news_intelligence import get_symbol_news
 
 
 # ============================================================
@@ -3292,6 +3293,7 @@ def resample_ohlcv(df, timeframe="Weekly"):
 # 2. MULTI-TIMEFRAME STRUCTURE ANALYSIS
 # ------------------------------------------------------------
 
+@st.cache_data(ttl=3600, show_spinner=False)
 def run_multi_timeframe_analysis(df):
 
     results = {}
@@ -3379,7 +3381,8 @@ def run_multi_timeframe_analysis(df):
 # 2A. WEEKLY / MONTHLY INDEPENDENT DEMAND & SUPPLY ZONES
 # ------------------------------------------------------------
 
-def run_higher_timeframe_zone_analysis(df, ob_lookback=10, ob_zone_method="Full Candle"):
+@st.cache_data(ttl=3600, show_spinner=False)
+def run_higher_timeframe_zone_analysis(df, ob_lookback=10, ob_zone_method="Full Candle"): 
     """Build independent confirmed Weekly and Monthly OB zones.
     The currently forming calendar period is excluded to avoid repainting.
     """
@@ -4701,6 +4704,11 @@ def run_final_smc_dashboard(df, symbol):
         "Quarterly": resample_ohlcv(df, "Quarterly")
     }
     chart_df = chart_data_map[selected_chart_timeframe]
+    chart_bars = st.slider(
+        "Visible chart candles (display only)",
+        min_value=150, max_value=1500, value=600, step=50,
+        help="SMC calculations still use the full available history; this only limits chart rendering."
+    )
 
     if chart_df is None or chart_df.empty or len(chart_df) < 15:
         st.warning(
@@ -4758,7 +4766,8 @@ def run_final_smc_dashboard(df, symbol):
         mtf_results=None,
         show_weekly_structure=False,
         show_monthly_structure=False,
-        chart_timeframe=selected_chart_timeframe
+        chart_timeframe=selected_chart_timeframe,
+        chart_bars=chart_bars
     )
 
     smc_chart_seconds = time.perf_counter() - smc_chart_started
@@ -5158,6 +5167,60 @@ else:
         "একটি Share-এর Historical Data Load করুন। "
         "তারপর Complete SMC Dashboard চালু হবে।"
     )
+
+
+# ============================================================
+# NEWS INTELLIGENCE
+# ============================================================
+
+st.divider()
+st.header("📰 DSE News Intelligence")
+st.caption(
+    "Symbol-specific and Bangladesh market news from Google News RSS. "
+    "This is a news discovery feed, not a verified official DSE disclosure terminal. "
+    "Open the original source before acting on any item."
+)
+
+@st.cache_data(ttl=900, show_spinner=False)
+def _cached_symbol_news(symbol):
+    return get_symbol_news(symbol, limit=30)
+
+_news_symbol = st.text_input(
+    "News for trading code",
+    value=st.session_state.get("selected_symbol", DEFAULT_SYMBOL),
+    key="news_symbol_input"
+).strip().upper()
+_news_refresh = st.button("🔄 Refresh News", key="refresh_symbol_news")
+if _news_refresh:
+    _cached_symbol_news.clear()
+try:
+    with st.spinner("Collecting recent market and company news..."):
+        _news_df = _cached_symbol_news(_news_symbol)
+    if _news_df is None or _news_df.empty:
+        st.info("এই symbol-এর জন্য বর্তমানে কোনো news item পাওয়া যায়নি। পরে আবার চেষ্টা করুন।")
+    else:
+        _news_metrics = st.columns(3)
+        _news_metrics[0].metric("News Items", len(_news_df))
+        _news_metrics[1].metric("Positive", int((_news_df["Sentiment"] == "Positive").sum()))
+        _news_metrics[2].metric("Negative", int((_news_df["Sentiment"] == "Negative").sum()))
+        for _, _news_row in _news_df.head(20).iterrows():
+            _news_title = str(_news_row.get("Title", "Untitled"))
+            _news_url = str(_news_row.get("URL", ""))
+            _news_source = str(_news_row.get("Source", "Unknown source"))
+            _news_date = str(_news_row.get("Published", "Date unavailable"))
+            _news_sentiment = str(_news_row.get("Sentiment", "Neutral"))
+            _news_category = str(_news_row.get("Category", "General"))
+            if _news_url.startswith("https://"):
+                st.markdown(f"**[{_news_title}]({_news_url})**")
+            else:
+                st.markdown(f"**{_news_title}**")
+            st.caption(f"{_news_source} | {_news_date} | {_news_category} | Sentiment: {_news_sentiment}")
+        st.caption(
+            "Sentiment is keyword-based and may be wrong in context. "
+            "News sentiment is not a price target or a prediction of market impact."
+        )
+except Exception as _news_error:
+    st.warning(f"News feed unavailable: {str(_news_error)[:220]}")
 
 
 # ============================================================
