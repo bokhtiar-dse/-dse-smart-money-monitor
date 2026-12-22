@@ -2422,6 +2422,11 @@ def detect_equal_highs_lows(
 
                     "Second Date": second["Date"],
 
+                    "Confirmation Date": max(
+                        pd.to_datetime(first.get("Confirmation Date", first["Date"])),
+                        pd.to_datetime(second.get("Confirmation Date", second["Date"]))
+                    ),
+
                     "First Price": first["Price"],
 
                     "Second Price": second["Price"],
@@ -2519,6 +2524,8 @@ def detect_liquidity_pools(
 
                 "Date": row["Second Date"],
 
+                "Confirmation Date": row.get("Confirmation Date", row["Second Date"]),
+
                 "Liquidity Type": row["Direction"],
 
                 "Pool Type": row["Type"],
@@ -2548,6 +2555,8 @@ def detect_liquidity_pools(
             "Pool ID": str(uuid.uuid4())[:8],
 
             "Date": swing["Date"],
+
+            "Confirmation Date": swing.get("Confirmation Date", swing["Date"]),
 
             "Liquidity Type": liquidity_type,
 
@@ -2592,7 +2601,7 @@ def detect_liquidity_sweeps(
 
         liquidity_type = pool["Liquidity Type"]
 
-        pool_date = pool["Date"]
+        pool_date = pool.get("Confirmation Date", pool["Date"])
 
         for i in range(len(data)):
 
@@ -2663,7 +2672,11 @@ def detect_liquidity_sweeps(
 
                     break
 
-    return pd.DataFrame(sweeps)
+    if not sweeps:
+        return pd.DataFrame()
+
+    # Keep chronological order so downstream "recent sweeps" means recent in time.
+    return pd.DataFrame(sweeps).sort_values("Date").reset_index(drop=True)
 
 
 # ------------------------------------------------------------
