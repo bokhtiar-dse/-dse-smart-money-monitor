@@ -25,7 +25,7 @@ def _prepare(data):
     return x.loc[valid].reset_index(drop=True)
 
 def run_dse_backtest(data, breakout_lookback=20, volume_lookback=20,
-                     volume_multiple=1.25, atr_period=14, stop_atr=2.0,
+                     volume_multiple=1.25, turnover_multiple=1.20, min_avg_turnover_tk=0.0, atr_period=14, stop_atr=2.0,
                      target_r=2.0, max_holding=30, risk_per_trade_pct=1.0,
                      fee_pct_per_side=0.0):
     """Run a walk-forward, long-only backtest with next-open entries.
@@ -47,11 +47,16 @@ def run_dse_backtest(data, breakout_lookback=20, volume_lookback=20,
                     (x.Low-prev_close).abs()], axis=1).max(axis=1)
     x["ATR"] = tr.ewm(alpha=1/max(1, atr_period), adjust=False).mean()
     x["PriorHigh"] = x.High.shift(1).rolling(breakout_lookback).max()
+    x["TurnoverTk"] = x.Close * x.Volume
     x["PriorVolumeMedian"] = x.Volume.shift(1).rolling(volume_lookback).median()
+    x["PriorTurnoverMedianTk"] = x.TurnoverTk.shift(1).rolling(volume_lookback).median()
     x["BuySignal"] = ((x.Close > x.PriorHigh) &
                       (x.Close > x.EMA20) & (x.EMA20 > x.EMA50) &
                       (x.Volume >= x.PriorVolumeMedian * float(volume_multiple)) &
-                      (x.PriorVolumeMedian > 0) & x.ATR.notna())
+                      (x.TurnoverTk >= x.PriorTurnoverMedianTk * float(turnover_multiple)) &
+                      (x.PriorVolumeMedian > 0) &
+                      (x.PriorTurnoverMedianTk >= float(min_avg_turnover_tk)) &
+                      x.ATR.notna())
 
     trades = []
     equity_rows = []
