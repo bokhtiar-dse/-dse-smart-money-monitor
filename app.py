@@ -36,7 +36,7 @@ st.set_page_config(
 )
 
 st.title("🇧🇩 DSE Smart Money Monitor")
-st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.6")
+st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.7")
 
 st.info(
     "Data Source: DSE market data and StockNow historical OHLCV. "
