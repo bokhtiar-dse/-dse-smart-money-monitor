@@ -5011,9 +5011,9 @@ def run_final_smc_dashboard(df, symbol):
     if st.button("Run Historical Backtest", key="run_dse_backtest"):
         with st.spinner("Running walk-forward backtest on loaded historical candles..."):
             bt_result = run_dse_backtest(
-                df, volume_multiple=bt_volume_multiple, turnover_multiple=bt_turnover_multiple,
-                min_avg_turnover_tk=bt_min_turnover, stop_atr=bt_stop_atr,
-                target_r=bt_target_r, fee_pct_per_side=bt_fee
+                df, volume_multiple=bt_volume_multiple,
+                stop_atr=bt_stop_atr, target_r=bt_target_r,
+                fee_pct_per_side=bt_fee
             )
             bt_summary = bt_result.get("summary", {})
             if bt_result.get("trades") is None or bt_result["trades"].empty:
