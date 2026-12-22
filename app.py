@@ -25,7 +25,7 @@ from news_intelligence import get_symbol_news
 
 # ============================================================
 # DSE SMART MONEY MONITOR
-# VERSION 6.6
+# VERSION 6.7
 # PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
 # ============================================================
 
