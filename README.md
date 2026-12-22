@@ -18,6 +18,13 @@ The storage layer currently supports Daily OHLCV only, not intraday candles.
 - This face-value rule is not an automatic adjustment for bonus shares, rights issues, cash dividends, or other corporate actions. Those require separate verified rules and must not be inferred from a face-value change.
 - Example already verified: SQURPHARMA analysis starts from 2011-12-04; earlier raw candles remain archived.
 
+## Missing-candle recovery
+- The app audits Sunday–Thursday date gaps between observed candles. Friday and Saturday are excluded; only holidays and share-specific suspensions recorded as `verified` in the metadata CSVs are classified as confirmed closures.
+- A remaining gap is a **candidate**, not proof that a candle is missing: the share may have had no trade, or the source may not publish a candle for that date.
+- Use **Recover Missing Candles from StockNow** for an on-demand full-history source re-check. The app adds only dates returned by StockNow that are absent from the current raw history, validates the merged OHLCV, and reruns verified corporate-action/suspension rules.
+- Existing dates are preserved during recovery; the app does not invent candles or forward-fill OHLCV. If StockNow does not provide a date, it remains unresolved and should be checked against another reliable source.
+- For a selected Priority Share, recovered history is upserted to Supabase. The recovery does not automatically rewrite the Backblaze archive; this avoids unexpected archive reads/writes and quota use.
+
 ## Setup
 1. Create a Supabase Free project and run supabase_schema.sql in its SQL Editor.
 2. Create a private Backblaze B2 bucket and an application key with read/write access to that bucket.
