@@ -46,3 +46,8 @@ select
 
 -- Do not enable public access to this view or table. The app uses its
 -- server-side Supabase service-role key stored only in Streamlit Secrets.
+
+-- The Streamlit server uses the service-role key. Grant only that server role
+-- access to the new registry and metrics view.
+grant select, insert, update, delete on public.share_universe to service_role;
+grant select on public.daily_candles_storage_stats to service_role;
