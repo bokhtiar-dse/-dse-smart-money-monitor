@@ -92,7 +92,7 @@ def _fetch_feed(query: str, limit: int) -> list[dict]:
             "Published": published,
             "Category": _category(combined),
             "Sentiment": _sentiment(combined),
-            "Source Type": ("Official / Regulator" if any(domain in (urlparse(publisher_url).netloc + " " + urlparse(link).netloc).lower() for domain in ("dsebd.org", "sec.gov.bd", "bsec.gov.bd")) else "Media / Aggregator"),
+            "Source Type": ("Official / Regulator" if any(domain in (urlparse(publisher_url).netloc + " " + urlparse(link).netloc).lower() for domain in ("dse.com.bd", "dsebd.org", "sec.gov.bd", "bsec.gov.bd")) else "Media / Aggregator"),
         })
     return items
 
@@ -104,7 +104,7 @@ def get_symbol_news(symbol: str, limit: int = 30) -> pd.DataFrame:
 
     queries = [
         f'"{symbol}" DSE Bangladesh share OR stock',
-        f'"{symbol}" site:dsebd.org OR site:sec.gov.bd Bangladesh',
+        f'"{symbol}" site:dse.com.bd OR site:sec.gov.bd Bangladesh',
         "Bangladesh stock market DSE BSEC company disclosure dividend AGM EPS",
     ]
     collected = []
