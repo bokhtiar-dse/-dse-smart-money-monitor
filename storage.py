@@ -143,6 +143,15 @@ def get_active_share_symbols():
     return [x["symbol"] for x in get_share_universe() if x.get("status") == "active"]
 
 
+def get_symbols_with_history():
+    """Return symbols that already have at least one stored daily candle."""
+    c = supabase_client()
+    if c is None:
+        raise RuntimeError("Supabase credentials missing.")
+    r = c.table("daily_candles_symbol_stats").select("symbol").execute()
+    return [str(row["symbol"]).upper() for row in (r.data or [])]
+
+
 def get_supabase_storage_stats():
     """Read physical table size and row coverage from a SQL view."""
     c = supabase_client()
