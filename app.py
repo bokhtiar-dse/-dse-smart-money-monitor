@@ -2185,6 +2185,127 @@ def update_order_block_status(
 
 
 # ------------------------------------------------------------
+# USER TECHNICAL ZONE POINT SCORE (MAX 12)
+# ------------------------------------------------------------
+
+def score_zone_technical_points(df, order_blocks, mtf_results=None):
+    """Calculate the user's separate 0-12 zone score.
+    Sector support is deliberately 0/unavailable until verified sector data exists.
+    """
+    if df is None or df.empty or order_blocks is None or order_blocks.empty:
+        return order_blocks
+
+    data = df.copy().reset_index(drop=True)
+    result = order_blocks.copy()
+    close = pd.to_numeric(data["Close"], errors="coerce")
+    open_ = pd.to_numeric(data["Open"], errors="coerce")
+    high = pd.to_numeric(data["High"], errors="coerce")
+    low = pd.to_numeric(data["Low"], errors="coerce")
+    ema20 = close.ewm(span=20, adjust=False, min_periods=20).mean()
+    delta = close.diff()
+    gains = delta.clip(lower=0).ewm(alpha=1/14, adjust=False, min_periods=14).mean()
+    losses = (-delta.clip(upper=0)).ewm(alpha=1/14, adjust=False, min_periods=14).mean()
+    rs = gains / losses.replace(0, np.nan)
+    rsi = 100 - (100 / (1 + rs))
+    rsi = rsi.fillna(50)
+
+    atr = calculate_atr(data)
+    atr = pd.to_numeric(atr, errors="coerce")
+    points_rows = []
+
+    for _, ob in result.iterrows():
+        direction = str(ob.get("Direction", ""))
+        origin = max(0, min(len(data) - 1, int(ob.get("Index", 0))))
+        break_idx = max(origin, min(len(data) - 1, int(ob.get("Break Index", origin))))
+        segment_start = min(origin + 1, break_idx)
+        segment = data.iloc[segment_start:break_idx + 1]
+
+        # Strength: count directional impulse candles (body >= 1.0 ATR).
+        exciting = []
+        for k in range(segment_start, break_idx + 1):
+            body = abs(float(close.iloc[k]) - float(open_.iloc[k]))
+            atr_k = float(atr.iloc[k]) if pd.notna(atr.iloc[k]) else 0.0
+            directional = (close.iloc[k] > open_.iloc[k]) if direction == "Bullish" else (close.iloc[k] < open_.iloc[k])
+            if directional and atr_k > 0 and body >= atr_k:
+                exciting.append(k)
+
+        gap_confirmed = False
+        for k in exciting:
+            if k <= 0:
+                continue
+            if direction == "Bullish" and float(low.iloc[k]) > float(high.iloc[k - 1]):
+                gap_confirmed = True
+            elif direction == "Bearish" and float(high.iloc[k]) < float(low.iloc[k - 1]):
+                gap_confirmed = True
+
+        strength_pts = 2 if len(exciting) >= 2 or (len(exciting) >= 1 and gap_confirmed) else (1 if len(exciting) == 1 else 0)
+
+        # Base candles: small-body candles before the first qualifying impulse.
+        first_impulse = exciting[0] if exciting else break_idx
+        base_count = 0
+        for k in range(origin + 1, first_impulse):
+            body = abs(float(close.iloc[k]) - float(open_.iloc[k]))
+            atr_k = float(atr.iloc[k]) if pd.notna(atr.iloc[k]) else 0.0
+            if atr_k > 0 and body <= 0.5 * atr_k:
+                base_count += 1
+        base_pts = 2 if 1 <= base_count <= 3 else (1 if 4 <= base_count <= 5 else 0)
+
+        # Count actual post-break zone revisits; invalidated zones are not active candidates.
+        zone_high = float(ob["Zone High"])
+        zone_low = float(ob["Zone Low"])
+        touches = 0
+        scan_start = min(len(data), break_idx + 1)
+        for k in range(scan_start, len(data)):
+            if float(high.iloc[k]) >= zone_low and float(low.iloc[k]) <= zone_high:
+                touches += 1
+        freshness_pts = 3 if touches == 0 else (1.5 if touches == 1 else 0)
+
+        # MTF: full point only when every available higher timeframe agrees.
+        higher_trends = []
+        if mtf_results:
+            for tf in ("Weekly", "Monthly"):
+                tf_result = mtf_results.get(tf, {})
+                trend = tf_result.get("Trend", "Unavailable")
+                if tf_result.get("Status") == "Available" and trend in ("Bullish", "Bearish"):
+                    higher_trends.append(trend)
+        mtf_pts = 1 if higher_trends and all(t == direction for t in higher_trends) else 0
+
+        latest_close = float(close.iloc[-1])
+        latest_ema = float(ema20.iloc[-1]) if pd.notna(ema20.iloc[-1]) else np.nan
+        ema_pts = 1 if np.isfinite(latest_ema) and ((direction == "Bullish" and latest_close > latest_ema) or (direction == "Bearish" and latest_close < latest_ema)) else 0
+
+        latest_rsi = float(rsi.iloc[-1])
+        rsi_pts = 1 if ((direction == "Bullish" and latest_rsi >= 50) or (direction == "Bearish" and latest_rsi <= 50)) else 0
+
+        # No verified sector-strength feed is currently connected: do not invent this point.
+        sector_pts = 0
+
+        # A detected OB linked to a confirmed structure event is a valid origin.
+        origin_pts = 1 if str(ob.get("Related Event", "")) in ("BOS", "CHoCH", "MSS") else 0
+
+        total = strength_pts + base_pts + freshness_pts + mtf_pts + ema_pts + rsi_pts + sector_pts + origin_pts
+        points_rows.append({
+            "Technical Points": round(total, 1),
+            "Technical Max": 12,
+            "Technical Grade": "Exceptional" if total >= 10.8 else "Very Strong" if total >= 9.6 else "Strong" if total >= 8.4 else "Moderate" if total >= 7.2 else "Weak",
+            "Strength Pts": strength_pts,
+            "Base Candle Pts": base_pts,
+            "Freshness Pts": freshness_pts,
+            "MTF Pts": mtf_pts,
+            "EMA20 Pts": ema_pts,
+            "RSI Pts": rsi_pts,
+            "Sector Pts": sector_pts,
+            "Sector Data": "Unavailable",
+            "Origin Pts": origin_pts,
+            "Retest Count": touches,
+            "Exciting Candles": len(exciting),
+            "Base Candle Count": base_count,
+        })
+
+    return pd.concat([result, pd.DataFrame(points_rows, index=result.index)], axis=1)
+
+
+# ------------------------------------------------------------
 # ORDER BLOCK QUALITY SCORE (0-100)
 # ------------------------------------------------------------
 
@@ -4384,6 +4505,9 @@ def run_final_smc_dashboard(df, symbol):
 
     if not obs.empty:
 
+        obs = score_zone_technical_points(df, obs, mtf_results=mtf_results)
+        advanced_result["order_blocks"] = obs
+
         active_obs = obs[obs["Status"].isin(["Fresh", "Mitigated"])].copy()
         demand_obs = active_obs[active_obs["Direction"] == "Bullish"].sort_values("Zone Score", ascending=False)
         supply_obs = active_obs[active_obs["Direction"] == "Bearish"].sort_values("Zone Score", ascending=False)
@@ -4393,7 +4517,8 @@ def run_final_smc_dashboard(df, symbol):
             st.markdown("**🟢 Best Demand Zone**")
             if not demand_obs.empty:
                 best = demand_obs.iloc[0]
-                st.metric("Best Demand Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
+                st.metric("SMC Quality Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
+                st.metric("Technical Point Score", f'{best["Technical Points"]:.1f}/12', best["Technical Grade"])
                 st.write(f'Zone: {format_number(best["Zone Low"])} – {format_number(best["Zone High"])}')
                 st.caption(f'{best["Status"]} | {best["Related Event"]} | {best["Score Factors"]}')
             else:
@@ -4403,13 +4528,14 @@ def run_final_smc_dashboard(df, symbol):
             st.markdown("**🔴 Best Supply Zone**")
             if not supply_obs.empty:
                 best = supply_obs.iloc[0]
-                st.metric("Best Supply Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
+                st.metric("SMC Quality Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
+                st.metric("Technical Point Score", f'{best["Technical Points"]:.1f}/12', best["Technical Grade"])
                 st.write(f'Zone: {format_number(best["Zone Low"])} – {format_number(best["Zone High"])}')
                 st.caption(f'{best["Status"]} | {best["Related Event"]} | {best["Score Factors"]}')
             else:
                 st.info("No active Supply Zone.")
 
-        st.caption("Zone Score হলো rule-based quality ranking; এটি success probability বা guaranteed return নয়.")
+        st.caption("SMC Quality Score (0–100) এবং Technical Point Score (0–12) আলাদা হিসাব। Sector data এখনো সংযুক্ত নয়, তাই Sector Pts আপাতত 0। কোনো score-ই success probability বা guaranteed return নয়.")
         st.dataframe(
             obs.sort_values(
                 ["Zone Score", "Date"],
