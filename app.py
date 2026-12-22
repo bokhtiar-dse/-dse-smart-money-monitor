@@ -4816,9 +4816,58 @@ def run_final_smc_dashboard(df, symbol):
         demand_obs = active_obs[active_obs["Direction"] == "Bullish"].sort_values("Zone Score", ascending=False)
         supply_obs = active_obs[active_obs["Direction"] == "Bearish"].sort_values("Zone Score", ascending=False)
 
+        # Select zones by their position relative to the latest closing price.
+        current_price = float(df.iloc[-1]["Close"])
+        below_price = active_obs[active_obs["Zone High"] < current_price].copy()
+        above_price = active_obs[active_obs["Zone Low"] > current_price].copy()
+        inside_price = active_obs[
+            (active_obs["Zone Low"] <= current_price) &
+            (active_obs["Zone High"] >= current_price)
+        ].copy()
+
+        nearest_demand = (
+            below_price.sort_values("Zone High", ascending=False).iloc[0]
+            if not below_price.empty else None
+        )
+        nearest_supply = (
+            above_price.sort_values("Zone Low", ascending=True).iloc[0]
+            if not above_price.empty else None
+        )
+
+        st.markdown("### 📍 Zones nearest to current price")
+        st.caption(f"Latest candle close: {format_number(current_price)} | Nearest zones are selected by distance, not by quality score.")
+        near_col1, near_col2 = st.columns(2)
+
+        with near_col1:
+            st.markdown("**🟢 Nearest Demand (below price)**")
+            if nearest_demand is not None:
+                distance = (current_price - float(nearest_demand["Zone High"])) / current_price * 100
+                st.metric("Distance from price", f"{distance:.2f}%")
+                st.write(f'Zone: {format_number(nearest_demand["Zone Low"])} – {format_number(nearest_demand["Zone High"])}')
+                st.caption(f'{nearest_demand["Status"]} | Quality {int(nearest_demand["Zone Score"])}/100 | {nearest_demand["Related Event"]}')
+            else:
+                st.info("No active Demand Zone completely below current price.")
+
+        with near_col2:
+            st.markdown("**🔴 Nearest Supply (above price)**")
+            if nearest_supply is not None:
+                distance = (float(nearest_supply["Zone Low"]) - current_price) / current_price * 100
+                st.metric("Distance from price", f"{distance:.2f}%")
+                st.write(f'Zone: {format_number(nearest_supply["Zone Low"])} – {format_number(nearest_supply["Zone High"])}')
+                st.caption(f'{nearest_supply["Status"]} | Quality {int(nearest_supply["Zone Score"])}/100 | {nearest_supply["Related Event"]}')
+            else:
+                st.info("No active Supply Zone completely above current price.")
+
+        if not inside_price.empty:
+            st.markdown("**⚠️ Current price is inside an active Order Block**")
+            for _, zone in inside_price.sort_values("Zone Score", ascending=False).head(3).iterrows():
+                zone_type = "Demand" if zone["Direction"] == "Bullish" else "Supply"
+                st.write(f'{zone_type}: {format_number(zone["Zone Low"])} – {format_number(zone["Zone High"])} | Quality {int(zone["Zone Score"])}/100 | {zone["Status"]}')
+
+        st.markdown("### 🏆 Highest-quality active zones")
         best_col1, best_col2 = st.columns(2)
         with best_col1:
-            st.markdown("**🟢 Best Demand Zone**")
+            st.markdown("**🟢 Highest Quality Demand**")
             if not demand_obs.empty:
                 best = demand_obs.iloc[0]
                 score_col_a, score_col_b = st.columns(2)
@@ -4830,7 +4879,7 @@ def run_final_smc_dashboard(df, symbol):
                 st.info("No active Demand Zone.")
 
         with best_col2:
-            st.markdown("**🔴 Best Supply Zone**")
+            st.markdown("**🔴 Highest Quality Supply**")
             if not supply_obs.empty:
                 best = supply_obs.iloc[0]
                 st.metric("SMC Quality Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
