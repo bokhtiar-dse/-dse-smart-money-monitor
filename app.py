@@ -15,7 +15,8 @@ import uuid
 from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats, get_symbols_with_history)
 from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
-from strategy_engine import evaluate_symbol, rank_opportunities, evaluate_trade_setup
+from strategy_engine import evaluate_symbol, rank_opportunities
+from trade_setup_engine import evaluate_trade_setup
 from market_universe import extract_symbols, quote_lookup
 from news_intelligence import get_symbol_news
 
