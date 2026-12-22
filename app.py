@@ -3332,6 +3332,80 @@ def run_multi_timeframe_analysis(df):
 
 
 # ------------------------------------------------------------
+# 2A. WEEKLY / MONTHLY INDEPENDENT DEMAND & SUPPLY ZONES
+# ------------------------------------------------------------
+
+def run_higher_timeframe_zone_analysis(df, ob_lookback=10, ob_zone_method="Full Candle"):
+    """Build independent confirmed Weekly and Monthly OB zones.
+    The currently forming calendar period is excluded to avoid repainting.
+    """
+    output = {}
+    if df is None or df.empty:
+        return output
+
+    today = pd.Timestamp(current_bd_time().date())
+
+    for timeframe in ("Weekly", "Monthly"):
+        tf_df = resample_ohlcv(df, timeframe)
+        if tf_df is None or tf_df.empty:
+            output[timeframe] = pd.DataFrame()
+            continue
+
+        period_end = pd.to_datetime(tf_df["Date"], errors="coerce")
+        # W-FRI and month-end labels identify the end of each resampled period.
+        tf_df = tf_df.loc[period_end.dt.tz_localize(None) <= today].copy()
+        tf_df = tf_df.reset_index(drop=True)
+
+        if len(tf_df) < 15:
+            output[timeframe] = pd.DataFrame()
+            continue
+
+        structure = run_market_structure_engine(
+            tf_df,
+            external_left=5,
+            external_right=5,
+            internal_left=2,
+            internal_right=2,
+            break_method="Close"
+        )
+        events = structure.get("external_events", pd.DataFrame())
+        zones = detect_order_blocks(
+            tf_df,
+            events,
+            lookback=ob_lookback,
+            zone_method=ob_zone_method
+        )
+        zones = update_order_block_status(tf_df, zones)
+
+        if zones is None or zones.empty:
+            output[timeframe] = pd.DataFrame()
+            continue
+
+        zones = zones[zones["Status"].isin(["Fresh", "Mitigated"])].copy()
+        if zones.empty:
+            output[timeframe] = pd.DataFrame()
+            continue
+
+        zones["Timeframe"] = timeframe
+        zones["Zone Label"] = timeframe + " " + zones["Direction"].map(
+            {"Bullish": "Demand", "Bearish": "Supply"}
+        )
+        output[timeframe] = zones.sort_values("Date").reset_index(drop=True)
+
+    return output
+
+
+def combine_higher_timeframe_zones(htf_zone_results):
+    frames = [
+        frame for frame in (htf_zone_results or {}).values()
+        if isinstance(frame, pd.DataFrame) and not frame.empty
+    ]
+    if not frames:
+        return pd.DataFrame()
+    return pd.concat(frames, ignore_index=True)
+
+
+# ------------------------------------------------------------
 # 3. SMC CONFLUENCE SCORE
 # ------------------------------------------------------------
 
@@ -3820,6 +3894,8 @@ def create_smc_chart(
     show_fvg=True,
     show_liquidity=True,
     show_volume=True,
+    htf_zones=None,
+    show_htf_zones=True,
     chart_bars=None
 ):
     """Render a readable chart; calculations still use the full history."""
@@ -4002,6 +4078,42 @@ def create_smc_chart(
                     bordercolor=zone_color, borderwidth=1, borderpad=2,
                     row=1, col=1
                 )
+
+    # Independent Weekly / Monthly zones are overlaid on the Daily chart.
+    if show_htf_zones and htf_zones is not None and not htf_zones.empty:
+        visible_htf = htf_zones[htf_zones["Status"].isin(["Fresh", "Mitigated"])]
+        for _, zone in visible_htf.iterrows():
+            bullish = zone["Direction"] == "Bullish"
+            timeframe = str(zone.get("Timeframe", "HTF"))
+            zone_color = (
+                "#60A5FA" if timeframe == "Weekly" and bullish else
+                "#F472B6" if timeframe == "Weekly" else
+                "#A78BFA" if bullish else "#FB923C"
+            )
+            zone_fill = (
+                "rgba(96,165,250,0.10)" if timeframe == "Weekly" and bullish else
+                "rgba(244,114,182,0.10)" if timeframe == "Weekly" else
+                "rgba(167,139,250,0.10)" if bullish else "rgba(251,146,60,0.10)"
+            )
+            zone_start = pd.to_datetime(zone["Date"])
+            zone_end = end_date
+            fig.add_shape(
+                type="rect", x0=max(zone_start, pd.to_datetime(start_date)), x1=zone_end,
+                y0=float(zone["Zone Low"]), y1=float(zone["Zone High"]),
+                fillcolor=zone_fill,
+                line=dict(color=zone_color, width=1.8, dash="dash"),
+                layer="below", row=1, col=1
+            )
+            fig.add_annotation(
+                x=max(zone_start, pd.to_datetime(start_date)),
+                y=(float(zone["Zone High"]) + float(zone["Zone Low"])) / 2,
+                text=f"{timeframe} {'DEMAND' if bullish else 'SUPPLY'}",
+                showarrow=False, xanchor="left", yanchor="middle",
+                font=dict(color=zone_color, size=9),
+                bgcolor="rgba(15,23,42,0.88)",
+                bordercolor=zone_color, borderwidth=1, borderpad=2,
+                row=1, col=1
+            )
 
     if show_fvg and advanced_result:
         fvgs = advanced_result.get("fvgs", pd.DataFrame())
@@ -4247,6 +4359,12 @@ def run_final_smc_dashboard(df, symbol):
     # Calculate MTF once and feed the same result into confluence + display.
     smc_mtf_started = time.perf_counter()
     mtf_results = run_multi_timeframe_analysis(df)
+    htf_zone_results = run_higher_timeframe_zone_analysis(
+        df,
+        ob_lookback=ob_lookback,
+        ob_zone_method=ob_zone_method
+    )
+    htf_zones = combine_higher_timeframe_zones(htf_zone_results)
     smc_mtf_seconds = time.perf_counter() - smc_mtf_started
 
     # CONFLUENCE
@@ -4415,6 +4533,30 @@ def run_final_smc_dashboard(df, symbol):
                 )
             )
 
+    # INDEPENDENT HIGHER-TIMEFRAME ZONES
+    st.divider()
+    st.subheader("🗓️ Independent Weekly / Monthly Demand & Supply Zones")
+    htf_col1, htf_col2 = st.columns(2)
+    for col, timeframe in zip((htf_col1, htf_col2), ("Weekly", "Monthly")):
+        with col:
+            st.markdown(f"**{timeframe} Zones**")
+            tf_zones = htf_zone_results.get(timeframe, pd.DataFrame())
+            if tf_zones is None or tf_zones.empty:
+                st.info(f"No confirmed active {timeframe} Demand/Supply zone.")
+            else:
+                show_cols = ["Zone Label", "Date", "Zone Low", "Zone High", "Status", "Related Event"]
+                show_cols = [c for c in show_cols if c in tf_zones.columns]
+                st.dataframe(
+                    tf_zones[show_cols].sort_values("Date", ascending=False),
+                    use_container_width=True,
+                    hide_index=True
+                )
+    st.caption(
+        "Weekly/Monthly zones are independently detected from their own timeframe structure. "
+        "The current incomplete calendar period is excluded. Dashed chart zones: "
+        "Weekly = blue/pink; Monthly = purple/orange. These are rule-based Order Block zones."
+    )
+
     # MAIN CHART
 
     st.divider()
@@ -4465,7 +4607,11 @@ def run_final_smc_dashboard(df, symbol):
 
         show_liquidity=show_liquidity,
 
-        show_volume=show_volume
+        show_volume=show_volume,
+
+        htf_zones=htf_zones,
+
+        show_htf_zones=True
 
     )
 
