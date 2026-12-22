@@ -5551,6 +5551,72 @@ if _db_ready:
             f"Details: {str(_batch_setup_error)[:260]}"
         )
 
+
+    st.subheader("Historical Data Completeness Verification")
+    st.caption(
+        "প্রতিটি stored symbol-এর candle count, first/last date এবং ৩ দিনের বেশি calendar gap পরীক্ষা করে। "
+        "বাজার-ছুটি থাকতে পারে, তাই gap মানেই নিশ্চিত missing candle নয়।"
+    )
+    _verify_history = st.button(
+        "🔎 Run Historical Completeness Check",
+        disabled=not _storage.get("supabase", False)
+    )
+    if _verify_history:
+        try:
+            from storage import get_symbol_history_stats
+            with st.spinner("Reading per-symbol history statistics..."):
+                _coverage_rows = get_symbol_history_stats()
+            _coverage_df = pd.DataFrame(_coverage_rows)
+            if _coverage_df.empty:
+                st.warning("Supabase থেকে কোনো per-symbol history statistics পাওয়া যায়নি।")
+            else:
+                _coverage_df["candle_count"] = pd.to_numeric(_coverage_df["candle_count"], errors="coerce").fillna(0).astype(int)
+                _coverage_df["possible_gap_count"] = pd.to_numeric(_coverage_df["possible_gap_count"], errors="coerce").fillna(0).astype(int)
+                _coverage_df["max_calendar_gap_days"] = pd.to_numeric(_coverage_df["max_calendar_gap_days"], errors="coerce").fillna(0).astype(int)
+                _coverage_df["first_trade_date"] = pd.to_datetime(_coverage_df["first_trade_date"], errors="coerce")
+                _coverage_df["last_trade_date"] = pd.to_datetime(_coverage_df["last_trade_date"], errors="coerce")
+                _coverage_df["Review Status"] = np.where(
+                    _coverage_df["possible_gap_count"] > 0, "Review possible gaps", "No large gap detected"
+                )
+                _registered_active = {
+                    str(row.get("symbol", "")).upper()
+                    for row in _all_storage_registry
+                    if row.get("status") == "active" and row.get("symbol")
+                }
+                _stored_coverage_symbols = set(_coverage_df["symbol"].astype(str).str.upper())
+                _not_stored = sorted(_registered_active - _stored_coverage_symbols)
+                _gap_symbols = int((_coverage_df["possible_gap_count"] > 0).sum())
+                _cv1, _cv2, _cv3, _cv4 = st.columns(4)
+                _cv1.metric("Symbols with History", f"{len(_stored_coverage_symbols):,}")
+                _cv2.metric("Active Symbols Without History", f"{len(_not_stored):,}")
+                _cv3.metric("Symbols to Review", f"{_gap_symbols:,}")
+                _cv4.metric("Total Candles", f"{int(_coverage_df['candle_count'].sum()):,}")
+                if _not_stored:
+                    st.warning("Active Registry-তে আছে, কিন্তু কোনো stored candle পাওয়া যায়নি: " + ", ".join(_not_stored))
+                _review_df = _coverage_df[_coverage_df["possible_gap_count"] > 0].copy()
+                if _review_df.empty:
+                    st.success("৩ দিনের বেশি কোনো calendar gap শনাক্ত হয়নি। এটি complete-history certification নয়।")
+                else:
+                    st.warning("নিচের শেয়ারগুলোর মধ্যে সম্ভাব্য বড় date gap আছে। ছুটি/সাসপেনশন যাচাই করতে হবে।")
+                    st.dataframe(
+                        _review_df[["symbol", "candle_count", "first_trade_date", "last_trade_date", "possible_gap_count", "max_calendar_gap_days", "Review Status"]],
+                        use_container_width=True, hide_index=True
+                    )
+                st.subheader("Per-symbol Coverage Report")
+                st.dataframe(
+                    _coverage_df[["symbol", "candle_count", "first_trade_date", "last_trade_date", "possible_gap_count", "max_calendar_gap_days", "Review Status"]],
+                    use_container_width=True, hide_index=True
+                )
+                st.caption(
+                    "এই রিপোর্ট stored data-এর internal date-gap diagnostics। "
+                    "এটি DSE-এর official trading calendar বা source-এর earliest available date-এর সঙ্গে তুলনা করে না; তাই সম্পূর্ণ ইতিহাসের নিশ্চয়তা দেয় না।"
+                )
+        except Exception as _verify_error:
+            st.error(
+                "Completeness verification চালাতে Supabase SQL schema update প্রয়োজন হতে পারে। "
+                f"Details: {str(_verify_error)[:300]}"
+            )
+
     st.subheader("Share Universe Registry")
     st.caption("Status change does not delete historical candles. Excluded or suspended shares can be reactivated later.")
     if _all_storage_registry:
