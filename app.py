@@ -15,6 +15,8 @@ import uuid
 from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history)
 from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
+from strategy_engine import evaluate_symbol, rank_opportunities
+from market_universe import extract_symbols, quote_lookup
 
 
 # ============================================================
@@ -5163,3 +5165,145 @@ st.caption(
 # ============================================================
 # END OF PART 4
 # ============================================================
+
+# ============================================================
+# 8. ALL-SHARE HYBRID OPPORTUNITY SCANNER
+# ============================================================
+
+st.divider()
+st.header("🌐 All-Share Hybrid Opportunity Scanner")
+st.caption(
+    "Scans securities listed in the current DSE market feed using cached StockNow daily candles. "
+    "A missing or stale history is reported and cannot generate a Buy setup."
+)
+
+if "all_share_scan_results" not in st.session_state:
+    st.session_state.all_share_scan_results = pd.DataFrame()
+if "all_share_scan_coverage" not in st.session_state:
+    st.session_state.all_share_scan_coverage = {}
+
+universe_symbols = extract_symbols(market_data)
+live_quotes = quote_lookup(market_data)
+
+scan_col1, scan_col2 = st.columns([3, 1])
+with scan_col1:
+    st.write(f"**Symbols found in current DSE feed:** {len(universe_symbols)}")
+with scan_col2:
+    run_all_share_scan = st.button(
+        "🔎 Scan All Shares",
+        type="primary",
+        use_container_width=True,
+        disabled=not bool(universe_symbols)
+    )
+
+if run_all_share_scan:
+    scan_rows = []
+    scan_errors = []
+    usable_history = 0
+    progress = st.progress(0, text="Preparing all-share scan...")
+    status = st.empty()
+    as_of = current_bd_time()
+
+    for index, scan_symbol in enumerate(universe_symbols):
+        try:
+            history = fetch_stocknow_history(
+                symbol=scan_symbol,
+                batch_size=400,
+                max_batches=1
+            )
+            if history is not None and not history.empty:
+                usable_history += 1
+                evaluated = evaluate_symbol(
+                    scan_symbol,
+                    history,
+                    smc_events=None,
+                    data_as_of=as_of,
+                    max_data_age_days=5
+                )
+                quote = live_quotes.get(scan_symbol, {})
+                evaluated["market_ltp"] = quote.get("ltp")
+                evaluated["market_volume"] = quote.get("market_volume")
+                evaluated["data_source"] = "StockNow daily OHLCV"
+                scan_rows.append(evaluated)
+            else:
+                scan_errors.append({"symbol": scan_symbol, "reason": "No historical candles returned"})
+                scan_rows.append({
+                    "symbol": scan_symbol, "signal": "INSUFFICIENT_DATA",
+                    "score": 0, "risk_level": "Unknown", "strategy": "Hybrid",
+                    "last_close": np.nan, "data_date": None, "data_age_days": None,
+                    "reasons": [], "warnings": ["No historical candles returned"],
+                    "entry_zone_low": np.nan, "entry_zone_high": np.nan,
+                    "stop_loss": np.nan, "target_1": np.nan, "risk_reward": np.nan,
+                    "position_size_risk_1pct": 0, "market_ltp": quote_lookup(market_data).get(scan_symbol, {}).get("ltp"),
+                    "market_volume": None, "data_source": "StockNow daily OHLCV"
+                })
+        except Exception as error:
+            scan_errors.append({"symbol": scan_symbol, "reason": str(error)[:180]})
+            scan_rows.append({
+                "symbol": scan_symbol, "signal": "INSUFFICIENT_DATA",
+                "score": 0, "risk_level": "Unknown", "strategy": "Hybrid",
+                "last_close": np.nan, "data_date": None, "data_age_days": None,
+                "reasons": [], "warnings": [str(error)[:180]],
+                "entry_zone_low": np.nan, "entry_zone_high": np.nan,
+                "stop_loss": np.nan, "target_1": np.nan, "risk_reward": np.nan,
+                "position_size_risk_1pct": 0, "market_ltp": np.nan,
+                "market_volume": np.nan, "data_source": "StockNow daily OHLCV"
+            })
+        progress.progress((index + 1) / len(universe_symbols),
+                          text=f"Scanning {index + 1}/{len(universe_symbols)}: {scan_symbol}")
+        status.caption(f"Completed: {index + 1} | History available: {usable_history} | Issues: {len(scan_errors)}")
+
+    ranked = rank_opportunities(scan_rows)
+    st.session_state.all_share_scan_results = ranked
+    st.session_state.all_share_scan_coverage = {
+        "universe": len(universe_symbols),
+        "history_available": usable_history,
+        "issues": len(scan_errors),
+        "completed_at": as_of.strftime("%d %b %Y %I:%M:%S %p")
+    }
+    progress.empty()
+    status.empty()
+
+coverage = st.session_state.all_share_scan_coverage
+if coverage:
+    m1, m2, m3, m4 = st.columns(4)
+    m1.metric("DSE Universe", coverage.get("universe", 0))
+    m2.metric("History Available", coverage.get("history_available", 0))
+    m3.metric("Data Issues", coverage.get("issues", 0))
+    m4.metric("Last Scan", coverage.get("completed_at", "N/A"))
+    results = st.session_state.all_share_scan_results
+    if not results.empty:
+        st.subheader("🏆 Best 10 — Risk-aware ranking")
+        display_columns = [
+            c for c in ["rank", "symbol", "signal", "score", "risk_level",
+                        "last_close", "data_date", "data_age_days",
+                        "entry_zone_low", "entry_zone_high", "stop_loss",
+                        "target_1", "risk_reward", "position_size_risk_1pct"]
+            if c in results.columns
+        ]
+        st.dataframe(
+            results[display_columns].head(10),
+            use_container_width=True,
+            hide_index=True
+        )
+        st.caption(
+            "Position size is an illustrative quantity for Tk 100,000 equity at 1% risk; "
+            "it excludes board-lot rules, liquidity limits, fees and slippage. "
+            "No SMC confirmation is injected into this first scanner version, so Buy setups are intentionally conservative."
+        )
+        with st.expander("View complete scan results"):
+            st.dataframe(results, use_container_width=True, hide_index=True)
+        csv_data = results.to_csv(index=False).encode("utf-8")
+        st.download_button(
+            "Download all-share scan CSV",
+            data=csv_data,
+            file_name="dse_all_share_hybrid_scan.csv",
+            mime="text/csv"
+        )
+else:
+    st.info(
+        "Scan এখনো চালানো হয়নি। Scan All Shares চাপলে DSE feed-এ পাওয়া সব symbol-এর "
+        "StockNow daily history পরীক্ষা হবে। প্রথম scan-এ সময় লাগতে পারে; পরের scan-এ "
+        "15-minute cache ব্যবহার হবে।"
+    )
+
