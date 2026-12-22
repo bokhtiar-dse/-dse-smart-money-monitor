@@ -2255,9 +2255,12 @@ def score_zone_technical_points(df, order_blocks, mtf_results=None):
         zone_low = float(ob["Zone Low"])
         touches = 0
         scan_start = min(len(data), break_idx + 1)
+        was_inside = False
         for k in range(scan_start, len(data)):
-            if float(high.iloc[k]) >= zone_low and float(low.iloc[k]) <= zone_high:
+            inside = float(high.iloc[k]) >= zone_low and float(low.iloc[k]) <= zone_high
+            if inside and not was_inside:
                 touches += 1
+            was_inside = inside
         freshness_pts = 3 if touches == 0 else (1.5 if touches == 1 else 0)
 
         # MTF: full point only when every available higher timeframe agrees.
@@ -4517,8 +4520,9 @@ def run_final_smc_dashboard(df, symbol):
             st.markdown("**🟢 Best Demand Zone**")
             if not demand_obs.empty:
                 best = demand_obs.iloc[0]
-                st.metric("SMC Quality Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
-                st.metric("Technical Point Score", f'{best["Technical Points"]:.1f}/12', best["Technical Grade"])
+                score_col_a, score_col_b = st.columns(2)
+                score_col_a.metric("SMC Quality", f'{int(best["Zone Score"])}/100', best["Score Grade"])
+                score_col_b.metric("Technical Points", f'{best["Technical Points"]:.1f}/12', best["Technical Grade"])
                 st.write(f'Zone: {format_number(best["Zone Low"])} – {format_number(best["Zone High"])}')
                 st.caption(f'{best["Status"]} | {best["Related Event"]} | {best["Score Factors"]}')
             else:
@@ -4536,10 +4540,18 @@ def run_final_smc_dashboard(df, symbol):
                 st.info("No active Supply Zone.")
 
         st.caption("SMC Quality Score (0–100) এবং Technical Point Score (0–12) আলাদা হিসাব। Sector data এখনো সংযুক্ত নয়, তাই Sector Pts আপাতত 0। কোনো score-ই success probability বা guaranteed return নয়.")
+        display_cols = [
+            "Direction", "Date", "Zone Low", "Zone High", "Status",
+            "Zone Score", "Score Grade", "Technical Points", "Technical Grade",
+            "Strength Pts", "Base Candle Pts", "Freshness Pts", "MTF Pts",
+            "EMA20 Pts", "RSI Pts", "Sector Pts", "Origin Pts",
+            "Retest Count", "Score Factors"
+        ]
+        display_cols = [col for col in display_cols if col in obs.columns]
         st.dataframe(
-            obs.sort_values(
-                ["Zone Score", "Date"],
-                ascending=[False, False]
+            obs[display_cols].sort_values(
+                ["Zone Score", "Technical Points", "Date"],
+                ascending=[False, False, False]
             ),
             use_container_width=True,
             hide_index=True
