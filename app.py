@@ -966,6 +966,103 @@ if not historical_df.empty:
     else:
         st.success("Observed candle dates-এর মধ্যে কোনো সম্ভাব্য Sunday-Thursday gap পাওয়া যায়নি।")
 
+    # On-demand source backfill: fetch the provider's complete available history,
+    # append only dates absent from the existing raw archive, and never fabricate candles.
+    st.markdown("**🛠️ Missing Candle Recovery**")
+    st.caption(
+        "StockNow-এর সম্পূর্ণ উপলভ্য Daily OHLCV আবার পরীক্ষা করে শুধু অনুপস্থিত তারিখ যোগ করা হবে। "
+        "যে তারিখ StockNow-তেও নেই, তার candle তৈরি করা হবে না।"
+    )
+    if st.button(
+        "🔄 Recover Missing Candles from StockNow",
+        key="recover_missing_candles",
+        use_container_width=True
+    ):
+        _repair_symbol = st.session_state.selected_symbol
+        with st.spinner(
+            f"{_repair_symbol}: StockNow থেকে সম্পূর্ণ available history যাচাই হচ্ছে..."
+        ):
+            try:
+                # Bypass the 15-minute cache so this is a genuine source re-check.
+                fetch_stocknow_history.clear()
+                _source_full = fetch_stocknow_history(
+                    symbol=_repair_symbol,
+                    batch_size=400,
+                    max_batches=50
+                )
+                _existing_raw = st.session_state.raw_historical_data.copy()
+                if _existing_raw.empty:
+                    _existing_raw = historical_df.copy()
+
+                if _source_full.empty:
+                    st.warning("StockNow থেকে কোনো historical candle পাওয়া যায়নি; existing data অপরিবর্তিত আছে।")
+                else:
+                    _existing_dates = set(
+                        pd.to_datetime(_existing_raw["Date"], errors="coerce").dropna()
+                    )
+                    _source_full = _source_full.copy()
+                    _source_full["Date"] = pd.to_datetime(
+                        _source_full["Date"], errors="coerce", utc=True
+                    )
+                    _missing_rows = _source_full[
+                        ~_source_full["Date"].isin(_existing_dates)
+                    ].copy()
+                    _merged_raw = pd.concat(
+                        [_existing_raw, _missing_rows], ignore_index=True
+                    )
+                    _merged_raw["Date"] = pd.to_datetime(
+                        _merged_raw["Date"], errors="coerce", utc=True
+                    )
+                    _merged_raw = (
+                        _merged_raw.dropna(subset=["Date"])
+                        .drop_duplicates(subset=["Date"], keep="first")
+                        .sort_values("Date")
+                        .reset_index(drop=True)
+                    )
+
+                    _repair_clean, _repair_invalid, _repair_error = (
+                        separate_invalid_ohlc_candles(_merged_raw)
+                    )
+                    if _repair_error:
+                        st.error(f"Recovery validation failed: {_repair_error}")
+                    else:
+                        _repair_clean, _repair_audit, _repair_warning = (
+                            apply_verified_data_rules(_repair_clean, _repair_symbol)
+                        )
+                        _repair_valid, _repair_message = validate_ohlcv_data(_repair_clean)
+                        if not _repair_valid:
+                            st.error(f"Recovered data validation failed: {_repair_message}")
+                        else:
+                            st.session_state.raw_historical_data = _merged_raw
+                            st.session_state.historical_data = _repair_clean
+                            st.session_state.invalid_ohlc_data = _repair_invalid
+                            _added_count = len(_missing_rows)
+                            st.success(
+                                f"Recovery complete: StockNow-তে পাওয়া {_added_count}টি নতুন date যোগ হয়েছে। "
+                                f"Analysis-ready candles: {len(_repair_clean)}."
+                            )
+                            st.info(
+                                "Existing archive candles অপরিবর্তিত রাখা হয়েছে; কেবল নতুন date যোগ হয়েছে। "
+                                "StockNow-তেও অনুপস্থিত date স্বয়ংক্রিয়ভাবে পূরণ করা হয়নি।"
+                            )
+                            if _repair_warning:
+                                st.warning(_repair_warning)
+                            if (
+                                _added_count > 0
+                                and _repair_symbol in _priority_selection
+                                and _storage["supabase"]
+                            ):
+                                try:
+                                    save_supabase_history(_repair_symbol, _merged_raw)
+                                    st.success("Updated history Supabase fast copy-তে সংরক্ষিত হয়েছে।")
+                                except Exception as _save_error:
+                                    st.warning(
+                                        f"Supabase persistence হয়নি; recovered data এই session-এ আছে। কারণ: {_save_error}"
+                                    )
+                            st.caption(_repair_message)
+            except Exception as _repair_exception:
+                st.error(f"Missing-candle recovery failed: {_repair_exception}")
+
     st.dataframe(
         historical_df.tail(100),
         use_container_width=True,
