@@ -3914,6 +3914,7 @@ def create_smc_chart(
     mtf_results=None,
     show_weekly_structure=False,
     show_monthly_structure=False,
+    chart_timeframe="Daily",
     chart_bars=None
 ):
     """Render a readable chart; calculations still use the full history."""
@@ -4214,7 +4215,7 @@ def create_smc_chart(
                 ), row=1, col=1)
 
     fig.update_layout(
-        title=f"{symbol} — Smart Money Concepts",
+        title=f"{symbol} — {chart_timeframe} Smart Money Concepts",
         template="plotly_dark",
         height=600,
         dragmode="zoom",
@@ -4668,7 +4669,6 @@ def run_final_smc_dashboard(df, symbol):
         "Quarterly": resample_ohlcv(df, "Quarterly")
     }
     chart_df = chart_data_map[selected_chart_timeframe]
-    selected_indicators = chart_options[selected_chart_timeframe]
 
     if chart_df is None or chart_df.empty or len(chart_df) < 15:
         st.warning(
@@ -4725,7 +4725,8 @@ def run_final_smc_dashboard(df, symbol):
         show_monthly_zones=False,
         mtf_results=None,
         show_weekly_structure=False,
-        show_monthly_structure=False
+        show_monthly_structure=False,
+        chart_timeframe=selected_chart_timeframe
     )
 
     smc_chart_seconds = time.perf_counter() - smc_chart_started
