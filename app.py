@@ -2106,6 +2106,10 @@ def detect_order_blocks(
 
             "Break Date": event["Date"],
 
+            "Break Index": event_index,
+
+            "Displacement Confirmed": bool(event.get("Displacement", False)),
+
             "Status": "Fresh"
 
         })
@@ -2131,7 +2135,9 @@ def update_order_block_status(
 
     for idx, ob in result.iterrows():
 
-        start_index = int(ob["Index"]) + 1
+        # An Order Block becomes actionable only after its structure break.
+        # Pre-break retests must not mark a not-yet-confirmed block mitigated.
+        start_index = int(ob.get("Break Index", ob["Index"])) + 1
 
         direction = ob["Direction"]
 
@@ -2481,6 +2487,11 @@ def detect_equal_highs_lows(
 
                     "Second Date": second["Date"],
 
+                    "Confirmation Date": max(
+                        pd.to_datetime(first.get("Confirmation Date", first["Date"])),
+                        pd.to_datetime(second.get("Confirmation Date", second["Date"]))
+                    ),
+
                     "First Price": first["Price"],
 
                     "Second Price": second["Price"],
@@ -2690,77 +2701,59 @@ def calculate_premium_discount(
     df,
     swings
 ):
+    """Use the latest confirmed opposing swing pair as one coherent dealing range."""
 
-    if df is None or df.empty:
-
+    if df is None or df.empty or swings is None or swings.empty:
         return {}
 
-    if swings is None or swings.empty:
+    data = swings.copy()
+    if "Confirmation Date" in data.columns:
+        latest_date = pd.to_datetime(df.iloc[-1]["Date"])
+        data["Confirmation Date"] = pd.to_datetime(data["Confirmation Date"])
+        data = data[data["Confirmation Date"] <= latest_date]
 
+    data = data.sort_values(["Index", "Date"]).reset_index(drop=True)
+    if len(data) < 2:
         return {}
 
-    highs = swings[
-        swings["Type"] == "Swing High"
-    ]
+    # Find the most recent consecutive opposing swing pair. Do not combine
+    # an unrelated latest high and latest low from different market legs.
+    pair = None
+    for i in range(len(data) - 1, 0, -1):
+        newer = data.iloc[i]
+        older = data.iloc[i - 1]
+        if newer["Type"] != older["Type"]:
+            pair = (older, newer)
+            break
 
-    lows = swings[
-        swings["Type"] == "Swing Low"
-    ]
-
-    if highs.empty or lows.empty:
-
+    if pair is None:
         return {}
 
-    latest_high = highs.iloc[-1]
+    first, second = pair
+    high_row = first if first["Type"] == "Swing High" else second
+    low_row = first if first["Type"] == "Swing Low" else second
 
-    latest_low = lows.iloc[-1]
+    range_high = float(high_row["Price"])
+    range_low = float(low_row["Price"])
+    if not np.isfinite(range_high) or not np.isfinite(range_low) or range_high <= range_low:
+        return {}
 
-    range_high = float(
-        latest_high["Price"]
+    equilibrium = (range_high + range_low) / 2
+    current_price = float(df.iloc[-1]["Close"])
+    zone = "Premium" if current_price > equilibrium else (
+        "Discount" if current_price < equilibrium else "Equilibrium"
     )
-
-    range_low = float(
-        latest_low["Price"]
-    )
-
-    if range_high <= range_low:
-
-        return {}
-
-    equilibrium = (
-        range_high + range_low
-    ) / 2
-
-    current_price = float(
-        df.iloc[-1]["Close"]
-    )
-
-    if current_price > equilibrium:
-
-        zone = "Premium"
-
-    elif current_price < equilibrium:
-
-        zone = "Discount"
-
-    else:
-
-        zone = "Equilibrium"
 
     return {
-
         "Range High": range_high,
-
         "Range Low": range_low,
-
         "Equilibrium": equilibrium,
-
         "Current Price": current_price,
-
         "Current Zone": zone,
-
-        "Range Size": range_high - range_low
-
+        "Range Size": range_high - range_low,
+        "Range High Date": high_row["Date"],
+        "Range Low Date": low_row["Date"],
+        "Range Method": "Latest confirmed opposing swing pair"
     }
 
 
@@ -3127,7 +3120,8 @@ def run_multi_timeframe_analysis(df):
 def calculate_smc_confluence(
     structure_result,
     advanced_result,
-    current_price
+    current_price,
+    mtf_results=None
 ):
 
     bullish_score = 0
@@ -3298,6 +3292,20 @@ def calculate_smc_confluence(
             bearish_reasons.append(
                 "Recent bearish liquidity sweep detected."
             )
+
+    # MULTI-TIMEFRAME ALIGNMENT (context confirmation, not a prediction)
+    if mtf_results:
+        for timeframe, weight in (("Weekly", 7), ("Monthly", 8)):
+            tf_result = mtf_results.get(timeframe, {})
+            tf_trend = tf_result.get("Trend", "Neutral")
+            if tf_result.get("Status") != "Available":
+                continue
+            if tf_trend == "Bullish":
+                bullish_score += weight
+                bullish_reasons.append(f"{timeframe} structure confirms bullish direction.")
+            elif tf_trend == "Bearish":
+                bearish_score += weight
+                bearish_reasons.append(f"{timeframe} structure confirms bearish direction.")
 
     # PREMIUM / DISCOUNT
 
@@ -4018,18 +4026,20 @@ def run_final_smc_dashboard(df, symbol):
         df.iloc[-1]["Close"]
     )
 
+    # Calculate MTF once and feed the same result into confluence + display.
+    smc_mtf_started = time.perf_counter()
+    mtf_results = run_multi_timeframe_analysis(df)
+    smc_mtf_seconds = time.perf_counter() - smc_mtf_started
+
     # CONFLUENCE
 
     smc_confluence_started = time.perf_counter()
 
     confluence = calculate_smc_confluence(
-
         structure_result,
-
         advanced_result,
-
-        current_price
-
+        current_price,
+        mtf_results=mtf_results
     )
 
     smc_confluence_seconds = time.perf_counter() - smc_confluence_started
@@ -4149,14 +4159,6 @@ def run_final_smc_dashboard(df, symbol):
     st.subheader(
         "🕒 Multi-Timeframe Market Structure"
     )
-
-    smc_mtf_started = time.perf_counter()
-
-    mtf_results = run_multi_timeframe_analysis(
-        df
-    )
-
-    smc_mtf_seconds = time.perf_counter() - smc_mtf_started
 
     mtf_columns = st.columns(3)
 
