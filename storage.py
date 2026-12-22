@@ -152,6 +152,15 @@ def get_symbols_with_history():
     return [str(row["symbol"]).upper() for row in (r.data or [])]
 
 
+def get_symbol_history_stats():
+    """Return per-symbol candle counts, date bounds, and possible large date gaps."""
+    c = supabase_client()
+    if c is None:
+        raise RuntimeError("Supabase credentials missing.")
+    r = c.table("daily_candles_completeness_stats").select("*").order("symbol").execute()
+    return r.data or []
+
+
 def get_supabase_storage_stats():
     """Read physical table size and row coverage from a SQL view."""
     c = supabase_client()
