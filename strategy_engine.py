@@ -393,3 +393,5 @@ def evaluate_trade_setup(
         result["zone_high"] = float(chosen["zone"]["Zone High"])
         result["zone_status"] = str(chosen["zone"]["Status"])
     return result
+
+# Deployment marker: ensure Streamlit reloads the current trade setup engine.
