@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ET
 
 import pandas as pd
 import requests
+from urllib.parse import urlparse
 
 RSS_URL = "https://news.google.com/rss/search"
 TIMEOUT = 12
@@ -90,6 +91,7 @@ def _fetch_feed(query: str, limit: int) -> list[dict]:
             "Published": published,
             "Category": _category(combined),
             "Sentiment": _sentiment(combined),
+            "Source Type": ("Official / Regulator" if any(domain in urlparse(link).netloc.lower() for domain in ("dsebd.org", "sec.gov.bd", "bsec.gov.bd")) else "Media / Aggregator"),
         })
     return items
 
@@ -126,4 +128,5 @@ def get_symbol_news(symbol: str, limit: int = 30) -> pd.DataFrame:
     official_mask = frame["Source"].str.contains(r"dse|bsec|sec\.gov", case=False, na=False)
     frame["_priority"] = symbol_mask.astype(int) * 2 + official_mask.astype(int)
     frame = frame.sort_values(["_priority", "Published"], ascending=[False, False])
+    frame["Potential Price Relevance"] = frame["Sentiment"].map({"Positive": "Potentially supportive — verify the disclosure", "Negative": "Potentially adverse — verify the disclosure", "Neutral": "No directional inference"})
     return frame.drop(columns="_priority").head(int(limit)).reset_index(drop=True)
