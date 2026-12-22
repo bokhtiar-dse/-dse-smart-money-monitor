@@ -1491,8 +1491,6 @@ def detect_structure_breaks(
                     break_start_date = current_high["Date"]
                     break_start_index = high_index
 
-                    broken_highs.add(high_index)
-
         if current_low is not None:
 
             low_index = int(current_low["Index"])
@@ -1517,8 +1515,6 @@ def detect_structure_breaks(
                     break_start_date = current_low["Date"]
                     break_start_index = low_index
 
-                    broken_lows.add(low_index)
-
         if not bullish_break and not bearish_break:
             continue
 
@@ -1542,6 +1538,13 @@ def detect_structure_breaks(
 
         if require_displacement and not displacement:
             continue
+
+        # Mark a level as broken only after the event is accepted. If one
+        # candle crosses both sides, keep both levels eligible for later bars.
+        if bullish_break and current_high is not None:
+            broken_highs.add(int(current_high["Index"]))
+        if bearish_break and current_low is not None:
+            broken_lows.add(int(current_low["Index"]))
 
         previous_trend = trend
 
