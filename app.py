@@ -13,6 +13,7 @@ import time
 import uuid
 
 from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history)
+from data_quality import prepare_analysis_data
 
 
 # ============================================================
@@ -647,6 +648,25 @@ def build_missing_session_report(df):
     return pd.DataFrame(rows, columns=columns)
 
 
+def apply_verified_data_rules(df, symbol):
+    """Apply only verified per-share metadata to a copy; raw archive remains untouched."""
+    try:
+        analysis_df, audit = prepare_analysis_data(
+            df,
+            symbol,
+            corporate_actions="data/corporate_actions.csv",
+            suspensions="data/suspensions.csv",
+            date_col="Date"
+        )
+        return analysis_df, audit, None
+    except FileNotFoundError as error:
+        return df.copy(), {}, f"Metadata file unavailable: {error}"
+    except Exception as error:
+        return df.copy(), {}, f"Metadata processing skipped safely: {error}"
+
+
+
+
 # CLOUD STORAGE + PRIORITY SHARES
 # ============================================================
 
@@ -780,6 +800,13 @@ if load_history:
             clean_history_df, invalid_candles, separation_error = (
                 separate_invalid_ohlc_candles(history_df)
             )
+            data_rule_audit = {}
+            if not separation_error:
+                clean_history_df, data_rule_audit, data_rule_warning = apply_verified_data_rules(
+                    clean_history_df, history_symbol
+                )
+                if data_rule_warning:
+                    st.warning(data_rule_warning)
 
             if separation_error:
                 st.error(separation_error)
@@ -858,6 +885,13 @@ if restore_b2:
                     clean_restore_df, invalid_restore_df, restore_error = (
                         separate_invalid_ohlc_candles(restored_df)
                     )
+                    restore_rule_audit = {}
+                    if not restore_error:
+                        clean_restore_df, restore_rule_audit, restore_rule_warning = apply_verified_data_rules(
+                            clean_restore_df, restore_symbol
+                        )
+                        if restore_rule_warning:
+                            st.warning(restore_rule_warning)
                     if restore_error:
                         st.error(restore_error)
                     else:
