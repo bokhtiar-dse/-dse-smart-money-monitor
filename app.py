@@ -3353,7 +3353,9 @@ def run_higher_timeframe_zone_analysis(df, ob_lookback=10, ob_zone_method="Full 
 
         period_end = pd.to_datetime(tf_df["Date"], errors="coerce")
         # W-FRI and month-end labels identify the end of each resampled period.
-        tf_df = tf_df.loc[period_end.dt.tz_localize(None) <= today].copy()
+        if period_end.dt.tz is not None:
+            period_end = period_end.dt.tz_localize(None)
+        tf_df = tf_df.loc[period_end <= today].copy()
         tf_df = tf_df.reset_index(drop=True)
 
         if len(tf_df) < 15:
