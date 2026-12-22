@@ -22,7 +22,7 @@ from news_intelligence import get_symbol_news
 
 # ============================================================
 # DSE SMART MONEY MONITOR
-# VERSION 6.5
+# VERSION 6.6
 # PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
 # ============================================================
 
@@ -33,7 +33,7 @@ st.set_page_config(
 )
 
 st.title("🇧🇩 DSE Smart Money Monitor")
-st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.4")
+st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.6")
 
 st.info(
     "Data Source: DSE market data and StockNow historical OHLCV. "
@@ -4950,17 +4950,21 @@ def run_final_smc_dashboard(df, symbol):
     else:
         st.warning(signal_label)
 
-    setup_col1, setup_col2, setup_col3 = st.columns(3)
-    setup_col1.metric("Setup Score", f'{trade_setup.get("score", 0)}/100')
-    setup_col2.metric("Direction", trade_setup.get("direction", "None"))
-    setup_col3.metric("Data Age", f'{trade_setup.get("data_age_days", "N/A")} days')
+    setup_col1, setup_col2, setup_col3, setup_col4 = st.columns(4)
+    setup_col1.metric("Bullish Score", f'{trade_setup.get("buy_score", 0)}/100')
+    setup_col2.metric("Bearish Score", f'{trade_setup.get("sell_score", 0)}/100')
+    setup_col3.metric("Selected Direction", trade_setup.get("direction", "None"))
+    setup_col4.metric("Data Age", f'{trade_setup.get("data_age_days", "N/A")} days')
 
-    price_col1, price_col2, price_col3, price_col4 = st.columns(4)
-    price_col1.metric("Entry Reference", format_number(trade_setup.get("entry", np.nan)))
-    price_col2.metric("Stop Loss", format_number(trade_setup.get("stop_loss", np.nan)))
-    price_col3.metric("Target 1", format_number(trade_setup.get("target_1", np.nan)))
     rr_value = trade_setup.get("risk_reward", np.nan)
-    price_col4.metric("Risk / Reward", f"1:{rr_value:.2f}" if pd.notna(rr_value) and np.isfinite(rr_value) and rr_value > 0 else "N/A")
+    if trade_setup.get("signal") in ("BUY_SETUP", "SELL_SETUP"):
+        price_col1, price_col2, price_col3, price_col4 = st.columns(4)
+        price_col1.metric("Entry Reference", format_number(trade_setup.get("entry", np.nan)))
+        price_col2.metric("Stop Loss", format_number(trade_setup.get("stop_loss", np.nan)))
+        price_col3.metric("Target 1", format_number(trade_setup.get("target_1", np.nan)))
+        price_col4.metric("Risk / Reward", f"1:{rr_value:.2f}" if pd.notna(rr_value) and np.isfinite(rr_value) and rr_value > 0 else "N/A")
+    else:
+        st.info("Confirmation অসম্পূর্ণ: Entry, Stop Loss ও Target এখনো actionable signal হিসেবে প্রকাশ করা হচ্ছে না।")
 
     if pd.notna(trade_setup.get("zone_low", np.nan)) and pd.notna(trade_setup.get("zone_high", np.nan)):
         st.caption(
