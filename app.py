@@ -3508,8 +3508,8 @@ def create_smc_chart(
     if show_structure and structure_result:
         events = structure_result.get("external_events", pd.DataFrame())
         if not events.empty:
-            # Keep every structure event whose swing-to-break segment overlaps
-            # the currently displayed chart window. Clip only the off-screen ends.
+            # Resolve both endpoints from candle indexes in the exact chart dataset.
+            # This avoids timezone / timestamp representation mismatches.
             for _, event in events.iterrows():
                 event_type = str(event.get("Event Type", "")).upper()
                 is_choch = ("CHOCH" in event_type) or ("MSS" in event_type)
@@ -3519,60 +3519,71 @@ def create_smc_chart(
                 if (is_bos and not show_bos) or (is_choch and not show_choch_mss):
                     continue
 
-                line_color = "#38BDF8" if is_bos else "#F59E0B"
-                line_dash = "solid" if is_bos else "dash"
-                level = event.get("Break Level", event.get("Break Price"))
-                if pd.notna(level):
-                    line_start = event.get("Break Start Date")
-                    line_end = pd.to_datetime(event["Date"])
+                level = pd.to_numeric(
+                    pd.Series([event.get("Break Level", event.get("Break Price"))]),
+                    errors="coerce"
+                ).iloc[0]
+                if pd.isna(level):
+                    continue
 
-                    if pd.isna(line_start) or line_start is None:
-                        start_index = event.get("Break Start Index")
-                        if pd.notna(start_index):
-                            start_index = int(start_index)
-                            if 0 <= start_index < len(full_data):
-                                line_start = full_data.iloc[start_index]["Date"]
-                    if pd.isna(line_start) or line_start is None:
-                        line_start = line_end
+                start_index = event.get("Break Start Index")
+                end_index = event.get("Index")
+                try:
+                    start_index = int(start_index)
+                    end_index = int(end_index)
+                except (TypeError, ValueError, OverflowError):
+                    continue
+                if not (0 <= start_index < len(full_data) and 0 <= end_index < len(full_data)):
+                    continue
+                if end_index <= start_index:
+                    continue
 
-                    line_start = pd.to_datetime(line_start)
-                    # Do not draw events wholly outside the visible date range.
-                    if line_end < start_date or line_start > end_date:
-                        continue
+                # Use actual candle timestamps from full_data, not stored event strings.
+                actual_start = pd.to_datetime(full_data.iloc[start_index]["Date"])
+                actual_end = pd.to_datetime(full_data.iloc[end_index]["Date"])
+                if actual_end < start_date or actual_start > end_date:
+                    continue
 
-                    # Clip segment to visible chart boundaries, preserving the
-                    # actual horizontal price level and the true break endpoint.
-                    visible_line_start = max(line_start, pd.to_datetime(start_date))
-                    visible_line_end = min(line_end, pd.to_datetime(end_date))
-                    event_label = "CHoCH" if is_choch else "BOS"
+                visible_start = max(actual_start, pd.to_datetime(start_date))
+                visible_end = min(actual_end, pd.to_datetime(end_date))
+                if visible_end <= visible_start:
+                    continue
 
-                    if visible_line_end > visible_line_start:
-                        fig.add_trace(
-                            go.Scatter(
-                                x=[visible_line_start, visible_line_end],
-                                y=[float(level), float(level)],
-                                mode="lines",
-                                line=dict(color=line_color, width=2.5, dash=line_dash),
-                                showlegend=False,
-                                connectgaps=False,
-                                hovertemplate=event_label + " Level: %{y:.2f}<extra></extra>"
-                            ),
-                            row=1, col=1
+                event_label = "CHoCH" if is_choch else "BOS"
+                line_color = "#F59E0B" if is_choch else "#38BDF8"
+                line_dash = "dash" if is_choch else "solid"
+
+                fig.add_trace(
+                    go.Scatter(
+                        x=[visible_start.to_pydatetime(), visible_end.to_pydatetime()],
+                        y=[float(level), float(level)],
+                        mode="lines+markers",
+                        line=dict(color=line_color, width=4, dash=line_dash),
+                        marker=dict(size=[0, 5], color=line_color),
+                        name=event_label,
+                        showlegend=False,
+                        connectgaps=False,
+                        hovertemplate=(
+                            event_label + "<br>Level: %{y:.2f}"
+                            "<br>Date: %{x|%d %b %Y}<extra></extra>"
                         )
+                    ),
+                    row=1, col=1
+                )
 
-                    fig.add_trace(
-                        go.Scatter(
-                            x=[line_end],
-                            y=[float(level)],
-                            mode="text",
-                            text=[event_label],
-                            textposition="top right",
-                            textfont=dict(color=line_color, size=10),
-                            showlegend=False,
-                            hoverinfo="skip"
-                        ),
-                        row=1, col=1
-                    )
+                fig.add_trace(
+                    go.Scatter(
+                        x=[actual_end.to_pydatetime()],
+                        y=[float(level)],
+                        mode="text",
+                        text=[event_label],
+                        textposition="top right",
+                        textfont=dict(color=line_color, size=10),
+                        showlegend=False,
+                        hoverinfo="skip"
+                    ),
+                    row=1, col=1
+                )
 
     if show_order_blocks and advanced_result:
         obs = advanced_result.get("order_blocks", pd.DataFrame())
