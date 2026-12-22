@@ -5175,6 +5175,7 @@ else:
 
 st.divider()
 st.header("📰 DSE News Intelligence")
+st.markdown("[Official DSE PSI & Material Information](https://www.dse.com.bd/filings/psi) · [DSE News & Disclosures](https://www.dse.com.bd/news) · [BSEC Press Releases](https://sec.gov.bd/press-release)")
 st.caption(
     "Symbol-specific and Bangladesh market news from Google News RSS. "
     "This is a news discovery feed, not a verified official DSE disclosure terminal. "
