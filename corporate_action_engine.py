@@ -45,6 +45,8 @@ def adjust_ohlcv(raw_df: pd.DataFrame, symbol: str, events,
     base = raw_df.copy()
     out = raw_df.copy()
     dates = pd.to_datetime(out[date_col], errors="coerce")
+    if getattr(dates.dt, "tz", None) is not None:
+        dates = dates.dt.tz_localize(None)
     out["_ca_date"] = dates
     event_frame = load_events(events)
     event_frame = event_frame[(event_frame.symbol == str(symbol).strip().upper())].copy()
@@ -85,8 +87,11 @@ def adjust_ohlcv(raw_df: pd.DataFrame, symbol: str, events,
                 note = f"Face value {old:g} to {new:g}"
         elif kind in ("cash_dividend", "cash"):
             cash = pd.to_numeric(pd.Series([event.cash_amount]), errors="coerce").iloc[0]
-            prior = base.loc[pd.to_datetime(base[date_col], errors="coerce") < ex_date].copy()
-            prior["_ca_date"] = pd.to_datetime(prior[date_col], errors="coerce")
+            base_dates = pd.to_datetime(base[date_col], errors="coerce")
+            if getattr(base_dates.dt, "tz", None) is not None:
+                base_dates = base_dates.dt.tz_localize(None)
+            prior = base.loc[base_dates < ex_date].copy()
+            prior["_ca_date"] = base_dates.loc[prior.index]
             prior = prior.sort_values("_ca_date")
             if pd.isna(cash) or prior.empty:
                 note = "Skipped: cash amount or pre-ex-date close unavailable"
