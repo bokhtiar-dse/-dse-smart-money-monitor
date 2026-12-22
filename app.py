@@ -4999,16 +4999,20 @@ def run_final_smc_dashboard(df, symbol):
         "relative volume, next-session entry, ATR stop/target. Long-only; no look-ahead."
     )
     with st.expander("Backtest settings", expanded=False):
-        bt_col1, bt_col2, bt_col3 = st.columns(3)
+        bt_col1, bt_col2, bt_col3, bt_col4 = st.columns(4)
         bt_volume_multiple = bt_col1.number_input("Relative volume multiple", min_value=1.0, max_value=3.0, value=1.25, step=0.05)
-        bt_stop_atr = bt_col2.number_input("Stop ATR multiple", min_value=0.5, max_value=5.0, value=2.0, step=0.25)
-        bt_target_r = bt_col3.number_input("Target R multiple", min_value=1.0, max_value=5.0, value=2.0, step=0.25)
+        bt_turnover_multiple = bt_col2.number_input("Relative turnover multiple", min_value=1.0, max_value=3.0, value=1.20, step=0.05)
+        bt_stop_atr = bt_col3.number_input("Stop ATR multiple", min_value=0.5, max_value=5.0, value=2.0, step=0.25)
+        bt_target_r = bt_col4.number_input("Target R multiple", min_value=1.0, max_value=5.0, value=2.0, step=0.25)
+        bt_min_turnover = st.number_input("Minimum prior median daily turnover (Tk)", min_value=0.0, max_value=1000000000.0, value=0.0, step=1000000.0,
+                                          help="Optional liquidity floor. Use 0 for no absolute floor; relative turnover filter still applies.")
         bt_fee = st.number_input("Brokerage + fees per side (%)", min_value=0.0, max_value=2.0, value=0.0, step=0.05,
                                  help="Enter your actual broker cost. Zero is only a pre-cost research view.")
     if st.button("Run Historical Backtest", key="run_dse_backtest"):
         with st.spinner("Running walk-forward backtest on loaded historical candles..."):
             bt_result = run_dse_backtest(
-                df, volume_multiple=bt_volume_multiple, stop_atr=bt_stop_atr,
+                df, volume_multiple=bt_volume_multiple, turnover_multiple=bt_turnover_multiple,
+                min_avg_turnover_tk=bt_min_turnover, stop_atr=bt_stop_atr,
                 target_r=bt_target_r, fee_pct_per_side=bt_fee
             )
             bt_summary = bt_result.get("summary", {})
