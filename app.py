@@ -133,6 +133,21 @@ def get_current_trade_data():
         return pd.DataFrame()
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def get_dse_current_trading_codes():
+    """Fetch the exchange's current tradeable instrument-code list."""
+    try:
+        from bdshare import get_current_trading_code
+        data = get_current_trading_code()
+        if data is None:
+            return []
+        if not isinstance(data, pd.DataFrame):
+            data = pd.DataFrame(data)
+        return extract_symbols(data)
+    except Exception:
+        return []
+
+
 @st.cache_data(ttl=60, show_spinner=False)
 def get_market_status():
 
@@ -5316,8 +5331,8 @@ else:
 st.divider()
 st.header("🗄️ Permanent DSE Historical Database")
 st.caption(
-    "Phase 1: SQURPHARMA storage test. Valid raw daily candles are stored once; "
-    "future refreshes upsert by symbol + date and do not create duplicates."
+    "Phase 1: verify the complete current tradeable-symbol list, register new symbols, "
+    "then sync historical OHLCV in controlled resumable batches. Existing history and statuses are preserved."
 )
 
 try:
@@ -5335,6 +5350,49 @@ except Exception as _db_error:
     )
 
 if _db_ready:
+    st.subheader("DSE Tradeable Symbol Registry")
+    st.caption(
+        "এখানে bdshare-এর DSE current trading-code list ব্যবহার করা হয়। "
+        "এটি current market quote feed-এর চেয়ে ভালো universe source; "
+        "নতুন symbol যোগ হবে, আগের status পরিবর্তন হবে না।"
+    )
+    _refresh_registry = st.button(
+        "🔄 Refresh DSE Share Registry",
+        disabled=not _storage.get("supabase", False),
+        help="Fetch current tradeable DSE symbols and add only previously unseen codes."
+    )
+    if _refresh_registry:
+        with st.spinner("Fetching DSE current tradeable symbol list..."):
+            _dse_codes = get_dse_current_trading_codes()
+            if not _dse_codes:
+                st.error(
+                    "DSE trading-code list পাওয়া যায়নি। কোনো Registry পরিবর্তন করা হয়নি। "
+                    "কিছুক্ষণ পর আবার চেষ্টা করুন।"
+                )
+            elif not (100 <= len(_dse_codes) <= 1000):
+                st.error(
+                    f"অস্বাভাবিক symbol count ({len(_dse_codes)})। "
+                    "ভুল বা অসম্পূর্ণ তালিকা যেন Registry-তে না যায়, তাই কোনো পরিবর্তন করা হয়নি।"
+                )
+            else:
+                try:
+                    _added_codes = upsert_share_universe(
+                        _dse_codes,
+                        status="active",
+                        note="Discovered from bdshare current trading-code list"
+                    )
+                    st.success(
+                        f"DSE list যাচাই হয়েছে: {len(_dse_codes):,}টি tradeable symbol পাওয়া গেছে। "
+                        f"নতুন {int(_added_codes):,}টি Registry-তে যোগ হয়েছে।"
+                    )
+                    st.caption(
+                        "এটি শুধু symbol registry update করেছে; কোনো historical OHLCV download বা "
+                        "Backblaze B2 read/write করা হয়নি।"
+                    )
+                    _all_storage_registry = get_share_universe()
+                except Exception as _registry_error:
+                    st.error(f"Registry update failed: {str(_registry_error)[:300]}")
+
     _db1, _db2, _db3 = st.columns(3)
     _db1.metric("Stored Candles", f"{int(_all_storage_stats.get('total_rows') or 0):,}")
     _db2.metric("Stored Symbols", f"{int(_all_storage_stats.get('total_symbols') or 0):,}")
