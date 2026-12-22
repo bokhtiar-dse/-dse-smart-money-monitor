@@ -344,6 +344,8 @@ def evaluate_trade_setup(
 
     buy = evaluate_direction("Bullish")
     sell = evaluate_direction("Bearish")
+    result["buy_score"] = buy["score"]
+    result["sell_score"] = sell["score"]
     chosen = buy if buy["score"] >= sell["score"] else sell
     result.update({
         "direction": chosen["direction"],
