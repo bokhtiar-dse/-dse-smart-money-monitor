@@ -1,0 +1,48 @@
+-- Run this migration once in Supabase SQL Editor.
+-- Existing daily_candles and priority_symbols tables are preserved.
+
+create table if not exists public.share_universe (
+    symbol text primary key,
+    status text not null default 'active'
+        check (status in ('active', 'suspended', 'excluded', 'delisted')),
+    first_seen_at timestamptz not null default now(),
+    updated_at timestamptz not null default now(),
+    note text
+);
+
+create index if not exists share_universe_status_symbol_idx
+    on public.share_universe(status, symbol);
+
+-- Keep updated_at current whenever a registry row changes.
+create or replace function public.set_share_universe_updated_at()
+returns trigger
+language plpgsql
+as $$
+begin
+    new.updated_at = now();
+    return new;
+end;
+$$;
+
+drop trigger if exists share_universe_updated_at on public.share_universe;
+create trigger share_universe_updated_at
+before update on public.share_universe
+for each row execute function public.set_share_universe_updated_at();
+
+-- This view reports physical size of the OHLCV table, including indexes and TOAST.
+create or replace view public.daily_candles_storage_stats as
+select
+    (select count(*) from public.daily_candles) as total_rows,
+    (select count(distinct symbol) from public.daily_candles) as total_symbols,
+    pg_total_relation_size('public.daily_candles'::regclass)::bigint as total_bytes,
+    pg_size_pretty(pg_total_relation_size('public.daily_candles'::regclass)) as total_size_pretty,
+    case
+        when (select count(*) from public.daily_candles) = 0 then 0
+        else round(
+            pg_total_relation_size('public.daily_candles'::regclass)::numeric
+            / (select count(*) from public.daily_candles), 2
+        )
+    end as average_bytes_per_candle;
+
+-- Do not enable public access to this view or table. The app uses its
+-- server-side Supabase service-role key stored only in Streamlit Secrets.
