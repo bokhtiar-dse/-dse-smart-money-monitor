@@ -2182,6 +2182,95 @@ def update_order_block_status(
     return result
 
 
+
+
+# ------------------------------------------------------------
+# ORDER BLOCK QUALITY SCORE (0-100)
+# ------------------------------------------------------------
+
+def score_order_blocks(df, order_blocks):
+    """Rank OB quality using confirmed structure, displacement, freshness,
+    recency, zone width and current-price proximity. This is not a probability.
+    """
+    if df is None or df.empty or order_blocks is None or order_blocks.empty:
+        return pd.DataFrame() if order_blocks is None else order_blocks
+
+    data = df.copy().reset_index(drop=True)
+    result = order_blocks.copy()
+    atr_series = calculate_atr(data)
+    current_price = float(data.iloc[-1]["Close"])
+    current_atr = float(atr_series.iloc[-1]) if len(atr_series) else 0.0
+    current_atr = current_atr if np.isfinite(current_atr) and current_atr > 0 else max(abs(current_price) * 0.01, 0.01)
+    last_index = len(data) - 1
+
+    scores = []
+    for _, ob in result.iterrows():
+        score = 0
+        reasons = []
+
+        if bool(ob.get("Displacement Confirmed", False)):
+            score += 25
+            reasons.append("Displacement")
+
+        event_type = str(ob.get("Related Event", ""))
+        if event_type == "MSS":
+            score += 20
+            reasons.append("MSS")
+        elif event_type == "CHoCH":
+            score += 15
+            reasons.append("CHoCH")
+        elif event_type == "BOS":
+            score += 10
+            reasons.append("BOS")
+
+        status = str(ob.get("Status", ""))
+        if status == "Fresh":
+            score += 20
+            reasons.append("Fresh")
+        elif status == "Mitigated":
+            score += 8
+            reasons.append("Mitigated")
+
+        ob_index = int(ob.get("Index", 0))
+        bars_ago = max(0, last_index - ob_index)
+        recency_points = max(0, int(round(15 * (1 - min(bars_ago, 120) / 120))))
+        score += recency_points
+        if recency_points:
+            reasons.append("Recent")
+
+        zone_width = abs(float(ob["Zone High"]) - float(ob["Zone Low"]))
+        width_atr = zone_width / current_atr
+        if width_atr <= 1.5:
+            score += 10
+            reasons.append("Compact zone")
+        elif width_atr <= 2.5:
+            score += 5
+
+        if current_price >= float(ob["Zone Low"]) and current_price <= float(ob["Zone High"]):
+            proximity_points = 10
+        else:
+            distance = min(
+                abs(current_price - float(ob["Zone High"])),
+                abs(current_price - float(ob["Zone Low"]))
+            )
+            proximity_points = 5 if distance <= 2 * current_atr else 0
+        score += proximity_points
+        if proximity_points:
+            reasons.append("Near price")
+
+        scores.append({
+            "Zone Score": min(100, score),
+            "Score Grade": "A+" if score >= 85 else "A" if score >= 75 else "B" if score >= 60 else "C" if score >= 45 else "Weak",
+            "Score Factors": ", ".join(reasons) if reasons else "Limited confirmation",
+            "Bars Since OB": bars_ago,
+            "Zone Width (ATR)": round(width_atr, 2)
+        })
+
+    score_df = pd.DataFrame(scores, index=result.index)
+    return pd.concat([result, score_df], axis=1)
+
+
+
 # ------------------------------------------------------------
 # 2. FAIR VALUE GAP DETECTION
 # ------------------------------------------------------------
@@ -2887,6 +2976,11 @@ def run_advanced_smc_engine(
     )
 
     obs = update_order_block_status(
+        df,
+        obs
+    )
+
+    obs = score_order_blocks(
         df,
         obs
     )
@@ -4290,10 +4384,36 @@ def run_final_smc_dashboard(df, symbol):
 
     if not obs.empty:
 
+        active_obs = obs[obs["Status"].isin(["Fresh", "Mitigated"])].copy()
+        demand_obs = active_obs[active_obs["Direction"] == "Bullish"].sort_values("Zone Score", ascending=False)
+        supply_obs = active_obs[active_obs["Direction"] == "Bearish"].sort_values("Zone Score", ascending=False)
+
+        best_col1, best_col2 = st.columns(2)
+        with best_col1:
+            st.markdown("**🟢 Best Demand Zone**")
+            if not demand_obs.empty:
+                best = demand_obs.iloc[0]
+                st.metric("Best Demand Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
+                st.write(f'Zone: {format_number(best["Zone Low"])} – {format_number(best["Zone High"])}')
+                st.caption(f'{best["Status"]} | {best["Related Event"]} | {best["Score Factors"]}')
+            else:
+                st.info("No active Demand Zone.")
+
+        with best_col2:
+            st.markdown("**🔴 Best Supply Zone**")
+            if not supply_obs.empty:
+                best = supply_obs.iloc[0]
+                st.metric("Best Supply Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
+                st.write(f'Zone: {format_number(best["Zone Low"])} – {format_number(best["Zone High"])}')
+                st.caption(f'{best["Status"]} | {best["Related Event"]} | {best["Score Factors"]}')
+            else:
+                st.info("No active Supply Zone.")
+
+        st.caption("Zone Score হলো rule-based quality ranking; এটি success probability বা guaranteed return নয়.")
         st.dataframe(
             obs.sort_values(
-                "Date",
-                ascending=False
+                ["Zone Score", "Date"],
+                ascending=[False, False]
             ),
             use_container_width=True,
             hide_index=True
