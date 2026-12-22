@@ -63,3 +63,37 @@ grant select on public.daily_candles_symbol_stats to service_role;
 -- access to the new registry and metrics view.
 grant select, insert, update, delete on public.share_universe to service_role;
 grant select on public.daily_candles_storage_stats to service_role;
+
+
+-- Per-symbol history completeness diagnostics. A gap over 3 calendar days
+-- may contain a missing Bangladesh trading session; holidays must be reviewed.
+create or replace view public.daily_candles_completeness_stats as
+with ordered as (
+    select
+        symbol,
+        trade_date,
+        lag(trade_date) over (partition by symbol order by trade_date) as previous_trade_date
+    from public.daily_candles
+),
+gaps as (
+    select
+        symbol,
+        count(*) filter (
+            where previous_trade_date is not null
+              and trade_date - previous_trade_date > 3
+        )::bigint as possible_gap_count,
+        coalesce(max(trade_date - previous_trade_date), 0)::integer as max_calendar_gap_days
+    from ordered
+    group by symbol
+)
+select
+    s.symbol,
+    s.candle_count,
+    s.first_trade_date,
+    s.last_trade_date,
+    coalesce(g.possible_gap_count, 0)::bigint as possible_gap_count,
+    coalesce(g.max_calendar_gap_days, 0)::integer as max_calendar_gap_days
+from public.daily_candles_symbol_stats s
+left join gaps g on g.symbol = s.symbol;
+
+grant select on public.daily_candles_completeness_stats to service_role;
