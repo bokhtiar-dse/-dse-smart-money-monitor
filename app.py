@@ -17,6 +17,8 @@ from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
 from strategy_engine import evaluate_symbol, rank_opportunities
 from trade_setup_engine import evaluate_trade_setup
+from adaptive_smc_rules import get_lookbacks, filter_events_by_candles
+from dse_backtest import run_dse_backtest
 from market_universe import extract_symbols, quote_lookup
 from news_intelligence import get_symbol_news
 
@@ -3463,7 +3465,8 @@ def calculate_smc_confluence(
     structure_result,
     advanced_result,
     current_price,
-    mtf_results=None
+    mtf_results=None,
+    data=None
 ):
 
     bullish_score = 0
@@ -3613,7 +3616,9 @@ def calculate_smc_confluence(
 
     if not sweeps.empty:
 
-        recent_sweeps = sweeps.tail(5)
+        recent_sweeps = filter_events_by_candles(
+            sweeps, data, get_lookbacks("Daily")["sweep"]
+        ) if data is not None else sweeps.tail(15)
 
         if (
             recent_sweeps["Direction"] == "Bullish"
@@ -4467,7 +4472,8 @@ def run_final_smc_dashboard(df, symbol):
         structure_result,
         advanced_result,
         current_price,
-        mtf_results=mtf_results
+        mtf_results=mtf_results,
+        data=df
     )
 
     smc_confluence_seconds = time.perf_counter() - smc_confluence_started
@@ -4984,6 +4990,48 @@ def run_final_smc_dashboard(df, symbol):
         "Target-এ নিকটবর্তী opposing Order Block ব্যবহার করা হয়; সেটি না থাকলে 1:2 fallback target দেখানো হয়। "
         "Signal কোনো profit guarantee নয় এবং stale data বা অসম্পূর্ণ confirmation-এ trade block করা হয়।"
     )
+
+    # DSE LONG-ONLY WALK-FORWARD BACKTEST
+    st.divider()
+    st.subheader("📊 DSE Strategy Backtest")
+    st.caption(
+        "Trend + momentum baseline: EMA20/50 alignment, 20-session closing breakout, "
+        "relative volume, next-session entry, ATR stop/target. Long-only; no look-ahead."
+    )
+    with st.expander("Backtest settings", expanded=False):
+        bt_col1, bt_col2, bt_col3 = st.columns(3)
+        bt_volume_multiple = bt_col1.number_input("Relative volume multiple", min_value=1.0, max_value=3.0, value=1.25, step=0.05)
+        bt_stop_atr = bt_col2.number_input("Stop ATR multiple", min_value=0.5, max_value=5.0, value=2.0, step=0.25)
+        bt_target_r = bt_col3.number_input("Target R multiple", min_value=1.0, max_value=5.0, value=2.0, step=0.25)
+        bt_fee = st.number_input("Brokerage + fees per side (%)", min_value=0.0, max_value=2.0, value=0.0, step=0.05,
+                                 help="Enter your actual broker cost. Zero is only a pre-cost research view.")
+    if st.button("Run Historical Backtest", key="run_dse_backtest"):
+        with st.spinner("Running walk-forward backtest on loaded historical candles..."):
+            bt_result = run_dse_backtest(
+                df, volume_multiple=bt_volume_multiple, stop_atr=bt_stop_atr,
+                target_r=bt_target_r, fee_pct_per_side=bt_fee
+            )
+            bt_summary = bt_result.get("summary", {})
+            if bt_result.get("trades") is None or bt_result["trades"].empty:
+                st.warning(bt_summary.get("warning", "No qualifying trades found."))
+            else:
+                st.success(f"Backtest completed: {bt_summary.get('trade_count', 0)} trades.")
+                m1, m2, m3, m4 = st.columns(4)
+                m1.metric("Win Rate", f'{bt_summary.get("win_rate_pct", 0):.1f}%')
+                m2.metric("Profit Factor", f'{bt_summary.get("profit_factor", 0):.2f}')
+                m3.metric("Net Strategy Return", f'{bt_summary.get("net_equity_return_pct", 0):.2f}%')
+                m4.metric("Max Drawdown", f'{bt_summary.get("max_drawdown_pct", 0):.2f}%')
+                m5, m6, m7, m8 = st.columns(4)
+                m5.metric("Buy & Hold", f'{bt_summary.get("buy_hold_return_pct", 0):.2f}%')
+                m6.metric("Average R", f'{bt_summary.get("average_r", 0):.2f}')
+                m7.metric("Average Holding", f'{bt_summary.get("average_holding_candles", 0):.1f} sessions')
+                m8.metric("Sample Trades", str(bt_summary.get("trade_count", 0)))
+                st.caption(f'Sample: {bt_summary.get("sample_start")} to {bt_summary.get("sample_end")}. {bt_summary.get("warning", "")}')
+                st.dataframe(bt_result["trades"].sort_values("Entry Date", ascending=False), use_container_width=True, hide_index=True)
+                if not bt_result["equity"].empty:
+                    st.line_chart(bt_result["equity"].set_index("Date")["Equity"])
+                st.download_button("Download Backtest Trades CSV", bt_result["trades"].to_csv(index=False).encode("utf-8"),
+                                   file_name=f"{st.session_state.get('selected_symbol','DSE')}_backtest.csv", mime="text/csv")
 
     # FVG TABLE
 
