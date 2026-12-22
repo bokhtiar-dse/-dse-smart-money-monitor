@@ -5460,23 +5460,35 @@ if _db_ready:
         for row in _all_storage_registry
         if row.get("status") == "active" and row.get("symbol")
     )
+    if "historical_batch_failed_symbols" not in st.session_state:
+        st.session_state.historical_batch_failed_symbols = set()
     try:
         _symbols_with_history = set(get_symbols_with_history())
         _remaining_symbols = [
             symbol for symbol in _active_registry_symbols
             if symbol not in _symbols_with_history
         ]
-        _sync_m1, _sync_m2, _sync_m3 = st.columns(3)
+        _failed_symbols = st.session_state.historical_batch_failed_symbols.intersection(_remaining_symbols)
+        _pending_symbols = [symbol for symbol in _remaining_symbols if symbol not in _failed_symbols]
+        _sync_m1, _sync_m2, _sync_m3, _sync_m4 = st.columns(4)
         _sync_m1.metric("Active Registry", f"{len(_active_registry_symbols):,}")
         _sync_m2.metric("Already Stored", f"{len(_symbols_with_history):,}")
-        _sync_m3.metric("Remaining", f"{len(_remaining_symbols):,}")
-        _run_history_batch = st.button(
-            "📥 Sync Next 5 Shares",
-            disabled=(not _storage.get("supabase", False) or not _remaining_symbols),
-            help="Only the next five active symbols without stored candles will be processed."
-        )
-        if _run_history_batch:
-            _batch_symbols = _remaining_symbols[:5]
+        _sync_m3.metric("Remaining", f"{len(_pending_symbols):,}")
+        _sync_m4.metric("Failed / Retry", f"{len(_failed_symbols):,}")
+        _sync_button_col, _retry_button_col = st.columns(2)
+        with _sync_button_col:
+            _run_history_batch = st.button(
+                "📥 Sync Next 5 Shares",
+                disabled=(not _storage.get("supabase", False) or not _pending_symbols),
+                help="Only the next five active symbols without stored candles will be processed."
+            )
+        with _retry_button_col:
+            _retry_failed_batch = st.button(
+                "🔁 Retry Failed Shares",
+                disabled=(not _storage.get("supabase", False) or not _failed_symbols)
+            )
+        if _run_history_batch or _retry_failed_batch:
+            _batch_symbols = (sorted(_failed_symbols) if _retry_failed_batch else _pending_symbols)[:5]
             _batch_success = []
             _batch_issues = []
             _batch_progress = st.progress(0, text="Starting historical data batch...")
@@ -5504,7 +5516,9 @@ if _db_ready:
                         "Invalid rows excluded": len(_batch_invalid),
                         "Source": _batch_source
                     })
+                    st.session_state.historical_batch_failed_symbols.discard(_batch_symbol)
                 except Exception as _batch_error:
+                    st.session_state.historical_batch_failed_symbols.add(_batch_symbol)
                     _batch_issues.append({
                         "Symbol": _batch_symbol,
                         "Reason": str(_batch_error)[:220]
