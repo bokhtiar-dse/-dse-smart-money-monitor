@@ -3,10 +3,10 @@
 ## Hybrid storage architecture
 - GitHub: all application source code.
 - Backblaze B2: compressed monthly Daily OHLCV archive for all DSE symbols.
-- Supabase: fast copy for up to 20 selected priority symbols.
+- Supabase: permanent validated daily OHLCV store for all active DSE symbols; symbol inclusion is controlled by a re-activatable universe registry.
 - Streamlit: dashboard and SMC analysis.
 
-Backblaze B2 is the long-term archive source of truth. Supabase is a rebuildable fast copy.
+Backblaze B2 remains the compressed archive/backup. Supabase is the primary query store for validated historical candles and incremental updates.
 The storage layer currently supports Daily OHLCV only, not intraday candles.
 
 ## Historical data and corporate-action rules
@@ -30,11 +30,21 @@ The storage layer currently supports Daily OHLCV only, not intraday candles.
 2. Create a private Backblaze B2 bucket and an application key with read/write access to that bucket.
 3. Add credentials to Streamlit Community Cloud -> App Settings -> Secrets, following .streamlit/secrets.toml.example. Use the S3 endpoint shown for your bucket's region.
 4. Redeploy the Streamlit app.
-5. Select up to 20 Priority Shares and save them in the app.
-6. Load each symbol individually. Existing data is loaded from Supabase/B2. Only the latest 400 daily candles are checked for updates. A full StockNow history download happens only when no archive exists for that symbol.
+5. Run `supabase_all_share_schema.sql` once in the Supabase SQL Editor to create the all-share registry and storage metrics view.
+6. Open the app and run the SQURPHARMA Supabase storage test first. It reuses the B2 archive when available, validates candles, excludes invalid source rows without correcting them, and upserts by symbol/date.
+7. After the test, build the controlled all-active-share backfill. Existing symbols will be incrementally refreshed from the latest StockNow batch; a full extraction is only used when no complete historical copy exists.
 
 ## Important
 - Initial history population is per symbol; do not bulk download all 400 symbols in one run.
 - Free quotas are not lifetime guarantees. This code does not enable paid billing automatically.
 - Never commit actual API keys or service-role credentials to GitHub.
 - If cloud credentials are absent, the app reports that cloud storage is not configured.
+
+
+## Permanent all-share database policy
+- Supabase stores valid raw daily OHLCV candles for all symbols marked active in the share universe registry.
+- The registry supports `active`, `suspended`, `excluded`, and `delisted`. Changing status never deletes stored candles; excluded symbols can be reactivated later.
+- Upsert key is `(symbol, trade_date)`, preventing duplicate daily candles.
+- The first import should be tested with SQURPHARMA and its actual table-size increase measured before a broad backfill.
+- Only newly available dates should be fetched during routine updates. Historical recovery is exceptional and must be audited.
+- The app must not claim a symbol's history is complete until row/date coverage has been checked.
