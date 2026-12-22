@@ -12,7 +12,7 @@ import json
 import time
 import uuid
 
-from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history)
+from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats)
 from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
 from strategy_engine import evaluate_symbol, rank_opportunities
@@ -5307,3 +5307,95 @@ else:
         "15-minute cache ব্যবহার হবে।"
     )
 
+
+
+# ============================================================
+# 9. PERMANENT ALL-SHARE SUPABASE STORAGE (PHASE 1 TEST)
+# ============================================================
+
+st.divider()
+st.header("🗄️ Permanent DSE Historical Database")
+st.caption(
+    "Phase 1: SQURPHARMA storage test. Valid raw daily candles are stored once; "
+    "future refreshes upsert by symbol + date and do not create duplicates."
+)
+
+try:
+    _all_storage_registry = get_share_universe()
+    _all_storage_stats = get_supabase_storage_stats()
+    _db_ready = True
+except Exception as _db_error:
+    _all_storage_registry = []
+    _all_storage_stats = {}
+    _db_ready = False
+    st.warning(
+        "All-share database schema এখনো প্রস্তুত নয় অথবা Supabase connection issue আছে. "
+        "GitHub-এর supabase_all_share_schema.sql ফাইলটি Supabase SQL Editor-এ একবার Run করতে হবে. "
+        f"Details: {str(_db_error)[:220]}"
+    )
+
+if _db_ready:
+    _db1, _db2, _db3 = st.columns(3)
+    _db1.metric("Stored Candles", f"{int(_all_storage_stats.get('total_rows') or 0):,}")
+    _db2.metric("Stored Symbols", f"{int(_all_storage_stats.get('total_symbols') or 0):,}")
+    _db3.metric("Physical Table Size", _all_storage_stats.get("total_size_pretty", "N/A"))
+
+    st.subheader("SQURPHARMA — First Storage Test")
+    _sq_test = st.button(
+        "🧪 Test / Sync SQURPHARMA to Supabase",
+        type="primary",
+        disabled=not _storage.get("supabase", False)
+    )
+    if _sq_test:
+        with st.spinner("Checking existing Supabase data and preparing SQURPHARMA candles..."):
+            try:
+                _sq_existing = load_supabase_history("SQURPHARMA")
+                _sq_source = "Existing Supabase data"
+                if _sq_existing.empty:
+                    _sq_archive = load_r2_history("SQURPHARMA") if _storage.get("r2") else pd.DataFrame()
+                    if not _sq_archive.empty:
+                        _sq_source = "Backblaze B2 archive"
+                        _sq_raw = _sq_archive
+                    else:
+                        _sq_source = "StockNow full-history extraction"
+                        _sq_raw = fetch_stocknow_history("SQURPHARMA")
+                else:
+                    _sq_source = "Supabase + latest StockNow refresh"
+                    _sq_latest = fetch_stocknow_history("SQURPHARMA", max_batches=1)
+                    _sq_raw = pd.concat([_sq_existing, _sq_latest], ignore_index=True)
+                    _sq_raw = _sq_raw.drop_duplicates("Date", keep="last").sort_values("Date").reset_index(drop=True)
+
+                _sq_valid, _sq_invalid, _sq_error = separate_invalid_ohlc_candles(_sq_raw)
+                if _sq_error:
+                    st.error(f"SQURPHARMA validation failed: {_sq_error}")
+                elif _sq_valid.empty:
+                    st.error("No valid SQURPHARMA candles available to store.")
+                else:
+                    _sq_ok, _sq_message = validate_ohlcv_data(_sq_valid)
+                    if not _sq_ok:
+                        st.error(_sq_message)
+                    else:
+                        upsert_share_universe(["SQURPHARMA"], status="active", note="Initial storage validation symbol")
+                        _sq_saved = save_supabase_history("SQURPHARMA", _sq_valid)
+                        _sq_after = get_supabase_storage_stats()
+                        st.success(
+                            f"SQURPHARMA test complete. {_sq_saved:,} valid candles upserted from {_sq_source}. "
+                            f"{len(_sq_invalid)} invalid source rows were excluded, not corrected."
+                        )
+                        st.info(
+                            f"Database now contains {int(_sq_after.get('total_rows') or 0):,} candles "
+                            f"across {int(_sq_after.get('total_symbols') or 0):,} symbols. "
+                            f"Physical daily_candles table size: {_sq_after.get('total_size_pretty', 'N/A')}."
+                        )
+                        if not _sq_existing.empty:
+                            st.caption("Existing Supabase candles were retained by symbol/date upsert; duplicate dates were not added.")
+            except Exception as _sq_error:
+                st.error(f"SQURPHARMA Supabase test failed: {str(_sq_error)[:400]}")
+
+    st.subheader("Share Universe Registry")
+    st.caption("Status change does not delete historical candles. Excluded or suspended shares can be reactivated later.")
+    if _all_storage_registry:
+        _registry_df = pd.DataFrame(_all_storage_registry)
+        st.dataframe(_registry_df, use_container_width=True, hide_index=True)
+    else:
+        st.info("No symbols registered yet. SQURPHARMA test will register the first symbol.")
