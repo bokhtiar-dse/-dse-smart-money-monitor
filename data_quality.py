@@ -158,8 +158,8 @@ def audit_trading_gaps(df: pd.DataFrame, holidays=None, suspensions=None,
         if d in observed:
             continue
         if day.weekday() in (4, 5):
-            kind = "weekend"
-        elif d in holiday_set:
+            continue
+        if d in holiday_set:
             kind = "verified_exchange_holiday"
         elif d in suspended:
             kind = "verified_symbol_suspension"
