@@ -1271,4 +1271,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Translation file fetched back and verified: exactly 50 page headings, pages 1–50 sequential with no missing or duplicate page headings; all 17 source timestamps from this batch are present.
 - Topics: accuracy expectations and market uncertainty; 0.5% risk and 100 quality-trade learning task; MIT/WIT and higher-timeframe context; lower-timeframe zones breaking higher-timeframe zones; top-down approach and avoiding risky trades; moving averages as lagging indicators; Golden/Death Crossover as supplementary confluence; EMA 20 as an additional confluence, not a standalone entry signal; Advanced Trend Analysis and one-/two-zone break logic.
 - OCR-unclear calculation details were not guessed. Speaker's numerical examples are presented as lecture examples, not guaranteed returns. Page 50 ends mid-sentence during the Maruti example; continuation was not invented. Raw Hindi DOCX unchanged.
-- Episode 15 progress: 50/56 pages. Next batch: pages 51–55.
+- Episode 15 progress: 55/56 pages. Next batch: page 56.
+
+
+## Episode 15 checkpoint — pages 51–55 — 2026-12-23
+- Original Hindi DOCX pages 51–55 read directly from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 51–55 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `eb72ff330de729a58037066dc78fadebe4c2b313`; page 55 timestamp correction commit: `bcb4b0f1ec84e6fec452dc99019aff98cbddab6f`.
+- Translation file fetched back and verified: exactly 55 page headings, pages 1–55 sequential with no missing or duplicate page headings; all 19 source timestamps from this batch are present.
+- Topics: Advanced Trend Analysis and WIT identification; trend confirmation where no prior Demand Zone exists; Confirmation Entry after Supply Zone break; reversal confirmation after 20–40% correction; Monthly Demand with Daily execution; LOTL and combining overlapping Demand Zones; multi-timeframe Quarterly/Weekly/Daily confluence; individual confirmation-entry approaches; Q&A on personal notes, Box settings, Intermediate Time Frame trend, and upcoming Gap/Conventional Pattern/Trap/Trailing Stop Loss/Candlestick Pattern lessons.
+- OCR-unclear chart levels and some calculations were not guessed. Numerical chart levels are attributed to the speaker's illustration. Page 55 Q&A continues into the final DOCX page; no ending was invented. Raw Hindi DOCX unchanged.
+- Episode 15 progress: 55/56 pages. Next batch: page 56.
