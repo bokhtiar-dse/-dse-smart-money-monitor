@@ -71,7 +71,8 @@ Episode-এর Target আলোচনায় বক্তা একটি প্�
 - [ ] Stoploss Demand-এ Distal-এর সামান্য নিচে / Supply-এ Distal-এর সামান্য ওপরে।
 - [ ] Stoploss-এর অতিরিক্ত Room যুক্তিসংগত; Position/Risk Management বিবেচিত।
 - [ ] Trend ও Multi-Timeframe Support পরীক্ষা করা হয়েছে (এই Episode-এ সম্পূর্ণ নিয়ম নেই)।
-- [ ] Target আলাদা, যাচাইযোগ্য পদ্ধতিতে নির্ধারিত; শুধু বিপরীত Zone-কে স্বয়ংক্রিয় Target ধরা হয়নি।
+- [ ] Entry–Stoploss Risk Distance-এর দ্বিগুণ (2R) Target পাওয়া সম্ভব; না হলে Setup বাদ।
+- [ ] শুধু বিপরীত Zone-কে স্বয়ংক্রিয় Target ধরা হয়নি.
 
 ## 8. Engine/Automation-এর জন্য সতর্কতা
 
@@ -79,7 +80,7 @@ Episode-এর Target আলোচনায় বক্তা একটি প্�
 - ৫০% Body Rule-কে একমাত্র mechanical classifier করা যাবে না; Origin/Context বিচার প্রয়োজন।
 - Exceptional Distal Adjustment-এর সম্পূর্ণ automation-এর আগে পরবর্তী Episodes-এর নিয়ম যাচাই করতে হবে।
 - Stoploss buffer-এর নির্দিষ্ট পরিমাণ এই Episode-এ নির্ধারিত নয়।
-- Target formula ও Multi-Timeframe confirmation অসম্পূর্ণ; অন্য Episode থেকে যাচাই ছাড়া code করা যাবে না।
+- 2R Target Rule এই Episode-এ দেওয়া হয়েছে; Risk Management-এর পূর্ণ ব্যাখ্যা ও Multi-Timeframe confirmation পরবর্তী Episode থেকে যাচাই করতে হবে.
 - Exchange-specific short-selling eligibility যাচাই ছাড়া Supply Zone signal-কে executable Sell instruction বানানো যাবে না।
 
 ---
