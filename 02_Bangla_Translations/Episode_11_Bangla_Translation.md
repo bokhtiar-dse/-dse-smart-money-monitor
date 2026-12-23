@@ -236,3 +236,118 @@ WIT Trade-এর ক্ষেত্রে Weekly Location এবং DIT Trade-�
 3. Closing Concept বা Achievement
 
 এরপর তিনি বিশেষভাবে DITF বা Intraday Trading-এর কথা বলেন। যারা Intraday-এর মধ্যে DIT Trade নিতে চান, তাদের Location-এর ক্ষেত্রে আরও সতর্ক হতে হবে। এই অংশে তিনি দুটি Point দেওয়ার কথা বলে Daily Location নিয়ে আলোচনা শুরু করেন; পরের পৃষ্ঠায় সেই ব্যাখ্যা চলবে।
+
+
+## পৃষ্ঠা ১১
+
+**26:13 — Location-এর Closing ভালো হওয়া এবং Execution-এর শক্তি**
+
+বক্তা বলেন, Location-এর Closing ভালো হলে ভালো; তবে Location-এ Closing ভালো না হলেই যে Trade বাদ দিতে হবে, এমন বাধ্যবাধকতা নেই। চেষ্টা করতে হবে যেন Closing ভালো হয়। তবে একটি বিষয় সবসময় মনে রাখতে হবে—Execution-এর Closing যেন যথাযথভাবে হয়।
+
+উদাহরণে তিনি Daily Location এবং 15-minute Execution দেখান। Price যদি Daily Supply Zone থেকে নেমে আসে, তাহলে সেটি সরাসরি নিচের দিকে অনেকটা দূর যেতে পারে। এমনকি 75-minute Supply Zone-ও Price-কে আরও নিচে নামাতে পারে।
+
+প্রথম চেষ্টা হবে Location-এর Closing ভালো কি না দেখা। অনেক সময় তা পাওয়া যাবে না। সে ক্ষেত্রে অন্তত Execution-এর Closing ভালো হওয়া জরুরি। 15-minute Execution যদি কোনো 75-minute বা 125-minute Supply Zone-কে ভেঙে দেয় এবং Trend শক্তিশালীভাবে Uptrend-এ থাকে, তখনই সেই পরিস্থিতিতে Aggressive হওয়া বিবেচনা করা যায়। অন্যথায় নয়।
+
+**27:40 — DIT Trade-এ Weekly Supply থাকলে ঝুঁকি**
+
+বক্তা বলেন, ভুল করে যদি এখানে Weekly Supply Zone থাকে, তাহলে ছোট Execution-এর এক বা দুইটি নির্দিষ্ট Level-কে লক্ষ্য করে ভাবা ঠিক হবে না। পুরো Range-টাই ভেঙে যেতে পারে। Daily Supply Zone থেকে Price নিচে নামলে, DIT Trade-এর ক্ষেত্রে ওই ছোট Range-এর একাধিক Stop Loss-ই Hit হওয়ার সম্ভাবনা থাকে।
+
+এর কারণ, Range-টি খুব ছোট; অথচ Price আসছে Daily Supply Zone থেকে। ষষ্ঠ ক্লাসে তিনি ব্যাখ্যা করেছিলেন, Price যখন কোনো বড় Location থেকে প্রতিক্রিয়া দেখায়, তখন সেটি নিজের গুরুত্ব প্রমাণ করছে।
+
+**28:20 — Location-এর প্রমাণকে গুরুত্ব দেওয়া**
+
+Daily Supply Zone থেকে Price নিচে নামছে—এটি ওই Location-এর শক্তির প্রমাণ। কিন্তু নিচের ছোট Execution Level-গুলো এখনো নিজেদের শক্তি প্রমাণ করেনি; পুরো Location-ও এখনো Closing Concept-এর মাধ্যমে নিশ্চিত হয়নি। তাই শুধু Execution-এর ছোট ছোট Level দেখে সিদ্ধান্ত না নিয়ে সরাসরি Location বিবেচনা করতে হবে।
+
+বক্তা স্পষ্ট করেন, তিনি এখানে DDIT Trade-এর কথা বলছেন। WIT ও MIT-এর ক্ষেত্রে Location-কে এভাবে অতিরিক্ত গুরুত্ব দেওয়ার প্রয়োজন নেই; কিন্তু DDIT-এর ক্ষেত্রে এটি জরুরি। Daily Supply থেকে Price নিচে এলে নিচের একাধিক Level ভেঙে যেতে পারে। OCR-এ শেষের উদাহরণটির কিছু অংশ অস্পষ্ট; তাই অনুপস্থিত অংশ অনুমান করে পূরণ করা হয়নি।
+
+## পৃষ্ঠা ১২
+
+**29:01 — বড় Location-এর প্রভাব এবং DIT-এর সতর্কতা**
+
+বক্তা ব্যাখ্যা করেন, Price ছোট Execution Support-কে গুরুত্ব না দিয়েও পুরো Range-এর মধ্যে এমন জায়গা থেকে Reverse করতে পারে, যেখানে Seller-রা ক্লান্ত হয়ে পড়েছে। Daily Supply Zone থেকে Price আসার কারণে ছোট Pending Order বা Execution Level-গুলো যথেষ্ট গুরুত্ব নাও পেতে পারে। তাই DIT Trade-এ আরও সতর্ক থাকা দরকার।
+
+তিনি বলেন, আজকের ক্লাসটি আবার বিস্তারিতভাবে বোঝানোর উদ্দেশ্য হলো যেন আগের ক্লাসগুলোর ধারাবাহিকতা নষ্ট না হয় এবং বিষয়টি আনুষ্ঠানিকভাবে শেষ করে দেওয়া না হয়। এই ক্লাসটি রেকর্ডিংসহ মনোযোগ দিয়ে শেখা, প্রতিটি উদাহরণ বোঝা এবং অন্য উদাহরণেও প্রয়োগ করার চেষ্টা করা প্রয়োজন।
+
+**29:43 — পরবর্তী ক্লাসগুলোতে ব্যবহারিক Chart Study**
+
+বক্তা বলেন, Foundation বা ভিত্তি তৈরির জন্য যে সময় প্রয়োজন ছিল, শিক্ষার্থীরা তা পেয়েছে। এখন থেকে ক্লাসে আরও Practical বিষয় আলোচনা হবে। বিভিন্ন Chart, আলাদা Trade Setup এবং Case Study নিয়ে কাজ করা হবে।
+
+উদাহরণ হিসেবে তিনি বলেন, কখনো Monthly Demand Zone সামান্য Break হতে পারে, অথচ তার নিচে থাকা Daily Demand Zone কাজ করতে পারে। এ ধরনের বাস্তব পরিস্থিতির Case Study আলোচনা করা হবে; শুধু তত্ত্ব নয়, ব্যবহারিক উদাহরণও থাকবে।
+
+**30:25 — Episode 11–14-এর পারস্পরিক সম্পর্ক**
+
+বক্তা বলেন, এই ক্লাসগুলো পরস্পরের সঙ্গে সম্পর্কিত—বিশেষ করে ১১তম, ১২তম, ১৩তম ও ১৪তম ক্লাস। ১২, ১৩ ও ১৪ নম্বর ক্লাস একে অপরের সঙ্গে বিশেষভাবে Interlinked; তবে সেগুলোর ভিত্তি হলো আজকের ক্লাস।
+
+“When to be Aggressive and When to be Conservative”—এই ধারণাটি বুঝতে পারলে অনেক দুর্বল বা অনুপযুক্ত Trade নিজে থেকেই বাদ দেওয়া সম্ভব হবে। Trade-এর সংখ্যা কমলে এবং অপ্রয়োজনীয় Trade এড়িয়ে চললে Accuracy উন্নত হতে পারে।
+
+**31:05 — Higher Time Frame Supply-তে পৌঁছালে বিপরীত Trade-এর ঝুঁকি**
+
+বক্তা একটি উদাহরণ শুরু করেন: Price নিচে নামতে নামতে কোনো Supply Zone-এ পৌঁছালে, সেখানে Trade নেওয়ার চেষ্টা করলে Stop Loss Hit হওয়ার সম্ভাবনা থাকে। আবার শক্তিশালী Uptrend-এ Price অনেক ওপরে উঠে কোনো Higher Time Frame Supply Zone-এ পৌঁছালেও একই সতর্কতা প্রয়োজন। পরের পৃষ্ঠায় উদাহরণটি চলেছে।
+
+## পৃষ্ঠা ১৩
+
+**31:05 — ভালো Structure থাকলেও Higher Time Frame Supply উপেক্ষা করা যাবে না**
+
+আগের পৃষ্ঠার উদাহরণ চালিয়ে বক্তা বলেন, Structure যত ভালোই হোক, Price যদি Higher Time Frame Supply Zone-এ পৌঁছে যায়, তাহলে নিচের Daily Demand Zone-ভিত্তিক Trade-ও Stop Loss Hit করতে পারে। তিনি 125-minute-এর উদাহরণ বাদ দিয়ে দুটি Daily Demand Zone দেখান এবং বলেন, এমন পরিস্থিতিতে Stop Loss Hit হওয়ার সম্ভাবনা অনেক বেশি। “90 percent” কথাটি বক্তার নিজস্ব উদাহরণ/দাবি; এটি যাচাইকৃত পরিসংখ্যান নয়।
+
+**32:01 — BANK OF BARODA Example**
+
+বক্তা Bank of Baroda-র একটি Chart উদাহরণ দেখান। Trading Psychology ক্লাসে এই Stock-এর Price কীভাবে Monthly Demand ও Supply Zone-এর মধ্যে চলাচল করছিল, তা আগে আলোচনা হয়েছিল। কখনো Price একটি Monthly Supply Zone থেকে প্রতিক্রিয়া দেখিয়েছে, কখনো Demand Zone থেকে। পরবর্তী সময়ে অন্য Demand ও Supply Zone-গুলোকেও Price সম্মান করেছে।
+
+শেষ পর্যন্ত COVID-19 সময়কালে Price নিচের দিকের Demand Zone-এ পৌঁছায়। এই Bottom Demand Zone থেকেই পরবর্তী বড় Price Movement শুরু হয়েছিল। এখানে Quarterly এবং Monthly—দুই Time Frame-এর Demand Zone ছিল। Lockdown-এর পর Price যখন Reverse করে উপরে উঠছিল, তখন বক্তা Quarterly Supply Zone-কে সম্ভাব্য বাধা হিসেবে চিহ্নিত করেন।
+
+**32:42 — Quarterly Supply Zone চিহ্নিত করা**
+
+Price উপরে উঠতে উঠতে এক পর্যায়ে থেমে যায়। বক্তার ব্যাখ্যায়, এই থেমে যাওয়ার কারণ ছিল Quarterly Supply Zone। তাই তিনি প্রথমে ওই Quarterly Supply Zone Mark করেন।
+
+তিনি Chart-এ Horizontal Line-এর পাশাপাশি Rectangle Box ব্যবহার করার বিকল্প দেখান। কারও Chart Background বা Foreground Color হলুদ হলে সেটি কালো করে নেওয়া যেতে পারে। যারা Horizontal Line ব্যবহার করতে চান, তাদের জন্য Rectangle Box বাধ্যতামূলক নয়; পছন্দ হলে এই পদ্ধতিও ব্যবহার করা যায়।
+
+## পৃষ্ঠা ১৪
+
+**33:22 — Supply ও Demand Zone-এর জন্য Rectangle Box-এর রং**
+
+বক্তা Rectangle Box-এর Foreground Color কালো রাখার কথা বলেন। Supply Zone-এর ক্ষেত্রে Red এবং Demand Zone-এর ক্ষেত্রে Green ব্যবহার করার পরামর্শ দেন। তবে একটি রং Default হিসেবে সেট করলে প্রতিবার বিপরীত Zone আঁকার সময় রং পরিবর্তন করতে হবে। Box-এর Opacity 25 রাখলে রং এত গাঢ় হবে না যে Candlestick ঢেকে যায়; প্রয়োজন হলে 20-ও করা যায়। অন্য Settings অপরিবর্তিত রাখা যেতে পারে।
+
+**34:03 — Tool Bar-এ Rectangle Box যুক্ত করা**
+
+Rectangle Box ব্যবহার করতে Tool Bar Settings-এ গিয়ে “Rectangle Box” Search করে Tick দিতে হবে এবং Save করতে হবে। এরপর Tool Bar-এ এটি দেখা যাবে। বক্তা দেখান, Retracement Tool-এর মতো Box ব্যবহার করে Zone Mark করা যায়। এর আলাদা Shortcut নেই; Tool Bar থেকে নির্বাচন করতে হবে।
+
+তিনি Proximal Line থেকে Marking শুরু করে Distal Line পর্যন্ত Box টেনে Quarterly Supply Zone চিহ্নিত করেন।
+
+**34:46 — Quarterly Supply Zone-এ Price পৌঁছালে Profit Booking-এর সতর্কতা**
+
+বক্তা বলেন, 2021 সালের জানুয়ারিতে তিনি একাধিকবার Buy Call দিয়েছিলেন এবং Price প্রায় 10% উপরে উঠছিল। Rally চলার সময় অনেকের Confidence বেড়ে গিয়েছিল যে Price আরও অনেক ওপরে যাবে। কিন্তু Price যখন Quarterly Supply Zone-এ পৌঁছায়, তখন তিনি লিখেছিলেন—Price এখন Quarterly Supply Zone-এ আছে, Profit Book করা উচিত।
+
+**35:28 — Rally-এর শেষদিকে FOMO Entry-এর ঝুঁকি**
+
+বক্তা বলেন, অনেকেই Rally-এর শুরুতে Buy না করে Price অনেক ওপরে চলে যাওয়ার পর Buy করেন। তারা হয়তো ভাবেন, আরও কয়েক দিন চলবে, 100 বা 105 পর্যন্ত যাবে, তারপর Profit Book করবেন। Quarterly Supply ও Demand সম্পর্কে জ্ঞান না থাকলে এ ধরনের ভুল হতে পারে।
+
+Quarterly Supply Zone-এ Price পৌঁছানোর পর নিচের একটি Demand Zone-এর Candlestick দেখতে শক্তিশালী Green হলেও সেই Trade-এর Stop Loss Hit হয়েছিল। পরের পৃষ্ঠায় এই উদাহরণের বিশ্লেষণ চলেছে।
+
+## পৃষ্ঠা ১৫
+
+**36:08 — Quarterly Supply থেকে আসা Price-এর বিপরীতে ছোট Time Frame Trade**
+
+বক্তা বলেন, Quarterly Supply Zone থেকে Price নিচে আসছে—এমন অবস্থায় 15-minute Execution-ভিত্তিক DIT Trade নিলে Stop Loss Hit হওয়ার শক্তিশালী সম্ভাবনা থাকে। শুধু DIT নয়, WIT Trade-এর ক্ষেত্রেও Stop Loss Hit হতে পারে। Quarterly Supply Zone-এর কাছে গিয়ে Daily Execution নেওয়ার আগে এই Higher Time Frame Location-এর প্রভাব বুঝতে হবে।
+
+তিনি দেখান, Daily-এর একাধিক Demand Zone আগে কাজ করছিল। কিন্তু Price Quarterly Supply Zone-এ পৌঁছানোর সঙ্গে সঙ্গে পরিস্থিতি বদলে যায়। Candlestick-এর Closing দেখতে মোটামুটি ভালো হলেও Price Quarterly Supply Zone-কে Hit করার পর Reversal শুরু হতে পারে।
+
+**36:48 — সম্ভাব্য Reversal-এর পরবর্তী Demand Zone খোঁজা**
+
+Quarterly Supply Zone থেকে Price Reverse করলে সেটি অন্তত Quarterly অথবা Monthly Time Frame-এর কোনো শক্তিশালী Demand Zone পর্যন্ত যেতে পারে—বক্তার ব্যাখ্যা এমনই। Quarterly Chart-এ তখন স্পষ্ট Demand Zone দেখা না গেলেও Monthly Chart-এ একটি Demand Zone ছিল। তিনি সেটি Mark করেন এবং বলেন, এখন থেকে পুরো Price Movement-এর Case Study করা হবে—Reversal-এর পথে কোথায় কী বাধা এসেছে তা পর্যবেক্ষণ করতে হবে।
+
+**37:32 — Monthly Demand Zone-এর ভূমিকা**
+
+Supply Zone-এর Box Default Red ছিল; এবার Demand Zone বোঝাতে Box-এর রং Green করা হয়। বক্তা দেখান, Price Monthly Demand Zone-এর মধ্যে প্রবেশ করার পর ওই Monthly Demand Zone Price-কে Support দিয়েছে।
+
+শুধু Daily Execution Price ধরে রেখেছে—এভাবে ভাবা ঠিক নয়। Daily Execution-এর পাশাপাশি গুরুত্বপূর্ণ বিষয় হলো, Price অন্তত একটি Monthly Demand Zone-এ এসে পৌঁছেছে এবং সেই Zone-টি Test করেছে। Monthly Demand Zone নিয়েও যদি যথেষ্ট Confidence না থাকে, তাহলে জোর করে Long Trade নেওয়ার প্রয়োজন নেই; আরও Confirmation-এর জন্য অপেক্ষা করা যায়।
+
+**38:12 — Quarterly Supply-এর বিপরীতে Long Trade না নেওয়া**
+
+বক্তা বলেন, Quarterly Supply-এর বিপরীতে Monthly Demand-এর সমর্থন না থাকলে Long Trade নেওয়ার দরকার নেই। কোনো Trade Setup তৈরি হয়েছে বলেই সেটি নিতে হবে—এমন নয়। প্রয়োজন হলে Trade বাদ দিয়ে অপেক্ষা করতে হবে।
+
+তিনি আরও বলেন, Rally-এর মধ্যে Daily Demand Zone তৈরি হলেও Monthly Support না থাকলে সেটির ওপর নির্ভর করে Long নেওয়া উচিত নয়। এখানে Monthly Demand Zone কাজ করছিল। পরবর্তী সময়ে Consolidation-এর পর Price Quarterly Supply Zone-টি Break করে।
+
+**38:54 — Quarterly Supply Break-এর প্রক্রিয়া**
+
+বক্তা বলেন, Quarterly Supply Zone Break করার প্রক্রিয়াটি বোঝার জন্য তিনি এবার Weekly Time Frame-এ Switch করেছেন। কীভাবে এই Break সম্পন্ন হলো, তার ব্যাখ্যা পরবর্তী পৃষ্ঠায় চলবে। এই পৃষ্ঠার শেষে আলোচনা অসম্পূর্ণ; পরবর্তী পৃষ্ঠার বক্তব্য এখানে আগাম যোগ করা হয়নি।
