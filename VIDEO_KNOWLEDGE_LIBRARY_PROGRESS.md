@@ -24,6 +24,7 @@ Last verified: 2026-12-23
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
+| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 5/62 pages | Pending | Pending | Resume pages 6–10 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -250,3 +251,11 @@ Episode 6 checkpoint update:
 - Both research documents created from the complete Episode 8 translation and fetched for read-back verification.
 - Raw Hindi transcript remains unchanged.
 - Episode 8 status: Complete.
+
+
+## Episode 9 — Trading Style: How to Deal with Emotions
+- Raw source: ChatGPT Library DOCX `Hindi Trading Style _ How to Deal with Emotions _ Trading in the Zone _ Episode_9.docx`, 62 pages; Library file ID: `file_000000007fdc9211869d2dcabaddb331`. Raw source remains unchanged.
+- Translation: `02_Bangla_Translations/Episode_09_Bangla_Translation.md`.
+- Pages 1–5 translated and committed: `294293a6c6aa330f5cedb709b56fde9d9000d660`; read-back verified, page headings 1–5 sequential.
+- Next translation batch: pages 6–10.
+- Technical Points Research and Trading Strategy Research: pending until translation is complete.
