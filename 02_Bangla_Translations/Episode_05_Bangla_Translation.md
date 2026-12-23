@@ -1521,7 +1521,7 @@ Monthly Timeframe-এ অনেক সময় মনে হতে পারে Zo
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৫০ / ৫১
 - এই Checkpoint: পৃষ্ঠা ৪৬–৫০
-- Translation commit: যাচাইয়ের অপেক্ষায়
+- Translation commit: `daae3561e78b684815304b07b00b5f2d5b446908` — commit ও read-back verified
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
