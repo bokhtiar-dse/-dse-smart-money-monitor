@@ -1330,46 +1330,160 @@ Uptrend থাকলে Long Setup-এর জন্য অবশ্যই ভা
 
 ---
 
+
+## পৃষ্ঠা ৪১
+
+**2:06:34 — Downtrend-এ Very Low on the Curve-এর Setup বিবেচনা**
+
+Advanced Trend Analysis-এর Theory অনুযায়ী Trend যদি নিজের পক্ষে থাকে, তাহলে Confidence আরও বাড়তে পারে। বক্তা বলছেন, এই Advanced Trend Analysis অত্যন্ত উন্নত একটি Theory; Technical Analysis-এর মধ্যে এর চেয়ে উন্নত Theory নেই বলে তাঁর দাবি। বিষয়টি কিছুটা কঠিন হলেও Recording এক-দুবার দেখলে এবং কয়েক দিন অনুশীলন করলে পরিষ্কার হয়ে যাবে।
+
+তবে আপাতত আজ শেখানো Moving Average-ভিত্তিক নিয়ম অনুযায়ী Stock-টির Trend Down। Downtrend-এর মধ্যে Low on the Curve-এর Trade নেওয়া উচিত নয়। Very Low on the Curve-এ ভালো Trade Setup থাকলে সুযোগ বিবেচনা করা যেতে পারে। আগের উদাহরণে Very Low on the Curve-এর Setup ভালো মনে হচ্ছে এবং সেখানে বড় কোনো সমস্যা চোখে পড়ছে না।
+
+**2:07:15 — Homework: নির্দিষ্ট Stock-এ নিজে Trade খুঁজে বের করা**
+
+এবার Homework দেওয়া হচ্ছে। Tata Motors-সহ যেসব Stock নিয়ে আলোচনা হয়েছে, সেগুলোতে শিক্ষার্থীদের নিজেদের পছন্দমতো Timeframe খুলে Trade খুঁজতে হবে। জোর করে Trade তৈরি করা যাবে না। অর্থাৎ যেকোনো Stock খুলে Weekly Income Trade বা Short Trade খুঁজতেই হবে—এমন নয়।
+
+যারা Bajaj Finance লিখেছেন, তাঁদের Bajaj Finance-এই Trade খুঁজতে হবে। বক্তা জানেন সেখানে একটি Trade আছে, কিন্তু সেটি Long নাকি Short বা কোন Timeframe-এ—তা বলে দেবেন না।
+
+**2:07:56 — শিক্ষার্থীদের দেওয়া Stock-এই অনুসন্ধান**
+
+যে যে Stock-এর নাম শিক্ষার্থীরা লিখেছেন, প্রত্যেককে সেই Stock-এই Trade খুঁজতে হবে। উদাহরণ হিসেবে Wipro, Coforge, CAMS, Tata Elxsi, Asian Paints ইত্যাদি Stock-এর নাম বলা হচ্ছে।
+
+Natural Gas নিয়ে আলোচনা করা হবে না, কারণ সেটি Commodity; বর্তমান আলোচনা Equity নিয়ে। বক্তা নিজে কখনো Commodity Trade করেন, কিন্তু সেটি এই Class-এর বিষয় নয়।
+
+## পৃষ্ঠা ৪২
+
+**2:08:38 — Homework-এ জোর করে Trade বানানো যাবে না**
+
+Commodity নিয়ে আলোচনা করলে অনেক শিক্ষার্থী বিভ্রান্ত হতে পারেন, তাই সেটি আপাতত বাদ রাখা হচ্ছে। শিক্ষার্থীরা যে যে Stock-এর নাম দিয়েছেন, শুধু সেগুলোর মধ্যেই Trade খুঁজবেন। Trade না পেলেও সমস্যা নেই। নিজের ইচ্ছায় জোর করে Trade তৈরি করে Mentor-কে পাঠানো যাবে না।
+
+এখনই Live Trade নেওয়ার অনুমতি দেওয়া হচ্ছে না। যারা জানতে চাইছেন, পরদিন Tata Motors-এ Long নেওয়া যাবে কি না—তাঁদের অপেক্ষা করতে বলা হচ্ছে।
+
+**2:09:19 — Risk Management শেখার আগে Live Trade নয়**
+
+এখনো অনেক বিষয় শেখা বাকি। অন্তত Risk Management পর্যন্ত অপেক্ষা করতে হবে। দশম Class-এ Risk Management শেখানোর পর কিছু শর্তসাপেক্ষে Live Trade নেওয়ার অনুমতি দেওয়া হতে পারে।
+
+এরপরও আরও Advanced Concept শেখানো হবে। সেগুলো জানার পর আগের কোনো Trade-এ নতুন কোনো বিষয় বিবেচনা করা উচিত ছিল বলে মনে হতে পারে। তবু সীমিত ঝুঁকিতে Live Trade থেকে শেখার মূল্য থাকতে পারে।
+
+বক্তা উদাহরণ দিয়ে বলছেন, খুব কম Percentage Risk নিয়ে ছোট Loss হলেও সেই অভিজ্ঞতা থেকে অনেক কিছু শেখা যায়। ভুলটি বাস্তবে ধরা পড়লে তা দীর্ঘদিন মনে থাকে।
+
+**2:10:00 — Paper Trading নয়, কম Risk-এ Live Trading**
+
+যারা সব ২০টি Class শেষ হওয়ার পর Trade নিতে চান, তাঁদের জন্য অপেক্ষা করাও ভালো সিদ্ধান্ত হতে পারে। তবে বক্তা Paper Trading করতে নিষেধ করছেন; তাঁর মতে Paper Trading তেমন উন্নতি ঘটায় না। তিনি কম Risk-এ Live Trading-এর পক্ষে মত দিচ্ছেন।
+
+কখন এবং কী শর্তে Trade শুরু করা যাবে, তা দশম Class-এ জানানো হবে। আপাতত Homework হলো—যে Stock-এর নাম লিখেছেন, সেই Stock-এ Trade খুঁজে বের করা।
+
+**2:10:40 — সব ধরনের Trading Purpose ও Direction-এ খুঁজতে হবে**
+
+Trade খোঁজার সময় MIT, WIT, DDIT, AIT, QIT, Half-yearly Income Trade বা Yearly Income Trade—সব ধরনের Trading Purpose বিবেচনা করতে হবে। Trade Long বা Short—যেকোনো Direction-এর হতে পারে।
+
+তবে আজ শেখানো প্রতিটি Condition যেন Setup-এ যুক্তিসংগতভাবে পূরণ হয়, তা নিশ্চিত করতে হবে।
+
+এরপর একটি গুরুত্বপূর্ণ প্রশ্ন: Location পাওয়া গেলে কি Execution-ও অবশ্যই পাওয়া যাবে? Weekly Location পাওয়া গেলেও Execution না-ও পাওয়া যেতে পারে কি?
+
+## পৃষ্ঠা ৪৩
+
+**2:11:21 — Location পাওয়া মানেই Execution পাওয়া নিশ্চিত নয়**
+
+উত্তর—হ্যাঁ, Location পাওয়া গেলেও Execution নাও পাওয়া যেতে পারে। এই প্রশ্নটি লিখে রাখতে বলা হচ্ছে; পরের দিন প্রথমেই আলোচনা হবে।
+
+আরেকটি প্রশ্ন: Location-এই সরাসরি Trade না নিয়ে Execution Timeframe-এ যাওয়ার প্রয়োজন কেন? Location Zone-এ Entry ও Stop-loss সরাসরি নির্ধারণ করা যায় না কি?
+
+**2:12:01 — Higher Timeframe শক্তিশালী হলেও Lower Timeframe কেন?**
+
+আরেকটি যুক্তি হলো, Higher Timeframe সবচেয়ে শক্তিশালী; Monthly Timeframe Weekly-এর চেয়েও শক্তিশালী এবং Daily-এর চেয়েও শক্তিশালী। তাহলে Weekly Location Mark করার পর 125 Minutes-এর মতো Lower Timeframe-এ কেন যাওয়া হচ্ছে?
+
+আগের Candle Breakdown Class-এ বলা হয়েছিল, যত Lower Timeframe-এ যাওয়া হয়, Zone তত দুর্বল হতে পারে। তাহলে Lower Timeframe ব্যবহার করার কারণ কী?
+
+**2:12:43 — Location-এ Trade নিলে Entry ও Stop-loss-এর দূরত্ব বড় হয়**
+
+বক্তা বলছেন, Location Zone-এই Trade না নেওয়ার প্রধান কারণ হলো Entry এবং Stop-loss-এর মধ্যবর্তী দূরত্ব অনেক বড় হয়ে যায়।
+
+Risk Management দিয়ে নির্দিষ্ট পরিমাণ Loss নিয়ন্ত্রণ করা সম্ভব—এটি ঠিক। কিন্তু Stop-loss-এর দূরত্ব বড় হলে 2:1 Risk-Reward Ratio-এর Target-ও অনেক দূরে চলে যায়। Target পেতে বেশি সময় অপেক্ষা করতে হতে পারে।
+
+**2:13:23 — Higher Timeframe Location বাদ দেওয়া হচ্ছে না**
+
+মনে রাখতে হবে, Execution Timeframe-এ Trade নেওয়ার সময়ও Higher Timeframe Location-কে বিবেচনায় রাখা হচ্ছে। Location-কে উপেক্ষা করা হচ্ছে না। বরং Location-এর ভিত্তিতেই Buyer বা Seller হওয়ার Overall View তৈরি হয়েছে।
+
+এরপর সেই Higher Timeframe Picture-কে সঙ্গে নিয়ে Execution Timeframe-এ যাওয়া হচ্ছে। সেখানে পুরো Move-এর মধ্যে কোন Area-তে সবচেয়ে বেশি Pending Orders রয়েছে, সেটি খুঁজে বের করা হচ্ছে।
+
+**2:14:04 — Higher Timeframe Picture ও Trend-এর সমর্থন**
+
+Base Candle এবং Leg-out-এর মধ্যে কোথায় সবচেয়ে বেশি Pending Orders রয়েছে, তা খোঁজার সময় Higher Timeframe-এর Picture সঙ্গে রাখা হচ্ছে। পাশাপাশি Trend-ও বিবেচনায় নেওয়া হচ্ছে।
+
+অর্থাৎ 125 Minutes একা কাজ করছে না। এর পেছনে Daily Trend-এর Support এবং Weekly Location-এর Higher Timeframe Support রয়েছে। এই সমর্থনগুলো ছোট Timeframe-এর Setup-কে প্রেক্ষাপট দেয়।
+
+## পৃষ্ঠা ৪৪
+
+**2:14:45 — বড় Move-এর মধ্যে ছোট Execution Area চিহ্নিত করা**
+
+Weekly Candle-এর বড় Move-এর মধ্যে থেকে 125 Minutes Chart-এ একটি ছোট Area চিহ্নিত করা হচ্ছে। পুরো বড় Location Area-তে Trade না নিয়ে তার মধ্যে এমন একটি ছোট Area খোঁজা হচ্ছে, যাতে Entry ও Stop-loss-এর ব্যবধান কম হয় এবং Target তুলনামূলক বড় রাখা যায়।
+
+অর্থাৎ বড় Area-র সবটুকু Trade না করে, Smart Way-তে Refinement করে ছোট Area বেছে নেওয়া হচ্ছে। Higher Timeframe Picture-এর Support নিয়ে এই Area চিহ্নিত করার উদ্দেশ্য হলো ভালো Risk-Reward পাওয়া।
+
+**2:15:25 — Pending Order-এর Origin চিহ্নিত করা**
+
+এই ছোট Area-টি বেছে নেওয়ার কারণ হলো Pending Orders-এর Origin শনাক্ত করা। শুধু ছোট Area হলেই হবে না; সেটি সত্যিই শক্তিশালী কি না, তা যাচাই করতে হবে।
+
+**2:16:21 — Higher Timeframe ও Trend-এর সমর্থনে Zone-এর শক্তি**
+
+ছোট Area-টি শক্তিশালী হওয়ার একটি কারণ হলো এটি Higher Timeframe-এর মধ্যে তৈরি হয়েছে এবং Higher Timeframe-এর Support রয়েছে। পাশাপাশি Trend-ও বিবেচনায় নেওয়া হচ্ছে।
+
+এখন বক্তা Class-এর Summary ও Revision শুরু করছেন। তিনি সতর্ক করছেন, Revision হলেও নতুন কিছু Point আসতে পারে; তাই Class ছেড়ে না দিয়ে মনোযোগ দিয়ে শুনতে হবে।
+
+**2:17:01 — Trend Analysis-এর পদ্ধতি পুনরালোচনা**
+
+প্রথমে Trend Analysis করা হয়েছিল। উদাহরণ হিসেবে 125 Minutes Timeframe নেওয়া হয়েছে। Chart-এ 4, 5, 6-এর পর Seventh Candle চিহ্নিত করতে Vertical Line আঁকা হয়। Vertical Line যেখানে Intersect করে, সেখানে Horizontal Line আঁকা হয়।
+
+এরপর Moving Average দেখা হয়। Moving Average যদি 12 ও 3-এর মধ্যে থাকে, তাহলে Trend Up হিসেবে বিবেচনা করা হয়। এই নিয়মের জন্য Simple Moving Average Study যোগ করা হয়েছিল।
+
+**2:17:42 — Simple Moving Average 50 যোগ করার পদ্ধতি**
+
+Study Search-এ SMA বা Simple Moving Average খুঁজে সেটির Period 50 করা হয়েছিল। এরপর Style/Graph Settings-এ গিয়ে Line-এর Thickness বাড়িয়ে 2 করা হয় এবং Apply করা হয়। Recording দেখে শিক্ষার্থীরা নিজের Chart-এ একইভাবে সেট করতে পারবেন।
+
+এই Moving Average-এর অবস্থান দেখে Trend নির্ধারণ করা হয়: 12 ও 3-এর মধ্যে হলে Uptrend, 2 ও 6-এর মধ্যে হলে Downtrend এবং 3-এর সমান্তরালে থাকলে Sideways Trend।
+
+## পৃষ্ঠা ৪৫
+
+**2:18:25 — Multiple Timeframe Analysis কেন প্রয়োজন**
+
+Trend Analysis-এর পর আজ Multiple Timeframe Analysis আলোচনা করা হয়েছে। Professional Trader-রা Trade Setup Plan করার সময় একাধিক Timeframe ব্যবহার করেন, যাতে কোনো গুরুত্বপূর্ণ বিষয় বাদ না পড়ে।
+
+একটি Timeframe-এ তারা Overall Picture দেখেন—Buyer হওয়া উচিত, নাকি Seller। এই Timeframe-কে Location Timeframe বা Curve Timeframe বলা হয়। Location Trader-কে Direction সম্পর্কে প্রাথমিক ধারণা দেয়।
+
+এরপর অন্য একটি, তুলনামূলক ছোট Timeframe-এ Trend Check করা হতে পারে। সবশেষে তৃতীয় Timeframe-এ Entry, Stop-loss ও Target Plan করা হয়।
+
+**2:19:07 — তিনটি Timeframe-এর ভূমিকা ও সংক্ষিপ্ত নাম**
+
+তিনটি Timeframe Descending Order-এ সাজানো হয়:
+
+1. **Higher Timeframe (HTF):** Location Timeframe বা Curve Timeframe। এখানে Buyer না Seller—সেই Overall View তৈরি হয়।
+2. **Intermediate Timeframe (ITF):** Trending Timeframe। এখানে Trend Check করা হয়।
+3. **Lower Timeframe (LTF):** Execution Timeframe (ETF)। এখানে Entry, Stop-loss ও Target Plan করা হয়।
+
+Trading Purpose অনুযায়ী Higher Timeframe নির্ধারিত হয়। Intermediate ও Lower Timeframe ক্রমান্বয়ে ছোট হয়।
+
+**2:19:47 — কোন Trading Purpose সবচেয়ে ভালো?**
+
+কোন Trading Purpose সবচেয়ে ভালো—এই প্রশ্নের উত্তর এখনই দেওয়ার প্রয়োজন নেই। আপাতত সব ধরনের Trade খুঁজে Practice করতে হবে। প্রাথমিকভাবে WIT ও MIT-এর ওপর Focus করার পরামর্শ দেওয়া হচ্ছে; DDIT-ও দেখা যেতে পারে।
+
+এখনো Trade নেওয়ার প্রক্রিয়া শুরু হয়নি। যখন Trade নেওয়ার পর্যায়ে যাওয়া হবে, তখন কোন Trading Purpose-এ বেশি Focus করতে হবে তা জানানো হবে।
+
+এর আগে Monthly, Weekly, Daily ও অন্যান্য Income Trade-এর Advantages এবং Disadvantages আলোচনা করা হবে। তাতে প্রতিটি Trading Purpose সম্পর্কে পরিষ্কার ধারণা তৈরি হবে।
+
+**2:20-এর কাছাকাছি — তিন Timeframe-এর Table ও Descending Order**
+
+এখনকার Homework হলো সব ধরনের Trading Purpose-এর Example খুঁজে দেখা। Trading Purpose-ই Higher Timeframe হবে। এই Timeframe-এ Buyer না Seller হতে হবে তা নির্ধারণ করা হবে। এরপর Descending Order-এ Intermediate Timeframe এবং তার চেয়ে ছোট Lower/Execution Timeframe নির্বাচন করা হবে। এ জন্য একটি Table তৈরি করা হয়েছে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 7 — Multiple Time Frame Analysis
 - Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৪০ / ৫২
-- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
+- অনূদিত পৃষ্ঠা: ১–৪৫ / ৫২
+- সর্বশেষ Checkpoint: পৃষ্ঠা ৪১–৪৫
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
-
-## Checkpoint Status
-
-- Episode: 7 — Multiple Time Frame Analysis
-- Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৪০ / ৫২
-- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
-
-## Checkpoint Status
-
-- Episode: 7 — Multiple Time Frame Analysis
-- Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৩৫ / ৫২
-- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
-
-## Checkpoint Status
-
-- Episode: 7 — Multiple Time Frame Analysis
-- Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৩০ / ৫২
-- সর্বশেষ Checkpoint: পৃষ্ঠা ২১–২৫
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৪৬–৫০
