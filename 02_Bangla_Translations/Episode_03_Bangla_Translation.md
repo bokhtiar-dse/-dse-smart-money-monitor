@@ -972,13 +972,118 @@ Chart-এ কোনো Drop দেখা গেলে সেটি Selling Press
 
 সব বিষয় একদিনে বিস্তারিত ব্যাখ্যা করলে নতুন শিক্ষার্থীরা বিভ্রান্ত হতে পারেন। তাই বিষয়গুলো সহজভাবে, ধাপে ধাপে শেখানো হবে। Practice করতে থাকলে কোন Candle-কে Base এবং কোনটিকে Leg-in হিসেবে বিবেচনা করতে হবে, তা ধীরে ধীরে পরিষ্কার হবে।
 
+
+## পৃষ্ঠা ২৬–৩০ (মূল DOCX পৃষ্ঠা ২৬–৩০)
+
+**1:19:42 — Supply Zone-এর Proximal Line নির্ধারণ**
+
+উদাহরণে একটি Candle-কে Leg-in, পরের দুটি Candle-কে Base এবং Red Candle-কে Leg-out হিসেবে ধরা হয়েছে। Supply Zone-এর Formula অনুযায়ী Proximal Line হবে সব Base Candle-এর মধ্যে সর্বনিম্ন Body-তে। এখানে দুটি Base Candle-এর মধ্যে প্রথম Red Candle-এর Body সবচেয়ে নিচে, তাই Proximal Line সেখানে বসবে।
+
+**1:20:23 — Distal Line এবং Zone Tested কি না**
+
+Distal Line হবে Base Candle-গুলোর মধ্যে সর্বোচ্চ Wick-এ। উদাহরণে দ্বিতীয় Base Candle-এর Wick সবচেয়ে ওপরে, তাই Distal Line সেখানে বসবে।
+
+এভাবে Supply Zone-এর Marking সম্পন্ন হলেও Zone-টি Valid নয়, কারণ এটি ইতিমধ্যে Tested।
+
+**1:21:05 — Supply Zone কীভাবে Tested হয়েছে**
+
+Demand Zone-এর Freshness যাচাইয়ের যে নিয়ম, Supply Zone-এর ক্ষেত্রেও একই মূলনীতি প্রযোজ্য। Base-এর পর প্রথম Leg-out Candle-কে ধরে দেখতে হবে, তার পরে Price Proximal Line Touch করেছে কি না।
+
+এখানে প্রথম Leg-out Candle-এর পরপরই দ্বিতীয় Leg-out Candle Proximal Line Touch করেছে। অর্থাৎ দ্বিতীয় Leg-out Candle Zone-এর Pending Order Pick করেছে। তাই Zone-টি ইতিমধ্যে Play Out বা Tested হয়েছে।
+
+**1:21:49 — প্রথম Leg-out Candle-এর পর Price Action পরীক্ষা**
+
+এখানে শুধু প্রথম Leg-out Candle-এর পরের Price Action বিবেচনা করতে হবে। প্রথম Leg-out-এর পরে Price যদি Proximal Line Touch না করত, তাহলে Zone Fresh থাকত। কিন্তু উদাহরণে দ্বিতীয় Leg-out Candle-ই Proximal Line Touch করেছে; ফলে Zone Tested।
+
+**1:22:30 — সব Leg-out নয়, প্রথম Leg-out-এর পর পরীক্ষা**
+
+মনে রাখতে হবে, সব Leg-out Candle-এর পর আলাদা করে পরীক্ষা করা হচ্ছে না। Base-এর পর প্রথম যে Leg-out Candle এসেছে, সেটির পর Price Proximal Line Touch করেছে কি না, সেটিই মূল বিষয়।
+
+যদি প্রথম Leg-out-এর পর Price Proximal Line Touch করে নিচে নেমে যায়, তাহলে Zone Tested এবং সেটি আর বিবেচনা করা যাবে না। যদি ওই Touch না ঘটত, তাহলে Zone Fresh থাকত।
+
+**1:23:11 — Wick-এর মাধ্যমে Pending Order Pick হওয়ার উদাহরণ**
+
+প্রথম Leg-out Candle তৈরি হওয়ার পর তার Upper Wick Zone-এর Proximal Line পর্যন্ত উঠেছে। অর্থাৎ Price Zone-এর Order Pick করেছে এবং সেই Order-এর প্রভাবে Price নিচের দিকে নেমেছে। তাই Zone ইতিমধ্যে ব্যবহৃত বা Tested।
+
+যদি ওই Upper Wick না থাকত এবং Price Proximal Line Touch না করত, তাহলে Zone Fresh থাকত।
+
+**1:23:53 — Freshness-এর নিয়ম আবারও**
+
+প্রথম Leg-out Candle-এর পর কখনো Price Proximal Line Touch করে নিচে নেমে গেলে Zone Tested। তখন সেটি আর নতুন করে বিবেচনা করা যাবে না। আরও এক-দুটি উদাহরণ দেখলে বিষয়টি পরিষ্কার হবে।
+
+**1:24:34 — Tested Zone বাদ দিতে হবে**
+
+এই উদাহরণটি Tested Zone। তাই এটিকে বিবেচনা করা হবে না। চাইলে Chart থেকে Marking সরিয়ে দেওয়া যায়, অথবা Zone-এর ওপর “Tested Zone” লিখে রাখা যায়। এই Zone-এ কোনো Action—Buy বা Sell—নেওয়া হবে না।
+
+প্রথম Leg-out Candle Explosive না হলে Zone-এর Quality দুর্বল হতে পারে। কোন Zone বিবেচনা করা হবে আর কোনটি হবে না, সেটি আমাদের সিদ্ধান্তের বিষয়। স্বাভাবিকভাবেই Explosive Leg-out-সহ Zone-কে বেশি গুরুত্ব দেওয়া হবে। তবে আপাতত অনুশীলনের জন্য Marking করা হচ্ছে।
+
+**1:25:54 — এখনই Demand না Supply Zone বেছে নেওয়ার প্রয়োজন নেই**
+
+প্রশ্ন করা হলো—কখন Supply Zone খুঁজতে হবে আর কখন Demand Zone? এই পর্যায়ে কিছুই বেছে নিতে হবে না; এখন শুধু Marking শেখা হচ্ছে।
+
+পরবর্তী সময়ে এমন Chart-ও আসতে পারে যেখানে Supply Zone পাওয়া যাবে না, আবার কোনো Chart-এ Demand Zone-ও নাও পাওয়া যেতে পারে। Homework-এ দুটো Zone Mark করতে বলা হলেও কোনো Chart-এ শুধু Demand Zone পাওয়া যেতে পারে, Supply Zone নাও থাকতে পারে। কখন Demand এবং কখন Supply Zone-এ মনোযোগ দিতে হবে, তা পরবর্তী ক্লাসগুলোতে আলোচনা হবে।
+
+**1:26:34 — আপাতত Supply Zone Marking-এ মনোযোগ**
+
+আজকের ক্লাসের সঙ্গে সরাসরি সম্পর্ক নেই—এমন সব প্রশ্নের উত্তর এখন দিতে গেলে মূল Topic যথেষ্ট গভীরভাবে শেখানো সম্ভব হবে না। তাই আপাতত Supply Zone সঠিকভাবে Mark করা শিখতে হবে।
+
+যে অংশ ইতিমধ্যে পরীক্ষা করা হয়েছে, সেখানে Zone পাওয়া গেছে কি না বা Tested ছিল কি না—সেটি নিয়ে আর না ভেবে পরবর্তী কাজ হলো আরেকটি Supply Zone খোঁজা।
+
+**1:27:16 — পরবর্তী Supply Zone খোঁজা**
+
+Reference Line বরাবর বাম দিকে খুঁজতে হবে। প্রথম কয়েকটি জায়গায় Explosive Drop পাওয়া গেল না। আরেক জায়গায় Drop পাওয়া গেল, কিন্তু সেটি খুব বড় নয়; একটি Exciting Candle আছে।
+
+তবে Exciting Candle পেলেই Zone বিবেচনা করা যাবে না। Leg-in, Base এবং Leg-out—তিনটি Component-ই থাকতে হবে। এখানে Base অনুপস্থিত, তাই এই Setup বাদ দিতে হবে। কতটুকু Chart পরীক্ষা করা হয়েছে, সেটি মনে রাখার জন্য Reference Line ব্যবহার করা যায়; পরে সেটি মুছে দেওয়া যাবে।
+
+**1:27:59 — একটি সম্ভাব্য Zone বিবেচনা করা যাবে কি না**
+
+এখানে শিক্ষার্থীদের কাছে জানতে চাওয়া হচ্ছে, এই Structure বিবেচনা করা উচিত কি না। উত্তর ভিন্ন হতে পারে, কারণ কেউ আগের নিয়ম অনুসারে Marking করছেন, আবার কেউ নতুন ইঙ্গিতগুলোও বিবেচনা করছেন। তাই বিভ্রান্তি হওয়া স্বাভাবিক।
+
+**1:28:41 — Supply Zone-এর জন্য বাম ও উপরের দিকে খোঁজার নিয়ম**
+
+এখন মনোযোগ দিয়ে নিয়মটি বুঝতে হবে। Supply Zone খোঁজার সময় Red Candle বা Explosive Drop খুঁজতে হবে এবং অনুসন্ধান করতে হবে বাম ও উপরের দিকে। নিচের দিকে খোঁজা হচ্ছে না—কারণ Supply Zone-এর ক্ষেত্রে আগের নিচের দিকের Price Action-এর অনেক Action ইতিমধ্যে Play Out হয়ে থাকতে পারে।
+
+**1:29:22 — নিয়মের বাইরে একটি Structure পরীক্ষা করে দেখা**
+
+শিক্ষার্থীদের বোঝানোর জন্য একবার নিয়মের বাইরে থাকা এই Structure-টিও পরীক্ষা করা হচ্ছে। এখানে Leg-in, Base এবং Leg-out—তিনটি Component পাওয়া যাচ্ছে। তাই Proximal ও Distal Line-এর Formula প্রয়োগ করে Marking করে দেখা যাক।
+
+**1:30:02 — Marking সঠিক, এবার Freshness পরীক্ষা**
+
+Proximal ও Distal Line সঠিকভাবে বসানো হয়েছে। এখন দেখতে হবে Zone Fresh কি না। Reference Line সরিয়ে দিয়ে পরীক্ষা করলে দেখা যায়, Leg-out Candle-এর পর Price কখনো Proximal Line Touch করেনি। তাই Zone Fresh এবং নিয়ম অনুযায়ী বিবেচনা করা যেতে পারে।
+
+যদি Price Proximal Line Touch করে নিচে নেমে যেত, তাহলে Zone Tested হতো এবং সেটি বিবেচনা করা যেত না।
+
+**1:30:49 — Body-to-Wick বনাম Wick-to-Wick Marking**
+
+আগের ক্লাসে Wick-to-Wick Marking-এর কথা বলা হয়েছিল। কিন্তু আজকের কাজ হলো Body-to-Wick Marking। তাই আজ সব উদাহরণ এই নিয়মেই বিচার করতে হবে।
+
+কোন ক্ষেত্রে Body-to-Wick এবং কোন ক্ষেত্রে Wick-to-Wick ব্যবহার করতে হবে, তা পরবর্তী সময়ে পরিষ্কারভাবে শেখানো হবে। খুব Explosive Move, কম Base Candle—এ ধরনের কিছু শর্ত থাকলে কোনো কোনো ক্ষেত্রে Wick-to-Wick Marking বিবেচনা করা হতে পারে। তবে আপাতত Body-to-Wick নিয়ম অনুসরণ করতে হবে।
+
+**1:32:13 — Supply Zone Current Price-এর নিচে থাকলে কী হবে**
+
+প্রশ্ন উঠতে পারে—যে Candle-টি Current Price-এর নিচে রয়েছে, সেটি কি বিবেচনা করা যাবে? Candle-টি যদি দেখানো অবস্থানের বদলে আরও উপরের অবস্থানে থাকত, তাহলে সহজেই বিবেচনা করা যেত, কারণ সেটি Reference Line-এর ওপরে থাকত।
+
+কিন্তু Gap Down-ও এক ধরনের Drop। তাই Gap Down-কে Price Movement হিসেবে পড়তে হবে। অর্থাৎ Candle-এর অবস্থান ও Gap-সহ Price Movement বুঝে Structure বিশ্লেষণ করতে হবে।
+
+এই উদাহরণটি আজই পরিষ্কার করা হলো। ভবিষ্যৎ ক্লাসে আরও ধীরে ধীরে আলোচনা হবে। কেউ যদি এখনো বিষয়টি নিয়ে নিশ্চিত না হন, তাহলে আপাতত এই ধরনের Zone বাদ দিয়ে সামনে এগোতে পারেন। আর যাঁরা বুঝেছেন, তাঁরা Marking করে Freshness পরীক্ষা করতে পারেন। Fresh হলে বিবেচনা করবেন; Tested হলে বাদ দেবেন।
+
+**1:33:38 — অনিশ্চিত হলে আপাতত বাদ দেওয়ার সুযোগ**
+
+কোনো শিক্ষার্থী যদি মনে করেন এই উদাহরণটি নিয়ে অনুশীলনের সময় বিভ্রান্তি হবে, তাহলে আপাতত সেটি বাদ দিতে পারেন। এখনই এই Zone-এ Trading করতে হবে না। যাঁরা বিষয়টি বুঝেছেন, তাঁরা Marking করে Freshness যাচাই করতে পারেন। পরবর্তী সময়ে এই ধরনের উদাহরণ আরও আলোচনা করা হবে।
+
+**1:34:24 — Base Candle না থাকলে Zone বিবেচনা করা যাবে না**
+
+আরও ওপরে একটি Explosive Drop দেখা যাচ্ছে। সেখানে Drop, Rally এবং Leg-out আছে, কিন্তু Base Candle নেই। অর্থাৎ Leg-in ও Leg-out থাকলেও Base অনুপস্থিত। তাই এই Structure-কে Supply Zone হিসেবে বিবেচনা করা যাবে না।
+
+এমন Structure বাদ দিলে পরবর্তী Price Section কোথায় শুরু হয়েছে, সেখান থেকে আবার খুঁজতে হবে। সেখানে Zone না পাওয়া গেলে আরও এগিয়ে যেতে হবে। প্রতিটি Stock-এ একাধিক Demand ও Supply Zone থাকবেই—এমন কোনো নিশ্চয়তা নেই। কোনো Stock-এ একটি Demand Zone-ও নাও থাকতে পারে, আবার একটি Supply Zone-ও নাও পাওয়া যেতে পারে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–২৫ / ৪৫
-- পরবর্তী পৃষ্ঠা: ২৬–৩০
+- অনূদিত পৃষ্ঠা: ১–৩০ / ৪৫
+- পরবর্তী পৃষ্ঠা: ৩১–৩৫
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
