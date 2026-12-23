@@ -1208,13 +1208,166 @@ Demand Zone-এ Buy এবং Supply Zone-এ Sell করার ধারণা 
 
 অর্থাৎ Zone-এর Freshness সময়ের সঙ্গে পরিবর্তিত হয়। একই Zone অতীতে Fresh থাকলেও পরবর্তীতে Price Proximal Line Touch করলে Tested হয়ে যায়। মূল DOCX-এর পৃষ্ঠা ৩৫-এর দৃশ্যমান অংশ এখানে “Price…” বক্তব্যের মাঝখানে শেষ হয়েছে; পরবর্তী পৃষ্ঠায় আলোচনা চলবে।
 
+
+## পৃষ্ঠা ৩৬–৪০ (মূল DOCX পৃষ্ঠা ৩৬–৪০)
+
+**পৃষ্ঠা ৩৬ — 1:53:35: Weekly Bank Nifty Chart-এ Demand Zone খোঁজা**
+
+আগের আলোচনায় যে Zone-টি Price Test করেছে, সেটি ইতিমধ্যে কাজ করে ফেলেছে। যারা আগে থেকে Zone Mark করে রেখেছিলেন, তারা সেখানে Entry-এর সুযোগ পেয়ে থাকতে পারেন।
+
+অনুশীলনের জন্য Daily Chart-এ Bank Nifty দেখা যেতে পারে। সেখানে Demand Zone ও Supply Zone খুঁজে Mark করতে হবে। এরপর Weekly Chart-এও অনুশীলন করা হচ্ছে।
+
+Weekly Chart-এ CMP Line বসিয়ে Demand Zone খুঁজতে “Look Left and Down for an Explosive Up Move” নিয়ম প্রয়োগ করতে হবে। একটি সম্ভাব্য Structure-কে Demand Zone হিসেবে বিবেচনা করা যায় কি না, তা পরীক্ষা করা হচ্ছে।
+
+**1:54:27 — Base Candle-এর Body 50% নিয়ম নিয়ে বিভ্রান্তি**
+
+কয়েকটি Base Candle-এর Body 50%-এর বেশি বা কম হলে কী হবে—এ নিয়ে প্রশ্ন উঠতে পারে। কোনো Candle-এর Body 50%-এর বেশি হলেও সেটি যদি সামগ্রিক Base Range-এর মধ্যেই থাকে, তাহলে উদাহরণ অনুযায়ী সেটিকে Base হিসেবে বিবেচনা করা যেতে পারে।
+
+Leg-in Candle-এর Body 50%-এর কম হলে কী হবে, সেটিও প্রশ্ন হতে পারে। এমন পরিস্থিতিতে শুধু 49% বা 51%-এর মতো সংখ্যায় আটকে না থেকে Price Movement ও Structure-টি বাস্তবে বুঝতে হবে। ছোটখাটো ব্যতিক্রম নিয়ে অতিরিক্ত বিভ্রান্ত না হয়ে মূল নিয়ম অনুসরণ করতে হবে।
+
+**1:55:49 — Structure-কে ব্যবহারিকভাবে বোঝা**
+
+Demand Zone খুঁজতে Up Move এবং Supply Zone খুঁজতে Down Move-এর দিকে মনোযোগ দিতে হবে। 49% বনাম 51%-এর মতো সীমান্তবর্তী ছোট পার্থক্যকে অতিরিক্ত গুরুত্ব না দিয়ে Chart-এর বাস্তব Structure বোঝার চেষ্টা করতে হবে।
+
+**1:56:34 — Proximal ও Distal Line সংশোধন**
+
+প্রথমে Proximal Line ঠিক থাকলেও Distal Line-এর অবস্থান সংশোধন করতে হবে। Demand Zone-এর নিয়ম:
+- Proximal Line = সব Base Candle-এর Highest Body।
+- Distal Line = সব Base Candle-এর Lowest Wick।
+
+যদি তিনটি Candle-ই Base হিসেবে বিবেচিত হয়, তাহলে তিনটির মধ্যে যে Candle-এর Body সবচেয়ে উঁচু, সেখানে Proximal Line হবে; আর যে Candle-এর Wick সবচেয়ে নিচে, সেখানে Distal Line হবে।
+
+**1:57:15 — Bank Nifty Weekly Demand Zone**
+
+এই নিয়ম অনুযায়ী Bank Nifty-এর Weekly Chart-এ Demand Zone Mark করা হলো। ভবিষ্যতে Price এই Zone-এ ফিরে এলে সেটি পর্যবেক্ষণ করা যেতে পারে। বক্তা সম্ভাব্য বড় Price Fall-এর উদাহরণ দিয়ে বোঝাচ্ছেন যে এমন পরিস্থিতিতে আতঙ্কিত না হয়ে আগে থেকে শেখা নিয়ম অনুযায়ী সুযোগ মূল্যায়ন করতে হবে।
+
+**পৃষ্ঠা ৩৭ — সম্ভাব্য Market Fall নিয়ে সতর্কতা ও Homework**
+
+**1:57:57 — সম্ভাব্য সুযোগ মানেই নিশ্চিত Buy নয়**
+
+একটি বড় Downfall হলে বিনিয়োগকারীরা আতঙ্কিত হতে পারেন। কিন্তু শুধু এই Zone Mark করা হয়েছে বলেই সেখানে Price আসবে বা Buy করতে হবে—এমন নিশ্চয়তা নেই। Price সেখানে এলে তখনকার পরিস্থিতি ও অন্যান্য Confirmation দেখতে হবে।
+
+এখানে Leg-out খুব বেশি Explosive না হলেও Up Move কিছুটা অব্যাহত রয়েছে। ভবিষ্যতে আরও Demand Zone বা অন্য Supporting Factor তৈরি হতে পারে। পরবর্তী ক্লাসগুলোতে Achievement, Sector ইত্যাদি অতিরিক্ত বিষয় শেখানো হবে, যেগুলো Zone-কে Support করতে পারে।
+
+এখনকার কাজ শুধু Zone Marking শেখা। একটি Demand Zone তৈরি হয়েছে বলেই Price সেখানে আসবে—এমন ধারণা করা যাবে না। এর আগে আরও Demand Zone থাকতে পারে।
+
+**1:58:38 — নিয়মিত Chart Practice**
+
+বিভিন্ন ধরনের Chart Pattern-এ অনুশীলন করতে হবে। সহজে পাওয়া যায় এমন Zone Mark করার পাশাপাশি Freshness ও Structure যাচাই করতে হবে। কোনো জটিল বিষয় এখনো শেখানো না হলে তা নিয়ে নিজে থেকে সিদ্ধান্ত তৈরি করা উচিত নয়।
+
+**1:59:20 — D-Mart Weekly ও Daily Homework**
+
+Homework হিসেবে D-Mart-এর Weekly Chart এবং Daily Chart খুলে:
+- Daily Chart-এ একটি Demand Zone খুঁজতে হবে।
+- Daily Chart-এ একটি Supply Zone খুঁজতে হবে।
+
+কোন Zone পাওয়া যাবে, তা আগে থেকে ধরে নেওয়া যাবে না। Chart দেখে নিজে খুঁজে বের করতে হবে।
+
+**2:00:07 — Kotak Bank 60-minute Chart Homework**
+
+Kotak Bank-এর Chart খুলে 30 Days নির্বাচন করতে হবে, তারপর 60-minute Timeframe নির্বাচন করতে হবে। 60-minute Chart-এ Demand Zone এবং Supply Zone খুঁজতে হবে। এক বা একাধিক Zone পাওয়া যেতে পারে; আবার কোনো ধরনের Zone নাও পাওয়া যেতে পারে।
+
+**2:00:47 — Zone না পেলে জোর করে তৈরি নয়**
+
+যে Zone পাওয়া যাবে, সেটি Mark করতে হবে; যা পাওয়া যাবে না, তা বাদ দিতে হবে। আগে থেকেই বলে দেওয়া হচ্ছে না যে কোন Chart-এ কোন Zone অবশ্যই থাকবে, কারণ তাতে শিক্ষার্থীরা অন্য সম্ভাবনা খোঁজা বন্ধ করে দিতে পারেন।
+
+Kotak Bank-এর 60-minute Chart-এ Demand ও Supply—দুই ধরনের Zone খুঁজতে হবে। এরপর D-Mart-এর Daily Chart-এও Demand ও Supply Zone খুঁজতে হবে।
+
+**2:01:29 — অতিরিক্ত অনুশীলন ও Homework জমা**
+
+ইচ্ছা করলে Bank Nifty বা অন্য Stock নিয়ে Daily, Weekly, Monthly, 60-minute কিংবা 15-minute Timeframe-এ অনুশীলন করা যাবে। Homework Mentor-কে পাঠাতে হবে; Group-এ উত্তর শেয়ার করা যাবে না। Mentor-এর Contact Number Group থেকে পাওয়া যাবে।
+
+যারা এখনো Group-এ যুক্ত হননি, তারাও Homework করতে পারবেন। পরবর্তী ক্লাসে Homework যাচাই করা হবে। Telegram-এর কিছু সীমাবদ্ধতার কারণে সবাইকে Group-এ যুক্ত করতে সময় লাগতে পারে।
+
+**2:02:09 — পরবর্তী ক্লাসে Homework যাচাই**
+
+নিজে যত বেশি সম্ভব অনুশীলন করতে হবে। পরবর্তী ক্লাসে প্রথমেই Homework Review করা হবে।
+
+**পৃষ্ঠা ৩৮ — Class Summary শুরু**
+
+**2:02:33 — আগের ক্লাসের বিষয় পুনরালোচনা**
+
+এখন দ্রুত Class Summary দেওয়া হচ্ছে, যাতে ক্লাসের সম্ভাব্য প্রশ্ন ও বিভ্রান্তিগুলো পরিষ্কার হয়। আগের দিন যেখানে Strength of the Zone নিয়ে আলোচনা শেষ হয়েছিল, সেখান থেকেই Recap শুরু হচ্ছে।
+
+**পৃষ্ঠা ৩৯ — Zone-এর Strength ও Pattern পুনরালোচনা**
+
+**2:03:13 — Demand Zone-এর Strength**
+
+Demand Zone-এ Base-এর পর Leg-out যত শক্তিশালী হবে, Zone তত শক্তিশালী হওয়ার সম্ভাবনা থাকবে। সাধারণ Buying, Strong Buying এবং Very Strong Buying—এই পার্থক্য মূলত Leg-out Candle-এর শক্তি ও Price কতটা দূরত্ব অতিক্রম করেছে, তার ওপর নির্ভর করে।
+
+Base-এর পরের Green Exciting Candle যত বেশি শক্তিশালী হবে, Zone তত বেশি Powerful হতে পারে। একাধিক Leg-out থাকলে Zone আরও শক্তিশালী হতে পারে। উদাহরণে Price 1 টাকা থেকে 10 টাকা পর্যন্ত অগ্রসর হওয়ার কথা বলা হয়েছে—অর্থাৎ Zone-এর Achievement যত বেশি, তত ভালো।
+
+বড় Bulk Order থাকলে সংশ্লিষ্ট Zone-এ Pending Order বেশি থাকতে পারে। এ ধরনের Zone Bearish Market-এও কাজ করার সম্ভাবনা রাখে—তবে এটি নিশ্চয়তা নয়।
+
+**2:03:54 — Supply Zone-এর Strength**
+
+Supply Zone-এর ক্ষেত্রেও একই ধারণা প্রযোজ্য। Base-এর পর Red Leg-out যত বেশি Explosive বা শক্তিশালী হবে, Zone তত শক্তিশালী হওয়ার সম্ভাবনা থাকবে। একাধিক শক্তিশালী Leg-out থাকলেও Zone-এর Strength বাড়তে পারে।
+
+এতে ঐ Area-তে Pending Sell Order বেশি থাকতে পারে এবং শক্তিশালী Buying Pressure এলেও সেগুলো অতিক্রম করা তুলনামূলক কঠিন হতে পারে—এটাই আলোচনার ব্যাখ্যা।
+
+**2:04:38 — Demand ও Supply-এর Reversal Pattern**
+
+Demand Zone-এর একটি Pattern-এ Price নিচে নামে, Base তৈরি করে এবং পরে উপরে ওঠে—অর্থাৎ Drop–Base–Rally (DBR)।
+
+Supply Zone-এর একটি Pattern-এ Price উপরে ওঠে, Base তৈরি করে এবং পরে নিচে নামে—অর্থাৎ Rally–Base–Drop (RBD)।
+
+এগুলো Reversal Pattern-এর উদাহরণ। তবে Demand ও Supply Zone-এর আরও Pattern থাকতে পারে।
+
+**2:05:20 — Demand-এর দ্বিতীয় Pattern: Rally–Base–Rally**
+
+Price আগে থেকেই উপরে উঠতে পারে, তারপর Base তৈরি করে আবার উপরে যেতে পারে। এটিও Demand Zone-এর Pattern। এখানে প্রথমে Drop না থাকলেও Base-এর পর Price উপরে যায়। এই Pattern-কে Rally–Base–Rally (RBR) বলা হয়।
+
+**পৃষ্ঠা ৪০ — চারটি Pattern ও Zone-এর আবশ্যিক উপাদান**
+
+**2:06:02 — Demand ও Supply-এর দুইটি করে Pattern**
+
+Demand Zone-এর দুটি Pattern:
+- Drop–Base–Rally (DBR)
+- Rally–Base–Rally (RBR)
+
+Supply Zone-এর দুটি Pattern:
+- Rally–Base–Drop (RBD)
+- Drop–Base–Drop (DBD)
+
+Pattern চেনার সহজ নিয়ম:
+- Demand Zone-এর Leg-out Candle সবসময় Green।
+- Supply Zone-এর Leg-out Candle সবসময় Red।
+
+Base-এর বাম পাশে থাকা Candle-কে Leg-in এবং ডান পাশে থাকা Candle-কে Leg-out বলা হয়। এই Naming Convention চারটি Pattern-এর ক্ষেত্রেই একই।
+
+**2:06:43 — Zone সম্পূর্ণ হওয়ার জন্য তিনটি Element**
+
+একটি Zone সম্পূর্ণ হতে তিনটি Element আবশ্যক:
+1. Leg-in
+2. Base
+3. Leg-out
+
+এই তিনটির অন্তত একটি করে থাকতে হবে। Leg-out Candle অবশ্যই Explosive হওয়া উচিত। Leg-in এবং Leg-out—দুটিই Exciting Candle হওয়া ভালো; তবে Leg-out যত বেশি Explosive হবে, Zone তত ভালো হওয়ার সম্ভাবনা থাকবে।
+
+Demand Zone-এর Leg-out Green এবং Supply Zone-এর Leg-out Red হবে। Leg-in Candle Green বা Red—দুই রঙেরই হতে পারে।
+
+**2:07:26 — Multiple Leg-in, Base ও Leg-out**
+
+একটি Zone-এ Multiple Leg-in, Multiple Base এবং Multiple Leg-out থাকতে পারে। তবে Minimum একটি Leg-in, একটি Base এবং একটি Leg-out আবশ্যক।
+
+কোনো Weekly Chart-এ Base Candle স্পষ্ট না হলে Smaller Timeframe—যেমন Daily Chart—এ গিয়ে পরীক্ষা করা যেতে পারে। সেখানে Zone-এর তিনটি Component স্পষ্ট হতে পারে।
+
+Leg-out যত বেশি শক্তিশালী হবে, Zone তত ভালো হওয়ার সম্ভাবনা থাকবে।
+
+**2:08:06 — Structure সম্পূর্ণ হলেও Zone দুর্বল হতে পারে**
+
+কখনো Leg-out Candle ছোট হতে পারে। সে ক্ষেত্রে নিয়ম অনুযায়ী Zone-এর তিনটি Component থাকায় Structure সম্পূর্ণ হলেও বড় Price Move না থাকায় Zone দুর্বল বা Poor হতে পারে।
+
+অতএব শুধু Definition পূরণ হলেই যথেষ্ট নয়; ভালো ও শক্তিশালী Zone শনাক্ত করাও অনুশীলনের লক্ষ্য। মূল DOCX-এর পৃষ্ঠা ৪০-এর দৃশ্যমান অংশে বক্তা এই ব্যাখ্যা চালিয়ে যাচ্ছেন; পরবর্তী পৃষ্ঠায় আলোচনা অব্যাহত।
+
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–৩৫ / ৪৫
-- পরবর্তী পৃষ্ঠা: ৩৬–৪০
+- অনূদিত পৃষ্ঠা: ১–৪০ / ৪৫
+- পরবর্তী পৃষ্ঠা: ৪১–৪৫
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
