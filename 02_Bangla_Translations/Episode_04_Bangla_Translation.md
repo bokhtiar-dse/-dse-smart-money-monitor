@@ -544,6 +544,8 @@ Supply Zone-এ Buy করা হবে না; সেখানে Sell কর�
 
 ## পৃষ্ঠা ১৯
 
+## পৃষ্ঠা ২০
+
 **56:19 — Demand ও Supply Zone দুটো থাকলে কোনটিকে অগ্রাধিকার দেবেন**
 
 একটি Chart-এ Demand ও Supply Zone দুটোই থাকলে শুধু Price কোন Zone Touch করেছে, সেই ভিত্তিতে Blind Buy বা Sell করা যাবে না।
