@@ -480,3 +480,114 @@ Nifty ও Bank Nifty—দুটিই Demand Zone-এ এলে Market-এ আ�
 বক্তা সততার সঙ্গে জানান, তিনি নিজে ওই Trade নেননি। তবে পরের দিন Price যদি নির্দিষ্ট জায়গায় ফিরে আসত, তাহলে তিনি Entry নিতেন। তিনি আরও Conservative ছিলেন এবং Entry পেলে দ্রুত Profit Book করে বেরিয়ে যাওয়ার কথা ভাবতেন।
 
 তার যুক্তি ছিল, Price ইতিমধ্যে অনেক উপরে উঠে গিয়েছিল এবং উপরের Area-গুলো Test করা হয়ে গেছে। তিনি চান Price আরও নিচে এসে এমন ভালো Area-তে পৌঁছাক, যেখানে Portfolio-তে আবার বিনিয়োগের সুযোগ পাওয়া যেতে পারে। পৃষ্ঠার শেষ বাক্য OCR-এ অসম্পূর্ণ—“All Time High” সম্পর্কিত কথার পর অংশটি কাটা গেছে; তাই বাক্যটি অনুমান করে সম্পূর্ণ করা হয়নি।
+
+
+## পৃষ্ঠা ১৬
+
+**Quarterly Supply Break-এর পরেও Conservative থাকা**
+
+আগের আলোচনা অনুযায়ী, Price Monthly Demand Zone থেকে Support পেয়ে উপরে ওঠার চেষ্টা করছে। পথে কয়েকটি ছোট Demand Zone কাজ করছে; এর মধ্যে একটি Supply Zone Break করার ফলে সেটিরও কিছু Achievement বা শক্তির প্রমাণ রয়েছে। তবে মূল বিষয় হলো—Price Monthly Demand Zone থেকে উঠলেও আবার Quarterly Supply Zone-এর গভীরে, Distal Line পর্যন্ত পৌঁছেছিল। সেখান থেকে আবার পতন হয়েছে।
+
+বক্তা বলেন, এই পর্যায়ে এখনো Long Trade নেওয়ার কথা ভাববেন না; Conservative থাকতে হবে। Supply Zone Break হবেই—এমন অনুমান করে Aggressive হওয়া যাবে না। Breakout-এর জন্য আলাদা কিছু শর্ত রয়েছে: আগে থেকেই শক্তিশালী Time Frame-এর Support থাকতে পারে, Sector-গুলো Support দিতে পারে এবং দীর্ঘ Consolidation হয়ে থাকতে পারে। এসব আলাদা পরিস্থিতি; শুধু Breakout হবে ভেবে Trade নেওয়া উচিত নয়।
+
+**40:14 — Weekly Closing দিয়ে Quarterly Supply Break নিশ্চিত করা**
+
+বক্তা বলেন, এখন Price শুধু Daily নয়, Weekly Time Frame-এও ওই Supply Zone-এর ওপরে Closing দিয়েছে। Weekly Closing হওয়ায় এখন Weekly Demand Zone-টিকে বিবেচনা করা যায়। Closing না দিয়ে Price যদি সেখান থেকে নিচে নেমে আসত, তাহলে সেটিকে বিবেচনা করা হতো না।
+
+এখন বলা যায়, Weekly Price Action সংশ্লিষ্ট Supply Zone এবং পুরো Quarterly Supply Zone-কে Break করেছে। একই এলাকায় একটি Monthly Demand Zone-ও রয়েছে; ফলে Monthly Support-ও কিছুটা পাওয়া যাচ্ছে। Trend Up এবং Closing-ও সম্পন্ন হয়েছে।
+
+**41:36 — MIT Trade-এর উপাদান একসঙ্গে পাওয়া**
+
+বক্তা এই Chart-কে Daily Execution-এর একটি ভালো উদাহরণ হিসেবে দেখান। তাঁর বর্ণনায় Structure ৭-এর মধ্যে ৭, Daily Closing ভালো, Weekly Closing-ও ভালো এবং Monthly Demand Location রয়েছে। Monthly Location, Weekly Uptrend এবং Daily Execution—এই তিনটি একসঙ্গে থাকায় এখানে একটি যুক্তিসংগত MIT Trade তৈরি হয়েছে।
+
+## পৃষ্ঠা ১৭
+
+**MIT Trade-এও Confirmation না পাওয়া পর্যন্ত অপেক্ষা**
+
+বক্তা বলেন, Price যদি আগের অবস্থান থেকেই নিচে নেমে আসত, তাহলে তিনি এই MIT Trade-টিও বিবেচনা করতেন না—এমনকি সেখানে তিনটি Leg-out থাকলেও নয়। তিনি অন্তত আরও কোনো Support-এর অপেক্ষা করতেন। উদাহরণে শ্রীকৃষ্ণা নামের Stock-এর কিছুটা Support পাওয়ার প্রয়োজনীয়তার কথা বলেন; OCR-এ নামটি অস্পষ্ট হতে পারে।
+
+বক্তা ব্যাখ্যা করেন, Price সংশ্লিষ্ট Supply Zone-কে Break করে তার ওপরে Closing না দেওয়া পর্যন্ত তিনি Aggressive হবেন না। Closing হয়ে গেলে ভালো Demand Zone পাওয়া গেলে Aggressive Approach নেওয়া যেতে পারে; তার আগে নয়। কারণ একই এলাকায় Monthly Demand Zone থাকলেও Price সেখানে Closing দেয়নি। Daily Execution-ও ভালো ছিল না; সেটি দুর্বল ছিল। তাই সেটি Break হওয়ার সম্ভাবনাও ছিল।
+
+Closing না হওয়া পর্যন্ত Conservative থাকতে হবে। Closing হলে পরে Aggressive হওয়া বিবেচনা করা যায়। অন্যথায় Higher Time Frame Demand Zone-এর Support-এর জন্য অপেক্ষা করাই সমাধান।
+
+**42:58 — Intermediate Time Frame ও Execution Time Frame-এর Demand Zone এক জায়গায় মিলে গেলে**
+
+বক্তা আগের উদাহরণটিকে MIT Trade হিসেবে বর্ণনা করেন: Monthly Location, Weekly Uptrend এবং Weekly Execution-ও সেখানে ছিল। কখনো Intermediate Time Frame-এও Execution পাওয়া যায়, এবং সেটি Execution Time Frame-এর Demand Zone-এর সঙ্গে একই জায়গায় মিলে যায়।
+
+Intermediate Time Frame ও Execution Time Frame-এর Demand Zone একে অপরের সঙ্গে Coincide করলে সেটিকে অতিরিক্ত একটি ইতিবাচক Point হিসেবে বিবেচনা করা যায়। উদাহরণে Weekly ও Daily—দুই Time Frame-এর Zone একই জায়গায় সমর্থন দিচ্ছিল।
+
+**43:38 — নতুন Quarterly Supply Zone Mark করা**
+
+এরপর বক্তা Chart-এর পরবর্তী অংশে আরেকটি Quarterly Supply Zone দেখান এবং সেটি Mark করতে বলেন।
+
+**44:26 — নতুন Supply Zone Hit হলে MIT Trade-ও ঝুঁকিতে পড়ে**
+
+বক্তা আগের Chart-এর সঙ্গে তুলনা করে দেখান, আগের অংশে Price ওই Zone-টি যথাযথভাবে Hit করেনি; কিন্তু এবার Price Zone-টিতে স্পষ্টভাবে প্রবেশ করেছে। এখানে Daily Execution ও MIT Trade ভালো মনে হলেও Price যখন আরেকটি Higher Time Frame Supply Zone-এ প্রবেশ করে, তখন আগের ছোট Time Frame-এর Trade-গুলো আর নিরাপদ ধরে নেওয়া যায় না। পরবর্তী পৃষ্ঠায় তিনি এর প্রভাব ব্যাখ্যা করেন।
+
+## পৃষ্ঠা ১৮
+
+**45:07 — Quarterly Supply থেকে পতন হলে ছোট Time Frame Demand দুর্বল হতে পারে**
+
+বক্তা বলেন, Price আবার Quarterly Supply Zone থেকে নিচে নামছে। এমনকি Base Candle বাদ দিয়ে দুটি Leg-out Candle থাকলেও সেগুলোর Stop Loss Hit হওয়ার সম্ভাবনা থাকত। কারণ Price Higher Time Frame-এর Quarterly Supply থেকে নিচে আসছে। এই অবস্থায় ছোট Time Frame-এর Demand Zone-গুলো কার্যকর নাও হতে পারে।
+
+Price নিচে নেমে যে Range-এ এসেছে, সেটি আগে থেকেই একাধিকবার Test করা ছিল। Tested Area অনেক সময় আবারও কাজ করে, কিন্তু কতটা কাজ করবে বা কত দূর Movement দেবে, তা আগে থেকে নিশ্চিত নয়।
+
+বক্তা সম্ভাব্য একটি শক্তিশালী Uptrend-এর দৃশ্য ব্যাখ্যা করেন: Rally চলাকালে একের পর এক Monthly Demand Zone তৈরি হতে পারে; Price Supply Zone-এ ঢুকে সামান্য নিচে আসে, Monthly Demand থেকে আবার উপরে ওঠে, Supply Zone-এর গভীরে যায় এবং শেষ পর্যন্ত সেটি Break করে। পরে অন্য Supply Zone থেকে আবার নিচে এসে Monthly Demand-এ Support পেয়ে আবার Supply Break করতে পারে। এভাবে Demand Zone-গুলো Support দিচ্ছে এবং Supply Zone-গুলো প্রথমে প্রতিক্রিয়া দেখালেও পরে Break হচ্ছে—এটি সামগ্রিকভাবে Price-এর ঊর্ধ্বমুখী প্রবণতার প্রমাণ হতে পারে।
+
+**45:48 — একাধিক Demand Zone-এর Support ও Supply Break-এর ধারাবাহিকতা**
+
+বক্তা আগের উদাহরণ চালিয়ে বলেন, Price এক Supply Zone থেকে নেমে Monthly Demand Zone-এ Support পেয়ে আবার উপরে ওঠে এবং পরবর্তী Supply Zone-ও Break করে। এভাবে Price আরও উপরে যায়। কোনো Supply Zone-এর Distal Line-এ অবশিষ্ট Order Price-কে সাময়িকভাবে আটকে রাখতে পারে; পরে Price আবার উপরে যেতে পারে।
+
+এরপর Quarterly Chart-এ ফিরে বক্তা বলেন, সেখানে উল্লেখযোগ্য নতুন Supply Zone চোখে পড়ছে না; অধিকাংশ Zone ইতিমধ্যে Tested। তবে Monthly Chart-এ একটি শক্তিশালী Supply Zone দেখা যাচ্ছে। সেটি Mark করা প্রয়োজন।
+
+**46:29 — Monthly Supply Zone-এর কাছে Trade এড়িয়ে চলা**
+
+বক্তা Monthly Supply Zone Mark করে Daily Chart-এ ফিরে আসেন। যতক্ষণ এই Monthly Supply Zone Price-কে আটকে রেখেছে, ততক্ষণ কোনো Trade নেওয়া উচিত নয়। Zone-টি শক্তিশালী মনে হলে কোনো Candlestick Pattern তৈরি হলেও তাড়াহুড়ো করে Trade করা যাবে না।
+
+**47:10 — সাময়িক Closing-কে যথেষ্ট Confirmation ভাববেন না**
+
+বক্তা বলেন, Candlestick সাময়িকভাবে উপরে গেলেও যদি সেটি Red Base Candle হয়, তাহলে সেটিকে শক্তিশালী Bullish Closing ধরে নেওয়া যাবে না। Green Candle দিয়ে Zone-এর ওপরে Closing হলে পরিস্থিতি ভিন্ন হতে পারত। Price কিছুক্ষণ আরও থাকলে হয়তো উপরে Closing দিত, কিন্তু শেষ পর্যন্ত আবার নিচে ফিরে এসেছে। পরের উদাহরণে তিনি এই বিষয়টি আরও ব্যাখ্যা করবেন।
+
+## পৃষ্ঠা ১৯
+
+**47:10 — Monthly Supply-এর ওপরে Closing-এর পর নতুন Demand Zone বিবেচনা**
+
+বক্তা বলেন, এখন বলা যায় Price-এর Closing হয়েছে এবং সাম্প্রতিক Price Movement এই নির্দিষ্ট Area থেকেই শুরু হয়েছে। Base Candle-এর পরে Significant Gap রেখে আরেকটি Base Candle তৈরি হওয়ার যে ধারণা আগে শেখানো হয়েছিল, এখানে তেমন একটি Demand-এর মতো Area দেখা যাচ্ছে। এ ধরনের দুটি সম্ভাব্য Demand Area থাকলেও Price যদি কোনো Supply Zone থেকে নিচে নেমে আসত, তাহলে বক্তা কোনোটিকেই বিবেচনা করতেন না।
+
+তিনি স্পষ্ট করেন, উদাহরণের এই Zone-টিও তিনি নিজে Trade করেননি। তবে Price Monthly Supply Zone-এর ওপরে উঠেছে—এটি ওই Demand-এর মতো Area-এর একটি ইতিবাচক দিক। নিজের Entry মিস হয়ে গেলে সেটি মেনে নিতে হবে; শুধু Entry মিস হয়েছে বলে দুর্বল অবস্থায় Trade নেওয়া উচিত নয়।
+
+**48:32 — Sector Support-এর অতিরিক্ত ভূমিকা**
+
+বক্তা বলেন, Price যখন ওই Area-তে আসে, তখন Bank Nifty-ও Demand Zone-এ ছিল। Bank of Baroda, Bank Nifty-এর অন্তর্ভুক্ত Stock হওয়ায় এখানে অতিরিক্ত Sector Support পাওয়া যাচ্ছিল। এই পর্যায়ে Sector Support-এর ভূমিকা গুরুত্বপূর্ণ।
+
+তিনি বলেন, Bank Nifty-এর Weekly Trade-এ তখন বিশেষ সমস্যা দেখা যাচ্ছিল না; Price-এর Closing-ও ভালো ছিল। Price যে Area পর্যন্ত সহজে যেতে পারে বলে আগে ধারণা করা হয়েছিল, সেটিও এই Support-এর সঙ্গে সামঞ্জস্যপূর্ণ।
+
+**49:13 — MIT Trade-এর উদাহরণ ও Multi-Timeframe Analysis**
+
+বক্তা বলেন, এটি একটি MIT Trade-এর উদাহরণ: Monthly Location, Weekly-তে শক্তিশালী Uptrend এবং Daily Execution। তিনি মনে করিয়ে দেন, Multiple Time Frame Analysis শেখানোর সময় Nifty ও Bank Nifty-তে Demand Zone খোঁজার কথা বলা হয়েছিল। MIT, WIT ও DIT—বিভিন্ন ধরনের Trade Setup খুঁজতে এই Index-গুলোও দেখা যায়।
+
+**49:54 — 2:1 Risk–Reward পাওয়া গেলে অতিরিক্ত Target-এর জন্য লোভ না করা**
+
+বক্তা দেখান, Price এই Area থেকে উঠে যথাযথভাবে 2:1 Risk–Reward দিয়েছে। 3:1-এর জন্য অপেক্ষা করা উচিত কি না, সেটি ব্যক্তির সিদ্ধান্ত; তবে Level খুব শক্তিশালী না হলে 2:1 পাওয়া যথেষ্ট হতে পারে। বিশেষ করে একই দিনে 2:1 পাওয়া গেলে Profit Book করা যেতে পারে।
+
+Price পরে 3:1, 4:1 বা 5:1-ও দিতে পারে; কিন্তু সেটি নিশ্চিত নয়। Monthly Supply Zone যথাযথভাবে Hit করার পর Weekly Proximal Line-ও Hit করলে আরও Target-এর জন্য অপেক্ষা করার যুক্তি তৈরি হতে পারত। এখানে বক্তা সেই অতিরিক্ত Confirmation-এর অনুপস্থিতির কথা বোঝান।
+
+## পৃষ্ঠা ২০
+
+**50:35 — MIT Trade-এ Location, Trend, Closing ও Execution আলাদা করে মূল্যায়ন**
+
+বক্তা বলেন, Price কেবল Daily Execution-এর সহায়তায় উপরে উঠেছে; Monthly Support ছিল এবং এটি একটি যুক্তিসংগত MIT Trade ছিল। MIT Trade-এর ক্ষেত্রে Monthly Location, Weekly Uptrend এবং Daily Execution একসঙ্গে বিবেচনা করতে হয়। Daily-তে Price-এর Closing ভালো হলেও Execution খুব শক্তিশালী ছিল না।
+
+তবে অতিরিক্ত ইতিবাচক দিক ছিল Nifty-এর Support। Price নিচে আসার দিন সকালে যে Recovery হয়েছিল, সেটি Nifty-এর কারণে হয়েছিল বলে বক্তা ব্যাখ্যা করেন। Nifty আগে Monthly Demand Zone-এ এসেছিল। পরে আবার পতনের পর Bank Nifty-ও সংশ্লিষ্ট Demand Zone-এ আসে; এরপর Recovery হয়।
+
+বক্তার মতে, Nifty ও Bank Nifty—দুটিই Demand Zone-এ এলে Market-এ আরও ভালো Recovery হওয়ার সম্ভাবনা থাকে। তাই এই Trade-এ Bank of Baroda-র নিজস্ব Demand Zone-এর পাশাপাশি Nifty ও Bank Nifty-এর Support-ও ছিল। এই সমন্বয়ে 2:1 Trade পাওয়া সম্ভব ছিল বলে তিনি মনে করেন।
+
+**51:16 — Index Support-এর পারস্পরিক প্রভাব**
+
+বক্তা আগের উদাহরণ চালিয়ে বলেন, Nifty-এর Demand Zone-এ আসার কারণে সকালে Recovery হয়েছিল; পরে Bank Nifty-ও Demand Zone-এ এলে আরেক দফা Recovery আসে। দুই Index-ই Demand Zone-এ থাকলে Market-এর Recovery সম্ভাবনা বাড়তে পারে। এ কারণে Bank of Baroda-র Trade Setup-এ Index Support-কে অতিরিক্ত ইতিবাচক বিষয় হিসেবে বিবেচনা করা যায়।
+
+**51:57 — বক্তার নিজস্ব Trade Decision ও Conservative Approach**
+
+বক্তা সততার সঙ্গে জানান, এই Setup-এ তিনি নিজে Trade নেননি। তবে Price যদি পরের দিন নির্দিষ্ট Area-তে ফিরে আসত, তাহলে তিনি Entry নিতেন। তিনি নিজেকে এখানে কিছুটা বেশি Conservative বলে বর্ণনা করেন। Entry নিলেও দ্রুত Profit Book করে বেরিয়ে আসতেন—এমনটাই তাঁর বক্তব্য।
+
+তিনি আরও বলেন, Price যদি আরও নিচে এসে ভালো ভালো Area-তে পৌঁছায়, তাহলে সেখানে আবার বিনিয়োগের সুযোগ তৈরি হতে পারে; কারণ উপরের অনেক Area ইতিমধ্যে Tested। এই পৃষ্ঠার শেষ বাক্যটি DOCX-এ অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
