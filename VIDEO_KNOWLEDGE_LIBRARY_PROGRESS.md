@@ -550,7 +550,7 @@ Episode 6 checkpoint update:
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
-| 14 — Trading Against the Trend | Yes, 51 pages | 10/51 pages | In progress | Pending until translation complete | Next pages 11–15 |
+| 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; all three documents verified |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
