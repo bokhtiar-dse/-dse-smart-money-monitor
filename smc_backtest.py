@@ -26,7 +26,8 @@ def _prepare(data):
 
 def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
                      sweep_window=10, displacement_multiple=1.25,
-                     target_r=2.0, max_holding=30, fee_pct_per_side=0.40):
+                     target_r=2.0, max_holding=30, fee_pct_per_side=0.40,
+                     require_ob_retest=False, retest_max_bars=20):
     """Backtest bullish sweep + bullish BOS + displacement + bullish OB retest.
 
     A pivot is usable only after pivot_right future bars have completed.
@@ -92,11 +93,27 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
     fee = max(0.0,float(fee_pct_per_side))*2.0/100.0
     for s in signals:
         si, oi = s["signal_i"], s["ob_i"]
-        entry_i = si+1
+        ob_low = float(x.Low.iloc[oi])
+        ob_high = float(x.High.iloc[oi])
+        retest_i = None
+        if require_ob_retest:
+            search_end = min(n - 1, si + max(1, int(retest_max_bars)))
+            for k in range(si + 1, search_end + 1):
+                bar = x.iloc[k]
+                if float(bar.Close) < ob_low:
+                    break
+                touched = float(bar.Low) <= ob_high and float(bar.High) >= ob_low
+                if touched and float(bar.Close) >= ob_low:
+                    retest_i = k
+                    break
+            if retest_i is None or retest_i + 1 >= n:
+                continue
+            entry_i = retest_i + 1
+        else:
+            entry_i = si + 1
         if entry_i >= n or entry_i <= next_free:
             continue
         entry = float(x.Open.iloc[entry_i])
-        ob_low = float(x.Low.iloc[oi])
         stop = ob_low
         # Small buffer below OB; if OB low is not below entry, skip invalid setup.
         stop = stop * 0.998
@@ -136,6 +153,8 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
           "Exit Reason":reason,"Holding Candles":exit_i-entry_i+1,
           "Signal Date":x.Date.iloc[si],"OB Date":x.Date.iloc[oi],
           "Liquidity Sweep Date":x.Date.iloc[s["sweep_i"]],
+          "OB Retest Date":x.Date.iloc[retest_i] if retest_i is not None else pd.NaT,
+          "Entry Model":"OB Retest" if require_ob_retest else "Next-session",
           "Structure Event":"CHoCH" if s["choch"] else "BOS",
           "Equity After Trade":equity,"Drawdown %":dd})
         eq_rows.append({"Date":x.Date.iloc[exit_i],"Equity":equity,"Drawdown %":dd})
@@ -156,5 +175,12 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
           "sample_start":x.Date.iloc[0].date().isoformat(),
           "sample_end":x.Date.iloc[-1].date().isoformat(),
           "fee_pct_per_side":float(fee_pct_per_side),
-          "warning":"Rule-based causal SMC proxy; confirmed pivots wait for right bars. OHLC-only fills; no circuit-lock/queue modelling. Fixed 1% equity risk per trade; not investment advice."}
+          "entry_model":"OB retest + displacement" if require_ob_retest else "Next-session baseline + displacement",
+          "warning":"Rule-based causal SMC proxy; confirmed pivots wait for right bars. OB retest is a candle-overlap proxy, not intraday execution. OHLC-only fills; no circuit-lock/queue modelling. Fixed 1% equity risk per trade; not investment advice."}
     return {"trades":td,"equity":ed,"summary":summary}
+
+
+def run_smc_backtest_ob_retest(data, **kwargs):
+    """Experimental variant: wait for a bullish OB revisit before entry."""
+    kwargs.pop("require_ob_retest", None)
+    return run_smc_backtest(data, require_ob_retest=True, **kwargs)
