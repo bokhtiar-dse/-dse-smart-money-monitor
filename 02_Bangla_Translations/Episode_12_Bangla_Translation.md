@@ -974,3 +974,124 @@ Price-এ নতুন শক্তিশালী Upward Move এলে EMA 20 
 **1:48:30 — Crossover-এ সঙ্গে সঙ্গে Buy করা যাবে কি না**
 
 Conventional ধারণা হলো Golden Crossover হলে Buy করা যায়। কিন্তু বক্তা সতর্ক করছেন, Golden Crossover যেখানে ঘটেছে সেখানেই অন্ধভাবে Buy করা যাবে না। Moving Average একটি Lagging Indicator; এটি Price Movement-এর পরে প্রতিক্রিয়া দেখায়। এই পৃষ্ঠার শেষ বাক্যে বক্তা এই সতর্কতার ব্যাখ্যা চালিয়ে যাচ্ছেন; পরবর্তী অংশ এখানে সম্পূর্ণ নয়।
+
+
+---
+
+## পৃষ্ঠা ৪১
+
+**1:49:10 — Golden Crossover হওয়ার সময় Price অনেকটাই এগিয়ে যেতে পারে**
+
+Moving Average-এর Lagging Behaviour মনে রাখতে হবে। Golden Crossover ঘটার সময় Price ইতিমধ্যে অনেকটা উপরে উঠে যেতে পারে। সাম্প্রতিক শক্তিশালী Candle-এর প্রভাবেই EMA 20 দ্রুত উপরে উঠে EMA 50-কে Cross করে। তাই Crossover দেখা মাত্র Entry নিলে Price-এর অনেক উপরে গিয়ে কেনার ঝুঁকি থাকে।
+
+Conventional পদ্ধতিতে Golden Crossover-এ Long এবং Death Crossover-এ Short নেওয়ার কথা বলা হয়। Long Position ধরে রাখার জন্য অনেকে পরবর্তী Death Crossover পর্যন্ত অপেক্ষা করেন। একইভাবে Short Position ধরে রেখে Golden Crossover না হওয়া পর্যন্ত Exit না করার পদ্ধতিও প্রচলিত।
+
+**1:49:52 — Crossover-ভিত্তিক Exit-এ লাভ ফেরত যাওয়ার ঝুঁকি**
+
+কোনো Trader Death Crossover-এ Sell করলেন এবং Price বেশ কিছুটা নিচে নেমে লাভ দিল। কিন্তু তিনি যদি Golden Crossover না হওয়া পর্যন্ত Position ধরে রাখেন, তাহলে Price মাঝখানে Demand Zone থেকে ঘুরে উপরে উঠে যেতে পারে। পরবর্তী Golden Crossover তৈরি হওয়ার সময় আগের লাভ মুছে গিয়ে Loss-ও হতে পারে।
+
+একইভাবে Golden Crossover-এ Buy করে Death Crossover পর্যন্ত ধরে রাখলেও Price আগে থেকেই উপরে উঠে যাওয়ার কারণে Buy Price বেশি হতে পারে এবং পরবর্তী পতনে Loss হতে পারে।
+
+**1:50:33 — একমুখী Rally বা পতন ছাড়া পদ্ধতিটি দুর্বল**
+
+এই Crossover পদ্ধতিতে লাভ হওয়ার সম্ভাবনা বেশি থাকে যখন Price একদিকে দীর্ঘ Rally করে অথবা একদিকে ধারাবাহিকভাবে পড়ে। কিন্তু Price যদি মাঝপথে Demand/Supply Zone থেকে বারবার ঘুরে যায়, তাহলে Crossover-ভিত্তিক Entry ও Exit বারবার দেরিতে হবে।
+
+**1:51:14 — শুধু সফল উদাহরণ দেখিয়ে Indicator-এর প্রচার**
+
+বক্তা সতর্ক করছেন, কেউ যদি একটি বড় Downfall-এর উদাহরণ দেখিয়ে বলেন যে Death Crossover-এ Short করে Golden Crossover-এ Profit Book করেছেন, নতুন Trader-এর কাছে সেটি খুব কার্যকর মনে হতে পারে। কিন্তু শুধু একটি সফল উদাহরণ দিয়ে পুরো পদ্ধতির কার্যকারিতা প্রমাণ হয় না।
+
+---
+
+## পৃষ্ঠা ৪২
+
+**1:51:55 — Budget বা News-ভিত্তিক অনুমান করে Trade নয়**
+
+বক্তা Budget-সংক্রান্ত ভিডিওর উদাহরণ দিয়ে বলেন, কী ঘোষণা হবে বা Market কীভাবে প্রতিক্রিয়া দেখাবে তা আগে থেকে নিশ্চিতভাবে জানা যায় না। অনেকে Budget ভালো হবে ভেবে Market Up হবে আশা করেছিলেন, কিন্তু Market Down হলে পরে নানা কারণ খুঁজতে শুরু করেন।
+
+একজন Trader-এর কাজ হলো সহজলভ্য অনুমান বা শিরোনাম অনুসরণ করা নয়; বরং Price ও Chart-এর বাস্তব আচরণ বিশ্লেষণ করা।
+
+**1:52:36 — Trending Topic নয়, প্রকৃত Learning-এ গুরুত্ব**
+
+বক্তা বলেন, Budget-এর মতো Trending Topic নিয়ে ভিডিও করলে Search ও SEO-তে সুবিধা হতে পারে। কিন্তু সবাই যে বিষয় নিয়ে কথা বলছে, সেটি নিয়েই বারবার আলোচনা করার প্রয়োজন নেই। বরং যে বিষয় নিয়ে যথাযথ গবেষণা কম হচ্ছে, সেগুলো নিয়ে কাজ করা এবং দর্শকদের নতুন Learning দেওয়া বেশি মূল্যবান।
+
+**1:53:17 — কনটেন্টে নতুন ও কার্যকর তথ্য থাকা উচিত**
+
+Mutual Fund নিয়ে অনেক ভিডিও থাকলেও নতুন ভিডিওতে আলাদা ও কার্যকর তথ্য থাকা দরকার। বক্তা উদাহরণ দেন, Nifty Monthly Demand Zone-এ এলে Mutual Fund-এ বিনিয়োগের প্রসঙ্গ কীভাবে বিশ্লেষণ করা যায়—এ ধরনের নির্দিষ্ট Learning যোগ করা যেতে পারে।
+
+একইভাবে শুধু Budget নিয়ে মতামত দেওয়ার জন্য ভিডিও বানানো অর্থহীন হতে পারে, যদি তাতে প্রকৃত Learning বা নতুন বিশ্লেষণ না থাকে।
+
+**1:53:58 — Golden/Death Crossover-কে অন্ধভাবে অনুসরণ নয়**
+
+বক্তা আবার Golden Crossover ও Death Crossover-এর প্রসঙ্গে ফিরছেন। এই প্রচলিত পদ্ধতি নিয়ে অনেক ভিডিও থাকলেও Trader-দের এগুলো অন্ধভাবে অনুসরণ করা উচিত নয়। কারণ Crossover-এর সংকেতের চেয়ে Demand/Supply Zone-এর অবস্থান অনেক বেশি গুরুত্বপূর্ণ হতে পারে।
+
+---
+
+## পৃষ্ঠা ৪৩
+
+**1:54:40 — Death Crossover-এর পর Quality Demand Zone-এ Profit Book করা**
+
+কেউ Death Crossover দেখে Short নিলেও Price যদি সামনে কোনো ভালো Quality Demand Zone-এ পৌঁছে যায়, তাহলে Crossover-এর পরবর্তী Golden Crossover পর্যন্ত অপেক্ষা না করে Demand Zone-এ Profit Book করা যুক্তিযুক্ত হতে পারে।
+
+বক্তা একটি Quarterly Demand Zone-এর উদাহরণ দিচ্ছেন, যেখানে COVID সময়েও Price প্রতিক্রিয়া দেখিয়েছিল। অর্থাৎ Quarterly বা Monthly Demand/Supply Zone-এর শক্তি বোঝা থাকলে Crossover-ভিত্তিক প্রচলিত নিয়মের চেয়ে ভালো সিদ্ধান্ত নেওয়া সম্ভব।
+
+**1:55:24 — Golden Crossover-এ Long হলে সামনে Supply Zone আছে কি না দেখুন**
+
+Death Crossover-এ Short নেওয়া হলেও Quality Demand Zone-এ পৌঁছালে Position বন্ধ করা যায়। বিপরীতে Golden Crossover-এ Long নেওয়ার আগে আশপাশে শক্তিশালী Supply Zone আছে কি না নিশ্চিত হওয়া প্রয়োজন।
+
+Long Position নেওয়ার পর সামনে শক্তিশালী Supply Zone পাওয়া গেলে পরবর্তী Death Crossover-এর অপেক্ষা না করে সেই Zone-এ Profit Book করা যেতে পারে।
+
+**1:56:04 — প্রচলিত Crossover নিয়মে অতিরিক্ত শর্ত যোগ করলেও মূল সমস্যা থাকে**
+
+বক্তা বলেন, প্রচলিত Crossover-ভিত্তিক পদ্ধতিতে Demand/Supply Zone বিবেচনা করার মতো একটি অতিরিক্ত শর্ত যোগ করা যেতে পারে। তাতে কিছু লাভ ফেরত যাওয়ার ঝুঁকি কমতে পারে, কিন্তু পদ্ধতিটির মৌলিক সীমাবদ্ধতা দূর হয় না।
+
+এরপর আরেকটি উদাহরণে Golden Crossover তৈরি হওয়ার সময় Price কোথায় ছিল এবং কেন পরবর্তী সময়ে Price নিচে নেমেছে, তা দেখানো হচ্ছে।
+
+**1:56:45 — Golden Crossover থাকলেও শক্তিশালী Supply Zone বাধা হতে পারে**
+
+কেউ Golden Crossover দেখে Buy করলে Price এরপর নিচে নেমে যেতে পারে, কারণ সামনে শক্তিশালী Supply Zone রয়েছে। আবার কেউ Death Crossover দেখে Short নিলেও সামনে শক্তিশালী Demand Zone থাকলে Price সেখান থেকে ঘুরে উপরে উঠতে পারে।
+
+---
+
+## পৃষ্ঠা ৪৪
+
+**1:57:28 — Demand/Supply Zone-এর কারণে Crossover বারবার ব্যর্থ হতে পারে**
+
+Death Crossover দেখে Short নেওয়ার পর Price যদি শক্তিশালী Demand Zone থেকে উপরে ঘুরে যায়, তাহলে দ্রুত Golden Crossover তৈরি হতে পারে। আবার Golden Crossover-এর পর Price সামনে Supply Zone-এ বাধা পেলে দ্রুত Death Crossover তৈরি হতে পারে।
+
+এভাবে Market-এর Demand/Supply Zone-এর বিপরীতে Crossover-কে Entry ও Exit-এর একমাত্র নিয়ম করলে বারবার ভুল সংকেত পাওয়া সম্ভব। তাই এই পদ্ধতিকে Trading বা Trailing Stop-loss-এর নিয়ম হিসেবে ব্যবহার করা হবে না। বক্তা জানান, Trailing Stop-loss-এর জন্য আলাদা পদ্ধতি শেখানো হবে।
+
+**1:58:10 — Crossover-কে অতিরিক্ত Trade Score হিসেবে ব্যবহার**
+
+যদিও প্রচলিত Crossover পদ্ধতি সরাসরি অনুসরণ করা হবে না, তবু এর একটি উপযোগী দিক নেওয়া যায়। কোনো Demand Zone-এর মধ্যে Execution চলাকালে Golden Crossover তৈরি হলে Trade-কে একটি Extra Score দেওয়া যেতে পারে।
+
+একইভাবে কোনো Supply Zone-এর মধ্যে Execution চলাকালে Death Crossover তৈরি হলে সেটিও একটি Extra Score পেতে পারে। উদাহরণস্বরূপ, আগে কোনো Setup-এর Score ৭-এর মধ্যে ৭ হলে, উপযুক্ত Crossover-এর সমর্থন থাকলে সেটিকে ৮-এর মধ্যে ৮ হিসেবে গণ্য করা যেতে পারে।
+
+**1:58:50 — Demand-এ Golden এবং Supply-এ Death Crossover-এর সমর্থন**
+
+Rally-Base-Rally ধরনের Demand Setup-এর মধ্যে Golden Crossover থাকলে সেটি অতিরিক্ত শক্তির ইঙ্গিত হিসেবে বিবেচিত হতে পারে। একইভাবে Supply Zone-এর মধ্যে Death Crossover থাকলেও অতিরিক্ত Score দেওয়া যেতে পারে।
+
+তবে এটি নতুন Trade Setup নয়; আগে থেকে চিহ্নিত ভালো Setup-এর জন্য অতিরিক্ত একটি Scoring Factor মাত্র।
+
+**1:59:31 — Crossover খুঁজে তারপর Trade Setup বানাবেন না**
+
+বক্তা একটি সাধারণ ভুল সম্পর্কে সতর্ক করছেন। প্রথমে Golden বা Death Crossover খুঁজে তারপর Trade Setup খোঁজা যাবে না। Trade Setup আগের নিয়মেই নির্ধারিত হবে; Crossover থাকলে অতিরিক্ত Score পাওয়া যাবে, না থাকলেও কোনো সমস্যা নেই।
+
+---
+
+## পৃষ্ঠা ৪৫
+
+**2:00:12 — Extra Score ঐচ্ছিক; মূল Setup-এর বিকল্প নয়**
+
+কোনো Trade-এ Golden Crossover না থাকলে সেটিকে ৭-এর মধ্যে ৭ থেকে কমিয়ে ৭-এর মধ্যে ৮ বা অন্য কোনোভাবে Score পরিবর্তন করা যাবে না। মূল Setup-এর Score আগের নিয়মেই থাকবে। Crossover পাওয়া গেলে কেবল অতিরিক্ত একটি Score যোগ হবে।
+
+সবসময় Location, Execution এবং Closing-সহ আগে শেখানো ভালো Trade Setup-কে অগ্রাধিকার দিতে হবে। শুধু Crossover আছে বলে সাধারণ কোনো জায়গায় Trade নেওয়া যাবে না।
+
+**2:00:54 — Crossover-এর অবস্থান Demand/Supply Zone-এর কাছাকাছি হওয়া প্রয়োজন**
+
+Golden Crossover বা Death Crossover সংশ্লিষ্ট Zone-এর Proximal ও Distal সীমার আশপাশে থাকতে হবে। এটি Entry/Base/Leg-in/Leg-out কাঠামোর কাছাকাছি হওয়া উচিত। Crossover যদি Zone থেকে অনেক দূরে তৈরি হয়, তাহলে সেটিকে ঐ Setup-এর অতিরিক্ত Score হিসেবে বিবেচনা করা উচিত নয়।
+
+**2:01:35 — Leg-in ও Leg-out-এর কাছাকাছি অবস্থান**
+
+Crossover-এর অবস্থান Zone-এর Proximal ও Distal সীমার মধ্যে বা আশপাশে হওয়া ভালো। পাশাপাশি এটি Leg-in ও Leg-out-এর কাছাকাছি হওয়া প্রয়োজন। এক-দুইটি Leg-in বা Leg-out Candle-এর সামান্য আগে-পরে হলে কিছুটা ছাড় দেওয়া যেতে পারে।
+
+যদি Golden Crossover Setup-এর নির্ধারিত Range-এর সামান্য উপরে তৈরি হয়, তাহলে Trade Setup ভালো হলে Aggressive Entry বিবেচনা করা যেতে পারে। তবে Entry Miss হওয়ার ঝুঁকিও থাকতে পারে। এই পৃষ্ঠার শেষ বাক্যে বক্তা বলছেন, Entry না নিলেও সমস্যা নেই; পরবর্তী ব্যাখ্যা পরের পৃষ্ঠায় চলবে।
