@@ -487,15 +487,166 @@ Seller-রা যে এলাকায় এসে Buyer-দের অগ্র�
 
 এবার Continuation Pattern আলোচনা শুরু হচ্ছে। Demand Zone-এর Continuation Pattern হলো RBR—Rally, Base, Rally। অর্থাৎ Price উপরে ওঠে, Base তৈরি করে এবং এরপর আবার উপরে যায়। বক্তা এই Pattern-এর একটি অনুলিপি তৈরি করে পরবর্তী Marking ব্যাখ্যা শুরু করছেন।
 
+
+## পৃষ্ঠা ৩১
+
+**1:31:00 — Supply Zone-এর Continuation Pattern: DBD**
+
+এবার Supply Zone-এর Continuation Pattern আলোচনা করা হচ্ছে। Supply Zone-এর Continuation Pattern হলো DBD—Drop, Base, Drop। অর্থাৎ Price প্রথমে নিচে নামে, তারপর Base তৈরি করে এবং এরপর আবার নিচে নামে।
+
+বক্তা অনুরোধ করছেন, আপাতত ছবির নির্দিষ্ট অংশে মনোযোগ দিতে। Normal Marking-এর নিয়মে Supply Zone-এর Proximal Line (PL) ও Distal Line (DL) নির্ধারণ করা হয়। কিন্তু Structure-এ পরিবর্তন থাকলে DL-এর অবস্থান বদলাতে পারে।
+
+**1:31:40 — Supply Zone-এর Normal Marking**
+
+Supply Zone-এর Normal Marking-এ Base Candle-গুলোর Lowest Body এবং Highest Wick বিবেচনা করা হয়। Proximal Line ও Distal Line এই নিয়মে নির্ধারিত হবে। Exceptional পরিস্থিতি থাকলে Distal Line সংশোধন করতে হবে।
+
+**1:32:20 — সব Pattern-এ Proximal Line অপরিবর্তিত**
+
+বক্তা আবারও জোর দিয়ে বলছেন, Demand বা Supply Zone, Reversal বা Continuation Pattern—কোনো ক্ষেত্রেই Proximal Line-এর অবস্থান পরিবর্তন করা হবে না। পরিবর্তন হলে তা Distal Line-এ হবে।
+
+এখানে Leg-in Candle-এর অবস্থানের কারণে Distal Line আগের জায়গা থেকে সরে নতুন জায়গায় যাবে। উদাহরণে Base ও Leg-out একই আছে; পরিবর্তন হয়েছে Leg-in Candle-এ।
+
+**1:33:03 — DBD-তে Leg-in Candle-এর ভূমিকা**
+
+দুটি ছবির মধ্যে মূল পার্থক্য হলো Leg-in Candle-এর রং ও অবস্থান। একটি ক্ষেত্রে Leg-in Green, অন্য ক্ষেত্রে Red। এটি Pattern-এর ধরন অনুযায়ী হতে পারে। Base ও Leg-out একই রকম থাকলে Distal Line-এর পরিবর্তনটি Leg-in-এর Wick-এর কারণে হয়েছে কি না, সেটি পরীক্ষা করতে হবে।
+
+**1:33:44 — Buyer-Seller-এর লড়াই দিয়ে ব্যাখ্যা**
+
+Price উপরে উঠছিল, অর্থাৎ Buyer শক্তিশালী ছিল। Buyer ও Seller-এর মধ্যে লড়াইয়ের পর Green Candle তৈরি হয়েছে। কিন্তু Green Candle হওয়ার আগে Price কিছুটা নিচেও নেমেছিল। Candle-এর Lowest Wick সেই নিম্নমুখী গতির প্রমাণ।
+
+অর্থাৎ Price-এর Rally একটানা সরাসরি উপরে যায়নি। প্রথমে Seller কিছুটা নিয়ন্ত্রণ নিয়েছিল এবং Price-কে নিচে ঠেলে দিয়েছিল; এরপর Buying Pressure আবার ফিরে আসে। Demand Zone-এর আগের উদাহরণে যেমন Buyer-এর শক্তি বোঝানো হয়েছিল, এখানে একই ধরনের লড়াইয়ের মধ্যে Seller-এর চাপও চিহ্নিত করতে হবে।
+
+## পৃষ্ঠা ৩২
+
+**1:34:24 — Continuation Pattern-এ Exceptional Marking-এর সীমা**
+
+এখানে আগে Buying Pressure ছিল এবং পরে আবার Buying Pressure এসেছে। বক্তা বলছেন, Continuation Pattern-এ Exceptional Marking কেবল Leg-out Candle-এর ক্ষেত্রে হতে পারে; Leg-in Candle-এর কারণে নয়।
+
+কারণ Leg-in Candle নিজেই একটি Exciting Candle, যা আগের Price Movement বা Rally-কে নির্দেশ করে। এর Wick-কে নতুন করে Exceptional Distal Line হিসেবে বিবেচনা করা যাবে না। Leg-in-এর আগে যদি আলাদা Base থাকে, তাহলে সেটি আলাদা Zone হতে পারে। একটি Zone-এর Leg-out এবং অন্য Zone-এর Leg-in একই Candle হতে পারে; কিন্তু মাঝখানের আলাদা লড়াইয়ের Candle-কে আগের Rally-এর অংশ ধরে নেওয়া যাবে না।
+
+**1:35:07 — কেন Leg-in-এ Exceptional Marking নয়**
+
+উদাহরণে Price নিচে যাচ্ছিল, থেমেছিল, সামান্য আরও নিচে নেমে আবার উপরে উঠেছিল। এই পুরো অংশটি একটি আলাদা Rally বা Price Movement-এর অংশ। এর আগে যে Buyer-Seller-এর লড়াই শুরু হয়েছিল, তার Origin আগের নির্দিষ্ট জায়গায় দেখা যায়।
+
+কিন্তু অন্য উদাহরণে Leg-in Candle-এর আগে এমন কোনো লড়াইয়ের Origin নেই। সেখানে আলাদা Rally শেষ হওয়ার পর নতুন লড়াই শুরু হয়েছে এবং তার ফল হিসেবে Price আবার নেমে পরে উপরে উঠেছে। তাই Continuation Pattern-এ Leg-in-কে Exceptional হিসেবে বিবেচনা করা হবে না।
+
+Demand ও Supply—দুই ধরনের Continuation Pattern-এর ক্ষেত্রেই Exceptional Structure কেবল Leg-out-এর জন্য প্রযোজ্য। Proximal Line আগের মতোই অপরিবর্তিত থাকবে।
+
+**1:36:30 — Supply Zone-এর DBD Exceptional Marking**
+
+এবার Supply Zone-এর দিকে আসা হচ্ছে। Normal Marking-এ Proximal Line ও Distal Line নির্ধারিত হয়। যদি Leg-out Candle-এর Wick Base Candle-এর সীমা ছাড়িয়ে যায়, তাহলে একইভাবে Exceptional Marking করতে হবে।
+
+**1:37:11 — DBD-তে Distal Line-এর পরিবর্তন**
+
+Leg-in Green হোক বা Red—Continuation Pattern-এ Leg-in-এর কারণে Marking পরিবর্তন হবে না। Proximal Line আগের অবস্থানেই থাকবে; Distal Line প্রয়োজন অনুযায়ী Leg-out Candle-এর Wick অনুসারে পরিবর্তিত হবে।
+
+**1:37:53 — Seller-এর শক্তিশালী অবস্থান**
+
+Price নিচে যাচ্ছিল এবং Buyer-Seller-এর লড়াই হয়েছিল। লড়াইয়ের পর Price শেষ পর্যন্ত নিচে নেমেছে। কিন্তু নিচে যাওয়ার আগে Price সামান্য Gap-up-ও Open হতে পারে; Gap-up না হলেও যদি Price Base Candle-এর উপরে উঠে থাকে, সেটিও Buying Pressure-এর উপস্থিতি দেখায়।
+
+Buyer একবার নিয়ন্ত্রণ নেওয়ার পরও Price আবার নিচে নেমেছে। অর্থাৎ Price-কে নিচে ঠেলে দেওয়া Seller-রাই এই উদাহরণে সবচেয়ে শক্তিশালী Player। Buying Pressure বেশি হলে এমন Seller-এর ভূমিকা গুরুত্বপূর্ণ হতে পারে।
+
+**1:38:36 — চারটি Pattern-এর Marking পুনরালোচনা**
+
+বক্তা উদাহরণগুলোতে Normal ও Exceptional Marking পাশাপাশি দেখাচ্ছেন:
+- RBR — Demand Zone-এর Continuation Pattern।
+- DBD — Supply Zone-এর Continuation Pattern।
+- Continuation Pattern-এ Exceptional পরিবর্তন কেবল Leg-out-এর ক্ষেত্রে।
+- Proximal Line অপরিবর্তিত; পরিবর্তন Distal Line-এ।
+
+## পৃষ্ঠা ৩৩
+
+**1:39:21 — D-Mart-এর Homework যাচাই**
+
+এবার Chart-এ ফিরে Homework-এর Marking যাচাই করা হচ্ছে। প্রথমে D-Mart-এর Demand ও Supply Zone দেখা হচ্ছে।
+
+**1:40:02 — D-Mart-এর Marking-এ পরিবর্তন প্রয়োজন কি না**
+
+প্রথম উদাহরণে Base Candle-এর Lowest Wick-ই Leg-in ও Leg-out-এর Wick-এর তুলনায় সবচেয়ে নিচে। তাই Distal Line পরিবর্তন করার প্রয়োজন নেই। Proximal Line-এ তো কোনো পরিবর্তন হবে না। অর্থাৎ এখানে আগের Marking সঠিক।
+
+বক্তা আবারও মনে করিয়ে দিচ্ছেন, Demand বা Supply—দুই ক্ষেত্রেই মূল মনোযোগ থাকবে Distal Line-এর সম্ভাব্য পরিবর্তনের দিকে।
+
+**1:40:44 — D-Mart-এর অন্য Pattern**
+
+পরের Pattern-টিও পরীক্ষা করা হয়। সেখানেও Exceptional Marking করার মতো কোনো পরিবর্তন নেই। তাই আগে নির্ধারিত Entry ও Stoploss-এর অবস্থানও পরিবর্তন করতে হবে না। D-Mart-এর Homework-এ Marking সঠিক ছিল।
+
+**1:41:28 — Kotak Bank-এর Demand ও Supply Zone**
+
+এবার Kotak Bank-এর Chart দেখা হচ্ছে। Demand Zone-এর ক্ষেত্রে Leg-in, Base ও Leg-out—এই তিনটির মধ্যে যার Lowest Wick সবচেয়ে নিচে, Distal Line সেখানে বসবে। উদাহরণে Base Candle-এর Wick-ই সবচেয়ে নিচে, তাই DL পরিবর্তনের প্রয়োজন নেই।
+
+Supply Zone-এর উদাহরণেও বক্তা কোনো পরিবর্তন দেখছেন না। এরপর ওপরের আরেকটি Supply Zone পরীক্ষা করা হচ্ছে।
+
+**1:42:15 — Reversal ও Continuation আলাদা করে চেনা**
+
+উপরের Supply Zone-এ পরিবর্তন প্রয়োজন কি না, তা বোঝার আগে Pattern শনাক্ত করতে হবে। উদাহরণটি RBD—Rally, Base, Drop; এটি Reversal Pattern।
+
+বক্তা একটি সহজ নিয়ম দিচ্ছেন:
+- Continuation Pattern হলে শুধু Leg-out পরীক্ষা করতে হবে।
+- Reversal Pattern হলে Leg-in, Base ও Leg-out—তিনটিই পরীক্ষা করতে হবে।
+
+আগে Continuation Pattern-এর ক্ষেত্রে Base ও Leg-out-এর ওপর গুরুত্ব দেওয়া হয়েছিল। কিন্তু Reversal Pattern-এ তিনটি Candle-ই বিবেচনায় নিতে হবে।
+
+**1:42:55 — Kotak Bank-এর একটি Exceptional Marking**
+
+এখানে Leg-out Candle-এর Wick Base Candle-এর Wick-এর চেয়ে ওপরে। যেহেতু এটি Reversal Pattern, তাই তিনটি Candle-এর Wick তুলনা করতে হবে। সেই অনুযায়ী Distal Line ওপরে সরাতে হবে; Proximal Line আগের জায়গাতেই থাকবে।
+
+Homework-এ মোট একটি Marking পরিবর্তনের প্রয়োজন পাওয়া গেছে। এরপর আরও Chart Example দেখানো হবে, যাতে নিয়মটি পরিষ্কার হয়।
+
+## পৃষ্ঠা ৩৪
+
+**1:43:47 — একই Pattern হলেও Marking আলাদা হতে পারে**
+
+বক্তা দুটি দেখতে একই ধরনের RBD Pattern দেখিয়ে প্রশ্ন করছেন, Marking কি একই হবে? প্রথমটি সঠিক মনে হলেও দ্বিতীয়টির ক্ষেত্রেও একই নিয়ম প্রয়োগ করতে হবে—এমন নয়। Structure দেখতে একই হলেও Candle-এর Wick-এর অবস্থান পরীক্ষা করতে হবে।
+
+**1:44:34 — Reversal Pattern-এ তিনটি Candle পরীক্ষা**
+
+দুটি Chart-এই RBD Pattern রয়েছে এবং উভয়ের Strength-ও ভালো মনে হচ্ছে। কিন্তু একটি ক্ষেত্রে Base Candle-এর Wick-ই সবচেয়ে ওপরে; অন্য ক্ষেত্রে Leg-in Candle-এর Wick Base Candle-এর চেয়ে ওপরে।
+
+যেহেতু RBD একটি Reversal Pattern, তাই Leg-in, Base ও Leg-out—তিনটি Candle-এর Wick তুলনা করতে হবে। যে Candle-এর Upper Wick সবচেয়ে ওপরে, Supply Zone-এর Distal Line সেখানে বসবে। Proximal Line অপরিবর্তিত থাকবে।
+
+**1:45:16 — Selling Pressure-এর Origin**
+
+বক্তা বিষয়টি সহজভাবে ব্যাখ্যা করছেন। Price Rally করার পর একটি Candle যদি আগের উচ্চ অবস্থানে Close না করে কিছুটা নিচে Close করে, তাহলে বোঝা যায় Seller-রা আগেই প্রতিযোগিতায় যোগ দিয়েছিল। এরপর লড়াইয়ের ফল হিসেবে Drop এসেছে।
+
+অর্থাৎ Selling Pressure-এর Origin শুধু Base Candle-এ নয়; তার আগের Leg-in Candle-এও শুরু হতে পারে। তাই Reversal Pattern-এ Leg-in-কে বিবেচনা করা জরুরি।
+
+**1:45:57 — শক্তিশালী Seller-কে Marking-এ অন্তর্ভুক্ত করা**
+
+Price কোনো উচ্চ স্তর তৈরি করার পর নিচে নেমেছে। এই পতন নিজে নিজে হয়নি; Selling বা Profit-booking-এর চাপ এসেছে। সেই চাপের Origin যে Candle-এ শুরু হয়েছে, সেটিই শক্তিশালী Seller-এর অবস্থান বোঝাতে পারে। তাই সেটিকে Distal Line নির্ধারণে বিবেচনা করতে হবে।
+
+বক্তা আবারও বলেন, Normal Marking থাকলে Normal-ই থাকবে; সেখানে কোনো Exceptional পরিবর্তন থাকলে সেটি Mark করতে হবে। Exceptional Marking মানেই সবসময় বেশি শক্তিশালী Zone—এমন নয়। Zone-এর সামগ্রিক Strength নির্ভর করবে Leg-out কতটা শক্তিশালী, Base কতটা কার্যকর এবং Price কতটা জোরে সরে গেছে—এসব বিষয়ের ওপর; শুধু Normal বা Exceptional নামের ওপর নয়।
+
+**1:46:39 — Chart-এ আরও Zone থাকতে পারে**
+
+Chart-এ একটি Zone দেখানো হলেও তার আগের Price Area-তে আরও Zone থাকতে পারে। বক্তা উদাহরণ সহজ করার জন্য সরাসরি একটি Zone Mark করেছেন; শিক্ষার্থীরা চাইলে আরও বাম দিকে গিয়ে অতিরিক্ত Zone খুঁজে দেখতে পারে।
+
+**1:47:19 — Alkem Laboratories-এর DBR উদাহরণ**
+
+এবার Alkem Laboratories-এর একটি DBR Pattern দেখানো হচ্ছে। আগের নিয়মে Mark করলে এখন দেখা যাচ্ছে, Leg-in এবং Leg-out—দুই Candle-এর Wick-ই Base Candle-এর নিচে নেমেছে। তাই দুটিই Exceptional অবস্থান তৈরি করছে।
+
+তিনটি Candle-এর মধ্যে যার Lowest Wick সবচেয়ে নিচে, Distal Line সেখানে বসবে। বক্তা Entry ও Stoploss-এর অবস্থান উদাহরণ হিসেবে দেখাচ্ছেন, যাতে Distal Line পরিবর্তনের ফলে Stoploss-ও কীভাবে পরিবর্তিত হয় তা বোঝা যায়।
+
+## পৃষ্ঠা ৩৫
+
+**1:48:01 — Stoploss কেন আরও নিচে সরাতে হতে পারে**
+
+আগের Marking অনুযায়ী Stoploss যেখানে ছিল, Exceptional Marking অনুযায়ী Distal Line আরও নিচে চলে যেতে পারে। ফলে Stoploss-ও নতুন Distal Line-এর নিচে রাখতে হবে।
+
+যদি আগের Distal Line ব্যবহার করা হতো, তাহলে Price Zone-এ Entry দেওয়ার পর Stoploss Hit হয়ে যেতে পারত। Stoploss-এর জন্য কিছুটা জায়গা রাখার পরও সেটি Hit হওয়ার কারণ হতে পারে—সবচেয়ে শক্তিশালী শেষ Buyer-কে Marking-এ অন্তর্ভুক্ত না করা। Price-কে শেষ পর্যন্ত উপরে নিয়ে যাওয়ার ক্ষেত্রে ওই Buyer-রাই গুরুত্বপূর্ণ ছিল।
+
+**1:48:42 — Kanara Bank-এর উদাহরণে যাওয়া**
+
+বক্তা আরও এক-দুটি উদাহরণ দেখানোর কথা বলেন এবং Kanara Bank-এর Chart-এ যান। পরবর্তী অংশে এই Chart-এর উদাহরণ আলোচনা করা হবে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 4 — Best Way to Mark Entry, Stoploss and Target
-- অনূদিত পৃষ্ঠা: ১–৩০ / ৪৭
-- এই Checkpoint: পৃষ্ঠা ২৬–৩০
-- Translation commit: `6c3497e103c39188143d3e82f62638e43bca89a3` — commit ও read-back verified
+- অনূদিত পৃষ্ঠা: ১–৩৫ / ৪৭
+- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
+- Translation commit: যাচাই অপেক্ষমাণ
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
