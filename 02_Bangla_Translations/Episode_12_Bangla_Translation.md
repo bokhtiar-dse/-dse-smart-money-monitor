@@ -1210,3 +1210,84 @@ Moving Average অতিরিক্ত Score হিসেবে কোনো Le
 **2:18:04 — মূল নিয়মে ফিরে আসুন; Crossover শুধু নির্দিষ্ট শর্তে সহায়ক**
 
 বক্তা পুনরায় বলছেন, Death Crossover-এ Sell বা Golden Crossover-এ Buy করার প্রচলিত নিয়ম অনুসরণ করা যাবে না। আগে ব্যাখ্যা করা সীমিত নিয়মটিই অনুসরণ করতে হবে। Crossover থেকে সুবিধা পাওয়া যেতে পারে কেবল নির্দিষ্ট পরিস্থিতিতে—যেমন Rally চলমান থাকলে এবং কেউ Golden Crossover-কে অতিরিক্ত তথ্য হিসেবে বিবেচনা করলে। বক্তা এরপর উদাহরণে Buy ও পরবর্তী Square-off-এর প্রসঙ্গ তুলছেন; পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণ, তাই পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ৫১
+
+পৃষ্ঠা ৫০-এর উদাহরণ অব্যাহত: কেউ যদি আগের পয়েন্টে Entry নিয়ে থাকেন, তাহলে Price-এর পরবর্তী ছোট মুভ থেকে কিছু Profit পেতে পারেন; তবে সেটি বড় কোনো Move নয়।
+
+**2:18:45 — Crossover দিয়ে Exit নয়; Trailing ব্যবহার করুন**
+
+এ ধরনের ছোটখাটো Crossover দেখে বারবার সিদ্ধান্ত নেওয়া উচিত নয়। আমাদের Price-এর Up Move বা Down Move চলতে থাকলে Trailing করার সুযোগ আছে। Trailing-এর মাধ্যমে লাভ ধরে রেখে বড় Move-এর সুবিধা নেওয়া যায়। বক্তা বলছেন, পরবর্তী সময়ে যে Trailing পদ্ধতি শেখানো হবে, সেটি এই Crossover-ভিত্তিক Exit-এর চেয়ে সহজ ও কার্যকর হবে।
+
+**2:19:09 — প্রশ্নোত্তর পর্ব শুরু**
+
+বক্তা আজকের Class-সংক্রান্ত প্রশ্ন করতে বলেন। একজন অংশগ্রহণকারী জানান, তিনি দুই বছর ধরে Trading করছেন এবং অনেক Course করেছেন, কিন্তু Moving Average বিষয়ে এত বিস্তারিত জানতেন না। তিনি ব্যাখ্যার প্রশংসা করেন। বক্তা ধন্যবাদ জানিয়ে পরবর্তী প্রশ্নে যান।
+
+**2:19:54 — Weekly Supply Zone-এর প্রভাব ও Trade থেকে আগেভাগে বের হওয়া**
+
+একটি প্রশ্নের উত্তরে বক্তা বলেন, Nifty Private Bank-সহ বিভিন্ন Index/সেক্টরের Price অনেক Weekly Supply Zone-এ প্রবেশ করেছিল; সেসব Supply-এর কারণে Price নিচে এসেছে—এমন ব্যাখ্যা করা যায়। এরপর প্রশ্ন করা হয়, Entry নেওয়ার পর Price Target-এর কাছাকাছি গিয়ে আবার ফিরে এসে Break-even-এর কাছে এলে Stop-loss-এর অপেক্ষা করবেন, নাকি Break-even-এ Exit করবেন।
+
+বক্তার উত্তর: একবার Entry, Stop-loss ও Target নির্ধারণ হয়ে গেলে Trade-কে তার নির্ধারিত ফলাফলের জন্য অপেক্ষা করতে দিতে হবে। Price Target-এর কাছ থেকে ফিরে এসেছে বা Break-even-এ এসেছে—শুধু এই কারণে আগেভাগে No-profit/No-loss Exit করা ঠিক নয়। একটি Candle-এই Price আবার Target দিতে পারে, আবার Stop-loss-ও Hit করতে পারে। ভেবে-চিন্তে Trade নিলে তার ফলাফলের জন্য অপেক্ষা করতে হবে।
+
+**2:20:35 — Intermediate ও Execution Timeframe-এর Trend দ্বন্দ্ব**
+
+প্রশ্ন: Intermediate Timeframe-এ Trend Down, কিন্তু Execution Timeframe-এ Trend Up হলে কী করবেন?
+
+উত্তর: Intermediate Timeframe-এর Trend-কে গুরুত্ব দিতে হবে। Execution Timeframe-এ Trend Up থাকলেও সেটি Intermediate Timeframe-এর Trend-কে অগ্রাহ্য করবে না; এখানে Intermediate Timeframe-এর Trend-ই প্রাসঙ্গিক ও Valid হবে।
+
+এরপর আরেকজন জানতে চান, Intermediate Timeframe-এর Trend Up থেকে Down হলে আগের Uptrend-এর Execution Demand Zone Invalid করা যায় কি না। প্রশ্নটি স্পষ্ট না হওয়ায় বক্তা আরও পরিষ্কার করে জানতে চান।
+
+**2:21:17 — Trend পরিবর্তন ও আগের Execution Demand Zone নিয়ে অসম্পূর্ণ প্রশ্ন**
+
+অংশগ্রহণকারীর প্রশ্ন পুনরায় পড়েও বক্তা বুঝতে পারছেন না, আগের Trend-এর কোন Execution Demand Zone-এর কথা বলা হচ্ছে। প্রশ্নটি অসম্পূর্ণ/অস্পষ্ট থাকায় এখানে কোনো সিদ্ধান্ত দেওয়া হয়নি।
+
+---
+
+## পৃষ্ঠা ৫২
+
+পৃষ্ঠা ৫১-এর প্রশ্নোত্তর অব্যাহত: Intermediate Timeframe-এর Trend পরিবর্তন হলে আগের Trend-এর Execution Demand Zone-এর বৈধতা নিয়ে প্রশ্নটি পরিষ্কার না হওয়ায় উত্তর স্থগিত থাকে।
+
+অন্য প্রশ্নের উত্তরে বক্তা বলেন, Crossover Sector-ভিত্তিক হোক বা অন্য কোনো চার্টে হোক, আমরা যে Theory শিখছি তা Stock বা Index—বিভিন্ন চার্টেই প্রয়োগযোগ্য। Golden Crossover বা Death Crossover-এর জন্য আলাদা Pending Order রাখার কোনো নিয়ম শেখানো হচ্ছে না।
+
+**2:22:02 — Trailing কী**
+
+Trailing-এর অর্থ হলো কোনো Trade-এর সম্ভাব্য সর্বোচ্চ Profit কতদূর যেতে পারে, তা আগে থেকে নিশ্চিতভাবে জানা যায় না। ধরুন, কোনো Trade Setup খুব ভালো এবং সামনে Supply Zone নেই; সম্ভাব্য Reward 2:1, 3:1 বা 4:1 হতে পারে। তখন Trade-এর সম্ভাব্য বড় Move থেকে যতটা সম্ভব Profit নেওয়ার জন্য কিছু Technique ব্যবহার করা হয়। Stop-loss Hit না করিয়ে Target/Profit-এর সীমা ধাপে ধাপে অনুসরণ করে সম্ভাব্য সর্বোচ্চ লাভ নেওয়ার পদ্ধতিই Trailing।
+
+**2:22:44 — Moving Average ও Advanced Trend Analysis-এর পার্থক্য**
+
+একজন প্রশ্ন করেন, Simple Moving Average 20 যদি দ্রুত ফল দিতে পারে, তাহলে Advanced Trend Analysis-এর প্রয়োজন কী? বক্তা বলেন, Advanced Trend Analysis এবং Moving Average সম্পূর্ণ আলাদা বিষয়। Moving Average নিজেও Price-এর তুলনায় Lag করে; তাহলে SMA 5 বা SMA 10 নিয়েও একই প্রশ্ন করা যায়। Moving Average-এর নিজস্ব ব্যবহার ও সম্ভাবনা আছে, যা আলাদাভাবে বুঝতে হবে।
+
+**2:23:25 — SMA ও EMA-এর গণনার পার্থক্য**
+
+Simple Moving Average-এ, যেমন 50 দিনের SMA-তে, সর্বশেষ 50 দিনের Closing Price যোগ করে 50 দিয়ে ভাগ করা হয়; প্রতিটি দিনের Closing Price সমান Weight পায়। Exponential Moving Average-এ সাম্প্রতিক Closing Price-কে বেশি Weight দেওয়া হয়। এ কারণে EMA সাম্প্রতিক Price Movement-এর সঙ্গে তুলনামূলক দ্রুত প্রতিক্রিয়া দেখায়।
+
+একই আলোচনায় বক্তা জানান, ভবিষ্যতে Conventional Pattern নিয়েও আলোচনা হবে। Price Alert কতগুলো Stock-এ রাখা যায়—এ প্রশ্নে তিনি বলেন, তিনি নিজে অনেক Alert ব্যবহার করেন এবং TradeTiger-এ নির্দিষ্ট কোনো সীমার কারণে সমস্যায় পড়েননি; তবে Mobile Application-এ প্রায় ৫০টির মতো সীমা থাকতে পারে বলে উল্লেখ করেন। এটি তাঁর অভিজ্ঞতার বর্ণনা, নিশ্চিত Platform Limit হিসেবে নয়।
+
+**2:24:06 — Chart-এর Rectangle Box-এর Default Colour পরিবর্তন**
+
+বক্তা Chart-এর Box/Rectangle-এর Setting পরিবর্তন দেখান। Rectangle Box-এর Default Colour Green করে রাখা যায়, যাতে প্রথমে সব Stock-এ Demand Zone Mark করার সময় বারবার Colour বদলাতে না হয়। Supply-ও একসঙ্গে Mark করতে চাইলে অন্য কোনো Default Colour বেছে নেওয়া যায়। Background/Foreground Colour Black করা যেতে পারে, যাতে Mark করা Box-এর চারপাশে কালো Border দেখা যায়। Opacity কম রাখতে হবে; না হলে Box অতিরিক্ত গাঢ় হয়ে Candle আড়াল করতে পারে।
+
+---
+
+## পৃষ্ঠা ৫৩
+
+পৃষ্ঠা ৫২-এর Rectangle Box Setting আলোচনা অব্যাহত: Box-এর Opacity কম রাখতে হবে, যাতে Candle পুরোপুরি ঢেকে না যায়। বক্তা অংশগ্রহণকারীদের ধন্যবাদ জানান। এরপর Confirmation Entry Class কবে হবে, সে বিষয়ে সংক্ষিপ্ত উত্তর দেন এবং পরবর্তী প্রশ্ন নেন।
+
+**2:24:48 — TradingView ব্যবহারের কারণ**
+
+একজন জানতে চান, বক্তা TradingView কেন ব্যবহার করেন। বক্তা ব্যাখ্যা করেন, TradeTiger-এ Chart-এর Marking স্থানীয় Computer/System-এ সংরক্ষিত থাকে। তিনি অফিসের Computer-এ Marking করলে বাড়িতে গিয়ে অন্য Computer-এ সেই Marking স্বয়ংক্রিয়ভাবে পাবেন না; পেতে হলে TradeTiger-এর সংশ্লিষ্ট Folder কপি করে অন্য Desktop-এ নিতে হবে।
+
+**2:25:28 — TradingView-এর Cloud Sync সুবিধা**
+
+TradingView Web-based হওয়ায় Chart-এর Marking একাধিক Device/System-এর মধ্যে Sync থাকে। Laptop, বাড়ির Desktop বা অন্য Computer-এ একই Account খুললে আগের Marking ও Level পাওয়া যায়। তাই বক্তা TradingView ব্যবহার করেন—মূল কারণ হলো একাধিক Device থেকে একই Chart Marking ব্যবহার করতে পারা; এটি যে অন্য Platform-এর চেয়ে সব দিক দিয়ে ভালো, এমন দাবি নয়।
+
+**2:26:09 — Mobile App-এও Chart Marking পাওয়া যায়; Episode-এর সারাংশ**
+
+TradingView Mobile App-এও বক্তার Chart Marking ও সব Level পাওয়া যায়। এ কারণেই তিনি এটি ব্যবহার করেন। এরপর তিনি আর কোনো প্রশ্ন আছে কি না জানতে চান এবং সবাইকে ধন্যবাদ জানিয়ে Session শেষ করেন।
+
+এই Episode-এ Moving Average Chart-এ কীভাবে কাজ করে এবং কোন Moving Average আমাদের Trading-এ কাজে লাগে, তা ব্যবহারিকভাবে আলোচনা করা হয়েছে। Moving Average খুব বড় কোনো Topic নয়; Trading Journey-তে এর ভূমিকা কতটুকু, সেটিই এই Episode-এ বোঝানো হয়েছে।
+
+**2:26:50 — পরবর্তী Episode-এর বিষয়: EMA 20**
+
+পরবর্তী Episode-এ Exponential Moving Average 20 বা EMA 20 নিয়ে আলোচনা হবে, যা বক্তার Trading পদ্ধতিতে সবচেয়ে বেশি ব্যবহৃত Moving Average-গুলোর একটি। এ কথা বলে Episode 12 শেষ করা হয়েছে।
