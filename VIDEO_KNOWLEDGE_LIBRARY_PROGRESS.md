@@ -1449,4 +1449,4 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Technical Points Research created: `03_Technical_Points_Research/Episode_16_Technical_Points_Research.md`; commit `39c3972981ebd104af286121efababd49274b2b5`; fetched back and verified.
 - Trading Strategy Research created: `04_Trading_Strategy_Research/Episode_16_Trading_Strategy_Research.md`; commit `785b126cd4e50a935e210af263a3681ca4e7491e`; fetched back and verified.
 - Research preserves the approved 13-point maximum. Sector Support remains 1 point; no new score or automatic trading rule is approved.
-- Master Index and README links are being updated in this completion checkpoint.
+- Master Index and README links were updated, fetched back and verified.
