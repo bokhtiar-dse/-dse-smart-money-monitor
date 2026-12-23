@@ -24,7 +24,7 @@ Last verified: 2026-12-23
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
-| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 30/62 pages | Pending | Pending | Resume pages 31–35 |
+| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 35/62 pages | Pending | Pending | Resume pages 31–35 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -164,7 +164,7 @@ Episode 6 checkpoint update:
 - Pages 26–30 translation commit: `6c02b6a539b70f48bdd7a3983e538a87b69039fd`.
 - Translation read-back verified; page headings 1–30 are present in order.
 - Page-order normalization commit: `bb455cc8c83add3855ec7e546a44eb1b41ee9665`.
-- Next translation batch: pages 31–35.
+- Next translation batch: pages 36–40.
 
 - Pages 31–35 translation commit: `1371f667e7693bb19ed83e5e6171e117d126502f`.
 - Translation read-back verified; page headings 1–35 are present in order.
@@ -297,4 +297,15 @@ Episode 6 checkpoint update:
 - Page 30 ends mid-sentence in the source; the translation preserves the incomplete ending and does not invent the continuation.
 - Episode 9 translation progress: 30/62 pages.
 - Next translation batch: pages 31–35.
+- Technical Points Research and Trading Strategy Research remain pending until all 62 translation pages are complete.
+
+
+## Episode 9 checkpoint update — 2026-12-23
+- Pages 31–35 translated from the original Hindi DOCX and appended to the existing translation; pages 1–30 preserved.
+- Translation commit: `944e9340e9c7166bfa742cfaff068fb95ba05f58`.
+- Translation file fetched back from GitHub; page headings 1–35 confirmed present in order; updated blob SHA: `5a399e19c323313afd68f58a91fa6ead417815c8`.
+- Source pages 31–35 read from the original 62-page Library DOCX. Raw Hindi DOCX remains unchanged.
+- Page 35 ends mid-discussion at the reference to Nifty 5-minute and 10-minute Demand Zones; no continuation was invented.
+- Episode 9 translation progress: 35/62 pages.
+- Next translation batch: pages 36–40.
 - Technical Points Research and Trading Strategy Research remain pending until all 62 translation pages are complete.
