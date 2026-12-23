@@ -18,10 +18,12 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 10 | Risk Management in Stock Market | 59 | Complete | Complete | Complete |
 | 11 | When to be Aggressive and When to be Conservative | 61 | Complete | Complete | Complete |
 | 12 | Moving Average and their Correlation | 53 | Complete | Complete | Complete |
-| 13 | Advanced Trend Analysis | 64 | In progress (5/64) | Pending | Pending |
-| 11 | When to be Aggressive and When to be Conservative | 61 | Complete | Complete | Complete |
+| 13 | Advanced Trend Analysis | 64 | Complete | Complete | Complete |
+| 14 | Trading Against the Trend | 51 | Complete | Complete | Complete |
+| 15 | Revision Class | 56 | Complete | Complete | Complete |
+| 16 | Sectoral Analysis | 70 | Complete | Complete | Complete |
 
-*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 11 and 12 have been completed and verified; Episode 13 is the next available incomplete source.*
+*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episodes 18 and 19 remain to be processed.*
 
 ## Episode 10 artifact links
 
@@ -70,3 +72,21 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 - Moving Average crossovers are optional confluence only; no standalone Buy/Sell/Exit or trailing rule is approved.
 - The agreed Technical Points score remains at 13 maximum; no new points or thresholds are approved.
 - Candidate concepts require DSE backtesting before implementation.
+
+
+## Episode 16 artifact links
+
+- [Complete Bangla Translation](02_Bangla_Translations/Episode_16_Bangla_Translation.md)
+- [Technical Points Research](03_Technical_Points_Research/Episode_16_Technical_Points_Research.md)
+- [Trading Strategy Research](04_Trading_Strategy_Research/Episode_16_Trading_Strategy_Research.md)
+- [Progress Tracker](VIDEO_KNOWLEDGE_LIBRARY_PROGRESS.md)
+
+## Episode 16 research boundaries
+
+- Translation coverage: 70/70 source pages; page headings 1–70 verified sequentially and source timestamps checked.
+- Raw Hindi DOCX remains unchanged.
+- Sector Support remains one point within the approved 13-point Technical Points Engine. The speaker's course-specific 2-mark reference does not alter project scoring.
+- Sector/index confluence is supplementary to the stock's own Top-down Analysis; it cannot override an adverse stock structure.
+- The sector support timeframe does not need to match the stock execution timeframe, but the sector/index must actually be in a relevant Demand Zone at the setup time.
+- No extra score for weightage, Heat Map, relative strength, Sector Rotation, or multi-index confluence.
+- Speaker examples and performance claims are not verified returns or guarantees. Candidate features require DSE-specific data validation and backtesting.
