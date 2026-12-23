@@ -826,3 +826,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Raw Hindi DOCX remains unchanged.
 - Episode 12 translation progress: 50/53 pages. Next batch: pages 51–53.
 - Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
+
+
+## Episode 12 translation completion — pages 51–53 — 2026-12-23
+- Original Hindi DOCX pages 51–53 read directly from Library file `file_00000000ccb8921193cd6d32fd2cfbdf`; raw source remains unchanged.
+- Final Bangla translation pages 51–53 appended; pages 1–50 preserved.
+- Translation commit: `2054e96f1424c350005ab3b8bb574fd2051a7edf`; fetched back and verified; current translation blob SHA: `ad98573dd7ea907351c906d74af72a689663afb3`.
+- Read-back audit: 53 sequential page headings (1–53); source timestamps checked across Q&A and closing sections.
+- Episode 12 complete translation covers Moving Average/Crossover, Demand-Supply alignment, trend-market limitations, trailing, Q&A, SMA/EMA differences, chart box settings, and TradingView synchronization.
+- Raw Hindi DOCX remains unchanged. Ambiguous Q&A and incomplete source questions are identified rather than guessed.
+- Episode 12 translation progress: 53/53 pages — Complete. Next work: audit the complete translation, then create Technical Points Research and Trading Strategy Research separately.
