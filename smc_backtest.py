@@ -311,6 +311,7 @@ def audit_ohlcv_integrity(data):
                 conflicting += 1
     prices = x[["Open", "High", "Low", "Close"]]
     valid_ohlc = (prices.notna().all(axis=1) & (prices > 0).all(axis=1) &
+                  x["Volume"].notna() & (x["Volume"] >= 0) &
                   (x["High"] >= prices[["Open", "Low", "Close"]].max(axis=1)) &
                   (x["Low"] <= prices[["Open", "High", "Close"]].min(axis=1)))
     return {"Rows": int(len(x)), "Invalid Date": int((~valid_date).sum()),
