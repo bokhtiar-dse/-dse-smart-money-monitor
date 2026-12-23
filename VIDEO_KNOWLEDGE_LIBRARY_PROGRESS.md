@@ -540,7 +540,7 @@ Episode 6 checkpoint update:
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
-| 12 — Moving Average and their Correlation | Yes, 53 pages | 10/53 pages | Pending | Pending | Resume pages 11–15 |
+| 12 — Moving Average and their Correlation | Yes, 53 pages | 15/53 pages | Pending | Pending | Resume pages 16–20 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -733,3 +733,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Monthly Supply context overriding attractive Daily Demand; Monthly/Quarterly zone marking; Location/Execution closing and confluence; DIT/AIT conservatism; sector support; WIT/MIT practice and 100-trade learning; HINDPETRO Daily/Weekly/Monthly examples; Intermediate/Weekly execution when Daily execution is weak.
 - Page 10 ends mid-sentence in source; no continuation inferred.
 - Episode 12 translation progress: 10/53 pages. Next batch: pages 11–15.
+
+
+## Episode 12 translation checkpoint — pages 11–15 — 2026-12-23
+- Original Hindi DOCX pages 11–15 read directly from Library file `file_00000000ccb8921193cd6d32fd2cfbdf`; raw source remains unchanged.
+- Bangla translation pages 11–15 appended to `02_Bangla_Translations/Episode_12_Bangla_Translation.md`; previous pages 1–10 retained.
+- Translation commit: `beb06e0f8d94a3f97421c77f2ab7bfb770b4987b`; read-back blob SHA: `1f20b8ac0dabae469ea9d8440b47f718b29297ad`.
+- Read-back audit: 15 page headings found; sequential pages 1–15: verified; page 11–15 timestamp set: verified.
+- Topics: Weekly Trend and MIT Short probability; distinguishing a good setup from the best setup; Monthly Demand/Supply context; Entry validity by Time Frame; Trend-following rules and exceptions near Curve extremes; strong Monthly Supply overriding lower-timeframe Long setups; marking all Monthly Demand/Supply zones; Weekly Supply Origin and Demand-zone breaks.
+- Page 15 ends at 39:17 as the speaker begins the next chart example; continuation not invented.
+- Episode 12 translation progress: 15/53 pages. Next batch: pages 16–20.
+- Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
