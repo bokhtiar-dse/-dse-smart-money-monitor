@@ -1590,3 +1590,168 @@ Quarterly Chart-এ তিনি নিচের দিকে একটি Deman
 বক্তা বলেন, তাঁর আলোচনার মূল শিক্ষা হলো—একটি ভালো Demand Zone-এর পেছনে একাধিক Leg-out এবং শক্তিশালী Leg-out Movement থাকা গুরুত্বপূর্ণ। তিনি বোঝাতে চান, শুধু যেকোনো Base বা সাময়িক Price Bounce-কে ভালো Demand Zone হিসেবে বিবেচনা করা উচিত নয়।
 
 মূল DOCX পৃষ্ঠা ৬০-এর দৃশ্যমান অংশের শেষ বাক্যটি অসম্পূর্ণ; বক্তা Multiple ও Strong Leg-out-এর বিষয়টি আরও ব্যাখ্যা করতে যাচ্ছিলেন। পরবর্তী পৃষ্ঠার বক্তব্য ছাড়া বাক্যটির কোনো অনুপস্থিত অংশ অনুমান করে যোগ করা হয়নি।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬১
+
+**2:45:42 — ভালো Demand Zone-এ পৌঁছাতে বড় Correction-এর প্রয়োজন**
+
+বক্তা আগের বক্তব্যের ধারাবাহিকতায় বলেন, শক্তিশালী Leg-out তৈরি হওয়ার পর যে ভালো Demand Zone গড়ে ওঠে, Price-কে সেই Zone-এ ফিরে আসতে হলে সাধারণত বড় ধরনের Downfall প্রয়োজন হয়। তাঁর মতে, বড় Rally-র পর Price-কে যথেষ্ট Correction করতে হবে, তবেই সেই শক্তিশালী Demand Zone-এ Entry পাওয়ার সুযোগ তৈরি হবে।
+
+তিনি উদাহরণ দিয়ে বোঝান, কোনো Stock 50 থেকে 100 হলে সেটি 100% Up-move। যদি 50 স্তরে একটি ভালো Demand Zone থাকে, তাহলে Price-কে 100 থেকে 50-এ নেমে আসতে হবে সেই Zone-এ পৌঁছানোর জন্য। 98 স্তরের কাছাকাছি তৈরি হওয়া ছোট বা দুর্বল Zone-কে তিনি Temporary Demand Zone হিসেবে বিবেচনা করেন। তাঁর বক্তব্য, শক্তিশালী Zone-এ Entry পাওয়ার জন্য Price-কে বড় Correction করতে হতে পারে; সামান্য Pullback-এ সেই সুযোগ নাও আসতে পারে।
+
+**2:46:24 — বড় পতনের পেছনে কারণ ও Investor Psychology**
+
+বক্তা বলেন, এত বড় Downfall সাধারণত কোনো কারণ ছাড়া ঘটে না। কোনো Negative কারণ বা News তৈরি হতে পারে এবং সেটি Investor-দের Psychology-কে প্রভাবিত করতে পারে। তাঁর পরামর্শ, Market-এর ভয়কে নিজের সিদ্ধান্তের উৎস হতে দেওয়া উচিত নয়।
+
+তিনি বলেন, আগের কয়েক মিনিটে Psychology সম্পর্কে যে কথাগুলো বলেছেন, সেগুলো বাস্তব জীবনে প্রয়োগ করতে পারলে একজন Trader-এর আচরণ ও সিদ্ধান্ত নেওয়ার ধরন বদলাতে পারে। তিনি শিক্ষার্থীদের অযথা ভয় না পেয়ে আগে থেকে করা Analysis ও পরিকল্পনার ওপর গুরুত্ব দিতে বলেন।
+
+**2:47:05 — Investment Portfolio-তে সঠিক স্তরে Stock যোগ করা**
+
+বক্তা বলেন, Investment করার সময় ভালো Price Location-এ Stock কেনা গুরুত্বপূর্ণ। তিনি IDFC First Bank-এর পাশাপাশি SAIL-এর উদাহরণ দেন। তাঁর ব্যাখ্যা অনুযায়ী, SAIL-এর Quarterly ও Monthly Chart-এ Demand Zone-এর অবস্থান দেখে তিনি Portfolio-তে ধাপে ধাপে Stock যোগ করা শুরু করেছিলেন।
+
+তিনি দেখান, Stock-টি প্রায় 154 স্তরে কেনার পরিবর্তে অনেক নিচের Price Area-তে যোগ করার পরিকল্পনা করেছেন। Price আরও নিচে এলে পরবর্তী Demand Zone-এ আবার কেনার সম্ভাবনাও তিনি বিবেচনা করছেন। এটি তাঁর ব্যক্তিগত Portfolio-র উদাহরণ; বর্তমান বাজারদর বা অন্য কারও জন্য Buy Recommendation নয়।
+
+**2:47:46 — SAIL-এ ধাপে ধাপে Position গঠন**
+
+বক্তা বলেন, Monthly Demand Zone-এ Entry পাওয়ার পর Stock-এর আরও কিছু অংশ যোগ করার কথা তিনি বিবেচনা করবেন। তিনি Consolidation-কে ইতিবাচকভাবে দেখেন, কারণ এতে তুলনামূলক ভালো Price-এ Position গড়ার সুযোগ তৈরি হতে পারে।
+
+তাঁর বক্তব্য, উপরের Price-এ একবারে কেনার বদলে Demand Zone-এর কাছাকাছি ধাপে ধাপে কেনা হলে Entry Price তুলনামূলকভাবে ভালো হতে পারে। তিনি Stock-এর সম্ভাব্য Movement এবং সময় নিয়ে নিজের ধারণাও ব্যাখ্যা করেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬২
+
+**2:48:26 — Investment Return ও Trading Return-এর তুলনা**
+
+বক্তা বলেন, তাঁর উদাহরণে SAIL-এর Position অনেক নিচের Price-এ যোগ করার পরিকল্পনা করা হয়েছে; Stock-টি উপরে যেতে সময় নিলেও দীর্ঘমেয়াদি Investment-এ Return আসতে পারে। এরপর তিনি Trading-এর Return-এর সঙ্গে Investment-এর তুলনা করেন।
+
+তিনি দাবি করেন, তাঁর আলোচিত একটি Trading পদ্ধতিতে Worst-case হিসাবেও প্রায় ১০ মাসে অর্থ দ্বিগুণ হওয়ার উদাহরণ রয়েছে। Investment-এর ক্ষেত্রেও তিনি Worst-case হিসেবে এক বছরে অর্থ দ্বিগুণ হওয়ার কথা বলেন। এসব বক্তব্য বক্তার নিজস্ব অভিজ্ঞতা ও দাবি; এখানে কোনো যাচাইকৃত Performance Record, বাস্তবসম্মত নিশ্চয়তা বা ভবিষ্যৎ Return হিসেবে উপস্থাপন করা হচ্ছে না।
+
+**2:49:09 — Sector অনুযায়ী Systematic Investment-এর ধারণা**
+
+বক্তা বলেন, Sector Analysis ব্যবহার করে বিভিন্ন Sector-এর Stock-এ পরিকল্পিতভাবে Investment ভাগ করা যায়। কোনো Sector যদি All-time Low-এর কাছাকাছি থাকে, সেখানে তুলনামূলক বেশি Stock বিবেচনা করা যেতে পারে; অন্য Sector-এর অবস্থান অনুযায়ী দুই, তিন বা চারটি Stock বাছাই করার উদাহরণও তিনি দেন।
+
+তাঁর বক্তব্য, Sector অনুযায়ী Stock-এর সংখ্যা ও Allocation নির্ধারণ করলে Investment আরও Systematic হতে পারে। তবে তিনি আবারও এক বছরে অর্থ দ্বিগুণ হওয়ার মতো উচ্চ Return-এর দাবি করেন, যা তাঁর ব্যক্তিগত বক্তব্য—নিশ্চিত বা সাধারণভাবে প্রত্যাশিত Return নয়।
+
+**2:49:51 — বক্তার উচ্চ Return-সংক্রান্ত দাবি**
+
+বক্তা বলেন, তাঁর নিজের নির্বাচিত কিছু Stock-এ কখনো দুই–তিন মাসে অর্থ দ্বিগুণ হয়েছে এবং কোনো কোনো ক্ষেত্রে কয়েক দিনের মধ্যে 20–30% Movement দেখা গেছে। তিনি 25% Return-এ Exit করার প্রচলিত ধারণার সঙ্গে নিজের অভিজ্ঞতার তুলনা করেন।
+
+এখানে উল্লেখিত Return, সময়সীমা ও সফলতার উদাহরণ বক্তার বক্তব্য হিসেবে সংরক্ষিত হলো। এগুলো স্বাধীনভাবে যাচাই করা হয়নি এবং ভবিষ্যতে একই ফল হবে—এমন নিশ্চয়তা দেয় না।
+
+**2:50:32 — Investment নাকি Trading: কোনটি বেছে নেওয়া উচিত?**
+
+বক্তা প্রশ্ন তোলেন, যদি Investment-এও উচ্চ Return পাওয়া সম্ভব হয়, তাহলে Trading-এর জটিল নিয়ম—Entry, Stop-loss, Quantity Calculation, Psychology Management এবং বিভিন্ন Execution Time Frame—শেখার প্রয়োজন কেন?
+
+তিনি বলেন, Trading-এ অনেকগুলো বিষয় একসঙ্গে পর্যবেক্ষণ করতে হয়: Trade Setup, Entry ও Stop-loss-এর পার্থক্য, Position Size, Stop-loss হলে কীভাবে বের হতে হবে এবং নিজের Psychology কীভাবে নিয়ন্ত্রণ করতে হবে। তাঁর মতে, এই জটিলতা এড়িয়ে শুধু Investment বেছে নেওয়ার যুক্তিও কেউ দিতে পারেন।
+
+**2:51:13 — Rule-based Trading-এ প্রতিটি Candle পর্যবেক্ষণের সুবিধা**
+
+বক্তা বলেন, Investment ও Trading-এ Return কাছাকাছি হলেও Trading-এ প্রতিটি Candle এবং Price Movement নিবিড়ভাবে পর্যবেক্ষণ করা হয়। Quarterly, Monthly, Weekly এবং প্রয়োজনে ছোট Time Frame-এ Top-down Analysis বারবার করা হয়।
+
+তিনি উদাহরণ দেন—Quarterly Demand বা Supply Zone-এ Price কী করছে, নতুন Daily Follow-up Demand Zone তৈরি হয়েছে কি না, সেটি কাজ করছে কি না, 75-minute Supply Zone Price-কে আটকে রাখতে পারছে কি না এবং 125-minute Time Frame সেটি ভেঙেছে কি না—এসব নিয়মিত পর্যবেক্ষণ করা হয়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৩
+
+**2:51:54 — দীর্ঘমেয়াদি অনুশীলনে Trading Skill উন্নত হওয়ার ধারণা**
+
+বক্তা বলেন, এক–দুই বছর ধরে নিয়মিত Candle ও Multi-timeframe Structure পর্যবেক্ষণ করলে Investment ও Trading-এর মধ্যে দক্ষতার পার্থক্য তৈরি হতে পারে। তাঁর মতে, Rule-based Trading-এর অভিজ্ঞতা বাড়লে আরও ভালো Trade Setup শনাক্ত করা সম্ভব হয়।
+
+তিনি Intraday ও Scalping-এর মতো পদ্ধতিতে ভবিষ্যতে অনেক বেশি Return পাওয়ার সম্ভাবনার কথাও বলেন। তবে বছরে 10x Return-এর মতো বক্তব্য তাঁর উচ্চাভিলাষী দাবি; এটি কোনো প্রমাণিত বা প্রত্যাশিত ফল নয়।
+
+**2:52:35 — শেখার প্রক্রিয়ায় ধৈর্য ও ধারাবাহিকতা**
+
+বক্তা বলেন, Quarterly, Monthly ও Weekly Analysis শুরুতে অনেক কঠিন মনে হতে পারে। দীর্ঘ সময় পরিশ্রম করেও দ্রুত ফল না পেলে হতাশা বা ছেড়ে দেওয়ার ইচ্ছা তৈরি হতে পারে।
+
+নিজের অভিজ্ঞতার কথা উল্লেখ করে তিনি শিক্ষার্থীদের ধৈর্য ধরে শেখা চালিয়ে যেতে বলেন। তাঁর বক্তব্য, শুরুতে লাভ না হলেও শেখার প্রক্রিয়া থেকে সরে যাওয়া উচিত নয়। তিনি এমনকি ক্ষতির উদাহরণ দিয়েও বলেন, দীর্ঘমেয়াদি Skill Development-এর গুরুত্ব সময়ের সঙ্গে বোঝা যায়। তবে বাস্তব Trading-এ ক্ষতি মেনে নেওয়ার আগে Risk সীমা ও মূলধন সুরক্ষার নিয়ম থাকা জরুরি।
+
+**2:53:17 — Market Tracking, Skill Development ও Mutual Fund প্রসঙ্গ**
+
+বক্তা বলেন, নিয়মিত Daily Candle ও Price Movement পর্যবেক্ষণ করতে করতে কোন Stock বা Index তুলনামূলক Aggressive, কোনটি দুর্বল—এসব বোঝার দক্ষতা তৈরি হয়। তিনি Trading-কে একটি শেখার মতো Business হিসেবে বর্ণনা করেন।
+
+এরপর Mutual Fund-এর প্রসঙ্গ তুলে তিনি বলেন, Nifty-র Monthly Demand Zone, Supply Zone এবং Zone Marking সম্পর্কে ধারণা থাকলে কেউ Index-এর অবস্থান বিবেচনা করে Mutual Fund-এ বিনিয়োগ বা কিছু অর্থ তুলে নেওয়ার পরিকল্পনা করতে পারেন। তিনি আরও বেশি Return-এর সম্ভাবনা দেখিয়ে Sector অনুযায়ী সরাসরি Stock-এ Investment করার পক্ষে মত দেন।
+
+এগুলো বক্তার ব্যক্তিগত মতামত। Mutual Fund বা সরাসরি Stock Investment-এর Return নিশ্চিত নয়; ঝুঁকি, Diversification, খরচ ও বিনিয়োগকারীর উপযোগিতা বিবেচনা করা প্রয়োজন।
+
+**2:53:58 — Sector-based Investment বনাম Mutual Fund**
+
+বক্তা বলেন, তাঁর মতে Sector Analysis করে Stock বাছাই করলে Mutual Fund-এর তুলনায় বেশি Return পাওয়া সম্ভব। তিনি Monthly Demand Zone-এ Buy এবং Supply Zone-এ কিছু অর্থ তুলে নেওয়ার একটি ধারণাও ব্যাখ্যা করেন।
+
+এই অংশে তাঁর উল্লেখ করা 20% বা 30%-এর বেশি Return-এর তুলনা বক্তার বক্তব্য হিসেবে রাখা হলো; এগুলো যাচাইকৃত ফলাফল বা ভবিষ্যৎ Return-এর প্রতিশ্রুতি নয়।
+
+**2:54:38 — Intraday Trading-এ Sector ও Index Support ব্যবহার**
+
+বক্তা আবার Bank Nifty-র Chart-এ ফিরে আসেন। তিনি বলেন, Bank Nifty যদি Weekly Demand Zone-এ আসে, তখন Bank Nifty-র Stock-গুলোতে বিভিন্ন ধরনের Trade Setup পাওয়া যেতে পারে। তিনি AIT, DDIT, WIT ও MIT-এর মতো সংক্ষিপ্ত নাম উল্লেখ করেন; এগুলোর কিছু উচ্চারণ বা Transcript-এ অস্পষ্ট, তাই পূর্ণরূপ অনুমান করে যোগ করা হয়নি।
+
+তাঁর মূল বক্তব্য, Bank Nifty-র Weekly Demand Zone-এ অবস্থান এবং সংশ্লিষ্ট Stock-এর নিজস্ব Execution Time Frame-এর Setup একসঙ্গে বিবেচনা করতে হবে। তবে প্রতিটি Stock-এ একই ধরনের Setup খুঁজতে হবে না; যে Stock-এ যে Execution Setup তৈরি হচ্ছে, সেটিই আলাদাভাবে বিশ্লেষণ করতে হবে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৪
+
+**2:55:20 — Stock-এর নিজস্ব Execution Time Frame ও Index-এর Support**
+
+বক্তা বলেন, কোনো Stock-এ যে Execution Time Frame-এ Trade নেওয়া হচ্ছে, সেই Stock-এর নিজস্ব Structure-ই বিশ্লেষণ করতে হবে। অন্য Stock-এ একই ধরনের DDIT বা অন্য Setup আছে কি না, তা হুবহু মিলিয়ে দেখার প্রয়োজন নেই।
+
+তাঁর বক্তব্য, Bank Nifty Weekly Demand Zone-এ থাকলে সংশ্লিষ্ট Bank Stock-এর নিজস্ব Trade Setup-কে অতিরিক্ত Support দিতে পারে। অর্থাৎ Index-এর Location এবং Stock-এর Execution Structure—দুটো একসঙ্গে বিবেচনা করা প্রয়োজন।
+
+**2:56:02 — 75-minute ও 125-minute Time Frame-এ Supply Break-এর উদাহরণ**
+
+বক্তা একটি Daily Candle-কে ছোট Time Frame-এ ভেঙে 75-minute এবং 125-minute Chart দেখান। তিনি বোঝান, Weekly Demand Zone-এর সঙ্গে Price-এর অবস্থান মিলিয়ে দেখতে হবে। তাঁর বিশ্লেষণে, আগে থেকে Tested হয়ে থাকা Level বা Zone-এর কাছে একটি Breakout-কে Trade Setup হিসেবে বিবেচনা করা যেতে পারে।
+
+তিনি সম্ভাব্য Entry, Stop-loss এবং Target-এর অবস্থান দেখানোর চেষ্টা করেন। Weekly Level-টি যথাযথভাবে Hit বা Test হলে তাঁর Confidence বাড়ত বলে জানান; কিন্তু তখনও তিনি প্রয়োজনীয় Confidence পাননি। তাই সম্ভাব্য Setup-কে নিশ্চিত Entry হিসেবে ধরেননি।
+
+**2:56:43 — Index ও Stock একই সময়ে Demand Zone-এ এলে Confluence**
+
+বক্তা বলেন, HDFC Bank, ICICI Bank বা Axis Bank-এর কোনো একটিতে Trade Setup তৈরি হলে Bank Nifty-র অবস্থান সেই Trade-কে Support করতে পারে। যদি Bank Nifty এবং সংশ্লিষ্ট Stock—দুটিই একই সময়ে Demand Zone-এ আসে, তাহলে Confluence তৈরি হয়।
+
+তাঁর উদাহরণে, Index ও Stock একসঙ্গে Support দিলে একটি ভালো Risk–Reward-এর সুযোগ তৈরি হতে পারে। তিনি আনুমানিক 1:5 Risk–Reward-এর সম্ভাবনার কথাও উল্লেখ করেন; এটি তাঁর Chart-ভিত্তিক উদাহরণ, নিশ্চিত ফল নয়।
+
+**2:57:24 — একসঙ্গে Support না পাওয়া ও Stop-loss-এর সম্ভাবনা**
+
+বক্তা বিপরীত পরিস্থিতিও ব্যাখ্যা করেন। Bank Nifty Demand Zone-এ না এসে শুধু HDFC Bank Demand Zone-এ এলে, Stock-এর Trade Setup ব্যর্থ হতে পারে এবং Stop-loss Hit হতে পারে। পরে Bank Nifty নিজে Demand Zone-এ পৌঁছালে Stock আবার ঘুরে দাঁড়াতে পারে।
+
+তিনি বলেন, কখনো Stop-loss Hit হওয়ার ঠিক পরেই Price অনুকূলে চলে যায়; এর পেছনে Index ও Stock-এর Support একই সময়ে না পাওয়ার মতো কারণ থাকতে পারে। তাই শুধু Stock-এর Chart নয়, সংশ্লিষ্ট Index-এর Location-ও পর্যবেক্ষণ করতে হবে।
+
+**2:58:04 — Aggressive বনাম Conservative সিদ্ধান্তে Index Confluence**
+
+বক্তা বলেন, আজ থেকে Aggressive ও Conservative সিদ্ধান্ত নেওয়ার সময় আরেকটি বিষয় যোগ করতে হবে: উপরের দিকের Stock যদি Demand Zone-এ আসে এবং Bank Nifty-ও একই সময়ে Demand Zone-এ থাকে, তাহলে Stock-এর Movement-এর সম্ভাবনা তুলনামূলকভাবে ভালো হতে পারে।
+
+কিন্তু Stock Demand Zone-এ এলেও Bank Nifty যদি এখনও দূরে থাকে, তাহলে সেই Setup এড়িয়ে Bank Nifty-র সঙ্গে সামঞ্জস্যপূর্ণ অন্য Stock বা পরবর্তী সুযোগের দিকে মনোযোগ দেওয়া যেতে পারে। তিনি নিচের দিকের Stock ও Index-এর Zone একসঙ্গে এলে কীভাবে সিদ্ধান্ত নিতে হবে, তা ব্যাখ্যা করতে শুরু করেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৫
+
+**2:58:04-এর ধারাবাহিকতা — Stock ও Bank Nifty-র একই সময়ে Demand Zone-এ আসা**
+
+বক্তা আগের নিয়মটি আরও পরিষ্কার করেন। কোনো Stock-এর Demand Zone এবং Bank Nifty-র Demand Zone একই সময়ে সক্রিয় হলে, Stock-এর Trade Setup-কে Index-এর Support সমর্থন করতে পারে। এ অবস্থায় Trade নেওয়ার সম্ভাবনা তুলনামূলকভাবে ভালো বলে তিনি মনে করেন।
+
+অন্যদিকে Stock Demand Zone-এ এলেও Bank Nifty যদি এখনও অনেক দূরে থাকে, তাহলে বক্তার মতে সেই Stock-এর Setup-এ তাড়াহুড়া না করে অপেক্ষা করা বা অন্য Stock-এর দিকে মনোযোগ দেওয়া ভালো।
+
+**2:56:02 — 125-minute Chart-এ Tested Level ও সম্ভাব্য Entry-এর ব্যাখ্যা**
+
+বক্তা 75-minute ও 125-minute Time Frame-এর Chart-এ আগে Tested হওয়া Level-এর প্রতিক্রিয়া দেখান। তাঁর বিশ্লেষণে, Weekly Demand Zone-এর কাছাকাছি Price এলে এবং ছোট Time Frame-এ প্রয়োজনীয় Breakout তৈরি হলে Entry, Stop-loss ও Target নির্ধারণের সুযোগ তৈরি হতে পারে।
+
+তিনি বলেন, Weekly Level যথাযথভাবে Test হলে তাঁর Trade-এর প্রতি Confidence বাড়ত। কিন্তু শুধু সম্ভাব্য Level স্পর্শ করলেই Entry নেওয়া উচিত—এমন নয়; Price Action ও সংশ্লিষ্ট Index-এর অবস্থাও দেখতে হবে।
+
+**2:56:43 — একাধিক Bank Stock-এর Setup-এ Bank Nifty-র প্রভাব**
+
+বক্তা HDFC Bank, ICICI Bank ও Axis Bank-এর উদাহরণ দিয়ে বলেন, সংশ্লিষ্ট Stock-এ DDIT বা AIT ধরনের Setup থাকলে Bank Nifty-র Demand Zone সেই Setup-কে Support করতে পারে। একাধিক Stock ও Index একই সময়ে Demand Zone-এ থাকলে তাদের Movement পরস্পরকে সহায়তা করতে পারে।
+
+তিনি আবারও বলেন, Stock ও Index-এর Confluence থাকলে সম্ভাব্য Risk–Reward ভালো হতে পারে; তবে এটি কোনো নিশ্চিত ফল নয়।
+
+**2:57:24 — Index Support ছাড়া Stock Trade-এর ঝুঁকি**
+
+বক্তা বলেন, কোনো Stock Demand Zone-এ এলেও Bank Nifty যদি সেখানে না আসে, তাহলে Stock-এর Trade ব্যর্থ হয়ে Stop-loss Hit হতে পারে। পরবর্তী সময়ে Bank Nifty Demand Zone-এ পৌঁছালে Stock আবার উপরে উঠতে পারে। এই কারণেই তিনি Index-এর অবস্থানকে Stock-এর Trade Setup-এর সঙ্গে মিলিয়ে দেখতে বলেন।
+
+**2:58:04 — Transcript-এর দৃশ্যমান অংশের সীমা**
+
+মূল DOCX পৃষ্ঠা ৬৫-এর দৃশ্যমান অংশে বক্তা Stock ও Bank Nifty-র Demand Zone-এর Confluence অনুযায়ী Aggressive বা Conservative সিদ্ধান্ত নেওয়ার নিয়ম ব্যাখ্যা করতে থাকেন। পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণ—নিচের দিকের Stock-এর Target পাওয়ার প্রসঙ্গ শুরু হয়েছে, কিন্তু বাক্যটি শেষ হয়নি। পরবর্তী পৃষ্ঠা ছাড়া অনুপস্থিত অংশ অনুমান করে যোগ করা হয়নি।
+
+**সম্পাদনা-নোট:** মূল DOCX-এর পৃষ্ঠা ৬৫-এ কয়েকটি Timestamp ও বক্তব্যের অংশ পৃষ্ঠা ৬৪-এর সঙ্গে পুনরাবৃত্ত/স্থানান্তরিত বলে মনে হয়েছে। অনুবাদে পৃষ্ঠা-সীমানা অক্ষুণ্ণ রাখা হয়েছে এবং অস্পষ্ট Acronym-এর পূর্ণরূপ অনুমান করা হয়নি।
