@@ -466,7 +466,7 @@ Weekly Timeframe-এ Distal Line সর্বোচ্চ অংশে এবং
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–১৫ / ৫১
 - এই Checkpoint: পৃষ্ঠা ১১–১৫
-- Translation commit: pending verification
+- Translation commit: `7427b92a68b4a4cca3256d58a0e3c7d582e6175f` — commit ও read-back verified
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
