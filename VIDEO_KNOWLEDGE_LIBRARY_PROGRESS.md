@@ -1159,3 +1159,12 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 51 covers the Episode's concluding recap: counter-trend trades may use a narrow range and narrow execution; speaker invites comments on the episode and its learning, then closes the session. Timestamp 2:18:43 preserved.
 - Episode 14 Bangla translation progress: 51/51 pages — Complete. Raw Hindi DOCX remains unchanged.
 - Next: perform full translation page-heading/timestamp audit, then create separate Technical Points Research and Trading Strategy Research documents without changing the approved 13-point Technical Points scoring model.
+
+
+## Episode 14 research documents completed — 2026-12-23
+- Complete Bangla Translation: `02_Bangla_Translations/Episode_14_Bangla_Translation.md` — 51/51 pages; final translation commit `502df201b9de7f9a5ddeb9be8ae6ad6af234f147`.
+- Technical Points Research created: `03_Technical_Points_Research/Episode_14_Technical_Points_Research.md`; commit `e8261a95b8a08abb8628170ebfd9548d20d9fafa`.
+- Trading Strategy Research created: `04_Trading_Strategy_Research/Episode_14_Trading_Strategy_Research.md`; commit `52f06079a47e0eb05ff51934b6a18f28e5060ffe`.
+- Research separates lecture claims from testable hypotheses, describes confirmation via close beyond opposing Supply Zone Distal, conditional one-break/two-break cases, higher-timeframe Demand context, narrow execution and risk controls.
+- Approved Technical Points Engine remains unchanged at 13 maximum points; no extra Confirmation Entry or EMA point was introduced.
+- Raw Hindi DOCX remains unchanged. Next project action: audit current episode inventory/tracker and identify the lowest incomplete Episode; do not assume Episode 15 is next until repository and Library status are reconciled.
