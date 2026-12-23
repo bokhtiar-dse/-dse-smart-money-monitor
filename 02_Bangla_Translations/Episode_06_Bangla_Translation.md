@@ -746,8 +746,8 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 
 - Episode: 6 — Price Action Behind the Candles
 - Raw Transcript: 59 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৩৫ / ৫৯
-- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
+- অনূদিত পৃষ্ঠা: ১–৪০ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
 - Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
@@ -757,7 +757,7 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
 
 
 ## পৃষ্ঠা ২৬
@@ -1039,3 +1039,142 @@ Price একটি Area থেকে উপরে উঠেছে, আবার 
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
+
+
+## পৃষ্ঠা ৩৬
+
+**1:45:46 — Price Zone অতিক্রম করলেও Close না করলে শক্তি প্রমাণ হয় না**
+
+Price আগের গুরুত্বপূর্ণ Top Point-এর ওপরে গিয়েছিল, কিন্তু সেখানে Close করতে পারেনি। অর্থাৎ Price Level অতিক্রম করলেও সেই অবস্থান ধরে রাখতে বা Sustain করতে পারেনি। যদি ওই Level-এর ওপরে Close করতে পারত, তাহলে পরিস্থিতি ভিন্ন হতো।
+
+Price কোনো না কোনো Supply Zone থেকে নেমে আসছে—এটিও বিবেচনা করতে হবে। একাধিক বিষয় নিজের পক্ষে থাকা দরকার। যেমন:
+1. Price যেন নিকটবর্তী Supply Zone-এ বাধা না পায়।
+2. আগের Consolidation বা Supply Area-র ওপরে শক্তিশালী Close দিয়ে Price যেন সেই বাধা অতিক্রম করতে পারে।
+
+Area-টি Garbage মনে হলেও Price যদি পুরো Consolidation-এর ওপরে Close করতে পারত, তাহলে বোঝা যেত Demand-এর শক্তি আছে। কিন্তু এখানে তা হয়নি।
+
+**1:46:26 — ছোট Reaction আর Quality Trade এক বিষয় নয়**
+
+কোনো Demand Zone-এ Price এলে একবার ছোট Reaction বা দ্রুত Scalping-এর মতো Movement দেখা যেতে পারে। কিন্তু তাই বলে প্রতিটি Demand Zone অবশ্যই কাজ করবে, কিংবা প্রতিটি ছোট Reaction থেকে Trade নিতে হবে—এমন নয়।
+
+কোনো Zone থেকে সামান্য Movement পাওয়া গেলেও সেটি Quality Trade নাও হতে পারে। ছোট ছোট Demand ও Supply Zone-ও কাজ করতে পারে, কিন্তু প্রথমে ভালো মানের Trade চেনা এবং তার শক্তি বোঝা জরুরি।
+
+**1:47:07 — প্রথমে Quality Trade-এর ওপর মনোযোগ দিন**
+
+শুরুতেই যদি লক্ষ্য হয় সব ছোট ছোট Reaction বা “কচরা” Zone থেকে Trade নেওয়া, তাহলে ভালো Zone-এর বৈশিষ্ট্য ও তার প্রকৃত শক্তি বোঝা কঠিন হবে। তাই আগে Quality Trade-এ মনোযোগ দিতে হবে; ছোট Scalping-এর কৌশল পরে শেখা যাবে।
+
+**1:47:51 — ভালো Closing থাকলে উপরের Zone-ই কাজ করতে পারে**
+
+উদাহরণে Base Candle-এর পরে আরেকটি Base Candle এবং Gap-up রয়েছে। এবার গুরুত্বপূর্ণ পার্থক্য হলো Closing ভালো হয়েছে—Price আগের গুরুত্বপূর্ণ Area-র ওপরে Close করেছে। ফলে উপরের Zone-ই কাজ করেছে; নিচের Zone পর্যন্ত Price-কে আসতে হয়নি।
+
+ভবিষ্যতে Price নিচের Zone-এ এলেও সেখানকার ছোট Origin-এ Pending Order থাকতে পারে এবং সেখান থেকেও Reaction আসতে পারে। কিন্তু এই সম্ভাবনা আছে বলেই প্রতিবার প্রতিটি ছোট Zone-এ Trade নেওয়া উচিত নয়।
+
+## পৃষ্ঠা ৩৭
+
+**1:48:31 — একাধিক Base Candle-এর Origin ও Pending Order**
+
+এবার এমন একটি উদাহরণ দেওয়া হচ্ছে যেখানে বিভিন্ন Pattern দেখতে অদ্ভুত। একটি Drop-Base-Rally Structure-এ Drop Candle-টি Green হওয়ায় বাহ্যিকভাবে Pattern-এর নাম নিয়ে বিভ্রান্তি হতে পারে। Logic অনুযায়ী সেটি Rally-Base-Rally-এর মতোও মনে হতে পারে। কিন্তু Pattern-এর নামই মূল বিষয় নয়; Structure-এর কার্যকারিতা ও Price Reaction দেখতে হবে।
+
+এরপর Rally-Base-Base-and-Drop (RBD) ধরনের Structure দেখা যাচ্ছে। শুধু Base ও Leg-out-এর অংশ Mark করলেও Price সেখানে ফিরে এসে উপরে উঠেছে। Supply Zone Mark করলে Price Proximal Line Touch করে নিচে নেমেছে।
+
+দুটি Base Candle আলাদা দূরত্বে থাকলে প্রতিটির Origin-এ আলাদা Pending Sell Order থাকতে পারে। তাই প্রথম Base Area থেকে Price নিচে নামতে পারে, আবার দ্বিতীয় Base Area-তেও ফিরে এসে সেখান থেকে আরও নিচে যেতে পারে। তবে এই উদাহরণগুলোতে Closing ও অন্যান্য Quality ভালো নয়—এগুলোকে Trade নেওয়ার পরামর্শ হিসেবে দেখানো হচ্ছে না; আজকের Concept বোঝানোর জন্য ব্যবহার করা হচ্ছে।
+
+**1:49:58 — দূরে থাকা Base Candle-এর পৃথক Origin থাকতে পারে**
+
+দুটি Base Candle-এর মধ্যে Gap বা দূরত্ব থাকলে প্রথমটির Proximal Line-এর ওপরে এক ধরনের Pending Sell Order থাকতে পারে, দ্বিতীয়টির Origin-এও আলাদা Order থাকতে পারে। Price প্রথম Area থেকে Reaction দেওয়ার পর দ্বিতীয় Area-তে এসে আবার Reaction দিতে পারে।
+
+**1:50:40 — ছোট ছোট Zone-ও কাজ করে, কিন্তু সবগুলো Trade নয়**
+
+চার্টে ছোট ছোট Drop-Base-Rally ধরনের Zone-ও কাজ করতে পারে। Price একটি Zone থেকে উপরে উঠেছে, পরে অন্য Zone-এর Proximal Line Touch করেছে এবং এরপর দ্বিতীয় Base Candle-এর Origin-এ গিয়েও Reaction দিয়েছে।
+
+অর্থাৎ Base Candle-এর ভেতরেও Origin-এর ধারণা রয়েছে এবং একাধিক ছোট Area-তে Pending Order থাকতে পারে। এগুলো Price-এ Reaction তৈরি করতে পারে, কিন্তু সবগুলো Zone-এ Trade নেওয়া বাধ্যতামূলক নয়।
+
+**1:51:23 — Consolidation ও Triangle Breakout নিয়ে প্রচলিত ধারণা**
+
+অনেক Trader Chart-এ Price ক্রমশ Narrow হচ্ছে, Consolidation তৈরি হচ্ছে, একাধিক Base Candle তৈরি হচ্ছে—এসব দেখে Triangle Pattern চিহ্নিত করেন। এরপর ধারণা করেন, Triangle থেকে Breakout হবে।
+
+কিন্তু Breakout উপরের দিকেও হতে পারে, নিচের দিকেও হতে পারে। কখনো সামান্য Upward Breakout দেখে বড় Rally-র আশা তৈরি হয়, কিন্তু সেটি ব্যর্থ হয়ে বড় Breakdown হতে পারে। আবার সামান্য Breakdown দেখে অনেকে Free Fall আশা করেন, অথচ Price সম্পূর্ণ উল্টো দিকে ঘুরে শক্তিশালী Breakout দিতে পারে।
+
+## পৃষ্ঠা ৩৮
+
+**1:52:05 — Triangle Pattern ভবিষ্যৎ দিক নিশ্চিত করে না**
+
+Triangle বা Consolidation Pattern-এর উদ্দেশ্য হলো সম্ভাব্য Breakout অথবা Breakdown-এর পরিস্থিতি শনাক্ত করতে সাহায্য করা। কিন্তু Pattern দেখেই কোন দিকে Breakout হবে তা নিশ্চিত হওয়া যায় না। অন্যান্য Price Action ও Demand-Supply Context-এর সঙ্গে মিলিয়ে সম্ভাব্য দিক বিচার করতে হবে, যাতে ভুল সংকেতে আটকে না পড়তে হয়।
+
+উদাহরণে Triangle তৈরি হওয়ার পর Price কয়েক দিনের মধ্যে শক্তিশালী Movement দিয়েছে—প্রায় ১৫০০/১৬০০ থেকে ১৯০০-এর দিকে উঠেছে। এমন Movement নিজেই উল্লেখযোগ্য।
+
+**1:52:45 — বড় Breakout-এর পরও Price আবার Consolidation-এ ফিরতে পারে**
+
+শক্তিশালী Upward Movement-এর পর Price আবার সেই জায়গায় ফিরে এসেছে, যেখান থেকে Movement শুরু হয়েছিল। এরপর আবার Consolidation তৈরি হয়েছে। তখন অনেকের মনে হতে পারে, আগের Breakout ব্যর্থ হয়েছে এবং এবার Breakdown আসবে।
+
+অনেক নতুন Trader বড় Breakout দেখা দেওয়ার পরই Buy করেন। তারপর Price বিপরীত দিকে গেলে তারা Breakdown-এর আশঙ্কা করেন; আবার Price ঘুরে গেলে তাদের ধারণা বদলে যায়। বিভিন্ন উৎস থেকে Technical Analysis শেখা বিষয়গুলো একসঙ্গে প্রয়োগ করতে গিয়ে বিভ্রান্তি আরও বাড়তে পারে।
+
+**1:53:25 — শুধু Breakout খোঁজার অভ্যাস বিপজ্জনক**
+
+কিছু নতুন Trader একটি শব্দ—“Breakout”—শোনার পর সব Chart-এ Breakout খুঁজতে শুরু করেন। তখন আগে শেখা Demand-Supply, Price Action ও অন্যান্য বিষয় ভুলে গিয়ে প্রতিটি Consolidation-কে Triangle হিসেবে Mark করেন এবং ভাবেন, এখান থেকে Breakout আসবেই।
+
+**1:54:07 — একটি নতুন শব্দকে পুরো Trading Strategy বানাবেন না**
+
+বক্তা সতর্ক করছেন, Breakout শব্দটি শেখার পর যেন সবাই শুধু Breakout নিয়েই আলোচনা বা Trade খোঁজা শুরু না করেন। একটি নতুন Concept শুনেই সেটিকে একমাত্র লক্ষ্য বানালে আগের ভিত্তিগত শিক্ষা উপেক্ষিত হতে পারে।
+
+## পৃষ্ঠা ৩৯
+
+**1:54:48 — Breakout Trading হলো Expectation-based Approach হতে পারে**
+
+শুধু Breakout খুঁজে Trade করলে অধিকাংশ সময় ভুল হওয়ার সম্ভাবনা থাকে, কারণ তখন ভিত্তি দুর্বল থাকে এবং Trader কেবল প্রত্যাশার ওপর নির্ভর করেন। আগে Demand-Supply Theory ও Price Action-এর শক্ত ভিত্তি তৈরি করতে হবে।
+
+বক্তা বলছেন, আগামী প্রায় ছয় মাস যদি শেখানো Concept-গুলো ভালোভাবে বুঝে Practice করা হয়, তাহলে পরবর্তী সময়ে Breakout-এর মতো বিষয়ও অনেক বেশি শক্তভাবে বোঝা সম্ভব হবে। তখন Breakout Trade করা একটি পরিণত দক্ষতা হতে পারে; কিন্তু ভিত্তি তৈরি হওয়ার আগে সেটিকে লক্ষ্য বানানো উচিত নয়।
+
+**1:55:30 — আগে ভিত্তি, পরে Advanced Setup**
+
+ক্লাসে Breakout শব্দটি শোনার পর অনেকে Day One থেকেই শুধু Breakout খুঁজতে থাকেন। পরে বুঝতে পারেন যে তারা ভুল দিকে মনোযোগ দিয়েছেন এবং আগের ক্লাসগুলো আবার Revision করার প্রয়োজন হচ্ছে।
+
+বক্তা বোঝাতে একটি Surgeon-এর উদাহরণ দিয়েছেন: কাউকে শুধু “সেরা Surgeon” হতে বললেই সে সরাসরি অস্ত্রোপচার করে দক্ষ হয়ে উঠবে না। Anatomy, কোথায় কাটতে হবে, কীভাবে Stitch দিতে হবে—এসব মৌলিক জ্ঞান ছাড়া বাস্তবে কাজ করা যায় না। একইভাবে Trading-এও ভিত্তি পরিষ্কার না করে সরাসরি Breakout খুঁজলে ভুল হওয়ার ঝুঁকি বাড়ে।
+
+**1:56:10 — Consolidation দেখলেই Breakout ধরে নেবেন না**
+
+শুধু Consolidation হচ্ছে বলে Breakout খোঁজা সঠিক পদ্ধতি নয়। আগে Price কোথায় আছে, Demand-Supply Zone কোথায়, Market Context কী—এসব বুঝতে হবে। ভিত্তি শক্ত হলে পরবর্তী সময়ে Breakout-এর সুযোগ আরও ভালোভাবে বিচার করা সম্ভব হবে।
+
+## পৃষ্ঠা ৪০
+
+**1:56:50 — Monthly Timeframe-এর Support Confidence দিতে পারে**
+
+উদাহরণের Consolidation Monthly Timeframe-এ তৈরি হয়েছে। Monthly Chart-এ Support রয়েছে—এই ধারণা Trader-কে আত্মবিশ্বাস দিতে পারে। তবে সেই Confidence শুধু Triangle বা Channel তৈরি হওয়ার কারণে নয়; Higher Timeframe-এর Support থাকার কারণে।
+
+তবুও Trader-কে উপযুক্ত Opportunity-এর জন্য অপেক্ষা করতে হবে। শুধু Breakout হবে ভেবে আগেভাগে Trade নেওয়া উচিত নয়।
+
+**1:57:31 — Demand Zone বাছাইয়ে আগের Supply-এর প্রভাব দেখুন**
+
+আবার Base Candle এবং Gap-সহ দ্বিতীয় Base Candle-এর উদাহরণ এসেছে। এখানে দুটি Demand Zone রয়েছে—উপরেরটি Demand Zone 1 এবং নিচেরটি Demand Zone 2।
+
+উপরের Demand Zone-টি ইতিমধ্যে একটি Supply Zone-কে Touch করেছে। এটি একবার Price-কে থামাতে বা সামান্য Reaction দিতে পেরেছে, কিন্তু বড় Movement দিতে পারেনি। তাই Zone-টি কিছু কাজ করলেও এর শক্তি সীমিত হতে পারে।
+
+**1:58:11 — শুধু Breakout-এর অপেক্ষায় Option Buying করলে ক্ষতি হতে পারে**
+
+বড় Consolidation-এর মধ্যে শুধু Breakout খুঁজতে গিয়ে যদি Trader বারবার Option Buying করেন, তাহলে কয়েক মাসের মধ্যে Capital ক্ষয় হতে পারে এবং Trading ছেড়ে দেওয়ার পরিস্থিতিও তৈরি হতে পারে।
+
+এদিকে Price ছোট ছোট Demand ও Supply Zone-এর মধ্যে Reaction দিতে থাকে। এমনকি যেসব Zone-এর Closing খুব শক্তিশালী নয়, সেগুলোও ছোট Reaction দিতে পারে। কিন্তু এসব Reaction থেকে বড় Movement সবসময় আসে না। Price কখনো একটু উপরে যায়, আবার নিচে ফিরে আসে—এভাবেই Consolidation চলতে পারে।
+
+**1:58:52 — দীর্ঘ Consolidation-এর অভিজ্ঞতা Market বুঝতে সাহায্য করে**
+
+উদাহরণে বক্তা আগের Stock Idea-তে যে Call দিয়েছিলেন, সেটি Consolidation-এর একটি নির্দিষ্ট পর্যায়ে দেওয়া হয়েছিল। দীর্ঘ সময় ধরে Consolidation-এর মধ্যে থাকার পর বড় Breakout ও Rally এসেছিল। একটি Call-এর মূল্য আনুমানিক ৫৫/৬০ টাকার আশেপাশে ছিল এবং পরে প্রায় ২৯০-এর বেশি হয়েছিল—বক্তার দেওয়া উদাহরণ অনুযায়ী।
+
+এই অভিজ্ঞতার মূল শিক্ষা হলো, পুরো Consolidation Phase-টি বোঝা ও অনুভব করা জরুরি। যে Trader দীর্ঘ সময় ধরে এই Phase পর্যবেক্ষণ করেছেন, তিনি এর আচরণ ও ভুলের সম্ভাবনা আরও ভালোভাবে বুঝতে পারেন।
+
+**1:59:34 — Breakout আসতে দুই–তিন মাসও লাগতে পারে**
+
+সব বিষয় অনুকূলে থাকলেও Breakout আসতে দুই থেকে তিন মাস সময় লাগতে পারে। তাই কয়েক দিন বা অল্প সময়ের মধ্যে Breakout না এলে তাড়াহুড়া করে সিদ্ধান্ত নেওয়া উচিত নয়। Higher Timeframe Context, Demand-Supply Zone এবং Price Action বুঝে ধৈর্য ধরে Opportunity-এর অপেক্ষা করতে হবে।
+
+---
+
+## Checkpoint Status
+
+- Episode: 6 — Price Action Behind the Candles
+- Raw Transcript: 59 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–৪০ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
+- Pages 31–35 translation commit: pending read-back verification.
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
