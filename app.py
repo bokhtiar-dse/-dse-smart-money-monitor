@@ -19,6 +19,7 @@ from strategy_engine import evaluate_symbol, rank_opportunities
 from trade_setup_engine import evaluate_trade_setup
 from adaptive_smc_rules import get_lookbacks, filter_events_by_candles
 from dse_backtest import run_dse_backtest
+from smc_backtest import run_smc_backtest
 from market_universe import extract_symbols, quote_lookup
 from news_intelligence import get_symbol_news
 
@@ -5634,6 +5635,125 @@ if _db_ready:
     _db1.metric("Stored Candles", f"{int(_all_storage_stats.get('total_rows') or 0):,}")
     _db2.metric("Stored Symbols", f"{int(_all_storage_stats.get('total_symbols') or 0):,}")
     _db3.metric("Physical Table Size", _all_storage_stats.get("total_size_pretty", "N/A"))
+
+    st.subheader("16-Share SMC Engine Test")
+    st.caption(
+        "নিচের বাটনটি Permanent Database থেকে সরাসরি ১৬টি নির্ধারিত শেয়ারের "
+        "Supabase ও Backblaze B2 history নিয়ে SMC backtest চালাবে। "
+        "Historical Market Data-তে আলাদা করে একটি শেয়ার Load করার প্রয়োজন নেই।"
+    )
+    _smc_marginal = ["MJLBD", "UPGDCL"]
+    _smc_non_marginal = [
+        "AAMRATECH", "ACMEPL", "BBS", "BDTHAI", "CENTRALPHL",
+        "DESHBANDHU", "FORTUNE", "FUWANGCER", "GOLDENSON",
+        "KEYACOSMET", "ORIONPHARM", "RELIANCE1", "SILVAPHL", "TALLUSPIN"
+    ]
+    _smc_symbols = _smc_marginal + _smc_non_marginal
+    _smc_run_batch = st.button(
+        "🧪 Run 16-Share SMC Batch Backtest",
+        type="primary",
+        disabled=not (_storage.get("supabase", False) or _storage.get("r2", False))
+    )
+    if _smc_run_batch:
+        _smc_rows = []
+        _smc_trade_frames = []
+        _smc_progress = st.progress(0)
+        _smc_status = st.empty()
+        for _smc_idx, _smc_symbol in enumerate(_smc_symbols):
+            _smc_status.write(f"Loading and testing {_smc_symbol} ({_smc_idx + 1}/16)...")
+            _smc_frames = []
+            _smc_sources = []
+            _smc_errors = []
+            if _storage.get("supabase", False):
+                try:
+                    _smc_df = load_supabase_history(_smc_symbol)
+                    if not _smc_df.empty:
+                        _smc_frames.append(_smc_df)
+                        _smc_sources.append("Supabase")
+                except Exception as _smc_err:
+                    _smc_errors.append("Supabase: " + str(_smc_err)[:120])
+            if _storage.get("r2", False):
+                try:
+                    _smc_df = load_r2_history(_smc_symbol)
+                    if not _smc_df.empty:
+                        _smc_frames.append(_smc_df)
+                        _smc_sources.append("Backblaze B2")
+                except Exception as _smc_err:
+                    _smc_errors.append("B2: " + str(_smc_err)[:120])
+            if _smc_frames:
+                _smc_data = pd.concat(_smc_frames, ignore_index=True)
+                _smc_data["Date"] = pd.to_datetime(_smc_data["Date"], errors="coerce", utc=True)
+                for _smc_col in ["Open", "High", "Low", "Close", "Volume"]:
+                    _smc_data[_smc_col] = pd.to_numeric(_smc_data[_smc_col], errors="coerce")
+                _smc_data = _smc_data.dropna(subset=["Date", "Open", "High", "Low", "Close", "Volume"])
+                _smc_data = _smc_data.sort_values("Date").drop_duplicates("Date", keep="last").reset_index(drop=True)
+            else:
+                _smc_data = pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+            _smc_row = {
+                "Symbol": _smc_symbol,
+                "Group": "Marginal" if _smc_symbol in _smc_marginal else "Non-marginal",
+                "Valid Candles": len(_smc_data),
+                "Data Sources": " + ".join(_smc_sources) if _smc_sources else "None"
+            }
+            if len(_smc_data) < 80:
+                _smc_row.update({
+                    "Trades": 0, "Win Rate %": None, "Profit Factor": None,
+                    "Net Return %": None, "Max Drawdown %": None, "Average R": None,
+                    "Status": "Insufficient / no stored data"
+                })
+            else:
+                try:
+                    _smc_result = run_smc_backtest(_smc_data)
+                    _smc_summary = _smc_result.get("summary", {})
+                    _smc_trades = _smc_result.get("trades", pd.DataFrame())
+                    _smc_row.update({
+                        "Trades": int(_smc_summary.get("trade_count", len(_smc_trades))),
+                        "Win Rate %": _smc_summary.get("win_rate_pct"),
+                        "Profit Factor": _smc_summary.get("profit_factor"),
+                        "Net Return %": _smc_summary.get("net_equity_return_pct"),
+                        "Max Drawdown %": _smc_summary.get("max_drawdown_pct"),
+                        "Average R": _smc_summary.get("average_r"),
+                        "Status": "Completed" if not _smc_trades.empty else "No qualifying setup"
+                    })
+                    if not _smc_trades.empty:
+                        _smc_trades = _smc_trades.copy()
+                        _smc_trades.insert(0, "Symbol", _smc_symbol)
+                        _smc_trades.insert(1, "Group", _smc_row["Group"])
+                        _smc_trade_frames.append(_smc_trades)
+                except Exception as _smc_err:
+                    _smc_row.update({
+                        "Trades": 0, "Win Rate %": None, "Profit Factor": None,
+                        "Net Return %": None, "Max Drawdown %": None, "Average R": None,
+                        "Status": "Engine error: " + str(_smc_err)[:160]
+                    })
+            if _smc_errors:
+                _smc_row["Load Notes"] = " | ".join(_smc_errors)
+            _smc_rows.append(_smc_row)
+            _smc_progress.progress((_smc_idx + 1) / len(_smc_symbols))
+        _smc_summary_df = pd.DataFrame(_smc_rows)
+        _smc_all_trades = pd.concat(_smc_trade_frames, ignore_index=True) if _smc_trade_frames else pd.DataFrame()
+        st.session_state["smc_batch_summary"] = _smc_summary_df
+        st.session_state["smc_batch_trades"] = _smc_all_trades
+        _smc_status.success("16-share SMC batch test finished.")
+        st.dataframe(_smc_summary_df, use_container_width=True, hide_index=True)
+        st.download_button(
+            "Download 16-share SMC summary CSV",
+            _smc_summary_df.to_csv(index=False).encode("utf-8"),
+            file_name="dse_16_share_smc_summary.csv",
+            mime="text/csv"
+        )
+        if not _smc_all_trades.empty:
+            st.subheader("All SMC trades")
+            st.dataframe(_smc_all_trades, use_container_width=True, hide_index=True)
+            st.download_button(
+                "Download all SMC trades CSV",
+                _smc_all_trades.to_csv(index=False).encode("utf-8"),
+                file_name="dse_16_share_smc_trades.csv",
+                mime="text/csv"
+            )
+    elif st.session_state.get("smc_batch_summary") is not None:
+        st.caption("Last completed 16-share SMC batch result")
+        st.dataframe(st.session_state["smc_batch_summary"], use_container_width=True, hide_index=True)
 
     st.subheader("SQURPHARMA — First Storage Test")
     _sq_test = st.button(
