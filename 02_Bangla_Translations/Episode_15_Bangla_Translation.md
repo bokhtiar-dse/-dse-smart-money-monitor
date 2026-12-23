@@ -1261,3 +1261,134 @@ Aggressive ও Conservative পদ্ধতির বিষয়গুলোও �
 - Trend থেকে Sideways-এ যাওয়ার ক্ষেত্রেও একটি বিপরীত Zone ভাঙার কথা তিনি ব্যাখ্যা করেছেন।
 
 তিনি বলেন, Advanced Trend Analysis খুব গুরুত্বপূর্ণ ও তুলনামূলক কঠিন বিষয়। প্রচলিত Higher High, Higher Low, Lower High ও Lower Low ধারণার সঙ্গে এর কিছু মিল থাকলেও, ধারাবাহিকভাবে একটি Pattern তৈরি হলে পুরো চিত্র বদলে যেতে পারে। পৃষ্ঠা ৫০-এর শেষ বাক্যটি Maruti-র উদাহরণ শুরু করার সময় অসমাপ্ত অবস্থায় শেষ হয়েছে; পরবর্তী ব্যাখ্যা অনুমান করে যোগ করা হয়নি।
+
+
+## মূল DOCX পৃষ্ঠা ৫১
+
+**2:04:09 — Advanced Trend Analysis থেকে WIT Trade শনাক্তকরণ**
+
+বক্তা Maruti-র আগের উদাহরণে ফিরে বলেন, Price-এর গঠনে সামান্য পরিবর্তন বা নতুন Pattern তৈরি হলেই বিশ্লেষণের চিত্র বদলে যেতে পারে। কোনো কোনো ক্ষেত্রে আগের স্তর পর্যন্ত অপেক্ষা না করেই কাছাকাছি জায়গায় Confirmation পাওয়া যেতে পারে। সেখান থেকেই Short-এর জন্য WIT Trade শনাক্ত করার ধারণা তিনি ব্যাখ্যা করেন। একটি নির্দিষ্ট Area-তে WIT সুযোগ না তৈরি হলে পরের Area-তেও সুযোগ পাওয়া যেতে পারে।
+
+তিনি বলেন, আগের ক্লাসে শেখা বিষয়গুলোকে পরের ক্লাসে আবার সংযুক্ত করে কীভাবে প্রচলিত বিশ্লেষণের চেয়ে এক ধাপ এগিয়ে থাকা যায়, তা দেখানো হয়েছে। তাঁর মতে, Advanced Trend Analysis এই পদ্ধতির একটি উন্নত অংশ।
+
+**2:04:49 — All-Time Low বা Demand Zone না থাকলে Trend Confirmation**
+
+বক্তা বলেন, কোনো Price যদি All-Time Low-এর কাছাকাছি থাকে বা তার নিচে কোনো Demand Zone না থাকে, তাহলে Daily Time Frame-এ Uptrend নিশ্চিত হওয়ার জন্য দুটি Supply Zone ভাঙতে হবে। এমন হলে Leg-in হিসেবে Drop এবং Leg-out হিসেবে Rally-এর গঠন বিবেচনা করা যায়। সেখানে সামান্য Base Candle তৈরি হলেও Base-এর উপস্থিতি নিশ্চিত হতে পারে। তাঁর উদাহরণে Weekly Location-ও নিশ্চিত থাকে; তবে Trend Confirmation-কে তিনি ১০০% নিশ্চিত বলে বর্ণনা করেন। এরপর ১২৫, ৭৫, ২৪০ বা ৬০ মিনিটের মতো বিভিন্ন Execution Time Frame-এ ভালো Entry পাওয়া যেতে পারে—এমন সম্ভাবনার কথা বলেন। এগুলো বক্তার ক্লাসের উদাহরণ, নিশ্চয়তাপ্রাপ্ত ফল নয়।
+
+**2:05:30 — Demand Zone আগে থেকেই থাকলে Confirmation-এর নিয়ম**
+
+বক্তা নিয়মের পার্থক্যটি ব্যাখ্যা করেন। Price যদি আগে থেকেই কোনো Demand Zone-এ এসে থাকে, তাহলে ওই Zone থেকে প্রতিক্রিয়ার পর Uptrend নিশ্চিত করার জন্য দুটি Supply Zone ভাঙার প্রয়োজন নেই; একটি Supply Zone ভাঙাও Confirmation হিসেবে বিবেচিত হতে পারে।
+
+এ কারণেই Confirmation Entry শেখানো হয়েছে। শক্তিশালী Selling Pressure থেকে Price নামলে Demand Zone-এ অন্ধভাবে Trade নেওয়া উচিত নয়; আগে Confirmation প্রয়োজন। এর দুটি কারণ হতে পারে:
+1. Zone বা Entry–Stop Loss-এর ব্যবধান বড় হলে Target-ও বড় হতে পারে, কিন্তু সেখানে পৌঁছাতে সময় লাগতে পারে।
+2. Downtrend চলমান থাকলে Trend নিয়ে সন্দেহ থাকতে পারে; Confirmation পেলে ছোট কোনো Area-তেও তুলনামূলক স্বাভাবিক Trade নেওয়া সম্ভব হতে পারে।
+
+**2:06:11 — Supply Zone Break-এর পর Confirmation Entry**
+
+বক্তা বলেন, সম্ভাব্য Confirmation-এর একটি পদ্ধতি হলো কাছের একটি Supply Zone ভাঙা হয়েছে কি না দেখা। Supply Zone-এর সঙ্গে Base Candle থাকুক বা না থাকুক, সেটি চিহ্নিত করা যেতে পারে। এখনো Supply Zone তৈরি না হয়ে থাকলে পরবর্তী সময়ে তৈরি হওয়া Zone-ও বিবেচনা করা যেতে পারে। যে Price Movement ওই Supply Zone ভেঙেছে, সেটিকে Confirmation-এর অংশ হিসেবে দেখা হবে। বাক্যটি পরের পৃষ্ঠায় চলেছে।
+
+## মূল DOCX পৃষ্ঠা ৫২
+
+পৃষ্ঠা ৫১-এর বক্তব্যের ধারাবাহিকতা: বক্তা বলেন, কোনো Stock-এ ২০–৩০ শতাংশ Correction হলে Confirmation Entry-এর ধারণা কাজে লাগতে পারে।
+
+**2:06:53 — বড় Correction-এর পর Reversal Confirmation-এর অপেক্ষা**
+
+বক্তা একটি গুরুত্বপূর্ণ পয়েন্ট লিখে রাখতে বলেন: কোনো Stock-এ ২০%, ৩০% বা ৪০% Correction হলে এবং WIT বা MIT Trade কার্যকর হবে কি না তা নিয়ে ভয় বা সন্দেহ থাকলে Price Reversal-এর Confirmation-এর জন্য অপেক্ষা করা ভালো। তাঁর মতে, এটি একটি ভালো Approach। Confirmation Entry-এর মাধ্যমে প্রচলিত পদ্ধতির তুলনায় দুই বা তিন ধাপ এগিয়ে থাকা যায়—এমন দাবি তিনি করেন।
+
+তিনি বলেন, Episode 14 পর্যন্ত শেখা Demand/Supply-ভিত্তিক Trader-এর জন্য এই পদ্ধতি সহায়ক। পরবর্তী ক্লাস হবে Sector Analysis নিয়ে; সেটিকে তিনি সহজ ও আনন্দদায়ক ক্লাস হিসেবে পরিচয় করিয়ে দেন। এরপর Revision Class-এর মূল আলোচনা শেষ করেন।
+
+**2:07:34 — Monthly Demand ও Daily Execution-এর উদাহরণ পুনর্বিবেচনা**
+
+বক্তা বলেন, একটি উদাহরণ আবার আলোচনা করা দরকার। এখানে Monthly Demand Zone রয়েছে, আর Execution Time Frame Daily Chart-এর ভেতরে কাজ করছে। Price বর্তমানে Uptrend-এ মনে হলেও Advanced Trend Analysis অনুযায়ী Trend অন্তত Sideways হয়ে গেছে—এমনকি Downtrend-এর ঝুঁকিও থাকতে পারে।
+
+তিনি Chart-এর প্রথম Demand Zone কোথায়, তা দেখিয়ে ব্যাখ্যা করেন। কাছাকাছি থাকা একাধিক Demand Zone-কে একই Area হিসেবে বিবেচনা করা যায়; চাইলে আলাদা Zone হিসেবেও দেখা যেতে পারে। কোনভাবে চিহ্নিত করা হচ্ছে, তার ওপর বিশ্লেষণের ফল নির্ভর করতে পারে।
+
+**2:08:15 — Trend Down হলে Trade-এর ঝুঁকি**
+
+বক্তা বলেন, Entry যদি এমন জায়গায় থাকে যার নিচে Demand Zone ভাঙলে Trend Down হয়ে যাবে, তাহলে Advanced Trend Analysis অনুযায়ী Weekly Trend Down হতে পারে। Simple Moving Average হয়তো তখনো Uptrend দেখাতে পারে, কিন্তু Advanced Trend Analysis ভিন্ন সতর্কতা দিতে পারে।
+
+এই অবস্থায় Trade নেওয়া ঝুঁকিপূর্ণ—বক্তকের মতে, এর দুটি কারণ:
+- Trend Down হওয়ার ঝুঁকি রয়েছে।
+- Trade Score উদাহরণে ৭-এর মধ্যে ৭ হলেও Trend-এর দুর্বলতা আলাদা ঝুঁকি তৈরি করছে।
+
+তবে Price যদি Demand Zone-গুলোকে যথাযথভাবে Respect করে, তাহলে সেটি কিছুটা ইতিবাচক দিক। এ ধরনের পরিস্থিতিতে পরবর্তী সময়ে Level on Top of Level (LOTL) বিষয়টি শেখানো হবে বলে তিনি জানান।
+
+**2:08:57 — Level on Top of Level (LOTL) এবং Zone একত্র করা**
+
+বক্তা বলেন, দুটি Demand Zone কাছাকাছি থাকলে কখনো সেগুলো একত্র করে Trade পরিকল্পনা করা যেতে পারে। উদাহরণে Entry একটি স্তরে এবং Stop Loss নিচের স্তরে রাখা হতে পারে। ২:১ Risk–Reward পেতে অসুবিধা হলে Proximal Line-এর কাছাকাছি Entry নেওয়ার বিকল্পও থাকতে পারে। এ বিষয়গুলো LOTL ক্লাসে আরও বিস্তারিত শেখানো হবে।
+
+## মূল DOCX পৃষ্ঠা ৫৩
+
+পৃষ্ঠা ৫২-এর বক্তব্যের ধারাবাহিকতা: দুটি Zone-এর মাঝামাঝি Entry নেওয়া এবং Risk–Reward উন্নত করার পদ্ধতি বক্তা ব্যাখ্যা করছেন।
+
+**2:09:39 — Time Frame বদলে Zone-এর অবস্থান যাচাই**
+
+বক্তা বলেন, Entry আরও ভালোভাবে নির্ধারণ করতে Time Frame বদলে দেখতে হবে Monthly Chart-এ কী দেখা যাচ্ছে, Weekly Chart-এ কী দেখা যাচ্ছে। Monthly Chart-এ একই চিত্র থাকলেও Weekly Chart-এ আলাদা Line বা Zone পাওয়া যেতে পারে। এরপর Quarterly Chart-এ গেলে Candlestick-এর মাঝখানে থাকা Red ও Green Candle-এর মধ্যবর্তী Price Area-ও বিবেচনা করতে হবে। তিনি Chart-এর Line-গুলো আলাদা করে দেখানোর জন্য রঙ পরিবর্তনের কথা বলেন।
+
+**2:10:22 — Quarterly ও Weekly Zone পাশাপাশি থাকলে**
+
+বক্তা Quarterly ও Weekly Line-এর অবস্থান তুলনা করেন। Weekly Chart-এ Proximal Line অনুযায়ী Entry তুলনামূলক ওপরে; Quarterly Chart অনুযায়ী Price কিছুটা নিচে আসতে পারে। দুই Time Frame-এর Zone কাছাকাছি থাকায় তারা একটি Lower Area-কে ঘিরে রেখেছে।
+
+Quarterly Zone-এর Bottom পর্যন্ত Price নামলে প্রায় ১০৭৫ স্তরে আসতে পারে—এমন একটি সম্ভাব্য স্তর তিনি উদাহরণে বলেন। অন্যদিকে Weekly Zone-এর Proximal Line অনুযায়ী প্রায় ১০৮১ স্তর থেকেও Price ঘুরে দাঁড়াতে পারে। তাই দুই Area-ই বিবেচনায় রেখে Entry পরিকল্পনা করা যায়। এই সংখ্যাগুলো Chart-ভিত্তিক উদাহরণ; অন্য Stock বা সময়ে সরাসরি প্রয়োগযোগ্য নির্দিষ্ট Level নয়।
+
+**2:11:03 — একাধিক Time Frame-এর Demand Zone মিলিয়ে Entry**
+
+বক্তা বলেন, Quarterly ও Weekly Area একত্রে বিবেচনা করলে Entry এমন জায়গায় আসতে পারে, যেখানে Lower Daily Demand Zone-ও রয়েছে। তাঁর পরামর্শ, দুটি Line-এর মাঝামাঝি Entry রাখলে তুলনামূলক নিরাপদ পরিকল্পনা হতে পারে।
+
+উদাহরণে পুরো Research করার পর Trend Score ৬/৭ পাওয়া গেছে। Strength বাড়াতে দুটি Zone একত্র করা হয়েছে; একত্র করলে Trade Score ৭/৭ হিসেবে বিবেচনা করা যেতে পারে। তবে Trend নিয়ে কিছুটা সমস্যা থাকায় Weekly ও Monthly Time Frame-এ ফিরে গিয়ে যাচাই করা হয়েছে। এতে Entry-এর অবস্থান আরও ভালোভাবে বোঝা যায়। Price ১০৯৬ থেকে Reversal করতে পারে—এমন সম্ভাবনা থাকলেও, তা না হলে Quarterly, Weekly ও Daily—তিন Time Frame-এর Demand Zone থেকে প্রতিক্রিয়া আসার সম্ভাবনা বিবেচনা করা হয়েছে। এতে ২:১ Target দ্রুত পাওয়ার সুযোগ থাকতে পারে।
+
+**2:11:45 — অভিজ্ঞতা দিয়ে Entry পরিকল্পনা উন্নত করা**
+
+বক্তা বলেন, Trade খুঁজতে শুরু করলে ধীরে ধীরে নিজের অভিজ্ঞতা তৈরি হবে। উদাহরণে একাধিক Time Frame-এর Demand Zone কাছাকাছি থাকায় Entry, Stop Loss ও Target-এর অবস্থান কিছুটা সমন্বয় করার সুযোগ রয়েছে। তবে এমন পরিবর্তন অভিজ্ঞতা ও পরিস্থিতি বুঝে করতে হবে; প্রতিটি Chart-এ একইভাবে প্রয়োগ করা যাবে না।
+
+## মূল DOCX পৃষ্ঠা ৫৪
+
+পৃষ্ঠা ৫৩-এর বক্তব্যের ধারাবাহিকতা: Quarterly, Weekly ও Daily—তিন Time Frame-এর Demand Zone কাছাকাছি থাকায় Price ওই Area থেকে Reversal করতে পারে। ২:১ Risk–Reward পাওয়া গেলে Exit নেওয়ার উদাহরণও তিনি দেন। অভিজ্ঞতা বাড়ার সঙ্গে সঙ্গে এমন সমন্বয় বোঝা সহজ হবে। এরপর বক্তা Revision Class-এর মূল আলোচনা শেষ করেন।
+
+**2:12:29 — Q&A Session শুরু**
+
+বক্তা জানান, তিনি PPT Share করবেন না। PPT দেখে Notes তৈরি করলে শিক্ষার্থীরা নিজেরা Class থেকে শেখার সুযোগ হারাতে পারে। তাঁর মতে, Revision মানে Class Recording দেখে নিজের Notes তৈরি করা; শুধু PPT দেখা Revision নয়।
+
+শেষ Class-এর পর Notes Unlock করা হবে এবং App-এ দেখা যাবে। তার আগে Notes দেখতে চাইলে Elementary Subscription নেওয়ার কথা বলেন; সেখানে দশম Class পর্যন্ত Elementary Notes পাওয়া যেতে পারে। তবে বক্তা নিজে Notes অন্যের কাছ থেকে নেওয়ার বদলে Class Recording দেখে নিজের Notes তৈরি করার পরামর্শ দেন।
+
+**2:13:09 — Confirmation Entry ব্যক্তিভেদে আলাদা হতে পারে**
+
+একজন শিক্ষার্থী Zone-এ ভয় বা সন্দেহ থাকলে Confirmation নেওয়া যায় কি না জানতে চাইলে বক্তা বলেন, অবশ্যই নেওয়া যায়। এটি প্রত্যেক Trader-এর নিজস্ব Approach। কেউ একটি Trade-কে সর্বোত্তমভাবে সাজিয়ে সরাসরি নিতে পারেন; অন্য কেউ একই Trade Confirmation পাওয়ার পর নিতে পারেন।
+
+ফলে ১০০টি Trade-এর অভিজ্ঞতা সবার একরকম হবে না। প্রত্যেকের Trade Setup ও শেখার অভিজ্ঞতা আলাদা হবে। আজ কেউ Confirmation নিয়ে Trade করছেন, অন্য কেউ সরাসরি Entry নিচ্ছেন; পরবর্তী কোনো Trade-এ তাদের পদ্ধতি বদলেও যেতে পারে।
+
+**2:13:50 — ব্যক্তিগত Trade Journey ও Advanced Trend Analysis**
+
+বক্তা বলেন, কারও Trend Sideways বা Down হলে সেটিও আগে থেকে বিশ্লেষণ করে রাখা সম্ভব। Moving Average-এর ওপর নির্ভর না করে Price কোন কোন Demand Zone-এর দিকে যাচ্ছে এবং Entry কোথায়—তা দেখে সম্ভাব্য Trend সম্পর্কে ধারণা করা যায়। Advanced Trend Analysis-এর সুবিধা হলো, Price ওই স্তরে পৌঁছালে Trend-এর অবস্থা কী হতে পারে, তা আগেই অনুমানভিত্তিকভাবে বিশ্লেষণ করা যায়।
+
+## মূল DOCX পৃষ্ঠা ৫৫
+
+পৃষ্ঠা ৫৪-এর বক্তব্যের ধারাবাহিকতা: বক্তা বলেন, Advanced Trend Analysis-এর মাধ্যমে Price নির্দিষ্ট Area-তে পৌঁছালে Trend কী অবস্থায় থাকতে পারে, তা আগে থেকে বোঝার চেষ্টা করা যায়।
+
+**2:14:31 — Advanced Trend Analysis-এর অগ্রাধিকার**
+
+বক্তা ব্যাখ্যা করেন, Price যদি ওই Area-তে আসে, তাহলে এক বা দুটি Demand Zone ভাঙতে পারে। দুটি Demand Zone ভাঙলে Trend Down হওয়ার সম্ভাবনা তৈরি হবে। তাই শুধু Moving Average-এর Signal-এর জন্য অপেক্ষা করার প্রয়োজন নেই; Zone Structure দেখে আগেই সতর্ক হওয়া যায়।
+
+কোনো Zone Authentic কি না, তা নিয়ে দ্বিধা থাকলে Group-এ Chart-এর ছবি দিয়ে Mentor-কে প্রশ্ন করতে বলেন। প্রয়োজনে তাঁকেও Tag করতে বলা হয়, যাতে Zone-টি গ্রহণযোগ্য কি না তা আলোচনা করা যায়। তিনি আবার বলেন, Trend Down থাকলে Entry নিতে হলে আগের আলোচিত সতর্ক পদ্ধতি অনুসরণ করতে হবে, অথবা Confirmation-এর জন্য অপেক্ষা করতে হবে।
+
+**2:15:13 — Advanced Trend Analysis শেখার সময় ও Box Setting**
+
+বক্তা বলেন, Advanced Trend Analysis একদিনে শেখা সম্ভব নয়; সবার শিখতে কিছুটা সময় লাগবে। কেউ বিষয়টি ভালোভাবে বুঝে গেলে প্রয়োজনে Simple Moving Average-ভিত্তিক পদ্ধতির ওপর নির্ভরতা কমাতে পারেন। তবে Advanced Trend Analysis অতিরিক্ত নিশ্চয়তা দেয়, কারণ Simple Moving Average তখনো Uptrend দেখালেও Advanced Trend Analysis ভিন্ন সতর্কতা দেখাতে পারে। তাঁর মতে, অগ্রাধিকার থাকবে Advanced Trend Analysis-এর ওপর।
+
+এরপর Box-এর Setting বোঝান: Chart-এ Box বসিয়ে সেটির ওপর Click করে Color পরিবর্তন করা যায়। Green Color নির্বাচন করলে Opacity ২৫ রাখা যেতে পারে; Chart-এ কতটা স্পষ্ট দেখা যাচ্ছে তার ওপর Opacity নির্ভর করবে। অন্য Setting পরিবর্তনের প্রয়োজন নেই বলে তিনি জানান।
+
+তিনি বলেন, Execution Time Frame-এর Trend নিয়ে এখানে মূলত ভাবার প্রয়োজন নেই; Intermediate Time Frame-এ Trend যাচাই করতে হবে।
+
+**2:15:54 — পরবর্তী ক্লাসে শেখানো হবে**
+
+একজন শিক্ষার্থীকে ধন্যবাদ জানিয়ে বক্তা বলেন, Gap নিয়েও আলাদা Class হবে। আরও শেখানো হবে:
+- Conventional Pattern
+- Market-এর Bull Trap ও Bear Trap
+- Trailing Stop Loss কীভাবে ব্যবহার করতে হয়
+- Conventional Pattern কখন তৈরি হয়
+- Shooting Star, Morning Star ও Evening Star-এর মতো Candlestick Pattern কেন এবং কীভাবে তৈরি হয়
+- এসব Pattern ব্যবহার করতে হলে কীভাবে ব্যবহার করতে হবে
+
+তিনি বলেন, এসব Pattern-এর প্রয়োজনীয়তা ও কার্যপদ্ধতি ব্যাখ্যা করা হবে; তবে শুধু Pattern-এর নাম জানলেই Trade নেওয়া হবে না।
+
+পৃষ্ঠা ৫৫-এর শেষ বাক্যটি পরবর্তী আলোচনার দিকে চলেছে। DOCX-এ এই পৃষ্ঠার পর আরও একটি পৃষ্ঠা আছে; তাই এখানে সমাপ্তি অনুমান করে লেখা হয়নি।
