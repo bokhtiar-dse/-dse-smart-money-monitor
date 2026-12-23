@@ -6100,7 +6100,7 @@ if _db_ready:
         _wf_status.success("Walk-forward validation completed.")
         if not _wf_df.empty:
             st.dataframe(_wf_df, use_container_width=True, hide_index=True)
-            _wf_tsv = _wf_df.to_csv(index=False, sep="\\t")
+            _wf_tsv = _wf_df.to_csv(index=False, sep="\t")
             st.components.v1.html(
                 "<button id='copy-wf-current' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy validation table</button>"
                 "<script>const d=" + json.dumps(_wf_tsv) + ";const b=document.getElementById('copy-wf-current');"
@@ -6113,7 +6113,7 @@ if _db_ready:
         st.caption("Last completed walk-forward validation")
         _wf_saved = st.session_state["smc_walk_forward_summary"]
         st.dataframe(_wf_saved, use_container_width=True, hide_index=True)
-        _wf_saved_tsv = _wf_saved.to_csv(index=False, sep="\\t")
+        _wf_saved_tsv = _wf_saved.to_csv(index=False, sep="\t")
         st.components.v1.html(
             "<button id='copy-wf-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy validation table</button>"
             "<script>const d=" + json.dumps(_wf_saved_tsv) + ";const b=document.getElementById('copy-wf-saved');"
