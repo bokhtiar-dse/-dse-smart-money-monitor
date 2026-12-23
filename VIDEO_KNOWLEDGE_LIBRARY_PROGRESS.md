@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 20/70 pages | In progress; pages 1–20 committed and verified | Pending until translation complete | Next pages 21–25 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 25/70 pages | In progress; pages 1–25 committed and verified | Pending until translation complete | Next pages 26–30 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1340,3 +1340,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: sectoral constituent weights (Realty, Pharma, Metal); Sector Rotation; Demand/Supply explanation; individual Stock vs Sector behaviour; FMCG example; Nifty Metal Monthly historical chart and Monthly Demand/EMA/Weekly context; Nifty PSU Bank historical zones, sentiment and Quarterly Supply discussion.
 - Historical weights, price levels, forecasts and speaker's claimed calls are attributed to the speaker, not treated as current verified data or guaranteed outcomes. Approved DSE Technical Points maximum remains 13.
 - Episode 16 progress: 20/70 pages. Next batch: pages 21–25.
+
+
+## Episode 16 translation checkpoint — pages 21–25 — 2026-12-23
+- Original Hindi DOCX pages 21–25 read directly from Library; raw source unchanged.
+- Bangla translation pages 21–25 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation commit: `e9f67402c03e6fbadef58ab47d2b7e6e3e5a7894`; fetched back and verified (blob SHA: `95903b5540a1554e7f2a93ac80e9e21b1c0d889c`).
+- Translation now contains 25 sequential page headings (১–২৫); all 19 timestamps found in pages 21–25 are present (56:47 through 1:09:17).
+- Topics: Tata Steel/Nifty Metal chart comparison; Weekly and Monthly Demand/Supply confluence; sector and stock weightage; international news and investor sentiment; Hindalco historical example; multi-stock confluence; broad-market/Nifty support; tested supply zones and potential trap discussion.
+- Historical prices, weightage, forecasts and speaker's claimed calls are attributed to the speaker, not represented as current verified data or guaranteed outcomes. Approved DSE Technical Points maximum remains 13.
+- Episode 16 progress: 25/70 pages. Next batch: pages 26–30.
