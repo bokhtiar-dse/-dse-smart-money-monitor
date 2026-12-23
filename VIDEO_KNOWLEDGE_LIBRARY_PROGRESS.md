@@ -1262,3 +1262,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Trade Score comparison; Leg-out/Leg-in relationship; Mahabharata analogy for Location and Execution; Higher Time Frame support and Confluence; good-Zone definition; Entry Types 1, 2 and 3; individual Risk Management and Trading Psychology; recurring Risk Management revision; maximum 10 quality Trades; 50% Accuracy and 2% risk example; Quality over Quantity; Location/Trend/Execution alignment; limits of control over Market movement and adherence to Trading Rules.
 - The source page 45 ends mid-sentence; no missing continuation was invented. OCR-unclear portions were not guessed.
 - Episode 15 progress: 45/56 pages. Next batch: pages 46–50.
+
+
+## Episode 15 checkpoint — pages 46–50 — 2026-12-23
+- Original Hindi DOCX pages 46–50 read directly from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 46–50 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `5a0577c146e8bcdbfa50c72560e3fdaabb1e0fc2`; missing page 47 timestamp correction commit: `650f3957a895152f926190b11744a3e77bd2f874`.
+- Translation file fetched back and verified: exactly 50 page headings, pages 1–50 sequential with no missing or duplicate page headings; all 17 source timestamps from this batch are present.
+- Topics: accuracy expectations and market uncertainty; 0.5% risk and 100 quality-trade learning task; MIT/WIT and higher-timeframe context; lower-timeframe zones breaking higher-timeframe zones; top-down approach and avoiding risky trades; moving averages as lagging indicators; Golden/Death Crossover as supplementary confluence; EMA 20 as an additional confluence, not a standalone entry signal; Advanced Trend Analysis and one-/two-zone break logic.
+- OCR-unclear calculation details were not guessed. Speaker's numerical examples are presented as lecture examples, not guaranteed returns. Page 50 ends mid-sentence during the Maruti example; continuation was not invented. Raw Hindi DOCX unchanged.
+- Episode 15 progress: 50/56 pages. Next batch: pages 51–55.
