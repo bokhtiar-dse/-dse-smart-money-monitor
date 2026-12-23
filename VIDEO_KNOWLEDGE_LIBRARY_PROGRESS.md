@@ -912,3 +912,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 25 ends during PNB Housing Yearly Timeframe example; no continuation invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 25/64 pages. Next batch: pages 26–30.
+
+
+## Episode 13 translation checkpoint — pages 26–30 — 2026-12-23
+- Original Hindi DOCX pages 26–30 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 26–30 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–25 preserved.
+- Translation commit: `289b7e0f7a027b9c2cab3a4e0139c97f4977990d`; fetched back and verified; current translation blob SHA: `2b64425bb0afeb36acbfbb143690b6ae5dbf54d0`.
+- Read-back audit: 30 page headings found; sequential 1–30: PASS.
+- Source timestamps for pages 26–30 checked: missing 1:11:17.
+- Topics: PNB Housing multi-timeframe EMA/zone confluence; EMA support as supplementary factor; Coforge example and Half-Yearly EMA support; risks of panic/uncertain stocks for beginners; trading vs investment distinction; EMA not mandatory for a valid trade; Monthly-to-Weekly top-down execution selection.
+- Page 30 ends during execution/Monthly-area discussion; no continuation invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 30/64 pages. Next batch: pages 31–35.
