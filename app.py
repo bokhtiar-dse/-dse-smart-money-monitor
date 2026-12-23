@@ -5856,9 +5856,16 @@ if _db_ready:
         st.dataframe(_tf_df, use_container_width=True, hide_index=True)
         _tf_tsv = _tf_df.to_csv(index=False, sep="\t")
         st.components.v1.html(
-            "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
-            "onclick=\"navigator.clipboard.writeText(" + json.dumps(_tf_tsv) + ").then(()=>this.innerText='Copied!').catch(()=>this.innerText='Copy failed')\">"
-            "📋 Copy timeframe analysis</button>", height=42
+            "<button id='copy-timeframe-current' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
+            "<script>"
+            "const copyData = " + json.dumps(_tf_tsv) + ";"
+            "const copyBtn = document.getElementById('copy-timeframe-current');"
+            "copyBtn.addEventListener('click', async () => {"
+            "try { await navigator.clipboard.writeText(copyData); copyBtn.innerText = '✓ Copied'; }"
+            "catch (err) { const area=document.createElement('textarea'); area.value=copyData; document.body.appendChild(area); area.select(); const ok=document.execCommand('copy'); area.remove(); copyBtn.innerText=ok?'✓ Copied':'Copy failed'; }"
+            "setTimeout(() => copyBtn.innerText='📋 Copy analysis table', 1800);"
+            "});"
+            "</script>", height=48
         )
     elif st.session_state.get("smc_timeframe_summary") is not None:
         st.caption("Last completed timeframe comparison")
@@ -5866,9 +5873,16 @@ if _db_ready:
         st.dataframe(_tf_saved, use_container_width=True, hide_index=True)
         _tf_saved_tsv = _tf_saved.to_csv(index=False, sep="\t")
         st.components.v1.html(
-            "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
-            "onclick=\"navigator.clipboard.writeText(" + json.dumps(_tf_saved_tsv) + ").then(()=>this.innerText='Copied!').catch(()=>this.innerText='Copy failed')\">"
-            "📋 Copy timeframe analysis</button>", height=42
+            "<button id='copy-timeframe-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
+            "<script>"
+            "const copyData = " + json.dumps(_tf_saved_tsv) + ";"
+            "const copyBtn = document.getElementById('copy-timeframe-saved');"
+            "copyBtn.addEventListener('click', async () => {"
+            "try { await navigator.clipboard.writeText(copyData); copyBtn.innerText = '✓ Copied'; }"
+            "catch (err) { const area=document.createElement('textarea'); area.value=copyData; document.body.appendChild(area); area.select(); const ok=document.execCommand('copy'); area.remove(); copyBtn.innerText=ok?'✓ Copied':'Copy failed'; }"
+            "setTimeout(() => copyBtn.innerText='📋 Copy analysis table', 1800);"
+            "});"
+            "</script>", height=48
         )
 
     st.subheader("SQURPHARMA — First Storage Test")
