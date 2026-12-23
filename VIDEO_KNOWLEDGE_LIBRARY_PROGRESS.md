@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 50/70 pages | In progress; pages 1–50 committed and verified | Pending until translation complete | Next pages 51–55 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 55/70 pages | In progress; pages 1–55 committed and verified | Pending until translation complete | Next pages 56–60 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1401,3 +1401,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Nifty Private Bank/PSU Bank confluence gaps, Market Psychology, MIT Trade, Follow-up Demand Zone quality, Weekly/Monthly/Quarterly Demand confluence, Bank Nifty constituent structure.
 - Speaker's forecasts and historical levels are attributed to the speaker, not treated as verified predictions or recommendations. Approved Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
 - Episode 16 progress: 50/70 pages. Next batch: pages 51–55.
+
+
+## Episode 16 translation checkpoint — pages 51–55 — 2026-12-23
+- Original Hindi DOCX pages 51–55 read directly from Library; raw source unchanged.
+- Bangla translation pages 51–55 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation commit: `8ff551f7775144cf5826ff73d49cdcce22016cbf`; fetched back and verified (blob SHA: `58f86f0030914794000408f2eb8fdd59a4f73b8e`).
+- Translation contains 55 sequential page headings; all 19 source timestamps from pages 51–55 are present (2:18:22 through 2:31:08).
+- Topics: long-term multi-timeframe Demand Zone confluence; HDFC Bank, ICICI Bank and Axis Bank; Bank Nifty; Follow-up Demand Zone quality; Retail Investor panic and Market Psychology.
+- Historical levels and forecasts are attributed to the speaker, not presented as current recommendations or guaranteed outcomes. Approved Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
+- Episode 16 progress: 55/70 pages. Next batch: pages 56–60.
