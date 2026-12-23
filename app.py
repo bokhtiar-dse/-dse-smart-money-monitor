@@ -5933,19 +5933,28 @@ if _db_ready:
         _saved_corr = st.session_state.get("score_calibration_correlation")
         _saved_symbol = st.session_state.get("score_calibration_symbol")
         if _saved_q is not None or _saved_t is not None:
-            st.markdown("**Score Calibration Analysis — saved results**")
-            if _saved_q is not None and not _saved_q.empty:
-                st.markdown("SMC Quality Score")
-                st.dataframe(_saved_q, use_container_width=True, hide_index=True)
-            if _saved_t is not None and not _saved_t.empty:
-                st.markdown("Technical Points")
-                st.dataframe(_saved_t, use_container_width=True, hide_index=True)
-            if _saved_corr is not None and not _saved_corr.empty:
-                st.markdown("Score vs actual outcome")
-                st.dataframe(_saved_corr, use_container_width=True, hide_index=True)
-            if _saved_symbol is not None and not _saved_symbol.empty:
-                with st.expander("Per-share score calibration details"):
-                    st.dataframe(_saved_symbol, use_container_width=True, hide_index=True)
+            _cal_visible = st.session_state.get("show_score_calibration", False)
+            _cal_button_label = (
+                "🙈 Hide Score Calibration Analysis" if _cal_visible
+                else "📊 Show Score Calibration Analysis"
+            )
+            if st.button(_cal_button_label, key="toggle_score_calibration"):
+                _cal_visible = not _cal_visible
+                st.session_state["show_score_calibration"] = _cal_visible
+            if _cal_visible:
+                st.markdown("**Score Calibration Analysis — saved results**")
+                if _saved_q is not None and not _saved_q.empty:
+                    st.markdown("SMC Quality Score")
+                    st.dataframe(_saved_q, use_container_width=True, hide_index=True)
+                if _saved_t is not None and not _saved_t.empty:
+                    st.markdown("Technical Points")
+                    st.dataframe(_saved_t, use_container_width=True, hide_index=True)
+                if _saved_corr is not None and not _saved_corr.empty:
+                    st.markdown("Score vs actual outcome")
+                    st.dataframe(_saved_corr, use_container_width=True, hide_index=True)
+                if _saved_symbol is not None and not _saved_symbol.empty:
+                    with st.expander("Per-share score calibration details"):
+                        st.dataframe(_saved_symbol, use_container_width=True, hide_index=True)
     _smc_run_batch = st.button(
         "🧪 Run 16-Share SMC Batch Backtest",
         type="primary",
