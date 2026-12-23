@@ -1185,9 +1185,13 @@ Aggressive ও Conservative পদ্ধতির বিষয়গুলোও �
 
 বক্তা আগের উদাহরণগুলো মনে করিয়ে দিয়ে বলেন, কোনো Location Weekly বা Monthly হতে পারে এবং সেখানে একাধিক Execution সুযোগ থাকতে পারে। তিনি শ্রীকৃষ্ণ–অর্জুনের উপমা ব্যবহার করেন: কোনো অবস্থান খুব শক্তিশালী হলে Aggressive হওয়া যায়; কিন্তু Price যদি ওই শক্তিশালী Supply-এর বদলে অন্য কোনো Supply-তে গিয়ে আঘাত করে, তাহলে Aggressive হওয়া উচিত নয়। ১২৫ মিনিটের Demand Zone যদি অন্তত একটি Supply Zone ভেঙে থাকে, তাহলে সেটি নিজের শক্তি দেখিয়েছে—এমন একটি অতিরিক্ত বিবেচনা পাওয়া যায়।
 
-**1:56:33 — Lower Time Frame-এর Zone Higher Time Frame-এর Zone ভাঙলে**
+**1:55:51 — Lower Time Frame-এর Demand-এর শক্তি**
 
-বক্তা বলেন, Lower Time Frame-এর Demand Zone যদি Higher Time Frame-এর Supply Zone ভেঙে দেয়, তাহলে Lower Time Frame-এর Demand-এর শক্তি আরও প্রমাণিত হয়। একইভাবে, Lower Time Frame-এর Supply যদি Higher Time Frame-এর Demand Zone ভেঙে দেয়, তাহলে ওই Supply-ও শক্তিশালী হওয়ার ইঙ্গিত দেয়। Price নিচে নামলে Weekly Supply কাজ করবে, নাকি ১২৫ মিনিটের Execution Supply—তা নির্ভর করবে কোন Zone বেশি শক্তিশালী তার ওপর।
+বক্তা বলেন, Lower Time Frame-এর Demand Zone যদি Higher Time Frame-এর Supply Zone ভেঙে দেয়, তাহলে Lower Time Frame-এর Demand-এর শক্তি আরও প্রমাণিত হয়।
+
+**1:56:33 — Lower Time Frame-এর Supply-এর শক্তি**
+
+একইভাবে, Lower Time Frame-এর Supply যদি Higher Time Frame-এর Demand Zone ভেঙে দেয়, তাহলে ওই Supply-ও শক্তিশালী হওয়ার ইঙ্গিত দেয়। Price নিচে নামলে Weekly Supply কাজ করবে, নাকি ১২৫ মিনিটের Execution Supply—তা নির্ভর করবে কোন Zone বেশি শক্তিশালী তার ওপর।
 
 ## মূল DOCX পৃষ্ঠা ৪৮
 
