@@ -900,3 +900,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 20 ends during Weekly Timeframe review; no continuation invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 20/64 pages. Next batch: pages 21–25.
+
+
+## Episode 13 translation checkpoint — pages 21–25 — 2026-12-23
+- Original Hindi DOCX pages 21–25 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 21–25 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–20 preserved.
+- Translation commit: `e86e80a106d80d6ca231b4c42aa4269990830179`; fetched back and verified; current translation blob SHA: `cf5aae697170b7e718d7b9ae30e2bdd23aa51885`.
+- Read-back audit: 25 page headings found; sequential 1–25: PASS.
+- Source timestamps for pages 21–25 checked: all 17 timestamps present.
+- Topics: multi-timeframe EMA 20 confluence near execution area; lecture's proposed extra EMA score (not applied to approved 13-point engine); learning theory before requesting stock views; mentorship and self-directed analysis; stock tracking, journaling and marking higher-timeframe zones; EMA 20 setup examples.
+- Page 25 ends during PNB Housing Yearly Timeframe example; no continuation invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 25/64 pages. Next batch: pages 26–30.
