@@ -1028,3 +1028,152 @@ Price দীর্ঘ সময় ধরে বাড়ার পর Selling Pressur
 তিনি একটি Monthly Demand Zone-এর Support-কে গুরুত্বপূর্ণ হিসেবে দেখান। মূল বক্তব্য হলো, একাধিক Time Frame-এর Supply ও Demand Zone আলাদা করে পরীক্ষা করে Price কোথায় Close করছে এবং কোথায় Support পাচ্ছে—তা বোঝা জরুরি।
 
 মূল DOCX পৃষ্ঠা ৪০-এর পাঠ্যাংশ এখানে শেষ হয়েছে; পরবর্তী আলোচনা পৃষ্ঠা ৪১-এ অব্যাহত।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪১
+
+**1:50:56 — Monthly, Weekly, Half-yearly ও Yearly Demand Zone-এর অবস্থান**
+
+বক্তা Monthly Chart-এ দেখান, Monthly Chart-এর Bottom-এর কাছেই Weekly Demand Zone রয়েছে। Price একবার Monthly Proximal Line-এর ওপরে চলে গিয়েছিল; পরে নিচে নেমে Monthly ও Weekly Zone-এর Bottom-এর কাছে এসেছে। সেখানে Monthly Distal এবং Weekly Bottom-এর একটি Pattern Area—বক্তা প্রথমে RBD বলে সংশোধন করে DBR (Drop–Base–Rally) বলেন—এর মধ্যে Price এসেছে। এখন Price সেখানে Consolidation করছে।
+
+তবে বক্তা বলেন, একটি বিষয় এখনো পুরোপুরি নিশ্চিত নয়। Half-yearly ও Yearly Supply Zone Price অতিক্রম করলেও সংশ্লিষ্ট Time Frame-এ Close দিতে পারেনি। তাই Price যদি সেখান থেকে ফিরে আসে, তাহলে Half-yearly Demand Zone পর্যন্ত নামতে পারে। তিনি দেখান, ওই এলাকায় Half-yearly এবং Quarterly Demand Zone-ও রয়েছে।
+
+**1:51:38 — একাধিক Time Frame-এর Demand Zone-এর Confluence**
+
+বক্তা আগের Monthly Chart-এর ওপরের অংশ এবং Weekly Bottom-এর অবস্থান দেখান। তাঁর পর্যবেক্ষণ অনুযায়ী, একই অঞ্চলে Half-yearly, Quarterly ও Monthly Demand Zone রয়েছে। তিনি বলেন, Price যদি দ্রুত একবার ওই অঞ্চলটি Touch করে, তাহলে তা আকর্ষণীয় Setup হতে পারে।
+
+এরপর তিনি একটি সাধারণ ধারণা ব্যাখ্যা করেন: Consolidation যত বড় হয়, Breakout-ও তত বড় হতে পারে। অর্থাৎ দীর্ঘ Consolidation-এর পর বড় Movement হওয়ার সম্ভাবনার কথা তিনি তুলে ধরেন।
+
+**1:52:19 — Consolidation, Supply Zone ও দেরিতে Entry পাওয়ার আলোচনা**
+
+বক্তা Chart-এ Price-এর দীর্ঘ Consolidation-কে “Garbage” বা এলোমেলো Price Movement হিসেবে বর্ণনা করেন। তাঁর মতে, কেউ যদি পরদিনই Drop-এর পর Rally আশা করে দ্রুত Entry পেয়ে খুশি হন, তবু সামনে তৈরি হওয়া নতুন Supply Zone কিছুদিন Price-কে আটকে দিতে পারে। ফলে শেষ পর্যন্ত একই ধরনের বাধা তৈরি হতে পারে।
+
+তিনি বলেন, Price ধীরে ধীরে উপরে উঠতে উঠতে একাধিক Supply Zone Test করছে। তাই পরদিন Entry না পেয়ে এক, দুই বা তিন মাস পরে Entry পাওয়া গেলেও, তখন হয়তো সামনে বাধা দেওয়ার মতো Supply Zone কম থাকবে। বক্তা একটি Trendline আঁকার উদাহরণ দিয়ে সম্ভাব্য বড় Rally এবং Nifty Realty-র All-time High-এর দিকে যাওয়ার সম্ভাবনা আলোচনা করেন। এটি তাঁর Chart-ভিত্তিক মতামত, নিশ্চিত পূর্বাভাস নয়।
+
+**1:53:00 — Quarterly ও Half-yearly Chart-এ Supply Zone-এর পরীক্ষা**
+
+বক্তা Nifty Realty-র Chart-এ দেখান, Price একাধিক Supply Zone অতিক্রম করেছে এবং এগুলোর অনেকগুলোই Test হয়েছে। তিনি বলেন, বিষয়টি শুধু Monthly Chart-এ নয়, Quarterly Chart-এও দেখা যাচ্ছে; Half-yearly Chart-এও একই ধরনের Structure রয়েছে।
+
+তাঁর বক্তব্য, এই Setup-এ Entry পাওয়া গেলে সম্ভাব্য Movement আকর্ষণীয় হতে পারে। তিনি Nifty Realty-তে Bullish হওয়ার যুক্তি হিসেবে নিজের পূর্ববর্তী Chart Tracking-এর কথা বলেন এবং জানান, Price-এর এই আচরণ পর্যবেক্ষণ করেই DLF-এ Entry নেওয়ার উদাহরণ তিনি আগে আলোচনা করেছিলেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪২
+
+**1:53:42 — Godrej Properties, DLF ও Nifty Realty-র একই সময়ে Demand Zone-এ থাকা**
+
+বক্তা আগের Godrej Properties-এর উদাহরণে ফিরে যান। তিনি বলেন, যে সময় তিনি Godrej Properties নিয়ে আলোচনা করেছিলেন, তখন Stock-টি Yearly, Half-yearly, Quarterly, Monthly এবং Weekly—একাধিক Time Frame-এর Demand Zone-এ ছিল। একই সময়ে High-weightage Stock DLF এবং তার Sector Index Nifty Realty-ও গুরুত্বপূর্ণ Demand Zone-এর কাছাকাছি বা ভেতরে ছিল।
+
+বক্তার যুক্তি, একটি High-weightage Stock, আরেকটি High-weightage Stock এবং সংশ্লিষ্ট Sector Index—তিনটিই একই সময়ে Demand Zone-এ থাকলে সেটি তাঁর কাছে শক্তিশালী Confluence। Price আগের উচ্চ অবস্থান থেকে নেমে এলেও তিনি শুধু পতন দেখে ভয় পাওয়ার কারণ দেখেন না; তাঁর মতে, উপরের দিকে বাধা দেওয়ার মতো Supply Zone-গুলো যদি আগেই Test হয়ে যায়, তাহলে Price-এর নিচে নামার পর পুনরায় ওঠার পথে বাধা তুলনামূলক কম থাকতে পারে।
+
+**1:54:23 — Confirmation-এর অপেক্ষা ও Trader-এর অভিজ্ঞতার ভূমিকা**
+
+বক্তা বলেন, Rally চলার সময় উপরের Supply Zone-গুলো একে একে Test হয়ে গেলে Price-কে আটকে দেওয়ার মতো শক্তিশালী Supply কমে যেতে পারে। বিপরীতভাবে, Downtrend-এর সময় নিচের Demand Zone-গুলো Test হতে হতে Price-এর পতন থামার সম্ভাবনা তৈরি হতে পারে।
+
+তিনি নিজের পূর্ববর্তী অভিজ্ঞতার ভিত্তিতে বলেন, কোনো Setup-এর সম্ভাব্য Breakout সম্পর্কে তাঁর Research-ভিত্তিক ধারণা থাকলে তিনি সব সময় Confirmation-এর জন্য অপেক্ষা করেন না। তবে তিনি স্পষ্ট করেন, এটি তাঁর নিজের অভিজ্ঞতা ও Confidence Level-এর কথা; নতুন Trader-দের জন্য এটি সরাসরি অনুসরণ করার নিয়ম নয়।
+
+তিনি শিক্ষার্থীদের Notes করার সময় শুধু Entry-এর যুক্তি নয়, সেদিন কেন তিনি Confirmation-এর অপেক্ষা না করার কথা বলেছিলেন, সেটিও লিখে রাখতে বলেন। কারণ তিনি এই Price Action নিজের অভিজ্ঞতায় দেখেছেন; নতুনদের শুরুতে নিয়ম মেনে চলা এবং CMP-তে (Current Market Price) অন্ধভাবে Trade না নেওয়া উচিত।
+
+**1:55:04 — Research-ভিত্তিক Confidence ও DLF-এর Entry উদাহরণ**
+
+বক্তা বলেন, Trader-এর Confidence Level যেন Ego বা অহংকার থেকে না আসে; সেটি Research ও পর্যবেক্ষণের ভিত্তিতে তৈরি হওয়া উচিত। তাঁর মতে, কোনো Breakout-এর আগে তিনটি Base Candle তৈরি হওয়া এবং পূর্ববর্তী Structure বোঝা গেলে Setup সম্পর্কে আগাম ধারণা তৈরি হতে পারে।
+
+তিনি DLF-এর একটি Position-এর উদাহরণ দেন। তাঁর বক্তব্য অনুযায়ী, তিনি প্রায় 123-এর আশপাশ থেকে DLF ধরে রেখেছিলেন এবং একটি Demand Zone-কে ভিত্তি করেছিলেন। তিনি বলেন, তাঁর Target সম্পর্কে পরে আলোচনা করবেন। এই মূল্য ও Position বক্তার ঐতিহাসিক উদাহরণ; বর্তমান বাজারের Entry বা Target হিসেবে গণ্য করা যাবে না।
+
+**1:55:46 — Nifty Realty-র Multi-timeframe Demand Zone ও সম্ভাব্য Entry**
+
+বক্তা আবার Nifty Realty-র Half-yearly Chart দেখান। তাঁর পর্যবেক্ষণ অনুযায়ী, Half-yearly, Yearly, Quarterly ও Monthly Supply Zone-গুলো Price অতিক্রম করেছে, কিন্তু সংশ্লিষ্ট Time Frame-এ সেগুলোর ওপরে Close দিতে পারেনি। তিনি এমন একটি Entry-এর অপেক্ষার কথা বলেন, যা Quarterly ও Monthly Chart-এ আলাদা রূপে দেখা যাচ্ছে।
+
+তিনি আরও বলেন, Price-এর আগে একটি Monthly Demand Zone-এ দুইবার Reaction হয়েছে। এখন Price-এর Consolidation বা “Garbage” Structure-এর মধ্য দিয়ে আরও নিচের একটি নির্দিষ্ট অঞ্চলে আসার অপেক্ষা করা হচ্ছে, যেখানে তাঁর বিবেচনায় Entry Setup তৈরি হতে পারে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪৩
+
+**1:56:29 — DLF ও Nifty Realty-র Chart Structure-এর মিল**
+
+বক্তা DLF-এর Chart দেখিয়ে বলেন, Nifty Realty-র মতো এখানেও Monthly Chart-এর নিচের দিকে Weekly Demand Zone-এর Bottom রয়েছে। তাঁর মতে, দুই Chart-এর Structure প্রায় একই রকম। Price যদি ওই Bottom-এর কাছে আসে, তাহলে ভালো Trade Opportunity তৈরি হতে পারে।
+
+তিনি DLF-এর Half-yearly Demand Zone-এর পর Quarterly Demand Zone এবং Monthly Chart-এর Lower Demand Zone দেখান। তাঁর বক্তব্য, Nifty Realty-র Chart-এও একই ধরনের স্তর রয়েছে।
+
+**1:57:12 — Nifty Realty, DLF ও Godrej Properties-এর সম্ভাব্য Confluence**
+
+বক্তা বলেন, Nifty Realty এবং DLF-এর Chart-এ প্রায় একই ধরনের Demand Zone Structure দেখা যাচ্ছে। তাঁর ধারণা, দুই জায়গায় একই সময়ে Price এলে সম্ভাব্য Rally শক্তিশালী হতে পারে। একই সময়ে Godrej Properties-ও যদি Demand Zone-এ আসে, তাহলে Sector ও সংশ্লিষ্ট Stock-গুলোর মধ্যে আরও বড় Confluence তৈরি হতে পারে।
+
+তিনি ব্যাখ্যা করেন, দূরের Bottom বা দীর্ঘমেয়াদি অবস্থান নিয়ে তাঁর আলোচনা Investment-এর সঙ্গে সম্পর্কিত; আর কাছের Price Movement ও Entry নিয়ে আলোচনা Trading-এর অংশ।
+
+এরপর তিনি DLF-এর কয়েকটি সম্ভাব্য Target উল্লেখ করেন: **655, 778 এবং 1075**। তিনি বলেন, Monthly Chart বিবেচনা করে এই Target-গুলো বলেছেন।
+
+**1:57:53 — Quarterly Supply Zone ও DLF-এর সম্ভাব্য Target**
+
+বক্তা DLF-এর Quarterly Chart-এ Switch করে বলেন, তাঁর চিহ্নিত Structure অনুযায়ী 1075-এর আগে আর কোনো Supply Zone দেখা যাচ্ছে না। তবে তিনি একটি Red Candle-এর উদাহরণ দেন, যেখানে Price একটি নির্দিষ্ট জায়গা পর্যন্ত নেমে সেখানে Close না করে অন্য জায়গায় Close করেছিল; পরের Candle প্রথমে ওপরে উঠলেও পরে নিচে নেমেছিল। তাঁর মতে, এই আচরণ ওই অঞ্চলে Supply বা Selling Pressure থাকার ইঙ্গিত দিতে পারে।
+
+তিনি Monthly Chart-এ একটি Supply Zone এবং DBD (Drop–Base–Drop) Pattern দেখান, যা সাময়িকভাবে Price-কে থামাতে পারে বলে মনে করেন। তবে তাঁর আলোচনায় 1075-কে দীর্ঘমেয়াদি Target হিসেবে উল্লেখ করা হয়েছে। Nifty Realty ও Godrej Properties থেকে যত বেশি Support পাওয়া যাবে, তাঁর মতে Setup-এর ওপর Confidence তত বাড়বে।
+
+**1:58:34 — Nifty FMCG-তে সংক্ষিপ্ত আলোচনা**
+
+বক্তা Nifty Bank-এ যাওয়ার আগে Nifty FMCG দ্রুত দেখান। তিনি বলেন, Nifty Metal বা PSU Bank-এর মতো Nifty FMCG-তে একই ধরনের বড় Correction বা জটিল Price Structure দেখা যাচ্ছে না। বরং Index-টি ধারাবাহিকভাবে Higher High তৈরি করে উপরে উঠেছে।
+
+তিনি Nifty FMCG-র বিস্তারিত Analysis না করে শিক্ষার্থীদের নিজেরা Chart পর্যবেক্ষণ করতে বলেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪৪
+
+**1:59:16 — Nifty FMCG-র Quarterly Demand Zone ও Covid-পরবর্তী Price Behaviour**
+
+বক্তা Nifty FMCG-র Quarterly Chart-এ বলেন, Index-টি এখন পর্যন্ত কোনো Quarterly Demand Zone ভাঙেনি। তিনি কয়েকটি DBR (Drop–Base–Rally) ও RBR (Rally–Base–Rally) Pattern দেখান এবং বলেন, Pattern-গুলোর মান খুব ভালো না হলেও Price সেগুলো থেকে উপরে উঠেছে।
+
+তাঁর ব্যাখ্যা অনুযায়ী, Covid-সহ বিভিন্ন বৈশ্বিক ঘটনা সত্ত্বেও খাদ্য ও নিত্যপ্রয়োজনীয় পণ্যের চাহিদা বজায় থাকে। FMCG পণ্য Fast-moving Consumer Goods হওয়ায় এগুলোর Demand নিয়মিত থাকে; এ কারণে Sector-টিতে বড় Correction তুলনামূলক কম দেখা যেতে পারে। এটি বক্তার Sector সম্পর্কে ব্যাখ্যা, সর্বক্ষেত্রে প্রযোজ্য নিশ্চয়তা নয়।
+
+**1:59:56 — HDFC Bank-এর উদাহরণ ও নিয়মিত Mutual Fund Buying**
+
+বক্তা HDFC Bank-এর Chart দেখান। তাঁর মতে, Covid-এর সময় বড় Correction হলেও Stock-টি দীর্ঘমেয়াদে বারবার উপরে উঠেছে। তিনি বলেন, Mutual Fund-গুলোর কাছে HDFC Bank একটি পছন্দের Large-cap Stock এবং অনেক Fund-এর Top Holdings-এর মধ্যে থাকে।
+
+তিনি SIP-এর মাধ্যমে বিভিন্ন দিনে নিয়মিত অর্থ বিনিয়োগ হওয়ার কথা উল্লেখ করেন। তাঁর যুক্তি, নিয়মিত Institutional বা Mutual Fund Buying থাকলে Stock-এ বড় পতনের সম্ভাবনা কমতে পারে। এটি তাঁর ব্যাখ্যা; কোনো Stock-এ পতন হবে না—এমন নিশ্চয়তা নয়।
+
+**2:00:37 — HDFC Bank-এর Weekly Supply ও Daily Demand Zone**
+
+বক্তা HDFC Bank-এর Weekly Chart-এ একটি Supply Zone দেখান, যেখান থেকে Merger-সংক্রান্ত News-এর পর Price নিচে নেমেছিল বলে তিনি ব্যাখ্যা করেন। পরে Price আবার উপরে ওঠার চেষ্টা করে। ওই অঞ্চলে অবশিষ্ট Supply Price-কে আটকে রেখেছিল এবং Consolidation তৈরি হয়েছিল বলে তাঁর পর্যবেক্ষণ।
+
+এরপর তিনি Daily Chart-এ নেমে Weekly Candle-এর ভেতরের Price Movement বিশ্লেষণ করেন। তাঁর বক্তব্য, Weekly ও Daily Time Frame-এ একাধিক Supply এবং Demand Area Price-এর চলাচলকে প্রভাবিত করেছে।
+
+**2:01:17 — Daily Demand Zone থেকে Buying-এর চেষ্টা**
+
+বক্তা Weekly Supply Zone থেকে Price-এর পতন, অবশিষ্ট Supply-তে আটকে যাওয়া এবং পরবর্তী Consolidation দেখান। Daily Chart-এ আরও নিচে গিয়ে তিনি একটি DBR (Drop–Base–Rally) Demand Zone চিহ্নিত করেন।
+
+তাঁর মতে, ওই Daily Demand Zone থেকে শক্তিশালী Buying আসার চেষ্টা দেখা যাচ্ছে। এই Price Behaviour দেখে তিনি অনুমান করেন, Nifty Bank-কে আবার All-time High-এর দিকে নিয়ে যাওয়ার মতো শক্তি HDFC Bank-এ থাকতে পারে। এটি তাঁর সম্ভাব্যতা-ভিত্তিক মতামত, নিশ্চিত ফল নয়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪৫
+
+**2:01:58 — HDFC Bank-এর Buying Strength ও Nifty Bank-এর সম্ভাবনা**
+
+বক্তা বলেন, HDFC Bank-এর Chart-এ Price একাধিক Supply ও Demand Zone Test করেছে এবং বর্তমানে যে Buying Behaviour দেখা যাচ্ছে, তা তাঁর কাছে Bullish মনে হচ্ছে। তাঁর অনুমান, এই শক্তি Nifty Bank-কে দ্রুত All-time High-এর দিকে নিয়ে যেতে পারে।
+
+এরপর তিনি বলেন, HDFC Bank-এর মতো Stock-এ যদি Price নিচে নামে, তাহলে কতদূর নামতে পারে তা বুঝতে Nifty Bank-এর Structure-ও দেখতে হবে।
+
+**2:02:39 — Nifty Bank-এর Daily Structure ও পূর্ববর্তী MIT Trade**
+
+বক্তা বলেন, Nifty Bank-এর Daily Structure দেখে তিনি ভবিষ্যতে কী ঘটতে পারে এবং কোন কোন ঘটনার সম্ভাবনা রয়েছে, সে বিষয়ে নিজের ধারণা ব্যাখ্যা করতে পারবেন। তিনি আগের একটি Class-এর MIT Trade-এর উদাহরণ স্মরণ করিয়ে দেন।
+
+তিনি Nifty Bank-এর Monthly Location ও Daily Execution দেখান। তাঁর বক্তব্য, একই ধরনের Setup শুধু Nifty Bank-এ নয়, HDFC Bank এবং ICICI Bank-এর মতো High-weightage Stock-এও ছিল। তখন Market নিয়ে অনেকের ভয় থাকলেও পরে Price Rally করে All-time High-এ পৌঁছেছিল বলে তিনি উল্লেখ করেন।
+
+**2:03:19 — Nifty Bank-এর বিভিন্ন Demand Zone ও Price Support**
+
+বক্তা All-time High থেকে Price নিচে নামার পর বিভিন্ন Demand Zone কীভাবে Price-কে থামানোর চেষ্টা করেছে, তা দেখান। তিনি বলেন, আগের ভিডিওগুলোতে Nifty Bank ও Bank Nifty-র View নিয়ে যেসব Zone আলোচনা করেছিলেন, সেগুলো একে একে Price-কে Support দেওয়ার চেষ্টা করেছে।
+
+তাঁর পর্যবেক্ষণ অনুযায়ী, Price যত নিচে এসেছে, ভালো Quality-র Demand Zone-গুলো ততই পতন থামানোর চেষ্টা করেছে। বর্তমান Price অবস্থান থেকে তিনি আগের MIT Trade কেন ভালো চলেছিল, তার কারণ ব্যাখ্যা করতে চান।
+
+**2:04:00 — Nifty ও Nifty Financial Services-এর Monthly Demand Zone**
+
+বক্তা বলেন, আগের MIT Trade ভালো চলার একটি কারণ ছিল Nifty-র Monthly Demand Zone-এ Price-এর অবস্থান। তিনি আরও দেখান, Nifty Financial Services-ও Monthly Demand Zone-এর মধ্যে ছিল। Nifty Bank-ও একইভাবে গুরুত্বপূর্ণ Demand Zone-এ ছিল।
+
+তাঁর যুক্তি, Nifty, Nifty Financial Services এবং Nifty Bank—এই তিনটি গুরুত্বপূর্ণ Index একই সময়ে Demand Zone-এ থাকলে Market-এর উপরে ওঠার সম্ভাবনার পক্ষে তা একটি Confluence তৈরি করে। তবে তিনি স্পষ্ট করেন, Price অবশ্যই উপরে যাবে এমন নয়; যদি উপরে যায়, তাহলে অবাক হওয়ার কারণ নেই।
+
+**2:04:42 — Weekly Structure-এর Test ও পরবর্তী পর্যবেক্ষণ**
+
+বক্তা বলেন, Nifty Bank-এর Weekly Structure যথাযথভাবে Test হয়েছে, যা তাঁর কাছে কিছুটা Confidence তৈরি করছে। তবে বর্তমান Market Price-এ কী ধরনের Movement হতে পারে, তা বোঝার জন্য Nifty এবং অন্যান্য Index-এর Structure-ও একসঙ্গে পর্যবেক্ষণ করতে হবে। মূল বক্তব্য হলো, একটি Index একা না দেখে সংশ্লিষ্ট Broad Market ও High-weightage Index-গুলোর Demand Zone এবং Time Frame মিলিয়ে বিশ্লেষণ করা।
