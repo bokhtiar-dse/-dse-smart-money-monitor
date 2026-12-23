@@ -39,7 +39,7 @@ Episode 3 had previously been translated in an earlier Chat, reportedly pages 1�
 - Final translation commit: `96d53369a61b6f27a5dd48123b2d22112cc55cec` (pages 46–47 committed; read-back verified)
 - File read-back verified: yes
 - Technical Points Research: `03_Technical_Points_Research/Episode_04_Zone_Marking_Technical_Points.md` — commit `55ac938e661057a80a5a4b8be99a0786f6159b18`, read-back verified.
-- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_04_Entry_Stoploss_Trading_Strategy.md` — commit `dcebcbd6cf412efbdb9cb1c2af6250c60a680c23` (updated with 2:1 target rule), read-back verified.
+- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_04_Entry_Stoploss_Trading_Strategy.md` — commit `6f2b2b77f75b4bf51350dab9c815f661cb0b185c` (2:1 target and Demand/Supply entry rules; verified), read-back verified.
 - Episode 4 complete: translation 47/47 and both research documents committed.
 - Next: Episode 5.
 
@@ -55,3 +55,11 @@ Episodes 1, 2, and 17 were not found in the prior Library inventory. Recheck onl
 5. Commit the full updated file and verify by reading it back.
 6. Update this tracker with the new verified status.
 7. After all translation pages for an episode are complete, create and commit the two separate research documents.
+
+
+## Episode 5 latest checkpoint
+- Raw Transcript: `Hindi Trading Psychology _ Your Mind vs News _ Trading in the Zone _ Episode_ 5.docx` — 51 pages in Library.
+- Translation: `02_Bangla_Translations/Episode_05_Bangla_Translation.md`
+- Completed: pages 1–5 of 51.
+- Latest checkpoint commit: `2e9e92a239abc5178420d3897b1afbabcde4161c` (pages 1–5 committed; read-back verified).
+- Next: pages 6–10.
