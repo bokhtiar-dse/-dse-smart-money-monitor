@@ -539,7 +539,15 @@ Episode 6 checkpoint update:
 - Technical research preserves the agreed 13-point score; new concepts are candidates only pending formal definitions and DSE backtesting.
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
-| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 5/61 pages | Pending | Pending | Resume pages 6–10 |
+| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 10/61 pages | Pending | Pending | Resume pages 11–15 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
+
+## Episode 11 translation checkpoint — pages 6–10 — 2026-12-23
+- Pages 6–10 translated and appended; earlier pages 1–5 preserved.
+- Translation commit: `71305c7320bc560cc4c1c49f2fcdd80d104b7c04`.
+- Translation read-back blob SHA: `def0a7b9f87679a24cf75c31ef535284306bcab9`.
+- Read-back heading count: 10; sequential page headings 1–10 verified.
+- Topics: supply break and closing confirmation; weekly/daily/125-minute closing strength; comparing higher-timeframe Supply quality with opposing Demand quality; matching Demand timeframe to Supply timeframe; Top-Down scan from Yearly/Half-Yearly/Quarterly/Monthly; avoiding lower-timeframe longs into higher-timeframe Supply; conservative stance until higher-timeframe Supply close-through; DIT/intraday caution.
+- No missing page continuation has been invented; page 10 ends as the speaker starts explaining two additional intraday points.
