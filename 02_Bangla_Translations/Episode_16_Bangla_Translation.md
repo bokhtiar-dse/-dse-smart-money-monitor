@@ -669,3 +669,122 @@ Price দীর্ঘ সময় ধরে বাড়ার পর Selling Pressur
 বক্তা Chart-এ একের পর এক Supply Zone-এর Testing দেখান: Price প্রথম Zone Test করে নিচে এসেছে, পরের Zone-এ গিয়েও প্রতিক্রিয়া দেখিয়েছে, এরপর আরও কয়েকটি Zone Test করেছে। তাঁর ব্যাখ্যায়, এসব Zone ধারাবাহিকভাবে Test হওয়ার ফলেই Chart-এ Trendline তৈরি হয়েছে।
 
 এরপর তিনি Demand Zone-এর Support এবং কীভাবে Market Participant-রা Trap হতে পারেন—সেই প্রসঙ্গ শুরু করেন। মূল DOCX পৃষ্ঠা ২৫-এর পাঠ্যাংশ “ট্র্যাপ” বিষয়ে বাক্যের মাঝখানে শেষ হয়েছে; পরবর্তী আলোচনা পৃষ্ঠা ২৬-এ অব্যাহত।
+
+
+## মূল DOCX পৃষ্ঠা ২৬
+
+**1:09:58 — Bull Trap ও Panic এড়িয়ে চলা**
+
+বক্তা আগের Chart-এর Trendline/Channel Structure দেখিয়ে বলেন, Price যদি Demand Zone-এর একটু ওপরে থাকত, তাহলে পুরো Downside Movement-এর মধ্যে সেটি Bull Trap তৈরি করতে পারত। তাঁর মতে, এ ধরনের Trap-এর কারণে Trader-রা ভুল সংকেত পেয়ে যেতে পারেন। তাই Price বিভিন্ন Zone-এ এলেও শুধু এ কারণে Panic করা উচিত নয়; বরং আগে থেকে নির্ধারিত Chart ও Support-এর বিষয়গুলোতে মনোযোগ রাখতে হবে।
+
+তিনি সতর্ক করেন, Class শেষ হওয়ার পর আবার Moneycontrol, CNBC, Zee Business বা বিভিন্ন Article-এ অতিরিক্ত News খুঁজতে শুরু করলে Trader পুনরায় আবেগ ও ভয়ের দিকে চলে যেতে পারেন। তাঁর পরামর্শ, Market News-এর চেয়ে নিজের বিশ্লেষণ ও Chart Structure-কে গুরুত্ব দিতে হবে।
+
+**1:10:39 — Nifty Metal ও Constituent Stock-এর একই ধরনের Structure**
+
+বক্তা Nifty Metal এবং Hindalco-র Chart পাশাপাশি দেখান। তাঁর মতে, Nifty Metal-এর Demand Zone-এ আসার সময় Hindalco-তেও প্রায় একই ধরনের Price Structure দেখা গিয়েছিল। Downfall-এর Candle-গুলো, বড় Red Candle এবং Demand Zone-এ পৌঁছানোর ধরন দুই Chart-এ তুলনা করে দেখান।
+
+**1:11:21 — একাধিক Demand Zone-এর একই সময়ে Support**
+
+বক্তা বলেন, Monthly Chart-এ Nifty Metal ও Hindalco-র একাধিক Demand Zone রয়েছে। Hindalco, Tata Steel এবং Nifty Metal—তিনটিই যখন কাছাকাছি সময়ে Demand Zone-এ এসেছিল, তখন Recovery হয়েছিল। তাঁর ব্যাখ্যায়, একাধিক Stock ও Sector Index-এর Support একই সময়ে মিলেছিল বলেই Recovery-র শক্তি বেশি হয়েছিল।
+
+পরবর্তী সময়ে Price আবার নিচে এলে কোন Demand Zone কোন Stock বা Index-এর Zone-এর সঙ্গে একই সময়ে মিলবে, সেটি পর্যবেক্ষণ করতে হবে। তাঁর মতে, একাধিক Stock-এর Support যত বেশি একসঙ্গে মিলবে, সম্ভাব্য Rally বা Pullback তত শক্তিশালী হতে পারে।
+
+**1:12:02 — Structure নয়, সম্মিলিত Support গুরুত্বপূর্ণ**
+
+বক্তা বলেন, সব Stock-এর Chart Structure হুবহু একই হতে হবে—এমন নয়। তাঁর কাছে মূল বিষয় হলো, সংশ্লিষ্ট Stock-গুলো একে অপরকে কতটা Support দিচ্ছে। উদাহরণ হিসেবে Nifty Metal-এর ১,৪০০ থেকে ৪,২০০ পর্যন্ত প্রায় তিন গুণ Movement-এর সঙ্গে Hindalco-র প্রায় ০ থেকে ২৮৩ পর্যন্ত পাঁচ থেকে ছয় গুণের কাছাকাছি Movement তুলনা করেন। এটি তাঁর দেখানো ঐতিহাসিক উদাহরণ; বর্তমান বা ভবিষ্যৎ Return-এর নিশ্চয়তা নয়।
+
+## মূল DOCX পৃষ্ঠা ২৭
+
+পৃষ্ঠা ২৬-এর Sector Movement ও Stock Return-এর তুলনা অব্যাহত।
+
+**1:12:43 — Sector Index ও Individual Stock-এর Return এক নয়**
+
+বক্তা বলেন, Sector Index দ্বিগুণ হলেই সেই Sector-এর প্রতিটি Stock দ্বিগুণ Return দেবে—এমন নয়। কোনো Stock Sector-এর Rally-তে অংশ না-ও নিতে পারে; আবার অন্য কোনো Stock Sector Index-এর তুলনায় অনেক বেশি বাড়তে পারে।
+
+এরপর বক্তা Portfolio তৈরির বিষয়ে নিজের Course-ভিত্তিক মতামত দেন। তিনি বলেন, তাঁর মতে Portfolio-তে সাধারণত ১২–১৫টির বেশি Stock না রাখাই ভালো; ৩০–৫০টি Stock রাখলে তা পরিচালনা করা কঠিন হতে পারে। একই Sector-এর Stock-এ সব অর্থ কেন্দ্রীভূত না করে বিভিন্ন Sector-এ ভাগ করে রাখার কথা বলেন।
+
+**1:13:24 — Sector অনুযায়ী Stock বাছাইয়ের উদাহরণ**
+
+বক্তা বলেন, Nifty PSU Bank All-time Low-তে আছে বলে শুধু PSU Bank-এর Stock-ই Portfolio-তে ভরে ফেলা উচিত নয়। আবার Nifty Metal All-time High-তে আছে বলে ওই Sector-এর কোনো Stock কেনা যাবে না—এমনও নয়।
+
+তিনি উদাহরণ দেন, Tata Steel, Hindalco বা JSW Steel ইতিমধ্যে অনেকটা Rally করে থাকলে সেগুলোর বদলে তুলনামূলক কম Weightage-এর NALCO বা SAIL-এর মতো Stock-এর Chart ও Price আলাদাভাবে বিবেচনা করা যেতে পারে। বক্তার বক্তব্য, প্রতিটি Sector থেকে পরিস্থিতি অনুযায়ী সীমিতসংখ্যক Stock নির্বাচন করা যেতে পারে।
+
+**1:14:05 — বিভিন্ন Sector থেকে Stock নির্বাচন**
+
+বক্তা Nifty PSU Bank-এর ক্ষেত্রে তুলনামূলক বেশি Stock রাখার উদাহরণ দেন এবং Realty, Pharma ও Auto Sector-এর Stock-ও আলাদাভাবে বিবেচনা করতে বলেন। DLF, Ashok Leyland ও Tata Motors-এর মতো Stock-এর উদাহরণ দেন; তবে কোন Stock নির্বাচন করা হবে তা তার নিজস্ব Price ও Setup-এর ওপর নির্ভর করবে।
+
+**1:14:55 — Sector Index High-তে থাকলেও Stock নির্বাচন সম্ভব**
+
+বক্তা Nifty Pharma ও Sun Pharma-র উদাহরণ দেন। তাঁর বক্তব্য, Nifty Pharma All-time High-তে গেলেও Sun Pharma একই সময়ে সেই Rally-তে অংশ নেয়নি; Sector-এর অন্য High-weightage Stock—যেমন Divi’s Laboratories, Dr. Reddy’s বা Cipla—Rally-তে বেশি অবদান রাখতে পারে।
+
+তাই Sector Index High-তে আছে বলে তার প্রতিটি Stock-কে একইভাবে ব্যাখ্যা করা উচিত নয়। কোনো High-weightage Stock যদি আগের Sector Rally-তে অংশ না নিয়ে পরে নিজের Setup তৈরি করে, তাহলে সেটিকে আলাদাভাবে বিশ্লেষণ করা যায়।
+
+## মূল DOCX পৃষ্ঠা ২৮
+
+পৃষ্ঠা ২৭-এর Nifty Pharma ও Sun Pharma-র উদাহরণ অব্যাহত।
+
+**1:15:35 — Sector-এর Direction ও Constituent Stock-এর ভিন্ন আচরণ**
+
+বক্তা বলেন, Nifty Pharma ধীরে ধীরে নিচে নামতে পারে, কারণ Divi’s Laboratories ও Dr. Reddy’s-এর মতো High-weightage Stock দুর্বল হচ্ছে; একই সময়ে Sun Pharma নিজস্বভাবে উপরে উঠতে পারে। আবার Sun Pharma বাড়লেও অন্য দুই বা তিনটি High-weightage Stock নিচে নামলে Sector Index-এর সামগ্রিক Movement খুব বেশি নাও বদলাতে পারে।
+
+তিনি বলেন, Sun Pharma-র Rally-র সময় Nifty Pharma একই অনুপাতে বাড়েনি, কারণ Sector Index আগেই অনেকটা বেড়েছিল এবং Sun Pharma পরে Rally-তে অংশ নেয়। অর্থাৎ Sector Index ও Individual Stock-এর Movement আলাদা করে পর্যবেক্ষণ করা দরকার।
+
+**1:16:16 — Sector High-তে থাকলেও Stock কেনার সম্ভাবনা**
+
+বক্তা পুনরায় বলেন, কোনো Sector All-time High-তে আছে বলে সেই Sector-এর কোনো Stock কেনা যাবে না—এমন নিয়ম নেই। Stock-এর নিজস্ব Chart, Weightage, আগের Rally-তে অংশগ্রহণ এবং বর্তমান Setup দেখে সিদ্ধান্ত নিতে হবে। তাঁর উদাহরণে, Sector-এর কিছু Stock বেশি শক্তিশালী হলে অন্য Stock পরে আলাদা সুযোগ তৈরি করতে পারে।
+
+এরপর তিনি Portfolio Allocation-এর একটি উদাহরণ দেন। মোট বিনিয়োগের অর্থ ১২টি Stock-এ ভাগ করলে প্রতিটি Stock-এ সমান অঙ্ক বরাদ্দের একটি সরল হিসাব করা যায়। তবে সব অর্থ একবারে বিনিয়োগ না করে, Price আরও নিচের Demand Zone-এ আসার সম্ভাবনা থাকলে প্রাথমিকভাবে অর্ধেক অর্থ ব্যবহার করে বাকি অর্থ সংরক্ষণের উদাহরণ দেন।
+
+**1:16:56 — ধাপে ধাপে বিনিয়োগ ও 40–40–20 নিয়মের উল্লেখ**
+
+বক্তা বলেন, কোনো Stock-এর বর্তমান Price ভালো মনে হলেও নিচে আরও একটি Demand Zone থাকতে পারে। তাই একবারে সম্পূর্ণ অর্থ বিনিয়োগ না করে ধাপে ধাপে বিনিয়োগের পরিকল্পনা করা যেতে পারে। তিনি নিজের “My Investment Theory 40–40–20” নামে একটি আলাদা Video-র কথা উল্লেখ করেন এবং বিস্তারিত জানতে সেই Video দেখার পরামর্শ দেন।
+
+**1:17:38 — Investment অংশের সারাংশ**
+
+বক্তা বলেন, Sector Analysis-এর সঙ্গে Investment-এর সম্পর্ক বুঝে নিতে হবে। তাঁর Course-এর পরবর্তী Class-গুলো শেষ হলে Investment-সংক্রান্ত Video-গুলো দেখলে Portfolio গঠনের বিষয়ে আরও বিস্তারিত ধারণা পাওয়া যাবে। এখানে তাঁর ব্যাখ্যা ও উদাহরণগুলো Lecture-এর অংশ; DSE Smart Money Monitor-এ Holdings বা Portfolio Management Module যোগ করার অনুমোদন হিসেবে এগুলো গণ্য নয়।
+
+## মূল DOCX পৃষ্ঠা ২৯
+
+পৃষ্ঠা ২৮-এর Investment ও Sector Analysis-এর আলোচনা অব্যাহত।
+
+**1:18:19 — Market পতনের সময় Confidence ও Historical Context**
+
+বক্তা বলেন, কোনো Sector বা Stock নিচে এলে তখনও আগে থেকে তৈরি করা বিশ্লেষণের ওপর আস্থা রাখতে হবে। অতীতে Covid, US–China Trade War এবং Russia–Ukraine War-এর মতো ঘটনা ঘটেছে; এসব ঘটনার সময়ও Market-এ বড় পরিবর্তন দেখা গেছে। তাঁর বক্তব্য, অতীতের Chart History ও Demand–Supply Zone মনে রাখলে অযথা Panic কমতে পারে।
+
+তিনি জানান, পরবর্তী Class-এ Nifty ও Bank Nifty নিয়ে বিস্তারিত আলোচনা করবেন; বিশেষ করে Bank Nifty-তে বেশি Trading Interest থাকায় তার সম্ভাব্য Future Movement এবং সংশ্লিষ্ট Stock-গুলো নিয়ে কথা বলবেন।
+
+**1:19:00 — “Falling Knife ধরবেন না” ধারণা ও Sector Analysis**
+
+বক্তা “Don’t try to catch a falling knife” কথাটির প্রসঙ্গ তোলেন। তাঁর মতে, Sector Analysis-এ শুধু Price নিচে যাচ্ছে বলে Buy থেকে বিরত থাকা যথেষ্ট নয়; Sector Index-এর অবস্থান, Demand Zone এবং সংশ্লিষ্ট Stock-এর Support দেখতে হবে।
+
+তিনি Nifty PSU Bank-এর উদাহরণ দেন। Index All-time Low-এর কাছাকাছি থাকলেও তিনি প্রশ্ন করেন, PSU Bank Sector শূন্য হয়ে যাবে কি না। তাঁর বক্তব্য, সব PSU Bank একসঙ্গে শেষ হয়ে যাওয়ার মতো পরিস্থিতি ধরে নেওয়া বাস্তবসম্মত নয়। তবে এই যুক্তি দিয়ে কোনো Stock বা Sector-এ অন্ধভাবে বিনিয়োগ করা উচিত—এমন সিদ্ধান্তও করা যাবে না; ঝুঁকি ও বাস্তব তথ্য যাচাই জরুরি।
+
+**1:19:41 — Nifty PSU Bank-এর পূর্ববর্তী Supply Zone Break ও Recovery**
+
+বক্তা ২০২০ সালের একটি পুরোনো Class-এর কথা উল্লেখ করেন, যেখানে তাঁর মতে Nifty PSU Bank একটি Supply Zone ভেঙে উপরে যাওয়ার সম্ভাবনা তৈরি করেছিল। তিনি বলেন, পরবর্তী সময়ে Index ঊর্ধ্বমুখী হয়েছিল। তাঁর বর্ণনায়, Rally-র পথে Quarterly Demand/Supply Zone Price-কে থামিয়েছিল; এরপর Consolidation-এর পর আবার Rally হয়েছিল।
+
+**1:20:25 — Base Candle ও Quarterly Zone-এর প্রতিক্রিয়া**
+
+বক্তা দুইটি Base Candle-এর উদাহরণ দিয়ে ব্যাখ্যা করেন, Rally-র পথে একাধিক Base বা Zone Price-কে আলাদাভাবে থামাতে পারে। Price প্রথমে একটি Zone-এ প্রতিক্রিয়া দেখায়, পরে অন্য Zone-এ বাধা পায়; এরপর নিচে নেমে আবার উপরে ওঠে। তিনি Quarterly Chart-এ এসব Zone-এর অবস্থান ও Testing পর্যবেক্ষণ করতে বলেন।
+
+## মূল DOCX পৃষ্ঠা ৩০
+
+পৃষ্ঠা ২৯-এর Nifty PSU Bank-এর Quarterly ও Monthly Zone-এর আলোচনা অব্যাহত।
+
+**1:21:05 — Tested Quarterly ও Monthly Demand Zone**
+
+বক্তা বলেন, Quarterly Chart-এ Price-এর সামনে থাকা অনেক Zone ইতিমধ্যে Tested ছিল; তবে কোনো Zone-এর Top অংশে কিছু Untested Area অবশিষ্ট থাকতে পারে, যেখান থেকে Price আবার নিচে নেমে আসতে পারে। তিনি Monthly Chart-এও দুটি Demand Zone দেখান এবং বলেন, Price ওই Zone-গুলোর কাছে এলে সেগুলোর প্রতিক্রিয়া পর্যবেক্ষণ করা প্রয়োজন।
+
+তাঁর বক্তব্য, PSU Bank Sector-এর Chart-এ একাধিক Monthly Demand Zone এবং EMA-র Support থাকলে তা বিশ্লেষণে আত্মবিশ্বাস জোগাতে পারে। তবে Zone বা EMA Price-কে নিশ্চিতভাবে ধরে রাখবে—এমন নিশ্চয়তা নেই।
+
+**1:21:46 — PSU Bank-এর Consolidation ও Rally-র উদাহরণ**
+
+বক্তা একটি আগের Video-র কথা বলেন, যেখানে Nifty PSU Bank-এর Consolidation নিয়ে আলোচনা করেছিলেন। তাঁর বর্ণনায়, Index Consolidation-এর মধ্যে থাকা অবস্থায় তিনি সম্ভাব্য পরবর্তী Rally-র কথা বলেছিলেন; পরে Diwali-র সময়ের কাছাকাছি একটি Rally দেখা যায়।
+
+তিনি বলেন, বিভিন্ন Stock—যেমন Canara Bank ও Bank of Baroda (BoB)—এর Chart-এও Quarterly Level-এ কাছাকাছি ধরনের Consolidation Structure দেখা যাচ্ছিল। একাধিক Stock-এর Chart একসঙ্গে পর্যবেক্ষণ করে Sector-এর সামগ্রিক অবস্থা বোঝার চেষ্টা করতে বলেন।
+
+**1:22:27 — Investment Analysis ও Trading Analysis একসঙ্গে দেখা**
+
+বক্তা বলেন, তিনি একই সঙ্গে Investment এবং Trading—দুই দৃষ্টিকোণ থেকে Chart বিশ্লেষণ করছেন। কোনো Stock দীর্ঘমেয়াদি Monthly Demand Zone-এ এলে Investment-এর সম্ভাবনা বিবেচনা করা যেতে পারে; একই Zone বা Weekly Demand Zone-এ স্বল্পমেয়াদি Trading Setup-ও তৈরি হতে পারে।
+
+তিনি বোঝান, Investment-এর জন্য কোনো Zone বিবেচনা করা হচ্ছে বলে সেখানে Trading করা যাবে না—এমন নয়। তবে দুই ধরনের সিদ্ধান্তের Time Frame, Entry, Stop Loss, Risk ও Exit Plan আলাদা করে নির্ধারণ করতে হবে। মূল DOCX পৃষ্ঠা ৩০-এর পাঠ্যাংশ এখানে “যখন Weekly Demand Zone-এ আসছে, তখন Carry Trading…” বাক্যের মাঝখানে শেষ হয়েছে; পরবর্তী আলোচনা পৃষ্ঠা ৩১-এ অব্যাহত।
