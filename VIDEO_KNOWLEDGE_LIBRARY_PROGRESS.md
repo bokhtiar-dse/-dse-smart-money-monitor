@@ -17,7 +17,7 @@ Last verified: 2026-12-23
 
 | Episode | Raw transcript in Library | Bangla translation in GitHub | Technical Points | Trading Strategy | Next action |
 |---|---|---:|---|---|---|
-| 3 — Demand & Supply Zone Marking | Yes, 45 pages | 40/45 pages | Not yet committed | Not yet committed | Translate pages 41–45 |
+| 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Not yet committed | Not yet committed | Create both research documents |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 25/47 pages | Not yet committed | Not yet committed | Resume pages 26–30 after Episode 3 is complete |
 
 ## Important recovery note
@@ -25,10 +25,10 @@ Episode 3 had previously been translated in an earlier Chat, reportedly pages 1�
 
 ## Episode 3 latest checkpoint
 - File: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
-- Completed: pages 1–35 of 45
+- Completed: pages 1–45 of 45
 - Commit: `ee12b40bb96cf8b956297f9ff73b743558abe61b`
 - Read-back verified: yes
-- Next: pages 36–40
+- Next: create Technical Points Research and Trading Strategy Research
 
 ## Episode 4 latest checkpoint
 - File: `02_Bangla_Translations/Episode_04_Bangla_Translation.md`
