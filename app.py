@@ -5988,6 +5988,162 @@ if _db_ready:
                 if _saved_symbol is not None and not _saved_symbol.empty:
                     with st.expander("Per-share score calibration details"):
                         st.dataframe(_saved_symbol, use_container_width=True, hide_index=True)
+    # ============================================================
+    # SMC SCORE COMPONENT CONTRIBUTION ANALYSIS
+    # ============================================================
+    _component_trades = st.session_state.get("comparative_engine_trades")
+    _component_visible = st.session_state.get("show_smc_component_contribution", False)
+    _component_toggle_label = (
+        "🙈 Hide SMC Score Component Contribution Analysis"
+        if _component_visible else "🔬 Show SMC Score Component Contribution Analysis"
+    )
+    if st.button(_component_toggle_label, key="toggle_smc_component_contribution"):
+        _component_visible = not _component_visible
+        st.session_state["show_smc_component_contribution"] = _component_visible
+
+    if _component_visible:
+        st.markdown("**SMC Score Component Contribution Analysis**")
+        if _component_trades is None or _component_trades.empty:
+            st.warning("আগে 5-Share Comparative Engine Test চালিয়ে SMC trade data তৈরি করুন।")
+        else:
+            _component_smc = _component_trades.copy()
+            if "Engine" in _component_smc.columns:
+                _component_smc = _component_smc[
+                    _component_smc["Engine"].astype(str).eq("SMC")
+                ].copy()
+            _component_smc["Net Return %"] = pd.to_numeric(
+                _component_smc.get("Net Return %"), errors="coerce"
+            )
+            _component_smc = _component_smc.dropna(subset=["Net Return %"])
+
+            _component_specs = [
+                ("Strength", "Strength Pts", [0, 1, 2]),
+                ("Base Candle", "Base Candle Pts", [0, 1, 2]),
+                ("Freshness", "Freshness Pts", [0, 1.5, 3]),
+                ("MLTFA", "MLTFA Pts", [0, 1]),
+                ("EMA20", "EMA20 Pts", [0, 1]),
+                ("RSI", "RSI Pts", [0, 1]),
+                ("Origin", "Origin Pts", [0, 1]),
+                ("Trend", "Trend Pts", [0, 1]),
+            ]
+            _component_rows = []
+            _component_corr_rows = []
+            for _component_name, _component_col, _component_levels in _component_specs:
+                if _component_col not in _component_smc.columns:
+                    _component_corr_rows.append({
+                        "Component": _component_name, "Matched Trades": 0,
+                        "Spearman vs Net Return": None, "Status": "Component column missing"
+                    })
+                    continue
+                _component_smc[_component_col] = pd.to_numeric(
+                    _component_smc[_component_col], errors="coerce"
+                )
+                _component_valid = _component_smc.dropna(
+                    subset=[_component_col, "Net Return %"]
+                )
+                _component_rank_corr = (
+                    _component_valid[_component_col].rank(method="average").corr(
+                        _component_valid["Net Return %"].rank(method="average"),
+                        method="pearson"
+                    ) if len(_component_valid) >= 3 else np.nan
+                )
+                _component_corr_rows.append({
+                    "Component": _component_name,
+                    "Matched Trades": int(len(_component_valid)),
+                    "Spearman vs Net Return": round(float(_component_rank_corr), 3)
+                        if pd.notna(_component_rank_corr) else None,
+                    "Status": "Weak positive association" if pd.notna(_component_rank_corr) and _component_rank_corr > 0.1
+                        else "Weak negative association" if pd.notna(_component_rank_corr) and _component_rank_corr < -0.1
+                        else "No clear association" if pd.notna(_component_rank_corr)
+                        else "Insufficient data"
+                })
+                for _component_level in _component_levels:
+                    _component_part = _component_valid[
+                        np.isclose(_component_valid[_component_col], _component_level)
+                    ]
+                    if _component_part.empty:
+                        continue
+                    _component_returns = _component_part["Net Return %"].dropna()
+                    _component_wins = _component_returns[_component_returns > 0]
+                    _component_losses = _component_returns[_component_returns < 0]
+                    _component_pf = (
+                        _component_wins.sum() / abs(_component_losses.sum())
+                        if len(_component_losses) and abs(_component_losses.sum()) > 0
+                        else (float("inf") if len(_component_wins) else np.nan)
+                    )
+                    _component_r = pd.to_numeric(
+                        _component_part.get("R Multiple", pd.Series(index=_component_part.index, dtype=float)),
+                        errors="coerce"
+                    )
+                    _component_rows.append({
+                        "Component": _component_name,
+                        "Points / Level": _component_level,
+                        "Trades": int(len(_component_returns)),
+                        "Win Rate %": round(float((_component_returns > 0).mean() * 100), 2),
+                        "Profit Factor": round(float(_component_pf), 3)
+                            if pd.notna(_component_pf) and np.isfinite(_component_pf)
+                            else ("∞" if _component_pf == float("inf") else None),
+                        "Avg Net Return %": round(float(_component_returns.mean()), 3),
+                        "Total Net Return % (sum)": round(float(_component_returns.sum()), 3),
+                        "Average R": round(float(_component_r.mean()), 3)
+                            if _component_r.notna().any() else None,
+                        "Sample Status": "Reviewable (n≥10)" if len(_component_returns) >= 10 else "Small sample"
+                    })
+
+            _component_detail_df = pd.DataFrame(_component_rows)
+            _component_corr_df = pd.DataFrame(_component_corr_rows)
+            _component_sector = pd.to_numeric(
+                _component_smc.get("Sector Support Pts", pd.Series(dtype=float)),
+                errors="coerce"
+            ).dropna()
+            _component_sector_status = (
+                "Unavailable — excluded from contribution inference"
+                if "Sector Support Data" not in _component_smc.columns
+                or _component_smc["Sector Support Data"].astype(str).eq("Unavailable").all()
+                else "Check sector feed/mapping before interpretation"
+            )
+            st.caption(
+                f"SMC trades analysed: {len(_component_smc)}. "
+                "Each component is compared by its recorded point level; results are descriptive, "
+                "not proof that a component causes profitable trades."
+            )
+            if not _component_detail_df.empty:
+                st.markdown("**A. Component point-level outcome**")
+                st.dataframe(_component_detail_df, use_container_width=True, hide_index=True)
+            st.markdown("**B. Component correlation with Net Return**")
+            st.dataframe(_component_corr_df, use_container_width=True, hide_index=True)
+            st.info(
+                "Sector Support: " + _component_sector_status +
+                ". Current scoring code records Sector Support = 0 because dependable sector data is not connected."
+            )
+            st.caption(
+                "Interpretation rule: n<10 = small sample. Compare Win Rate together with Profit Factor, "
+                "Average R and Net Return; do not change score weights from this in-sample analysis alone."
+            )
+            _component_copy_frames = []
+            if not _component_detail_df.empty:
+                _tmp_component_copy = _component_detail_df.copy()
+                _tmp_component_copy.insert(0, "Analysis Section", "Point-level outcomes")
+                _component_copy_frames.append(_tmp_component_copy)
+            if not _component_corr_df.empty:
+                _tmp_component_corr_copy = _component_corr_df.copy()
+                _tmp_component_corr_copy.insert(0, "Analysis Section", "Component correlation")
+                _component_copy_frames.append(_tmp_component_corr_copy)
+            if _component_copy_frames:
+                _component_copy_df = pd.concat(
+                    _component_copy_frames, ignore_index=True, sort=False
+                )
+                _component_copy_tsv = _component_copy_df.to_csv(index=False, sep="\\t")
+                st.components.v1.html(
+                    "<button id='copy-smc-component-contribution' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy Component Analysis</button>"
+                    "<script>const d=" + json.dumps(_component_copy_tsv) + ";const b=document.getElementById('copy-smc-component-contribution');"
+                    "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+                    "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+                    "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+                    "setTimeout(()=>b.innerText='📋 Copy Component Analysis',1800);});</script>",
+                    height=48
+                )
+
     _smc_run_batch = st.button(
         "🧪 Run 16-Share SMC Batch Backtest",
         type="primary",
