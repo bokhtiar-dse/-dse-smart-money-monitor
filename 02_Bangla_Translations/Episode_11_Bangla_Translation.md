@@ -1067,3 +1067,128 @@ Price শেষ পর্যন্ত Monthly Demand Zone-এর একটি Or
 **1:46:07 — বর্তমান Chart Situation-এর Advanced বিশ্লেষণ শুরু**
 
 বক্তা বলেন, বর্তমান Chart-এ একটি ভালো Demand Zone দেখা যাচ্ছে এবং Price সেটিকে ইতিমধ্যে সম্মানও করেছে। তিনি এবার বর্তমান Marking-এর ভিত্তিতে কিছুটা Advanced বিশ্লেষণ শুরু করেন। পৃষ্ঠা ৪০-এর শেষ বক্তব্য অসম্পূর্ণ; পরবর্তী অংশ এখানে অনুমান করে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ৪১
+
+**1:46:47 — Demand Zone ভাঙা এবং Supply Zone-এর কার্যকারিতা**
+
+বক্তা আগের Chart-এর বিশ্লেষণ চালিয়ে বলেন, Price কিছুটা উপরে যাওয়ার পর সংশ্লিষ্ট Demand Zone ভেঙে নিচে নেমেছে। আরেকটি Demand Zone Price-কে সাময়িকভাবে ধরে রেখেছিল এবং সেখান থেকে সামান্য উপরে উঠেছিল। তবে Price শেষ পর্যন্ত ওই Zone-এর কাছাকাছি শক্তিশালী Support পায়নি।
+
+তিনি বলেন, কয়েকটি Demand Zone একবার Price-কে থামালেও পরে সেগুলো ভেঙে গেছে। বিপরীতে Supply Zone-গুলো Price-কে বারবার বাধা দিয়েছে। এটি লক্ষ করার মতো একটি পরিবর্তন: Demand Zone-গুলো সাময়িকভাবে কাজ করার পর ভেঙে যাচ্ছে, আর Supply Zone-গুলো Respect পাচ্ছে।
+
+**1:47:28 — Demand Zone ভাঙা ও Weekly Closing-এর তাৎপর্য**
+
+বক্তার মতে, এই ধারাবাহিকতা Selling Pressure চলতে থাকার ইঙ্গিত দিতে পারে। Demand Zone-গুলো All-Time High-এর কাছাকাছি বা উপরের দিকে থাকায় Price-কে একবারের জন্য থামাতে পেরেছিল, এমনকি সাময়িকভাবে 2:1 Movement-ও দিয়ে থাকতে পারে। কিন্তু Price শেষ পর্যন্ত নিচে নামতে থাকে এবং Supply Zone-গুলো Respect করতে থাকে।
+
+একটি Supply Zone থেকে ভালো Target পাওয়া গিয়েছিল, কারণ Price শুধু ওই Zone-এর নিচে Closing দেয়নি; নিচের Weekly Demand Zone-এর Area-এরও নিচে Closing দিয়েছিল। বক্তা Chart-এ একটি Line টেনে দেখান, সংশ্লিষ্ট Area-টিকে Weekly Zone হিসেবে ধরলেও Price তার নিচে Weekly Closing দিয়েছে।
+
+**1:48:10 — Demand Zone দুর্বল, Supply Zone কার্যকর: Selling Pressure-এর সংকেত**
+
+বক্তা দেখান, Weekly এবং Daily—দুই Time Frame-এই Price সংশ্লিষ্ট Area-এর নিচে Closing দিয়েছে। ফলে ওই Area-র Demand Zone ভেঙে যাওয়ার সম্ভাবনা ছিল। তাঁর মতে, Price যখন Demand Zone ভেঙে নিচে যায় এবং নতুন Supply Zone Respect করতে থাকে, তখন চলমান Selling Pressure-এর ইঙ্গিত পাওয়া যায়।
+
+পরবর্তী Price Action-এ একটি Demand Zone ভেঙে যাওয়ার পর Price নিচে নামে। কিছুদিন পরে নতুন Supply Zone-টিও Respect পেতে থাকে, কিন্তু পরবর্তী Demand Zone-গুলো আর কার্যকর হচ্ছিল না। অর্থাৎ Demand Zone ভাঙা শুরু হয়েছে এবং Supply Zone কার্যকর হচ্ছে—এটি Selling Pressure অব্যাহত থাকার লক্ষণ হতে পারে।
+
+## পৃষ্ঠা ৪২
+
+**1:48:52 — বাস্তব Trade এবং ব্যক্তিগত অভিজ্ঞতা**
+
+বক্তা বলেন, এই পরিস্থিতিতে সংশ্লিষ্ট Area কাজ করেছে। তাঁর নিজের Trade-এর কথাও উল্লেখ করেন—তিনি সত্যি বলছেন যে আগের দিন তাঁর System-এ Trade-এর সুযোগ সামনে এসেছিল এবং তিনি সেটি নিয়েছিলেন।
+
+**1:49:35 — নতুন Trader-দের জন্য সতর্কতা: উদাহরণ দেখে সরাসরি Trade নয়**
+
+বক্তা শিক্ষার্থীদের সতর্ক করেন, এই উদাহরণ দেখে এখনই একই ধরনের Trade নেওয়া শুরু করা যাবে না। শুধু কোন Zone অন্য Zone ভেঙেছে, কোথায় Closing হয়েছে—এই কয়েকটি বিষয় দেখে সরাসরি Trade নেওয়া ঠিক নয়। প্রতিটি Trade-ই আগে শেখানো Multiple Time Frame Analysis-এর সম্পূর্ণ নিয়ম অনুসারে নিতে হবে।
+
+তিনি বলেন, এখানে যে অতিরিক্ত Point-গুলো দেখাচ্ছেন, সেগুলো নিজেদের Study-তে যোগ করতে হবে। পরবর্তী Class-গুলোতে বোঝা যাবে কীভাবে বিভিন্ন বিষয় একে অপরকে Support করে। এই সম্পূর্ণ বিশ্লেষণ না বুঝে Trade নিলে কোথায় Profit Book করতে হবে, সেটিও পরিষ্কার নাও হতে পারে।
+
+**1:50:16 — EMA 20 এবং Profit Booking**
+
+বক্তা বলেন, এই Trade-এ তিনি হয়তো 1.5:1 Risk–Reward-এর কাছাকাছি Profit Book করে Exit করতেন। শিক্ষার্থীরা হয়তো আরও বড় Target-এর জন্য অপেক্ষা করতে চাইতে পারেন, কিন্তু তিনি সতর্ক করেন যে এমন সিদ্ধান্তের জন্য আরও কিছু Concept জানা প্রয়োজন।
+
+তিনি EMA 20 বা Exponential Moving Average 20 দেখান। তাঁর বক্তব্য অনুযায়ী, EMA 20 নিজেও শক্তিশালী প্রভাব ফেলতে পারে এবং কখনো Demand বা Supply Zone ছাড়াও Price-কে Reverse করাতে পারে। Price নিচে আসার পর EMA 20 থেকে Support পেয়ে আবার উপরে উঠতে পারে—এই উদাহরণে সেটিই ঘটেছে।
+
+**1:50:56 — বড় Target-এর অপেক্ষায় অর্জিত Profit হারানোর ঝুঁকি**
+
+বক্তা বলেন, EMA 20-এর এই বিষয়টি আগে থেকে জানা না থাকলে কেউ হয়তো আরও বড় Target-এর অপেক্ষা করতেন। কিন্তু Price আবার Recover করলে আগের অর্জিত Profit-এর বড় অংশ হারিয়ে যেতে পারে। এই উদাহরণে 2:1 Movement পাওয়া গিয়েছিল। কিন্তু কেউ 4:1 বা 5:1-এর জন্য অপেক্ষা করলে লাভ কমে যেতে পারত।
+
+তিনি বলেন, ভবিষ্যতে EMA 20-সহ আরও Concept শেখানো হবে; তখন কখনো কখনো Target নির্ধারণে এগুলোও বিবেচনা করতে হবে। তবে ওই Study না জানা অবস্থায় অতিরিক্ত অপেক্ষা করা ভুলের কারণ হতে পারে।
+
+**1:51:40 — নিচের Weekly Demand Zone Short Trade-এর ঝুঁকি বদলে দিতে পারে**
+
+বক্তা নিচের Weekly Demand Zone-টি Mark করেন এবং বলেন, Price যদি ওই Weekly Demand Zone-এ পৌঁছে যেত, তাহলে তিনি হয়তো Short Trade নিতেন না। কারণ Weekly Demand Zone-এর সঙ্গে Daily Chart-এর Price Action-ও দেখা যাচ্ছিল। ওই Zone থেকে Price সম্পূর্ণ Reverse হয়ে আবার All-Time High-এ চলে যেতে পারত। তবে Price ওই Zone-টি স্পর্শ করেনি; সে কারণে তিনি নিজের Research ও Confidence অনুযায়ী Trade নিয়েছিলেন।
+
+## পৃষ্ঠা ৪৩
+
+**1:52:21 — নিজের Research, Confidence ও Stock Tracking**
+
+বক্তা ব্যাখ্যা করেন, তিনি একাধিক Supply Zone-এর Break এবং অন্য Supply Zone-গুলোর Respect লক্ষ্য করেছিলেন। Price তখনও নিচের Weekly Demand Zone-এ পৌঁছায়নি। তাই নিজের Comfort Zone ও Research অনুযায়ী তিনি Trade নেওয়ার সিদ্ধান্ত নিয়েছিলেন।
+
+এই Stock-টি তিনি বহুদিন ধরে Track করছিলেন এবং প্রায় প্রতিটি Class-এ এর Price Action আলোচনা করতেন। তাঁর মতে, Stock Universe সীমিত রাখলে নির্দিষ্ট Stock-এর Price Action ভালোভাবে Track করা যায় এবং Trade-এর সুযোগও ভালোভাবে বোঝা যায়। Beginner হিসেবে ৫০০টি Stock একসঙ্গে Track করা বাস্তবসম্মত নয়।
+
+**1:53:03 — অভিজ্ঞতা শেয়ার করা, কিন্তু অন্ধভাবে অনুকরণ নয়**
+
+বক্তা বলেন, কেন তিনি এই Trade নিয়েছেন এবং Bank of Baroda-এর Trade কেন নেননি, সেই অভিজ্ঞতা শিক্ষার্থীদের সঙ্গে ভাগ করে নিতে চান। তবে তিনি আবারও সতর্ক করেন, শিক্ষার্থীরা যেন তাঁর Trade সরাসরি অনুকরণ না করেন। সম্পূর্ণ বিষয় না বুঝে একই ধরনের Trade নিলে ভুল হতে পারে।
+
+এরপর তিনি Attendance পরীক্ষা করেন এবং শিক্ষার্থীদের সঙ্গে Chat চালু করেন। কেউ বিষয়গুলো উপভোগ করছেন, কেউ প্রথমবার শুনে জটিল মনে করছেন—এমন প্রতিক্রিয়া পান। তিনি বলেন, প্রথমবারে জটিল লাগা স্বাভাবিক; পরে আরও উদাহরণ ও ব্যাখ্যা দেওয়া হবে।
+
+**1:54:35 — Beneficiary যোগ করার উদাহরণ দিয়ে Chart বিশ্লেষণের মনোযোগ বোঝানো**
+
+বক্তা Bank Account-এ নতুন Beneficiary যোগ করার উদাহরণ দেন। Net Banking-এ ভুল Account Number দিলে টাকা ভুল জায়গায় চলে যেতে পারে বলে মানুষ খুব মনোযোগ দিয়ে প্রতিটি সংখ্যা যাচাই করে। Laptop-এ কাজ করার সময়ও Screen-এর খুব কাছে গিয়ে দেখে নেয়, যাতে ভুল না হয়।
+
+তিনি বলেন, Chart বিশ্লেষণের সময়ও একই রকম মনোযোগ প্রয়োজন। প্রতিটি Level ও Price Action খুঁটিয়ে দেখতে হবে, যেন গুরুত্বপূর্ণ কিছু বাদ না পড়ে।
+
+## পৃষ্ঠা ৪৪
+
+**1:55:24 — FEDERAL BANK Example**
+
+বক্তা FEDERAL BANK-এর উদাহরণ শুরু করেন।
+
+**1:55:31 — নিয়মিত Stock Tracking ও Opportunity খোঁজা**
+
+বক্তা বলেন, FEDERAL BANK তাঁর পছন্দের Stock-গুলোর একটি এবং তিনি নিয়মিত এটি Track করেন—কখন কী ঘটছে তা লক্ষ্য রাখেন। তিনি Trader-এর মনোভাবকে একজন Hunter-এর সঙ্গে তুলনা করেন, যিনি কোনো Opportunity মিস করতে চান না।
+
+তিনি আবার Beneficiary যোগ করার উদাহরণ দিয়ে বলেন, Chart-ও খুব মনোযোগ দিয়ে দেখতে হবে। এখন কিছু সময় ধরে তিনি একটি Monthly Demand Zone-এর Price Action ব্যাখ্যা করবেন।
+
+**1:56:12 — Monthly ও Quarterly Demand Zone-এর মিল**
+
+বক্তা আগের Class-এ ব্যাখ্যা করা Price Action সংক্ষেপে দেখিয়ে সাম্প্রতিক Chart-এ আসেন। এখানে একটি Monthly Demand Zone রয়েছে, যেখানে Price প্রবেশ করছে। একই Area-তে Quarterly Demand Zone-ও দেখা যাচ্ছে।
+
+Quarterly Chart-এ Rally–Base–Rally Structure রয়েছে এবং All-Time High-এর ওপরে Closing ও শক্তিশালী Two Leg-out Candle দেখা যাচ্ছে। Quarterly এবং Monthly—দুই Time Frame-এর Demand Zone একই Area-তে মিলে যাচ্ছে। Monthly Demand Zone-এর Rally-টিও শক্তিশালী।
+
+তিনি বলেন, আরেকটি Monthly Demand Zone-ও Chart-এ দেখা যাচ্ছে। সেটিও Price-কে কিছুটা Support দিয়েছে, কিন্তু বড় Movement আসেনি। কেন একটি Zone বড় Movement দিল আর অন্যটি দিল না, তা ছোট Time Frame-এ বিশ্লেষণ করলে বোঝা যাবে।
+
+**1:56:53 — বড় Rally-এর Origin এবং একাধিক Demand Zone**
+
+বক্তা বলেন, যে Zone থেকে বড় Rally এসেছে, সেটিই Stock-কে All-Time High-এর ওপরে নিয়ে গেছে। এই Movement-এর Origin Quarterly ও Monthly—দুই Time Frame-এই দেখা যায়।
+
+Price প্রথম Area থেকে উপরে যাওয়ার পর নতুন Rally–Base–Rally Structure তৈরি করে। এরপর Price ওই নতুন Demand Zone-এ ফিরে এসে আবার উপরে ওঠে। পরে আরও একটি Drop–Base–Rally Structure তৈরি হয়। অর্থাৎ Price-এর চলাচলের মধ্যে একাধিক নতুন Demand Zone ও Rally Structure গঠিত হয়েছে।
+
+**1:57:35 — কোন Zone কাজ করেছে, কোনটি করেনি**
+
+বক্তা প্রশ্ন করেন, কোন Zone কাজ করেছে আর কোনটি করেনি। তিনি বলেন, এখন পুরোনো Price Action-এ বেশি সময় ব্যয় না করে সাম্প্রতিক Price Action-এ মনোযোগ দেওয়া বেশি জরুরি।
+
+এই উদাহরণে একটি Rally–Base–Rally Zone কাজ করেনি, কিন্তু Drop–Base–Rally Zone Price-কে ধরে রেখেছে। তবে সেটি বড় Movement দিতে পারেনি। কতটা Movement এসেছে, তা পরে আলোচনা করা হবে।
+
+## পৃষ্ঠা ৪৫
+
+**1:58:16 — Zone Achievement: Conservative ও Aggressive সিদ্ধান্তের ভিত্তি**
+
+বক্তা এবার Zone-এর Achievement বা অর্জন কী, তা ব্যাখ্যা করেন। Top-down Approach শেখার সময় কোনো Zone কতটা শক্তিশালী এবং তার Achievement কী—এটিও বোঝা প্রয়োজন। এটি Conservative ও Aggressive সিদ্ধান্তের মধ্যে পার্থক্য করতে সাহায্য করে।
+
+তিনি বলেন, একটি Demand Zone-এর কোনো Achievement নেই। শুধু এটি Rally–Base–Rally Pattern বলে নয়; বরং এটি অন্য কোনো Zone বা Structure-কে অতিক্রম বা শেষ করতে পারেনি বলে। একইভাবে Price Monthly Supply Zone থেকে নিচে আসছে—শুধু এই কারণেও Demand Zone কাজ করবে না, এমন সিদ্ধান্ত নেওয়া যাবে না।
+
+**1:58:57 — Pattern-এর নাম নয়, Zone-এর Achievement গুরুত্বপূর্ণ**
+
+বক্তা সংশোধন করে বলেন, এখানে দুটি Pattern-ই Continuation Pattern—একটি Rally–Base–Rally এবং অন্যটি Drop–Base–Drop। সমস্যা Pattern-এর ধরনে নয়। মূল বিষয় হলো, একটি Zone অন্য গুরুত্বপূর্ণ Zone-গুলোকে অতিক্রম বা শেষ করতে পেরেছে কি না।
+
+যে Zone অন্য Structure-কে অতিক্রম করেছে, তার Achievement রয়েছে। অন্য Zone-টি কাউকে অতিক্রম করতে পারেনি, তাই তার Achievement নেই। বক্তার ব্যাখ্যা অনুযায়ী, Achievement থাকা Zone কার্যকর হওয়ার সম্ভাবনা বেশি। এমন পরিস্থিতিতে Aggressive Pattern কাজ না করলেও Conservative Reversal Pattern-এর দিকে Price ফিরে আসতে পারে।
+
+**1:59:37 — Achievement দেখে Zone-এর সম্ভাবনা বিচার**
+
+বক্তা প্রশ্ন করেন, কোন Zone কাজ করবে। তিনি বোঝান, কোনো Zone-এর Achievement থাকলে সেটি কার্যকর হওয়ার সম্ভাবনা বিবেচনা করা যায়। আর Achievement না থাকলে শুধু Pattern দেখে সেটিকে শক্তিশালী ধরে নেওয়া উচিত নয়। এরপর তিনি Chart-এ Price কতদূর গেছে, সেটি Mark করে দেখানোর প্রস্তুতি নেন।
+
+**2:00:27 — Chart-এ Zone Mark করে Price Action বোঝা**
+
+বক্তা Chart-এর Colour পরিবর্তন করে Daily Time Frame-এ যান। তিনি বলেন, Demand ও Supply Zone-গুলো Chart-এ Box দিয়ে Mark করলে Price কীভাবে এক Zone থেকে অন্য Zone-এর মধ্যে চলাচল করছে, তা সহজে বোঝা যায়।
+
+কখনো Chart দেখে মনে হতে পারে Price সরাসরি উপরে Rally করছে অথবা সরাসরি নিচে নামছে। কিন্তু Zone-গুলো Box দিয়ে Mark করলে বোঝা যায়, Price আসলে Demand ও Supply-এর মধ্যে কীভাবে প্রতিক্রিয়া দেখাচ্ছে। পৃষ্ঠা ৪৫-এর শেষ বক্তব্য অসম্পূর্ণ; পরবর্তী ব্যাখ্যা এখানে অনুমান করে যোগ করা হয়নি।
