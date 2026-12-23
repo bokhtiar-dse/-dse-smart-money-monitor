@@ -1518,7 +1518,7 @@ Monthly Timeframe-এ কোনো Zone ভেঙে গেছে বলে ম�
 - Raw Transcript: 51 পৃষ্ঠা
 - বাংলা অনুবাদ: ৫১/৫১ পৃষ্ঠা সম্পন্ন
 - পৃষ্ঠা ৪৬–৫০ Translation commit: আগের Checkpoint-এ সংরক্ষিত ও Read-back verified
-- পৃষ্ঠা ৫১ Final Translation commit: pending verification
+- পৃষ্ঠা ৫১ Final Translation commit: `fb399733546e74ffc911b990518eda0f9b642020` — commit ও read-back verified
 - Technical Points Research: Pending
 - Trading Strategy Research: Pending
 - Raw Hindi Transcript: অপরিবর্তিত
