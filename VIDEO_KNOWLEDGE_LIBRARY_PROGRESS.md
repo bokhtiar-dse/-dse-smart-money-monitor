@@ -20,7 +20,7 @@ Last verified: 2026-12-23
 |---|---|---:|---|---|---|
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
-| 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 50/51 pages | Pending | Pending | Resume page 51 |
+| 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Pending | Pending | Create Technical Points and Trading Strategy Research |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -47,7 +47,7 @@ Last verified: 2026-12-23
 ## Episode 5 — Trading Psychology: Your Mind vs News
 - Raw source: ChatGPT Library DOCX, 51 pages; raw file unchanged.
 - Translation: `02_Bangla_Translations/Episode_05_Bangla_Translation.md`
-- Completed: pages 1–50 of 51.
+- Completed: pages 1–51 of 51; all 51 page headings are present in order.
 - Pages 11–15 translation commit: `7427b92a68b4a4cca3256d58a0e3c7d582e6175f` (read-back verified).
 - Pages 1–5 were already present in GitHub and were preserved; no retranslation.
 - Pages 3–5 page boundaries aligned with the original DOCX: commit `7b3ea0511cc271b5f527bd1f44808fc5375d153f`, read-back verified.
@@ -60,13 +60,15 @@ Last verified: 2026-12-23
 - Pages 31–35 translation commit: `8f917da18bd62bab836286f03b528be3e626b076` (read-back verified).
 - Pages 36–40 translation commit: `070b5772f4c7631cee48c44875cbc54544adedfd` (read-back verified).
 - Pages 41–45 translation commit: `5b1022f8cf7b152071d41cc9b9edc478695013be` (read-back verified).
-- Pages 46–50 translation commit: `daae3561e78b684815304b07b00b5f2d5b446908` (read-back verified); checkpoint metadata commit: `c9d5249853ad3f682dfe54c8e639b4a249a6ae38`.
-- Next: page 51.
+- Pages 46–50 translation commit: `6b1e24226254fda760e33140ad3b055e2f4e6d90` (read-back verified; an earlier duplicate append commit also exists: `daae3561e78b684815304b07b00b5f2d5b446908`).
+- Page 51 final translation commit: `fb399733546e74ffc911b990518eda0f9b642020` (read-back verified).
+- Final translation file read-back: all page headings 1–51 present; source page 51 checked against original DOCX.
+- Next: create Technical Points Research and Trading Strategy Research.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
 Episodes 1, 2, and 17 were not found in the earlier inventory. Recheck if new source files are added.
-- Next episode to inspect: Episode 5 (finish page 51 and both research documents before moving on).
+- Next episode to inspect: Episode 5 (complete both research documents before moving on).
 
 ## Resume protocol
 1. Read this tracker and inspect the latest GitHub commits.
