@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 59/59 pages | Pending | Pending | Complete source-boundary review; prepare research documents |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 59/59 pages | Complete | Complete | Complete; next Episode by lowest incomplete number |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -527,3 +527,15 @@ Episode 6 checkpoint update:
 - Topics: accuracy and risk/reward examples (unclear OCR values not reconstructed); trading as a skill/business; quality trades and capital allocation; avoiding margin; error review; MIT location/WIT trend/DIT execution workflow; rechecking trend on arrival; risk-level progression; capital usage; closing Q&A and episode summary.
 - Unclear OCR terminology/numbers (including "GTF") were retained or marked rather than guessed. Source page 59 closes the episode; raw Hindi DOCX unchanged.
 - Translation status: 59/59 pages. Technical Points Research and Trading Strategy Research remain pending.
+
+## Episode 10 research completion — 2026-12-23
+- Technical Points Research created: `03_Technical_Points_Research/Episode_10_Technical_Points_Research.md`.
+  - Commit: `d5a6131a5469d0c4054447dfd4ce91dd4d89a36f`.
+  - Read-back blob SHA: `5f0e1234226f5ad74efcce057709f9d56b647726`.
+- Trading Strategy Research created: `04_Trading_Strategy_Research/Episode_10_Trading_Strategy_Research.md`.
+  - Commit: `ff09d8a14a5752bf5e2e27beffea5e7033e4c41e`.
+  - Read-back blob SHA: `c7b1b9925cf0996095c0c834c1b5ea02c5b4b56a`.
+- Both research documents were fetched back from GitHub and their complete content/tails checked.
+- Technical research preserves the agreed 13-point score; new concepts are candidates only pending formal definitions and DSE backtesting.
+- Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
+- Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
