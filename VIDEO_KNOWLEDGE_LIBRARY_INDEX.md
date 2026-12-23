@@ -1,0 +1,46 @@
+# DSE Video Knowledge Library — Master Index
+
+## Purpose and source-preservation policy
+
+This index tracks the episode-based research library for the DSE Smart Money Monitor. Each episode has three separate artifacts: the immutable Hindi Raw Transcript DOCX in ChatGPT Library, the complete Bangla translation, and two derived research documents. Raw Hindi files are source records and must never be edited, overwritten or deleted.
+
+## Episode status
+
+| Episode | Subject | Source pages | Bangla translation | Technical Points Research | Trading Strategy Research |
+|---|---|---:|---|---|---|
+| 3 | Demand & Supply Zone Marking | 45 | Complete | Complete | Complete |
+| 4 | Best Way to Mark Entry, Stoploss and Target | 47 | Complete | Complete | Complete |
+| 5 | Trading Psychology: Your Mind vs News | 51 | Complete | Complete | Complete |
+| 6 | Price Action Behind the Candles | 59 | Complete | Complete | Complete |
+| 7 | Multiple Time Frame Analysis | 52 | Complete | Complete | Complete |
+| 8 | Trade Score: How to Find Best Trade Setup | 58 | Complete | Complete | Complete |
+| 9 | Trading Style: How to Deal with Emotions | 62 | Complete | Complete | Complete |
+| 10 | Risk Management in Stock Market | 59 | Complete | Complete | Complete |
+
+*This table reflects the episodes currently recorded in the repository progress tracker. It is not a claim that no earlier or later raw transcripts exist in the Library; the Library inventory must be checked when selecting the next episode.*
+
+## Episode 10 artifact links
+
+- [Complete Bangla Translation](02_Bangla_Translations/Episode_10_Bangla_Translation.md)
+- [Technical Points Research](03_Technical_Points_Research/Episode_10_Technical_Points_Research.md)
+- [Trading Strategy Research](04_Trading_Strategy_Research/Episode_10_Trading_Strategy_Research.md)
+- [Progress Tracker](VIDEO_KNOWLEDGE_LIBRARY_PROGRESS.md)
+
+## Episode 10 research boundaries
+
+- Translation coverage: 59/59 source pages; page headings verified sequentially.
+- Raw Hindi DOCX remains unchanged.
+- Unclear OCR numbers and terms were not reconstructed by guesswork.
+- The agreed 13-point Technical Points score remains unchanged. Episode-derived additions are research candidates pending explicit definitions and DSE backtesting.
+- Strategy examples and instructor performance claims are not verified returns or guarantees.
+- Fundamental Analysis and Holdings/Watchlist Management remain outside the project scope unless the user changes those decisions.
+
+## Processing protocol
+
+1. Inventory all Hindi + Episode-named Raw Transcript DOCX files in ChatGPT Library.
+2. Reconcile the complete inventory with this index and the progress tracker.
+3. Resume from the lowest-numbered incomplete Episode; do not redo completed episodes.
+4. Read source pages in bounded batches, preserve timestamps and source boundaries, and append verified translation checkpoints to GitHub.
+5. Complete source-boundary review before creating the two research documents.
+6. Fetch every committed artifact back from GitHub and verify it.
+7. Update this index and the progress tracker after each Episode completion.
