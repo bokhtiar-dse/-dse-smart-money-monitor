@@ -461,3 +461,15 @@ Episode 6 checkpoint update:
 - Episode 10 translation progress: 30/59 pages.
 - Next batch: pages 31–35.
 - Research documents pending until full translation is complete.
+
+## Episode 10 checkpoint — pages 31–35 — 2026-12-23
+- Original Hindi DOCX pages 31–35 read directly from Library file `file_00000000ab9092118d6f55de01489598`; raw source remains unchanged.
+- Bangla translation pages 31–35 appended; previous pages 1–30 retained.
+- Translation commit: `31223a3f138a1dd9b956231fef21d69ec6ffc47a`.
+- Translation read-back blob SHA: `385e83e48b568adc1f1da47d7a15707dbed3c755`.
+- Read-back page headings checked: 0 headings; pages 1–35 require review.
+- Topics: increasing Risk per Trade while keeping accuracy constant; risk-reward expansion from 2:1 toward 3:1 and higher; market-structure-based targets; annual/quarterly performance review; limiting beginner activity to 10 selected trades per month; staged accuracy and confluence.
+- OCR numeric passages that were garbled or internally inconsistent are flagged rather than silently repaired. Speaker's return examples and personal claims are attributed, not presented as guaranteed results.
+- Episode 10 translation progress: 35/59 pages.
+- Next batch: pages 36–40.
+- Technical Points Research and Trading Strategy Research remain pending until all 59 pages are translated and source boundaries checked.
