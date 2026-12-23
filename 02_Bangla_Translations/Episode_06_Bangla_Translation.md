@@ -489,18 +489,149 @@ Demand Zone 1-এর জন্য অপেক্ষা করার একট�
 
 একই Base-এর পরে যদি Leg-out Candle নিচের দিকে চলতে থাকে, তাহলে সেটিও Supply Structure-এর অংশ। বক্তা এই Supply উদাহরণটি পরবর্তী পৃষ্ঠায় চালিয়ে যাবেন।
 
+## পৃষ্ঠা ১৬
+
+**44:16 — Supply Zone 1 ও Supply Zone 2**
+
+আগের উদাহরণে দুটি Supply Zone চিহ্নিত করা হয়েছে। নিচের Supply Zone-এ কোনো সমস্যা আছে কি না, তা বিচার করতে হবে। এখানে পরপর দুটি শক্তিশালী Leg-out Candle রয়েছে এবং Structure-টি ভালো দেখাচ্ছে। তাই নিচের Zone-টিকেও বিবেচনা করা যায়।
+
+Chart-এর উদাহরণে Price এই Zone-টিকে Touch করার পর নিচে নেমে গেছে। অর্থাৎ Zone-টি কাজ করেছে। বক্তা বোঝাচ্ছেন, শুধু পরে Zone কাজ করেছে কি না, সেটি নয়—Price সেখানে পৌঁছানোর আগেই Structure-এর শক্তি বিচার করতে হবে। যদি নিচের Zone-এর Leg-out যথেষ্ট শক্তিশালী না হতো, তাহলে উপরের Area-এর জন্য অপেক্ষা করা যেত।
+
+**45:03 — কোন Supply Zone-এ অপেক্ষা করবেন**
+
+নিচের Area-টিকে Supply Zone 1 এবং উপরের Area-টিকে Supply Zone 2 বলা হচ্ছে। দুটি শক্তিশালী Leg-out Candle থাকার কারণে Price নিচের Zone থেকেই React করেছে। কিন্তু Leg-out দুর্বল হলে উপরের Zone-এর জন্য অপেক্ষা করা যেতে পারে।
+
+কেউ যদি বলেন, তিনি সবসময় Origin Zone-এর জন্যই অপেক্ষা করবেন, সেটিও গ্রহণযোগ্য পদ্ধতি। এতে Entry মিস হতে পারে, কিন্তু Entry মিস হওয়া নিজে কোনো Loss নয়। পরবর্তীতে একই Zone-এ দ্বিতীয়বার Entry-এর সুযোগ পাওয়া যায় কি না, সেটিও পর্যবেক্ষণ করতে হবে।
+
+তবে Zone থেকে Price React করার পর যদি অনেক নিচে নেমে কোনো Monthly Demand Zone-এ পৌঁছে যায়, তাহলে আগের ছোট Timeframe-এর Zone-টিকে আবার Entry-এর জন্য বিবেচনা করা উচিত কি না, তা নতুন করে বিচার করতে হবে। কারণ Price হয়তো Higher Timeframe-এর শক্তিশালী Demand Zone থেকে React করছে। এই বিষয়টি Multiple Timeframe Analysis শেখার পর আরও পরিষ্কার হবে।
+
+**46:26 — Zone বাছাইয়ের সিদ্ধান্ত**
+
+কোন Zone বিবেচনা করতে হবে—নিচেরটি, নাকি উপরেরটি—এই প্রশ্নের উত্তর দিতে আরও উদাহরণ ও Multiple Timeframe Analysis প্রয়োজন। বক্তা পরবর্তী উদাহরণে যাচ্ছেন।
+
+## পৃষ্ঠা ১৭
+
+**47:08 — Leg-in Candle-এর গঠন বদলালেও Zone Valid কি না**
+
+এবার একটি Structure দেখানো হচ্ছে। প্রশ্ন হলো, আগে যেভাবে Mark করা হয়েছিল, সেটি Valid কি না। ধরুন, Leg-in Candle-এর জায়গায় Candle-টি Base Candle-এর মতো হতো, অথবা তার Wick সামান্য অন্য অবস্থানে থাকত—তাহলেও কি Zone Valid থাকত?
+
+বক্তা বলছেন, এমন সামান্য পরিবর্তন হলেও যদি পরবর্তী Rally-তে কোনো বাস্তব পরিবর্তন না আসে, তাহলে Zone-এর মূল শক্তি অস্বীকার করার কারণ নেই। শুধু Pattern-এর নাম বা Candle-এর শ্রেণিবিভাগ বদলে গেলেই পুরো Rally-র ব্যাখ্যা বদলে যায় না।
+
+**47:51 — Pattern-এর নিয়মকে অন্ধভাবে প্রয়োগ নয়**
+
+এমন Structure দেখলে পাঁচটি Candle-কে জোর করে Leg-in, Base, Base, Base, Base হিসেবে ধরে Proximal Line কোথায় হবে—এভাবে যান্ত্রিক Marking করা উচিত নয়। Price-এর বাস্তব Movement এবং Rally-র Origin বুঝতে হবে।
+
+**48:31 — পরিচিত Pattern-এর বাইরে বাস্তব Chart**
+
+অনেক Chart-এ এমন Structure দেখা যাবে, যা বইয়ে শেখা সাধারণ Pattern-এর সঙ্গে পুরোপুরি মেলে না। যেমন, কোনো Zone-কে Rally-Base-Base-Base-Base-Drop হিসেবে জোর করে Mark করা ঠিক হবে না, যদি বাস্তব Price Action সেই ব্যাখ্যাকে সমর্থন না করে।
+
+**49:13 — Pattern হলো শেখার ভিত্তি, কঠোর সীমা নয়**
+
+আগে শেখানো Pattern-গুলো মূলত Basic Understanding তৈরি করার জন্য। তার অর্থ এই নয় যে Pattern-এ কোনো Modification করা যাবে না। বাস্তবে এমন Structure আসবে যেখানে Leg-in পুরোপুরি পরিষ্কার নয়, কিন্তু Base ও Leg-out এবং পরবর্তী Rally শক্তিশালী।
+
+Leg-in-এ সামান্য অস্পষ্টতা থাকলেই Zone-এর Strength নেই—এমন সিদ্ধান্ত নেওয়া যাবে না। শক্তিশালী Leg-out এবং ভালো Rally থাকলে Price-এর Origin খুঁজে দেখতে হবে।
+
+**49:58 — Origin ও শক্তিশালী Rally-র গুরুত্ব**
+
+Chart-এ সবচেয়ে বেশি দেখা যেতে পারে এমন বাস্তব উদাহরণ, যা বইয়ের আদর্শ Pattern-এর সঙ্গে হুবহু মেলে না। তাই শুধু Pattern-এর নাম খোঁজার বদলে Price কোথা থেকে শক্তিশালীভাবে Move করেছে এবং Imbalance কোথায় তৈরি হয়েছে, সেটি বুঝতে হবে।
+
+## পৃষ্ঠা ১৮
+
+**50:42 — Drop-Base-Rally-এর নাম নয়, বাস্তব শক্তি বিচার**
+
+ধরা যাক, Chart-এ Drop-Base-Rally-এর মতো একটি Structure দেখা যাচ্ছে। প্রথম নজরে Leg-in, Base ও Leg-out চেনা গেলেও প্রশ্ন হলো—এটি কি সত্যিই Valid Zone?
+
+বক্তা সতর্ক করছেন, শুধু Rule Book-এর কাঠামো মিললেই হবে না। একই Timeframe-এ দেখতে হবে, Leg-out কি Base-এর তুলনায় সত্যিকারের শক্তিশালী Rally তৈরি করেছে? নাকি Price Gap-down Open হওয়ার পর শুধু আগের Level পর্যন্ত Recover করেছে? যদি বাস্তব Rally বা Imbalance না থাকে, তাহলে একই Timeframe-এ সেটিকে জোর করে Drop-Base-Rally Mark করার যুক্তি নেই।
+
+ছোট Timeframe—যেমন ১ মিনিট, ৩ মিনিট বা ১৫ মিনিটের Chart-এ—কিছু Wick বা Movement দেখা যেতে পারে। কিন্তু একই Timeframe-এ Structure-এর সামগ্রিক অর্থও যাচাই করতে হবে।
+
+**51:22 — Pattern-এর সামান্য পরিবর্তন স্বাভাবিক**
+
+কোনো Pattern-এর সামান্য পরিবর্তন হতে পারে। যেমন, একই ধরনের Structure-এ Green Candle থাকলে সেটিকে কী নামে ডাকা হবে—এই প্রশ্ন উঠতে পারে।
+
+**52:05 — DBR নাকি RBR: নামের চেয়ে Price Action গুরুত্বপূর্ণ**
+
+কেউ একে RBR বলছেন, কেউ DBR বলছেন। বক্তা প্রশ্নটিকে একটু পরিবর্তন করে বলেন—Pattern-টি Trade-এর উপযোগী কি না, সেটিই আসল বিষয়। DBR বা RBR নাম ঠিক করলেই Profit হবে না; নামটি কেবল বোঝার সুবিধার জন্য।
+
+Price-এ Selling Pressure থাকলে Drop দেখা যায়, আর Buying Pressure থাকলে Rally দেখা যায়। কিন্তু Trader-এর মূল মনোযোগ হওয়া উচিত Base Candle-এর পরে শক্তিশালী Leg-out তৈরি হয়েছে কি না এবং Base-এর কাছে Pending Buyer বা Seller-এর সম্ভাবনা রয়েছে কি না।
+
+**52:45 — Pending Buyer ও Leg-out-এর বাস্তব ব্যাখ্যা**
+
+Base Candle-এর পরে ভালো ও শক্তিশালী Rally থাকলে সেখানে Pending Buyer থাকার সম্ভাবনা বিবেচনা করা যায়। Base Candle Green না Red—এটি একা Pending Buyer-এর উপস্থিতি নির্ধারণ করে না। DBR বা RBR—যে নামই দেওয়া হোক, বাস্তব Price Action-ই বেশি গুরুত্বপূর্ণ।
+
+আগের Marking-এর মূল যুক্তি তাই বজায় থাকবে। Chart-এ আদর্শ Leg-in-Base-Leg-out Pattern না পেলেও Base-এর পরে শক্তিশালী Leg-out ও Imbalance থাকলে সম্ভাব্য Zone খুঁজে দেখতে হবে।
+
+**53:25 — Pattern মুখস্থ নয়, Imbalance শনাক্ত করা লক্ষ্য**
+
+শুধু আদর্শ Leg-in, Base ও Leg-out Pattern না মিললে কোনো Zone Mark করা যাবে না—এমন নয়। মূল উদ্দেশ্য হলো Price-এর Imbalance শনাক্ত করা। তবে Leg-in ও Base-এর ধারণা একেবারে বাদ দেওয়া যাবে না; সঠিকভাবে অনুশীলনের জন্য এগুলোর মৌলিক কাঠামো বোঝা প্রয়োজন।
+
+## পৃষ্ঠা ১৯
+
+**54:10 — Origin of Buying and Selling: তৃতীয় গুরুত্বপূর্ণ Concept**
+
+এ পর্যন্ত দুটি বিষয় আলোচনা হয়েছে:
+1. Closing Concept
+2. Significant Gap-এর পরে Base Candle তৈরি হলে Gap-কে Exciting Candle হিসেবে বিবেচনা করা।
+
+এবার তৃতীয় বিষয়—Origin of Buying and Selling—যোগ করা হচ্ছে। Chart-এ অস্বাভাবিক বা জটিল Structure দেখলে বিভ্রান্ত হওয়া যাবে না। Base Candle-এর পরে শক্তিশালী Leg-out ও Rally থাকলে সেখানে Pending Order-এর সম্ভাবনা খুঁজে Zone Mark করার উপায় বের করতে হবে।
+
+**54:51 — ভালো Structure না থাকলে Trade জোর করে খুঁজবেন না**
+
+Beginner-দের জন্য বক্তার পরামর্শ হলো, Chart-এ Base Candle-এর পরে শক্তিশালী Leg-out এবং শক্তিশালী Rally দেখা গেলে সম্ভাব্য Zone Mark করার উপায় খুঁজুন।
+
+কিন্তু কোনো Stock-এ যদি ভালো Leg-out, পরিষ্কার Imbalance বা যথেষ্ট শক্তিশালী Price Movement না থাকে, তাহলে জোর করে Demand Zone বা Supply Zone Mark করা যাবে না। শুধু Stock খুলেছেন বলে সেখানে Entry, Stoploss ও Target নির্ধারণ করতেই হবে—এমন মানসিকতা বাদ দিতে হবে।
+
+যেখানে ভালো Setup নেই, সেই Stock ছেড়ে দিতে হবে। আর যেখানে Base-এর পরে শক্তিশালী Leg-out ও Imbalance রয়েছে, সেখানে সম্ভাব্য Zone কীভাবে Mark করা যায় তা খুঁজতে হবে। এই দুটি পরিস্থিতি আলাদা।
+
+**55:32 — Origin অনুযায়ী Zone Marking**
+
+সাধারণ Structure-এ অনেকেই প্রথম Base Candle-এর Highest Body থেকে Proximal Line এবং দ্বিতীয় Base Candle-এর Distal Line নির্ধারণ করতে পারবেন। কিন্তু Structure-এ সামান্য পরিবর্তন হলে Marking-ও পরিবর্তিত হতে পারে।
+
+ধরা যাক, Leg-out শক্তিশালী, Closing ভালো এবং সবকিছু অনুকূলে। তখন আগের মতো বড় Zone Mark করার পরিবর্তে Origin চিহ্নিত করে আরও সংকীর্ণভাবে Zone Mark করা যায় কি না, সেটি বিবেচনা করা যেতে পারে।
+
+**56:15 — Origin শনাক্ত করে Marking**
+
+বক্তা দেখাচ্ছেন, Zone Marking-এর একটি বিকল্প পদ্ধতি হলো Price-এর প্রকৃত Origin শনাক্ত করা। সেই Origin অনুযায়ী Marking করলে অপ্রয়োজনীয় বড় Stoploss এড়ানো সম্ভব হতে পারে। পরের পৃষ্ঠায় এর যুক্তি ব্যাখ্যা করা হয়েছে।
+
+## পৃষ্ঠা ২০
+
+**56:56 — অপ্রয়োজনীয় বড় Stoploss এড়ানো**
+
+আগের পদ্ধতিতেও Zone Mark করা যায়; তাতে কোনো সমস্যা নেই। কিন্তু Price-এর প্রকৃত Origin জানা থাকলে অপ্রয়োজনীয়ভাবে বড় Stoploss নেওয়ার প্রয়োজন কেন হবে?
+
+এখানে প্রথমে Selling Pressure তৈরি হয়েছে, তারপর Base Candle-এ Buyer ও Seller-এর মধ্যে লড়াই হয়েছে। এরপর দ্বিতীয় Base Candle Gap-down হয়েছে। Gap-down সাধারণত Selling Pressure থাকার ইঙ্গিত দেয়। কিন্তু এর পরেই যদি শক্তিশালী Rally আসে, তাহলে Pending Order বা Buying-এর প্রকৃত Origin কোথায়—সেটি শনাক্ত করা জরুরি।
+
+**57:38 — Gap-down Base-এর পর Rally এবং Origin**
+
+দ্বিতীয় Base Candle Gap-down হওয়া Selling Pressure-এর একটি ইঙ্গিত। এর পরে Rally তৈরি হলে বক্তার ব্যাখ্যায় Pending Order-এর Origin দ্বিতীয় Base-এর কাছাকাছি থাকতে পারে। কেউ চাইলে পুরো Area Mark করতে পারেন; তবে অনেক ক্ষেত্রে Price ছোট Marking Area Touch করেই চলে যেতে পারে।
+
+আবার যদি ওই ছোট Area-তে বড় কোনো Major Strength না থাকে, তাহলে Price আরও বিস্তৃত Origin Area পর্যন্ত ফিরে আসতে পারে। তাই শুধু সংকীর্ণ Marking নয়, পুরো Imbalance এবং Origin-এর প্রেক্ষাপট বুঝতে হবে।
+
+বক্তা পরিষ্কার করছেন, তাঁর উদ্দেশ্য কাউকে বিভ্রান্ত করা নয়; বরং এই সূক্ষ্ম বিষয়গুলো ভবিষ্যতের Trading Journey-তে কতটা গুরুত্বপূর্ণ হবে, তা বোঝানো।
+
+**58:19 — অভিজ্ঞতা থেকে শেখা সূক্ষ্মতা**
+
+অনেক Trader অভিজ্ঞতা থেকে দেখেন, Price কোনো একটি Level-এ এসে সেখান থেকেই শক্তিশালীভাবে চলে গেছে; পরে আবার ফিরে এসে অন্য জায়গা থেকে আরও বড় Movement তৈরি করেছে। কেন এমন হয়, তার পেছনের কারণ বুঝতে এই সূক্ষ্ম বিষয়গুলো বিশ্লেষণ করা দরকার।
+
+এই Class-এ আগের আলোচনার তুলনায় বেশি সূক্ষ্ম বিষয় রয়েছে। তাই মনোযোগ দিয়ে বুঝতে হবে।
+
+**58:59 — ক্লাস পুনরায় দেখার পরামর্শ**
+
+বক্তা পরামর্শ দিচ্ছেন, এই Class-এর Recording অন্তত দুই থেকে তিনবার দেখা উচিত। প্রথমবারেই সব সূক্ষ্ম বিষয় পরিষ্কার না-ও হতে পারে। তবে মূল ভিত্তি পরিষ্কার হলে পরবর্তী সময়ে Chart Analysis ও Trading-এ এই ধারণাগুলো অনেক কাজে আসবে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 6 — Price Action Behind the Candles
 - Raw Transcript: 59 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–১৫ / ৫৯
-- এই Checkpoint: পৃষ্ঠা ১১–১৫
+- অনূদিত পৃষ্ঠা: ১–২০ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ১৬–২০
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
 - Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
-- Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (GitHub commit created; read-back verified).
+- Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
+- Pages 16–20 translation commit: যাচাইয়ের অপেক্ষায়
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
