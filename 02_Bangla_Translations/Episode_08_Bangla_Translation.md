@@ -1667,13 +1667,56 @@ Location-এ Leg-out খুব শক্তিশালী হলেও Executio
 
 ---
 
+## পৃষ্ঠা ৫৬
+
+**2:34:44 — আগের প্রশ্নের উত্তর ও Retracement কোন Time Frame-এ করবেন?**
+
+আগের প্রশ্নের উত্তরে বক্তা জানান, বিষয়টি পরিষ্কার না হলে Recording আবার দেখে নিতে হবে। এরপর একজন জানতে চান, Demand ও Supply Zone Mark করার পর Retracement-ও কি একই Time Frame-এ করতে হবে, নাকি Monthly-তে Demand এবং Weekly-তে Supply Mark করে আলাদা Time Frame-এ Retracement করা যায়। বক্তার উত্তর: এই বিশ্লেষণ একই Time Frame-এর মধ্যে করতে হবে; ভিন্ন Time Frame-এর Zone একসঙ্গে নিয়ে একই Retracement বিশ্লেষণ করা যাবে না।
+
+**2:35:26 — Price কখন Zone-এ আসবে, তা কীভাবে বুঝবেন?**
+
+MIT Trade-এর ক্ষেত্রে Price-কে নির্দিষ্ট সময়ের মধ্যে Monthly Demand Zone-এ আসতেই হবে—এমন কোনো নিয়ম নেই। বক্তার পরামর্শ, ভালো Setup পাওয়া গেলে Price Alert দিয়ে রাখুন। Alert এলে Chart আবার পরীক্ষা করুন—এর মধ্যে Setup বা Market Structure-এ কোনো পরিবর্তন হয়েছে কি না। প্রতিদিন Chart খুলে বসে Price-এর জন্য অপেক্ষা করার প্রয়োজন নেই।
+
+**2:36:08 — WIT Trade-এর Target কোথায় নির্ধারণ করবেন?**
+
+একজন শিক্ষার্থী Weekly Time Frame-এ Location ও Execution Mark করেছেন, Daily Trend Supportive এবং 125 মিনিটে ৭/৭ Demand Zone পেয়েছেন। বক্তা ব্যাখ্যা করেন, WIT Trade-এর Target নির্ধারণের জন্য Daily Chart-এ গিয়ে Supply Zone খুঁজতে হবে। সেখানে উপযুক্ত Supply Zone পাওয়া গেলে সেটি Target হতে পারে। Daily Chart-এ Supply Zone না পাওয়া গেলে Weekly Location-এর Supply Zone-ই Target হিসেবে বিবেচনা করতে হবে। শেষ পর্যন্ত Higher Time Frame-এর Supply Zone-এ Profit Book করার পরিকল্পনা থাকতে হবে।
+
+**2:36:48 — Good Closing Pattern কীভাবে বুঝবেন?**
+
+বক্তা PNB Housing-এর উদাহরণ দিয়ে বলেন, কোনো Demand Zone-এর Leg-out Move-এর তুলনায় Candle যদি আরও ওপরে Close করে, তাহলে Closing ভালো বলে বিবেচনা করা যায়। অর্থাৎ Price Zone থেকে শক্তিশালীভাবে বেরিয়ে গিয়ে আগের Move-এর ওপরে Close করেছে।
+
+অন্যদিকে, Price যদি একই Candle থেকে আবার নিচে নেমে আসে বা প্রয়োজনীয় উচ্চতার ওপরে Close করতে না পারে, তাহলে Closing ভালো নয়। আরেকটি উদাহরণে তিনি বলেন, Price নিচে আসার আগে সংশ্লিষ্ট Move-এর ওপরে একবার Close করে এলে Closing-এর মান ভালো বলে ধরা যায়।
+
+## পৃষ্ঠা ৫৭
+
+**2:37:29 — প্রথম পৃষ্ঠার Time Zone ও Trade Example নিয়ে প্রশ্ন**
+
+একজন শিক্ষার্থী আগের দিনের তুলনায় প্রথম পৃষ্ঠার পার্থক্য জানতে চান। বক্তা বলেন, এটি একই Early Income Trade-এর উদাহরণ; AIT, DDIT ও WIT-এর ধারণা একই রয়েছে। এখানে শুধু Refinement হিসেবে ৩ মিনিট ও ১৫ মিনিটের পাশাপাশি ১০ মিনিটের Time Frame উল্লেখ করা হয়েছে। তাঁর মতে, Refinement-এর নাম বা সামান্য পার্থক্যের চেয়ে Price Move-টাই বেশি গুরুত্বপূর্ণ।
+
+**2:38:10 — Monthly Location-এর ওপরে Distribution থাকলে কী করবেন?**
+
+একজন জানতে চান, Monthly Chart-এ Location Mark করার পর ওপরে Distribution দেখা গেলে কীভাবে বিবেচনা করবেন। বক্তার উত্তর: Distribution বা অন্য কোনো সমস্যা চোখে পড়লে সেই Setup সম্পূর্ণ বাদ দিতে হবে। জোর করে Trade নেওয়া যাবে না।
+
+**2:38:10–2:39:32 — Class-এর সমাপ্তি ও প্রশ্নোত্তর**
+
+বক্তা জানান, তিনি প্রাসঙ্গিক সব প্রশ্নের উত্তর দেওয়ার চেষ্টা করেছেন। Class দীর্ঘ করার জন্য অপ্রয়োজনীয়ভাবে আরও সময় নেওয়ার প্রয়োজন নেই। কোনো প্রশ্ন বাকি থাকলে Group-এ বা Mentor-কে Tag করে করা যাবে; প্রয়োজনে পরবর্তী Class-এ আলোচনা হবে।
+
+তিনি শিক্ষার্থীদের Class-এর Notes তৈরি করতে, নিয়মিত Practice করতে এবং নিজেরা Trade খুঁজে Trade Score যাচাই করতে বলেন। পাওয়া Trade-গুলো Comment Section-এ শেয়ার করলে সেগুলো সঠিক কি না বা কোথায় উন্নতি প্রয়োজন—তা নিয়ে আলোচনা করা যাবে।
+
+## পৃষ্ঠা ৫৮
+
+**2:40:12 — Episode 8-এর শেষ নির্দেশনা**
+
+বক্তা সবাইকে Episode-এর Handwritten Notes তৈরি করতে এবং শেখা বিষয়গুলো Bullet Point আকারে Comment Section-এ শেয়ার করতে বলেন। এই Episode-এ Trade Score ও Best Trade Setup নিয়ে আলোচনা এখানেই শেষ হয়। পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণভাবে শেষ হয়েছে; তাই Transcript-এ অনুপস্থিত অংশ অনুমান করে যোগ করা হয়নি।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 8 — Trade Score: How to Find Best Trade Setup
 - Raw Transcript: 58 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৫৫ / ৫৮
-- সর্বশেষ Checkpoint: পৃষ্ঠা ৫১–৫৫
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- বাংলা অনুবাদ: ৫৮/৫৮ পৃষ্ঠা সম্পন্ন
+- Technical Points Research: পরবর্তী ধাপ
+- Trading Strategy Research: পরবর্তী ধাপ
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৫৬–৫৮
+- Translation complete; next: Technical Points ও Trading Strategy Research তৈরি ও যাচাই
