@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 20/59 pages | Pending | Pending | Resume pages 21–25 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 25/59 pages | Pending | Pending | Resume pages 26–30 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -437,3 +437,15 @@ Episode 6 checkpoint update:
 - Episode 10 translation progress: 20/59 pages.
 - Next batch: pages 21–25.
 - Technical Points and Trading Strategy research documents remain pending until all 59 pages are translated.
+
+
+## Episode 10 checkpoint — pages 21–25 — 2026-12-23
+- Pages 21–25 translated and appended from the original Hindi DOCX.
+- Translation commit: `76d80a00f0cba9a079c98d8ef36e8a51daad20d5`.
+- Translation read-back SHA: `6547cd15ef8fcfffb24d4a855a5dca5535c33d19`; headings for pages 1–25 confirmed.
+- Raw Hindi DOCX remains unchanged.
+- Topics: option time decay and sideways consolidation; trend and origin; cash equity before derivatives for beginners; monthly trade selectivity; speaker's 10-trades/month beginner discipline; risk-per-trade percentages and 2:1 R:R.
+- Corrupted OCR numbers in source are not guessed; speaker opinions and unverified claims are attributed.
+- Episode 10 translation progress: 25/59 pages.
+- Next batch: pages 26–30.
+- Research documents pending until full translation is complete.
