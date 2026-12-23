@@ -706,3 +706,130 @@ Aggressive Approach নিতে গিয়ে এতটা Aggressive হওয়�
 বক্তা আগের শিক্ষার কথা স্মরণ করিয়ে বলেন, Execution-কে Priority দিতে হবে; Location পাওয়া গেলে সেটি অতিরিক্ত সুবিধা। তবে Execution ভালো হলেই Higher Time Frame Location-এর প্রভাব উপেক্ষা করা যাবে না। তিনি একটি সম্ভাব্য Closing-এর উদাহরণ দিয়ে ব্যাখ্যা শুরু করেন—Price যদি কোনো Level-এর ওপরে Closing দিত, তাহলে সেটির মূল্যায়ন ভিন্ন হতে পারত।
 
 পৃষ্ঠা ২৫-এর শেষ বাক্যটি অসম্পূর্ণ; পরবর্তী পৃষ্ঠার বক্তব্য এখানে আগাম যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ২৬
+
+**1:05:30-এর ধারাবাহিকতা — Higher Time Frame Supply-এর প্রভাব**
+
+বক্তা আগের উদাহরণের ব্যাখ্যা চালিয়ে বলেন, যদি Location-এর Closing এবং Execution—দুটিই ভালো হতো, তাহলে Stop Loss Hit হওয়ার সম্ভাবনা তৈরি হতে পারত। এর কারণ Price একটি শক্তিশালী Monthly Supply Zone থেকে নিচে নেমে আসছিল। এই প্রেক্ষাপট জানা না থাকলে Trader নিজের Analysis নিয়েই সন্দেহ করতে পারেন—এত ভালো Level-ও কেন Stop Loss Hit করল? পরপর কয়েকটি Level-এ এমন হলে মনোবলও কমে যেতে পারে।
+
+**1:06:13 — Monthly Supply থেকে Price নামলে Aggressive Long এড়িয়ে চলা**
+
+বক্তা বলেন, এই ধরনের Trade তাঁর Trade Sheet-এ Entry হিসেবেই নিতেন না। শুধু আগের Setup নয়, আরেকটি সম্ভাব্য Setup-ও নিতেন না। কারণ Price একটি শক্তিশালী Monthly Supply Zone থেকে নিচে আসছে। Daily Execution ভালো হলেও Monthly Supply-এর বিপরীতে Aggressive Long নেওয়া ঠিক হবে না।
+
+যদি Monthly Demand Zone-এর Support থাকত, তাহলে পরিস্থিতি কিছুটা আলাদা হতে পারত। কিন্তু এখানে Monthly Supply-এর শক্তি স্পষ্ট এবং Price-এর নিচে নামার মতো জায়গাও রয়েছে। তাই এই অবস্থায় Aggressive হওয়া উচিত নয়।
+
+**1:06:57 — Stop Loss নির্ধারণে Monthly Location-এর Support**
+
+বক্তা Chart-এর Marking মুছে নতুন করে একটি Setup বিবেচনা করেন। Entry এবং Stop Loss নির্ধারণের সময় তিনি Base Candle-এর Distal Line-এর সামান্য নিচে Stop Loss রাখার কথা বলেন। তিনি ব্যাখ্যা করেন, Price উপরে যাওয়ার সময় হঠাৎ Selling Pressure তৈরি হয়েছিল, একটি Red Candle হয়েছিল এবং পরে আবার Green Candle-এ রূপ নিয়েছিল। এই বিশেষ Price Action-এর ভিত্তিতে তিনি Rally–Base–Rally Structure Mark করেছেন।
+
+**1:07:38 — Stop Loss-এ অতিরিক্ত Location Support নেওয়া**
+
+বক্তা প্রশ্ন করেন, Base Candle যদি ছোট হতো, তাহলে কি Stop Loss শুধু Distal Line-এর নিচে রাখা উচিত? তাঁর মতে, এখানে Monthly Demand Zone-এর Support-ও বিবেচনায় নেওয়া দরকার। যদিও Trade-টি Daily Execution-ভিত্তিক, তবু নিরাপত্তার জন্য Monthly Location-এর কিছু Support Stop Loss-এ অন্তর্ভুক্ত করা যেতে পারে।
+
+Monthly Location-এর শক্তি বেশি এবং Zone-টিও শক্তিশালী দেখাচ্ছে। Price Proximal Line স্পর্শ করেও ফিরে আসতে পারে। তাই Stop Loss-কে এমনভাবে বিবেচনা করতে হবে, যাতে Monthly Demand-এর Support অযথা উপেক্ষিত না হয়।
+
+## পৃষ্ঠা ২৭
+
+**1:08:20 — Stop Loss সামঞ্জস্য করতে গিয়ে অযথা Risk বাড়ানো নয়**
+
+বক্তা বলেন, প্রয়োজনে Entry-কে কিছুটা নিচে নেওয়া যেতে পারে; Entry Miss হলে সেটি মেনে নিতে হবে। Stop Loss প্রশস্ত করতে হলে Entry-ও সামঞ্জস্য করা যায়, কিন্তু অকারণে Stop Loss-কে উপরে নেওয়া উচিত নয়। Base Candle-এর প্রকৃত Distal Line যদি নিচে হয়, তাহলে Stop Loss-ও সেই Structure অনুযায়ী নির্ধারণ করতে হবে।
+
+এতে Stop Loss স্বাভাবিকভাবেই Monthly Demand Zone-এর Support-এর মধ্যে বা তার কাছাকাছি পড়তে পারে। ফলে Stop Loss Hit হওয়ার আগে Location-এর Support পাওয়ার সুযোগ থাকবে। তবু সেই Support না-ও পাওয়া যেতে পারে; এমন পরিস্থিতিতে Stop Loss কিছুটা নিচে রাখার বিষয়টিও পরবর্তী উদাহরণে ব্যাখ্যা করবেন বলে জানান।
+
+**1:09:01 — Daily Demand Zone-এর মাধ্যমে Consolidation Break**
+
+বক্তা আরেকভাবে Structure পড়তে বলেন। একটি Daily Demand Zone পুরো Consolidation Area-কে Break করেছে। তাঁর মতে, শুধু Daily নয়, এখানে Weekly Demand Zone-এর ভূমিকাও থাকতে পারে। এই Demand Zone একাধিক Daily Consolidation এবং সম্ভবত Weekly Supply Zone-ও অতিক্রম করেছে। তাই এটি একটি তুলনামূলকভাবে পরিষ্কার Trade Setup তৈরি করেছে।
+
+**1:09:43 — Market ও Bank Nifty Support অনুযায়ী পরিবর্তনের সুযোগ**
+
+বক্তা বলেন, Market Situation এবং Bank Nifty-এর Support অনুযায়ী এই Setup-এ কিছু পরিবর্তন করতে পারেন। তবে এখন পর্যন্ত শেখানো ধারণার ভিত্তিতে Setup-টি যথাযথ। ভবিষ্যতে হয়তো তিনি নিচের Area-টির ওপর বেশি গুরুত্ব দেবেন, কিন্তু বর্তমান বিশ্লেষণে Trade-টি গ্রহণযোগ্য।
+
+**1:10:20 — SHRIRAMFIN Example**
+
+বক্তা SHRIRAMFIN-এর নতুন উদাহরণ শুরু করেন। তিনি বলেন, বিভিন্ন ধরনের উদাহরণ দেখানোর উদ্দেশ্য হলো—কোথায় Location-এর অতিরিক্ত Support নিতে হবে এবং কোথায় Daily Execution-এর ওপর নির্ভর করে Trade নেওয়া উচিত নয়, তা পরিষ্কার করা।
+
+HDFC AMC উদাহরণে Weekly Time Frame-এর বিষয়টি বোঝানো হয়েছে; তার আগে Quarterly Time Frame-এর উদাহরণও ছিল। এসব উদাহরণ একত্রে দেখানোর উদ্দেশ্য হলো, শিক্ষার্থীদের মনে তৈরি হওয়া বিভিন্ন প্রশ্ন ও বিভ্রান্তি দূর করা।
+
+## পৃষ্ঠা ২৮
+
+**1:10:20-এর ধারাবাহিকতা — SHRIRAMFIN Chart-এ Supply ও Demand Marking**
+
+বক্তা আগের দিনের Chart Marking-এর প্রসঙ্গ ধরে বলেন, নির্দিষ্ট Candle পর্যন্ত Price Action বিবেচনা করলে একটি Supply Zone এবং একটি Demand Zone চিহ্নিত করা যায়। Monthly Candle Close হয়েছে ধরে নিলে এই দুটি Zone Mark করতে হবে। Chart-এর Marking পরবর্তী অংশে ঠিকভাবে চালিয়ে নেওয়ার জন্য তিনি আগে Supply Zone Mark করেন, তারপর Demand Zone।
+
+**1:11:53 — Monthly Supply, Demand এবং Trend একসঙ্গে দেখা**
+
+বক্তা একটি Vertical Line দিয়ে Chart-এর নির্দিষ্ট সময়সীমা আলাদা করেন। ওই সময়ের আগে Monthly Supply এবং Monthly Demand—দুটিই তৈরি হয়েছিল। এরপর Trend পরীক্ষা করেন। সংশ্লিষ্ট সময়ের পর Price কিছুদিন নিচে গেছে, তারপর কখনো নিচে, কখনো উপরে চলেছে। ফলে Price Action-কে Downtrend থেকে Sideways-এর দিকে যাওয়া বা Mixed Sideways অবস্থা হিসেবে দেখা যায়।
+
+**1:12:34 — Downtrend থেকে Sideways অবস্থায় Trade Setup**
+
+যখন Monthly Demand ও Monthly Supply—দুটিই উপস্থিত এবং Trend Downtrend থেকে Sideways-এর দিকে, তখন একটি Trade Setup পাওয়া গেলে সেটি কীভাবে পরিচালনা করতে হবে, বক্তা তা ব্যাখ্যা করেন।
+
+একটি পদ্ধতি হলো নির্দিষ্ট Entry Level-এ Entry রাখা এবং সংশ্লিষ্ট Structure-এর নিচে Stop Loss রাখা। Price উপরে গেলে Trade চলতে পারে। তবে Trend Sideways মনে হলে Entry ও Stop Loss-এর অবস্থান আরও সতর্কভাবে বিবেচনা করতে হবে।
+
+**1:13:14 — Stop Loss-এ Location Support যোগ করা**
+
+বক্তা বলেন, Price যেখান থেকে উপরে উঠেছে, শুধু সেই জায়গার নিচে Stop Loss রাখলেই সবসময় যথেষ্ট নয়। এ ধরনের Sideways পরিস্থিতিতে তিনি Location-এর কিছু অতিরিক্ত Support নিতে চান। তিনি নিজের Comfort Zone অনুযায়ী Stop Loss নির্ধারণ করেছেন।
+
+Chart-এ কাছাকাছি আরেকটি Daily Demand Zone দেখা যাচ্ছে; তিনি তার নিচে Stop Loss রেখেছেন। আগের Canara Bank উদাহরণেও একই ধরনের ধারণা ব্যবহার করেছিলেন। এখানে অতিরিক্ত Demand Zone-এর Support পাওয়া যাচ্ছে বলে Stop Loss-টি তার নিচে রাখা হয়েছে।
+
+## পৃষ্ঠা ২৯
+
+**1:13:56 — Execution শক্তিশালী হলেও Location-এর Support নেওয়া**
+
+বক্তা বলেন, এই Execution-এর সঙ্গে অতিরিক্ত Location Support পাওয়া যেতে পারে, যা Stop Loss Hit হওয়ার ঝুঁকি কমাতে সহায়ক। Execution যতই শক্তিশালী হোক, Location-এর Support নেওয়ার সুযোগ থাকলে তা বিবেচনা করা যেতে পারে।
+
+Trend Sideways মনে হওয়ায় তিনি আরও Conservative হয়েছেন। চাইলে Trade-টি Week-to-Week পরিচালনা করা যেত, কিন্তু Trend পরিষ্কার Uptrend নয় বলে তিনি সেটি করতে চাননি।
+
+**1:14:38 — Sideways Trend-এ Conservative Profit Target**
+
+Price অতিরিক্ত নিচে না এলেও নিরাপত্তার জন্য Conservative থাকা জরুরি। Price পরে উপরে উঠেছে এবং একটি Target দিয়েছে। Stop Loss সংকুচিত করে বা নিজের পরিকল্পনা অনুযায়ী পরিবর্তন করে কেউ 2:1, 3:1-এর মতো ফল পেতে পারেন—বক্তা সম্ভাব্য ফলের উদাহরণ দেন।
+
+তবে Market, Nifty বা Bank Nifty-তে Supply Zone থেকে Selling Pressure তৈরি হওয়ার আশঙ্কা থাকলে তার প্রভাব বিভিন্ন Stock-এও পড়তে পারে। এমন পরিস্থিতিতে 2:1 Risk–Reward পেলে Profit নিয়ে Exit করার পরামর্শ দেন।
+
+**1:15:19 — অভিজ্ঞতা ও Chart Situation অনুযায়ী Entry–Stop Loss পরিবর্তন**
+
+বক্তা স্পষ্ট করেন, আজকের আলোচনায় Entry ও Stop Loss-এর যে পরিবর্তন দেখানো হচ্ছে, তা কোনো Point-to-point স্থির নিয়ম নয়। Chart-এর পরিস্থিতি এবং নিজের অভিজ্ঞতা অনুযায়ী সিদ্ধান্ত নেওয়া হচ্ছে।
+
+Trend যদি শক্তিশালী Uptrend হতো, তাহলে হয়তো Week-to-Week Trade নেওয়া যেত এবং অতিরিক্ত Location Support প্রয়োজন হতো না। কিন্তু Trend কিছুটা Downtrend থেকে Sideways-এর মতো হওয়ায় Curve-এর নিচের দিকে থাকা Location থেকে অতিরিক্ত Support নেওয়াকে তিনি প্রয়োজনীয় মনে করেছেন।
+
+**1:16:01 — Monthly Demand Zone-এ Price পৌঁছালে Daily Short এড়িয়ে চলা**
+
+বক্তা Chart-এর নিচের আরেকটি Entry Area দেখান। এই Area থেকেই একটি শক্তিশালী Rally শুরু হয়েছিল এবং এটি Monthly Demand Zone-এর Bottom-এর কাছাকাছি। তবে ওই নির্দিষ্ট Level পর্যন্ত অপেক্ষা করতেই হবে, এমন কোনো বাধ্যবাধকতা নেই।
+
+আগের Trade-এ Target পাওয়ার পর Price আবার Consolidation করেছে এবং পরে Monthly Demand Zone-এ পৌঁছেছে। Price যখন Monthly Demand Zone-এ প্রবেশ করেছে, তখন আশপাশে নতুন কোনো Daily Structure তৈরি হলেও সেটিকে সতর্কভাবে দেখতে হবে। বিশেষ করে Daily Supply Zone-এ Trade নেওয়া উচিত নয়।
+
+**1:16:42 — Monthly Demand-এর বিপরীতে DIT Short নয়**
+
+বক্তা বলেন, Daily Chart বা আরও ছোট Execution Time Frame-এ Downtrend দেখা গেলেও তার চেয়ে গুরুত্বপূর্ণ বিষয় হলো Price ইতিমধ্যে Monthly Demand Zone-এ প্রবেশ করেছে। এই অবস্থায় DIT Short Trade নিলে Stop Loss Hit হওয়ার ঝুঁকি অনেক বেশি। পৃষ্ঠার শেষ বাক্যটি পরবর্তী পৃষ্ঠায় চলমান।
+
+## পৃষ্ঠা ৩০
+
+**1:16:42-এর ধারাবাহিকতা — Consolidation-এর পর Price-এর ঊর্ধ্বমুখী প্রতিক্রিয়া**
+
+বক্তা ব্যাখ্যা করেন, কিছু Consolidation-এর পর Price উপরে উঠেছে। কিছু Origin Area Price-কে ধরে রাখতে পেরেছে। Demand ও Supply-এর মধ্যে ওঠানামা এবং Consolidation-এর পর Price ঊর্ধ্বমুখী হয়েছে। তাই শুধু ছোট Time Frame-এর Downtrend দেখে Short নেওয়া ভুল হতে পারে।
+
+**1:17:22 — শুধু DIT Marking করলে Higher Time Frame Context বাদ পড়ে**
+
+বক্তা বলেন, Monthly Supply ও Demand-এর পুরো চিত্র বিবেচনায় না রাখলে তিনি নিজেও এখানে Trade নেওয়ার ভুল করতে পারতেন। শিক্ষার্থীরাও যদি শুধু DIT Setup Mark করার ওপর মনোযোগ দেয়, তাহলে Monthly Supply–Demand-এর প্রভাব ভুলে যেতে পারে এবং ভুল Trade নিতে পারে।
+
+এরপর তিনি প্রশ্ন তোলেন—Chart-এ সব Zone Mark করে রাখলে কি বিভ্রান্তি তৈরি হবে? নাকি অনেক Stock-এর Price Action মনে রাখার চেষ্টা করা উচিত?
+
+**1:18:04 — সীমিত Stock Universe রাখার সুবিধা**
+
+বক্তা বলেন, Market-এ হাজার হাজার Company রয়েছে; প্রত্যেকটির Candle ও Price Action মনে রাখা সম্ভব নয়। অভিজ্ঞতার সঙ্গে কিছু Stock-এর Price Action, Demand Zone এবং Supply Zone সম্পর্কে ধারণা তৈরি হয়। কিন্তু অনেক Stock একসঙ্গে পর্যবেক্ষণ করলে অভিজ্ঞ Trader-এরও কিছু বিষয় বাদ পড়ে যেতে পারে।
+
+Stock-এর তালিকা যত ছোট হবে, প্রতিটি Stock-এর গুরুত্বপূর্ণ Price Action মনে রাখা এবং নিয়মিত পর্যবেক্ষণ করা তত সহজ হবে। তাই সব Stock অনুসরণ না করে সীমিত Stock List রাখার পরামর্শ দেন।
+
+**1:18:45 — নিজের জন্য উপযুক্ত Stock List তৈরি করা**
+
+বক্তা বলেন, Big Board-এর সব Stock না নিয়ে সেখান থেকে নিজের উপযোগী Stock বেছে নিতে হবে। এমন Stock নির্বাচন করা উচিত যেখানে যথাযথ Demand–Supply Structure রয়েছে এবং যেগুলো Penny Stock নয়। ভালো মানের Stock বেছে নিয়ে Radar বা নিজের List-এ যুক্ত করতে হবে।
+
+এরপর প্রতিটি Stock-এ Top-down Approach প্রয়োগ করতে হবে। যারা Intraday Trader হতে চান, তাঁদের পুরো Market-এর প্রতিটি Stock-এ Trade খোঁজার চেষ্টা করা উচিত নয়; এত দ্রুত প্রতিটি Stock-এর ভুল ও Structure শনাক্ত করা সম্ভব হবে না।
+
+**1:19:26 — নতুন Candle ও Time Frame Close হলে পুনরায় Marking**
+
+বক্তা বলেন, বিভিন্ন Stock-এ নিয়মিত Supply ও Demand Zone তৈরি হতে থাকে। Monthly Candle Close হলে Monthly Marking আবার পর্যালোচনা করতে হবে; Weekly Candle Close হলেও Weekly Marking নতুন করে করতে হবে। এই কাজ করতে হয়, কারণ নতুন Candle Close হওয়ার সঙ্গে Chart-এর Structure ও Zone-এর অবস্থান বদলাতে পারে।
+
+পৃষ্ঠা ৩০-এর শেষ বক্তব্যটি পরবর্তী পৃষ্ঠায় চলমান; এখানে অসম্পূর্ণ অংশ অনুমান করে যোগ করা হয়নি।
