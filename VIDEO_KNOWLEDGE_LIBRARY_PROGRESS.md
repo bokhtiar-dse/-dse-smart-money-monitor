@@ -976,3 +976,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 45 ends mid-sentence; continuation not invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 45/64 pages. Next batch: pages 46–50.
+
+
+## Episode 13 translation checkpoint — pages 46–50 — 2026-12-23
+- Original Hindi DOCX pages 46–50 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 46–50 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–45 preserved.
+- Translation commit: `912d9405bf72b22ab798d244765407cb4ca5e29c`; fetched back; current translation blob SHA: `5ab88a326f29b6c21bd8542e8d0af7887585a359`.
+- Read-back audit: 50 page headings found; sequential 1–50: PASS.
+- Source timestamps for pages 46–50: all 22 timestamps present.
+- Topics: price-action confirmation versus lagging Moving Average; new Supply Zones during correction; mentor review and practice; rapid recovery and consecutive Supply Zone breaks; Conventional Higher High/Lower Low Theory; reversal versus continuation patterns.
+- Page 50 ends mid-sentence; continuation not invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 50/64 pages. Next batch: pages 51–55.
