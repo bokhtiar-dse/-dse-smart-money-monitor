@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 5/59 pages | Pending | Pending | Resume pages 6–10 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 10/59 pages | Pending | Pending | Resume pages 11–15 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -403,3 +403,13 @@ Episode 6 checkpoint update:
 - Episode 10 translation progress: 5/59 pages.
 - Next batch: pages 6–10.
 - Technical Points Research and Trading Strategy Research pending until all 59 pages are translated and source boundaries checked.
+
+
+## Episode 10 checkpoint update — 2026-12-23
+- Pages 6–10 translated from the original Hindi DOCX and appended to the existing Bangla translation.
+- Translation commit: `d04c8b22b51c17a97c4660537bdd61c4c1fa01ca`; latest translation blob SHA: `b3a07ef892b892f27710ff20b7ce1a43ae140f0d`.
+- Translation fetched back from GitHub; all page headings 1–10 confirmed present in order.
+- Raw Hindi DOCX remains unchanged.
+- Episode 10 translation progress: 10/59 pages.
+- Next batch: pages 11–15.
+- Technical Points Research and Trading Strategy Research pending until all 59 pages are translated and checked.
