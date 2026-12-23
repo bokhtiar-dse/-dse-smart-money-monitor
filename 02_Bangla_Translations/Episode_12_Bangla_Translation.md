@@ -853,3 +853,124 @@ WIT ও DIT তুলনামূলক ছোট Time Frame-এর Setup; ত�
 Price Alert ব্যবহার করে নির্দিষ্ট Entry Price-এর কাছে Price এলে সতর্ক হওয়া যায়। Chart-এ Price Alert-এর Option নির্বাচন করে নির্দিষ্ট Price—উদাহরণে ১৯০—দিয়ে Alert সেট করার কথা বলা হচ্ছে।
 
 *উৎস পৃষ্ঠা ৩৫-এর শেষ বাক্যে ১৯০ Entry Price-এর উদাহরণ চলমান; পরবর্তী ব্যাখ্যা এই পৃষ্ঠায় সম্পূর্ণ নেই।*
+
+
+---
+
+## পৃষ্ঠা ৩৬
+
+**1:35:07 — Price Alert-এ শর্ত নির্ধারণ**
+
+আগের MIT Trade-এর Entry Price ১৯০ ধরা হলে, Price ১৯০-এর নিচে নামলে Alert পাওয়ার জন্য “Rate is less than 190” শর্ত ব্যবহার করা যায়। Supply-সংক্রান্ত Alert-এর ক্ষেত্রে “Rate is greater than” শর্তও ব্যবহার করা যায়। বক্তা HINDPETRO-এর MIT Trade-এর জন্য Price Alert সেট করার উদাহরণ দিচ্ছেন।
+
+**1:35:48 — Alert-এর সঙ্গে Trade Plan-এর কারণ লিখে রাখা**
+
+Alert-এর সঙ্গে একটি Message লিখে রাখা যায়—যেমন MIT Trade, Weekly Demand Zone-এর Support, Origin, Location-এর Closing এবং Trade নেওয়ার পেছনের অন্যান্য যুক্তি। Entry Price ১৯০-এর পরিবর্তে আরও কিছু সময় অপেক্ষা করতে চাইলে ১৯২-তেও Alert সেট করা যায়।
+
+Price নির্ধারিত স্তরে পৌঁছালে Alert ও নিজের লেখা Message দেখা যাবে। এতে মনে থাকবে Trade-টি কোন যুক্তিতে পরিকল্পনা করা হয়েছিল। পরে Message Edit করে নিজের Rating—যেমন ১০-এর মধ্যে ১০ বা “Very Good Trade”—যোগ করা যায়।
+
+**1:36:29 — একটি Trade নয়, ধারাবাহিকভাবে Setup Monitor করা**
+
+বক্তা মনে করিয়ে দেন, বিশ্লেষণটি শুধু একটি Trade-এর ওপর নির্ভর করে নয়; পুরো Rally-তে একাধিক Trade-এর সুযোগ পাওয়া গেছে। তাই নিয়মিত Chart Monitor করতে হবে।
+
+**1:37:10 — Moving Average-এর ধরন**
+
+Simple Moving Average (SMA)-এর পর রয়েছে Exponential Moving Average (EMA)। এই আলোচনায় EMA বেশি গুরুত্বপূর্ণ হবে। আরও একটি ধরন Linear Weighted Moving Average (LWMA); বক্তা জানান, এটি নিয়ে বিস্তারিত আলোচনা করা হবে না। এরপর তিন ধরনের Moving Average-এর পার্থক্য দেখানো হবে।
+
+**1:37:56 — Ashok Leyland Chart-এ SMA ও EMA তুলনা**
+
+বক্তা Ashok Leyland-এর Chart খুলে Daily Time Frame-এ ৫০ দিনের Simple Moving Average-এর পাশাপাশি ৫০ দিনের Exponential Moving Average যোগ করছেন। EMA লাইনটি Pink রঙে দেখানো হচ্ছে, যাতে দুই ধরনের Moving Average-এর আচরণ তুলনা করা যায়।
+
+---
+
+## পৃষ্ঠা ৩৭
+
+**1:38:37 — EMA, SMA-এর তুলনায় দ্রুত Price-এ প্রতিক্রিয়া দেখায়**
+
+দুটিই ৫০ দিনের Moving Average হলেও তাদের Line একরকম নয়। Pink EMA Line Price-এর কাছাকাছি থাকে এবং Price-এর পরিবর্তনে দ্রুত বাঁক নেয়। Price উপরে উঠলে EMA দ্রুত উপরে যায়; Price নিচে নামলে SMA-এর তুলনায় EMA দ্রুত নিচের দিকে ঘুরতে পারে।
+
+Price Sideways থাকলেও সামান্য ওঠানামায় EMA দ্রুত উপরে বা নিচে Cross করতে পারে। অর্থাৎ EMA সাম্প্রতিক Price Movement-এর সঙ্গে বেশি ঘনিষ্ঠভাবে চলে।
+
+**1:39:17 — EMA-এর দ্রুত প্রতিক্রিয়া**
+
+Price উপরে গেলে EMA দ্রুত Price-এর কাছাকাছি উঠে আসে। আবার Price নিচে নামলে EMA দ্রুত Turn নিতে পারে। SMA তুলনামূলক ধীরে পরিবর্তিত হয়; তাই Price নিচে নামলেও SMA কিছু সময় Flat থাকতে পারে, যেখানে EMA ইতিমধ্যে নিচের দিকে ঘুরে যায়।
+
+**1:39:59 — EMA কেন দ্রুত প্রতিক্রিয়া দেখায়**
+
+EMA ও SMA-এর মূল পার্থক্য হলো, EMA সাম্প্রতিক Closing Price-কে বেশি Weight দেয়। SMA-তে নির্দিষ্ট Window-এর পুরোনো Data বাদ দিয়ে নতুন Data যোগ হয়; EMA-তেও সাম্প্রতিক Price বেশি গুরুত্ব পায়, তবে এর Calculation Formula-তে নতুন Data-কে তুলনামূলক বেশি Weight দেওয়া হয়।
+
+**1:40:40 — EMA-এর Calculation Formula মুখস্থ করার প্রয়োজন নেই**
+
+EMA-তেও ৫০ দিনের Data ব্যবহৃত হতে পারে, কিন্তু সাম্প্রতিক Price Action-কে বেশি গুরুত্ব দেওয়ার কারণে এটি দ্রুত প্রতিক্রিয়া দেখায়। বক্তা বলেন, এর বিস্তারিত Mathematical Formula শেখা এই পর্যায়ে জরুরি নয়। আগ্রহী হলে Investopedia-তে Formula দেখা যেতে পারে; Trading-এর জন্য মূল বিষয় হলো EMA ও SMA-এর আচরণগত পার্থক্য বোঝা।
+
+---
+
+## পৃষ্ঠা ৩৮
+
+**1:41:21 — Lagging Indicator-এর কারণে Entry Miss হতে পারে**
+
+Price-এ দ্রুত Green Candle তৈরি হলেও SMA-এর Trend সঙ্গে সঙ্গে পরিবর্তিত নাও হতে পারে। Trader যদি শুধু SMA-এর Trend Change-এর জন্য অপেক্ষা করেন, ততক্ষণে Price অনেক উপরে উঠে যেতে পারে এবং Entry Miss হতে পারে।
+
+Tata Motors-এর আগের উদাহরণে বক্তা বলেছিলেন, Moving Average দেখে Downtrend মনে হলেও বাস্তবে Trend ইতিমধ্যে Up হয়ে থাকতে পারে। SMA দেরিতে প্রতিক্রিয়া দেখানোর কারণে Chart-এ পুরোনো Trend দেখা যাচ্ছিল।
+
+**1:42:02 — Software-এর Calculation নিজে করার দরকার নেই**
+
+৫০টি Candle গুনে Average বের করা বা Excel-এ Formula তৈরি করা Trader-এর কাজ নয়, কারণ Trading Software-এ Moving Average প্রস্তুত অবস্থায় পাওয়া যায়। Trader-এর প্রয়োজন হলো Indicator কীভাবে কাজ করে এবং কোন সীমাবদ্ধতার কারণে ভুল ধারণা তৈরি হতে পারে, তা বোঝা।
+
+EMA সাম্প্রতিক Price-এ আরও দ্রুত প্রতিক্রিয়া দেখায়। এরপর বক্তা Weighted Moving Average (WMA) দেখাচ্ছেন।
+
+**1:42:53 — Weighted Moving Average আরও দ্রুত প্রতিক্রিয়া দেখায়**
+
+Chart-এ Black Line হিসেবে WMA দেখানো হচ্ছে। Price উপরে উঠলে এটি দ্রুত উপরে যায় এবং Price নিচে নামলে SMA ও EMA-এর তুলনায় দ্রুত নিচের দিকে চলে আসে। সাম্প্রতিক Price-কে আরও বেশি Weight দেওয়ার কারণে WMA এখানে EMA-এর চেয়েও দ্রুত প্রতিক্রিয়া দেখাচ্ছে।
+
+---
+
+## পৃষ্ঠা ৩৯
+
+**1:43:33 — তিন ধরনের Moving Average-এর তুলনা ও ব্যবহার**
+
+বক্তা উদাহরণ দিয়ে বোঝান: SMA যেন সাধারণ Steering-এর গাড়ি—Turn নিতে সময় লাগে; EMA-তে Power Steering-এর মতো দ্রুততা আছে; আর WMA আরও দ্রুত Turn নেয়। এটি কেবল পার্থক্য বোঝানোর উপমা।
+
+বক্তা WMA সরিয়ে দিচ্ছেন, কারণ পরবর্তী আলোচনায় এর ব্যবহার নেই। এই পাঠে প্রধানত EMA নিয়ে কাজ হবে।
+
+**1:44:13 — EMA-এর দুটি গুরুত্বপূর্ণ ব্যবহার**
+
+EMA-এর দুটি ব্যবহার নিয়ে আলোচনা হবে:
+
+১. Golden Crossover ও Death Crossover বোঝা। প্রচলিত বাজারে এগুলো যেভাবে ব্যবহার করা হয়, বক্তা ঠিক সেভাবে ব্যবহার করবেন না।
+
+২. EMA 20-কে বিবেচনায় নিয়ে Trade Score-এ অতিরিক্ত একটি স্কোর ধরা হবে। EMA 20-এর গুরুত্ব নিয়ে পরবর্তী ক্লাসে বিস্তারিত আলোচনা হবে।
+
+প্রথমে Golden Crossover ও Death Crossover বোঝার জন্য Chart-এ EMA 50 এবং EMA 20 যোগ করা হচ্ছে।
+
+**1:44:55 — Chart-এ EMA 20 ও EMA 50 সেট করা**
+
+Chart-এ EMA 50-এর Pink Line এবং EMA 20-এর Blue Line রাখা হচ্ছে। এই দুই Line সংরক্ষণ করে Template বানিয়ে রাখা যায়, যাতে প্রতিবার নতুন করে Indicator যোগ করতে না হয়।
+
+**1:45:36 — Crossover বোঝার জন্য দুইটি EMA Line**
+
+SMA আপাতত সরিয়ে রাখা যেতে পারে, কারণ এই আলোচনায় মূল কাজ EMA 20 ও EMA 50 দিয়ে হবে। EMA 20-এর Line একটু মোটা করে এবং EMA 50-এর Line তুলনামূলক হালকা রাখা যেতে পারে, যাতে দুই Line-এর Cross স্পষ্ট দেখা যায়।
+
+---
+
+## পৃষ্ঠা ৪০
+
+**1:46:19 — Golden Crossover ও Death Crossover-এর সংজ্ঞা**
+
+যখন EMA 20 (Blue Line), EMA 50 (Pink Line)-কে নিচ থেকে উপরের দিকে Cross করে, তখন তাকে Golden Crossover বলে। আর EMA 20 যখন EMA 50-কে উপর থেকে নিচের দিকে Cross করে, তখন তাকে Death Crossover বলে।
+
+Line-এর রং গুরুত্বপূর্ণ নয়; কোন Moving Average কোন দিকে অন্যটিকে Cross করছে, সেটিই সংজ্ঞার ভিত্তি।
+
+**1:47:07 — প্রচলিত পদ্ধতিতে Crossover-এর ব্যবহার**
+
+Conventional পদ্ধতিতে Golden Crossover-এ Buy এবং Death Crossover-এ Sell করার কথা বলা হয়। এর যুক্তি হলো, EMA 20-তে ২০ দিনের Data থাকায় এটি EMA 50-এর ৫০ দিনের Data-এর তুলনায় দ্রুত প্রতিক্রিয়া দেখায়।
+
+Price-এ নতুন শক্তিশালী Upward Move এলে EMA 20 দ্রুত উপরে ঘুরে EMA 50-কে Cross করতে পারে। Conventional ব্যাখ্যায় এটিকে সাম্প্রতিক Buying Pressure-এর লক্ষণ ধরা হয় এবং সেই Pressure অব্যাহত থাকবে বলে ধারণা করা হয়।
+
+**1:47:49 — সাম্প্রতিক Price Movement EMA 20-কে দ্রুত বদলায়**
+
+একটি শক্তিশালী Upward Move হলে EMA 20 দ্রুত উপরে উঠতে পারে, কিন্তু EMA 50-এর পরিবর্তন হতে বেশি সময় লাগে। তাই EMA 20, EMA 50-কে উপরের দিকে Cross করে Golden Crossover তৈরি করতে পারে। Conventional ব্যাখ্যায় এই Cross-কে সাম্প্রতিক Bullish Momentum বা Buying Pressure-এর ইঙ্গিত হিসেবে দেখা হয়।
+
+**1:48:30 — Crossover-এ সঙ্গে সঙ্গে Buy করা যাবে কি না**
+
+Conventional ধারণা হলো Golden Crossover হলে Buy করা যায়। কিন্তু বক্তা সতর্ক করছেন, Golden Crossover যেখানে ঘটেছে সেখানেই অন্ধভাবে Buy করা যাবে না। Moving Average একটি Lagging Indicator; এটি Price Movement-এর পরে প্রতিক্রিয়া দেখায়। এই পৃষ্ঠার শেষ বাক্যে বক্তা এই সতর্কতার ব্যাখ্যা চালিয়ে যাচ্ছেন; পরবর্তী অংশ এখানে সম্পূর্ণ নয়।
