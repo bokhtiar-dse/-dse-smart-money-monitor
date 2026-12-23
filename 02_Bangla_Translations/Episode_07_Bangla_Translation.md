@@ -1487,3 +1487,188 @@ Trading Purpose অনুযায়ী Higher Timeframe নির্ধারি�
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী অনুবাদ: পৃষ্ঠা ৪৬–৫০
+
+
+
+## পৃষ্ঠা ৪৬
+
+**2:20:28 — Trading Purpose অনুযায়ী Timeframe Table সম্প্রসারণ**
+
+আগের Table-এ Weekly, Daily, 60 Minutes এবং Monthly-সহ বিভিন্ন Trading Purpose-এর Timeframe দেখানো হয়েছিল। Table-টি আরও সম্প্রসারণ করা হয়েছে, যাতে আরও Timeframe থাকলে Higher, Intermediate ও Lower Timeframe কীভাবে নির্বাচন করতে হবে তা বোঝা যায়।
+
+Location Marking-এর উদ্দেশ্য হলো Buyer হওয়া উচিত, নাকি Seller হওয়া উচিত—সেই Overall View তৈরি করা।
+
+**2:20:28–2:21:11 — Location Marking-এর ধাপ**
+
+প্রথমে Current Market Price বিবেচনা করে নিকটতম Fresh Demand Zone এবং নিকটতম Fresh Supply Zone Mark করতে হবে। উদাহরণে Current Market Price-এর কাছের Fresh Demand ও Fresh Supply Zone চিহ্নিত করা হয়েছে।
+
+এরপর Demand Zone-এর Proximal Line এবং Supply Zone-এর Proximal Line-কে Retracement Tool দিয়ে যুক্ত করে পুরো অংশকে তিনটি সমান ভাগে ভাগ করা হয়। মাঝের অংশ Equilibrium। Equilibrium-এর উপরের অংশ High on the Curve এবং নিচের অংশ Low on the Curve।
+
+এর বাইরে আরও দুটি অংশ রয়েছে:
+- Supply Zone-এর দিকের অংশ Very High on the Curve।
+- Demand Zone-এর দিকের অংশ Very Low on the Curve।
+
+এভাবে মোট পাঁচটি Section পাওয়া যায়: Very High, High, Equilibrium, Low এবং Very Low on the Curve।
+
+**2:21:11 — Curve-এর Section অনুযায়ী সম্ভাব্য Action**
+
+Very Low on the Curve এবং Low on the Curve—এই দুই অংশে সাধারণত Buying Opportunity-র দিকে বেশি Focus করতে হবে। High on the Curve এবং Very High on the Curve-এ Selling Opportunity-র দিকে বেশি Focus করতে হবে।
+
+Equilibrium-এ Trend দেখতে হবে। তবে ভালো Practice-এর জন্য সবসময় Trend বিবেচনায় নিয়ে চলার পরামর্শ দেওয়া হচ্ছে। Higher Timeframe Location এবং Trending Timeframe—দুটির Support নিজের পক্ষে থাকলে Trade Setup আরও ভালোভাবে Plan করা যায়।
+
+Weekly Trading Purpose-এর ক্ষেত্রে Trending Timeframe হলো Daily। উদাহরণে Daily Chart-এ Trend Up পাওয়া গেছে। ফলে Location ও Trend—দুটিই Long View-কে Support করছে।
+
+**2:21:52 — Execution Timeframe-এ Setup খোঁজা**
+
+এরপর আরও ছোট Timeframe—125 Minutes-এ যাওয়া হয়েছে। সেখানে ভালো Execution আছে কি না দেখা হয়েছে। একটি ভালো Drop-Base-Rally Execution পাওয়া গেছে; উপরের দিকেও আরেকটি Execution রয়েছে।
+
+সব সম্ভাব্য Setup Mark করে রাখা হবে। কোনটি নেওয়া হবে আর কোনটি বাদ যাবে, তা পরের দিন সিদ্ধান্ত নেওয়া হবে।
+
+আজকের আলোচনায় Very Low on the Curve-এর আশপাশের Zone-গুলোর Action হিসেবে “Definitely Buy” কথাটি উল্লেখ করা হয়েছে। বক্তার মতে, এই Area-গুলো কোথাও না কোথাও Powerful হতে পারে। কখনো Downtrend থাকলেও অতিরিক্ত Support থাকলে বিষয়টি বিবেচনা করা যেতে পারে; তবে আপাতত সেটি আলোচনার বিষয় নয়।
+
+**2:22:34 — Trade Score দিয়ে Zone নির্বাচন**
+
+সব Zone Mark করার পর পরের দিন সেগুলোকে Number দেওয়া হবে। এই Numbering-এর মাধ্যমে বিচার করা হবে Area-টি সত্যিই Trade নেওয়ার উপযুক্ত কি না। এই Numbering-কে Trade Score বলা হচ্ছে।
+
+এভাবে তিনটি ধাপ হলো—Location, Trending Timeframe এবং Execution Timeframe। পরের অংশে Execution Timeframe-এ Entry, Stop-loss ও Target Plan করার কথা বলা হচ্ছে।
+
+## পৃষ্ঠা ৪৭
+
+**2:22:34-এর ধারাবাহিকতা — Entry, Stop-loss ও Target**
+
+Execution Timeframe-এ Entry এবং Stop-loss Plan করা হবে। আপাতত Target-এর জন্য 2:1 Risk-Reward Ratio ধরে নিতে বলা হচ্ছে। এর সুনির্দিষ্ট নিয়ম পরে জানানো হবে।
+
+Table-এ যা আলোচনা হয়েছে, তা আবার দেখে নিতে বলা হচ্ছে। এরপর গুরুত্বপূর্ণ নিয়মগুলো সংক্ষেপে পুনরালোচনা করা হচ্ছে।
+
+**2:23:15 — Trading Purpose-এর সংক্ষিপ্ত নাম ও Practice**
+
+Trading Purpose-এর সংক্ষিপ্ত নামগুলো হলো AIT, DDIT, WIT এবং MIT। আরও সম্প্রসারণ করলে QIT, আবার Yearly Income Trade-ও বিবেচনা করা যায়। এখন কোন Trading Style ব্যবহার করতে হবে, সেটি শিক্ষার্থীদের চিন্তার বিষয় নয়; সব ধরনের Trading Purpose-এ Practice করতে হবে।
+
+Higher Timeframe হবে Trading Purpose অনুযায়ী নির্ধারিত Timeframe।
+
+**2:23:15–2:23:56 — Location Zone-এর Quality Rules**
+
+Location Marking-এর ক্ষেত্রে Normal Demand Zone এবং Normal Supply Zone-ও গ্রহণযোগ্য। Location Zone বিবেচনার সময় Closing-কে খুব বেশি গুরুত্ব দিতে হবে না; Base Candle-এর সংখ্যাও কঠোরভাবে বিচার করতে হবে না; Leg-out Candle খুব শক্তিশালী হওয়াও বাধ্যতামূলক নয়।
+
+Location-এর ক্ষেত্রে Normal Zone-ও চলতে পারে। শক্তিশালী Leg-out বা একাধিক Leg-out থাকা আবশ্যক নয়। এই কঠোর Quality Conditions Execution Timeframe-এর জন্য প্রয়োজন।
+
+তবে Exceptional Marking-এর Rule Location Marking এবং Curve Marking—দুই ক্ষেত্রেই একই থাকবে; এতে কোনো পরিবর্তন হবে না।
+
+**2:23:56 — Execution-এর প্রাথমিক Risk-Reward ও Location-এ সরাসরি Trade না নেওয়ার কারণ**
+
+আপাতত Execution-এর জন্য 2:1 Risk-Reward Ratio ব্যবহার করা যেতে পারে; পরের দিন সুনির্দিষ্ট Rule দেওয়া হবে।
+
+Location Timeframe-এ সরাসরি Trade না নেওয়ার কারণ আগেই ব্যাখ্যা করা হয়েছে: Higher Timeframe-এর Picture বিবেচনায় রেখেই Lower Timeframe-এ যাওয়া হচ্ছে। সেখানে Trend-এর Support এবং Higher Timeframe-এর Support—দুটিই কাজে লাগানো হচ্ছে। বড় Area-র মধ্যে সবচেয়ে বেশি Pending Order থাকা শক্তিশালী অংশটিকে আরও Refine করা হচ্ছে।
+
+তবুও একটি প্রশ্ন বাকি: Location পাওয়া গেলে কি Execution-ও নিশ্চিতভাবে পাওয়া যাবে?
+
+**2:24:37 — Execution-এর সীমা: Higher Timeframe-এর Distal Line**
+
+এই প্রশ্নের উত্তর পরের Class-এর শুরুতে দেওয়া হবে, যাতে যারা Revision-এর সময় Class ছেড়ে দিয়েছেন তাঁরাও উত্তরটি শুনতে পারেন।
+
+আরেকটি গুরুত্বপূর্ণ নিয়ম হলো, Higher Timeframe-এর Location Zone-এর Distal Line পর্যন্তই Execution খুঁজতে হবে। উদাহরণে Higher Timeframe Location-এর Distal Line-এর নিচে কোনো Lower Timeframe Execution থাকলে সেটি গ্রহণ করা যাবে না।
+
+কারণ Price যদি ওই নিচের Execution Area-তে পৌঁছায়, তাহলে তার আগে Higher Timeframe-এর Location Zone ভেঙে ফেলতে হবে। Higher Timeframe Location Breach হয়ে গেলে Lower Timeframe-এ আর Trade নেওয়া উচিত নয়।
+
+## পৃষ্ঠা ৪৮
+
+**2:25:17 — একাধিক Demand Zone থাকলে Execution-এর যোগ্যতা যাচাই**
+
+একাধিক Demand Zone পাওয়া গেলে প্রতিটি Zone Execution নেওয়ার উপযুক্ত কি না, তা পরীক্ষা করতে হবে। এই বিষয়টি পরের দিন শেখানো হবে।
+
+আরেকটি সম্ভাব্য বিভ্রান্তি হলো—Location-এর মধ্যে Price বর্তমানে একটি Section-এ থাকলেও পরে অন্য Section-এ চলে যেতে পারে; যেমন Low on the Curve বা Equilibrium-এ চলে যেতে পারে। বক্তা বলছেন, শুধু এই পরিবর্তন নিয়ে উদ্বিগ্ন হওয়ার দরকার নেই। Trend Check করা হচ্ছে এবং মূলত Execution কোথায় হচ্ছে—Low on the Curve, Very Low on the Curve, নাকি Equilibrium-এ—সেটি দেখতে হবে।
+
+Picture খুব ভালো হলে অন্য Section-ও বিবেচনা করা যেতে পারে; তবে ভালো ফলের জন্য Uptrend থাকলে আরও ভালো।
+
+**2:25:58 — Trade Score ও Zone Rating পরের Class-এ**
+
+Trade Score এবং Level-কে কীভাবে Rating দিতে হবে, তা পরের দিন শেখানো হবে। আজকের Class-কে Part One এবং পরের দিনের Class-কে Part Two বলা হচ্ছে।
+
+আজকের Class-এ কঠিন কিছু ছিল না—মূল কাজ ছিল Trade খুঁজে Practice করা। যারা নিজের পছন্দমতো Stock-এ Setup খুঁজে ভালোভাবে Practice করবেন, তাঁদের পরের দিনের Class বুঝতে সুবিধা হবে। মনে কোনো Doubt তৈরি হলে পরের Class-এ তা পরিষ্কার করা হবে।
+
+**2:26:38 — Class-এর সমাপ্তি ও রসিকতা**
+
+একজন শিক্ষার্থী Joke বলতে বললে বক্তা রসিকতা করে বলেন, পরদিন Market-এ Nifty 1000 Point বেড়ে যাবে। সঙ্গে সতর্ক করেন, কথাটি Joke হিসেবেই বলা হয়েছে; সিরিয়াসলি নিয়ে যেন কেউ সকালে Nifty-তে Call Option কিনে না বসেন।
+
+**2:27:21 — Q&A Session শুরু**
+
+বক্তা বলেন, সম্ভাব্য বেশিরভাগ প্রশ্নের উত্তর দেওয়া হয়েছে। এরপরও কারও প্রশ্নের উত্তর না হয়ে থাকলে সেটি সম্ভবত আজকের Class-এর নয়, বরং পরের দিনের Class-এর সঙ্গে সম্পর্কিত।
+
+শ্রীকৃষ্ণের উদাহরণ নিয়ে প্রশ্নের উত্তরে বলা হচ্ছে, সেটি পরের দিনের বিষয়। Long Trade মানে Buy করা—সাধারণত Demand Zone-এ Buy করার Trade। Short Trade মানে Sell-এর Trade।
+
+**2:28:02 — এই Analysis বিভিন্ন Market ও Asset Class-এ প্রয়োগ**
+
+একজনকে Good Night জানানোর পর প্রশ্ন আসে, শেখানো Analysis কি সব জায়গায় প্রয়োগ হবে? উত্তরে বলা হচ্ছে, Nifty, Bank Nifty বা অন্য Index ছাড়াও বিভিন্ন Asset Class—Commodity, Forex, Currency এবং এমনকি World Market-এও এই Analysis প্রয়োগ করা যেতে পারে।
+
+## পৃষ্ঠা ৪৯
+
+**2:28:02-এর ধারাবাহিকতা — Trend একই Timeframe-এ না দেখে উপরের Timeframe-এ কেন?**
+
+প্রশ্ন করা হচ্ছে, Trend একই Timeframe-এ না দেখে Higher Timeframe-এ কেন দেখা হচ্ছে?
+
+বক্তা ব্যাখ্যা করছেন, Table-টি অনেক চিন্তাভাবনা করে তৈরি করা হয়েছে, যাতে যতটা সম্ভব ভালো ফল এবং Accuracy পাওয়া যায়। কেউ চাইলে Monthly Timeframe-এ Trend দেখতে পারেন; Daily Timeframe-এ দেখলেও সমস্যা নেই। তবে তাঁর মতে, এই দুই Timeframe-এর মাঝামাঝি—অর্থাৎ Weekly-তে Trend দেখা সবচেয়ে ভালো।
+
+Daily Trend দ্রুত পরিবর্তিত হতে পারে, কিন্তু Weekly Trend পরিবর্তন হতে সময় লাগে। Weekly Trend নিজের পক্ষে থাকলে Market-এর Bull Run-এ ভালোভাবে অংশ নেওয়ার সম্ভাবনা তৈরি হয়। আবার Monthly Trend-এর জন্য অপেক্ষা করতে গেলে Trend Confirmation আসার আগেই Rally শেষ হয়ে যেতে পারে। তাই Weekly-কে Trending Timeframe হিসেবে বেছে নেওয়া হয়েছে।
+
+**2:29:24 — Execution Timeframe আরও ছোট করার যুক্তি**
+
+Execution-এর জন্য কেন 125 Minutes-এর মতো ছোট Timeframe নেওয়া হচ্ছে, তা আগেই বলা হয়েছে: বড় Area-কে আরও Refine করে Entry-এর জন্য নির্দিষ্ট অংশ খুঁজে বের করা হচ্ছে। Higher Timeframe ও Intermediate Timeframe—দুটির Support-ই বিবেচনায় রাখা হচ্ছে।
+
+যদি MIT-এর জন্য Trade Plan করা হয় এবং Daily Chart-এ Execution না পাওয়া যায়, তাহলে শুধু Execution খুঁজতে 125 বা 75 Minutes-এ নেমে গেলেই সেটি একই MIT Trade থাকবে—এমন নয়। Trading Purpose বদলে যেতে পারে; MIT Trade, WIT-তে Convert হতে পারে। Practice করলে বিষয়টি বোঝা যাবে।
+
+**2:30:08 — Achievement ও Closing-এর পার্থক্য**
+
+Achievement এবং Closing-এর মধ্যে কোনো উল্লেখযোগ্য পার্থক্য নেই—দুটিকে প্রায় একই অর্থে ব্যবহার করা হচ্ছে। যার Closing ভালো, তার Achievement-ও ভালো বলা হয়। Aggressive ও Conservative Entry বিস্তারিত শেখার সময় বিষয়টি আরও পরিষ্কার হবে। আপাতত দুটিকে একইভাবে ধরে নিতে বলা হচ্ছে।
+
+**2:30:08–2:30:51 — Lower Timeframe-এর Demand Zone যদি Higher Timeframe-এর Supply ভাঙে**
+
+প্রশ্ন: Lower Timeframe-এর Demand Zone যদি Higher Timeframe-এর Supply Zone ভেঙে দেয়, তাহলে কী হবে?
+
+বক্তা একটি Rule উল্লেখ করছেন: কোনো Lower Timeframe-এর Demand Zone যদি Higher Timeframe-এর Supply Zone ভেঙে দেয়, তাহলে Lower Timeframe-এর ওই Demand Zone ভাঙা Higher Timeframe Supply Zone-এর চেয়ে বেশি Powerful হয়ে যায়। তবে এই বিষয়টি বিস্তারিতভাবে পরে শেখানো হবে।
+
+**2:30:51 — Downtrend-এ Low on the Curve-এর Trade এড়িয়ে চলা**
+
+বক্তা আবার বলছেন, Recording পুনরায় দেখলে বিষয়গুলো পরিষ্কার হবে। একটি প্রশ্নের উত্তরে বলা হচ্ছে, Trend Down এবং Price Low on the Curve-এ থাকলে এমন Trade এড়িয়ে চলা উচিত। Downtrend-এর মধ্যে মূলত Very Low on the Curve-এ ভালো Trade Setup থাকলে সেটি বিবেচনা করা যায়; অন্যথায় কিছুটা Ignore করাই ভালো।
+
+## পৃষ্ঠা ৫০
+
+**2:31:32 — Q&A-এর ধারাবাহিকতা**
+
+আগের প্রশ্নের উত্তর দেওয়া হয়েছে বলে জানিয়ে বক্তা শিক্ষার্থীদের Good Night বলছেন। কেউ নিজে নিজে সব বিষয় Study করেছেন বলে জানালে তাঁকে উৎসাহ দেওয়া হচ্ছে।
+
+একজনের প্রশ্নের উত্তরে বলা হচ্ছে, Half-yearly Income Trade এবং Yearly Income Trade—উভয় ক্ষেত্রেই একই Rules প্রযোজ্য হবে।
+
+**2:32:14 — সব Stock নিয়ে Research করার প্রয়োজন নেই**
+
+প্রশ্ন আসে, Higher Timeframe-এ Mark করা Retracement Line কি Lower Timeframe-এও দেখা যাবে? উত্তর—হ্যাঁ। Higher Timeframe-এ যে Permanent Marking করা হবে, তা Lower Timeframe-এও Visible থাকবে।
+
+আরেকটি গুরুত্বপূর্ণ পরামর্শ: বাজারের প্রতিটি Company নিয়ে Research করার প্রয়োজন নেই। একটি সীমিত Stock List বেছে নেওয়া যায়—যেমন Big Trade List, Nifty 50 অথবা নিজের নির্বাচিত ১০–১৫–২০টি Stock। যে Stock-গুলো নিয়ে স্বাচ্ছন্দ্য বোধ করেন, সেগুলোর মধ্যেই কাজ করা ভালো।
+
+বক্তার মতে, যত কম Stock নিয়ে কাজ করা হবে, Price Action সম্পর্কে তত ভালো ধারণা ও দক্ষতা তৈরি হতে পারে। তিনি নিজেও প্রতিটি Stock দেখেন না। সময়ের সঙ্গে সঙ্গে বাকি Rules শেখানো হবে।
+
+**2:32:54 — Trade খোঁজার পর Trend বদলে গেলে**
+
+একটি প্রশ্নে বলা হচ্ছে, Trade খোঁজার সময় Trend Up ছিল, কিন্তু পরে Down হয়ে যেতে পারে কি না। বক্তা বলছেন, এমন হতে পারে। সে ক্ষেত্রে Trend-এর পরিবর্তন সামলাতে অন্য কোনো Supporting Factor প্রয়োজন হতে পারে। বিষয়টি পরে শেখানো হবে।
+
+Advanced Class পর্যন্তই শুধু Smart হওয়া যায়—এমন নয়; পরেও আরও শেখার সুযোগ থাকবে। আগে Course কেনা শিক্ষার্থীরা ২০টি Class-এর Recording দেখে Notes তৈরি করেছেন—এমন Mentor Feedback-এর কথাও বলা হচ্ছে।
+
+**2:33:35 — Half-yearly ও Yearly Income Trade-এও একই Rules**
+
+Half-yearly Income Trade বা Yearly Income Trade—সব ক্ষেত্রেই একই Rules পরীক্ষা করা যাবে। এরপর বক্তা Good Night জানাচ্ছেন।
+
+একজন প্রশ্ন করছেন, Short Trade নিলে Downtrend দরকার কি না। উত্তরে বলা হচ্ছে, হ্যাঁ—Short Trade-এর জন্য Downtrend প্রয়োজন।
+
+পৃষ্ঠা শেষ হওয়ার দিকে বক্তা বলছেন, তিনি সবার Message একে একে পড়ছেন; তবে সব Message পড়া কখনো শেষ হবে না—এমনটাই তাঁর অভিজ্ঞতা।
+
+---
+
+## Checkpoint Status
+
+- Episode: 7 — Multiple Time Frame Analysis
+- Raw Transcript: 52 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–৫০ / ৫২
+- সর্বশেষ Checkpoint: পৃষ্ঠা ৪৬–৫০
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৫১–৫২
