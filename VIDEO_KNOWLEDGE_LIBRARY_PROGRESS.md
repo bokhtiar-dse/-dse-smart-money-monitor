@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 40/59 pages | Pending | Pending | Resume pages 41–45 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 45/59 pages | Pending | Pending | Resume pages 46–50 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -484,3 +484,14 @@ Episode 6 checkpoint update:
 - OCR-corrupted values are not guessed. Raw Hindi source remains unchanged.
 - Translation progress: 40/59 pages; next batch pages 41–45.
 - Technical Points Research and Trading Strategy Research pending until complete translation and source-boundary review.
+
+## Episode 10 checkpoint — pages 41–45 — 2026-12-23
+- Original Hindi DOCX pages 41–45 read directly from Library file `file_00000000ab9092118d6f55de01489598`; raw source unchanged.
+- Bangla translation pages 41–45 appended; earlier pages retained.
+- Translation commit: `596cbfac750ccde3c22278ead2bd1eacc7721283`.
+- Translation read-back blob SHA: `569a73903a5c87446c200b3190546626687957aa`.
+- Read-back page headings: 45; pages 1–45 confirmed sequentially.
+- Topics: quality over quantity; capital allocation across AIT/DIT/WIT/MIT; Trade Journal; recording and preventing repeated execution errors; low-risk learning; 100 quality trades; capital protection; avoiding FOMO and forced entries.
+- OCR-unclear numeric values and incomplete page endings were not guessed. Raw Hindi DOCX unchanged.
+- Translation progress: 45/59 pages; next batch pages 46–50.
+- Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
