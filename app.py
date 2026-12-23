@@ -5965,7 +5965,7 @@ if _db_ready:
                         _cal_copy_frames.append(_cal_copy_part)
                 if _cal_copy_frames:
                     _cal_copy_df = pd.concat(_cal_copy_frames, ignore_index=True, sort=False)
-                    _cal_copy_tsv = _cal_copy_df.to_csv(index=False, sep="\\t")
+                    _cal_copy_tsv = _cal_copy_df.to_csv(index=False, sep="\t")
                     st.components.v1.html(
                         "<button id='copy-score-calibration-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy Calibration Table</button>"
                         "<script>const d=" + json.dumps(_cal_copy_tsv) + ";const b=document.getElementById('copy-score-calibration-saved');"
