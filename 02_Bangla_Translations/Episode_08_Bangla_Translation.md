@@ -210,13 +210,243 @@ Trade Score-এর প্রথম Parameter-এর নাম **Freshness**। �
 
 ---
 
+
+## পৃষ্ঠা ৬
+
+**13:33 — Freshness-এর Score**
+
+বক্তা বলছেন, কোনো Level সম্পূর্ণ Fresh হলে Freshness-এর জন্য ৩ নম্বর দিতে হবে। Demand Zone হোক বা Supply Zone—দুই ক্ষেত্রেই একই Rule প্রযোজ্য।
+
+- Level সম্পূর্ণ Fresh হলে: **৩ নম্বর**।
+- Level একবার Tested হলে: **১.৫ নম্বর**। কারণ প্রথমবারের তুলনায় Zone-এর Strength কমে যায়।
+- Level দুইবার বা তার বেশি Tested হলে: **০ নম্বর**।
+
+**14:16 — Trade Score-এর তিনটি Parameter**
+
+Freshness হলো প্রথম Parameter। দ্বিতীয় Parameter-এর নাম **Strength** এবং তৃতীয় Parameter হলো **Time at the Base**।
+
+এই তিনটি Parameter-এর ভিত্তিতেই প্রতিটি Level-কে Numbering দেওয়া হবে।
+
+**14:58 — Strength-এর Score**
+
+Price যদি Level ছেড়ে দুটি Exciting Candle দিয়ে বেরিয়ে যায়, তাহলে Strength-এর জন্য ২ নম্বর দেওয়া হবে।
+
+**15:42 — একটি Exciting Candle ও Gap-এর নিয়ম**
+
+Price যদি একটি Exciting Candle এবং Gap দিয়ে Level ছেড়ে যায়, তাহলেও ২ নম্বর দেওয়া হবে।
+
+কিন্তু Price যদি Gap ছাড়া মাত্র একটি Exciting Candle দিয়ে Level ছেড়ে যায়, তাহলে ১ নম্বর দেওয়া হবে।
+
+এটাই Strength Parameter-এর নিয়ম।
+
+**16:22 — Time at the Base-এর Score**
+
+Time at the Base বলতে Zone-এর ভেতরে Base Candle-এর সংখ্যা বোঝানো হচ্ছে।
+
+- ১–৩টি Base Candle থাকলে: **২ নম্বর**।
+- ৪–৫টি Base Candle থাকলে: **১ নম্বর**।
+- ৫টির বেশি Base Candle থাকলে: **০ নম্বর**।
+
+**17:05 — তিনটি Parameter পুনরাবৃত্তি**
+
+Trade Score-এর তিনটি Parameter হলো:
+
+1. Freshness
+2. Strength
+3. Time at the Base
+
+প্রথমে দেখতে হবে Level Fresh কি না। শুরু থেকেই শেখানো হয়েছে, Fresh Level-ই বেশি শক্তিশালী। কোনো Level একবার Tested হলে তার Pending Order-এর কিছু অংশ Pick up হয়ে গেছে। দ্বিতীয়বারও Price React করতে পারে, কিন্তু প্রথমবারের তুলনায় সম্ভাবনা কমে যায়। তাই Fresh Level-এর Score বেশি।
+
+**17:47 — Freshness-এর যুক্তি**
+
+সম্পূর্ণ Fresh Level-এর জন্য ৩ নম্বর। একবার Tested Level-এর জন্য ১.৫ নম্বর, কারণ দ্বিতীয়বার কাজ করার সম্ভাবনা তুলনামূলকভাবে কম। দুইবার বা তার বেশি Tested Level-এর Freshness Score শূন্য; এই Rule অনুযায়ী এমন Level Trade-এর উপযুক্ত নয়।
+
+এরপর Strength বিবেচনা করতে হবে। Level-এর ভেতর থেকে Leg-out Candle কতটা Strong, Exciting বা Explosive এবং একাধিক Leg-out Candle আছে কি না—সেগুলোও Zone-এর Quality নির্ধারণে গুরুত্বপূর্ণ।
+
+## পৃষ্ঠা ৭
+
+**17:47-এর ধারাবাহিকতা — Strength-এর বিস্তারিত**
+
+যদি দুটি Exciting Leg-out Candle থাকে, তাহলে Strength-এর জন্য ২ নম্বর। যদি একটি Exciting Candle থাকে, কিন্তু তার আগে Gap থাকে, তাহলেও ২ নম্বর।
+
+অন্যদিকে, একটি মাত্র Exciting Candle থাকলেও যদি Gap না থাকে, তাহলে ১ নম্বর।
+
+কেউ প্রশ্ন করতে পারেন—তিনটি বা চারটি Exciting Candle থাকলে কি ৩ বা ৪ নম্বর হবে? না। Strength-এর সর্বোচ্চ Score সবসময় **২**। Exciting Candle যতগুলোই থাকুক, এই Parameter-এ সর্বোচ্চ ২ নম্বরই দেওয়া হবে।
+
+Freshness-এর সর্বোচ্চ ৩ নম্বর, Strength-এর সর্বোচ্চ ২ নম্বর এবং Time at the Base-এর সর্বোচ্চ ২ নম্বর।
+
+**19:09 — Time at the Base-এর পুনরালোচনা**
+
+Base Candle কম থাকা Zone-এর জন্য ভালো। তবে কতগুলো Base Candle-কে কম ধরা হবে, সেটির নির্দিষ্ট সীমা রয়েছে:
+
+- ১–৩টি Base Candle: ২ নম্বর।
+- ৪–৫টি Base Candle: ১ নম্বর।
+- ৫টির বেশি Base Candle: ০ নম্বর।
+
+একটি Zone-এ ১টি বা ৩টি Base Candle—দুটির Score-ই ২। ৪ বা ৫টি হলে ১। পাঁচটির বেশি হলে Zone-টি খুব দুর্বল বা Garbage-এর মতো; বক্তা সেটি বাদ দিতে বলেছেন।
+
+**19:52 — সর্বোচ্চ Trade Score ৭**
+
+তাহলে সর্বোচ্চ Trade Score কত হতে পারে? উত্তর: **৭**। এর বেশি নয়।
+
+কারণ:
+- Freshness সর্বোচ্চ ৩।
+- Strength সর্বোচ্চ ২।
+- Time at the Base সর্বোচ্চ ২।
+
+সুতরাং ৩ + ২ + ২ = **৭/৭**। এটাই সর্বোচ্চ Score।
+
+**20:37 — চারটি Zone-এর উদাহরণ তৈরি**
+
+বক্তা বোর্ডে Drop-Base-Rally Structure-এর কয়েকটি উদাহরণ আঁকছেন। এরপর চারটি আলাদা Picture দেখিয়ে প্রতিটির Trade Score নির্ণয় করতে বলছেন।
+
+**21:18 — Picture 1–4-এর Score নির্ধারণের প্রস্তুতি**
+
+চারটি Picture-কে Number 1, Number 2, Number 3 এবং Number 4 হিসেবে চিহ্নিত করা হয়েছে। শিক্ষার্থীদের প্রতিটি Picture-এর Score বলতে হবে।
+
+বক্তা আগে থেকেই একটি শর্ত পরিষ্কার করছেন: ছবিতে দেখানো Level-গুলোকে সম্পূর্ণ Fresh ধরে নিতে হবে। কারণ ছবির পরে Price আবার এসে Level Test করেছে—এমন কিছু দেখানো হয়নি।
+
+## পৃষ্ঠা ৮
+
+**21:18-এর ধারাবাহিকতা — Score নির্ধারণের তিনটি ধাপ**
+
+প্রতিটি Picture-এর জন্য তিনটি বিষয় পরীক্ষা করতে হবে:
+
+1. Level Fresh কি না?
+2. Leg-out-এ কতটি Exciting Candle আছে এবং Gap আছে কি না?
+3. Base Candle কতটি?
+
+এই তিনটি বিষয়ই Trade Score নির্ধারণ করবে।
+
+**22:00 — Picture Number 1-এর Score**
+
+Picture 1-এ Level সম্পূর্ণ Fresh, তাই Freshness-এর জন্য ৩ নম্বর।
+
+Strength-এর ক্ষেত্রে দুটি Exciting Candle রয়েছে, তাই ২ নম্বর।
+
+Time at the Base-এর ক্ষেত্রে Base Candle তিনটির কম—অর্থাৎ ১–৩টির মধ্যে। তাই ২ নম্বর।
+
+মোট Score: ৩ + ২ + ২ = **৭/৭**।
+
+**22:43 — Picture Number 2-এর Score**
+
+Picture 2-ও সম্পূর্ণ Fresh, তাই Freshness-এর জন্য ৩ নম্বর। এখানে দুটি Leg-out Candle রয়েছে, তাই Strength-এর জন্য ২ নম্বর।
+
+কিন্তু Base Candle এবার তুলনামূলক বেশি—৪টি, অর্থাৎ ৪–৫টির মধ্যে। তাই Time at the Base-এর জন্য ১ নম্বর।
+
+মোট Score: ৩ + ২ + ১ = **৬/৭**।
+
+**23:24 — Picture Number 3-এর Score**
+
+Picture 3-এ Level Fresh, তাই ৩ নম্বর। এখানে একটি Leg-out Candle রয়েছে, তবে সেটি Gap-এর সঙ্গে তৈরি হয়েছে। তাই Strength-এর জন্য ২ নম্বর।
+
+Base Candle সর্বনিম্ন সীমার মধ্যে—একটি। তাই Time at the Base-এর জন্য ২ নম্বর।
+
+মোট Score: ৩ + ২ + ২ = **৭/৭**।
+
+**23:24–24:06 — Picture Number 4-এর Score**
+
+Picture 4-এ Level Fresh, তাই ৩ নম্বর। কিন্তু এখানে একটি মাত্র Leg-out Candle আছে এবং Gap নেই; তাই Strength-এর জন্য ১ নম্বর।
+
+Base Candle ৪টি, তাই Time at the Base-এর জন্য ১ নম্বর।
+
+মোট Score: ৩ + ১ + ১ = **৫/৭**।
+
+এভাবে চারটি Picture-এর Score হলো:
+- Picture 1: ৭/৭
+- Picture 2: ৬/৭
+- Picture 3: ৭/৭
+- Picture 4: ৫/৭
+
+**24:06 — ৭/৭ Score কেন সর্বোত্তম**
+
+বক্তা ব্যাখ্যা করছেন, ৭/৭ স্বয়ংক্রিয়ভাবে সবচেয়ে ভালো Score। কারণ এই Level-এ কোনো ঘাটতি নেই:
+- Level সম্পূর্ণ Fresh।
+- দুটি বা তার বেশি শক্তিশালী Leg-out Candle আছে; Strength-এর সর্বোচ্চ নম্বর পাওয়া গেছে।
+- Base Candle-এর সংখ্যা সর্বনিম্ন গ্রহণযোগ্য সীমায়।
+
+Score ৭-এর কম হলে কোনো না কোনো Parameter-এ ঘাটতি আছে। যেমন Picture 2-তে Level Fresh এবং Leg-out ভালো হলেও Base Candle বেশি হওয়ায় একটি নম্বর কমেছে।
+
+## পৃষ্ঠা ৯
+
+**24:48 — Score কমার কারণ বিশ্লেষণ**
+
+যত Score কমবে, ততই Zone-এর কোনো না কোনো দুর্বলতা বোঝা যাবে।
+
+Picture 4-এ Level Fresh হলেও Leg-out মাত্র একটি এবং Gap নেই। Base Candle-ও বেশি। ফলে Strength ও Time at the Base—দুই Parameter-এই একটি করে নম্বর কমেছে; মোট Score ৫/৭।
+
+Picture 3-এ একটি Leg-out Candle থাকলেও Gap রয়েছে, তাই সেটিকে Strength-এর জন্য ২ নম্বর দেওয়া হয়েছে। Gap-up Open হওয়ার পর Candle নিচে নেমে এলে কীভাবে বিচার করতে হবে, বক্তা বলছেন সেটি পরের আলোচনার বিষয়; আপাতত এই উদাহরণে Gap-সহ Leg-out-কে ২ নম্বর ধরে এগোতে হবে।
+
+**25:29 — বাস্তব Demand Zone-এ Score প্রয়োগ**
+
+এবার আগের দিনের Mark করা বাস্তব Demand Zone-গুলোতে ফিরে আসা হচ্ছে। প্রথমে Demand Zone 1 পরীক্ষা করতে বলা হচ্ছে।
+
+**26:10 — Demand Zone 1-এর Score**
+
+Demand Zone 1 সম্পূর্ণ Fresh। Leg-out Candle-এর পর Price কখনো Proximal Line Touch করেনি। তাই Freshness-এর জন্য ৩ নম্বর।
+
+এখানে দুটি Leg-out Candle আছে, তাই Strength-এর জন্য ২ নম্বর। Base Candle তিনটির কম, তাই Time at the Base-এর জন্য ২ নম্বর।
+
+মোট Score: ৩ + ২ + ২ = **৭/৭**। বক্তার প্রাথমিক মূল্যায়নে এটি একটি ভালো Level।
+
+**26:10–26:55 — Demand Zone 2: Strength Parameter নিয়ে প্রশ্ন**
+
+এবার Demand Zone 2-এর Score জানতে চাওয়া হচ্ছে। Level Fresh হওয়ায় Freshness-এর জন্য ৩ নম্বর পাওয়া যাবে।
+
+বক্তা বিশেষভাবে জানতে চাইছেন, Strength-এর জন্য কত নম্বর দেওয়া হবে—মোট Score নয়।
+
+**26:55 — Gap ও Weak Leg-out নিয়ে মতভেদ**
+
+কেউ ১, কেউ ২ নম্বর বলছেন। যারা ২ বলছেন, তাঁরা Level-এর মধ্যে Gap দেখতে পাচ্ছেন। নিয়ম অনুযায়ী, Gap-সহ একটি Exciting Leg-out Candle থাকলেও Strength-এর জন্য ২ নম্বর হতে পারে।
+
+অন্যদিকে, যারা ১ বলছেন, তাঁদের যুক্তি হলো—Leg-out খুব বেশি Explosive নয় এবং Gap-টিও উল্লেখযোগ্য নয়।
+
+বক্তা এই ধরনের Gap-এর কার্যকারিতা নিয়ে যে বিভ্রান্তি ছিল, সেটি পরের অংশে পরিষ্কার করছেন।
+
+## পৃষ্ঠা ১০
+
+**26:55-এর ধারাবাহিকতা — Gap দ্রুত Fill হয়ে গেলে কী হবে**
+
+যদি দেখা যায় Gap-up হয়েছে ঠিকই, কিন্তু সঙ্গে সঙ্গে Price নিচে নেমে Gap Fill করে আবার উপরে চলে গেছে, তাহলে ওই Gap-এর বিশেষ সুবিধা পাওয়া যায়নি।
+
+এমন ক্ষেত্রে Strength-এর জন্য **১ নম্বর** দেওয়াই ভালো। অর্থাৎ শুধু Gap দেখা গেলেই ২ নম্বর দেওয়া যাবে না; Gap-এর বাস্তব প্রভাবও বিবেচনা করতে হবে।
+
+বক্তা বলেন, সামনে আরও উদাহরণ এলে বিষয়টি পরিষ্কার হবে। কখনো ৬/৭ Score-এর Zone-ও যথেষ্ট ভালো হতে পারে; এমনকি কোনো ৬/৭ Zone বাস্তবে ৭/৭ Zone-এর চেয়েও শক্তিশালী মনে হতে পারে।
+
+**28:18 — Demand Zone 3-এর Score**
+
+Demand Zone 3 সম্পূর্ণ Fresh, তাই Freshness-এর জন্য ৩ নম্বর। দুটি Leg-out Candle রয়েছে, তাই Strength-এর জন্য ২ নম্বর। Base Candle একটি, তাই Time at the Base-এর জন্য ২ নম্বর।
+
+মোট Score: ৩ + ২ + ২ = **৭/৭**।
+
+**29:02 — তিনটি Demand Zone-এর তুলনা**
+
+এখন পর্যন্ত:
+- Demand Zone 1: ৭/৭
+- Demand Zone 2: ৬/৭
+- Demand Zone 3: ৭/৭
+
+আগের দিন বলা হয়েছিল, যে Level-এর Score ভালো হবে সেটিকে বিবেচনা করা হবে। এই সরল Numbering পদ্ধতি অনুযায়ী ৬/৭ Zone-কে আপাতত বাদ দিয়ে ৭/৭ Zone-গুলোকে অগ্রাধিকার দিতে হবে।
+
+তবে বক্তা সতর্ক করছেন, পরবর্তী আলোচনায় ৬/৭ Zone-ও বিবেচনায় আসতে পারে। এখনই অতিরিক্ত Advanced সিদ্ধান্তে যাওয়া যাবে না। আপাতত ৭/৭-কে সবচেয়ে ভালো Score ধরে Rule অনুসরণ করতে হবে।
+
+**29:42 — দুইটি ৭/৭ Zone-এর মধ্যে কোনটি ভালো?**
+
+ধরা যাক, Gap-এর ব্যাখ্যা অনুযায়ী তিনটি Zone-কেই ৭/৭ ধরে নেওয়া হলো। তাহলে প্রশ্ন দাঁড়ায়—এই তিনটির মধ্যে কোন Zone সবচেয়ে ভালো?
+
+কিছু শিক্ষার্থী Demand Zone 1 বলছেন, কেউ Demand Zone 3 বলছেন। বক্তা জানতে চাইছেন, যারা Zone 1-কে ভালো বলছেন তাঁদের যুক্তি কী এবং যারা Zone 3-কে ভালো বলছেন তাঁদের যুক্তিই বা কী।
+
+এখানে মূল বিষয় হলো—দুটি Zone-এর Trade Score সমান ৭/৭ হলেও তাদের ভেতরের গঠন ও বৈশিষ্ট্য তুলনা করে আরও ভালো Zone বেছে নিতে হবে। এই তুলনার ব্যাখ্যা পরের অংশে চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 8 — Trade Score: How to Find Best Trade Setup
 - Raw Transcript: 58 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৫ / ৫৮
-- সর্বশেষ Checkpoint: পৃষ্ঠা ১–৫
+- অনূদিত পৃষ্ঠা: ১–১০ / ৫৮
+- সর্বশেষ Checkpoint: পৃষ্ঠা ৬–১০
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৬–১০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
