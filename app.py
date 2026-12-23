@@ -5736,6 +5736,8 @@ if _db_ready:
         st.session_state["smc_batch_trades"] = _smc_all_trades
         _smc_status.success("16-share SMC batch test finished.")
         st.dataframe(_smc_summary_df, use_container_width=True, hide_index=True)
+        st.caption("Copy summary: নিচের TSV text-এর copy icon চাপলে পুরো টেবিল কপি হবে; Google Sheets-এ paste করতে পারবে।")
+        st.code(_smc_summary_df.to_csv(index=False, sep="\t"), language="text")
         st.download_button(
             "Download 16-share SMC summary CSV",
             _smc_summary_df.to_csv(index=False).encode("utf-8"),
@@ -5745,6 +5747,8 @@ if _db_ready:
         if not _smc_all_trades.empty:
             st.subheader("All SMC trades")
             st.dataframe(_smc_all_trades, use_container_width=True, hide_index=True)
+            st.caption("Copy all trades: নিচের TSV text-এর copy icon চাপলে সব ট্রেড কপি হবে।")
+            st.code(_smc_all_trades.to_csv(index=False, sep="\t"), language="text")
             st.download_button(
                 "Download all SMC trades CSV",
                 _smc_all_trades.to_csv(index=False).encode("utf-8"),
@@ -5754,6 +5758,12 @@ if _db_ready:
     elif st.session_state.get("smc_batch_summary") is not None:
         st.caption("Last completed 16-share SMC batch result")
         st.dataframe(st.session_state["smc_batch_summary"], use_container_width=True, hide_index=True)
+        st.caption("Copy summary: নিচের TSV text-এর copy icon চাপলে পুরো টেবিল কপি হবে।")
+        st.code(st.session_state["smc_batch_summary"].to_csv(index=False, sep="\t"), language="text")
+        _smc_saved_trades = st.session_state.get("smc_batch_trades", pd.DataFrame())
+        if _smc_saved_trades is not None and not _smc_saved_trades.empty:
+            st.caption("Copy all trades: নিচের TSV text-এর copy icon চাপলে সব ট্রেড কপি হবে।")
+            st.code(_smc_saved_trades.to_csv(index=False, sep="\t"), language="text")
 
     st.subheader("SQURPHARMA — First Storage Test")
     _sq_test = st.button(
