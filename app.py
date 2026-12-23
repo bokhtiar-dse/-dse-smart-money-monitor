@@ -5899,6 +5899,10 @@ if _db_ready:
                     })
                 st.markdown("**C. Score ও বাস্তব ফলাফলের সম্পর্ক**")
                 st.dataframe(pd.DataFrame(_cal_corr_rows), use_container_width=True, hide_index=True)
+                st.session_state["score_calibration_quality"] = _cal_q
+                st.session_state["score_calibration_technical"] = _cal_t
+                st.session_state["score_calibration_symbol"] = pd.DataFrame(_cal_symbol_rows)
+                st.session_state["score_calibration_correlation"] = pd.DataFrame(_cal_corr_rows)
                 st.caption(
                     "এটি in-sample historical calibration, ভবিষ্যৎ লাভের নিশ্চয়তা নয়। "
                     "Score band-এ ১০টির কম ট্রেড থাকলে সিদ্ধান্ত স্থগিত রাখুন। "
@@ -5919,6 +5923,24 @@ if _db_ready:
             "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
             "setTimeout(()=>b.innerText='📋 Copy analysis table',1800);});</script>", height=48
         )
+        _saved_q = st.session_state.get("score_calibration_quality")
+        _saved_t = st.session_state.get("score_calibration_technical")
+        _saved_corr = st.session_state.get("score_calibration_correlation")
+        _saved_symbol = st.session_state.get("score_calibration_symbol")
+        if _saved_q is not None or _saved_t is not None:
+            st.markdown("**Score Calibration Analysis — saved results**")
+            if _saved_q is not None and not _saved_q.empty:
+                st.markdown("SMC Quality Score")
+                st.dataframe(_saved_q, use_container_width=True, hide_index=True)
+            if _saved_t is not None and not _saved_t.empty:
+                st.markdown("Technical Points")
+                st.dataframe(_saved_t, use_container_width=True, hide_index=True)
+            if _saved_corr is not None and not _saved_corr.empty:
+                st.markdown("Score vs actual outcome")
+                st.dataframe(_saved_corr, use_container_width=True, hide_index=True)
+            if _saved_symbol is not None and not _saved_symbol.empty:
+                with st.expander("Per-share score calibration details"):
+                    st.dataframe(_saved_symbol, use_container_width=True, hide_index=True)
     _smc_run_batch = st.button(
         "🧪 Run 16-Share SMC Batch Backtest",
         type="primary",
