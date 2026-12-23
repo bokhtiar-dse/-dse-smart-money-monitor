@@ -5915,6 +5915,16 @@ if _db_ready:
                 )
             with st.expander("Trade-level export"):
                 st.dataframe(_cmp_trade_export, use_container_width=True, hide_index=True)
+                _trade_export_tsv = _cmp_trade_export.to_csv(index=False, sep="\\t")
+                st.components.v1.html(
+                    "<button id='copy-smc-trade-level-export' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy trade-level table</button>"
+                    "<script>const d=" + json.dumps(_trade_export_tsv) + ";const b=document.getElementById('copy-smc-trade-level-export');"
+                    "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+                    "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+                    "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+                    "setTimeout(()=>b.innerText='📋 Copy trade-level table',1800);});</script>",
+                    height=48
+                )
     elif st.session_state.get("comparative_engine_summary") is not None:
         st.caption("Last completed 5-share comparative engine result")
         _cmp_saved = st.session_state["comparative_engine_summary"]
