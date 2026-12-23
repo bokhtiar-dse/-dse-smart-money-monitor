@@ -541,6 +541,7 @@ Episode 6 checkpoint update:
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
+| 13 — Advanced Trend Analysis | Yes, 64 pages | 5/64 pages | In progress | Pending | Resume pages 6–10 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -846,3 +847,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Research preserves the approved 13-point Technical Points maximum. Crossover remains optional research/confluence only; no automatic Buy/Sell/Exit rule or new score point is authorized.
 - Raw Hindi DOCX `file_00000000ccb8921193cd6d32fd2cfbdf` remains unchanged.
 - Episode 12 is fully processed: translation and both research documents committed and read-back verified.
+
+
+## Episode 13 translation checkpoint — pages 1–5 — 2026-12-23
+- Original Hindi DOCX pages 1–5 read directly from Library file `file_000000003cd892119039739a692d9afd`; raw source remains unchanged.
+- Created `02_Bangla_Translations/Episode_13_Bangla_Translation.md` with complete Bangla translation of pages 1–5.
+- Translation commit: `e18a838750399fbcd33fbf3b65d2ab142e2212de`; fetched back and verified; current blob SHA: `2039b6dafe394f91b272b444fed59e8c6467d392`.
+- Read-back audit: 5 sequential page headings (1–5); timestamps from 0:43 through 12:35 checked.
+- Topics: Episode introduction to EMA 20 and Advanced Trend Analysis; inferring Monthly Leg-in/Base/Leg-out from Daily price action; MIT Location/Execution; Weekly Trend caveat; Golden Crossover and the lecture's proposed advanced score; Sector Support weighting; Daily-to-Monthly context inference.
+- Important project boundary: the lecture's proposed advanced score values are preserved as source content only. They do not change the project's approved 13-point score without explicit approval and DSE backtesting.
+- Page 5 ends mid-discussion; continuation not invented. Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 5/64 pages. Next batch: pages 6–10.
