@@ -5885,6 +5885,118 @@ if _db_ready:
             "</script>", height=48
         )
 
+
+    st.subheader("🧭 Multi-Timeframe Confluence Backtest")
+    st.caption(
+        "Test A: Daily SMC entry + completed Weekly bullish structure. "
+        "Test B: Daily entry + Weekly and Monthly bullish structure. "
+        "Test C: Weekly entry + completed Monthly bullish structure. "
+        "Higher-timeframe trend is mapped only from candles completed by the signal date."
+    )
+    _mtf_run = st.button(
+        "🚦 Run 3 Multi-Timeframe Strategy Tests",
+        disabled=not (_storage.get("supabase", False) or _storage.get("r2", False))
+    )
+    if _mtf_run:
+        from smc_backtest import resample_smc_timeframe, align_causal_trend
+        _mtf_rows = []
+        _mtf_progress = st.progress(0)
+        _mtf_status = st.empty()
+        _mtf_total = len(_smc_symbols)
+        for _mtf_i, _mtf_symbol in enumerate(_smc_symbols, start=1):
+            _mtf_frames = []
+            if _storage.get("supabase", False):
+                try:
+                    _mtf_tmp = load_supabase_history(_mtf_symbol)
+                    if not _mtf_tmp.empty:
+                        _mtf_frames.append(_mtf_tmp)
+                except Exception:
+                    pass
+            if _storage.get("r2", False):
+                try:
+                    _mtf_tmp = load_r2_history(_mtf_symbol)
+                    if not _mtf_tmp.empty:
+                        _mtf_frames.append(_mtf_tmp)
+                except Exception:
+                    pass
+            if _mtf_frames:
+                _mtf_daily = pd.concat(_mtf_frames, ignore_index=True)
+                _mtf_daily["Date"] = pd.to_datetime(_mtf_daily["Date"], errors="coerce", utc=True)
+                for _mtf_col in ["Open", "High", "Low", "Close", "Volume"]:
+                    _mtf_daily[_mtf_col] = pd.to_numeric(_mtf_daily[_mtf_col], errors="coerce")
+                _mtf_daily = _mtf_daily.dropna(subset=["Date", "Open", "High", "Low", "Close", "Volume"])
+                _mtf_daily = _mtf_daily.sort_values("Date").drop_duplicates("Date", keep="last")
+            else:
+                _mtf_daily = pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+            _mtf_weekly = resample_smc_timeframe(_mtf_daily, "Weekly")
+            _mtf_monthly = resample_smc_timeframe(_mtf_daily, "Monthly")
+            _mtf_tests = []
+            if len(_mtf_daily) >= 80 and len(_mtf_weekly) >= 80:
+                _mtf_tests.append(("A: Daily + Weekly", _mtf_daily,
+                    align_causal_trend(_mtf_daily, _mtf_weekly)))
+                if len(_mtf_monthly) >= 80:
+                    _mtf_week = align_causal_trend(_mtf_daily, _mtf_weekly)
+                    _mtf_month = align_causal_trend(_mtf_daily, _mtf_monthly)
+                    _mtf_tests.append(("B: Daily + Weekly + Monthly", _mtf_daily,
+                        _mtf_week & _mtf_month))
+            if len(_mtf_weekly) >= 80 and len(_mtf_monthly) >= 80:
+                _mtf_tests.append(("C: Weekly + Monthly", _mtf_weekly,
+                    align_causal_trend(_mtf_weekly, _mtf_monthly)))
+            for _mtf_name, _mtf_data, _mtf_mask in _mtf_tests:
+                try:
+                    _mtf_result = run_smc_backtest(_mtf_data, entry_allowed=_mtf_mask)
+                    _mtf_sum = _mtf_result.get("summary", {})
+                    _mtf_rows.append({
+                        "Symbol": _mtf_symbol, "Strategy": _mtf_name,
+                        "Candles": len(_mtf_data),
+                        "Trades": _mtf_sum.get("trade_count", 0),
+                        "Win Rate %": _mtf_sum.get("win_rate_pct"),
+                        "Profit Factor": _mtf_sum.get("profit_factor"),
+                        "Net Return %": _mtf_sum.get("net_equity_return_pct"),
+                        "Max Drawdown %": _mtf_sum.get("max_drawdown_pct"),
+                        "Average R": _mtf_sum.get("average_r"),
+                        "Status": "Completed" if _mtf_sum.get("trade_count", 0) else _mtf_sum.get("warning", "No trades")
+                    })
+                except Exception as _mtf_error:
+                    _mtf_rows.append({
+                        "Symbol": _mtf_symbol, "Strategy": _mtf_name,
+                        "Candles": len(_mtf_data), "Trades": 0,
+                        "Win Rate %": None, "Profit Factor": None,
+                        "Net Return %": None, "Max Drawdown %": None,
+                        "Average R": None, "Status": "Error: " + str(_mtf_error)[:120]
+                    })
+            _mtf_status.write(f"Testing {_mtf_symbol} ({_mtf_i}/{_mtf_total})")
+            _mtf_progress.progress(_mtf_i / max(1, _mtf_total))
+        _mtf_df = pd.DataFrame(_mtf_rows)
+        st.session_state["smc_mtf_summary"] = _mtf_df
+        _mtf_status.success("Multi-timeframe strategy tests completed.")
+        if not _mtf_df.empty:
+            st.dataframe(_mtf_df, use_container_width=True, hide_index=True)
+            _mtf_tsv = _mtf_df.to_csv(index=False, sep="\\t")
+            st.components.v1.html(
+                "<button id='copy-mtf-current' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
+                "<script>const d=" + json.dumps(_mtf_tsv) + ";const b=document.getElementById('copy-mtf-current');"
+                "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+                "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+                "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+                "setTimeout(()=>b.innerText='📋 Copy analysis table',1800);});</script>", height=48
+            )
+        else:
+            st.warning("No strategy rows were produced. Check historical data availability.")
+    elif st.session_state.get("smc_mtf_summary") is not None:
+        st.caption("Last completed multi-timeframe strategy result")
+        _mtf_saved = st.session_state["smc_mtf_summary"]
+        st.dataframe(_mtf_saved, use_container_width=True, hide_index=True)
+        _mtf_saved_tsv = _mtf_saved.to_csv(index=False, sep="\\t")
+        st.components.v1.html(
+            "<button id='copy-mtf-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
+            "<script>const d=" + json.dumps(_mtf_saved_tsv) + ";const b=document.getElementById('copy-mtf-saved');"
+            "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+            "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+            "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+            "setTimeout(()=>b.innerText='📋 Copy analysis table',1800);});</script>", height=48
+        )
+
     st.subheader("SQURPHARMA — First Storage Test")
     _sq_test = st.button(
         "🧪 Test / Sync SQURPHARMA to Supabase",
