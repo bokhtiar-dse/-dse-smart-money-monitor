@@ -6008,8 +6008,9 @@ if _db_ready:
         disabled=not (_storage.get("supabase", False) or _storage.get("r2", False))
     )
     if _wf_run:
-        from smc_backtest import resample_smc_timeframe, align_causal_trend, summarize_smc_trade_slice
+        from smc_backtest import resample_smc_timeframe, align_causal_trend, summarize_smc_trade_slice, audit_ohlcv_integrity
         _wf_rows = []
+        _wf_data_audit_rows = []
         _wf_progress = st.progress(0)
         _wf_status = st.empty()
         _wf_total = len(_smc_symbols)
@@ -6031,6 +6032,8 @@ if _db_ready:
                     pass
             if _wf_frames:
                 _wf_daily = pd.concat(_wf_frames, ignore_index=True)
+                _wf_raw_audit = audit_ohlcv_integrity(_wf_daily)
+                _wf_data_audit_rows.append({"Symbol": _wf_symbol, **_wf_raw_audit})
                 _wf_daily["Date"] = pd.to_datetime(_wf_daily["Date"], errors="coerce", utc=True)
                 for _wf_col in ["Open", "High", "Low", "Close", "Volume"]:
                     _wf_daily[_wf_col] = pd.to_numeric(_wf_daily[_wf_col], errors="coerce")
@@ -6038,6 +6041,10 @@ if _db_ready:
                 _wf_daily = _wf_daily.sort_values("Date").drop_duplicates("Date", keep="last").reset_index(drop=True)
             else:
                 _wf_daily = pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+            # Apply only verified suspension/corporate-action metadata to the analysis copy.
+            _wf_adjustment_warning = None
+            if not _wf_daily.empty:
+                _wf_daily, _wf_metadata_audit, _wf_adjustment_warning = apply_verified_data_rules(_wf_daily, _wf_symbol)
             _wf_weekly = resample_smc_timeframe(_wf_daily, "Weekly")
             _wf_monthly = resample_smc_timeframe(_wf_daily, "Monthly")
             _wf_cases = []
@@ -6057,14 +6064,8 @@ if _db_ready:
                         "Status": "Insufficient split history"})
                     continue
                 try:
-                    _wf_result = run_smc_backtest(_wf_frame, entry_allowed=_wf_mask)
-                    _wf_trades = _wf_result.get("trades", pd.DataFrame()).copy()
-                    if not _wf_trades.empty:
-                        _wf_trades["Signal Date"] = pd.to_datetime(_wf_trades["Signal Date"], utc=True)
-                        _wf_trades["Entry Date"] = pd.to_datetime(_wf_trades["Entry Date"], utc=True)
-                        _wf_trades["Exit Date"] = pd.to_datetime(_wf_trades["Exit Date"], utc=True)
-                    # Expanding-window walk-forward: first 50% development, then five
-                    # consecutive 10% unseen windows. Rules/parameters remain fixed.
+                    # Expanding-window validation: independently re-run the engine
+                    # using only candles available through each OOS fold end.
                     for _wf_fold_no, _wf_start_pct in enumerate((0.50, 0.60, 0.70, 0.80, 0.90), start=1):
                         _wf_start_i = min(int(len(_wf_frame) * _wf_start_pct), len(_wf_frame) - 1)
                         _wf_end_i = min(int(len(_wf_frame) * (_wf_start_pct + 0.10)), len(_wf_frame))
@@ -6074,18 +6075,30 @@ if _db_ready:
                         _wf_fold_end = (pd.to_datetime(_wf_frame["Date"].iloc[_wf_end_i], utc=True)
                                         if _wf_end_i < len(_wf_frame) else
                                         pd.to_datetime(_wf_frame["Date"].iloc[-1], utc=True) + pd.Timedelta(days=1))
-                        if _wf_trades.empty:
+                        _wf_prefix = _wf_frame.iloc[:_wf_end_i].reset_index(drop=True)
+                        _wf_prefix_mask = _wf_mask[:_wf_end_i]
+                        _wf_result = run_smc_backtest(_wf_prefix, entry_allowed=_wf_prefix_mask)
+                        _wf_trades = _wf_result.get("trades", pd.DataFrame()).copy()
+                        if not _wf_trades.empty:
+                            for _wf_date_col in ["Signal Date", "Entry Date", "Exit Date"]:
+                                _wf_trades[_wf_date_col] = pd.to_datetime(_wf_trades[_wf_date_col], utc=True)
+                            _wf_train = _wf_trades.loc[_wf_trades["Exit Date"] < _wf_fold_start]
+                            # Keep only trades signalled and fully exited inside this OOS window.
+                            _wf_oos = _wf_trades.loc[
+                                (_wf_trades["Signal Date"] >= _wf_fold_start) &
+                                (_wf_trades["Signal Date"] < _wf_fold_end) &
+                                (_wf_trades["Exit Date"] < _wf_fold_end) &
+                                (_wf_trades["Exit Reason"] != "Max holding / end of data")
+                            ]
+                            _wf_boundary = int((
+                                (_wf_trades["Signal Date"] >= _wf_fold_start) &
+                                (_wf_trades["Signal Date"] < _wf_fold_end) &
+                                ~_wf_trades.index.isin(_wf_oos.index)
+                            ).sum())
+                        else:
                             _wf_train = _wf_trades
                             _wf_oos = _wf_trades
                             _wf_boundary = 0
-                        else:
-                            _wf_train = _wf_trades.loc[_wf_trades["Exit Date"] < _wf_fold_start]
-                            _wf_oos = _wf_trades.loc[
-                                (_wf_trades["Signal Date"] >= _wf_fold_start) &
-                                (_wf_trades["Signal Date"] < _wf_fold_end)
-                            ]
-                            _wf_boundary = max(0, len(_wf_trades) - len(_wf_train) -
-                                               len(_wf_trades.loc[_wf_trades["Signal Date"] >= _wf_fold_start]))
                         _wf_train_metrics = summarize_smc_trade_slice(_wf_train)
                         _wf_oos_metrics = summarize_smc_trade_slice(_wf_oos)
                         _wf_rows.append({
@@ -6114,7 +6127,12 @@ if _db_ready:
             _wf_status.write(f"Validating {_wf_symbol} ({_wf_i}/{_wf_total})")
             _wf_progress.progress(_wf_i / max(1, _wf_total))
         _wf_df = pd.DataFrame(_wf_rows)
+        _wf_data_audit_df = pd.DataFrame(_wf_data_audit_rows)
         st.session_state["smc_walk_forward_summary"] = _wf_df
+        if not _wf_data_audit_df.empty:
+            st.subheader("Walk-Forward Input Data Integrity")
+            st.dataframe(_wf_data_audit_df, use_container_width=True, hide_index=True)
+            st.caption("Conflicting duplicate dates are counted before deduplication. Verified metadata adjustments are applied to the analysis copy; raw archives remain unchanged.")
         _wf_status.success("Walk-forward validation completed.")
         if not _wf_df.empty:
             st.dataframe(_wf_df, use_container_width=True, hide_index=True)
