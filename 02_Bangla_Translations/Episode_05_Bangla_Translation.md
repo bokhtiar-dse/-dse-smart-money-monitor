@@ -623,7 +623,7 @@ Monthly Candle-এর পুরো Range Daily Chart-এ খুলে দেখ�
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–২০ / ৫১
 - এই Checkpoint: পৃষ্ঠা ১৬–২০
-- Translation commit: pending verification
+- Translation commit: `aefe4a8cd23ef4bd417fd7c26a313714651e11f8` — commit ও read-back verified
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
