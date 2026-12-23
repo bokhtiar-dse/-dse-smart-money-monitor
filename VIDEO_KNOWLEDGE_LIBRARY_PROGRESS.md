@@ -540,7 +540,7 @@ Episode 6 checkpoint update:
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
-| 12 — Moving Average and their Correlation | Yes, 53 pages | 45/53 pages | Pending | Pending | Resume pages 46–50 |
+| 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -836,3 +836,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Episode 12 complete translation covers Moving Average/Crossover, Demand-Supply alignment, trend-market limitations, trailing, Q&A, SMA/EMA differences, chart box settings, and TradingView synchronization.
 - Raw Hindi DOCX remains unchanged. Ambiguous Q&A and incomplete source questions are identified rather than guessed.
 - Episode 12 translation progress: 53/53 pages — Complete. Next work: audit the complete translation, then create Technical Points Research and Trading Strategy Research separately.
+
+
+## Episode 12 — final audit and research completion — 2026-12-23
+- Complete Bangla Translation: `02_Bangla_Translations/Episode_12_Bangla_Translation.md`; 53/53 source page headings verified sequentially (1–53), timestamps checked, no missing/duplicate page headings.
+- Translation final commit: `2054e96f1424c350005ab3b8bb574fd2051a7edf`; current blob SHA: `ad98573dd7ea907351c906d74af72a689663afb3`.
+- Technical Points Research: `03_Technical_Points_Research/Episode_12_Technical_Points_Research.md`; commit `dbf595ce898cb2405c370b9ab58a022cdc372804`; fetched back and verified; current blob SHA `a0cae189c54c2caf51c29504697da9edeb2476ff`.
+- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_12_Trading_Strategy_Research.md`; commit `1f0f5a495476f883882e68acac80dbb7dcc9e28f`; fetched back and verified; current blob SHA `cd465bbb9cc135bae80ad981d5707789b4f0a613`.
+- Research preserves the approved 13-point Technical Points maximum. Crossover remains optional research/confluence only; no automatic Buy/Sell/Exit rule or new score point is authorized.
+- Raw Hindi DOCX `file_00000000ccb8921193cd6d32fd2cfbdf` remains unchanged.
+- Episode 12 is fully processed: translation and both research documents committed and read-back verified.
