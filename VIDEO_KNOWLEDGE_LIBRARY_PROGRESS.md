@@ -1129,3 +1129,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Historical speaker views, holdings and recommendations are not endorsed as current investment advice. Hypothetical leveraged/option strategies are explicitly identified as speaker's personal risk-capacity scenario, not general instructions. OCR-unclear figures are not reconstructed. Page 40 ends mid-explanation; continuation not invented.
 - Episode 14 translation progress: 40/51 pages. Next batch: pages 41–45.
 - Raw Hindi DOCX remains unchanged.
+
+
+## Episode 14 checkpoint — pages 41–45 — 2026-12-23
+- Original Hindi DOCX pages 41–45 read directly from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 41–45 appended to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`.
+- Translation commit: `72f9790f696463cc2019193fadd6243325d17ab4`; final blob SHA: `728f9f4f73e506d1a254f6b176a9817aef496960`.
+- Read-back audit: exactly 45 sequential page headings (1–45), no duplicates; all 19 timestamps from pages 41–45 present.
+- Topics: one-year restriction on expectation-based trades; 100 MIT/WIT practice trades; Top-down Approach and conservative/aggressive discipline; journaling mistakes; Godrej Properties multi-timeframe Demand Zone example; distinction between speaker's advanced discretionary decisions and student rules; no unconfirmed Option/Breakout trades; revision-class logistics.
+- Speaker's personal trading and Option examples are attributed, not endorsed. Unclear OCR fragments and unshown continuation are not invented. Page 45 ends mid-discussion; continuation is not fabricated.
+- Episode 14 translation progress: 45/51 pages. Next batch: pages 46–50.
+- Raw Hindi DOCX remains unchanged.
