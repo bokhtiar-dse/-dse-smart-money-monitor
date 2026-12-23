@@ -353,3 +353,154 @@ Live Market-এ যদি Price Gap-up Open হওয়ার পর ধারা�
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
+
+
+## পৃষ্ঠা ১১
+
+**29:45 — Gap-up Opening ও Base Candle-এর শক্তি**
+
+এখানে বক্তা বলছেন, আগের ছবির সঙ্গে সামান্য পরিবর্তন হয়েছে—Price সরাসরি Gap-up Open হয়েছে। Gap-up Opening তখনই হয়, যখন Pre-market-এ Buying Pressure ভালো থাকে। Selling Pressure বেশি থাকলে Gap-down Opening হতে পারত। আর Buying ও Selling প্রায় সমান হলে সাধারণ Base Candle তৈরি হতে পারত।
+
+তাই Gap-up Opening থেকে বোঝা যায়, Pre-market-এ ভালো Buying ছিল এবং ওই Zone-এ Pending Order থাকার সম্ভাবনা রয়েছে। এই Zone-টি Mark করা যায়, কিন্তু প্রশ্ন হলো—Zone-টি সত্যিই কতটা Powerful?
+
+বক্তা কয়েকটি আলাদা ছবি দেখিয়ে বোঝাচ্ছেন কোন অবস্থায় Zone-কে শক্তিশালী বলা যায়। এখনকার ছবিটি খুব দুর্বল। Base Candle Green হোক বা Red—এই নির্দিষ্ট ছবিতে দুটিই দুর্বল। এখান থেকে Price সামান্য নিচে নামতে পারে, কিছুটা Reaction দেখাতে পারে, কিন্তু পরে আবার নিচে নেমে Zone-টি Breach-ও করতে পারে। অর্থাৎ সামান্য Pending Order একবার কাজ করলেও পরে Price ফিরে এসে Zone ভেঙে দিতে পারে।
+
+**30:28 — Red Base Candle হলে দুর্বলতা**
+
+যদি Gap-up Opening-এর পর Base Candle Red হয় এবং Price উপরে যাওয়ার পরিবর্তে নিচের দিকে আসে, তাহলে সেটি খুব দুর্বল ছবি। Gap-up Open হওয়া ভালো লক্ষণ হলেও Open হওয়ার পর Price যদি উপরে Sustain করতে না পারে, বরং নিচে নেমে এসে Close করে, তাহলে বোঝা যায় Buying Pressure Price-কে ধরে রাখতে পারেনি। এমন Zone সহজেই Breach হতে পারে।
+
+**31:11 — Green Base Candle হলে তুলনামূলক উন্নতি**
+
+এবার Base Candle Green হলে সেটি Red Base-এর তুলনায় ভালো হতে পারে। কারণ Price Open হওয়ার পর কিছুটা উপরে উঠেছে এবং সামান্য হলেও উপরে Sustain করে Close করেছে। তবে বক্তা স্পষ্ট করছেন—এতে Zone-টি খুব Powerful প্রমাণিত হয় না। শুধু Red Base-এর তুলনায় Green Base-এর ছবি কিছুটা ভালো। Leg-in Candle-এর ওপরে Closing হয়েছে কি না, সেটি পরের ধাপে আলোচনা করা হবে।
+
+**31:52 — তুলনামূলক শক্তি মানেই শক্তিশালী Zone নয়**
+
+বক্তা আবারও সতর্ক করছেন: Green Base-কে Red Base-এর তুলনায় ভালো বলা হচ্ছে, কিন্তু Zone-টিকে খুব Powerful বলা হচ্ছে না। কারণ Price সামান্য উপরে গিয়ে Close করেছে এবং কিছুটা Sustain করেছে—এটুকুই পার্থক্য।
+
+## পৃষ্ঠা ১২
+
+**32:33 — Leg-in-এর ওপরে Closing হলে শক্তির প্রমাণ**
+
+যদি Base/Leg-out-এর Closing সরাসরি Leg-in Candle-এর ওপরে হয়, তাহলে Zone-এর মধ্যে কিছু Strength দেখা যাচ্ছে বলা যায়। কারণ Price ওই গুরুত্বপূর্ণ Level-এর ওপরে Close করতে পেরেছে।
+
+এরপর আরও একটি সাধারণ Scenario দেখানো হচ্ছে, যা Chart-এ অধিকাংশ সময় দেখা যেতে পারে। ধরা যাক, পরের দিন আরেকটি Green Candle তৈরি হয়েছে। তখন আগের Structure-টিকে Drop-Base-Base-Rally হিসেবে পড়া যেতে পারে। এখানে দুটি Base Candle, একটি Leg-in এবং একটি Leg-out রয়েছে।
+
+**33:14 — Invisible Leg-out ও দুটি Demand Zone**
+
+যদি দুটি Base Candle-সহ পুরো Structure-কে একসঙ্গে Mark করা হয়, তাহলে Zone অনেক বেশি Wide হয়ে যায়। এর পরিবর্তে প্রথম Gap-up-এর পরের Base-এর মধ্যে থাকা Buying Pressure-কে Invisible Leg-out বা Exciting Candle হিসেবে বিবেচনা করা যায়।
+
+এভাবে একই Price Structure-এ দুটি আলাদা Demand Zone চিহ্নিত করা সম্ভব:
+- Demand Zone 1: আগের Drop-Base-Rally-এর মূল Demand Zone।
+- Demand Zone 2: Gap-up ও পরবর্তী Base থেকে তৈরি হওয়া দ্বিতীয় Demand Zone।
+
+**33:58 — দ্বিতীয় Demand Zone-এর পেছনের Logic**
+
+প্রথম Demand Zone-এর ক্ষেত্রে Gap-up Opening-এর অর্থ হলো Pre-market-এ ভালো Buying Pressure ছিল। সেই কারণে Gap তৈরি হয়েছে এবং Gap-টিকে Leg-out হিসেবে বিবেচনা করা হয়েছে।
+
+পরের দিনও Gap-up Opening-এর পরে সারাদিন—সকাল ৯:১৫ থেকে বিকেল ৩:৩০ পর্যন্ত—বড় কোনো Imbalance তৈরি হয়নি। অর্থাৎ দিনের বেশির ভাগ সময় Buyer ও Seller-এর মধ্যে লড়াই চলেছে; নতুন কোনো বড় দিকনির্দেশক Movement হয়নি।
+
+**34:41 — পরের Leg-out আগের দিনের লড়াইয়ের ফল দেখায়**
+
+যদি Gap-up হয়ে একটি Base Candle তৈরি হয় এবং সেই দিন সেটি Base হিসেবেই থাকে, তাহলে বলা যায় সারাদিন Buyer ও Seller-এর মধ্যে Competition চলেছে। পরবর্তী সময়ে যদি সেখান থেকে একটি Leg-out Candle তৈরি হয়, তাহলে সেটি আগের দিনের সেই লড়াইয়ের ফলও প্রকাশ করে।
+
+দ্বিতীয় Demand Zone-এর ক্ষেত্রে Gap-এর পরের Base-টিকে Invisible Leg-in হিসেবে বিবেচনা করা যেতে পারে। চাইলে পুরো Zone একত্রেও Mark করা যায়; তবে Entry ও Stoploss-এর সূক্ষ্ম পার্থক্য বোঝার জন্য বক্তা দুটি Demand Zone আলাদা করে দেখাচ্ছেন।
+
+## পৃষ্ঠা ১৩
+
+**35:22 — Demand Zone 1 ও Demand Zone 2-এর শক্তি তুলনা**
+
+এখন প্রশ্ন—দুটি Demand Zone-এর মধ্যে কোনটি বেশি Powerful? উত্তর পরিস্থিতির ওপর নির্ভর করবে।
+
+যদি Demand Zone 2-এর Closing ভালো হয় এবং সামনে কোনো Major Supply Zone না থাকে, তাহলে Demand Zone 2 থেকেও Entry নেওয়া যেতে পারে। তবে যে Demand Zone-ই দেখা হোক, তার Leg-out ভালো হওয়া প্রয়োজন।
+
+যদি Demand Zone 2-এর Closing ভালো না হয় এবং কাছাকাছি কোনো Supply Zone থাকে, যেখান থেকে Price সামান্য নিচে নেমে এসেছে, তাহলে Conservative হওয়া উচিত। সে ক্ষেত্রে Demand Zone 1-এর জন্য অপেক্ষা করা যেতে পারে।
+
+**36:02 — Origin Zone-এর বাড়তি গুরুত্ব**
+
+Demand Zone 1 সাধারণত Demand Zone 2-এর তুলনায় বেশি Powerful, কারণ Demand Zone 1 হলো Price-এর Origin। সম্পূর্ণ Reversal বা বড় Imbalance যেখান থেকে শুরু হয়েছে, সেটিই এই মূল Origin। তাই বক্তার ব্যাখ্যায় Demand Zone 1-এর গুরুত্ব বেশি।
+
+তবে এর অর্থ এই নয় যে Demand Zone 2 কখনো Trade করা যাবে না। শক্তিশালী Uptrend-এর মধ্যে Demand Zone 2 থাকলে, তার Leg-out ভালো হলে এবং Closing-সহ অন্যান্য বিষয় অনুকূলে থাকলে সেখানেও Entry নেওয়া যায়।
+
+**36:43 — Demand Zone 2-এ Entry ও Stoploss**
+
+Demand Zone 2-এ Entry নিলে Stoploss কোথায় রাখতে হবে, তা Trader-এর নিজস্ব পদ্ধতির ওপর নির্ভর করতে পারে। কেউ Demand Zone 2-এর নিচে Stoploss রাখেন, আবার আরও Conservative পদ্ধতিতে Demand Zone 1-এর নিচে Stoploss রাখা যেতে পারে। বক্তা এই দুই ধরনের পদ্ধতির কথা উল্লেখ করছেন; একটি নির্দিষ্ট Stoploss পদ্ধতিকে সবার জন্য বাধ্যতামূলক করছেন না।
+
+**37:24 — Demand Zone 2-কে দুর্বল বলে বাদ দেওয়া যাবে না**
+
+বক্তা বলছেন, Demand Zone 2-কে কোনো অবস্থাতেই সরাসরি খারাপ বা অকার্যকর Zone বলা উচিত নয়। এর কার্যকারিতা বিচার করতে কয়েকটি বিষয় দেখতে হবে—Closing কেমন, সামনে কোনো Major Supply Zone আছে কি না, এবং Leg-out কতটা ভালো।
+
+আরও বিস্তারিতভাবে কখন Aggressive হতে হবে এবং কখন Conservative থাকতে হবে, তা পরবর্তী Class 11-এ “When to be Aggressive and When to be Conservative” বিষয় হিসেবে আলোচনা করা হবে।
+
+## পৃষ্ঠা ১৪
+
+**38:05 — Aggressive ও Conservative সিদ্ধান্তের প্রস্তুতি**
+
+Live Market-এ কখন Demand Zone 2 থেকে Entry নেওয়া যায় এবং কখন Demand Zone 1-এর জন্য অপেক্ষা করা উচিত—এই সিদ্ধান্ত কীভাবে নিতে হবে, তা Class 11-এ আরও বিস্তারিতভাবে শেখানো হবে। তবে এখন থেকেই Chart-এ এ ধরনের Structure দেখলে নোট করতে হবে।
+
+Demand Zone 2-ও Powerful হতে পারে, কিন্তু Demand Zone 1 হলো সবচেয়ে বেশি Powerful Origin Zone। Price যদি Demand Zone 1 পর্যন্ত ফিরে আসে, তাহলে সেখান থেকে Reaction পাওয়ার সম্ভাবনা তুলনামূলক বেশি বলে বক্তা ব্যাখ্যা করছেন।
+
+**38:45 — Demand Zone 1 পর্যন্ত আসার আগে Demand Zone 2-এর Buyer-দের অতিক্রম**
+
+Price যখন Demand Zone 1 পর্যন্ত নিচে আসে, তখন তাকে আগে Demand Zone 2 অতিক্রম করতে হয়। অর্থাৎ Demand Zone 2-এর Pending Buyer-দের Buying Pressure-কে Selling Pressure দিয়ে পরাস্ত করতে হয়।
+
+যদি Price Demand Zone 2 ভেঙে আরও নিচে আসে, তাহলে বোঝা যায় সেখানে থাকা Pending Buyer-দের তুলনায় Seller-দের চাপ বেশি ছিল। কিন্তু একই সঙ্গে Demand Zone 2-এর Buyer-রা ওই Seller-দের কিছুটা দুর্বলও করে থাকতে পারে।
+
+তাই Price Demand Zone 1-এ পৌঁছানোর সময় Seller-রা আগের লড়াইয়ে কিছুটা ক্লান্ত বা দুর্বল হয়ে যেতে পারে। এই কারণে Demand Zone 1 থেকে ভালো Upward Move হওয়ার সম্ভাবনা থাকতে পারে।
+
+**39:28 — Demand Zone 1-এ Wick-to-Wick Marking-এর সুযোগ**
+
+এই যুক্তির কারণে Demand Zone 1-এর মধ্যে যদি Narrow Base Candle থাকে এবং বাকি সব শর্ত ভালো দেখায়, তাহলে Body-to-Wick-এর জন্য অপেক্ষা না করে Wick-to-Wick Marking-ও ব্যবহার করা যেতে পারে। তবে এটি শর্তসাপেক্ষ; প্রতিটি Zone-এ অন্ধভাবে প্রয়োগ করার নিয়ম নয়।
+
+**40:08 — Chart-এ দুটি Zone আলাদা করে পর্যবেক্ষণ**
+
+বক্তা শিক্ষার্থীদের Chart-এ Demand Zone 1 ও Demand Zone 2 আলাদা করে Mark করতে বলছেন। Demand Zone 2-এর Closing কেমন, সেটিও লিখে রাখতে হবে। এরপর পর্যবেক্ষণ করতে হবে—কতবার Price Demand Zone 2 থেকেই উপরে চলে যায় এবং কতবার Demand Zone 1 পর্যন্ত নেমে আসে।
+
+এই পর্যবেক্ষণগুলো Chart-এর ওপর Remark হিসেবে লিখে রাখলে পরে কোন ধরনের Zone কতবার কাজ করেছে, তা তুলনা করা সহজ হবে।
+
+## পৃষ্ঠা ১৫
+
+**40:50 — Demand Zone 1-এর জন্য অপেক্ষা করলে Risk-to-Reward সুবিধা**
+
+Demand Zone 1-এর জন্য অপেক্ষা করার একটি সুবিধা হলো, সেখানে Entry পেলে Target পর্যন্ত Price Movement বেশি হতে পারে। উদাহরণে দুটি Entry-এর তুলনা দেখানো হচ্ছে—একটি Demand Zone 2 থেকে এবং অন্যটি Demand Zone 1 থেকে। উভয় ক্ষেত্রেই একই ধরনের Target ধরা হলে Demand Zone 1 থেকে Entry নেওয়ার ক্ষেত্রে Target পর্যন্ত দূরত্ব বেশি পাওয়া যেতে পারে।
+
+বক্তা বলছেন, দুই ক্ষেত্রেই Loss একইভাবে Manage করা সম্ভব; কিন্তু মূল পার্থক্য হবে Target ও Risk-to-Reward Ratio-তে। Demand Zone 1 থেকে Entry পেলে Risk-এর তুলনায় Reward বেশি হওয়ার সুযোগ থাকতে পারে।
+
+**41:30 — Entry Miss হওয়া বনাম ভালো Target পাওয়া**
+
+সবসময় শুধু Demand Zone 1-এ Entry নেওয়ার সিদ্ধান্ত নিলে কিছু Trade-এর Entry মিস হয়ে যেতে পারে। প্রত্যেক Trader-এর Mindset আলাদা।
+
+কেউ মনে করেন, Entry মিস হলেও সমস্যা নেই—তিনি ভালো Target ও নিরাপদ পদ্ধতিকে বেশি গুরুত্ব দেন। আবার কেউ চান কোনো Entry যেন মিস না হয়; তিনি নিজে পর্যবেক্ষণ করে সিদ্ধান্ত নিতে চান কখন Aggressive এবং কখন Conservative হতে হবে।
+
+বক্তা উভয় পদ্ধতির সুবিধা ও অসুবিধা পরবর্তী আলোচনায় ব্যাখ্যা করবেন। এখন পর্যন্ত দুটি Concept বোঝানো হয়েছে:
+1. Closing Concept
+2. Significant Gap-এর পরে Base Candle থাকলে Gap-কে Exciting Candle হিসেবে বিবেচনা করা।
+
+**42:10 — Supply Zone-এ একই Gap Concept**
+
+এখন Demand-এর উদাহরণ থেকে Supply-এর উদাহরণে যাওয়া হচ্ছে। একই নিয়ম Supply Zone-এর ক্ষেত্রেও প্রযোজ্য। Base Candle-এর পরে যদি আরেকটি Base Candle Gap-down হয়ে তৈরি হয়, তাহলে Gap-down-টিকে Leg-out হিসেবে বিবেচনা করা যেতে পারে।
+
+**42:51 — Supply Zone-এর দুটি সম্ভাব্য Area**
+
+এখানে দুটি আলাদা Area দেখানো হচ্ছে। একটি Area আগের Base-এর মাধ্যমে Mark করা যায়; অন্যটি Gap-down-এর পরের Base-কে কেন্দ্র করে Mark করা যায়। অর্থাৎ একই Structure-এ দুটি সম্ভাব্য Supply Zone বা Marking Area থাকতে পারে।
+
+**43:35 — Gap-down-এর পরের Base-ও Leg-out হিসেবে বিবেচ্য**
+
+আগে শেখানো নিয়ম অনুযায়ী, একটি Base Candle-এর পরে যদি আরেকটি Base Candle Gap-down হয়ে তৈরি হয়, তাহলে ওই Gap-down-কে Leg-out Candle হিসেবে বিবেচনা করা যায়। সেই অনুযায়ী উপরের Area-টি Supply Zone হিসেবে Mark করা সম্ভব।
+
+একই Base-এর পরে যদি Leg-out Candle নিচের দিকে চলতে থাকে, তাহলে সেটিও Supply Structure-এর অংশ। বক্তা এই Supply উদাহরণটি পরবর্তী পৃষ্ঠায় চালিয়ে যাবেন।
+
+---
+
+## Checkpoint Status
+
+- Episode: 6 — Price Action Behind the Candles
+- Raw Transcript: 59 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–১৫ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ১১–১৫
+- Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
+- Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
+- Pages 11–15 translation commit: যাচাইয়ের অপেক্ষায়
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
