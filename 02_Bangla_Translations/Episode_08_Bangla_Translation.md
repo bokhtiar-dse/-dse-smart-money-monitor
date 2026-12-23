@@ -440,13 +440,178 @@ Demand Zone 3 সম্পূর্ণ Fresh, তাই Freshness-এর জন�
 
 ---
 
+
+## পৃষ্ঠা ১১
+
+**29:42-এর ধারাবাহিকতা — সমান Score হলে সেরা Zone নির্বাচন**
+
+দুটি Zone-এর মধ্যে কোনটি ভালো, তা নিয়ে দ্বিধা থাকলে প্রয়োজনে দুটিকেই বিবেচনা করা যেতে পারে। তবে এখনকার প্রশ্ন হলো, দুটির মধ্যে তুলনামূলকভাবে ভালো কোনটি?
+
+বক্তা শিক্ষার্থীদের উত্তর আপাতত স্থগিত রেখে অন্য একটি উদাহরণের মাধ্যমে আগের দিনের Location, Execution ও Trend-সংক্রান্ত Table-এর গুরুত্ব ব্যাখ্যা করতে শুরু করেন।
+
+**31:04 — মহাভারতের উদাহরণ**
+
+আগের আলোচনায় Higher Time Frame-এ Market View তৈরি করা এবং Lower Time Frame-এ Entry নেওয়ার গুরুত্ব বোঝানো হয়েছিল। Higher Time Frame-এর Location ও Trend-এর Support নিয়ে Lower Time Frame-এ Entry Area আরও নির্দিষ্ট করা হয়। Higher Time Frame-এ সরাসরি Entry না নিয়ে Lower Time Frame ব্যবহার করার কারণও এটাই।
+
+**31:56 — মহাভারতের চরিত্র দিয়ে বোঝানো**
+
+বক্তা মহাভারতের উদাহরণ দিচ্ছেন। তিনি স্পষ্ট করেন, এটি কেবল Trading Concept বোঝানোর একটি উপমা; কোনো ধর্মীয় তুলনা বা মূল্যায়ন নয়।
+
+মহাভারতের দুই গুরুত্বপূর্ণ পক্ষের সঙ্গে যুক্ত চারটি চরিত্রকে এখানে ব্যবহার করা হচ্ছে:
+- শ্রীকৃষ্ণ
+- অর্জুন
+- ভীষ্ম পিতামহ
+- দুর্যোধন
+
+**32:41 — অর্জুন ও দুর্যোধনের পাশে কারা ছিলেন**
+
+উদাহরণে শ্রীকৃষ্ণ অর্জুনকে Support করছেন এবং ভীষ্ম পিতামহ দুর্যোধনের পক্ষে রয়েছেন। অর্থাৎ অর্জুনের সঙ্গে শ্রীকৃষ্ণ এবং দুর্যোধনের সঙ্গে ভীষ্ম পিতামহকে জুড়ে দেখা হচ্ছে।
+
+## পৃষ্ঠা ১২
+
+**33:24 — Support-এর গুরুত্ব**
+
+বক্তা বলেন, শ্রীকৃষ্ণের Support ছাড়া অর্জুনের পক্ষে মহাভারত জয় করা অনেক কঠিন হতো। একইভাবে ভীষ্ম পিতামহের Support ছাড়া দুর্যোধনের পক্ষে টিকে থাকাও কঠিন হয়ে যেত।
+
+**34:05 — Trading-এর সঙ্গে উপমার সম্পর্ক**
+
+দুর্যোধনের শক্তির পেছনে ভীষ্ম পিতামহের Support ছিল—এভাবে উদাহরণটি ব্যাখ্যা করা হচ্ছে। বক্তা বলেন, মহাভারতের কাহিনিতে শ্রীকৃষ্ণ পরিস্থিতি এমনভাবে পরিচালনা করেছিলেন যে যুদ্ধের গতিপথ বদলে যায়।
+
+সারকথা:
+- অর্জুনের জন্য শ্রীকৃষ্ণের Support গুরুত্বপূর্ণ।
+- দুর্যোধনের জন্য ভীষ্ম পিতামহের Support গুরুত্বপূর্ণ।
+
+এই ধারণাকে Trading Chart-এর চারটি উপাদানের সঙ্গে মিলিয়ে দেখা হবে।
+
+**34:45 — চারটি চরিত্রের সঙ্গে চারটি Trading উপাদানের মিল**
+
+বক্তা উপমাটি এভাবে নির্ধারণ করছেন:
+
+| মহাভারতের চরিত্র | Trading-এর উপাদান |
+|---|---|
+| শ্রীকৃষ্ণ | Higher Time Frame Demand Zone-এর Location |
+| অর্জুন | Lower Time Frame Demand Zone-এর Execution |
+| ভীষ্ম পিতামহ | Higher Time Frame Supply Zone-এর Location |
+| দুর্যোধন | Lower Time Frame Supply Zone-এর Execution |
+
+অর্থাৎ Demand Execution-এর শক্তির জন্য Higher Time Frame Demand Location-এর Support দরকার। একইভাবে Supply Execution-এর শক্তির জন্য Higher Time Frame Supply Location-এর Support প্রয়োজন।
+
+**35:26 — চারটি উপাদান Chart-এ খুঁজে দেখা**
+
+Chart-এ Location, Curve ও Execution Mark করার সময় এই চারটি বিষয় খেয়াল রাখতে হবে। কোনো কোনো Chart-এ চারটি উপাদানের সবগুলো নাও থাকতে পারে; তাতে সমস্যা নেই। তবে কোন উপাদানটি আছে, তার শক্তি ও গুরুত্ব বুঝতে হবে।
+
+**36:06 — Location-এর Support ছাড়া Execution নেওয়ার ঝুঁকি**
+
+Higher Time Frame Demand Location-এর Support ছাড়া Lower Time Frame Demand Execution-এ Buy Trade নিলে Stop-loss হওয়ার সম্ভাবনা বেশি—এটাই উপমার বক্তব্য।
+
+একইভাবে Higher Time Frame Supply Location-এর Support ছাড়া Lower Time Frame Supply Execution-এ Short Trade নিলে বিপরীত দিকের Demand Location শক্তিশালী থাকলে Short Trade ব্যর্থ হওয়ার ঝুঁকি বাড়ে।
+
+অর্থাৎ শুধু Lower Time Frame-এর Execution Zone দেখলেই হবে না; Higher Time Frame-এর Location Support আছে কি না, সেটিও দেখতে হবে।
+
+## পৃষ্ঠা ১৩
+
+**36:46 — Demand ও Supply Execution-এর জন্য Higher Time Frame Support**
+
+Supply Execution-কে শক্তিশালী করতে Higher Time Frame Supply Location-এর Support গুরুত্বপূর্ণ। একইভাবে Demand Execution-এ আত্মবিশ্বাসী হতে Higher Time Frame Demand Location—অর্থাৎ উপমায় শ্রীকৃষ্ণের Support—প্রয়োজন।
+
+বক্তা জোর দিয়ে বলেন, Location-এর Support ছাড়া Execution-এর মূল্য অনেক কমে যায়। তাই যে Trade-ই নেওয়া হোক, Higher Time Frame-এর Support বিবেচনা করতে হবে।
+
+**37:28 — Chart-এ চারটি চরিত্র শনাক্ত করা**
+
+এখন একটি Monthly Higher Time Frame Chart দেখানো হচ্ছে। সেখানে Higher Time Frame Demand Location-কে শ্রীকৃষ্ণের সঙ্গে এবং Supply Location-কে ভীষ্ম পিতামহের সঙ্গে তুলনা করা হচ্ছে। Lower Time Frame-এর Demand Execution হলো অর্জুন এবং Supply Execution হলো দুর্যোধন।
+
+**38:11 — সব Time Frame-এর উপাদান একসঙ্গে থাকলে**
+
+একটি Chart-এ Higher Time Frame Demand Location, Higher Time Frame Supply Location এবং Lower Time Frame Demand Execution দেখা যাচ্ছে। আরও ছোট বা পেছনের Time Frame বিশ্লেষণ করলে Lower Time Frame Supply Execution-ও পাওয়া যেতে পারে।
+
+যখন চারটি উপাদানই উপস্থিত থাকে, তখন পরবর্তী সিদ্ধান্ত নেওয়ার জন্য Trend দেখতে হবে।
+
+**38:51 — Trend দিয়ে পক্ষ নির্বাচন**
+
+চারটি উপাদান থাকলে প্রশ্ন হবে—কার তীর লক্ষ্যভেদ করছে? অর্থাৎ Demand-এর দিক কাজ করছে, নাকি Supply-এর দিক?
+
+বক্তার উপমায়:
+- Uptrend হলে অর্জুনের তীর লক্ষ্যভেদ করছে।
+- Downtrend হলে দুর্যোধনের তীর লক্ষ্যভেদ করছে।
+
+যে পক্ষের তীর লক্ষ্যভেদ করছে, সেই দিকের Trade-কে অগ্রাধিকার দিতে হবে।
+
+**39:34 — PNB উদাহরণে Trend-এর ভূমিকা**
+
+PNB-এর উদাহরণে Uptrend রয়েছে। তাই উপমা অনুযায়ী অর্জুনের তীর লক্ষ্যভেদ করছে। সে কারণে Demand Zone-এর দিকে Trade খোঁজাকে অগ্রাধিকার দেওয়া হচ্ছে।
+
+যদি একই Chart-এ Downtrend থাকত, তাহলে দুর্যোধনের তীর লক্ষ্যভেদ করছে বলে Supply Zone থেকে Sell Trade খোঁজা হতো।
+
+## পৃষ্ঠা ১৪
+
+**40:15 — Trend অনুযায়ী Execution Zone নির্বাচন**
+
+Downtrend হলে Lower Time Frame-এ Supply Execution Zone খুঁজতে হবে। Uptrend থাকায় এই উদাহরণে Demand Execution-কে অগ্রাধিকার দেওয়া হয়েছে।
+
+Higher Time Frame Location ও Lower Time Frame Execution—দুই পক্ষের Support থাকলেও কোন দিকে Trade নেওয়া হবে, সেটি Trend নির্ধারণে সাহায্য করবে।
+
+**40:56 — Higher Time Frame Support অনুপস্থিত থাকলে**
+
+যদি Chart-এ শ্রীকৃষ্ণ ও অর্জুন থাকে, কিন্তু ভীষ্ম পিতামহ না থাকে, তাহলে Demand পক্ষকে অগ্রাধিকার দেওয়া যায়।
+
+অন্যদিকে শুধু দুর্যোধন থাকলে তার Higher Time Frame Supply Location-এর Support নেই। এমন অবস্থায় Downtrend থাকলেও Supply Execution-এর Support দুর্বল হতে পারে। তাই শুধু Trend দেখে সব ক্ষেত্রে Trade নেওয়া ঠিক নয়; Higher Time Frame Location-এর Support-ও দেখতে হবে।
+
+বক্তা বলেন, এমন পরিস্থিতিতে বিপরীত পক্ষের Execution দুর্বল হলেও অন্য পক্ষের Location Support-এর প্রয়োজন হতে পারে। পরবর্তী উদাহরণে বিষয়টি আরও পরিষ্কার করা হবে।
+
+**41:38 — Trend বিপরীত দিকে গেলে সতর্কতা**
+
+যদি তীর দুর্যোধনের দিকে লক্ষ্যভেদ করে, তাহলে অর্জুনের সঙ্গে Trade করা কিছুটা ঝুঁকিপূর্ণ। অর্থাৎ Trend যদি Supply-এর পক্ষে থাকে, তাহলে Demand Execution-এ Trade নেওয়ার আগে অতিরিক্ত সতর্ক হতে হবে। তখন Demand পক্ষের Higher Time Frame Support কতটা কার্যকর, সেটি বুঝতে হবে।
+
+**42:21 — Equilibrium-এর ধারণা**
+
+বক্তা Chart-এ একটি Border Line আঁকছেন। দুই পক্ষের Location-এর মধ্যবর্তী দূরত্বকে Equilibrium-এর সঙ্গে তুলনা করছেন।
+
+এই ছবিতে:
+- Supply Zone-এর Location ও Supply Zone-এর Execution রয়েছে।
+- Demand Zone-এর Location ও Demand Zone-এর Execution রয়েছে।
+- Price এই দুই পক্ষের মাঝামাঝি অবস্থানে রয়েছে।
+
+এ অবস্থায় Trend দেখে বোঝার চেষ্টা করতে হবে কোন পক্ষের তীর লক্ষ্যভেদ করছে।
+
+## পৃষ্ঠা ১৫
+
+**42:21-এর ধারাবাহিকতা — Equilibrium অবস্থায় Trend-এর ভূমিকা**
+
+যদি অর্জুনের তীর লক্ষ্যভেদ করে, তাহলে Demand পক্ষকে অগ্রাধিকার দিতে হবে। আর দুর্যোধনের তীর লক্ষ্যভেদ করলে Supply পক্ষকে অগ্রাধিকার দিতে হবে।
+
+তবে Trend কোনো পক্ষের অনুকূলে থাকলেই সেই পক্ষের যেকোনো জায়গায় Entry নেওয়া যাবে—এমন নয়। এই সীমাবদ্ধতা পরের উদাহরণে বোঝানো হবে।
+
+**43:04 — সমান ৭/৭ Score-এর Zone-এর মধ্যে অগ্রাধিকার**
+
+আগের আলোচনায় প্রশ্ন ছিল, দুটি বা তিনটি Zone-ই যদি ৭/৭ Score পায়, তাহলে কোনটিকে অগ্রাধিকার দেওয়া হবে?
+
+স্বাভাবিকভাবে মনে হতে পারে, যে Zone-এ বেশি Leg-out Candle আছে, সেটিই ভালো। যেমন, দুটি Leg-out Candle থাকা Zone এবং তিনটি Leg-out Candle থাকা Zone—দুটিই ৭/৭ পেলেও তিনটি Leg-out Candle থাকা Zone-এর Strength তুলনামূলক বেশি হতে পারে।
+
+**43:47 — Leg-out Candle-এর Explosiveness**
+
+শুধু Leg-out Candle-এর সংখ্যা নয়, Candle কতটা Explosive সেটিও গুরুত্বপূর্ণ।
+
+দুটি ছোট বা কম Explosive Leg-out Candle থাকা Zone এবং দুটি শক্তিশালী, Explosive Leg-out Candle থাকা Zone—দুটিই একই ৭/৭ Score পেতে পারে। কিন্তু বাস্তবে Explosive Leg-out Candle-সহ Zone-কে অগ্রাধিকার দেওয়া উচিত।
+
+অর্থাৎ একই Score পেলেই সব Zone-এর গুণগত মান সমান হয়ে যায় না। Score-এর পাশাপাশি Leg-out-এর প্রকৃত শক্তিও তুলনা করতে হবে।
+
+**44:28 — Leg-out একই রকম হলে পরবর্তী তুলনা**
+
+এবার বক্তা আরও নির্দিষ্ট একটি পরিস্থিতি ধরছেন। যদি দুটি Zone-এর Leg-out Candle-এর সংখ্যা ও শক্তি প্রায় একই হয়, এমনকি দুই Zone-এর Leg-out-ও একই রকম হয়, তাহলে পরবর্তী কোন বিষয়টি দিয়ে তুলনা করা হবে?
+
+এক্ষেত্রে Base Candle-এর সংখ্যার পার্থক্য বিবেচনায় আসবে। যেমন, একটি Zone-এ দুটি Base Candle এবং অন্যটিতে একটি Base Candle থাকলে সেটিও বাস্তবিক পার্থক্য তৈরি করে।
+
+বক্তা আরও একটি কঠোর উদাহরণ দিচ্ছেন: যদি দুই Zone-এর Leg-out Candle-এর সংখ্যা, দৈর্ঘ্য, শক্তি এবং Base Candle-এর সংখ্যা ও Range—সবকিছুই একই হয়, তাহলে পরবর্তী তুলনার ভিত্তি কী হবে, তা তিনি ব্যাখ্যা করতে যাচ্ছেন। আলোচনা পরের পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 8 — Trade Score: How to Find Best Trade Setup
 - Raw Transcript: 58 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–১০ / ৫৮
-- সর্বশেষ Checkpoint: পৃষ্ঠা ৬–১০
+- অনূদিত পৃষ্ঠা: ১–১৫ / ৫৮
+- সর্বশেষ Checkpoint: পৃষ্ঠা ১১–১৫
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
