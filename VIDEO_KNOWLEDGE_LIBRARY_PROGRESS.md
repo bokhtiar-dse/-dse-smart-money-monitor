@@ -21,7 +21,7 @@ Last verified: 2026-12-23
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
-| 6 — Price Action Behind the Candles | Yes, 59 pages | 20/59 pages | Pending | Pending | Resume pages 21–25 |
+| 6 — Price Action Behind the Candles | Yes, 59 pages | 25/59 pages | Pending | Pending | Resume pages 26–30 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -79,7 +79,8 @@ Last verified: 2026-12-23
 - Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified); checkpoint metadata commit: `c9169c7160fb9f73bc78740643c07e1a1bba7f39`.
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified); metadata commit: `709603fdab38b182d7fda9f55f564d0efb40947c`.
 - Pages 16–20 translation commit: `6b9de6557631caf3a07d2d8e12afc16986afc0d2` (read-back verified); metadata commit: `238c69c9a09b1127ffc53a4a69ba1faf730da381`.
-- Next: pages 21–25.
+- Pages 21–25 translation commit: `4ece5956701b86ec20697c3542cb4979ac23f83e` (read-back verified); metadata commit: `9d9e4ecc03a10c43570b0fbe6ab4c0d4bd7eac40`.
+- Next: pages 26–30.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
