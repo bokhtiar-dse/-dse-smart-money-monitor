@@ -6051,12 +6051,11 @@ if _db_ready:
                 _wf_cases.append(("C: Weekly + Monthly", _wf_weekly,
                     align_causal_trend(_wf_weekly, _wf_monthly)))
             for _wf_name, _wf_frame, _wf_mask in _wf_cases:
-                _wf_split = int(len(_wf_frame) * 0.70)
-                if _wf_split < 60 or len(_wf_frame) - _wf_split < 20:
+                if len(_wf_frame) < 100:
                     _wf_rows.append({"Symbol": _wf_symbol, "Strategy": _wf_name,
-                        "Train Trades": 0, "OOS Trades": 0, "Status": "Insufficient split history"})
+                        "Fold": "N/A", "Train Trades": 0, "OOS Trades": 0,
+                        "Status": "Insufficient split history"})
                     continue
-                _wf_cutoff = pd.to_datetime(_wf_frame["Date"].iloc[_wf_split], utc=True)
                 try:
                     _wf_result = run_smc_backtest(_wf_frame, entry_allowed=_wf_mask)
                     _wf_trades = _wf_result.get("trades", pd.DataFrame()).copy()
@@ -6064,34 +6063,53 @@ if _db_ready:
                         _wf_trades["Signal Date"] = pd.to_datetime(_wf_trades["Signal Date"], utc=True)
                         _wf_trades["Entry Date"] = pd.to_datetime(_wf_trades["Entry Date"], utc=True)
                         _wf_trades["Exit Date"] = pd.to_datetime(_wf_trades["Exit Date"], utc=True)
-                        _wf_train = _wf_trades.loc[_wf_trades["Exit Date"] < _wf_cutoff]
-                        _wf_oos = _wf_trades.loc[_wf_trades["Signal Date"] >= _wf_cutoff]
-                        _wf_boundary = len(_wf_trades) - len(_wf_train) - len(_wf_oos)
-                    else:
-                        _wf_train = _wf_trades
-                        _wf_oos = _wf_trades
-                        _wf_boundary = 0
-                    _wf_train_metrics = summarize_smc_trade_slice(_wf_train)
-                    _wf_oos_metrics = summarize_smc_trade_slice(_wf_oos)
-                    _wf_rows.append({
-                        "Symbol": _wf_symbol, "Strategy": _wf_name,
-                        "Cutoff Date": _wf_cutoff.date().isoformat(),
-                        "Train Trades": _wf_train_metrics["Trades"],
-                        "Train Win Rate %": _wf_train_metrics["Win Rate %"],
-                        "Train PF": _wf_train_metrics["Profit Factor"],
-                        "Train Return %": _wf_train_metrics["Net Return %"],
-                        "OOS Trades": _wf_oos_metrics["Trades"],
-                        "OOS Win Rate %": _wf_oos_metrics["Win Rate %"],
-                        "OOS PF": _wf_oos_metrics["Profit Factor"],
-                        "OOS Return %": _wf_oos_metrics["Net Return %"],
-                        "OOS Max DD %": _wf_oos_metrics["Max Drawdown %"],
-                        "OOS Average R": _wf_oos_metrics["Average R"],
-                        "Boundary Excluded": int(_wf_boundary),
-                        "Status": "Completed"
-                    })
+                    # Expanding-window walk-forward: first 50% development, then five
+                    # consecutive 10% unseen windows. Rules/parameters remain fixed.
+                    for _wf_fold_no, _wf_start_pct in enumerate((0.50, 0.60, 0.70, 0.80, 0.90), start=1):
+                        _wf_start_i = min(int(len(_wf_frame) * _wf_start_pct), len(_wf_frame) - 1)
+                        _wf_end_i = min(int(len(_wf_frame) * (_wf_start_pct + 0.10)), len(_wf_frame))
+                        if _wf_end_i <= _wf_start_i:
+                            continue
+                        _wf_fold_start = pd.to_datetime(_wf_frame["Date"].iloc[_wf_start_i], utc=True)
+                        _wf_fold_end = (pd.to_datetime(_wf_frame["Date"].iloc[_wf_end_i], utc=True)
+                                        if _wf_end_i < len(_wf_frame) else
+                                        pd.to_datetime(_wf_frame["Date"].iloc[-1], utc=True) + pd.Timedelta(days=1))
+                        if _wf_trades.empty:
+                            _wf_train = _wf_trades
+                            _wf_oos = _wf_trades
+                            _wf_boundary = 0
+                        else:
+                            _wf_train = _wf_trades.loc[_wf_trades["Exit Date"] < _wf_fold_start]
+                            _wf_oos = _wf_trades.loc[
+                                (_wf_trades["Signal Date"] >= _wf_fold_start) &
+                                (_wf_trades["Signal Date"] < _wf_fold_end)
+                            ]
+                            _wf_boundary = max(0, len(_wf_trades) - len(_wf_train) -
+                                               len(_wf_trades.loc[_wf_trades["Signal Date"] >= _wf_fold_start]))
+                        _wf_train_metrics = summarize_smc_trade_slice(_wf_train)
+                        _wf_oos_metrics = summarize_smc_trade_slice(_wf_oos)
+                        _wf_rows.append({
+                            "Symbol": _wf_symbol, "Strategy": _wf_name,
+                            "Fold": f"WF-{_wf_fold_no}",
+                            "Train Through": (_wf_fold_start - pd.Timedelta(days=1)).date().isoformat(),
+                            "OOS Start": _wf_fold_start.date().isoformat(),
+                            "OOS End": (_wf_fold_end - pd.Timedelta(days=1)).date().isoformat(),
+                            "Train Trades": _wf_train_metrics["Trades"],
+                            "Train Win Rate %": _wf_train_metrics["Win Rate %"],
+                            "Train PF": _wf_train_metrics["Profit Factor"],
+                            "Train Return %": _wf_train_metrics["Net Return %"],
+                            "OOS Trades": _wf_oos_metrics["Trades"],
+                            "OOS Win Rate %": _wf_oos_metrics["Win Rate %"],
+                            "OOS PF": _wf_oos_metrics["Profit Factor"],
+                            "OOS Return %": _wf_oos_metrics["Net Return %"],
+                            "OOS Max DD %": _wf_oos_metrics["Max Drawdown %"],
+                            "OOS Average R": _wf_oos_metrics["Average R"],
+                            "Boundary Excluded": int(_wf_boundary),
+                            "Status": "Completed"
+                        })
                 except Exception as _wf_error:
                     _wf_rows.append({"Symbol": _wf_symbol, "Strategy": _wf_name,
-                        "Train Trades": 0, "OOS Trades": 0,
+                        "Fold": "Error", "Train Trades": 0, "OOS Trades": 0,
                         "Status": "Error: " + str(_wf_error)[:120]})
             _wf_status.write(f"Validating {_wf_symbol} ({_wf_i}/{_wf_total})")
             _wf_progress.progress(_wf_i / max(1, _wf_total))
