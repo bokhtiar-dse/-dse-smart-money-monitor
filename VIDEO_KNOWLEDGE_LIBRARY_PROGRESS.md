@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 60/70 pages | In progress; pages 1–60 committed and verified | Pending until translation complete | Next pages 61–65 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 65/70 pages | In progress; pages 1–65 committed and verified | Pending until translation complete | Next pages 66–70 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1421,3 +1421,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: future Market scenarios; AU Bank and IDFC First Bank multi-timeframe analysis; Bank Nifty confluence; Demand/Supply zones; strong vs temporary Demand Zones; strong and multiple Leg-out characteristics.
 - Historical prices, positions, forecasts and speaker's Buy-on-Dip comments are attributed to the speaker, not presented as current recommendations or guaranteed outcomes. Page 60 ends mid-explanation in source; incomplete ending is explicitly marked without invention.
 - Episode 16 progress: 60/70 pages. Next batch: pages 61–65.
+
+
+## Episode 16 translation checkpoint — pages 61–65 — 2026-12-23
+- Original Hindi DOCX pages 61–65 read directly from Library; raw source unchanged.
+- Bangla translation pages 61–65 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Initial translation commit: `de5b63d358c8edf589ccc561b5db6d4770eba7dc`; subsequent page-boundary correction commit: `8fab0908de0305fd6c932866dd3acf9c19243d38`.
+- Final translation fetched back and verified (blob SHA: `abae869831bdfda87b20882dc5c201ab19559039)); 65 sequential page headings present.
+- Source timestamps from pages 61–65 are preserved (2:45:42 through 2:58:04). Page-boundary alignment was corrected after checking source page breaks; repeated timestamp content was removed from the wrong page.
+- Topics: strong Demand Zone and deep Correction; Investment vs Trading; Sector-based allocation; Bank Nifty and individual Bank Stock confluence; 75-minute/125-minute execution examples; Index support and Aggressive/Conservative decision context.
+- Speaker's extraordinary return claims are explicitly attributed to the speaker and not represented as verified or expected performance. Unclear acronyms are not expanded. Source page 65 ends mid-sentence and is marked incomplete without invented continuation.
+- Episode 16 progress: 65/70 pages. Next batch: pages 66–70.
