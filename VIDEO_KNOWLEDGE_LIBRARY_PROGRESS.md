@@ -17,7 +17,7 @@ Last verified: 2026-12-23
 
 | Episode | Raw transcript in Library | Bangla translation in GitHub | Technical Points | Trading Strategy | Next action |
 |---|---|---:|---|---|---|
-| 3 — Demand & Supply Zone Marking | Yes, 45 pages | 35/45 pages | Not yet committed | Not yet committed | Translate pages 36–40 |
+| 3 — Demand & Supply Zone Marking | Yes, 45 pages | 40/45 pages | Not yet committed | Not yet committed | Translate pages 41–45 |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 25/47 pages | Not yet committed | Not yet committed | Resume pages 26–30 after Episode 3 is complete |
 
 ## Important recovery note
