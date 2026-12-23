@@ -19,7 +19,7 @@ from strategy_engine import evaluate_symbol, rank_opportunities
 from trade_setup_engine import evaluate_trade_setup
 from adaptive_smc_rules import get_lookbacks, filter_events_by_candles
 from dse_backtest import run_dse_backtest
-from smc_backtest import run_smc_backtest, audit_ohlcv_integrity
+from smc_backtest import run_smc_backtest, audit_ohlcv_integrity, causal_smc_trend_series
 from smc_scoring import score_smc_trades
 from indicator_engines import run_indicator_engine_suite
 from market_universe import extract_symbols, quote_lookup
@@ -2224,7 +2224,7 @@ def update_order_block_status(
 
 
 # ------------------------------------------------------------
-# USER TECHNICAL ZONE POINT SCORE (MAX 12)
+# USER TECHNICAL ZONE POINT SCORE (MAX 13)
 # ------------------------------------------------------------
 
 def score_zone_technical_points(df, order_blocks, mtf_results=None):
@@ -2250,6 +2250,8 @@ def score_zone_technical_points(df, order_blocks, mtf_results=None):
 
     atr = calculate_atr(data)
     atr = pd.to_numeric(atr, errors="coerce")
+    _trend_frame = causal_smc_trend_series(data)
+    _latest_trend = int(_trend_frame["Trend"].iloc[-1]) if not _trend_frame.empty else 0
     points_rows = []
 
     for _, ob in result.iterrows():
@@ -2324,11 +2326,12 @@ def score_zone_technical_points(df, order_blocks, mtf_results=None):
 
         # A detected OB linked to a confirmed structure event is a valid origin.
         origin_pts = 1 if str(ob.get("Related Event", "")) in ("BOS", "CHoCH", "MSS") else 0
+        trend_pts = 1 if ((_latest_trend == 1 and direction == "Bullish") or (_latest_trend == -1 and direction == "Bearish")) else 0
 
-        total = strength_pts + base_pts + freshness_pts + mtf_pts + ema_pts + rsi_pts + sector_pts + origin_pts
+        total = strength_pts + base_pts + freshness_pts + mtf_pts + ema_pts + rsi_pts + sector_pts + origin_pts + trend_pts
         points_rows.append({
             "Technical Points": round(total, 1),
-            "Technical Max": 12,
+            "Technical Max": 13,
             "Technical Grade": "Exceptional" if total >= 10.8 else "Very Strong" if total >= 9.6 else "Strong" if total >= 8.4 else "Moderate" if total >= 7.2 else "Weak",
             "Strength Pts": strength_pts,
             "Base Candle Pts": base_pts,
@@ -2339,6 +2342,7 @@ def score_zone_technical_points(df, order_blocks, mtf_results=None):
             "Sector Pts": sector_pts,
             "Sector Data": "Unavailable",
             "Origin Pts": origin_pts,
+            "Trend Pts": trend_pts,
             "Retest Count": touches,
             "Exciting Candles": len(exciting),
             "Base Candle Count": base_count,
@@ -4882,7 +4886,7 @@ def run_final_smc_dashboard(df, symbol):
                 best = demand_obs.iloc[0]
                 score_col_a, score_col_b = st.columns(2)
                 score_col_a.metric("SMC Quality", f'{int(best["Zone Score"])}/100', best["Score Grade"])
-                score_col_b.metric("Technical Points", f'{best["Technical Points"]:.1f}/12', best["Technical Grade"])
+                score_col_b.metric("Technical Points", f'{best["Technical Points"]:.1f}/13', best["Technical Grade"])
                 st.write(f'Zone: {format_number(best["Zone Low"])} – {format_number(best["Zone High"])}')
                 st.caption(f'{best["Status"]} | {best["Related Event"]} | {best["Score Factors"]}')
             else:
@@ -4893,13 +4897,13 @@ def run_final_smc_dashboard(df, symbol):
             if not supply_obs.empty:
                 best = supply_obs.iloc[0]
                 st.metric("SMC Quality Score", f'{int(best["Zone Score"])}/100', best["Score Grade"])
-                st.metric("Technical Point Score", f'{best["Technical Points"]:.1f}/12', best["Technical Grade"])
+                st.metric("Technical Point Score", f'{best["Technical Points"]:.1f}/13', best["Technical Grade"])
                 st.write(f'Zone: {format_number(best["Zone Low"])} – {format_number(best["Zone High"])}')
                 st.caption(f'{best["Status"]} | {best["Related Event"]} | {best["Score Factors"]}')
             else:
                 st.info("No active Supply Zone.")
 
-        st.caption("SMC Quality Score (0–100) এবং Technical Point Score (0–12) আলাদা হিসাব। Sector data এখনো সংযুক্ত নয়, তাই Sector Pts আপাতত 0। কোনো score-ই success probability বা guaranteed return নয়.")
+        st.caption("SMC Quality Score (0–100) এবং Technical Point Score (0–13) আলাদা হিসাব। Sector data এখনো সংযুক্ত নয়, তাই Sector Pts আপাতত 0। কোনো score-ই success probability বা guaranteed return নয়.")
         display_cols = [
             "Direction", "Date", "Zone Low", "Zone High", "Status",
             "Zone Score", "Score Grade", "Technical Points", "Technical Grade",
