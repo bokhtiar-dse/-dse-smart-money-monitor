@@ -203,6 +203,377 @@ Supply Zone-এর ক্ষেত্রে:
 এখানেও আগের মতো একই পরিস্থিতি দেখা যাচ্ছে। Exciting Candle-এর নিয়ম প্রয়োগ করলে একে Leg-out হিসেবে বিবেচনা করা সম্ভব হতে পারে। কিন্তু Zone-এর প্রকৃত শক্তি যাচাই করতে হবে।
 
 
+
+## পৃষ্ঠা ৬
+
+**14:06 — Leg-in ও একাধিক Base Candle-সহ Supply Zone-এর শক্তি**
+
+যদি এই Candle-টিকে Leg-in ধরা হয়, তাহলে Drop-এর পর পাঁচটি Base Candle এবং এরপর আরেকটি Drop পাওয়া যাচ্ছে। অর্থাৎ আরেকটি DBD—Drop, Base, Drop Supply Zone তৈরি হচ্ছে। কিন্তু আগের উদাহরণের মতো এখানেও Leg-out Candle কোনো উল্লেখযোগ্য Achievement দেখাতে পারেনি। দেখা যাচ্ছে, Leg-out Candle Zone-এর বাইরেও যেতে পারেনি।
+
+এই Zone-এর মধ্যে Proximal Line আঁকলেও Price সেটির বাইরে যায়নি। অন্তত Proximal Line-এর বাইরে Price যেতে হবে, তাহলেই বোঝা যাবে কিছু Imbalance তৈরি হয়েছে। Price যত বেশি Proximal Line-এর বাইরে যাবে, তত বেশি Pending Order থাকার সম্ভাবনা বোঝা যায়। কিন্তু এখানে Price এখনো Proximal Line-এর Range-এর মধ্যেই রয়েছে।
+
+**14:47 — সামগ্রিক Selling Pressure বিবেচনা**
+
+এখানে Proximal Line Base Candle-গুলোর সর্বনিম্ন Body-এর অবস্থানে এবং Distal Line একই Base Candle-এর সর্বোচ্চ Wick-এ বসবে। শুধু এই ছোট Area-টি বিবেচনা করলে বিশেষ কিছু দেখা যায় না। কিন্তু পুরো Price Action একসঙ্গে বিবেচনা করলে বোঝা যায়, Selling Pressure ধারাবাহিকভাবে চলেছে এবং Price এখনো Proximal Line Touch করেনি।
+
+তাই সামগ্রিক Area-টিকে Supply Zone হিসেবে বিবেচনা করা যেতে পারে। তবে Zone-এর সম্ভাবনা বোঝানোর মতো স্পষ্ট Red Candle এখানে দেখা যাচ্ছে না। যদি ওই জায়গা থেকে একটি Red Candle তৈরি হতো, তাহলে Zone-এর Potential আরও পরিষ্কার হতো।
+
+আগের ক্লাসে বলা হয়েছিল, কোনো Drop বা Rally-এর মধ্যে Gap থাকলেও সেটি নিজে একটি Candle-এর মতো বিবেচিত হতে পারে। Gap নিয়ে বিস্তারিত আলোচনা পরবর্তী ক্লাসে হবে। আপাতত এই Zone-কে সামগ্রিক Selling Pressure-এর ভিত্তিতে বিবেচনা করা হচ্ছে।
+
+**15:28 — Beginner-দের জন্য কঠোর নিয়ম অনুসরণ**
+
+যাঁরা একেবারে Beginner এবং নিয়মের বাইরে যেতে চান না, তাঁরা চাইলে এই Zone বাদ দিয়ে আরও উপরের Zone খুঁজতে পারেন। এতে কোনো সমস্যা নেই। পরবর্তী ক্লাসগুলোতে বিষয়গুলো ধীরে ধীরে পরিষ্কার হবে।
+
+আরও উপরে Look Left and Up করলে দুটি Leg-out Candle, দুটি Base Candle এবং একটি Leg-in Candle-সহ আরেকটি DBD Supply Zone পাওয়া যাচ্ছে।
+
+## পৃষ্ঠা ৭
+
+**16:51 — একাধিক Base Candle-সহ Supply Zone Marking**
+
+উপরের Pattern-টি DBD—Drop, Base, Drop Supply Zone। এটিকে বিবেচনা করা যায়। Supply Zone-এর Proximal Line হবে সব Base Candle-এর মধ্যে Lowest Body-তে। এখানে সেটি দ্বিতীয় Base Candle-এ রয়েছে। Distal Line হবে Base Candle-গুলোর মধ্যে Highest Wick-এ; এখানে সেটি প্রথম Base Candle-এ।
+
+**17:34 — Proximal ও Distal Line মনে রাখার নিয়ম**
+
+এভাবেই Proximal Line এবং Distal Line নির্ধারণ করতে হবে। Demand Zone-এর ক্ষেত্রেও একইভাবে নির্ধারণ করতে হবে, তবে Demand ও Supply Zone অনুযায়ী Body এবং Wick-এর অবস্থান আলাদা হবে।
+
+**18:16 — তৃতীয় Supply Zone Fresh কি না**
+
+তৃতীয় Supply Zone-টি Fresh। কারণ Leg-out Candle তৈরি হওয়ার পর থেকে Price কখনো Proximal Line Touch করেনি। যদি পরবর্তী কোনো Candle Proximal Line Touch করে আবার নিচে নেমে যেত, তাহলে Zone-টিকে Tested বলা হতো।
+
+**18:57 — PL ও DL সহজে মনে রাখার কৌশল**
+
+Beginner-দের অনেকের Proximal Line (PL) এবং Distal Line (DL) নিয়ে বিভ্রান্তি হয়। Demand Zone-এ PL উপরের দিকে থাকে, Supply Zone-এ নিচের দিকে থাকে—এ কারণে বিভ্রান্তি তৈরি হতে পারে।
+
+সহজে মনে রাখার জন্য:
+- **P = Pass / কাছে:** Current Market Price-এর কাছের Line হলো Proximal Line (PL)।
+- **D = দূর:** Current Market Price থেকে দূরের Line হলো Distal Line (DL)।
+
+Demand Zone ও Supply Zone—দুই ক্ষেত্রেই এই সূত্র প্রযোজ্য।
+
+**19:37 — এখন কোন Zone-এ Trade নেবেন, তা ভাবার সময় নয়**
+
+Demand ও Supply Zone Mark করা শেষ। একাধিক Zone-এর মধ্যে কোনটি ভালো, কোনটিতে সমস্যা আছে—এসব প্রশ্ন এখনই বিবেচনা করার প্রয়োজন নেই। কারণ এখনো কোনো Zone-এ Trade নেওয়া হচ্ছে না। এই পর্যায়ে শুধু Zone Marking সঠিক হচ্ছে কি না, সেটিতে মনোযোগ দিতে হবে।
+
+এরপর Kotak Bank-এর Chart দেখা হবে।
+
+**20:24 — Demand Zone দেখেই Blind Buy নয়**
+
+D-Mart-এর Demand Zone Mark হয়েছে বলেই Price সেখানে এলেই সরাসরি Buy করা হবে—এমন নয়। Demand Zone কোন Timeframe-এর, সেটি দেখতে হবে। আরও অনেক বিষয় শেখা বাকি আছে। শুধু Zone Marking দেখে Blind Buy করা যাবে না।
+
+## পৃষ্ঠা ৮
+
+**21:05 — D-Mart-এর Closing Price ধরে Demand Zone খোঁজা**
+
+গতকালের Closing Price-কে Current Market Price ধরে Demand Zone শনাক্ত করতে হবে। Current Market Price থেকে বাম দিকে তাকিয়ে Green Exciting Candle খুঁজতে হবে। এরপর Leg-in, Base ও Leg-out—তিনটি Component আছে কি না পরীক্ষা করতে হবে।
+
+এখানে একটি Single Base Candle রয়েছে। তাই Proximal Line হবে Base Candle-এর Highest Body-তে এবং Distal Line হবে Lowest Wick-এ।
+
+**21:47 — দ্বিতীয় Demand Zone খোঁজা**
+
+আরও নিচে গিয়ে পরবর্তী Price Action খুঁজতে হবে। সেখানে একটি Green Candle পাওয়া যাচ্ছে। সেটিকে বিবেচনা করলে একটি Base Candle এবং একটি Leg-in Candle পাওয়া যায়। Leg-in Candle-এর Body ৫০ শতাংশের সামান্য বেশি। Body কম হলে সেটিকে Leg-in হিসেবে না-ও ধরা যেত; তবে আপাতত সেটিকেই Leg-in ধরা হচ্ছে।
+
+Single Base Candle হওয়ায় Highest Body-তে Proximal Line এবং Lowest Wick-এ Distal Line বসবে। এভাবে দ্বিতীয় Demand Zone Mark করা হলো।
+
+**22:29 — Supply Zone Marking**
+
+Supply Zone খুঁজতে Current Market Price-এর উপরের দিকে Look Left and Up করতে হবে। একটি Red Explosive Drop পাওয়া যাচ্ছে। এখানে Leg-in, Base ও Leg-out—তিনটি Component আছে এবং একটি Base Candle রয়েছে।
+
+Supply Zone-এর Proximal Line হবে Lowest Body-তে এবং Distal Line হবে Highest Wick-এ। এভাবেই Supply Zone Mark করা হলো।
+
+**23:11 — একাধিক Zone Fresh কি না**
+
+এখানে Supply Zone-টি Fresh বলে মনে হচ্ছে, কারণ Leg-out-এর পর Price কখনো Proximal Line Touch করেনি। দুটি Demand Zone-ও Fresh।
+
+এখন কোন Demand Zone সবচেয়ে ভালো বা কোনটি কাজ করবে—সেটি বেছে নেওয়া এই মুহূর্তের কাজ নয়। আপাতত সব Zone সঠিকভাবে Mark করাই লক্ষ্য।
+
+## পৃষ্ঠা ৯
+
+**23:52 — কোন Timeframe বেশি শক্তিশালী, তা পরে শেখানো হবে**
+
+একাধিক Demand Zone থাকলে কোনটি কাজ করবে বা কোনটি ভেঙে যাবে, তা এখনই বিচার করতে হবে না। পরবর্তী ক্লাসে Candlestick Breakdown এবং Smaller Timeframe, Higher Timeframe ও আরও বড় Timeframe-এর পারস্পরিক গুরুত্ব আলোচনা করা হবে।
+
+প্রতিটি Demand Zone-এ Price এলেই সেটি কাজ করবে—এমন নয়। D-Mart-এর একটি 60-minute Demand Zone সেদিন সকালে ভেঙে যেতে দেখা গেছে। Morning Market-এ Volatility বেশি থাকতে পারে। কোনো Zone থেকে Sharp Move আসবে কি না, তা নির্ভর করবে আরও অনেক বিষয়ের ওপর—বিশেষ করে বড় Timeframe-এর Support আছে কি না।
+
+**24:34 — Supply Zone-এর Leg-out Achievement যাচাই**
+
+এবার আজকের Price-কে Current Market Price ধরে Supply Zone খোঁজা হচ্ছে। Zone Mark করার সময় প্রথমেই Leg-out-এর Strength বিচার না করে Pattern আছে কি না, সেটি শনাক্ত করতে হবে।
+
+একটি DBD Pattern পাওয়া যাচ্ছে, যেখানে Single Base Candle রয়েছে। Supply Zone-এর Proximal Line Lowest Body-তে এবং Distal Line Highest Wick-এ বসবে।
+
+**25:15 — Wick না থাকলে কীভাবে Distal Line বসবে**
+
+কোনো Supply Zone-এর Candle-এ যদি Wick একেবারেই না থাকে, তাহলে সেই Candle-এর Opening Price-ই তার সর্বোচ্চ Point হিসেবে বিবেচনা করতে হবে। সেই অনুযায়ী Distal Line বসানো হবে।
+
+আগে বলা হয়েছিল, একটি Demand Zone-এর Leg-out Candle অন্য Demand Zone-এর Leg-in হতে পারে। একইভাবে একটি Supply Zone-এর Leg-in Candle অন্য Supply Zone-এর Leg-out হতে পারে।
+
+## পৃষ্ঠা ১০
+
+**26:40 — RBD Pattern এবং আরেকটি Supply Zone**
+
+এই Formation-টি RBD—Rally, Base, Drop Pattern হিসেবে বিবেচনা করা যায়। বর্তমান Marking সঠিক; পরবর্তী Price Action এলে কিছু পরিবর্তন হতে পারে, কিন্তু এই মুহূর্তে Marking ঠিক আছে।
+
+এর পাশেই আরেকটি Supply Zone পাওয়া যাচ্ছে। সেখানে তিনটি Base Candle রয়েছে। Proximal Line এবং Distal Line কোথায় বসবে, তা নির্ধারণ করতে হবে।
+
+**27:29 — Supply Zone-এ Demand Zone-এর Formula প্রয়োগ করা যাবে না**
+
+আগের Marking-এ ভুল করে Demand Zone-এর Formula প্রয়োগ করা হয়েছিল। Demand Zone-এ Proximal Line Highest Body-তে বসে; কিন্তু Supply Zone-এ Proximal Line হবে Lowest Body-তে।
+
+Supply Zone-এর Distal Line হবে Highest Wick-এ। তাই Supply Zone-এর ক্ষেত্রে:
+- Proximal Line: সব Base Candle-এর Lowest Body।
+- Distal Line: সব Base Candle-এর Highest Wick।
+
+এখন Marking সংশোধন করা হয়েছে। সংক্ষেপে Supply Zone-কে SZ এবং Demand Zone-কে DZ লেখা যেতে পারে।
+
+**28:13 — চারটি Supply Zone-ই Fresh**
+
+এখন চারটি Supply Zone-এর কোনটি Tested কি না, তা পরীক্ষা করা হচ্ছে। কোনো Zone-ই Tested নয়; সবগুলো Fresh। কারণ প্রতিটি Zone-এর Leg-out-এর পর Price সংশ্লিষ্ট Proximal Line Touch করেনি।
+
+একটি Zone-এর Leg-in Candle অন্য Zone-এর Leg-out Candle হতে পারে—এটি স্বাভাবিক এবং এতে কোনো সমস্যা নেই। প্রতিটি Zone আলাদাভাবে Mark করতে হবে।
+
+এখন কোন Zone-এ Buy বা Sell করা হবে, তা নির্ধারণের প্রয়োজন নেই। যত নিখুঁত Marking হবে, ভিত্তি তত শক্তিশালী হবে এবং ভবিষ্যতে Accuracy বাড়ানোর সুযোগ থাকবে।
+
+**29:37 — একাধিক উদাহরণ দিয়ে Marking অনুশীলনের কারণ**
+
+একটি খুব সহজ Chart দেখালেই Demand ও Supply Zone সহজে বোঝানো যেত। কিন্তু বিভিন্ন Formation ও একাধিক Zone Mark করার অনুশীলন করানো হচ্ছে, যাতে সব ধরনের পরিস্থিতিতে Marking সঠিক হয়।
+
+## পৃষ্ঠা ১১
+
+**30:17 — 60-minute Chart-এ 30 দিনের Data দেখা**
+
+একাধিক Zone Mark করার উদ্দেশ্য হলো বিভিন্ন Formation অনুশীলন করা এবং Marking নিখুঁত করা। 60-minute Chart-এ 30 দিনের Data দেখতে Chart-এর নির্দিষ্ট Option-এ গিয়ে 30 Days নির্বাচন করতে হবে। 30 দিনের বেশি Data দেখার উপায়ও পরে ব্যাখ্যা করা হবে।
+
+**31:01 — Entry ও Stoploss শেখার প্রস্তুতি**
+
+এখন আগের Chart-এর উদাহরণগুলো আবার আলোচনা করা হবে এবং কিছু Marking পরিবর্তনও দেখানো হবে। তার আগে Entry ও Stoploss কোথায় বসাতে হবে, সেটি দ্রুত দেখে নেওয়া হবে।
+
+**31:19 — Entry, Stoploss and Target**
+
+এখন Demand Zone-এর Entry ও Stoploss-এর নিয়ম আলোচনা করা হচ্ছে। D-Mart-এর উদাহরণ আবার ব্যবহার করা হবে। প্রশ্নের উত্তর আপাতত ধরে রাখতে বলা হচ্ছে; Entry ও Stoploss শেখানোর পর আগের উদাহরণগুলোতে আবার ফিরে আসা হবে।
+
+**32:02 — Demand Zone-এ Entry ও Stoploss-এর মূল নিয়ম**
+
+Demand Zone-এর ক্ষেত্রে:
+- Entry রাখতে হবে Proximal Line-এর সামান্য উপরে।
+- Stoploss (SL) রাখতে হবে Distal Line-এর সামান্য নিচে।
+
+কীভাবে সামান্য Gap রাখতে হবে, তা Chart-এ উদাহরণ দিয়ে দেখানো হবে।
+
+**32:44 — D-Mart Chart-এ Entry বসানো**
+
+D-Mart-এর Daily Timeframe-এ Demand Zone-এর Proximal ও Distal Line চিহ্নিত করা আছে। Proximal Line-এর সামান্য উপরে Entry Line বসানো হয়েছে। Line-এর রং ও Thickness আগের সেটিং অনুযায়ী রাখা হয়েছে।
+
+**33:26 — Stoploss-এ Entry-এর চেয়ে বেশি Room**
+
+Stoploss Distal Line-এর সামান্য নিচে বসানো হয়েছে। Entry-তে খুব বেশি Gap রাখা হয়নি, কিন্তু Stoploss-এ তুলনামূলক বেশি Room দেওয়া হয়েছে।
+
+Entry ঠিক কত টাকা উপরে রাখতে হবে—এমন কোনো নির্দিষ্ট Formula নেই। উদাহরণে Proximal Line-এর Price ছিল প্রায় ৩,৫২৯.৫০ এবং Entry রাখা হয়েছে প্রায় ৩,৫৩২-এর কাছে; অর্থাৎ প্রায় ২ টাকা উপরে।
+
+## পৃষ্ঠা ১২
+
+**34:08 — Entry Gap-এর নির্দিষ্ট Percentage নেই**
+
+কোনো Share-এর দাম ১০০ টাকা বা ৫০০ টাকা—এ কারণে Entry Gap হিসাব করার জন্য আলাদা কোনো Division বা Percentage Formula ব্যবহার করতে হবে না। Proximal Line-এর সামান্য উপরে Entry রাখতে হবে। বিভিন্ন দামের Stock-এ উদাহরণ দেখিয়ে বিষয়টি পরিষ্কার করা হবে।
+
+Stoploss-এ Entry-এর তুলনায় বেশি Room রাখা হয়েছে।
+
+**34:51 — Market Volatility অনুযায়ী Stoploss-এর Room**
+
+আগে Market-এ Liquidity কম ছিল; এখন Liquidity অনেক বেশি। হঠাৎ Price Spike বা বড় Wick তৈরি হতে পারে। তাই পরিস্থিতি অনুযায়ী কখনো Stoploss একটু Tight, কখনো একটু Wide রাখা লাগতে পারে। এসব সিদ্ধান্ত Price Action-এর ওপর নির্ভর করবে।
+
+**35:34 — Entry Proximal Line-এর উপরে রাখার কারণ**
+
+Proximal Line ও Distal Line-এর মাঝখানে Pending Order বেশি থাকে বলে ধারণা করা হয়। Price Proximal Line Touch করলে Pending Order Execute হতে শুরু করতে পারে এবং Price আবার উপরে উঠতে পারে।
+
+Proximal Line-এর আশপাশে অনেক Pending Order থাকতে পারে। Demand-Supply Theory অনুসরণকারী Professional Trader বা কোনো Institution Proximal Line-এর সামান্য উপরে নতুন Order রাখতে পারে।
+
+**36:16 — Entry Miss হওয়ার ঝুঁকি কমানো**
+
+Professional Player বা ছোট Institution-ও Proximal Line-এর ঠিক উপরে Order রাখতে পারে। Price Proximal Line Touch করার পর Selling Pressure বেশি না থাকলে দ্রুত উপরে উঠে যেতে পারে। তখন সব Pending Order Execute নাও হতে পারে; আমাদের Order আংশিকভাবে Execute হয়ে যেতে পারে।
+
+**36:56 — Partial Execution এড়াতে সামান্য উপরে Entry**
+
+Price একেবারে Proximal Line Touch করলেও সব Order Execute হবে—এমন নিশ্চয়তা নেই। অল্প কিছু Order Execute হওয়ার পর Price উপরে চলে যেতে পারে। আমাদের Order আংশিকভাবে Execute হয়ে গেলে কাঙ্ক্ষিত Position পাওয়া যাবে না।
+
+তাই Entry Proximal Line-এর সামান্য উপরে রাখা হয়, যাতে Entry Miss বা Partial Execution-এর সম্ভাবনা কমে।
+
+## পৃষ্ঠা ১৩
+
+**37:38 — Entry ক্রমাগত উপরে সরিয়ে নেওয়া যাবে না**
+
+কেউ প্রশ্ন করতে পারেন, অন্যরাও যদি একইভাবে Entry উপরে রাখে, তাহলে কি আমাদের Entry আরও উপরে সরাতে হবে? এভাবে একের পর এক Entry উপরে সরানোর কোনো শেষ নেই।
+
+নিয়ম হলো Proximal Line-এর সামান্য উপরে Entry রাখা, যাতে Miss হওয়ার সম্ভাবনা কম থাকে।
+
+**38:19 — বেশি দামে Buy করার পেছনে ছোটা নয়**
+
+তারপরও Entry Miss হলে সমস্যা নেই। কেউ যদি বেশি দামে Buy করতে চান, তাঁকে করতে দেওয়া যায়। আমাদের নিয়ম হলো নির্ধারিত Level-এ Entry নেওয়া; অন্যদের সঙ্গে প্রতিযোগিতা করে অপ্রয়োজনীয়ভাবে বেশি দামে Buy করা নয়।
+
+এবার প্রশ্ন—Entry-তে সামান্য Gap রাখলেও Stoploss-এ বেশি Gap কেন রাখা হয়?
+
+**39:05 — Bus ও Divider-এর উদাহরণে Stoploss-এর Room**
+
+রাস্তার Divider-এর মাঝখানে U-turn নেওয়ার জায়গার উদাহরণ দেওয়া হচ্ছে। একটি Bus ধীরে চললে অল্প জায়গায় U-turn নিতে পারে। কিন্তু Bus-এর গতি বেশি হলে U-turn নিতে আরও বেশি জায়গা প্রয়োজন হয়।
+
+**39:47 — গতি বাড়লে U-turn-এর জায়গাও বাড়ে**
+
+Bus যত দ্রুত চলবে, U-turn নেওয়া তত জটিল হবে এবং বেশি Distance লাগবে। তাই Divider-এর মাঝখানে দাঁড়িয়ে শুধু Bus-এর দৈর্ঘ্য-প্রস্থ অনুযায়ী জায়গা হিসাব করা নিরাপদ নয়।
+
+**40:28 — নিরাপদ দূরত্ব রাখার যুক্তি**
+
+বাস্তবে আমরা দুই Divider-এর মাঝখানে দাঁড়িয়ে ভাবি না যে জায়গাটি দিয়ে দুটি Bus একসঙ্গে যেতে পারবে। Bus-এর গতি বেশি হলে সেটি আরও বেশি জায়গা নিয়ে ঘুরতে পারে। তাই নিরাপদ দূরত্বে অবস্থান করি।
+
+## পৃষ্ঠা ১৪
+
+**41:09 — Bus-এর গতি ও Market-এর Buying-Selling Pressure**
+
+এই উদাহরণে Bus-এর ভূমিকা Market-এর Buying Pressure ও Selling Pressure-এর সঙ্গে তুলনা করা হচ্ছে। Price যখন নিচে নামে, তখন Selling Pressure দেখা যায়। Price-এর Candle স্বাভাবিক থাকলে Pressure-ও স্বাভাবিক হতে পারে।
+
+**41:50 — বড় Red Candle মানে বেশি Selling Pressure-এর সম্ভাবনা**
+
+Price দ্রুত নামলে বড় Red Candle তৈরি হতে পারে। Bus-এর গতি যেমন বেশি হলে U-turn-এর জন্য বেশি জায়গা প্রয়োজন, তেমনি Selling Pressure বেশি হলে Price-এর ঘুরে দাঁড়ানোর জন্যও বেশি Room লাগতে পারে। সেই কারণে Stoploss একটু দূরে রাখা হয়।
+
+অবশ্য Bus চালক একেবারে নিয়ন্ত্রণ হারিয়ে ফেললে দুর্ঘটনা ঘটতে পারে; তবে সেটি কম সম্ভাব্য পরিস্থিতি। আমাদের কাজ হলো নিয়ম মেনে নিজেদের নিরাপদ রাখা।
+
+**42:32 — Stoploss-এ Room দেওয়ার উদ্দেশ্য**
+
+Selling Pressure-এর কারণে Price ঘুরে দাঁড়ানোর সময় যেন অপ্রয়োজনীয়ভাবে আমাদের Stoploss Hit না হয়, সে জন্য Stoploss-এ কিছুটা Room দিতে হবে। শুধু Stoploss Hit হওয়ার পর Price আবার উপরে উঠে গেলে সেটি এড়ানোর জন্যই এই সতর্কতা।
+
+এরপর Supply Zone-এর Entry ও Stoploss-এর নিয়ম দেখা হবে।
+
+**43:13 — আপাতত Target সহজ রাখা**
+
+শিক্ষার্থীরা Target কত হবে জানতে চাইছেন। বক্তা বলেন, Target-এর পূর্ণাঙ্গ নিয়ম পরে শেখানো হবে। এখন Entry ও Stoploss শেখার পর্যায়ে Target সহজভাবে ধরতে বলা হচ্ছে।
+
+আপাতত Stoploss-এর পরিমাণের দ্বিগুণ Target রাখা হবে। উদাহরণে Stoploss-এর Distance ২২১ টাকা হলে Target হবে প্রায় ৪৪২ টাকা।
+
+## পৃষ্ঠা ১৫
+
+**43:59 — 2R Target নির্ধারণ**
+
+Chart-এ Target Line সরিয়ে Distance দেখা হচ্ছে। Stoploss Distance-এর দ্বিগুণ করলে Target প্রায় ৪৪২–৪৪৩ টাকার কাছাকাছি হয়। তাই আপাতত Entry ও Stoploss-এর পার্থক্যের দ্বিগুণ Target নির্ধারণ করা হবে।
+
+**44:40 — Risk-Reward Ratio 1:2**
+
+এখানে ধারণাটি হলো, এক টাকা Risk নিলে সম্ভাব্য Reward দুই টাকা। অর্থাৎ Risk-Reward Ratio 1:2। তবে প্রতিটি Trade-এ এই Target পাওয়া যাবে কি না, সেটি পরবর্তী ক্লাসে আলোচনা করা হবে।
+
+যে Trade Setup-এ নির্ধারিত নিয়ম অনুযায়ী দ্বিগুণ Target পাওয়া সম্ভব হবে না, সেটি বাদ দেওয়ার নিয়মও পরে শেখানো হবে। আপাতত শুধু দ্বিগুণ Target-এর ধারণাটি মনে রাখতে হবে।
+
+**45:20 — কেন দ্বিগুণ Target, তা পরে Risk Management-এ**
+
+দ্বিগুণ Target রাখলে কত শতাংশ Trade সঠিক হলে লাভ হতে পারে, সেটি Risk Management-এর ক্লাসে ব্যাখ্যা করা হবে। Entry ও Stoploss-এর Distance যত টাকা, Target হবে তার দ্বিগুণ। এরপর Target Line সরিয়ে ফেলা হচ্ছে, কারণ এখন মূল আলোচনা Entry ও Stoploss নিয়ে।
+
+**46:01 — Supply Zone-এর জন্য নতুন করে Entry ও Stoploss বসানো**
+
+একই Chart ও Timeframe-এ একাধিক Entry ও Stoploss Line রেখে বিভ্রান্তি তৈরি করা যাবে না। তাই Demand Zone-এর Line সরিয়ে Supply Zone-এর Entry ও Stoploss দেখানো হবে।
+
+**46:42 — Supply Zone-এ Entry ও Stoploss-এর নিয়ম**
+
+Supply Zone-এর ক্ষেত্রে:
+- Entry রাখতে হবে Proximal Line-এর সামান্য নিচে।
+- Stoploss রাখতে হবে Distal Line-এর সামান্য উপরে।
+
+“Just” বলতে Line-এর সঙ্গে একেবারে লেগে থাকা নয়; সামান্য Room রাখতে হবে।
+
+## পৃষ্ঠা ১৬
+
+**47:26 — Supply Zone-এ Entry ও Stoploss বসানো**
+
+Supply Zone-এর Proximal Line ও Distal Line নির্ধারণ করে Proximal Line-এর সামান্য নিচে Entry এবং Distal Line-এর সামান্য উপরে Stoploss বসানো হচ্ছে।
+
+**48:07 — Supply Zone-এ Entry PL-এর উপরে নয় কেন**
+
+Proximal Line-এ Pending Order রয়েছে। Entry যদি Proximal Line-এর উপরে রাখা হয়, তাহলে Price Proximal Line Touch করেই নিচে নেমে যেতে পারে এবং আমাদের Entry Miss হতে পারে।
+
+তাই Entry Proximal Line-এর সামান্য নিচে রাখা হয়, যাতে Entry Miss হওয়ার সম্ভাবনা কমে।
+
+**48:48 — Supply Zone-এ Stoploss DL-এর উপরে কেন**
+
+Supply Zone-এর Stoploss Distal Line-এর উপরে রাখতে হবে। Distal Line-এর নিচে Stoploss রাখলে Pending Order-এর পুরো Range বিবেচনা করা হয় না। Pending Order-এর Range Distal Line পর্যন্ত থাকতে পারে। তার আগেই Stoploss নিলে Price সামান্য Buying Pressure-এ ঘুরে দাঁড়ালেও Stoploss Hit হতে পারে।
+
+তাই Distal Line-এর উপরে কিছুটা Room রেখে Stoploss বসাতে হবে। আপাতত Body-to-Wick Marking অনুসরণ করা হচ্ছে; Wick-to-Wick বা অন্য ধরনের Marking পরে শেখানো হবে।
+
+## পৃষ্ঠা ১৭
+
+**50:09 — Supply Zone-এ Target দ্বিগুণ রাখা**
+
+Entry ও Stoploss নির্ধারণের পর আপাতত Target হবে তাদের মধ্যকার Distance-এর দ্বিগুণ। উদাহরণে Stoploss Distance প্রায় ৯০ টাকা হলে Target প্রায় ১৮০ টাকা রাখা হচ্ছে। অর্থাৎ 2R Target।
+
+**50:51 — Entry Gap-এর নির্দিষ্ট Percentage নেই**
+
+Entry, Stoploss এবং Target Line Chart-এ বসালে Tool নিজে থেকেই সংশ্লিষ্ট মূল্য দেখায়। Entry বা Stoploss-এর জন্য নির্দিষ্ট Percentage বা নির্দিষ্ট সংখ্যার বাধ্যতামূলক নিয়ম নেই; সামান্য Gap ও প্রয়োজনীয় Room রাখতে হবে।
+
+**51:32 — Supply Zone-এ Entry ও Stoploss যাচাই**
+
+উদাহরণে Entry Proximal Line-এর নিচে এবং Stoploss Distal Line-এর উপরে রাখা হয়েছে। এই Marking সঠিক। Target কত দিনে পাওয়া যাবে, সেটি এখন আলোচনার বিষয় নয়।
+
+Supply Zone-এ Entry নেওয়া হয় Sell করার জন্য। Demand Zone-এ Entry নেওয়া হয় Buy করার জন্য।
+
+**52:14 — Demand Zone-এ Buy এবং Supply Zone-এ Sell**
+
+Demand Zone Current Market Price-এর নিচে থাকে। Price সেখানে এলে Proximal Line-এর কাছে Entry নিয়ে সম্ভাব্য Rally থেকে লাভের চেষ্টা করা হয়। Demand Zone-এ Action হলো Buy।
+
+যদি ধারণা ভুল হয়, তাহলে Stoploss থাকতে হবে। Price Distal Line পর্যন্ত Pending Order-এর Range অতিক্রম করে গেলে এবং Selling Pressure বেশি থাকলে Stoploss Hit হতে পারে। তখন নিয়ম অনুযায়ী Long Position থেকে Exit করতে হবে।
+
+## পৃষ্ঠা ১৮
+
+**52:54 — Stoploss Hit হলে Position থেকে Exit**
+
+Demand Zone-এ Price Distal Line-এর নিচে চলে গেলে Zone-এর Pending Order-এর Range অতিক্রম হয়েছে বলে ধরা হবে। Selling Pressure বেশি হলে Stoploss Hit হতে পারে। নিয়ম অনুযায়ী তখন Long Position থেকে Exit করতে হবে। Price উপরে উঠতে শুরু করলে Target-এর অপেক্ষা করা হবে।
+
+**53:35 — কোন Zone-এ Target পাওয়ার সম্ভাবনা বেশি**
+
+শক্তিশালী Zone-এ Target পাওয়ার সম্ভাবনা তুলনামূলক বেশি। Zone Strength-এর একটি গুরুত্বপূর্ণ বৈশিষ্ট্য হলো শক্তিশালী ও Explosive Leg-out এবং একাধিক Leg-out Candle থাকা।
+
+**54:15 — Strong Zone-এর বৈশিষ্ট্য**
+
+Demand বা Supply—যে Zone-ই হোক, Leg-out যত বেশি Explosive এবং Multiple হবে, Zone-এর সম্ভাব্য Strength তত বেশি হতে পারে। আরও কিছু শর্ত পরবর্তী ক্লাসে শেখানো হবে।
+
+Stoploss সামান্য Hit হওয়ার পর Price আবার উপরে চলে যেতে পারে—এই সম্ভাবনার কারণেই Stoploss-এ Room রাখা হয়।
+
+Supply Zone-এ Entry হবে Proximal Line-এর সামান্য নিচে এবং Stoploss Distal Line-এর উপরে।
+
+**54:57 — Supply Zone-এ Sell করার যুক্তি**
+
+Supply Zone-এ Buy করা হবে না; সেখানে Sell করা হবে। Current Market Price-এর তুলনায় অনেক উপরে গিয়ে Buy করার যুক্তি নেই। Buy করতে হলে বর্তমান দামের নিচে Demand Zone-এর কাছে অপেক্ষা করা যায়। আর Price উপরে গিয়ে Supply Zone-এ পৌঁছালে Sell করার পরিকল্পনা করা যায়।
+
+**55:38 — কম দামে Buy, বেশি দামে Sell**
+
+মনে রাখতে হবে—কম দামে Buy এবং বেশি দামে Sell। Demand Zone-এ Price এলে Buy করা যায়; Supply Zone-এ Price এলে Sell করা যায়।
+
+তবে Demand Zone থেকে Buy করলেই Chart-এর পরবর্তী Supply Zone-কে বাধ্যতামূলক Target ধরে নিতে হবে—এমন নয়। Price যদি Demand Zone থেকে উঠে কোনো Supply Zone-এ পৌঁছে, তখন সেই Supply Zone-এ Sell করার সুযোগ দেখা যেতে পারে।
+
+## পৃষ্ঠা ১৯
+
+**56:19 — Demand ও Supply Zone দুটো থাকলে কোনটিকে অগ্রাধিকার দেবেন**
+
+একটি Chart-এ Demand ও Supply Zone দুটোই থাকলে শুধু Price কোন Zone Touch করেছে, সেই ভিত্তিতে Blind Buy বা Sell করা যাবে না।
+
+পরবর্তী সময়ে দেখা হবে কোন Zone কাজ করার সম্ভাবনা বেশি। এর জন্য বিবেচনা করতে হবে:
+- Demand Zone-কে কোন কোন Timeframe Support করছে।
+- Supply Zone-কে কোন কোন Timeframe Support করছে।
+- Market Trend Uptrend নাকি Downtrend।
+
+এগুলোসহ আরও অনেক Parameter শেখা বাকি। এখনকার আলোচনায় মনোযোগ দিতে হবে; Advanced প্রশ্নের উত্তর পরে দেওয়া হবে, যাতে বর্তমান পাঠ অসম্পূর্ণ না থাকে।
+
+**57:01 — বর্তমান পাঠে Marking ও Entry-Stoploss-এ মনোযোগ**
+
+এখন পর্যন্ত শেখানো বিষয়গুলো ভালোভাবে আয়ত্ত করতে হবে। পরবর্তী ক্লাসে আরও উন্নত বিষয় আলোচনা হবে। যাঁরা আগের Homework করেননি, তাঁদের দ্রুত অনুশীলন শেষ করতে বলা হচ্ছে; আগের অনুশীলন না থাকলে নতুন বিষয় কঠিন লাগতে পারে।
+
+**57:52 — Exceptional Marking শুরু**
+
+এখন Exceptional Marking শেখানো হচ্ছে। Chart-এ বারবার Drop, Base এবং Rally দিয়ে একটি Zone তৈরি হয়। এই Formation হলো DBR—Drop, Base, Rally।
+
+একই Chart-এর তিনটি Copy তৈরি করা হয়েছে, যাতে Normal Marking এবং Exceptional Marking-এর পার্থক্য বোঝানো যায়।
+
+**58:34 — Normal Marking-এর পুনরালোচনা**
+
+একটি Base Candle থাকলে:
+- Proximal Line বসবে Base Candle-এর Highest Body-তে।
+- Distal Line বসবে Base Candle-এর Lowest Wick-এ।
+
+এগুলোই আগের ক্লাসে শেখানো Normal Marking-এর নিয়ম। এই নিয়ম অনুসারে Homework-ও পরীক্ষা করা হয়েছিল।
+
+
 ## পৃষ্ঠা ২১
 
 **59:16 — Exceptional Marking-এর ধারণা**
