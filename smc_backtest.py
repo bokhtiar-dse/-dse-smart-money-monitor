@@ -27,7 +27,7 @@ def _prepare(data):
 def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
                      sweep_window=10, displacement_multiple=1.25,
                      target_r=2.0, max_holding=30, fee_pct_per_side=0.40,
-                     require_ob_retest=False, retest_max_bars=20):
+                     require_ob_retest=False, retest_max_bars=20, entry_allowed=None):
     """Backtest bullish sweep + bullish BOS + displacement + bullish OB retest.
 
     A pivot is usable only after pivot_right future bars have completed.
@@ -82,7 +82,8 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
         start = max(0, i-int(ob_lookback))
         bearish = [j for j in range(start, i) if x.Close.iloc[j] < x.Open.iloc[j]]
         ob_i = bearish[-1] if bearish else None
-        if bos and recent_sweep and displacement and ob_i is not None and i < n-1:
+        filter_ok = True if entry_allowed is None else (i < len(entry_allowed) and bool(entry_allowed[i]))
+        if bos and recent_sweep and displacement and ob_i is not None and i < n-1 and filter_ok:
             signals.append({"signal_i":i,"ob_i":ob_i,"choch":bool(choch),
                             "sweep_i":last_bull_sweep})
             # consume sweep to prevent repeated signals from one liquidity event
@@ -213,3 +214,42 @@ def resample_smc_timeframe(data, timeframe):
     grouped = grouped.reset_index()
     grouped["Date"] = pd.to_datetime(grouped["Date"], utc=True)
     return grouped[COLS].reset_index(drop=True)
+
+
+def causal_smc_trend_series(data, pivot_left=3, pivot_right=3):
+    """Return a causal bullish/bearish/neutral structure state for each completed candle."""
+    x = _prepare(data)
+    if x.empty:
+        return pd.DataFrame(columns=["Date", "Trend"])
+    l, r = max(1, int(pivot_left)), max(1, int(pivot_right))
+    last_hi = last_lo = np.nan
+    trend = 0
+    states = []
+    for i in range(len(x)):
+        p = i - r
+        if p >= l:
+            hi_window = x.High.iloc[p-l:p+r+1]
+            lo_window = x.Low.iloc[p-l:p+r+1]
+            if x.High.iloc[p] == hi_window.max() and (hi_window == x.High.iloc[p]).sum() == 1:
+                last_hi = float(x.High.iloc[p])
+            if x.Low.iloc[p] == lo_window.min() and (lo_window == x.Low.iloc[p]).sum() == 1:
+                last_lo = float(x.Low.iloc[p])
+        close = float(x.Close.iloc[i])
+        if np.isfinite(last_hi) and close > last_hi:
+            trend = 1
+        elif np.isfinite(last_lo) and close < last_lo:
+            trend = -1
+        states.append(trend)
+    return pd.DataFrame({"Date": x.Date, "Trend": states})
+
+
+def align_causal_trend(lower_data, higher_data):
+    """Map the latest completed higher-timeframe structure state onto lower candles."""
+    lower = _prepare(lower_data)
+    higher_state = causal_smc_trend_series(higher_data)
+    if lower.empty or higher_state.empty:
+        return np.zeros(len(lower), dtype=bool)
+    left = lower[["Date"]].copy().sort_values("Date")
+    right = higher_state.sort_values("Date")
+    merged = pd.merge_asof(left, right, on="Date", direction="backward")
+    return merged["Trend"].fillna(0).to_numpy(dtype=int) == 1
