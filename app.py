@@ -5952,6 +5952,29 @@ if _db_ready:
                 _cal_visible = not _cal_visible
                 st.session_state["show_score_calibration"] = _cal_visible
             if _cal_visible:
+                _cal_copy_frames = []
+                for _cal_copy_label, _cal_copy_df in (
+                    ("SMC Quality Score", _saved_q),
+                    ("Technical Points", _saved_t),
+                    ("Score vs actual outcome", _saved_corr),
+                    ("Per-share details", _saved_symbol),
+                ):
+                    if _cal_copy_df is not None and not _cal_copy_df.empty:
+                        _cal_copy_part = _cal_copy_df.copy()
+                        _cal_copy_part.insert(0, "Calibration Section", _cal_copy_label)
+                        _cal_copy_frames.append(_cal_copy_part)
+                if _cal_copy_frames:
+                    _cal_copy_df = pd.concat(_cal_copy_frames, ignore_index=True, sort=False)
+                    _cal_copy_tsv = _cal_copy_df.to_csv(index=False, sep="\\t")
+                    st.components.v1.html(
+                        "<button id='copy-score-calibration-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy Calibration Table</button>"
+                        "<script>const d=" + json.dumps(_cal_copy_tsv) + ";const b=document.getElementById('copy-score-calibration-saved');"
+                        "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+                        "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+                        "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+                        "setTimeout(()=>b.innerText='📋 Copy Calibration Table',1800);});</script>",
+                        height=48
+                    )
                 st.markdown("**Score Calibration Analysis — saved results**")
                 if _saved_q is not None and not _saved_q.empty:
                     st.markdown("SMC Quality Score")
