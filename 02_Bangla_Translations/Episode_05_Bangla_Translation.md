@@ -2,7 +2,7 @@
 
 **মূল Transcript:** Hindi Trading Psychology _ Your Mind vs News _ Trading in the Zone _ Episode_ 5.docx  
 **মোট পৃষ্ঠা:** ৫১  
-**এই ফাইলের অবস্থা:** Checkpoint — পৃষ্ঠা ১–৫০ / ৫১ সম্পন্ন। পরবর্তী অংশ পৃষ্ঠা ৫১ থেকে যোগ হবে।  
+**এই ফাইলের অবস্থা:** সম্পূর্ণ বাংলা অনুবাদ — পৃষ্ঠা ১–৫১ / ৫১।  
 **নিয়ম:** মূল Hindi Transcript অপরিবর্তিত থাকবে। এই ফাইলটি কেবল বাংলা অনুবাদের জন্য।
 
 ---
@@ -1485,14 +1485,40 @@ Monthly Timeframe-এ কোনো Zone ভেঙে গেছে বলে ম�
 
 ---
 
-## Checkpoint Status
+
+## পৃষ্ঠা ৫১
+
+**2:29:02 — Timeframe নির্বাচন ও বিভিন্ন Timeframe-এর Zone ব্যবহার**
+
+বক্তা বলছেন, এখন শিক্ষার্থীরা যে কোনো Timeframe-এ Practice করতে পারেন। আপাতত প্রতিদিনের অনুশীলনের মাধ্যমে নতুন বিষয়গুলো বুঝতে হবে। আজকের আলোচনায় যেমন বোঝা গেছে, Practice যে কোনো Timeframe-এ করা গেলেও Monthly Timeframe-এর Zone অনেক ক্ষেত্রে Weekly ও Daily Timeframe-এর তুলনায় বেশি শক্তিশালী হতে পারে।
+
+কৃষ্ণকান্তকে উদ্দেশ করে তিনি বলেন, সামনে আরও উদাহরণ এলে এসব বিষয় ধাপে ধাপে আলোচনা করা হবে। একজন শিক্ষার্থী প্রশ্ন করেন, Week-to-Week Movement হলে Body-to-Body Marking ব্যবহার করা যাবে কি না। বক্তা জানান, সেটিও ব্যবহার করা হবে। একইভাবে 5 মিনিট ও 15 মিনিটের Demand Zone এবং Supply Zone-ও ব্যবহার করা হবে, তবে সঠিক সময়ে এবং সংশ্লিষ্ট বিষয় শেখানোর পর।
+
+**2:29:43 — পরবর্তী Class-এ ধাপে ধাপে নতুন বিষয় শেখানো হবে**
+
+বক্তা বলেন, বিভিন্ন Timeframe ও Marking পদ্ধতি ব্যবহার করা হবে, কিন্তু সবকিছু শেখার জন্য উপযুক্ত সময় পর্যন্ত অপেক্ষা করতে হবে। এরপর তিনি দিনের Session শেষ করেন এবং আশা প্রকাশ করেন যে শিক্ষার্থীরা Episode-টি উপভোগ করেছেন ও Trading Psychology গভীরভাবে বুঝতে পেরেছেন।
+
+**2:30:25 — News-এর প্রভাব Chart-এ আগে থেকেই প্রতিফলিত হতে পারে**
+
+বক্তা Episode-এর মূল শিক্ষা পুনরায় তুলে ধরছেন। তাঁর বক্তব্য অনুযায়ী, অধিকাংশ News-এর প্রভাব Chart ও Share Price-এ আগেই প্রতিফলিত হয়ে থাকতে পারে; সাধারণ Retail Trader অনেক সময় সেই News শোনেন সবার শেষে। কিন্তু সিদ্ধান্ত নেওয়ার সময় তাঁরা News-এর দিকেই বেশি ঝুঁকে পড়েন, ফলে অপ্রয়োজনীয় Loss হতে পারে।
+
+তিনি আশা করছেন, এই Episode-এর পর শিক্ষার্থীরা বুঝতে পারবেন এতদিন কী কী ভুল করেছেন এবং ভবিষ্যতে সেগুলো এড়িয়ে চলবেন।
+
+**2:31:06 — পরবর্তী Episode-এর বিষয়**
+
+বক্তা জানান, পরবর্তী Episode-গুলোতে Trading Psychology আরও গভীরভাবে আলোচনা করা হবে। Human Behaviour, Emotion, Fear, Greed এবং FOMO কীভাবে Trader-এর Mind-কে প্রভাবিত করে এবং সেগুলোর সমাধান কী—এসব বিষয় শেখানো হবে।
+
+এরপর তিনি Episode শেষ করেন এবং পরবর্তী Episode-এ আবার দেখা হবে বলে জানান।
+
+---
+
+## Final Translation Status
 
 - Episode: 5 — Trading Psychology: Your Mind vs News
 - Raw Transcript: 51 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৫০ / ৫১
-- এই Checkpoint: পৃষ্ঠা ৪৬–৫০
-- Translation commit: `daae3561e78b684815304b07b00b5f2d5b446908` — original pages 46–50 checkpoint commit verified; subsequent checkpoint metadata retained.
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- বাংলা অনুবাদ: ৫১/৫১ পৃষ্ঠা সম্পন্ন
+- পৃষ্ঠা ৪৬–৫০ Translation commit: আগের Checkpoint-এ সংরক্ষিত ও Read-back verified
+- পৃষ্ঠা ৫১ Final Translation commit: pending verification
+- Technical Points Research: Pending
+- Trading Strategy Research: Pending
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৫১
