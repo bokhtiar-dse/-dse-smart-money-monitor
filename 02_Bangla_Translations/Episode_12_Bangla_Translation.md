@@ -1095,3 +1095,118 @@ Golden Crossover বা Death Crossover সংশ্লিষ্ট Zone-এর 
 Crossover-এর অবস্থান Zone-এর Proximal ও Distal সীমার মধ্যে বা আশপাশে হওয়া ভালো। পাশাপাশি এটি Leg-in ও Leg-out-এর কাছাকাছি হওয়া প্রয়োজন। এক-দুইটি Leg-in বা Leg-out Candle-এর সামান্য আগে-পরে হলে কিছুটা ছাড় দেওয়া যেতে পারে।
 
 যদি Golden Crossover Setup-এর নির্ধারিত Range-এর সামান্য উপরে তৈরি হয়, তাহলে Trade Setup ভালো হলে Aggressive Entry বিবেচনা করা যেতে পারে। তবে Entry Miss হওয়ার ঝুঁকিও থাকতে পারে। এই পৃষ্ঠার শেষ বাক্যে বক্তা বলছেন, Entry না নিলেও সমস্যা নেই; পরবর্তী ব্যাখ্যা পরের পৃষ্ঠায় চলবে।
+
+
+## পৃষ্ঠা ৪৬
+
+**2:02:17 — Crossover-এর অবস্থান অনুযায়ী Stop-loss-এ সামান্য সমন্বয়**
+
+কখনো Golden/Death Crossover ট্রেড সেটআপের তুলনায় সামান্য নিচে বা প্রতিকূল অবস্থানে তৈরি হতে পারে। এমন পরিস্থিতিতে Stop-loss একটু বেশি নিচে রেখে তুলনামূলক Conservative হওয়া যায়, কারণ Price সেখানে পৌঁছানোর সম্ভাবনা কিছুটা থাকতে পারে। সেটআপ নিজেই খুব শক্তিশালী হলে বিষয়টি নিয়ে অতিরিক্ত উদ্বিগ্ন হওয়ার প্রয়োজন নেই; তারপরও নিরাপত্তার জন্য Stop-loss সামান্য Wide রাখা বিবেচনা করা যায়, যাতে অপ্রয়োজনীয়ভাবে Trade থেকে বের হয়ে যেতে না হয়। মূল বক্তব্যটি Stop-loss-সংক্রান্ত একটি সতর্কতা; Crossover-কে Entry-এর প্রধান শর্ত করা নয়।
+
+**2:03:05 — Golden Crossover থাকলে অতিরিক্ত Trade Score**
+
+এখানে Rally-Base-Rally সেটআপের সঙ্গে Golden Crossover-ও রয়েছে। তাই এই সেটআপে অতিরিক্ত Trade Score যোগ করা যেতে পারে। তবে Price Gap-down হয়ে খুলতে পারে—এমন সম্ভাবনাও মাথায় রাখতে হবে। আবার মনে রাখতে হবে, Golden Crossover বা Death Crossover খুঁজে বেড়ানোই আমাদের উদ্দেশ্য নয়। আগের মতো স্বাভাবিক নিয়মে Trade Setup বিশ্লেষণ করব; Crossover থাকলে সেটিকে শুধু অতিরিক্ত একটি বিষয় হিসেবে কাজে লাগাব।
+
+**2:03:50 — আগের MIT Short উদাহরণেও Death Crossover**
+
+বক্তা আগের আলোচিত Trade Setup-টির কথা মনে করিয়ে দিচ্ছেন। সেটিতে অতিরিক্ত Trade Score যুক্ত হওয়ায় সেটআপটি আরও ভালো হয়েছে বলে বিবেচনা করা যায়। এরপর প্রথম দিকের MIT Short Trade-এর উদাহরণ দেখান, যেখানে সর্বশেষ MIT Short-এর মধ্যে Death Crossover দেখা যাচ্ছে।
+
+**2:04:32 — Crossover না থাকলেও মূল Trade Setup অপরিবর্তিত**
+
+Death Crossover না থাকলেও Trade Setup-এ কোনো সমস্যা হতো না। আগে এই ধারণা জানা না থাকলেও আমরা একই নিয়মে সেটআপ বিবেচনা করতাম; এখনো সেটাই করব। Crossover থাকলে কেবল সম্ভাবনার পক্ষে সামান্য বাড়তি সমর্থন পাওয়া যায়। কেউ যদি চার্ট পরিষ্কার রাখার জন্য এই বিষয়টি পুরোপুরি বাদ দিতে চান, তাতেও কোনো সমস্যা নেই।
+
+**2:05:13 — চার্ট পরিষ্কার রাখা বা Crossover দেখানো ব্যক্তিগত পছন্দ**
+
+কিছু ট্রেডার চার্টে অতিরিক্ত লাইন বা তথ্য রাখতে চান না। তারা Advanced Trend Analysis বোঝার পর Moving Average Crossover-সহ এই অতিরিক্ত বিষয়গুলো সরিয়ে রাখতে পারেন। আবার কেউ কেউ এগুলো চালু রাখেন। বক্তাও কখনো ব্যবহার করেন, কখনো করেন না—কোন Platform ব্যবহার করছেন তার ওপরও এটি নির্ভর করে।
+
+---
+
+## পৃষ্ঠা ৪৭
+
+পৃষ্ঠা ৪৬-এর আলোচনা অব্যাহত: Crossover চার্টে রাখবেন কি না, তা ব্যক্তিগত পছন্দ। বক্তা TradingView ব্যবহার করার সময় সাধারণত এগুলো রাখেন না; অন্য একটি Trading Platform-এ কখনো কখনো দেখেন।
+
+**2:05:53 — Execution Timeframe-কে অগ্রাধিকার**
+
+Golden Crossover Demand Zone-এর মধ্যে এবং Death Crossover Supply Zone-এর মধ্যে পাওয়া গেলে সেটি প্রাসঙ্গিক। তবে সব Timeframe-এ একসঙ্গে Crossover খুঁজতে হবে না। অগ্রাধিকার থাকবে Execution Timeframe-এ। Intermediate Timeframe-এ পাওয়া গেলেও সেটি বিবেচনা করা যেতে পারে; কিন্তু Location, Intermediate ও Execution—তিন জায়গাতেই একসঙ্গে পাওয়া বাধ্যতামূলক নয়।
+
+**2:06:34 — Conventional Indicator ভুলভাবে ব্যবহার ঠেকাতেই আলোচনা**
+
+বক্তা ব্যাখ্যা করছেন, Golden/Death Crossover নিয়ে আলোচনা করার উদ্দেশ্য হলো কেউ যেন প্রচলিত নিয়ম শুনে ভুলভাবে Trade না করেন। কোনো Conventional Pattern বা Indicator শেখানো হলে সেটি Demand-Supply পদ্ধতির সঙ্গে কীভাবে ব্যবহার করা যায়, সেটিই বোঝানো হয়। বাজারে হাজার হাজার Indicator আছে; সব শিখতে গেলে কোনো একটি পদ্ধতিতেই দক্ষ হওয়া সম্ভব হবে না। সবকিছু জানার চেয়ে সঠিক ও প্রয়োজনীয় জ্ঞান শেখা বেশি গুরুত্বপূর্ণ।
+
+**2:07:15 — সব Indicator শেখার চেষ্টা নয়, কার্যকর জ্ঞানে দক্ষতা**
+
+প্রতিটি Expert নিজের মতো করে অনেক Indicator তৈরি করেছেন। সবগুলো শিখে ফেলা বাস্তবসম্মত নয়, এবং তাতে কোনো একটি পদ্ধতিতে দক্ষতাও তৈরি হবে না। Stock Market-এর জ্ঞান অসীম; তাই সবকিছু জানার চেষ্টা না করে যে পদ্ধতি সঠিক ও কার্যকর, সেটিতে দক্ষ হওয়াই লক্ষ্য হওয়া উচিত। Crossover না পেলেও আমাদের মূল বিশ্লেষণে কোনো সমস্যা নেই।
+
+---
+
+## পৃষ্ঠা ৪৮
+
+**2:07:57 — দুর্বল সেটআপেও অতিরিক্ত Crossover Score সহায়ক হতে পারে**
+
+বক্তা আগের কয়েকটি Trade-এর তুলনা করছেন। একটি সেটআপ দেখতে খুব ভালো হলেও ভেঙে গিয়েছিল; অন্য একটি সেটআপের Execution ততটা ভালো ছিল না, কিন্তু সেটি কাজ করেছে। যে Trade-এ Execution Timeframe-এ Golden Crossover ছিল, সেখানে অতিরিক্ত Trade Score পাওয়া গেছে। এই ধরনের পরিস্থিতিতে Crossover সামান্য বাড়তি সহায়তা দিতে পারে। তবে আমরা শুধু Crossover-এর ওপর নির্ভর করছি না; আমাদের মূল পদ্ধতি আগের মতোই থাকবে।
+
+**2:08:38 — Golden/Death Crossover-এর নিয়মগুলো সংক্ষেপে**
+
+বক্তা এখন Golden Crossover-সংক্রান্ত গুরুত্বপূর্ণ বিষয়গুলো লিখে দিচ্ছেন—কোন বিষয় বিবেচনা করতে হবে এবং কোনটি করা যাবে না।
+
+**2:09:23 — Golden Crossover-এর সংজ্ঞা**
+
+Lower Moving Average যখন Higher Moving Average-কে ওপরের দিকে অতিক্রম করে বা Intersect করে, তখন তাকে Golden Crossover বলা হয়।
+
+**2:10:05 — Golden ও Death Crossover কোথায় বিবেচনা করবেন**
+
+Lower Moving Average ওপরের দিকে Higher Moving Average-কে Cross করলে Golden Crossover হয়; নিচের দিকে Cross করলে Death Crossover হয়। Golden Crossover Demand Zone-এর সঙ্গে এবং Death Crossover Supply Zone-এর সঙ্গে বিবেচনা করতে হবে। অগ্রাধিকার Execution Timeframe-এ। Execution-এ না থাকলেও Intermediate Timeframe-এ থাকলে সেটি বিবেচনা করা যেতে পারে। তিনটি Timeframe-এই Crossover থাকা বাধ্যতামূলক নয়।
+
+**2:11:03 — Execution ও Intermediate Timeframe-এ পরীক্ষা**
+
+Crossover মূলত Execution Timeframe-এ পরীক্ষা করতে হবে; চাইলে Intermediate Timeframe-এও দেখা যেতে পারে। এরপরও Trade Setup আগের নিয়মেই বিশ্লেষণ করতে হবে। Crossover-কে কেবল অতিরিক্ত Trade Score হিসেবে ব্যবহার করা হবে।
+
+**2:11:48 — Crossover কেবল Trending Market-এ কার্যকর**
+
+Golden Crossover ও Death Crossover মূলত Trending Market-এর জন্য; Sideways Market-এর জন্য নয়। Uptrend বা Downtrend—দুই ধরনের Trending Market-এ এগুলো দেখা যেতে পারে। Sideways Market-এ Moving Average-গুলো বারবার ওপর-নিচে একে অপরকে Cross করে, ফলে সংকেত ঘন ঘন বদলায়। তাই Sideways Market-এ এই পদ্ধতি ব্যবহার করা উচিত নয়।
+
+---
+
+## পৃষ্ঠা ৪৯
+
+**2:12:31 — Trending Market-এ ব্যবহার; Moving Average-এর অবস্থান**
+
+Golden/Death Crossover সবসময় Trending Market-এ ব্যবহার করা উচিত, Sideways Market-এ নয়। পরবর্তী বিষয় হলো Moving Average যদি Zone-এর ওপর দিয়ে চলতে থাকে, তাহলে Trade Setup অনুমতি দিলে Entry কিছুটা Aggressive রাখা যেতে পারে।
+
+**2:13:14 — Trade Setup অনুমতি না দিলে Aggressive Entry নয়**
+
+শুধু Moving Average Zone-এর সামান্য ওপর দিয়ে যাচ্ছে বলে Aggressive Entry নেওয়া যাবে না। Trade Setup নিজেই যদি স্বাভাবিক মানের হয় এবং তাতে যথেষ্ট Confidence না থাকে, তাহলে Entry Aggressive করার প্রয়োজন নেই। Moving Average Zone-এর নিচে থাকলে Stop-loss-কে Moving Average-এর নিচে রাখার প্রসঙ্গও বক্তা উল্লেখ করছেন; এই অংশের OCR বাক্যটি কিছুটা অস্পষ্ট, তাই নির্দিষ্ট Stop-loss নিয়ম হিসেবে অতিরিক্ত কিছু অনুমান করা হচ্ছে না।
+
+**2:13:56 — Moving Average শুধু অতিরিক্ত Trade Score**
+
+বক্তা আবারও জোর দিয়ে বলছেন, Moving Average Crossover কেবল অতিরিক্ত Trade Score। কেউ শুরুতে এটি ব্যবহার করতে পারেন; পরে Demand-Supply ও Top-down Approach-এ যথেষ্ট দক্ষ হলে এবং এটি অপ্রয়োজনীয় মনে হলে বাদও দিতে পারেন। বক্তা নিজেও Platform অনুযায়ী কখনো ব্যবহার করেন, কখনো করেন না।
+
+**2:14:36 — মূল Trade Setup-ই সবসময় অগ্রাধিকার পাবে**
+
+Moving Average অতিরিক্ত Score হিসেবে কোনো Level-কে কিছুটা শক্তিশালীভাবে বিবেচনা করতে সাহায্য করতে পারে। কিন্তু Crossover না থাকলেও ভালো Trade Setup বাতিল হবে না। Crossover থাকলে ভালো, না থাকলেও সমস্যা নেই। আমাদের মূল Approach একটুও বদলাবে না—Trade Setup-ই প্রথম অগ্রাধিকার।
+
+**2:15:17 — HDFC উদাহরণ: Crossover-এর কারণে Entry Miss হতে পারে**
+
+বক্তা আগে আলোচিত HDFC উদাহরণটি আবার দেখাচ্ছেন। সেখানে Golden Crossover Zone-এর সামান্য ওপর দিয়ে তৈরি হয়েছিল, ফলে Entry কিছুটা Aggressive হয়ে যায় এবং প্রথম Entry মিসও হতে পারে। Location শক্তিশালী হওয়ায় Price পরে আবার Execution-এর দিকে ফিরে এলে Entry-এর সুযোগ তৈরি হতে পারত। অর্থাৎ Crossover উপেক্ষা করলেও Trade নেওয়ার সুযোগ ছিল; Crossover বিবেচনা করলে কেউ আগের Aggressive Entry-ও নিতে পারতেন।
+
+**2:15:58 — একই সেটআপে পরবর্তী Entry-এর সুযোগ**
+
+আগের Entry মিস হলেও পরে Price আবার ফিরে এলে নতুন Entry-এর সুযোগ তৈরি হতে পারে। কেউ Crossover-কে গুরুত্ব না দিলে স্বাভাবিক Trade Setup অনুযায়ী Entry-এর অপেক্ষা করতেন; আর কেউ Crossover বিবেচনা করলে প্রথম Aggressive Entry-ও নিতে পারতেন। পরবর্তী Price Movement ও Weekly Supply Zone-এর প্রসঙ্গ দিয়ে বক্তা উদাহরণটি চালিয়ে যাচ্ছেন।
+
+---
+
+## পৃষ্ঠা ৫০
+
+পৃষ্ঠা ৪৯-এর HDFC উদাহরণ অব্যাহত: Price Weekly Supply Zone-এর কাছে গেলে কোনো ট্রেডারের মনে হতে পারে, Moving Average না রাখলে হয়তো আগের Entry মিস হয়েছে বলে তিনি আবার Entry-এর অপেক্ষা করতেন। এভাবে তিনি প্রথমে Aggressive Entry এবং পরে মূল নিয়ম অনুযায়ী অপেক্ষা করে দ্বিতীয় Entry—দুটিই পেতে পারতেন। বক্তা বোঝাচ্ছেন, Moving Average থাকলে কেউ অতিরিক্ত Entry-এর সুযোগ দেখতে পারেন; তবে এটি বাধ্যতামূলক নয়।
+
+**2:16:40 — Crossover-ভিত্তিক Trailing বা Exit পদ্ধতি অনুসরণ করবেন না**
+
+বক্তা সতর্ক করছেন, Golden/Death Crossover-কে Trailing বা Exit-এর স্বয়ংক্রিয় নিয়ম হিসেবে ব্যবহার করা যাবে না। উদাহরণে Price সামান্য নিচে নামলেই Death Crossover তৈরি হতে পারত, কারণ 20 দিনের Moving Average দ্রুত Price-এর দিকে এগোয়, আর 50 দিনের Moving Average তুলনামূলক ধীর। একটি Candle নিচে গেলেই Death Crossover এবং পরের Green Candle-এ আবার Golden Crossover তৈরি হতে পারে। ফলে কেউ একদিন Death Crossover দেখে Sell করে পরদিন Golden Crossover দেখে Buy করতে পারেন—এটি বিভ্রান্তিকর।
+
+**2:17:21 — Crossover দিয়ে Buy/Sell করলে লাভ ফেরত চলে যেতে পারে**
+
+ধরা যাক, কেউ Golden Crossover দেখে Buy করলেন এবং পরে Death Crossover-এর অপেক্ষায় থাকলেন। Price-এর একটি বড় অংশ ইতোমধ্যে উঠে যাওয়ার পর Death Crossover তৈরি হতে পারে। তখন Sell করলে আগের লাভের বড় অংশ হারিয়ে যেতে পারে। আবার Death Crossover-এ Sell এবং Golden Crossover-এ Square-off করার নিয়ম অনুসরণ করলে Price ওঠানামার কারণে বারবার ভুল সিদ্ধান্ত হতে পারে। তাই Crossover-কে Entry/Exit-এর স্বয়ংক্রিয় সংকেত হিসেবে ব্যবহার করা যাবে না।
+
+**2:18:04 — মূল নিয়মে ফিরে আসুন; Crossover শুধু নির্দিষ্ট শর্তে সহায়ক**
+
+বক্তা পুনরায় বলছেন, Death Crossover-এ Sell বা Golden Crossover-এ Buy করার প্রচলিত নিয়ম অনুসরণ করা যাবে না। আগে ব্যাখ্যা করা সীমিত নিয়মটিই অনুসরণ করতে হবে। Crossover থেকে সুবিধা পাওয়া যেতে পারে কেবল নির্দিষ্ট পরিস্থিতিতে—যেমন Rally চলমান থাকলে এবং কেউ Golden Crossover-কে অতিরিক্ত তথ্য হিসেবে বিবেচনা করলে। বক্তা এরপর উদাহরণে Buy ও পরবর্তী Square-off-এর প্রসঙ্গ তুলছেন; পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণ, তাই পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
