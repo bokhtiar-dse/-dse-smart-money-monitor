@@ -1077,13 +1077,144 @@ Proximal ও Distal Line সঠিকভাবে বসানো হয়েছ�
 
 এমন Structure বাদ দিলে পরবর্তী Price Section কোথায় শুরু হয়েছে, সেখান থেকে আবার খুঁজতে হবে। সেখানে Zone না পাওয়া গেলে আরও এগিয়ে যেতে হবে। প্রতিটি Stock-এ একাধিক Demand ও Supply Zone থাকবেই—এমন কোনো নিশ্চয়তা নেই। কোনো Stock-এ একটি Demand Zone-ও নাও থাকতে পারে, আবার একটি Supply Zone-ও নাও পাওয়া যেতে পারে।
 
+
+## পৃষ্ঠা ৩১–৩৫ (মূল DOCX পৃষ্ঠা ৩১–৩৫)
+
+**1:35:05 — Supply Zone 3 Marking**
+
+Chart-এর Candle-গুলো বাস্তব বাজারের সব অংশগ্রহণকারীর Buy ও Sell-এর সম্মিলিত ফল। Institutional Buying/Selling-এর পাশাপাশি Retail Investor-দের অংশগ্রহণও Candle Formation-এ প্রভাব ফেলে। তাই নিজের ইচ্ছামতো Candle-এর অবস্থান পরিবর্তন করে নেওয়া যাবে না; Chart-এ যা আছে, সেটির ভিত্তিতেই সিদ্ধান্ত নিতে হবে।
+
+উদাহরণে একটি Supply Zone Mark করা হচ্ছে। Proximal Line-কে P3 এবং Distal Line-কে D3 নামে চিহ্নিত করা হলো। Demand Zone-এর P1/D1 বা P2/D2 নামের সঙ্গে যেন বিভ্রান্তি না হয়, সে জন্য আলাদা নম্বর দেওয়া হয়েছে। আগের যে Zone-টি Tested ছিল, সেটিকে Tested হিসেবে চিহ্নিত করা হয়েছে। এই Marking-এর Screenshot নিয়ে Recording-এর সঙ্গে মিলিয়ে দেখা যেতে পারে।
+
+**1:36:34 — Timeframe অনুযায়ী Marking আলাদা হতে পারে**
+
+Daily Chart-এ যে Marking করা হয়েছে, Weekly Chart-এ তা হুবহু একই হবে—এমন নয়। Weekly Candle পাঁচটি Working Day-এর Price Action মিলিয়ে তৈরি হয়। Monthly Candle সংশ্লিষ্ট মাসের Working Day-এর সংখ্যা অনুযায়ী প্রায় ২০ বা ২২ দিনের Price Action ধারণ করতে পারে।
+
+তাই প্রতিটি Timeframe-এ Candle আলাদা এবং Marking-ও আলাদা হতে পারে। Daily Chart-এর Zone Weekly Chart-এ সম্পূর্ণ পরিবর্তিত বা ভিন্নভাবে দৃশ্যমান হতে পারে।
+
+**1:37:16 — Weekly Chart-এ অনুশীলন**
+
+এবার Daily থেকে Weekly Timeframe-এ Chart পরিবর্তন করা হলো। Weekly-তে কেন Marking করা হচ্ছে—এর উত্তরও একই: আপাতত অনুশীলন। কোন Timeframe ব্যবহার করতে হবে, সে বিষয়ে এখনই চূড়ান্ত সিদ্ধান্ত নেওয়ার প্রয়োজন নেই।
+
+Zone Marking-এর নিয়মগুলো নিজের হাতে লিখে Note তৈরি করতে বলা হচ্ছে। Screenshot বারবার দেখার বদলে নিজের হাতে লিখলে নিয়মগুলো দ্রুত মনে থাকবে। বিশেষ করে Definition নিয়ে যে বিভ্রান্তি থাকে, তা হাতে লেখা Notes করলে কমতে পারে।
+
+**1:38:39 — Weekly Chart-এ Step 1: CMP Line**
+
+Demand Zone হোক বা Supply Zone—প্রথম ধাপ একই। Current Market Price (CMP)-এ একটি Horizontal Line বসাতে হবে।
+
+উদাহরণে Candle এখনো সম্পূর্ণ Close না করলেও বর্তমান Price-কে CMP হিসেবে ধরা হচ্ছে। Live Market-এ অনুশীলন করলে যে নির্দিষ্ট সময়ে Line বসানো হবে, সেই সময়ের Price-এ Line রাখতে হবে।
+
+**1:39:20 — Weekly Chart-এ Demand Zone খোঁজা**
+
+CMP Line বসানোর পর Demand Zone-এর দ্বিতীয় ধাপ হলো: “Look Left and Down for an Explosive Up Move।”
+
+অর্থাৎ বাম ও নিচের দিকে Explosive Up Move বা Green Exciting Candle খুঁজতে হবে। উদাহরণের একটি Candle-কে Exciting Candle ধরে নিলেও সেখানে Base Candle নেই। তাই তিনটি Component পূরণ হচ্ছে না।
+
+**1:40:01 — তিনটি Component বাধ্যতামূলক**
+
+Explosive Green Candle পাওয়া গেলেও Base Candle থাকতে হবে। Zone-এর তিনটি Component—Leg-in, Base এবং Leg-out—সবগুলো প্রয়োজন। এখানে নিচের দিকে পরবর্তী Price Section খুঁজতে Reference Line ব্যবহার করা হচ্ছে।
+
+**1:40:43 — Price Action বলতে কী বোঝায়**
+
+Chart-এ Candle যেভাবে তৈরি হচ্ছে, Price কখনো ওপরে যাচ্ছে, কখনো নিচে নামছে—এই Candle Formation ও Price Movement-কে সাধারণভাবে Price Action বলা হচ্ছে। বিভিন্ন ব্যক্তি Price Action-কে আরও বিস্তারিতভাবে শেখার বা ব্যাখ্যা করার নিজস্ব পদ্ধতি ব্যবহার করতে পারেন; তবে এখানে শব্দটির সহজ অর্থ হলো Chart-এ দেখা Price-এর ওঠানামা ও Candle Formation।
+
+এখন একটি Green Exciting Candle পাওয়া গেছে। পরবর্তী ধাপ হলো Zone-এর তিনটি Component Mark করা। এখানে Leg-in, Base এবং Leg-out—সবগুলোই পাওয়া যাচ্ছে।
+
+**1:41:26 — Weekly Demand Zone-এর Proximal ও Distal Line**
+
+এখানে একটি Base Candle রয়েছে। Demand Zone-এর Proximal Line হবে সব Base Candle-এর Highest Body এবং Distal Line হবে Lowest Wick। যেহেতু একটি Base Candle, তাই সেই Candle-এর সর্বোচ্চ Body-তে Proximal Line এবং সর্বনিম্ন Wick-এ Distal Line বসবে।
+
+এখন Zone Fresh নাকি Tested, সেটি পরীক্ষা করতে হবে।
+
+**1:42:10 — Weekly Demand Zone-এর Freshness পরীক্ষা**
+
+প্রথম Leg-out Candle চিহ্নিত করে তার পরের Price Action দেখতে হবে। প্রথম Leg-out-এর পর Price কখনো Proximal Line Touch করেনি। তাই Zone Fresh।
+
+যদি প্রথম Leg-out-এর পর Price Proximal Line Touch করে উপরে চলে যেত, তাহলে Zone Tested হতো।
+
+**1:42:51 — দ্বিতীয় Leg-out বা পরবর্তী Candle-ও Zone Test করতে পারে**
+
+প্রথম Leg-out-এর পর দ্বিতীয় Leg-out Candle আসুক বা অন্য কোনো Candle আসুক—যদি Price Proximal Line Touch করে এবং সেখান থেকে উপরে চলে যায়, তাহলে Zone Tested হবে। Supply Zone-এর উদাহরণেও একই নিয়ম দেখানো হয়েছে।
+
+অতএব Freshness যাচাইয়ের ক্ষেত্রে প্রথম Leg-out Candle-এর পরের Price Action পরীক্ষা করতে হবে। Proximal Line একবার Touch হয়ে Price ফিরে গেলে Zone আর Fresh থাকে না।
+
+**1:43:32 — Weekly Demand Zone 1 নামকরণ**
+
+Proximal ও Distal Line বসানোর পর Zone-টিকে Demand Zone 1 হিসেবে চিহ্নিত করা হলো। Marking পরিষ্কার ও পরিপাটি রাখতে হবে, যাতে Homework পাঠালে Mentor সহজে বুঝতে পারেন। উদাহরণে Line-গুলোর নাম P4 এবং D4 দেওয়া হয়েছে।
+
+**1:44:17 — দ্বিতীয় Weekly Demand Zone খোঁজা**
+
+এবার CMP Reference Line বরাবর বাম ও নিচের দিকে আরও Demand Zone খোঁজা হচ্ছে। প্রথমে কোনো Explosive Candle পাওয়া যাচ্ছে না। একটি সম্ভাব্য জায়গায় Candle থাকলেও Base Candle নেই। তাই তিনটি Component পূরণ না হওয়ায় সেটি বাদ দিতে হবে।
+
+এরপর আরও নিচের Price Section পরীক্ষা করা হচ্ছে। একাধিক জায়গায় Zone না পাওয়ার পর একটি Green Exciting Candle পাওয়া গেল।
+
+**1:45:00 — Single Base Candle দিয়ে Zone Marking**
+
+এখানে Leg-in, Base এবং Leg-out শনাক্ত করা যাচ্ছে। Base হিসেবে একটি Candle রয়েছে। তাই Demand Zone-এর নিয়ম অনুযায়ী Highest Body-তে Proximal Line এবং Lowest Wick-এ Distal Line বসাতে হবে।
+
+কোনো বড় Area-কে Base হিসেবে ধরতে হবে কি না, বা Garbage Zone কীভাবে চিহ্নিত হবে—সেসব Advanced বিষয় পরে আলোচনা হবে। আপাতত সহজ নিয়ম অনুযায়ী Single Base Candle দিয়ে Marking করতে হবে।
+
+**1:45:41 — Weekly Demand Zone 2 Fresh কি না**
+
+শেষ ধাপ হলো Freshness পরীক্ষা। Leg-out Candle-এর পর Price Proximal Line Touch করেনি। তাই Zone Fresh এবং এটি Weekly Demand Zone 2 হিসেবে Mark করা হলো।
+
+আরও Demand Zone খোঁজা যেতে পারে, তবে এখন Supply Zone-এ মনোযোগ দেওয়া হচ্ছে।
+
+**1:47:08 — Weekly Supply Zone খোঁজা**
+
+CMP Line অপরিবর্তিত থাকবে। Supply Zone-এর নিয়ম হলো “Look Left and Up”—অর্থাৎ বাম ও উপরের দিকে Explosive Drop খুঁজতে হবে।
+
+একটি সম্ভাব্য Structure-এ Leg-in, একাধিক Base Candle এবং Leg-out ধরে পরীক্ষা করা হচ্ছে। এখানে তিনটি Base Candle হিসেবে বিবেচনার সম্ভাবনা দেখা যাচ্ছে।
+
+**1:47:51 — একাধিক Base Candle থাকলে Line নির্ধারণ**
+
+Supply Zone-এর Formula:
+- Proximal Line = সব Base Candle-এর Lowest Body।
+- Distal Line = সব Base Candle-এর Highest Wick।
+
+Lowest Body কোন Candle-এ রয়েছে, তা নিয়ে বিভ্রান্তি হলে Candle-এর Properties দেখে Open ও Close Price যাচাই করা যায়। Green Candle-এর ক্ষেত্রে Lowest Body সাধারণত Open Price-এর অবস্থান; Red Candle-এর ক্ষেত্রে Close Price-এর অবস্থানও তুলনা করতে হবে।
+
+**1:48:34 — একই Price হলে Line বসানো**
+
+যদি দুই বা একাধিক Base Candle-এর ক্ষেত্রে একই Price পাওয়া যায়, তাহলে একই Price Level-এ Line বসালেই হবে। Proximal ও Distal Line-এর অবস্থান Formula অনুযায়ী নির্ধারণ করতে হবে।
+
+এবার Freshness পরীক্ষা করলে দেখা যাচ্ছে, Leg-out Candle-এর পর Price Proximal Line Touch করেছে। তাই Zone Tested বলে মনে হচ্ছে এবং নিয়ম অনুযায়ী এটি বিবেচনা করা যাবে না।
+
+**1:49:20 — আরেকটি Supply Zone পরীক্ষা**
+
+আগের Zone বাদ দিয়ে আরও উপরের Price Section পরীক্ষা করা হচ্ছে। এখানে একটি Rally–Base–Drop ধরনের Supply Structure-এর Marking করা সম্ভব। কিন্তু Marking ঠিক হলেই Zone Valid হয় না। Price Action পরীক্ষা করে দেখা যাচ্ছে, Price Zone-এ প্রবেশ করে আবার নিচে নেমেছে। অর্থাৎ Zone Tested।
+
+**1:50:02 — Weekly Chart-এ Supply Zone না-ও থাকতে পারে**
+
+Price Zone-এ প্রবেশ করে নিচে নেমে যাওয়ার অর্থ, Pending Order ইতিমধ্যে Pick Up হয়েছে এবং Zone Play Out হয়েছে। তাই সেটি বাদ দিতে হবে।
+
+এরপর আরও উপরে খুঁজেও নতুন Explosive Drop পাওয়া যাচ্ছে না। এই উদাহরণে Marico Stock-এর Weekly Chart-এ বর্তমানে কোনো Fresh Supply Zone পাওয়া যাচ্ছে না; যে Zone-গুলো পাওয়া গেছে, সেগুলো Tested। বিপরীতে Demand Zone রয়েছে।
+
+অতএব নিজের ইচ্ছামতো Supply Zone তৈরি করা যাবে না। Supply Zone না থাকলে Demand Zone দিয়েই বিশ্লেষণ করতে হবে।
+
+**1:50:42 — Buy/Sell এবং Timeframe-এর বিস্তারিত পরে**
+
+Demand Zone-এ Buy এবং Supply Zone-এ Sell করার ধারণা পরবর্তী ক্লাসে বিস্তারিত আলোচনা হবে। কখন Buy করতে হবে, কখন Sell করতে হবে এবং কোন Timeframe-এ সিদ্ধান্ত নিতে হবে—এসব প্রশ্নের উত্তর ধাপে ধাপে দেওয়া হবে। আপাতত Zone Marking ও Freshness বোঝাই মূল কাজ।
+
+**1:51:23 — একাধিকবার Price Zone Test করলে কী হয়**
+
+একটি Zone প্রথমবার Test হওয়ার পর Price উপরে উঠতে পারে। পরে আবার ফিরে এসে Zone-এ প্রবেশ করতে পারে এবং আবারও উপরে উঠতে পারে। প্রতিবার ফিরে আসার সঙ্গে Selling Pressure বা Buying Pressure-এর শক্তি বদলাতে পারে।
+
+উদাহরণে Price বারবার Zone-এ গভীরভাবে প্রবেশ করছে। প্রথমবারের Pending Order Price-কে উপরে ঠেলে দিয়েছিল। পরবর্তীবার Selling Pressure-এর কারণে Price আরও গভীরে এসেছে; আবার Buying Pressure তৈরি হয়ে Price উপরে উঠেছে। এভাবে বারবার Test হওয়ার ফলে Zone-এর অবশিষ্ট Pending Order কমে যেতে পারে।
+
+**1:52:53 — বর্তমান Price অনুযায়ী Zone Tested**
+
+বর্তমান CMP বিবেচনা করে যদি এখন Zone Mark করা হয়, তাহলে সেটি Tested হিসেবে গণ্য হবে। তবে অতীতের কোনো নির্দিষ্ট দিনে, যখন Price এখনো Zone-এ ফিরে আসেনি, তখন Mark করলে সেটি Valid/Fresh হতে পারত।
+
+অর্থাৎ Zone-এর Freshness সময়ের সঙ্গে পরিবর্তিত হয়। একই Zone অতীতে Fresh থাকলেও পরবর্তীতে Price Proximal Line Touch করলে Tested হয়ে যায়। মূল DOCX-এর পৃষ্ঠা ৩৫-এর দৃশ্যমান অংশ এখানে “Price…” বক্তব্যের মাঝখানে শেষ হয়েছে; পরবর্তী পৃষ্ঠায় আলোচনা চলবে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–৩০ / ৪৫
-- পরবর্তী পৃষ্ঠা: ৩১–৩৫
+- অনূদিত পৃষ্ঠা: ১–৩৫ / ৪৫
+- পরবর্তী পৃষ্ঠা: ৩৬–৪০
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
