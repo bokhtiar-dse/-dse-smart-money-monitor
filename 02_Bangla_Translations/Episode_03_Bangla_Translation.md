@@ -528,292 +528,243 @@ Demand Zone-এর Continuation Pattern শক্তিশালী Uptrend-এ�
 
 মূল বক্তব্যটি পরবর্তী পৃষ্ঠায় চলবে; এখানে মূল Transcript-এর এই পৃষ্ঠার লেখা শেষ হয়েছে।
 
----
 
-## Checkpoint Status
+## পৃষ্ঠা ১১
 
-- Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–১০ / ৪৫
-- পরবর্তী পৃষ্ঠা: ১১
-- Technical Points Research: এখনো তৈরি হয়নি
-- Trading Strategy Research: এখনো তৈরি হয়নি
-- Raw Hindi Transcript: অপরিবর্তিত
+**32:45 — Leg-in ও Overall Structure-এর পার্থক্য**
 
+যদি কোনো Leg-এর সম্পূর্ণ Range Base Candle-এর Range-এর মধ্যেই থাকে এবং সেটি আলাদা কোনো বড় প্রভাব না ফেলে, তাহলে সেটিকে Leg হিসেবে না ধরে Pattern-টি অন্যভাবে পড়তে হতে পারে।
 
----
+এ ধরনের ক্ষেত্রে Leg-in, Base ও Leg-out-কে আলাদা করে দেখার পরিবর্তে সামগ্রিক Structure দেখতে হবে। উদাহরণস্বরূপ, সেটিকে DBR না পড়ে RBR হিসেবে পড়া বেশি যুক্তিযুক্ত হতে পারে। Chart-এ অনুশীলন করলে বিষয়টি পরিষ্কার হবে।
 
-## পৃষ্ঠা ৬
+এ পর্যন্ত যা আলোচনা হয়েছে, তা নিয়ে কারও প্রশ্ন থাকলে করতে পারেন। বিশেষ করে Leg-in ও Leg-out কতটা বড় বা ছোট হওয়া উচিত, সে বিষয়ে প্রশ্ন থাকতে পারে।
 
-### 17:16 — Zone সম্পূর্ণ করার শর্ত ও Leg-out-এর শক্তি
+**33:26 — Zone Marking-এ যাওয়ার প্রস্তুতি**
 
-আবার বলছি, যেকোনো Zone সম্পূর্ণ করতে—Demand Zone হোক বা Supply Zone—তিনটি Element প্রয়োজন:
+যাদের সামান্য প্রশ্ন আছে, সেগুলোর মূল বিষয় হলো Leg-in ও Leg-out কেমন হওয়া উচিত এবং খুব ছোট হলে কী করতে হবে।
 
+এবার Zone Marking-এ যাওয়া যাক। প্রথমে Zone Marking-এর নিয়ম আলোচনা করা হবে, তারপর Chart-এ অনুশীলন হবে।
+
+আমরা ইতিমধ্যে Demand Zone-এর দুটি Structure এবং Supply Zone-এর দুটি Structure শিখেছি। তাদের নামও জেনেছি। Leg-in, Base, Leg-out এবং বিভিন্ন Pattern নিয়েও আলোচনা হয়েছে।
+
+এবার Chart-এ Zone কীভাবে Mark করতে হয়, সেটি শিখব।
+
+**33:59 — How to Identify and Mark Demand Zone**
+
+প্রথমে Demand Zone Mark করা শিখব।
+
+**ধাপ ১: CMP-তে Horizontal Line আঁকা**
+
+যেকোনো Chart খুলুন। যেকোনো Timeframe হতে পারে—Index-এর Chart বা Stock-এর Chart। Daily, Weekly কিংবা Monthly—সব ক্ষেত্রেই ধাপগুলো একই থাকবে।
+
+**34:40 — প্রথম ধাপ: Current Market Price চিহ্নিত করা**
+
+প্রথমে Chart খুলে Current Market Price (CMP)-এর অবস্থানে একটি Horizontal Line আঁকতে হবে।
+
+বক্তা একটি Stock-এর Weekly Chart খুলেছেন। এবার Daily ও Weekly—দুই Timeframe-এই অনুশীলন করা হবে। প্রথমে Daily Chart খোলা হচ্ছে।
+
+**35:36 — CMP Line তৈরি**
+
+Red Candle-এর ক্ষেত্রে Opening Price উপরে এবং Closing Price নিচে থাকে; তাই Body-এর অবস্থান বুঝে CMP Line আঁকা হচ্ছে।
+
+Horizontal Line আঁকার Shortcut হিসেবে Ctrl + H উল্লেখ করা হয়েছে। Line-টির ওপর Double Click করে “CMP” লেখা হচ্ছে এবং Line-এর Thickness সামান্য বাড়ানো হচ্ছে।
+
+CMP-এর অর্থ Current Market Price। এভাবে প্রথম ধাপ সম্পন্ন হলো: Current Market Price-এর অবস্থানে একটি Horizontal Line আঁকা।
+
+**36:16 — দ্বিতীয় ধাপ: Look Left and Down**
+
+দ্বিতীয় ধাপ হলো—“Look Left and Down for an Explosive Up Move”।
+
+অর্থাৎ Chart-এর বাম দিকে এবং নিচের দিকে একটি Explosive Up Move খুঁজতে হবে।
+
+## পৃষ্ঠা ১২
+
+**37:00 — কেন শুধু Left ও Down দিকে দেখতে হবে**
+
+CMP Line-এর উপরের অংশে এখন কোনো কাজ করতে হবে না। প্রথমে বোঝা যাক, কেন Down Side-এ দেখতে বলা হচ্ছে।
+
+“Look Left” অর্থ হলো বর্তমান Candle-এর বাম পাশের আগের Price Action দেখতে হবে। বর্তমান Candle-এর ডান পাশে ভবিষ্যতের Price Action এখনো তৈরি হয়নি।
+
+Technical Analysis অতীতের Data বিশ্লেষণ করে ভবিষ্যৎ সম্পর্কে ধারণা তৈরি করে। অতীতের Price Action দেখে ভবিষ্যৎ অনুমান করাই এর মূল ভিত্তি। তাই সবসময় Chart-এর Left Side বা আগের Data দেখতে হবে; Right Side-এর ভবিষ্যৎ Data দেখা সম্ভব নয়।
+
+“Look Left and Down”—কারণ Demand Zone সবসময় Current Market Price-এর নিচের দিকে থাকে। এর বিপরীতে Supply Zone সবসময় Current Market Price-এর উপরের দিকে থাকে। Supply Zone নিয়ে আলোচনা করার সময় বিষয়টি আরও পরিষ্কার করা হবে।
+
+তাই Demand Zone খুঁজতে হলে Left ও Down দিকে দেখতে হবে।
+
+**37:41 — Explosive Green Candle শনাক্ত করা**
+
+নির্দেশনায় বলা হয়েছে, বাম ও নিচের দিকে একটি Explosive Up Move বা Green Exciting Candle খুঁজতে হবে।
+
+এখন Chart-এ খুঁজে দেখা হচ্ছে। প্রথমে দেখা গেল, এখানে Green Exciting Candle নেই। তাই অনুসন্ধান চালিয়ে যেতে হবে।
+
+**38:22 — আগে দেখা অংশে আবার ফিরে না যাওয়া**
+
+এখানে একটি বিষয় খুব গুরুত্বপূর্ণ। Beginner-রা Zone Marking করার সময় একটি সাধারণ ভুল করে থাকেন—যে অংশ একবার পরীক্ষা করা হয়েছে, সেই অংশের ওপরের দিকে বারবার ফিরে গিয়ে খোঁজেন।
+
+যেখানে ইতিমধ্যে দেখা হয়েছে, সেখানে আর নতুন করে খোঁজার দরকার নেই। একটি Reference হিসেবে Horizontal Line কল্পনা বা আঁকা যেতে পারে। যেমন, এখানে পর্যন্ত পরীক্ষা করা হয়েছে এবং কোনো Explosive Green Candle পাওয়া যায়নি।
+
+সেই অংশের ওপরের দিকে আবার খোঁজার প্রয়োজন নেই।
+
+**39:05 — পরবর্তী Price Section-এ অনুসন্ধান চালানো**
+
+এই Reference Line-এর ওপরের অংশে আর খোঁজা হবে না। বরং Line-এর সমান্তরালে বাম দিকে এগিয়ে পরবর্তী Price Section খুঁজতে হবে।
+
+অর্থাৎ, যে অংশ পরীক্ষা করা হয়ে গেছে, সেটি বাদ দিয়ে পরবর্তী আগের Price Section থেকে অনুসন্ধান শুরু করতে হবে।
+
+## পৃষ্ঠা ১৩
+
+**39:45 — অনুসন্ধান চালিয়ে যাওয়া এবং পুরোনো Zone বাদ দেওয়া**
+
+CMP থেকে শুরু করে নিচের দিকে এবং বাম দিকে এগিয়ে Explosive Green Candle খুঁজতে হবে।
+
+উদাহরণে বক্তা একটি Green Explosive Candle পেয়েছেন। তবে যদি সেটি না পাওয়া যেত, তাহলে আরও নিচের দিকে অনুসন্ধান চালিয়ে যেতে হতো।
+
+যে অংশ পরীক্ষা করা হয়েছে, সেখানে কিছু না পাওয়া গেলে Reference হিসেবে একটি Horizontal Line ব্যবহার করতে হবে। এরপর ওই Line-এর ওপরের অংশে আর খোঁজা হবে না।
+
+উপরের দিকে যেসব Zone দেখা যাচ্ছে, সেগুলো ইতিমধ্যে কাজ করেছে বা ভেঙে গেছে। অর্থাৎ সেগুলো Played Out হয়ে গেছে; তাই এখন সেগুলো আমাদের বর্তমান অনুসন্ধানের জন্য প্রাসঙ্গিক নয়।
+
+**40:27 — আগে কাজ করা Zone কেন বাদ দিতে হবে**
+
+উদাহরণে দেখা যাচ্ছে, Price আগে একটি Zone-এ এসে আবার ওপরে চলে গেছে। অর্থাৎ Zone-টি ইতিমধ্যে কাজ করেছে।
+
+আরেকটি Zone-এর ক্ষেত্রেও Price এসে সেখান থেকে ওপরে উঠেছে। তাই সেগুলো ইতিমধ্যে Tested বা Played Out হয়েছে। এমনকি সেগুলোর কোনোটি Stoploss-এ শেষ হয়ে থাকতে পারে।
+
+আমাদের কাজ হলো—যে অংশ পরীক্ষা করা হয়ে গেছে, তার নিচের দিকে অনুসন্ধান চালিয়ে যাওয়া।
+
+এখন প্রকৃত উদাহরণে দেখা যাচ্ছে, একটি Green Exciting ও Explosive Candle পাওয়া গেছে।
+
+**41:09 — তৃতীয় ধাপ: Zone-এর তিনটি উপাদান Mark করা**
+
+এবার তৃতীয় ধাপ: Zone-এর তিনটি Component-ই Mark করতে হবে।
+
+তিনটি Component হলো:
 1. Leg-in
 2. Base
 3. Leg-out
 
-Leg-out Candle অবশ্যই Explosive হতে হবে। Leg-out যত ভালো ও শক্তিশালী হবে, Zone-ও তত বেশি শক্তিশালী হবে।
+Demand Zone হোক বা Supply Zone, Pattern DBR হোক বা RBR—সব ক্ষেত্রেই এই তিনটি Component প্রয়োজন। এগুলো ছাড়া Zone সম্পূর্ণ হবে না।
 
-ন্যূনতম শর্ত হলো, Leg-in এবং Leg-out—দুটিই Exciting হতে হবে। এটি প্রথম শর্ত। Leg-in ও Leg-out Exciting না হলে Zone সম্পূর্ণ বলে বিবেচিত হবে না।
+**41:49 — Base Candle না দেখা গেলে কী করবেন**
 
-Leg-out Candle যত বেশি Explosive হবে, Zone তত বেশি Powerful হবে।
+কেউ প্রশ্ন করতে পারেন, যদি একটি Rally বা Leg-in-এর পর সরাসরি শক্তিশালী Leg-out তৈরি হয়, কিন্তু মাঝখানে Base Candle দেখা না যায়, তাহলে কী হবে?
 
-আরেকটি নিয়ম:
-- Demand Zone-এর ক্ষেত্রে Leg-out সবসময় Green হবে।
-- Supply Zone-এর ক্ষেত্রে Leg-out সবসময় Red হবে।
+যুক্তি অনুযায়ী, শক্তিশালী Leg-out হওয়ার অর্থ সেখানে Buying Pressure ছিল এবং Price ওপরে উঠেছে। কিন্তু Base Candle দেখা যাচ্ছে না বলে সেই Area বাদ দিতে হবে—এমন নয়।
 
-### 18:01 — Leg-in-এর রং এবং Multiple Candle
+এ ক্ষেত্রে আরও ছোট Timeframe-এ গিয়ে দেখতে হবে। সেখানে হয়তো Base Candle পাওয়া যাবে।
 
-Leg-in যেকোনো রঙের হতে পারে। সেটি Red-ও হতে পারে, Green-ও হতে পারে। Demand Zone হোক বা Supply Zone—Leg-in-এর রঙ নির্দিষ্ট নয়।
+এ ধরনের প্রশ্ন আপাতত মনে রাখুন; সেগুলোর উত্তরও দেওয়া হবে। তৃতীয় ধাপ হলো Zone-এর তিনটি Component Mark করা।
 
-আরেকটি গুরুত্বপূর্ণ বিষয় হলো, Multiple Leg-in, Multiple Base Candle এবং Multiple Leg-out—সবই সম্ভব।
+**42:30 — Chart-এ তিনটি Component শনাক্ত করা**
 
-কোনো Zone-এ একটি অতিরিক্ত Red Candle থাকতে পারে, অতিরিক্ত Leg-out Candle থাকতে পারে, আবার অতিরিক্ত Base Candle-ও থাকতে পারে। এতে কোনো সমস্যা নেই।
+এখন Chart-এ পরীক্ষা করতে হবে, তিনটি Component আছে কি না। থাকলে Base Candle কয়টি, সেটি শনাক্ত করতে হবে।
 
-### 18:43 — একাধিক Base, Leg-in ও Leg-out
+উদাহরণে একটি Single Base Candle দেখা যাচ্ছে। এর আগে একটি Leg-in Candle আছে।
 
-একটি Zone-এ শুধু একটি Base Candle থাকতে হবে—এমন নয়। দুইটি, তিনটি, চারটি বা তারও বেশি Base Candle থাকতে পারে।
+## পৃষ্ঠা ১৪
 
-আদর্শভাবে কতটি Base Candle থাকা ভালো এবং কোন ধরনের Zone সবচেয়ে ভালো—সেগুলো পরে আলোচনা করা হবে। আপাতত মনে রাখুন, Base Candle একাধিক হতে পারে।
+**43:10 — Base Candle ও Leg-in-এর পার্থক্য**
 
-একইভাবে Leg-in Candle একটি, দুইটি বা তিনটিও হতে পারে। Leg-out Candle-ও একাধিক হতে পারে। Leg-out যত বেশি হবে, Zone তত শক্তিশালী হতে পারে—তবে সবগুলো Leg-out-এর শক্তিও বিবেচনা করতে হবে।
+কেউ বিভ্রান্ত হতে পারেন যে আগের Candle-টিও Base Candle কি না। কিন্তু Technical Rule অনুযায়ী এর Body ৫০ শতাংশের বেশি, তাই এটি Leg-in Candle হিসেবে বিবেচিত হবে।
 
-আদর্শ সংখ্যা কত, সেটি এখনকার আলোচনার বিষয় নয়। কিন্তু Zone সম্পূর্ণ হওয়ার জন্য ন্যূনতম একটি Leg-in, একটি Base এবং একটি Leg-out অবশ্যই থাকতে হবে।
+যদি Body ৫০ শতাংশের কম হতো, তাহলে সেটিকে Base Candle হিসেবে বিবেচনা করা যেত। সে ক্ষেত্রে বাম পাশের Candle-টিও Base Candle হওয়ায় মোট তিনটি Base Candle হতো।
 
-আশা করি বিষয়টি এখন পরিষ্কার: Multiple Leg-in, Multiple Base এবং Multiple Leg-out—সবই সম্ভব। Leg-out যত বেশি হবে, তত ভালো হতে পারে; আর যত বেশি Explosive হবে, তত ভালো।
+এখানে এটিকে Leg-in হিসেবে ধরা হচ্ছে, কারণ এটি Leg-in-এর ভূমিকা পালন করছে। যদি এটি Leg-out হতো, তাহলে একইভাবে বিবেচনা করা হতো না।
 
-### 19:27 — দুর্বল Leg-out-এর উদাহরণ
+বাস্তব পরিস্থিতি বোঝা জরুরি। Leg-in ও Leg-out-এর Achievement তুলনা করলে Leg-out-কে বেশি Priority দেওয়া হয়। Leg-in-কে একেবারে গুরুত্ব দেওয়া হয় না, এমন নয়; তবে Achievement-এর ক্ষেত্রে Leg-out বেশি গুরুত্বপূর্ণ।
 
-একটি বিষয় দ্রুত বুঝিয়ে দিচ্ছি। ধরুন, একটি Zone হলো Rally–Base–Rally (RBR)। এখানে Leg-out Candle-টি বেশ Explosive দেখাচ্ছে।
+**43:51 — Leg-out-এর Achievement কেন গুরুত্বপূর্ণ**
 
-এখন যদি এর পরিবর্তে ছোট ছোট Leg-out Candle তৈরি হয়, তাহলে কী হবে?
+ধরা যাক, একটি Pattern হলো Rally, Base, Base এবং Drop—অর্থাৎ RBD। এখানে Drop হয়েছে ঠিকই, কিন্তু Drop-এর মধ্যে উল্লেখযোগ্য Achievement নেই।
 
-### 20:09 — Candle-এর Body ও Wick বিবেচনা
+এটি Exciting Candle হলেও যদি Leg-out-এর ভূমিকা পালন করে, তাহলে Leg-out হিসেবে এর মধ্যে কিছু Achievement থাকা প্রয়োজন।
 
-আগের Formula অনুযায়ী, কোনো Candle-এর Body যদি Range-এর ৫০ শতাংশের বেশি হয় এবং Wick-এর অংশ তুলনামূলক কম হয়, তাহলে সেটিকে Exciting Candle হিসেবে বিবেচনা করা যায়।
+Marking অনুশীলনের জন্য একে RBD Pattern হিসেবে চিহ্নিত করা যেতে পারে। কিন্তু শুধু Pattern তৈরি হয়েছে বলেই Zone-টি কার্যকর বা শক্তিশালী হবে—এমন কোনো নিশ্চয়তা নেই।
 
-তাই এমন Candle হলেও নিয়ম অনুযায়ী Zone-টি Pattern হিসেবে গণ্য হবে। আমরা তখনও সেটিকে Rally–Base–Rally বলব।
+এখনকার উদাহরণে আমরা Base ও Leg-out-এর ভূমিকা আলাদা করে বুঝছি।
 
-কিন্তু সেই ক্ষেত্রে বলতে হবে, Leg-out যথেষ্ট Powerful নয়। অর্থাৎ Pattern আছে, Zone হিসেবে Mark করা যায়, কিন্তু Zone-টি শক্তিশালী নয়।
+**44:33 — তিনটি Component সম্পূর্ণ**
 
-এ ধরনের Zone আমরা বাস্তব Trade-এর জন্য বিবেচনা করব না। তবে শেখার পর্যায়ে Marking অনুশীলনের জন্য এগুলো বিবেচনা করব, যাতে Marking পদ্ধতি ঠিকভাবে আয়ত্ত করা যায়।
+এখানে Leg-in, Base এবং Leg-out—তিনটি Component-ই পাওয়া গেছে। অর্থাৎ Zone-এর Structure সম্পূর্ণ।
 
-এবার দেখুন, এখানে তিনটি ছোট Leg-out Candle তৈরি হয়েছে। কিন্তু তিনটি একত্র করেও প্রথম যে Leg-out Candle তৈরি হয়েছিল, তার সমান শক্তি পাওয়া যাচ্ছে না।
+এবার পরবর্তী ধাপে যেতে হবে: Zone কীভাবে Mark করতে হবে।
 
-### 20:49 — Multiple Leg-out বনাম একটি শক্তিশালী Leg-out
+Zone Mark করার জন্য দুটি Line প্রয়োজন:
+- Proximal Line
+- Distal Line
 
-একদিকে প্রথম Leg-out Candle-এর Strength দেখুন, অন্যদিকে এই তিনটি Candle একত্রে বিবেচনা করে তাদের Strength দেখুন।
+**45:13 — Proximal ও Distal Line কী**
 
-তিনটি Leg-out Candle তৈরি হলেও সেগুলোর মোট Range বা Price Distance প্রথম শক্তিশালী Candle-এর সমানও Cover করতে পারছে না।
+Proximal Line এবং Distal Line আলাদা কোনো বিশেষ ধরনের Line নয়। Trendline বা অন্য কোনো Drawing Tool-এর মতো এগুলোও Chart-এ আঁকা Horizontal Line।
 
-এ ধরনের Zone মূলত দুর্বল হবে। এর চেয়ে একটি শক্তিশালী ও ভালো Leg-out Candle পাওয়া অনেক ভালো।
+তবে এই দুটি Horizontal Line-এর নাম আলাদা, কারণ এদের Formula এবং Placement আলাদা।
 
-মূল Point হলো—Leg-out একাধিক হতে পারে, কিন্তু নিশ্চিত করতে হবে যে Leg-out শক্তিশালী, Explosive এবং Powerful Candle হচ্ছে; দুর্বল বা অকার্যকর Leg-out যেন না হয়।
+একজন অংশগ্রহণকারী মন্তব্য করেন যে Technical দিক থেকে Leg-out-এর শক্তি Leg-in-এর চেয়ে বেশি হওয়া উচিত। বক্তা জানান, Chart-এ আরও উদাহরণ দেখলে বিষয়টি পরিষ্কার হবে। অনুশীলন করতে হবে এবং প্রয়োজনে Mentor-কে প্রশ্ন করতে হবে।
 
-### 21:31 — Chart-এ অনুশীলন শুরু
+**45:55 — Proximal ও Distal Line-এর সংজ্ঞা**
 
-এবার Chart-এ একটি ছোট Practice করি। আপনারা Pattern শনাক্ত করুন।
+Proximal Line-এর সংজ্ঞা: সব Base Candle-এর মধ্যে সর্বোচ্চ Body-এর অবস্থান।
 
-### 22:13 — DBR Pattern শনাক্তকরণ
+Distal Line-এর সংজ্ঞা: সব Base Candle-এর মধ্যে সর্বনিম্ন Wick-এর অবস্থান।
 
-এখানে যে Pattern দেখছেন, এটি কোন Pattern?
+## পৃষ্ঠা ১৫
 
-উত্তর: DBR Pattern—Drop–Base–Rally।
+**46:36 — একটি Base Candle থাকলে Marking**
 
-দেখুন, Price নিচে আসছে, তাই এটি Drop। এরপর দুইটি Base Candle তৈরি হয়েছে; অর্থাৎ Buyer ও Seller-এর মধ্যে লড়াই চলছে। লড়াইয়ের পর স্পষ্টভাবে একটি শক্তিশালী Rally দেখা যাচ্ছে।
+এবার Chart-এ Marking করা যাক। এখানে একটি মাত্র Base Candle আছে। তাই সব Base Candle-এর মধ্যে সর্বোচ্চ বা সর্বনিম্ন খোঁজার প্রশ্ন নেই।
 
-এখন পর্যন্ত যা শিখেছি, তার ভিত্তিতে Zone-টি কেমন—Strong, Normal, Very Strong, নাকি Poor?
+যেকোনো Candle-এর সর্বোচ্চ Body কোথায়, সেটি আগে থেকেই শেখা হয়েছে। সেখানে একটি Horizontal Line আঁকা হবে।
 
-### 22:54 — Very Strong Demand Zone-এর উদাহরণ
+এরপর সর্বনিম্ন Wick-এর অবস্থানেও আরেকটি Horizontal Line আঁকা হবে।
 
-টেকনিক্যালি এটি Very Strong Zone।
+সর্বোচ্চ Body-এর Line-টি হবে Proximal Line এবং সর্বনিম্ন Wick-এর Line-টি হবে Distal Line।
 
-কেন? কারণ Leg-out কতটা Powerful, সেটি দেখুন। শুধু একটি নয়, এখানে Back-to-back দুইটি Leg-out Candle রয়েছে এবং দুইটিই শক্তিশালী।
+এটি খুব সহজ।
 
-দুইটি Leg-out-ই Powerful হলে Zone-টিও Powerful হবে।
+**47:17 — একাধিক Base Candle থাকলে Marking**
 
----
+এবার একটু জটিল উদাহরণ ধরা যাক। ধরে নিন, এখানে তিনটি Base Candle রয়েছে।
 
-## পৃষ্ঠা ৭
+প্রশ্ন হলো, Proximal Line কোন Candle-এর ওপর বসবে?
 
-### 23:35 — RBD ও RBR Pattern শনাক্তকরণ
+উত্তর: দ্বিতীয় Red Candle-এর সর্বোচ্চ Body-এর অবস্থানে।
 
-এবার এই Pattern-টি কোনটি?
+আর Distal Line কোন Candle-এর ওপর বসবে?
 
-উত্তর: RBD—Rally–Base–Drop। প্রথমে Price ওপরে যাচ্ছে, তারপর Base Candle তৈরি হচ্ছে এবং এরপর Price নিচে নেমে যাচ্ছে। এটি Supply Zone-এর Pattern।
+উত্তর: প্রথম Green Candle-এর সর্বনিম্ন Wick-এর অবস্থানে।
 
-এখানে Multiple Leg-in রয়েছে। কিন্তু সেটি নিয়ে আমাদের উদ্বিগ্ন হওয়ার প্রয়োজন নেই। আগেই বলেছি, Multiple Leg-in, Multiple Base এবং Multiple Leg-out হতে পারে।
+**47:57 — তিনটি Base Candle-এর উদাহরণ পরিষ্কার করা**
 
-আগের Demand Zone Pattern-এ Multiple Leg-out ছিল। এখানে Multiple Leg-in Candle রয়েছে। এতে কোনো সমস্যা নেই।
+যারা বিভ্রান্ত হচ্ছেন, তাঁদের জন্য আবার বলা হচ্ছে—এখানে শুধু উদাহরণ বোঝানোর জন্য তিনটি Candle-কে Base Candle হিসেবে ধরা হয়েছে।
 
-এবার বলুন, এই Pattern কোনটি?
+প্রথম, দ্বিতীয় এবং তৃতীয়—এই তিনটি Candle-কে Base হিসেবে বিবেচনা করুন। আসল পরিস্থিতিতে এর মধ্যে একটি Leg-in ছিল, কিন্তু ধারণাটি সহজ করার জন্য তিনটি Base Candle ধরে দেখানো হচ্ছে।
 
-উত্তর: RBR Pattern। প্রথমে Rally, তারপর Base Candle, এরপর আরেকটি Base Candle এবং শেষে Rally চলতে থাকে।
+**48:38 — Formula দিয়ে Marking বোঝা**
 
-অর্থাৎ Buyer ও Seller-এর লড়াইয়ের পরও Buyer-রা এগিয়ে আছে এবং Price-এর Rally অব্যাহত রয়েছে।
+এটি নতুন বিষয় হওয়ায় বুঝতে একটু সময় লাগতে পারে। তাই Formula সামনে রেখে বিষয়টি সহজভাবে বোঝানো হচ্ছে।
 
-### 24:22 — RBD ও DBD Pattern শনাক্তকরণ
+Zone Mark করতে দুটি Line প্রয়োজন:
+- Proximal Line
+- Distal Line
 
-এটি কোন Pattern?
+**49:20 — তিনটি Base Candle-এর সর্বোচ্চ Body খোঁজা**
 
-উত্তর: খুব সহজ—Rally–Base–Drop, অর্থাৎ RBD Pattern।
+Proximal Line-এর সংজ্ঞা হলো—সব Base Candle-এর মধ্যে সর্বোচ্চ Body।
 
-এবার বাকি Pattern-টি বলুন।
+এখানে শুধু Base Candle-গুলোর দিকে মনোযোগ দিতে হবে। তিনটি Base Candle-এর মধ্যে কোনটির Body সবচেয়ে ওপরে আছে, সেটি খুঁজতে হবে।
 
-উত্তর: এটি DBD Pattern। প্রথমে Drop, তারপর দুইটি Base Candle এবং এরপর আবার Drop অব্যাহত রয়েছে।
+প্রথম Candle-এর Body-এর সর্বোচ্চ অংশ এখানে। দ্বিতীয় Candle-এর Body তার চেয়ে ওপরে। তৃতীয় Candle-এর Body আবার এই অবস্থানে।
 
-এভাবে চারটি Pattern-এর ওপরই আমাদের Practice হয়ে গেল। আপনাদের উত্তরগুলো সঠিক হয়েছে।
+তাই তিনটি Base Candle-এর মধ্যে দ্বিতীয় Candle-এর Body-ই সবচেয়ে ওপরে। সুতরাং সেটিই Proximal Line-এর অবস্থান।
 
-### 25:03 — Reversal ও Continuation Pattern
-
-এবার Slide-এ ফিরে আসি।
-
-আমরা জানি:
-- Demand Zone-এর দুইটি Pattern রয়েছে।
-- Supply Zone-এরও দুইটি Pattern রয়েছে।
-
-গতকাল একটি করে Pattern আলোচনা করেছি এবং আজ আরও একটি করে আলোচনা করেছি।
-
-এখন Demand Zone-এর প্রথম Pattern এবং Supply Zone-এর প্রথম Pattern—এই দুইটিকে বলা হয় **Reversal Pattern**।
-
-অন্যদিকে Demand Zone-এর দ্বিতীয় Pattern এবং Supply Zone-এর দ্বিতীয় Pattern—এই দুইটিকে বলা হয় **Continuation Pattern**।
-
-### 25:48 — Reversal ও Continuation নামের অর্থ
-
-এখানে বিভ্রান্ত হবেন না।
-
-Reversal বললে Demand Zone-এর প্রথম Pattern এবং Supply Zone-এর প্রথম Pattern—এই দুইটির কথা বলা হচ্ছে।
-
-Continuation বললে Demand Zone-এর দ্বিতীয় Pattern এবং Supply Zone-এর দ্বিতীয় Pattern বোঝানো হচ্ছে।
-
-এগুলোকে এই নাম দেওয়া হয়েছে কেন?
-
-Reversal Pattern-এ Price-এর দিক পরিবর্তন হয়েছে। যেমন, Price নিচে যাচ্ছিল, এরপর Base তৈরি হলো এবং তারপর Price ওপরে গেল। অর্থাৎ Price-এর দিক উল্টে গেল।
-
-একইভাবে Price ওপরে যাচ্ছিল, Base তৈরি হলো এবং তারপর Price নিচে নেমে গেল। এখানেও Price-এর দিক পরিবর্তন হয়েছে।
-
----
-
-## পৃষ্ঠা ৮
-
-### 26:30 — Continuation Pattern-এর ব্যাখ্যা
-
-Continuation Pattern-এ কিন্তু Price-এর আগের দিক বজায় থাকে।
-
-যেমন, আগে Price ওপরে যাচ্ছিল এবং Base Candle তৈরির পরও Price আবার ওপরে গেছে।
-
-অন্য উদাহরণে Price আগে নিচে যাচ্ছিল, Base Candle তৈরির পরও আবার নিচে গেছে।
-
-অর্থাৎ Base-এর আগে যে Direction ছিল, Base-এর পরও সেই Direction বজায় রয়েছে। এ কারণেই একে Continuation Pattern বলা হয়।
-
-এখন প্রশ্ন হলো—Reversal ও Continuation-এর মধ্যে কোনটি বেশি Powerful?
-
----
-
-## পৃষ্ঠা ৯
-
-### 27:11 — Reversal Pattern কেন শক্তিশালী হতে পারে
-
-প্রায় ৮০–৯০ শতাংশ মানুষের উত্তর হলো Reversal Pattern বেশি Powerful।
-
-আমি নিশ্চিত, আপনাদের মধ্যে অনেকে আগের ক্লাসগুলো দেখেছেন। তবে কেউ কেউ হয়তো প্রথমবার এই Pattern বা Structure দেখছেন। তাই কেন Reversal Pattern শক্তিশালী হতে পারে, সেটি বিস্তারিতভাবে বুঝিয়ে দিচ্ছি।
-
-প্রথম উদাহরণে কী ঘটেছে?
-
-প্রথমে Price নিচে যাচ্ছিল। এর অর্থ Seller-রা শক্তিশালী ছিল এবং Price-কে নিচের দিকে ঠেলে দিচ্ছিল।
-
-এরপর কিছু Buyer এসে Seller-দের প্রতিযোগিতা করতে শুরু করল। Buyer ও Seller-এর মধ্যে লড়াই চলল।
-
-### 27:53 — বিপরীত Direction-এ Price ঘুরিয়ে দেওয়া
-
-শেষ পর্যন্ত সেই লড়াইয়ের ফল হলো—Buyer-রা জিতে গেল এবং Price-কে ওপরে নিয়ে গেল।
-
-অর্থাৎ আগে Seller-রা এগিয়ে ছিল এবং Price-কে নিচে নিয়ে যাচ্ছিল। তাদের প্রতিযোগিতা করার জন্য Buyer-রা এল। তারা শুধু Price-এর পতন থামায়নি, বরং Price-এর Direction-ই পরিবর্তন করে ওপরে নিয়ে গেছে।
-
-এখানে Buyer-দের শক্তি বোঝা যায়, কারণ তারা Price-কে আগের Direction-এর সম্পূর্ণ বিপরীতে নিয়ে গেছে।
-
-একইভাবে দ্বিতীয় উদাহরণে Price ওপরে যাচ্ছিল। এরপর Price থেমে গেল। কেন থামল? কারণ কিছু Seller এসে Price-কে আটকে দিয়েছে।
-
-শুধু থামিয়েই দেয়নি, Seller-রা Price-কে নিচের দিকে ঠেলে দিয়েছে। অর্থাৎ Buyer-দের তুলনায় Seller-দের প্রভাব বেশি হয়েছে। তাই Price নিচে নেমেছে।
-
-### 28:36 — Reversal-এ বিপরীত পক্ষের শক্তি
-
-যে Price ওপরে যাচ্ছিল, সেটিকে থামিয়ে নিচের দিকে ঠেলে দেওয়া—এটি Seller-দের শক্তির পরিচয়।
-
-কিন্তু Continuation Pattern-এর ক্ষেত্রে এমন বড় পরিবর্তন ঘটে না।
-
-যেমন, Price ওপরে যাচ্ছিল। কিছু Seller এসে কিছু সময়ের জন্য লড়াই করল, কিন্তু শেষ পর্যন্ত Buyer-রাই এগিয়ে থাকল। লড়াইয়ের পরও Rally অব্যাহত থাকল।
-
-অর্থাৎ Seller-রা কোনো বড় প্রভাব ফেলতে পারেনি। তারা Price-এর Direction পরিবর্তন করতে পারেনি।
-
-### 29:17 — Continuation Pattern-এ আগের পক্ষের প্রভাব বজায় থাকা
-
-একইভাবে অন্য Continuation উদাহরণে Price নিচে যাচ্ছিল। Base Candle তৈরি হয়েছে, অর্থাৎ Buyer-রা প্রতিযোগিতা করতে এসেছে। কিন্তু তারা Price-এর Direction পরিবর্তন করতে পারেনি। Seller-রাই শক্তিশালী থেকেছে এবং Price-কে নিচে নিয়ে গেছে।
-
-এই দুইটি Continuation উদাহরণে দেখা যাচ্ছে, লড়াইয়ের আগে যে পক্ষ শক্তিশালী ছিল, লড়াইয়ের পরও সেই পক্ষই শক্তিশালী রয়েছে।
-
-অন্যদিকে Reversal Pattern-এ আগের শক্তিশালী পক্ষকে বিপরীত পক্ষ শুধু প্রতিযোগিতা করেনি; বরং Price-এর Direction-ই পরিবর্তন করে দিয়েছে।
-
----
-
-## পৃষ্ঠা ১০
-
-### 29:59 — Reversal Pattern বনাম Continuation Pattern
-
-Reversal Pattern-এ আগে Seller-রা শক্তিশালী ছিল, কিন্তু Buyer-রা এসে প্রতিযোগিতা করার পাশাপাশি Price-এর Direction পরিবর্তন করে দিয়েছে।
-
-অথবা আগে Buyer-রা শক্তিশালী ছিল, কিন্তু Seller-রা এসে Price-এর Direction পরিবর্তন করে দিয়েছে।
-
-অর্থাৎ আগের Direction-এর বিরুদ্ধে গিয়ে কাজ করতে হয়েছে।
-
-এই কারণেই সাধারণ পরিস্থিতিতে Reversal Pattern-কে Continuation Pattern-এর তুলনায় বেশি Powerful বলা যায়।
-
-তবে এর অর্থ এই নয় যে Continuation Pattern কখনো Trade করা যাবে না।
-
-### 30:40 — Trend অনুযায়ী Continuation-এর শক্তি
-
-Continuation Pattern-ও শক্তিশালী হতে পারে। কারণ সেটি কোনো শক্তিশালী Trend-এর Direction-এ থাকতে পারে।
-
-যেমন:
-- একটি Continuation Pattern শক্তিশালী Uptrend-এর মধ্যে থাকতে পারে।
-- অন্য একটি Continuation Pattern শক্তিশালী Downtrend-এর মধ্যে থাকতে পারে।
-
-তাই Chart-এর সামগ্রিক পরিস্থিতি দেখে সিদ্ধান্ত নিতে হবে—Continuation বেশি Powerful, নাকি Reversal বেশি Powerful।
-
-এর জন্য কিছু Parameter থাকবে। সেগুলো দেখে বিচার করতে হবে।
-
-### 31:22 — সাধারণ পরিস্থিতিতে কোন Pattern অগ্রাধিকার পাবে
-
-বর্তমান আলোচনার জন্য ধরে নিন, Chart-এ এমন কোনো বিশেষ Condition নেই, যার ভিত্তিতে আমরা বলতে পারি যে খুব শক্তিশালী Uptrend বা খুব শক্তিশালী Downtrend চলছে। অর্থাৎ সাধারণ Market পরিস্থিতি।
-
-এ ধরনের সাধারণ পরিস্থিতিতে Demand Zone-এর DBR (Drop–Base–Rally) এবং Supply Zone-এর RBD (Rally–Base–Drop)—অর্থাৎ Reversal Pattern-কে তুলনামূলক বেশি গুরুত্ব দেব।
-
-তবে Continuation Pattern-কে Ignore করব না। পরিস্থিতির ওপর নির্ভর করে Continuation Pattern-ও শক্তিশালী হতে পারে; কখনো কখনো Reversal-এর চেয়েও বেশি Aggressive কাজ করতে পারে। Uptrend বা Downtrend-এর মধ্যে সেটি Chart দেখে বোঝা যাবে।
-
-### 32:02 — Leg-in ছোট হলে কী হবে?
-
-একজন প্রশ্ন করেছেন, Leg-in ছোট হতে পারে কি না?
-
-হ্যাঁ, Leg-in ছোট হতে পারে। তবে এত বেশি ছোট হওয়া উচিত নয় যে সেটি Base Candle-এর Range-এর মধ্যেই থেকে যায়। যদি সেটি Base Candle-এর Range-এর মধ্যেই থাকে, তাহলে সেটি প্রায় Base Candle-এর মতোই হয়ে যায়।
-
-### 32:45 — Leg-in-এর Structure নিয়ে প্রশ্ন
-
-প্রশ্নটি সম্ভবত এমন—যদি Leg-in Candle এই ধরনের হয়, তাহলে নিয়ম অনুযায়ী সেটিকে Leg-in, Base এবং Leg-out হিসেবে কীভাবে পড়ব?
-
-ধরুন, Leg-in-এর ঠিক আগের Candle-টি Red না হয়ে Green। তাহলে আগের শেখানো নিয়ম অনুযায়ী সামগ্রিক Pattern কীভাবে পড়ব?
-
-শুধু Leg-in, Base ও Leg-out-এর নাম ধরে দেখলে Pattern নির্ধারণ করা যায়। তবে পুরো Structure একসঙ্গে দেখলে মনে হতে পারে, Leg-in Candle-টি যেন Base Candle-এর সঙ্গে সম্পর্কিত একটি অংশ।
-
-এই বিষয়টি পরের আলোচনায় আরও পরিষ্কার হবে।
+এবার Distal Line-এর সংজ্ঞা হলো—সব Base Candle-এর মধ্যে সর্বনিম্ন Wick। এই উদাহরণে সেই অবস্থান নির্ধারণ করতে হবে।
 
 ---
 
 ## Checkpoint Status
 
 - Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–১০ / ৪৫
-- পরবর্তী পৃষ্ঠা: ১১
+- অনূদিত পৃষ্ঠা: ১–১৫ / ৪৫
+- পরবর্তী পৃষ্ঠা: ১৬
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
-- এই ফাইলটি ১০ পৃষ্ঠা পর্যন্ত অনুবাদ করা Checkpoint।
