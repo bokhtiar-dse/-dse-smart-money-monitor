@@ -51,6 +51,10 @@ Price যদি ওই Range থেকে বেরিয়ে ওপরে যা
 
 এখন Base Candle-এর Range নির্ধারণ করা যাক। Consolidation-এর সর্বোচ্চ High এবং সর্বনিম্ন Low চিহ্নিত করতে হবে। দুই বা তিনটি Base Candle থাকলে তাদের মধ্যে সর্বোচ্চ Wick হবে পুরো Consolidation-এর High এবং সর্বনিম্ন Wick হবে পুরো Consolidation-এর Low। Consolidation-এর বাইরে Price যে অংশে বেরিয়ে গেছে, সেটি সম্ভাব্য Leg-out হতে পারে। Base-এর Body কোথায় থাকবে তা নির্দিষ্ট নয়; এটি একটি সাধারণ ধারণা। তবে পুরো Consolidation-এর High ও Low ঠিকভাবে ধরতে হবে।
 
+**3:31 — Leg-in, Base ও Leg-out-এর ন্যূনতম কাঠামো**
+
+Daily Chart-এ Price নিচে নামলে Leg-in, একই Range-এ Consolidation হলে Base এবং Range ভেঙে ওপরে উঠলে Leg-out তৈরি হওয়ার সম্ভাবনা থাকে। আমাদের ন্যূনতম Zone Structure-এ একটি Leg-in, একটি Base এবং একটি Leg-out প্রয়োজন; একাধিক Leg-in বা Base থাকলেও এখানে ন্যূনতম কাঠামো বোঝাই মূল উদ্দেশ্য।
+
 **4:12 — Base-এর High ও Low চিহ্নিত করা**
 
 দুই বা তিনটি Base Candle-এর মধ্যে সর্বোচ্চ Wick এবং সর্বনিম্ন Wick চিহ্নিত করতে হবে। পুরো Consolidation-এর সর্বোচ্চ ও সর্বনিম্ন সীমাই Base Range-এর ধারণা দেবে। Body-এর অবস্থান কিছুটা এদিক-ওদিক হতে পারে; কিন্তু High ও Low যেন পুরো Consolidation-কে ধারণ করে।
