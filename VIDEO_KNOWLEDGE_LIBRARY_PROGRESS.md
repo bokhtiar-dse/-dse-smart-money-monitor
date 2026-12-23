@@ -1055,3 +1055,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 10 ends mid-explanation about checking the Daily Supply Zone after a 125-minute Supply break; marked incomplete and no continuation invented.
 - Episode 14 progress: 10/51 pages. Next batch: pages 11–15.
 - Raw Hindi DOCX remains unchanged.
+
+
+## Episode 14 translation checkpoint — pages 11–15 — 2026-12-23
+- Original Hindi DOCX pages 11–15 read directly from ChatGPT Library source `Hindi Trading against the Trend _ Trading in the Zone _ Episode_ 14.docx` (51 pages); raw source remains unchanged.
+- Bangla translation pages 11–15 appended to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`; previous pages 1–10 preserved.
+- Main batch commit: `bc6b7a21dac4828429e27a326ccddc2952fe3110`; timestamp correction commit for omitted page-12 timestamp 30:10: `526f72524bce29ead5867e10d673f4b5f7bb2e6d`.
+- Final translation blob SHA: `130fc4ca3c7cf5906a258f72f300fce98bc01f0b`; fetched back and verified.
+- Read-back audit: exactly 15 page headings, sequential 1–15; all 20 source timestamps from pages 11–15 present, including 30:10.
+- Topics: selective observation of uncertain WIT/MIT trades; Daily vs Weekly confirmation; MARUTI example and Advanced Trend Analysis; avoiding direct entries across a wide Quarterly Demand Zone; waiting for nearby Supply Zone break and close; Origin Demand Zone execution; Supply quality and target selection; additional confirmation when Monthly/Quarterly Demand Zone supports the setup.
+- OCR-damaged Stop Loss values and unclear chart-derived figures were not guessed. Page 15 ends mid-explanation about the Daily-chart case; continuation is not invented.
+- Episode 14 translation progress: 15/51 pages. Next batch: pages 16–20.
+- Raw Hindi DOCX remains unchanged.
