@@ -133,3 +133,129 @@ Monthly Time Frame-এ দেখা যায়, ওই Half-Yearly Supply Zone �
 
 তিনি আগের উদাহরণের সঙ্গে তুলনা করেন—যেমন Half-Yearly Zone-এর ভেতরে Quarterly Demand Zone ছিল, তেমনি Half-Yearly Zone-এর ভেতরেও Monthly Time Frame-এ আলাদা Demand Zone থাকতে পারে। এই ব্যাখ্যা পরবর্তী পৃষ্ঠায় অব্যাহত রয়েছে।
 
+
+## মূল DOCX পৃষ্ঠা ৬
+
+**পৃষ্ঠা ৫-এর বাক্যের ধারাবাহিকতা**
+
+বক্তা বলেন, Half-Yearly Supply Zone-এর ভেতরেও Selling Pressure-এর একটি Origin থাকতে পারে। চার্টে তিনি সেই Selling Origin দেখান। আগের Price Movement-এ Price Supply Zone-এর আরও গভীরে যাওয়ার চেষ্টা করছিল। কিন্তু Selling-এর Origin বা Pending Order-এর একটি অংশ Trigger হওয়ার পর Price সেখান থেকে দ্রুত নিচে নেমে আসে।
+
+Price নেমে এসে আগে চিহ্নিত একটি Demand Area-তে পৌঁছায় এবং সেখান থেকে আবার Recover করে। পরে Price আবার উপরের দিকে যায়। বক্তা দেখান, Price Supply Zone প্রায় অতিক্রম করে ফেলেছে, কিন্তু এখনো প্রয়োজনীয় Candle Close হয়নি।
+
+**13:16 — Selling Origin থেকে পুনরায় Selling Pressure**
+
+বক্তা ব্যাখ্যা করেন, আগের Selling Origin-এ Price পৌঁছানোর পর আবার Selling Pressure তৈরি হয়। Price সেই চাপের কারণে নিচে নেমে নির্দিষ্ট Demand Area-তে আঘাত করে এবং সেখান থেকে Recover করে।
+
+**13:56 — Supply Zone-এর ভেতরে বাধা ও Demand-এর শক্তি**
+
+বক্তা বলেন, Top-down Approach দেখে কারও মনে হতে পারে Price Half-Yearly ও Quarterly Demand Zone থেকে উঠে এসেছে, তাই এখন শুধু ওপরে যাওয়ার কথা। কিন্তু বাস্তবে Price-এর পথে একাধিক বাধা এসেছে। Half-Yearly Demand Zone-এর Proximal Line কিছু সময় Price-কে থামিয়েছে; পরে Half-Yearly-এর আরেকটি Supply Zone-এর Proximal Line-ও বাধা দিয়েছে।
+
+এসব বাধা অতিক্রম করে Price ধীরে ধীরে Rally চালিয়ে যায় এবং শেষ পর্যন্ত আগের Selling Pressure-এর Origin-এ পৌঁছায়। সেখানে আবার কিছু Selling Pressure আসে। সেটিকে সামাল দিতে একটি শক্তিশালী Demand Zone প্রয়োজন বলে বক্তা ব্যাখ্যা করেন।
+
+**14:37 — শক্তিশালী Demand Zone-এর প্রতিক্রিয়া**
+
+বক্তা দেখান, একটি Green Candle না তৈরি হলে সংশ্লিষ্ট Demand Zone-টিকে শক্তিশালী বলা যেত না। কিন্তু Price Aggressively Zone-টি অতিক্রম করে ওপরে উঠেছে। এই Zone Price-কে থামিয়েছে এবং ওপরে নিয়ে গেছে।
+
+এরপর Drop-Base-Rally ধরনের Demand Zone-এও আবার Entry-এর সুযোগ তৈরি হয়েছে। বক্তা বলেন, যখন একের পর এক Demand Zone কাজ করতে থাকে এবং Price সেগুলোকে Respect করে, তখন বাজারে এমন ধারণা তৈরি হতে পারে যে Supply Zone-গুলো ভেঙে যাওয়ার সময় ঘনিয়ে এসেছে।
+
+**15:18 — Federal Bank উদাহরণ: Tested Supply Zone কেন Target ছিল না**
+
+বক্তা আগের Federal Bank উদাহরণে ফিরে বলেন, Tested Supply Zone-কে কেন Target হিসেবে নেওয়া হয়নি এবং তার ওপরের Area কেন বিবেচনা করা হয়েছিল। তাঁর ব্যাখ্যা অনুযায়ী, সেই সময় Monthly Chart-এ দেখা গিয়েছিল যে একাধিক Monthly Demand Zone কাজ করছে এবং ধীরে ধীরে Supply Zone-গুলোও Breach হচ্ছে।
+
+যখন অনেকগুলো Demand Zone ধারাবাহিকভাবে Respect হয় এবং Price ধীরে ধীরে ওপরে এগোয়, তখন কোনো Tested Supply Zone শেষ পর্যন্ত ভেঙে যেতে পারে—এমন সম্ভাবনা তৈরি হয়। তবে এটিকে নিশ্চিত ভবিষ্যদ্বাণী হিসেবে নেওয়া যাবে না।
+
+## মূল DOCX পৃষ্ঠা ৭
+
+**পৃষ্ঠা ৬-এর ব্যাখ্যার ধারাবাহিকতা**
+
+বক্তা বলেন, Price-এর নিচে একাধিক Demand Zone ধারাবাহিকভাবে কাজ করছে, আর Supply Zone-গুলো Price-কে থামানোর চেষ্টা করছে। Price ধীরে ধীরে ওপরে উঠতে থাকলে অনেকগুলো চার্ট-সংকেত একসঙ্গে দেখে Supply Zone ভাঙার সম্ভাবনা সম্পর্কে একটি ধারণা তৈরি হতে পারে।
+
+তবে Price কোনো Supply Zone-এর ওপরে সাময়িকভাবে চলে গেলেই সেটি ভেঙে গেছে বলা যাবে না; প্রয়োজনীয় Close না হওয়া পর্যন্ত অপেক্ষা করতে হবে। পরে Price আবার ওপরে উঠতে পারে এবং শেষ পর্যন্ত Zone ভাঙতেও পারে, কিন্তু সেটি আগে থেকে অনুমান করা শিক্ষার্থীর কাজ নয়।
+
+**15:58 — Six Sense নয়, Rule-based Trade**
+
+বক্তা বলেন, Supply Zone শেষ পর্যন্ত ভাঙতে পারে, কিন্তু আগে থেকেই এমন অনুমান করা শিক্ষার্থীর কাজ নয়। নিয়মভিত্তিক Trade Setup পাওয়া গেলে সেটি বিবেচনা করা যায়। তবে চার্টের বড় ছবি বুঝতে পারলে Demand ও Supply কীভাবে কাজ করছে, Price Demand Zone থেকে উঠে কোন কোন Supply Zone-এ বাধা পাচ্ছে—এসব বোঝা যায়।
+
+তিনি আরও বলেন, কোনো Candle কীভাবে Base Candle-এ পরিণত হলো, সেটিও ছোট Time Frame-এ গিয়ে ভালোভাবে দেখা যায়।
+
+**16:40 — ছোট Time Frame-এ Demand Zone এবং ভুল সিদ্ধান্তের ঝুঁকি**
+
+বক্তা ছোট Time Frame-এ একটি Drop-Base-Rally Demand Zone দেখান। Zone-টি তাঁর কাছে পরিষ্কার ও সুন্দর মনে হলেও Price সেটিকে ভেঙে দিয়েছে। তাঁর ব্যাখ্যা, Price Half-Yearly-এর Supply Zone-এর Origin-এ পৌঁছেছিল; সেই বড় Time Frame-এর প্রেক্ষাপট না দেখলে ছোট Demand Zone-টিকে অতিরিক্ত গুরুত্ব দেওয়া হতে পারে।
+
+তিনি বলেন, চার্টে শুধু ছোট ছোট Demand Zone Mark করে রাখলে Ashok Leyland-এর মতো উদাহরণে ভুল হতে পারে। Price ধারাবাহিকভাবে ওপরে উঠলেও মাঝখানে অনেক ছোট Demand Zone তৈরি হয়; কিছু Zone কাজও করে। ফলে কোনো একটি ছোট Zone-কে খুব শক্তিশালী মনে হতে পারে, অথচ বড় Time Frame-এর Supply Zone তখনও Price-এর ওপরে বাধা হিসেবে রয়েছে।
+
+**17:20 — Quarterly ও Monthly Demand/Supply Mark করা জরুরি**
+
+বক্তা বলেন, শুধু Daily Chart-এ ভালো Execution এবং শক্তিশালী Uptrend দেখে Aggressive বা Conservative সিদ্ধান্ত নেওয়া ঠিক নয়। Monthly ও Half-Yearly Zone আগে Mark করা থাকলে এই ধরনের ভুলের সম্ভাবনা কমে।
+
+তাঁর পরামর্শ, চার্টে কাজ শুরু করার সময় অন্তত Quarterly এবং Monthly Demand/Supply Zone Box আকারে Mark করতে হবে। Proximal ও Distal Line দিয়ে Zone চিহ্নিত করা যেতে পারে, কিন্তু বড় Time Frame-এর Demand/Supply Box যেন চার্টে থাকে। এতে ছোট Time Frame-এর সংকেতকে ভুলভাবে ব্যাখ্যা করার ঝুঁকি কমে।
+
+## মূল DOCX পৃষ্ঠা ৮
+
+**18:01 — Daily Execution দেখে MIT Trade নেওয়ার ঝুঁকি**
+
+বক্তা বলেন, Daily Chart-এ শক্তিশালী Uptrend দেখে কারও মনে হতে পারে MIT Trade নেওয়া যায়, অথবা 125-minute Chart-এ Execution খোঁজা যায়। Weekly Location-ও তৈরি হতে পারে এবং সে ক্ষেত্রে 125-minute Execution-সহ MIT Trade-এর পরিকল্পনা করা সম্ভব।
+
+কিন্তু এই উদাহরণে Price সদ্য একটি শক্তিশালী Half-Yearly Supply Zone-এ পৌঁছেছে। তাই Daily Execution যত ভালোই দেখাক, সেখান থেকে Stop Loss হওয়ার যথেষ্ট ঝুঁকি রয়েছে।
+
+**18:43 — শক্তিশালী Supply Zone-এ পৌঁছানোর পর অপেক্ষা**
+
+বক্তা Half-Yearly Supply Zone-এর Quality আবার পরীক্ষা করতে বলেন। তাঁর মতে, Zone-টি শক্তিশালী হওয়ায় এখান থেকে Selling Pressure তৈরি হওয়ার সম্ভাবনা রয়েছে। বড় Time Frame-এর একটি Candle-এ Price ওপরে উঠেছে বলে ছোট Time Frame-এর সব বাধা অদৃশ্য হয়ে যায় না।
+
+এ ধরনের অবস্থায় Price হয় Supply Zone অতিক্রম করে প্রয়োজনীয় Close দেবে, নয়তো Zone-এর ভেতরে বা নিচে প্রতিক্রিয়া দেখাবে। এর আগে অনুমাননির্ভর সিদ্ধান্ত না নিয়ে অপেক্ষা করতে হবে।
+
+**19:24 — নতুন Price Action তৈরি হওয়া পর্যন্ত No-trade**
+
+বক্তা বলেন, Price যখন Supply Zone-এর খুব কাছে রয়েছে, তখন আশপাশের Demand Zone দেখে সরাসরি Trade নেওয়া উচিত নয়। কয়েক দিন Stock-টি পর্যবেক্ষণ করে নতুন Candle ও Price Action তৈরি হতে দিতে হবে।
+
+দুটি সম্ভাবনা থাকতে পারে: Price Supply Zone অতিক্রম করে ওপরে Close দিলে Aggressive পরিকল্পনা করা যেতে পারে; অথবা Price নিচে নেমে নির্দিষ্ট Demand Zone-এ এলে তখন Trade বিবেচনা করা যেতে পারে। নতুন Price Action না পাওয়া পর্যন্ত অনুমান না করার পরামর্শ দেন।
+
+**20:05 — Monthly ও Weekly Demand Zone থেকে Entry**
+
+Price আবার ওপরে যাওয়ার চেষ্টা করে Half-Yearly Zone-এর ভেতরে থাকা একটি Monthly Origin-এ পৌঁছায়। সেখান থেকে Selling Pressure আসে। পরে Price একটি Monthly Demand Zone-এ আসে, যেখানে Weekly Demand Zone-ও রয়েছে। বক্তার উদাহরণে এই Area থেকে Entry-এর সুযোগ তৈরি হয়।
+
+Entry-এর পর কাছাকাছি কয়েকটি Supply Zone Price-কে থামানোর চেষ্টা করে, কিন্তু শক্তিশালী Monthly Demand Zone থেকে Price আবার ওপরে যেতে থাকে।
+
+## মূল DOCX পৃষ্ঠা ৯
+
+**20:46 — Weekly Demand Zone-এর ধারাবাহিক প্রতিক্রিয়া**
+
+বক্তা বলেন, Price ওপরে ওঠার সময় শুধু Daily Chart দেখে Demand Zone-এর Quality বিচার করা ঠিক নয়। Weekly Chart-এ পুরো Structure দেখতে হবে। Monthly ও Weekly Demand Zone-এ Price পৌঁছানোর পর একের পর এক Weekly Demand Zone কাজ করেছে।
+
+একটি Supply Zone Price-কে কিছুটা নিচে নামালেও পরে Weekly Demand Zone আবার কাজ করেছে এবং Price ওপরে উঠেছে। বক্তা বলেন, একাধিক Weekly Demand Zone থেকে Entry-এর সুযোগ তৈরি হয়েছে এবং সেগুলো Price-কে সমর্থন করেছে।
+
+এরপর Price Monthly Zone-এর ওপরের Origin-এ পৌঁছে আবার Selling Pressure-এর মুখোমুখি হয়। সেখানে Price সাময়িকভাবে আগের High অতিক্রম করলেও প্রয়োজনীয় Close দিতে পারেনি।
+
+**21:27 — Close ছাড়া Breakout নিশ্চিত নয়**
+
+বক্তা বলেন, Price কোনো Supply Zone-এর ওপরের দিকে গেলেও যদি সেখানে Close না দেয়, তাহলে Price নিশ্চিতভাবে আরও ওপরে যাবে বলা যাবে না। Close হলে কিছু Confirmation পাওয়া যেত; তার আগে ওপরে যাওয়ার ধারণা কেবল Expectation, যা যেকোনো সময় ব্যর্থ হতে পারে।
+
+তাঁর মতে, নিয়ম অনুসারে Weekly ও Monthly Demand Zone কাজ করছে—তাই Price-কে একটি শক্তিশালী Area-তে আসতে দেওয়া উচিত। কোনো Weekly Demand Zone নিয়ে সন্দেহ থাকলে সেটি বাদ দেওয়া যেতে পারে। Aggressive বা Conservative হিসেবে Zone-এর শ্রেণিবিভাগ নিয়েও সন্দেহ থাকলে সেটি জোর করে ব্যবহার না করে অপেক্ষা করতে হবে।
+
+**22:10 — বিকল্প Weekly Demand Zone চিহ্নিত করা**
+
+বক্তা বলেন, একটি Zone নিয়ে সন্দেহ থাকলেও তার নিচে আরও ভালো Weekly Demand Area থাকতে পারে। তিনি চার্টে একটি Weekly Demand Zone Mark করেন এবং নিচের আরেকটি সম্ভাব্য Area দেখান। এরপর Daily Chart-এ গিয়ে একই অংশ আরও বিস্তারিতভাবে দেখার কথা বলেন।
+
+## মূল DOCX পৃষ্ঠা ১০
+
+**22:59 — Demand Zone-এর প্রতিক্রিয়া এবং Buyers-এর শক্তি**
+
+বক্তা Price Action-এর ধারাবাহিকতা ব্যাখ্যা করেন। প্রথমে একটি Area Price-কে থামায়। এরপর Price আবার ওপরে ওঠে; Monthly Zone-এর একটি অংশ থেকে Price আবার নিচে আসে। কোনো কোনো Zone Price-কে খুব বেশি নিচে নামাতে পারেনি, কিন্তু Monthly Origin থেকে তুলনামূলক বড় Selling Pressure এসেছে।
+
+তারপরও Monthly Demand Zone Respect হচ্ছে। বক্তার মতে, এটি Buyers-এর শক্তির একটি ইতিবাচক লক্ষণ। Price আবার ওপরে উঠে Daily Chart-এর ওপরের Origin-এ পৌঁছায়। Buyers এতটাই শক্তিশালী ছিল যে Price সেই Origin-ও অতিক্রম করে, কিন্তু তখনও প্রয়োজনীয় Close সম্পন্ন হয়নি।
+
+**23:40 — Breakout Close হলে Aggressive Plan, না হলে অপেক্ষা**
+
+বক্তা বলেন, Price যদি ওই Area-এর ওপরে Close দেয়, তাহলে Aggressive পরিকল্পনা শুরু করা যেতে পারে। কিন্তু Current Market Price থেকে সুযোগ মিস হয়ে গেলে কিছু করার প্রয়োজন নেই—দামকে তাড়া করে Entry নেওয়া উচিত নয়।
+
+অন্যদিকে Price নিচে নেমে এলে Weekly Demand Zone এবং Weekly ও Daily—দুই Time Frame-এ সমর্থিত Demand Zone বিবেচনা করা যেতে পারে। বক্তা নিজের পরিকল্পনার উদাহরণে বলেন, Weekly Zone-কে মূল Execution হিসেবে ধরে 125-minute Chart-এ Entry বিবেচনা করা সম্ভব।
+
+**24:20 — Weekly Execution-এর সঙ্গে Daily Chart-এর সহায়ক ভূমিকা**
+
+বক্তা পরিষ্কার করেন, তাঁর উদাহরণে Entry Daily Chart-এ নেওয়া হচ্ছে না; Execution মূলত Weekly Time Frame-এর Demand Zone-কে কেন্দ্র করে। Daily Chart-এ Area দেখানো হয়েছে, যাতে Weekly Zone-এর অবস্থান এবং Origin সম্পর্কে আরও ভালো ধারণা পাওয়া যায়।
+
+তিনি বলেন, Weekly Zone-কে কেন্দ্র করে Aggressive Entry বিবেচনা করা হচ্ছে, কারণ Daily Chart-এ তুলনামূলক ভালো Price Action দেখা যাচ্ছে। তবে Execution Time Frame হিসেবে Weekly Zone-ই বিবেচিত হচ্ছে।
+
+**25:01 — অভিজ্ঞতাভিত্তিক সিদ্ধান্ত ও Multiple Time Frame Analysis**
+
+বক্তা প্রশ্ন তোলেন, তাঁর Mark করা Weekly Zone-এ Multiple Time Frame Analysis-এর নিয়ম পুরোপুরি মিলে না গেলেও তিনি কেন Trade বিবেচনা করছেন। তিনি বলেন, এখানে তাঁর অভিজ্ঞতাভিত্তিক বিচার কাজ করছে। তবে বাক্যটি পরবর্তী পৃষ্ঠায় অব্যাহত রয়েছে; পরবর্তী ব্যাখ্যা এখানে যোগ করা হয়নি।
