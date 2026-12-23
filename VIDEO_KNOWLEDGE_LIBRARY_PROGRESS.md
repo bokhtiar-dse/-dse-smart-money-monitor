@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, 56 pages | 35/56 pages | In progress; pages 1–35 committed and verified | Pending until translation complete | Next pages 36–40 |
+| 15 — Revision Class | Yes, 56 pages | 40/56 pages | In progress; pages 1–40 committed and verified | Pending until translation complete | Next pages 41–45 |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -100,7 +100,7 @@ Last verified: 2026-12-23
 ## Episode inventory found in ChatGPT Library
 Latest inventory: Episodes 3–16 (except 17), and Episodes 18–19. Episodes 1, 2 and 17 were not found in the inventory checked on 2026-12-23. Raw source file availability must be rechecked before starting each episode.
 Episodes 1, 2, and 17 were not found in the earlier inventory. Recheck if new source files are added.
-- Next episode to inspect: Episode 15 — Revision Class (verify page count, then start pages 1–5).
+- Current episode: Episode 15 — Revision Class; 40/56 pages translated. Next batch: pages 41–45.
 
 ## Resume protocol
 1. Read this tracker and inspect the latest GitHub commits.
@@ -1242,3 +1242,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source timestamps retained: 1:15:24, 1:16:06, 1:16:48, 1:17:30, 1:18:11, 1:18:52, 1:19:33, 1:20:13, 1:20:54, 1:21:35, 1:22:15, 1:22:56, 1:23:38, 1:24:23, 1:25:04, 1:25:44, 1:26:25, 1:27:05.
 - OCR-unclear Target amount on page 31 was not guessed. Speaker's market/news claims are attributed to the speaker, not presented as independently verified facts. Page 35 ends mid-sentence; continuation is not invented. Raw Hindi DOCX unchanged.
 - Episode 15 progress: 35/56 pages. Next batch: pages 36–40.
+
+
+## Episode 15 translation checkpoint — pages 36–40 — 2026-12-23
+- Original Hindi DOCX pages 36–40 read directly from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 36–40 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `7fd1194395a0f1d607646847b4dd233140082a96`; timestamp correction commit: `9c0ee647fa2b8cebdaa539bebd324f5a4e2c9010`.
+- Topics: practical Demand/Supply Zone logic; limitations of rigid pattern definitions; introduction to three-Time-Frame Analysis; SMA 50 simple trend method; Location, Intermediate and Execution Time Frames; Fresh Demand/Supply Location; Curve Analysis (Equilibrium, Low/High and Very Low/Very High on the Curve); Weekly trend with Daily execution; Trading-style-specific timeframe sets; conservative approach for small Time Frames; Trade Score and Entry Types.
+- Source timestamps retained: 1:27:47, 1:28:27, 1:29:08, 1:29:48, 1:30:30, 1:31:10, 1:31:52, 1:32:33, 1:33:15, 1:33:56, 1:34:36, 1:35:17, 1:35:57, 1:36:39, 1:37:20, 1:38:02, 1:38:44, 1:39:26.
+- OCR-unclear portions were not reconstructed. The final sentence on page 40 is incomplete and has not been invented. Raw Hindi DOCX unchanged.
+- Episode 15 progress: 40/56 pages. Next batch: pages 41–45.
