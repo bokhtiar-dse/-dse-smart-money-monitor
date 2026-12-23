@@ -460,14 +460,171 @@ Weekly Timeframe-এ Distal Line সর্বোচ্চ অংশে এবং
 
 ---
 
+
+## পৃষ্ঠা ১৬
+
+**46:07 — Body-to-Wick Marking কেন ব্যবহার করা হচ্ছে**
+
+তিনটি Base Candle থাকায় বক্তা Wick-to-Wick-এর পরিবর্তে Body-to-Wick Marking-কে বেশি উপযুক্ত মনে করছেন। আগের দিনের Marking-ও এই নিয়ম অনুযায়ী হওয়া উচিত ছিল।
+
+এখন নতুন করে উপরের অংশটি Mark করার পর Proximal Line-এর অবস্থান পরিবর্তিত হয়েছে। বক্তা দেখাচ্ছেন, আগের Proximal Line-এর সামান্য নিচে Entry নিলে Price Entry দিয়ে নিচের দিকে নেমে এসেছে। কিন্তু নতুন Proximal Line অনুযায়ী Entry রাখলে আগের Entry Miss হয়ে যেতে পারত।
+
+**46:50 — Entry Miss এড়াতে দুই ধরনের Marking বিবেচনা**
+
+এখানে মূল বিষয় খুব সহজ: একটি নির্দিষ্ট Proximal Line-এর ওপরে Entry এবং তার নিচে Stoploss—এটাই প্রাথমিক নিয়ম। কিন্তু Smaller Timeframe-এ গিয়ে Zone আরও Refine করা হচ্ছে, যাতে Entry-এর সম্ভাব্য Area আরও ভালোভাবে ধরা যায় এবং Entry Miss হওয়ার ঝুঁকি কমে।
+
+বক্তা দেখাচ্ছেন, Refined Area বিবেচনা করেও কিছু ক্ষেত্রে Entry Miss হতে পারে। তাই শুধু একটিমাত্র নিখুঁত Point খুঁজতে গিয়ে সম্ভাব্য Entry হারিয়ে ফেলা ঠিক নয়।
+
+**47:31 — Zone-এর ভেতরে একাধিক Pending Order থাকতে পারে**
+
+একটি Zone-এর মধ্যে বিভিন্ন জায়গায় Potential Pending Order থাকতে পারে। আগে যে Weekly Distal/Zone Area Mark করা হয়েছে, সেটি সবচেয়ে বেশি সম্ভাবনাময় জায়গা হতে পারে। তবে তার আশপাশের অন্যান্য Level-এও Pending Order থাকতে পারে।
+
+যদি Buying Pressure খুব শক্তিশালী হয়, Price সরাসরি নির্দিষ্ট Level-এ পৌঁছাতে পারে। কিন্তু স্বাভাবিক Buying Pressure থাকলে আগের Marking অনুযায়ী Proximal Line স্পর্শ করেও Price নিচের দিকে ফিরতে পারে। তাই শুধু Point-to-Point নিখুঁত Entry ধরার চেষ্টা করলে Entry Miss হওয়ার সম্ভাবনা থাকে।
+
+**48:14 — একাধিক Timeframe মিলিয়ে Entry Area দেখা**
+
+বক্তা বলছেন, দুই-তিনটি Timeframe পরিবর্তন করে দেখতে হবে কোন জায়গায় Entry Area সবচেয়ে যুক্তিযুক্তভাবে বসছে। এতে একদিকে সম্ভাব্য Pending Order-এর বেশি নির্ভুল অবস্থান বোঝা যায়, অন্যদিকে Entry Miss হওয়ার ঝুঁকিও বিবেচনায় থাকে।
+
+## পৃষ্ঠা ১৭
+
+**48:55 — একটি Zone-এ একবার Entry ও Target পেলেই যথেষ্ট**
+
+Overall Structure ভালো মনে হলে আগের শেখানো নিয়ম অনুযায়ী Entry নেওয়া হবে। Price পরে আবার একই Zone-এ ফিরে এলেও একই Setup-এ দ্বিতীয়বার Entry নেওয়ার কথা বলা হচ্ছে না। একবার Entry পাওয়া এবং Target অর্জিত হলে Trade শেষ।
+
+Zone-এর মধ্যে আরও কিছু অংশ অবশিষ্ট আছে বলে সেটিও বারবার Trade করার চেষ্টা করা ঠিক নয়। দ্বিতীয়বার Price একই জায়গা থেকে ঘুরে গেলেও তার Probability প্রথমবারের তুলনায় কম হতে পারে।
+
+**49:35 — Scalping সম্পর্কে সংক্ষিপ্ত মন্তব্য**
+
+বক্তা Scalping-এর কথা উল্লেখ করছেন। Scalping একটি আলাদা দক্ষতা, যা সময় ও অভিজ্ঞতার সঙ্গে ধীরে ধীরে শেখা যায়। নতুন কোনো শব্দ শুনলেই তার অর্থ জানার জন্য আলোচনার মূল বিষয় থেকে মনোযোগ সরিয়ে না নিতে বলা হচ্ছে।
+
+**50:19 — Daily Chart-এ আরও Marking প্রয়োজন হলে কী করবেন**
+
+এখন Daily Timeframe-এর একটি উদাহরণ দেখানো হচ্ছে। আগের Marking সরিয়ে আবার Proximal ও Distal Line নির্ধারণ করতে হবে। এরপর আরও ভালোভাবে Zone শনাক্ত করার জন্য Smaller Timeframe পরীক্ষা করা যেতে পারে।
+
+তবে এখানে একটি সীমাবদ্ধতা আছে। Chart-এর Data যদি অনেক পুরোনো হয়—যেমন ২০২০ বা ২০২২ সালের—তাহলে এত দূরের Data-তে Minute Timeframe-এর তথ্য নাও পাওয়া যেতে পারে।
+
+**50:59 — সবসময় Smaller Timeframe-এর Data পাওয়া যাবে না**
+
+যদি প্রয়োজনীয় Smaller Timeframe Data পাওয়া যায়, তাহলে Zone আরও Refine করা ভালো। কিন্তু Data না পাওয়া গেলে কোনো সমস্যা নেই; আগের Marking অনুযায়ী Zone রেখে দেওয়া যাবে।
+
+বক্তা তাই দুটি বিষয় একসঙ্গে বিবেচনা করছেন: মূল Timeframe-এর Marking এবং Smaller Timeframe-এ পাওয়া অতিরিক্ত তথ্য।
+
+**51:40 — Candlestick Breakdown-এর ভূমিকা**
+
+Monthly, Weekly ও Daily Timeframe-এর মধ্যে কোনটি বিবেচনা করা উচিত, তা বোঝার জন্য এবার Candlestick Breakdown শেখানো হবে।
+
+**51:43 — Candlestick Breakdown শুরু**
+
+বক্তা Drop-Base-Rally (DBR) Structure-এর তিনটি একই রকম Copy দেখাচ্ছেন। তিনটির মধ্যে শুধু Timeframe আলাদা:
+- প্রথমটি Daily।
+- দ্বিতীয়টি Weekly।
+- তৃতীয়টি Monthly।
+
+প্রশ্ন করা হচ্ছে—এই তিনটির মধ্যে কোনটি সবচেয়ে Powerful?
+
+## পৃষ্ঠা ১৮
+
+**52:24 — Daily, Weekly ও Monthly Zone-এর Strength তুলনা**
+
+তিনটি ছবির Leg-in, Base এবং Leg-out একই রাখা হয়েছে। অর্থাৎ Structure-এর অন্য কোনো পরিবর্তন নেই; শুধু Timeframe আলাদা।
+
+শিক্ষার্থীদের অধিকাংশের উত্তর—Monthly Timeframe সবচেয়ে Powerful। বক্তাও নিশ্চিত করছেন, একই Structure হলে বড় Timeframe-এর Zone ছোট Timeframe-এর তুলনায় বেশি Powerful।
+
+এর কারণ বোঝাতে Monthly Candle কীভাবে তৈরি হয়, তা ব্যাখ্যা করা হচ্ছে।
+
+**53:08 — Monthly Candle হলো পুরো মাসের Buying ও Selling-এর ফলাফল**
+
+একটি Monthly Candle সাধারণত মাসের Working Day-এর সংখ্যার ওপর নির্ভর করে প্রায় ২০ বা ২২টি Trading Day-এর ফলাফল ধারণ করে।
+
+ধরা যাক, একটি Green Monthly Candle তৈরি হয়েছে। এটি শুধু একদিনের Buying-এর ফল নয়। পুরো মাসের অধিকাংশ সময় Buyer Market-এর নিয়ন্ত্রণে ছিল বলেই এমন Candle তৈরি হয়েছে।
+
+মাসের মধ্যে Red Candle বা Selling একেবারেই হয়নি, এমন নয়। Selling হয়েছে; কিন্তু সামগ্রিকভাবে Buyer Price-কে উপরে নিয়ে যেতে সক্ষম হয়েছে।
+
+**53:52 — Weekly Candle পাঁচ দিনের ফলাফল**
+
+একটি Weekly Candle সাধারণত পাঁচ Working Day-এর Buying ও Selling-এর সম্মিলিত ফলাফল।
+
+ধরা যাক, সপ্তাহের প্রথম দুই দিন Seller শক্তিশালী ছিল। কিন্তু পরের তিন দিন Buyer শক্তিশালী হতে পারে। আবার প্রথম তিন দিন Seller এগিয়ে থাকলেও শেষ দুই দিনে শক্তিশালী Buying এসে সামগ্রিক ফল বদলে দিতে পারে।
+
+অর্থাৎ Weekly Candle একটি দিনের ফলাফল নয়; এটি পুরো পাঁচ দিনের সম্মিলিত ফলাফল।
+
+**54:34 — Higher Timeframe কেন বেশি Powerful**
+
+Weekly Candle-এর মধ্যে পাঁচ দিনের সামগ্রিক Market Control প্রতিফলিত হয়। Monthly Candle-এর মধ্যে পুরো মাসের Buying ও Selling-এর ফলাফল থাকে। তাই Monthly Candle Weekly ও Daily-এর তুলনায় বেশি শক্তিশালী তথ্য দেয়।
+
+একইভাবে Daily Candle কেবল একটি দিনের Performance দেখায়। এর চেয়ে ছোট Timeframe-এ গেলে 125 মিনিট, 75 মিনিট, 15 মিনিট এবং 5 মিনিটের Candle পাওয়া যায়। Timeframe যত ছোট হয়, Candle তত কম সময়ের কার্যক্রম প্রতিফলিত করে।
+
+## পৃষ্ঠা ১৯
+
+**55:14 — Quarterly, Half-Yearly ও Yearly Candle**
+
+Monthly-এর চেয়েও বড় Timeframe রয়েছে:
+- Quarterly Candle তিনটি Monthly Candle নিয়ে গঠিত।
+- Half-Yearly Candle ছয়টি Monthly Candle নিয়ে গঠিত।
+- Yearly Candle বারোটি Monthly Candle নিয়ে গঠিত।
+
+তাই Yearly Candle সবচেয়ে বড় সময়ের Buying ও Selling-এর ফলাফল প্রকাশ করে। পুরো বছরজুড়ে Buyer Market-এর নিয়ন্ত্রণ ধরে রাখতে পারলে Yearly Candle-এ সেই শক্তির প্রতিফলন দেখা যায়।
+
+**55:56 — October 2022 Monthly Candle-এর উদাহরণ**
+
+বক্তা October 2022-এর একটি Monthly Candle দেখাচ্ছেন। এই Candle কী বোঝাচ্ছে, তা যাচাই করতে Monthly Chart থেকে Daily Chart-এ যাওয়া হচ্ছে।
+
+October মাসের শুরু 30 September-এর পরবর্তী Trading Day থেকে এবং মাসের শেষ 31 October-এ। Chart-এ Vertical Line দিয়ে মাসের শুরু ও শেষের সীমা দেখানো হচ্ছে।
+
+**56:38 — একটি Green Monthly Candle-এর ভেতরে কী ঘটেছিল**
+
+পুরো মাসে Buying ও Selling—দুটিই হয়েছে। কিছু সময় Selling Price-কে নিচে নামিয়েছে এবং Red Candle তৈরি হয়েছে। আবার কিছু সময় Green Candle তৈরি হয়েছে।
+
+কিন্তু মাসের শেষের দিকে শেষ চার-পাঁচটি Candle Price-কে শক্তভাবে উপরে নিয়ে গেছে। সামগ্রিকভাবে অধিকাংশ সময় Buyer Market-এর নিয়ন্ত্রণে ছিল বলেই মাস শেষে একটি Green Monthly Candle তৈরি হয়েছে।
+
+অর্থাৎ Monthly Candle শুধু একটি মুহূর্তের অবস্থা নয়; পুরো মাসের Buying ও Selling-এর সম্মিলিত ফলাফল।
+
+**57:21 — Monthly Candle-এর Range Daily Chart-এ পরীক্ষা**
+
+এবার Monthly Candle-এর Opening ও Closing Price-এর মধ্যবর্তী Range Mark করা হচ্ছে। এরপর Smaller Timeframe-এ গিয়ে দেখা হচ্ছে, এই একই Range-এর মধ্যে কী ধরনের Daily Candle তৈরি হয়েছে।
+
+Monthly Chart-এ Candle-টি দেখতে খুব বড় বা অতিরিক্ত Explosive মনে না হলেও Daily Chart-এ গেলে এর ভেতরে একাধিক বড় Movement দেখা যেতে পারে।
+
+## পৃষ্ঠা ২০
+
+**58:04 — Monthly Candle ছোট দেখালেও তার ভেতরে বড় Movement থাকতে পারে**
+
+Monthly Candle-এর পুরো Range Daily Chart-এ খুলে দেখলে সেখানে চারটি Green Daily Candle দেখা যাচ্ছে। Monthly Chart-এ পুরো Movement একটি Candle হিসেবে দেখা গেলেও Daily Chart-এ সেটি কয়েকটি পৃথক Candle হিসেবে প্রকাশ পায়।
+
+তাই Monthly Timeframe-এ কোনো Candle তুলনামূলক ছোট দেখালেই সেটিকে দুর্বল মনে করা যাবে না। তার ভেতরে বড় Buying Potential থাকতে পারে।
+
+বক্তা বোঝাচ্ছেন, Monthly ও Daily Candle-এর শক্তি তুলনা করার সময় শুধু Chart-এ Candle কতটা বড় দেখাচ্ছে, তা নয়; Opening থেকে Closing পর্যন্ত Price কত দূরত্ব অতিক্রম করেছে, সেটিও বিবেচনা করতে হবে।
+
+**58:45 — Price Distance দিয়ে Strength বোঝানো**
+
+উদাহরণে Monthly Candle-এর Opening Price প্রায় ৮৯০ এবং Closing Price প্রায় ১,৩৪৯ টাকা বলা হচ্ছে। অর্থাৎ Opening থেকে Closing পর্যন্ত প্রায় ৪৫০ টাকার Movement হয়েছে।
+
+এরপর Daily Candle-এর Opening ও Closing-এর দূরত্ব দেখানো হচ্ছে। বক্তার দেওয়া উদাহরণে Daily Candle-এর Movement Monthly Candle-এর তুলনায় অনেক কম।
+
+**59:28 — বেশি Price Distance মানে বেশি শক্তিশালী Movement**
+
+যে Candle Opening থেকে Closing পর্যন্ত বেশি Price Distance অতিক্রম করেছে, সেই Candle-এর Movement তুলনামূলক বেশি শক্তিশালী বলে বিবেচিত হবে।
+
+এই উদাহরণে Monthly Candle প্রায় ৪৫০ টাকার Movement দেখিয়েছে, যেখানে Daily Candle-এর Movement অনেক কম। তাই Monthly Candle Daily এবং Weekly Candle-এর তুলনায় বেশি Powerful।
+
+**1:00:08 — আগের Monthly Candle-গুলোর উদাহরণ**
+
+এবার October-এর আগের September, August ও July মাসের Candle দেখানো হচ্ছে। বক্তা বলছেন, কিছু Monthly Candle Base Candle-এর মতো হয়েছে।
+
+এর অর্থ, ওই মাসগুলোতে Buyer ও Seller-এর মধ্যে প্রতিযোগিতা চলেছে, কিন্তু মাস শেষে Price খুব বেশি দূরে যেতে পারেনি। মাসের শুরুতে Price যে Level-এর কাছাকাছি ছিল, মাসের শেষে আবার প্রায় সেই Level-এই ফিরে এসেছে।
+
+মাসের মধ্যে Buyer Price উপরে তুলেছে, Seller নিচে নামিয়েছে; কিন্তু সামগ্রিকভাবে কোনো পক্ষই স্পষ্ট নিয়ন্ত্রণ প্রতিষ্ঠা করতে পারেনি। ফলে Monthly Candle-গুলো Base-এর মতো হয়েছে। আলোচনা পরের পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 5 — Trading Psychology: Your Mind vs News
 - Raw Transcript: 51 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–১৫ / ৫১
-- এই Checkpoint: পৃষ্ঠা ১১–১৫
-- Translation commit: `7427b92a68b4a4cca3256d58a0e3c7d582e6175f` — commit ও read-back verified
+- অনূদিত পৃষ্ঠা: ১–২০ / ৫১
+- এই Checkpoint: পৃষ্ঠা ১৬–২০
+- Translation commit: pending verification
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
