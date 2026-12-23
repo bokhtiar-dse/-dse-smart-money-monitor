@@ -118,3 +118,121 @@ Chart-এ বড় ও মোটা Demand Zone-টি Location Time Frame-এর;
 **12:31 — আগের শেখা ধারণার উন্নত প্রয়োগ**
 
 বক্তা বলেন, এই অংশটি আগের ক্লাসে Mahabharata-র উদাহরণ দিয়ে বোঝানো ধারণারই ধারাবাহিকতা। এখন সেটিকে আরও Advanced পর্যায়ে নেওয়া হবে। Price যদি Higher Time Frame Supply Zone-কে অতিক্রম করে তার ওপরে Closing দেয়, তাহলে ওই Supply Zone ভেঙে গেছে বলে বিবেচনা করা যেতে পারে। এটি পরবর্তী পৃষ্ঠায় চলমান আলোচনা; এখানে মূল DOCX-এর পৃষ্ঠা শেষ হয়েছে।
+
+## পৃষ্ঠা ৬
+
+**13:11 — Higher Time Frame Supply ভাঙার পর Long বিবেচনা**
+
+বক্তা আগের Chart-এর উদাহরণ চালিয়ে বলেন, Supply Zone ভেঙে Price তার ওপরে চলে গেলে এরপর Long নেওয়া যেতে পারে; তখন সেটি চলার সম্ভাবনাও তৈরি হয়। তবে কোন Time Frame-এর Closing বিবেচনা করতে হবে—১২৫ মিনিটের, নাকি Weekly—তা নির্ভর করবে Demand Zone-এর শক্তির ওপর।
+
+যদি Demand Zone শক্তিশালী হয়, তাহলে ১২৫ মিনিটের Closing বিবেচনা করা যায়। Daily Closing পাওয়া গেলে আরও ভালো; Weekly Closing পাওয়া গেলে সেটি আরও শক্তিশালী Confirmation হতে পারে। Weekly Candle-এর Closing পাওয়ার জন্য Price-কে কয়েক দিন ওই এলাকায় থাকতে হতে পারে। Weekly Candle বন্ধ হওয়ার পর Entry পাওয়া গেলে বক্তার মতে সম্ভাবনা আরও বেশি হতে পারে।
+
+**13:52 — Confirmation-এর স্তর: Good, Better, Best**
+
+বক্তা বোঝান, ১২৫ মিনিটের Closing-এর পরও Trade চলার সম্ভাবনা আছে; আবার Weekly Closing পাওয়া গেলে সম্ভাবনা কিছুটা বাড়তে পারে। তিনি এটিকে Good, Better, Best-এর মতো পার্থক্য হিসেবে ব্যাখ্যা করেন। Weekly Candle না হলেও এক বা দুটি Candle তৈরি হয়ে Daily Candle ভালো Closing দিলে সেটিও ইতিবাচক হতে পারে। Zone-এর Area যদি খুব ভালো হয়, তাহলে ১২৫ মিনিটের Closing-ও যথেষ্ট শক্তিশালী হতে পারে।
+
+**14:32 — Price Closing দিয়েছে কি না, তার ভিত্তিতে সিদ্ধান্ত**
+
+বক্তা সারসংক্ষেপ করেন: Price যদি Supply Zone-এর ওপরে Closing দেয়, তাহলে Aggressive Demand Zone-ও Trade করা যেতে পারে। Closing না দিলেও Area খুব ভালো হলে সেখান থেকে Trade নেওয়ার সুযোগ থাকতে পারে। কিন্তু Price যদি ওই Supply Zone-এ গিয়ে ধাক্কা খেয়ে নিচে নেমে আসে, তাহলে ওই জায়গায় নতুন Long না নিয়ে নিচের Demand Zone-এ মনোযোগ দেওয়া উচিত।
+
+এরপর Price উপরে উঠতে উঠতে অন্য কোনো Supply Zone-এ পৌঁছে আবার নিচে নামলে, সেটি Trade করা হবে কি না—তা নির্ভর করবে Zone-এর Quality এবং Time Frame-এর ওপর।
+
+**15:14 — Higher Time Frame Supply ইতিমধ্যে কাজ করেছে কি না**
+
+বক্তা বলেন, Weekly Supply Zone-এ Price পৌঁছে সেখান থেকে উল্লেখযোগ্য দূরত্ব নিচে নেমে এলে ওই Weekly Supply-এর Pending Order Trigger হয়ে থাকতে পারে এবং Price-কে নিচে নিয়ে আসতে পারে। সে ক্ষেত্রে নিচের ১২৫ মিনিটের Execution Zone থেকেও Price আবার উঠতে পারে। অর্থাৎ Weekly Supply এবং ১২৫ মিনিটের Execution—দুটিই নিজ নিজ প্রেক্ষাপটে কাজ করতে পারে।
+
+তবে Zone-এর Quality যত বেশি হবে, তার প্রভাবও তত বেশি হতে পারে। বক্তা এই উদাহরণটি আরও ব্যাখ্যা করতে গিয়ে পরবর্তী পৃষ্ঠায় আলোচনা চালিয়ে যান।
+
+## পৃষ্ঠা ৭
+
+**15:56 — Supply Zone-এর Quality এবং তার বিপরীতে Demand Zone**
+
+বক্তা একটি Reversal Pattern-এর উদাহরণ দেন। Price যে Origin থেকে নিচে নেমেছিল, সেই Origin-এর গুণগত মানের ওপর নির্ভর করে Price কোথায় গিয়ে থামতে পারে। যদি Monthly Supply Zone থেকে Price নেমে আসে, তাহলে শুধু Lower Time Frame-এর Execution-এর ওপর নির্ভর করা যথেষ্ট নয়। Location-ও অত্যন্ত শক্তিশালী হতে হবে।
+
+উদাহরণস্বরূপ, Monthly Supply Zone সাধারণ মানের হলে এবং তার বিপরীতে Weekly Demand Zone অসাধারণ শক্তিশালী হলে, Weekly Demand Zone হয়তো Monthly Supply-এর চাপ সামলাতে পারে। কিন্তু Weekly Demand সাধারণ মানের হলে সেটি ভেঙেও যেতে পারে।
+
+**16:37 — Higher Time Frame Support-এর মূলনীতি**
+
+বক্তা বলেন, Price কোন Time Frame-এর Supply Zone থেকে নিচে আসছে এবং তার বিপরীতে কোন Time Frame-এর Demand Zone রয়েছে—এই দুইয়ের তুলনাই Higher Time Frame Support বোঝার ভিত্তি।
+
+- Price যদি Monthly Supply থেকে নিচে নামে, তাহলে সাধারণভাবে তার বিপরীতে Monthly Demand Zone-কে অগ্রাধিকার দিতে হবে।
+- Weekly Demand কেবল তখন বিবেচনা করা যেতে পারে, যখন Weekly Demand Zone অসাধারণ শক্তিশালী, Monthly Supply তুলনামূলক সাধারণ মানের এবং Trend-সহ অন্যান্য প্রেক্ষাপট Weekly Demand-এর পক্ষে থাকে।
+- Price যদি Quarterly Supply থেকে নামে, তাহলে তার বিপরীতে Quarterly Demand Zone খুঁজতে হবে।
+- Monthly Demand বিবেচনা করলে দেখতে হবে Quarterly Supply তুলনামূলক দুর্বল এবং Monthly Demand বিশেষভাবে শক্তিশালী কি না।
+
+বক্তা সতর্ক করেন, এমন পরিস্থিতিতে শুধু Daily-এর কোনো Demand Zone দেখে Trade নেওয়া উচিত নয়।
+
+**17:18 — Aggressive হতে গিয়ে Higher Time Frame Supply ভুলে যাবেন না**
+
+বক্তা বলেন, Price যদি ইতিমধ্যে Weekly Supply Zone-এ পৌঁছে থাকে, তাহলে তার নিচে নতুন Demand Zone তৈরি হয়েছে এবং Green Candle শক্তিশালী দেখাচ্ছে—শুধু এ কারণে সেটিকে Trade করা ঠিক নয়। Price সরাসরি নিচে নেমে যেতে পারে। যদি Supply Zone-এর Reversal শক্তিশালী হয়, Price আরও নিচের শক্তিশালী Demand Zone-এ গিয়ে থামতে পারে।
+
+তবে সবসময় শুধু Origin-এর জন্য অপেক্ষা করাও ঠিক নয়। Price কখনো না কখনো Weekly বা Monthly Supply Zone-এ পৌঁছাবে। তাই Supply Zone-এর Quality এবং তার বিপরীতে যে Demand Zone Trade করতে চাইছেন, তার Quality—এই দুইটি তুলনা করতে হবে।
+
+বক্তা নোট করতে বলেন: Price যদি Monthly Supply Zone থেকে নিচে আসে, তাহলে বিপরীতে Monthly Demand Zone-কে অগ্রাধিকার দিতে হবে। Weekly Demand কেবল তখন বিবেচনা করা যাবে, যখন সেটি অসাধারণ শক্তিশালী এবং Monthly Supply তুলনামূলক সাধারণ মানের।
+
+## পৃষ্ঠা ৮
+
+**18:00 — Supply-এর Time Frame অনুযায়ী বিপরীত Demand নির্বাচন**
+
+আগের পৃষ্ঠার নোটটি সম্পূর্ণ করে বক্তা বলেন, Monthly Supply-এর বিপরীতে সাধারণভাবে Monthly Demand-ই অগ্রাধিকার পাবে। Weekly Demand তখনই বিবেচনা করা যায়, যখন Weekly Demand অসাধারণ শক্তিশালী, Monthly Supply সাধারণ মানের এবং Trend-সহ অন্যান্য বিষয় Weekly Demand-এর পক্ষে থাকে। একইভাবে Price যদি Quarterly Supply থেকে আসে, তাহলে তার বিপরীতে Quarterly Demand Zone বিবেচনা করতে হবে।
+
+**18:40 — Top-Down Approach কী**
+
+বক্তা বলেন, Higher Time Frame Support-এর পাশাপাশি Top-Down Approach অনুসরণ করতে হবে। Top-Down Approach হলো Stock-কে প্রথমে Higher Time Frame থেকে Scan করে ধাপে ধাপে Lower Time Frame-এর দিকে আসা। আপনি DIT, WIT, MIT বা AIT—যে ধরনের Trade-ই নিন না কেন, যতটা সম্ভব বড় Time Frame আগে দেখতে হবে।
+
+- MIT Trade হলে Monthly Location দেখা হয়।
+- WIT Trade হলে Weekly Location দেখা হয়।
+- DIT Trade হলে Daily Location দেখা হয়।
+
+তবে বক্তা আরও জোর দিয়ে বলেন, যে কোনো ধরনের Trade নেওয়ার আগে তিনি প্রথমে Yearly Time Frame খুলে দেখেন। শুরুতে চাইলে Quarterly থেকে শুরু করা যায়; কিন্তু ধীরে ধীরে Yearly, Half-Yearly, Quarterly এবং Monthly—এই ধারায় বিশ্লেষণ করা আরও ভালো। এমনকি DIT Trade নিলেও Higher Time Frame-এর সামগ্রিক অবস্থা জানা জরুরি।
+
+**19:22 — সব Trade-এর আগে বড় Time Frame পরীক্ষা**
+
+বক্তা বলেন, শুধু MIT Trade নিচ্ছেন বলে Quarterly দেখার প্রয়োজন নেই—এমন ভাবা যাবে না। সব ধরনের Trade-এর ক্ষেত্রেই বড় Time Frame-এর ছবি জানা দরকার। তাঁর পছন্দের ধারাবাহিকতা হলো Yearly → Half-Yearly → Quarterly → Monthly; তবে শুরুতে Quarterly থেকে শুরু করা যেতে পারে।
+
+**20:05 — অসাধারণ Lower Time Frame Setup-ও ব্যর্থ হতে পারে**
+
+বক্তা বলেন, Daily বা ১২৫ মিনিটের Chart-এ ৭/৮ বা তারও ভালো মানের Setup দেখা গেলেও সেটি Stop Loss হতে পারে, যদি Price কোনো Quarterly, Monthly অথবা শক্তিশালী Weekly Supply Zone-এ পৌঁছে যায়।
+
+তিনি উদাহরণ দেন: Price Zigzag করে নিচে নেমে Monthly Demand Zone-এ পৌঁছেছে। সেই অবস্থায় ১৫ মিনিটের DIT Execution যতই শক্তিশালী হোক, Monthly Demand Zone-এর ভেতর থেকে Price দ্রুত উপরে উঠে যেতে পারে এবং Daily বা Weekly-এর Lower Time Frame Location ভেঙে দিতে পারে। তাই শুধু ছোট Time Frame-এর Setup দেখে Long নেওয়া বিপজ্জনক হতে পারে।
+
+## পৃষ্ঠা ৯
+
+**20:46 — Monthly Demand-এ পৌঁছালে DIT Long-এর ঝুঁকি**
+
+বক্তা আগের উদাহরণটি চালিয়ে বলেন, Price যখন Monthly Demand Zone-এ পৌঁছে যায়, তখন ১৫ মিনিটের Execution Zone-এ অসাধারণ Setup তৈরি হলেও Price সরাসরি উপরে উঠে পুরো Execution ও Daily Location অতিক্রম করে যেতে পারে। Weekly-এর কোনো Origin Zone সাময়িকভাবে Price ধরে রাখতে পারে, কিন্তু সেটি নিশ্চিত নয়। সামান্য Correction-এর পর Price আবার Higher High তৈরি করতে পারে।
+
+তাই Price যদি Monthly Supply Zone-এ পৌঁছে থাকে, তাহলে সেই অবস্থায় কোনো DIT Long নেওয়া উচিত নয়—Uptrend যত শক্তিশালীই হোক। Monthly Supply সাধারণ মানের হলেও DIT Stop Loss হওয়ার সম্ভাবনা থাকে; Supply আরও শক্তিশালী হলে WIT Trade-ও Stop Loss হতে পারে। ১২৫ মিনিটের Execution যত ভালোই দেখাক, Higher Time Frame Supply-এর ঝুঁকি উপেক্ষা করা যাবে না।
+
+**22:07 — আগের ক্লাসের নিয়ম মানলেও কেন Stop Loss হতে পারে**
+
+বক্তা বলেন, কেউ হয়তো প্রথম ১০টি Episode-এর নিয়ম মেনে Location, Execution এবং Trend—সবকিছু ভালোভাবে যাচাই করেছেন; তবু Trade Stop Loss হতে পারে। কারণ তিনি হয়তো খেয়াল করেননি যে Price ইতিমধ্যে Monthly Demand বা Monthly Supply Zone-এ পৌঁছে গেছে।
+
+WIT Trade-এর ক্ষেত্রে Weekly Location এবং DIT Trade-এর ক্ষেত্রে Daily Location দেখা যথেষ্ট নয়। Quarterly বা Half-Yearly Supply Zone-এর মতো আরও বড় Time Frame-এর Supply-ও MIT Trade-কে Stop Loss করাতে পারে।
+
+**23:29 — নিজের Trade Setup-এর চেয়ে বড় Time Frame-এর Zone এলে Conservative হন**
+
+বক্তা মূল নিয়মটি স্পষ্ট করেন: আপনি যে ধরনের Trade নিচ্ছেন, তার Location Time Frame-এর চেয়ে বড় কোনো Time Frame-এর Supply Zone সামনে এলে Conservative হতে হবে। উদাহরণস্বরূপ, Monthly Supply থেকে Price নিচে নামলে তার বিপরীতে Monthly Demand Zone খোঁজা উচিত। Quarterly Supply থেকে নামলে Quarterly Demand Zone বিবেচনা করতে হবে।
+
+**24:10 — Higher Time Frame Supply-এর ওপরে Closing না হওয়া পর্যন্ত সতর্কতা**
+
+বক্তা বলেন, Price কোনো Higher Time Frame Supply Zone-এ পৌঁছে সেটি Test করার পর যতক্ষণ না ওই Supply Zone-এর ওপরে Closing দিচ্ছে, ততক্ষণ Aggressive হওয়া উচিত নয়। Supply Zone-এর ওপরে কোনো Demand Zone তৈরি হয়ে সেখানে Trade Setup পাওয়া গেলেও Supply-এর ওপরে Closing না হওয়া পর্যন্ত সতর্ক থাকতে হবে।
+
+শুধু Price উপরে Spike দিয়ে আবার নিচে নেমে এলে সেটিকে যথেষ্ট Confirmation বলা যাবে না। Supply-এর ওপরে Closing হওয়ার পর Location, Execution এবং অন্যান্য বিষয় ভালো থাকলে Aggressive Approach বিবেচনা করা যেতে পারে।
+
+**24:50 — Top-Down Approach-এর ন্যূনতম নিয়ম**
+
+বক্তা বলেন, আজ থেকে আগের ১০টি Episode-এ শেখা যেকোনো Trade নেওয়ার আগে অন্তত Quarterly Time Frame পরীক্ষা করতে হবে। ধীরে ধীরে Yearly ও Half-Yearly Time Frame-ও দেখতে হবে। Higher Time Frame Support এবং Top-Down Approach—দুটির মূল ধারণা প্রায় একই: বড় Time Frame-এর প্রেক্ষাপট না জেনে ছোট Time Frame-এর Trade নেওয়া যাবে না।
+
+তিনি Closing Concept বা Achievement-ও একসঙ্গে বিবেচনা করতে বলেন। Supply Zone-এর ওপরে Closing হলে Trade-এর পক্ষে Confirmation পাওয়া যায়; Closing ছাড়া Price ফিরে এলে ঝুঁকি বেশি থাকতে পারে।
+
+## পৃষ্ঠা ১০
+
+**25:30 — Intraday Trade-এর জন্য অতিরিক্ত সতর্কতা**
+
+বক্তা বলেন, Sector Support বা EMA-এর মতো বিষয় কোনো উদাহরণে প্রাসঙ্গিক হলে আলোচনা করবেন; অন্যথায় সংশ্লিষ্ট Topic-এর আলাদা ক্লাসে বিস্তারিত ব্যাখ্যা করা হবে। আপাতত তিনটি বিষয় একসঙ্গে মনে রাখতে হবে:
+1. Higher Time Frame Support
+2. Top-Down Approach
+3. Closing Concept বা Achievement
+
+এরপর তিনি বিশেষভাবে DITF বা Intraday Trading-এর কথা বলেন। যারা Intraday-এর মধ্যে DIT Trade নিতে চান, তাদের Location-এর ক্ষেত্রে আরও সতর্ক হতে হবে। এই অংশে তিনি দুটি Point দেওয়ার কথা বলে Daily Location নিয়ে আলোচনা শুরু করেন; পরের পৃষ্ঠায় সেই ব্যাখ্যা চলবে।
