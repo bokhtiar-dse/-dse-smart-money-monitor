@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, 56 pages | 25/56 pages | In progress; checkpoint committed | Pending until translation complete | Next pages 26–30 |
+| 15 — Revision Class | Yes, 56 pages | 30/56 pages | In progress; pages 1–30 committed and verified | Pending until translation complete | Next pages 31–35 |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -1222,3 +1222,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source timestamps retained: 50:37, 51:20, 52:02, 52:43, 53:26, 54:06, 54:49, 55:30, 56:11, 56:52, 57:33, 58:13, 58:55, 59:35, 1:00:16, 1:00:57, 1:01:39, 1:02:19.
 - Speaker's allegations/hypotheses are not presented as verified facts. Unclear OCR figures/wording are not reconstructed. Page 25 ends mid-sentence; continuation not invented. Raw Hindi DOCX unchanged.
 - Episode 15 progress: 25/56 pages. Next batch: pages 26–30.
+
+
+## Episode 15 translation checkpoint — pages 26–30 — 2026-12-23
+- Original Hindi DOCX pages 26–30 read directly from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 26–30 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`; previous pages preserved.
+- Translation commit: `1dcc74bab2254620e4f268ab8c3afc5015163067`; source-timestamp correction commit: `4cf758c4c747c7680a771a9cdecc538734e1096a`.
+- Main translation topics: Demand Zone's two possible patterns; Supply Zone structures; Leg-in/Base/Leg-out; DBR, RBR, RBD and DBD; Reversal vs Continuation; Current Market Price reference; Demand/Supply zone marking; Proximal/Distal lines; Freshness checks; Zone strength; entry placement and Stop Loss rationale.
+- Source timestamps retained for pages 26–30: 1:02:59, 1:03:40, 1:04:22, 1:05:06, 1:05:47, 1:06:31, 1:07:12, 1:07:52, 1:08:34, 1:09:15, 1:09:55, 1:10:36, 1:11:17, 1:11:57, 1:12:39, 1:13:20, 1:14:02, 1:14:42.
+- Unclear OCR/chart figures were not reconstructed. Page 30 ends mid-explanation about Stop Loss placement; continuation is not invented. Raw Hindi DOCX unchanged.
+- Episode 15 progress: 30/56 pages. Next batch: pages 31–35.
