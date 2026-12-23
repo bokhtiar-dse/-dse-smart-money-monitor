@@ -318,3 +318,35 @@ def audit_ohlcv_integrity(data):
             "Conflicting Duplicate Dates": int(conflicting),
             "Invalid OHLCV": int((~valid_ohlc).sum()),
             "Negative Volume": int((x["Volume"] < 0).sum())}
+
+
+def audit_backtest_execution(data, trades):
+    """Check mechanical trade chronology and fills against the exact OHLCV frame."""
+    x = _prepare(data)
+    checks = {"Trades Checked": 0, "Entry Timing Errors": 0,
+              "Entry Price Errors": 0, "Invalid Risk Levels": 0,
+              "Date Order Errors": 0, "Overlapping Trades": 0}
+    if trades is None or trades.empty or x.empty:
+        return checks
+    checks["Trades Checked"] = int(len(trades))
+    date_to_i = {pd.Timestamp(d): i for i, d in enumerate(x["Date"])}
+    previous_exit_i = -1
+    for _, trade in trades.sort_values(["Entry Date", "Exit Date"]).iterrows():
+        signal = pd.to_datetime(trade.get("Signal Date"), errors="coerce", utc=True)
+        entry_date = pd.to_datetime(trade.get("Entry Date"), errors="coerce", utc=True)
+        exit_date = pd.to_datetime(trade.get("Exit Date"), errors="coerce", utc=True)
+        si, ei, xi = date_to_i.get(signal), date_to_i.get(entry_date), date_to_i.get(exit_date)
+        if si is None or ei is None or xi is None or not (si < ei <= xi):
+            checks["Date Order Errors"] += 1
+            continue
+        if ei != si + 1:
+            checks["Entry Timing Errors"] += 1
+        if not np.isclose(float(trade["Entry"]), float(x["Open"].iloc[ei]), rtol=1e-7, atol=1e-8):
+            checks["Entry Price Errors"] += 1
+        if not (float(trade["Stop"]) < float(trade["Entry"]) < float(trade["Target"])):
+            checks["Invalid Risk Levels"] += 1
+        if ei <= previous_exit_i:
+            checks["Overlapping Trades"] += 1
+        previous_exit_i = xi
+    checks["Integrity Status"] = "PASS" if not any(v for k, v in checks.items() if k != "Trades Checked" and isinstance(v, int)) else "REVIEW"
+    return checks
