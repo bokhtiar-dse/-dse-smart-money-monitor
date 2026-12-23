@@ -964,3 +964,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 40 ends mid-course explanation about learning/practice; continuation not invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 40/64 pages. Next batch: pages 41–45.
+
+
+## Episode 13 translation checkpoint — pages 41–45 — 2026-12-23
+- Original Hindi DOCX pages 41–45 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 41–45 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–40 preserved.
+- Translation commit: `fe308327521978d4bd0ecdcb7893651d6db06fe1`; fetched back; current translation blob SHA: `6eaee36b3f02e6975a40e82cc2c6dd9ba19fa8a1`.
+- Read-back audit: 45 page headings found; sequential 1–45: PASS.
+- Source timestamps for pages 41–45: all 19 timestamps present.
+- Topics: HDFC chart trend identification; merging closely spaced Supply/Demand zones; considering origin and correction points; applying the two-zone transition logic to unclear Weekly charts; handling ambiguous/poor-quality price structures and COVID-era examples; prioritizing new zones over obsolete distant ones.
+- Page 45 ends mid-sentence; continuation not invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 45/64 pages. Next batch: pages 46–50.
