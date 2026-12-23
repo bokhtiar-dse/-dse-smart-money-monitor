@@ -16,6 +16,7 @@
 
 - Zone-এর **Proximal Line-এর সামান্য বাইরে/উপরে** Entry রাখার কথা বলা হয়েছে।
 - উদ্দেশ্য: Proximal Line-এ দ্রুত Price Movement হলে Order আংশিক Execute হয়ে বাকি অংশ Pending থাকা বা Entry Miss হওয়ার সম্ভাবনা কমানো।
+- Demand-এ Entry Line-এর উপরে, Supply-এ Entry Line-এর নিচে হবে—দুই Zone-এর দিক আলাদা।
 - Demand Zone-এ Entry নেওয়ার আগে Price Zone-এ আসা প্রয়োজন; শুধু Entry-এর জন্য Price Zone-এ আসাকে Zone Tested হওয়ার প্রমাণ বলা যাবে না।
 - Entry-এর জন্য অপেক্ষার সময় Proximal Line Touch না হলে Zone Fresh থাকতে পারে।
 
@@ -65,8 +66,8 @@ Episode-এর Target আলোচনায় বক্তা একটি প্�
 - [ ] Normal/Exceptional Marking যাচাই করা হয়েছে।
 - [ ] Zone Fresh; আগে কাজ করা বা Invalid নয়।
 - [ ] Demand হলে Buy/Long এবং Supply হলে Sell/Short-এর বাস্তব অনুমোদন যাচাই।
-- [ ] Entry Proximal Line-এর সামান্য বাইরে/উপরে নির্ধারিত।
-- [ ] Stoploss Demand-এ Distal-এর নিচে / Supply-এ Distal-এর ওপরে।
+- [ ] Demand হলে Entry Proximal Line-এর সামান্য উপরে / Supply হলে সামান্য নিচে নির্ধারিত।
+- [ ] Stoploss Demand-এ Distal-এর সামান্য নিচে / Supply-এ Distal-এর সামান্য ওপরে।
 - [ ] Stoploss-এর অতিরিক্ত Room যুক্তিসংগত; Position/Risk Management বিবেচিত।
 - [ ] Trend ও Multi-Timeframe Support পরীক্ষা করা হয়েছে (এই Episode-এ সম্পূর্ণ নিয়ম নেই)।
 - [ ] Target আলাদা, যাচাইযোগ্য পদ্ধতিতে নির্ধারিত; শুধু বিপরীত Zone-কে স্বয়ংক্রিয় Target ধরা হয়নি।
