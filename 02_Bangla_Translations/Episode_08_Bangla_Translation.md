@@ -955,13 +955,141 @@ Closing পরীক্ষা করলে দেখা যায়, Price নি�
 
 ---
 
+## পৃষ্ঠা ২৬
+
+**1:14:15 — ভালো Closing, Risk-Reward ও Target**
+
+Price অনেক ওপর থেকে নেমে আসছে। তাই এখানে Closing ভালো বলা যায়। Zone-টি শক্তিশালী এবং সবচেয়ে ভালো বিষয় হলো, এটি সম্পূর্ণভাবে Higher Time Frame Demand Location—অর্থাৎ শ্রীকৃষ্ণের অবস্থান—এর ভেতরে রয়েছে। Arjun-এর অবস্থানও সম্পূর্ণভাবে শ্রীকৃষ্ণের Location-এর মধ্যে রয়েছে। অর্থাৎ সম্ভাব্য Selling Pressure প্রথমে শ্রীকৃষ্ণের Location-কে আঘাত করবে। এ ধরনের Level-এ Wick-to-Wick Target-ও বিবেচনা করা যায়।
+
+Target কী হওয়া উচিত? ২:১ অথবা তার বেশি। Level-টি খুব ভালো। Entry পাওয়া গেল এবং যে Candle-এ Entry পাওয়া গেল, সেই Candle-ই ২:১ Risk-Reward দিয়ে দিয়েছে। Price আরও ওপরে গিয়েছে। উদাহরণে Entry Level প্রায় ৬২০ থেকে ৬০০-এর কাছাকাছি—এখানে মূল সংখ্যাটি OCR-এ অস্পষ্ট—এবং Target প্রায় ৬২৫ থেকে ৭২৮ পর্যন্ত দেখানো হয়েছে। বক্তার বক্তব্য অনুযায়ী, Reward ৪:১-এরও বেশি। অর্থাৎ ১০,০০০ টাকা Risk নিলে সম্ভাব্য Reward ৪০,০০০ টাকা হতে পারে।
+
+কেউ ভাবতে পারেন, MIT Trade-এ Target পেতে অনেক সময় লাগে এবং কত দিন ধরে Trade ধরে রাখতে হবে। বক্তা বলছেন, Location ও Execution-এর সব Parameter খুব ভালো হলে MIT Trade-এ এক দিনেও Target পাওয়া সম্ভব। কোনো DIT Trade মাত্র ১০ মিনিট বা ৫ মিনিটেও Target দিতে পারে। আবার Quality ভালো না হলে কোনো DIT Trade ৮–১০ দিন একই জায়গায় আটকে রাখতে পারে। Target কত দিনে পাওয়া যাবে, তা মূলত Level-এর Quality-এর ওপর নির্ভর করে।
+
+এই উদাহরণে ৪:১ Target মাত্র দুই দিনে পাওয়া গেছে এবং ২:১ Target এক দিনেই পাওয়া গেছে। Target নির্ধারণের জন্য কোনো Line এলোমেলোভাবে বা শুধু Price পরে নেমে এসেছে বলে আঁকা হয়নি। MIT Trade-এ Monthly হলো Location, Daily হলো Execution; তাই Intermediate Time Frame অর্থাৎ Weekly Chart-এর Supply Zone দেখে Target নির্ধারণ করতে হবে।
+
+**1:16:19 — Intermediate Time Frame Supply Zone-এ Target**
+
+Entry পাওয়ার সময়ের কাছাকাছি Weekly Chart-এ যে Supply Zone ছিল, সেটিই এখানে গুরুত্বপূর্ণ। Target সবসময় Intermediate Time Frame-এর Supply Zone-এর Proximal Line-এ রাখতে হবে। আর যদি Supply Zone-এর Execution Trade করেন, তাহলে Target হবে Intermediate Time Frame-এর Demand Zone-এর Proximal Line-এ।
+
+Proximal Line-এ Price পৌঁছালে Selling Pressure আসতে পারে। তাই Distal Line পর্যন্ত অপেক্ষা করা ঠিক নয়। Proximal Line-এ Price পৌঁছানোর সম্ভাব্য জায়গাটিই Target হিসেবে বিবেচনা করতে হবে। পরের পৃষ্ঠায় এই ব্যাখ্যা চলবে।
+
+## পৃষ্ঠা ২৭
+
+**1:17:01 — Proximal Line-কে Target হিসেবে নেওয়া**
+
+আমরা একই Time Frame ব্যবহার করছি না; Intermediate Time Frame দেখছি, অর্থাৎ Execution Time Frame থেকে এক ধাপ উপরের Time Frame। সেখানে Selling Pressure যেকোনো সময় আসতে পারে। তাই Distal Line পর্যন্ত পুরোটা অপেক্ষা না করে Proximal Line-এ Target রাখতে হবে।
+
+উদাহরণে Entry Area-র কাছাকাছি ৭২৯-এর জায়গাটিই Target হিসেবে নির্ধারণ করা হয়েছে। এই Horizontal Line বা ৭২৮-এর কাছাকাছি Price পৌঁছানোর পর Price নিচে নেমে এসেছে। তাই Target Line-টি অনুমান করে বসানো হয়নি; Intermediate Time Frame-এর Supply Zone-এর Proximal Line বিবেচনা করেই রাখা হয়েছে।
+
+এরপর Price আবার একটি Demand Zone-এ এসেছে। সেটি Drop-Base-Rally Formation। এই Zone-এ দ্বিতীয়বার Trade করা যায় কি না, সেটি আলাদা বিষয়। দ্বিতীয়বার Trade করার সময় Location-কে Tested হিসেবে ধরতে হবে। আগে বলা হয়েছে, Location ২৫% Tested হলেও Execution সত্যিই শক্তিশালী হলে বিবেচনা করা যেতে পারে।
+
+**1:17:42 — Tested Location হলেও শক্তিশালী Execution**
+
+কোনো Location সামান্য Tested হলেও Execution খুব শক্তিশালী হতে পারে। দ্বিতীয় Execution Zone-টিও ভালো Closing তৈরি করতে পারে। সে ক্ষেত্রে সেটিও Trade করার সুযোগ হতে পারে। তবে এটি আলাদা পরিস্থিতি।
+
+Price এখন Demand ও Supply-এর মাঝখানে চলছে। এখানে একটি গুরুত্বপূর্ণ বিষয় মনোযোগ দিয়ে শুনতে হবে। আজকের Class না হলে অনেকেই এই Supply Zone-এ Sell করার কথা ভাবতেন, কারণ Drop যথেষ্ট ভালো দেখাচ্ছে। এমনকি Closing সামান্য নিচে হলেও সেটিকে ভালো Closing মনে হতে পারত। কিন্তু এই Level-এর সমস্যা শুধু Closing নয়।
+
+**1:18:22 — Execution-ভিত্তিক Trade-এর বিপদ**
+
+এই ধরনের Trade হলো Execution-best Trade। বক্তা বিষয়টি বিশেষভাবে মনে রাখতে বলছেন। শুধু Closing দেখে এখানে Trade নিতে গেলে সেটি Execution-এর ওপর নির্ভর করে Trade নেওয়া হবে—অর্থাৎ মহাভারতের উপমায় দুর্যোধনের ওপর Trade নেওয়া।
+
+কিন্তু তখন Price শ্রীকৃষ্ণের খুব কাছে থাকে এবং Location-এর সব শক্তিশালী Factor শ্রীকৃষ্ণের পক্ষে থাকে। Price ইতোমধ্যে শ্রীকৃষ্ণ ও অর্জুনের অবস্থানকে আঘাত করে এসেছে। ওই আঘাতের আগেও Trade না নেওয়াই ভালো; তবে তখন অন্তত কিছু যুক্তি বিবেচনার সুযোগ থাকতে পারে। কিন্তু শ্রীকৃষ্ণ ও অর্জুনকে আঘাত করার পর Trade নেওয়ার ঝুঁকি আরও বেশি। ব্যাখ্যা পরের পৃষ্ঠায় চলবে।
+
+## পৃষ্ঠা ২৮
+
+**1:19:05 — Location-এর শক্তির বিপরীতে Execution Trade নয়**
+
+Price শ্রীকৃষ্ণ ও অর্জুনকে আঘাত করার পর যদি আপনি Trade নেন, তাহলে বক্তার মতে প্রায় ৯৫–৯৯ শতাংশ ক্ষেত্রে Stop Loss হওয়ার আশঙ্কা রয়েছে। Demand Location-এ শ্রীকৃষ্ণ ও অর্জুন শক্তিশালী থাকলে, দুর্যোধন অর্থাৎ Supply Execution যত শক্তিশালীই দেখাক, Stop Loss হওয়ার সম্ভাবনা বেশি। তাই Execution-based Trade নেওয়া উচিত নয়।
+
+কিছু Trader Trendline আঁকেন। Price Trendline-এর ওপরে গেলে Breakout হয়েছে বলে মনে করেন। বক্তা বলছেন, এ ধরনের উদাহরণও আলোচনা করা হবে, কারণ এর মধ্যে গুরুত্বপূর্ণ শিক্ষা রয়েছে।
+
+**1:19:48 — Demand Zone-এর উদাহরণ এবং Trendline**
+
+আগে যে Demand Zone-গুলো আলোচনা করা হয়েছিল, সেগুলোর অধিকাংশই কাজ করেছে। যেসব Zone-এ Entry পাওয়া গিয়েছিল, সেগুলোও কাজ করেছে। একটি Demand Zone ভেঙে গেছে বলে মনে হয়েছিল, কিন্তু পরে Daily Chart-এ দেখা গেছে সেখান থেকেও Price প্রায় ১৭০০ থেকে ২১০০ পর্যন্ত ভালো Move দিয়েছে। অর্থাৎ উদাহরণের সবগুলোই শেষ পর্যন্ত কাজ করেছে।
+
+এখন এই সময়ের মধ্যে কী ঘটেছিল, সেটি দেখা হবে। একটি Rally-Base-Rally Location তৈরি হয়েছে। এর Closing ভালো। Location নির্ধারণের সময় Closing-কে মূল Parameter হিসেবে ধরা হবে না; তবে Closing ভালো হলে সেটি বাড়তি সুবিধা।
+
+**1:20:32 — Monthly Location চিহ্নিত করা**
+
+Reference হিসেবে একটি Vertical Line আঁকা হচ্ছে, যাতে বোঝা যায় এই সময়ের আগে কী কী পরীক্ষা করতে হবে। প্রথমে Monthly Time Frame দেখা হচ্ছে। এখানে একটি Demand Location চিহ্নিত করা হয়েছে।
+
+এরপর Weekly Time Frame-এ গেলে Reference Line-এর আগের Price Structure-এ Uptrend পরিষ্কার দেখা যায়। অর্থাৎ Monthly Demand Location এবং Weekly Uptrend—এই দুই শর্ত পূরণ হয়েছে। তাই Long MIT Trade নেওয়ার জন্য Setup উপযুক্ত।
+
+**1:21:12 — Supply Location না থাকলে Trend ও Execution যাচাই**
+
+Monthly Chart-এ ফিরে দেখা হচ্ছে, এখানে কোনো উল্লেখযোগ্য Supply Zone আছে কি না। এমন কোনো Supply Zone নেই, যেখান থেকে Retracement তৈরি হয়েছে। তাই শুধু Demand Zone-এর Location চিহ্নিত করা হয়েছে এবং এরপর Trend যাচাই করা হয়েছে।
+
+এখন Execution Time Frame অর্থাৎ Daily Chart-এ যেতে হবে। বক্তা এটিকে খুব ভালো উদাহরণ হিসেবে দেখাচ্ছেন। এখানে সরাসরি একটি Drop-Base-Rally Formation থেকে Entry ও Stop Loss Mark করা হচ্ছে। এটি Single Base Candle-এর উদাহরণ।
+
+**1:21:55 — Entry, Stop Loss এবং Best Level-এর বৈশিষ্ট্য**
+
+এখানে Stop Loss Mark করা হয়েছে। Target কোথায় হবে, তা পরে দেখা হবে। একটি Level-এর Best Definition বা আদর্শ বৈশিষ্ট্য এখানে উপস্থিত—এই Level-এ কোনো ঘাটতি খুঁজে পাওয়া কঠিন।
+
+দেখুন, Location এবং Execution যথাযথভাবে একে অপরের সঙ্গে অবস্থান করছে। পরের পৃষ্ঠায় এই Zone-এর Score ও Closing-এর বিস্তারিত ব্যাখ্যা চলবে।
+
+## পৃষ্ঠা ২৯
+
+**1:22:35 — ৭/৭ Score, শক্তিশালী Closing ও Location Confluence**
+
+Location ও Execution একে অপরের সঙ্গে যথাযথভাবে মিলে গেছে। Zone-টি ৭-এর মধ্যে ৭ পেয়েছে, কারণ এখানে দুটি Leg-out Candle এবং একটি Base Candle রয়েছে। দুটি Leg-out-ই শক্তিশালী ও Explosive। Base Candle তিনটি নয়, মাত্র একটি। Closing-ও ভালো।
+
+এখানে Execution-এর Closing All-Time High-এর কাছাকাছি/উপরে রয়েছে এবং Location-এর Closing-ও খুব ভালো। সবকিছু মিলিয়ে বক্তার মতে Level-টি সবচেয়ে ভালো; এর চেয়ে ভালো Level পাওয়া কঠিন।
+
+Price যখন এই Zone-এ এসেছে, তখন শুধু শ্রীকৃষ্ণের Location-কে আঘাত করে Price ওপরে চলে গেছে। Price সরাসরি Execution Zone-এ না-ও আসতে পারে। আগেই বলা হয়েছে, Arjun-এর অবস্থান যদি একটু নিচে থাকে, তাহলে Price শ্রীকৃষ্ণকে আঘাত করেই ওপরে যেতে পারে। পরে Price আবার নিচে এসেছে; প্রথমবার সামান্য Entry Miss হয়েছিল, কিন্তু পরেরবার Proper Entry পাওয়া গেছে।
+
+**1:23:16 — Proper Entry-এর পর Target এবং প্রচলিত Trendline ধারণা**
+
+Proper Entry পাওয়ার পর Target-ও পাওয়া গেছে এবং সেখান থেকে একটি Rally এসেছে। কিন্তু এই Rally-এর আগে Conventional Trader-রা সাধারণত কী করেন, তা বক্তা ব্যাখ্যা করছেন।
+
+অনেকে একাধিক Point যুক্ত করে Trendline আঁকেন। আপাতত শুধু বোঝানোর জন্য Trendline দেখানো হচ্ছে; বিস্তারিত পরে শেখানো হবে। Price Trendline-এর ওপরে গেলে অনেকেই Breakout হয়েছে বলে মনে করেন। Price Gap Up Open করলেও অনেকে Breakout ধরে নেন। কিন্তু দেখা যায় Price সঙ্গে সঙ্গে নিচে নেমে আসে; যারা Breakout ভেবে Buy করেছিলেন, তারা ক্ষতিগ্রস্ত হন।
+
+এরপর অনেকে আবার নতুন Trendline আঁকেন। Price দ্বিতীয়বার Trendline-এর ওপরে গেলে সেটিকে নতুন Breakout মনে করে Buy করার কথা ভাবেন। অথচ বক্তার মতে, তিনি আগেই আগের Demand Zone-এ Entry নিয়ে বসে আছেন; Conventional Trader-রা অনেক পরে Trendline Breakout দেখে Buy করতে চান।
+
+**1:24:39 — Trendline ও Conventional Pattern-এর পেছনে Demand-Supply**
+
+এই পুরো Trendline-এর ঘটনা কেন ঘটছে, তা ভালোভাবে দেখতে হবে। বক্তার বক্তব্য, এর পেছনে মূল কারণ Demand ও Supply। Trendline বা Conventional Pattern তৈরি হওয়ার পেছনেও Supply Zone-এর ভূমিকা রয়েছে। বিশেষ করে Tested Supply Zone-এর কারণে Price Structure তৈরি হচ্ছে।
+
+Trendline Pattern, Head and Shoulders, Flag Pattern, Support-Resistance—যে Conventional Pattern-ই হোক, সেগুলোর পেছনে Demand ও Supply কীভাবে কাজ করছে, তা বুঝতে হবে। এই ব্যাখ্যা পরের পৃষ্ঠায় চলবে।
+
+## পৃষ্ঠা ৩০
+
+**1:25:19 — Conventional Pattern-এর অন্তর্নিহিত Demand-Supply**
+
+যারা Chart-এ বিভিন্ন Pattern Mark করতে পারেন, তারা সেগুলো চিহ্নিত করে দেখুন—এসবের পেছনে Demand ও Supply Zone রয়েছে। Price Demand ও Supply-এর মাঝখানে চলাচল করে বলেই Support ও Resistance তৈরি হয়।
+
+Support-Resistance কী এবং কীভাবে তৈরি হয়, তা Conventional Topic-এ বিস্তারিত শেখানো হবে। সংক্ষেপে, এসব Price Movement-এর পেছনে Demand ও Supply কাজ করছে। এখানে Tested Supply Zone-এর কারণে Trendline তৈরি হয়েছে, যেখানে অনেক Trader Trade নেওয়ার কথা ভাবেন।
+
+বক্তা ভবিষ্যতে Conventional Pattern কীভাবে তৈরি হয়, কীভাবে কাজ করে এবং সেগুলো কীভাবে বিবেচনা করতে হবে—সেসব ব্যাখ্যা করবেন। Breakout কখন আসতে পারে এবং Breakout আমাদের প্রত্যাশিত Direction-এ আসবে কি না, সেটিও আলোচনা করা হবে।
+
+**1:25:59 — Breakout, RSI এবং ভিন্ন বিশ্লেষণ-পদ্ধতি**
+
+RSI-এর নাম অনেকেই শুনেছেন। RSI কীভাবে ব্যবহার করতে হয়, সেটিও শেখানো হবে; তবে GTFA Trader হিসেবে RSI-কে কীভাবে কাজে লাগাতে হবে, সেটি হবে বক্তার নিজস্ব পদ্ধতি। আগে প্রচলিতভাবে RSI যেভাবে শেখা হয়েছে, তার সঙ্গে এই Approach সম্পূর্ণ আলাদা হতে পারে।
+
+এখানে আবার দেখা যাচ্ছে, কিছু Supply Zone কাজ করছে, কিছু Supply Zone কাজ করছে না। এমন একটি Supply Zone আছে, যার Drop ভালো দেখালেও সেটি কাজ করেনি। আরেকটি Zone-এ Price সামান্য Hold করেছে, কিছু Consolidation হয়েছে, তারপর সেটিও ভেঙে গেছে।
+
+একইভাবে একটি Temporary Demand Zone—Rally-Base-Base-Rally ধরনের Formation, যেখানে Rally-ও খুব শক্তিশালী নয়—সেটিও কাজ করেছে। অর্থাৎ কিছু Supply Zone কাজ করেনি, আবার Demand Zone কাজ করেছে। এর পেছনে একটি গুরুত্বপূর্ণ কারণ হলো, Price শ্রীকৃষ্ণ ও অর্জুনের Location থেকে প্রতিক্রিয়া পেয়ে আসছে।
+
+**1:26:40 — Location-এর Support কেন গুরুত্বপূর্ণ**
+
+একটি Supply Zone-এ Drop ভালো দেখালেও সেটি ব্যর্থ হতে পারে। অন্য একটি Supply Zone-এ কোনো বড় সমস্যা চোখে না পড়লেও সেটিও কাজ করেনি। Price সামান্য Hold করেছে, Consolidation করেছে, তারপর ভেঙে গেছে। বিপরীতে দুর্বল মনে হওয়া Temporary Demand Zone-ও কাজ করেছে।
+
+এর কারণ, Price শ্রীকৃষ্ণ ও অর্জুনের কাছ থেকে Support পেয়ে এসেছে। এমনকি Price যদি শুধু শ্রীকৃষ্ণের Location-কে আঘাত করেও ফিরে আসে, তবুও Execution Time Frame-এর Supply Zone ভেঙে যাওয়ার সম্ভাবনা তৈরি হয়।
+
+**1:27:21 — HDFC উদাহরণ: Location থেকে Support ও Target**
+
+বক্তা বলছেন, HDFC-কে প্রায় ১৯৫৫ টাকায় Buy করার কথা বলা হয়েছিল এবং একই সময়ে Target-ও নির্ধারণ করা হয়েছিল। Price যখন Target-এর দিকে যাচ্ছিল, তখন বলা হয়েছিল সামান্য Consolidation হতে পারে, এরপর কিছু Selling Pressure আসতে পারে, তারপর Price আবার All-Time High-এর দিকে যেতে পারে।
+
+বাস্তবে সামান্য Selling Pressure এসেছিল এবং এরপর Price আবার All-Time High-এ পৌঁছেছিল। বক্তার বক্তব্য অনুযায়ী, পুরো Rally-টি তিনি আগের Demand Location থেকেই উপভোগ করছেন। এই উদাহরণে মূল শিক্ষা হলো—শুধু Execution Zone-এর শক্তি নয়, তার পেছনে Higher Time Frame Location-এর Support আছে কি না, সেটিও অত্যন্ত গুরুত্বপূর্ণ।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 8 — Trade Score: How to Find Best Trade Setup
 - Raw Transcript: 58 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২৫ / ৫৮
-- সর্বশেষ Checkpoint: পৃষ্ঠা ২১–২৫
+- অনূদিত পৃষ্ঠা: ১–৩০ / ৫৮
+- সর্বশেষ Checkpoint: পৃষ্ঠা ২৬–৩০
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
