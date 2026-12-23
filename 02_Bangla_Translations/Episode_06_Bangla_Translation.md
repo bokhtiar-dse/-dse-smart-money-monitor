@@ -191,3 +191,164 @@ Zone-এর Strength প্রমাণ করার জন্য একটি �
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী অনুবাদ: পৃষ্ঠা ৬–১০
+
+## পৃষ্ঠা ৬
+
+**14:00 — একাধিক Leg-out Candle-এর পরও Closing-এর গুরুত্ব**
+
+এখানে একটিমাত্র Leg-out Candle দিয়ে নয়, দুটি Leg-out Candle দিয়ে Price গুরুত্বপূর্ণ Level-এর ওপরে Close করেছে। তাই Price যদি এখান থেকে নিচে নেমেও আসে, তবুও নতুন Demand Zone-টির মধ্যে শক্তি রয়েছে বলা যায়। কারণ এটি Leg-in Candle—অর্থাৎ Supply Zone-এর গুরুত্বপূর্ণ Range-এর ওপরে গিয়ে Closing দিয়েছে।
+
+কিন্তু যদি একটি মাত্র Leg-out Candle তৈরি হওয়ার পরই Price নিচে নেমে আসত, তাহলে সেটি তুলনামূলকভাবে ঝুঁকিপূর্ণ হতো। কারণ Chart তখন দেখাত যে Supply Zone কাজ করছে এবং Price-কে নিচে নামাচ্ছে।
+
+বক্তা আবারও বলছেন, তিনি Demand Zone কাজ করবে না—এমন কথা বলছেন না। Demand Zone-টিও কাজ করতে পারে। তবে Supply Zone নিজের শক্তি প্রমাণ করেছে, আর Demand Zone-এর শক্তি এখনো প্রমাণ করা বাকি।
+
+যদি Pending Order সত্যিই খুব বড় ও শক্তিশালী হতো, তাহলে Price কেন Supply Zone-এর ওপরে যেতে পারল না—এই প্রশ্নটি বিবেচনা করতে হবে। Candle-এর Closing আমাদের এই তথ্যই দিচ্ছে।
+
+**15:22 — Leg-in কতটা শক্তিশালী, সেটিও দেখতে হবে**
+
+এবার আরেকটি Scenario দেখানো হচ্ছে। Leg-in কতটা বড় হওয়া উচিত, দুটি Leg-in থাকলে কী হবে, কিংবা Leg-in অনেক বড় হলে কীভাবে বিচার করতে হবে—এসব প্রশ্নের উত্তর Candle-এর Structure দেখে বের করতে হবে।
+
+**16:02 — Leg-in ও Leg-out দুটিই শক্তিশালী হলে**
+
+ধরা যাক, Leg-in এবং Leg-out—দুটিই শক্তিশালী, কিন্তু Closing প্রত্যাশিত Level-এর ওপরে হয়নি। এমন অবস্থায়ও দুই ধরনের সম্ভাবনা থাকতে পারে।
+
+বড় ও শক্তিশালী Leg-out সাধারণত বেশি Pending Order বা শক্তিশালী Buying Pressure-এর ইঙ্গিত দিতে পারে। তাই Closing ভালো না হলেও Zone-এর মধ্যে কিছু শক্তি থাকতে পারে।
+
+যদি Price ওই জায়গা থেকে আবার নিচে নামতে শুরু করে, তাহলে অন্য কোনো Supply Zone থেকেও Selling আসতে পারে। কিন্তু বড় Leg-out তৈরি হওয়ায় এই Zone-এর মধ্যে কিছু শক্তি রয়েছে—এটিও বিবেচনা করতে হবে।
+
+## পৃষ্ঠা ৭
+
+**16:43 — Leg-in ও Leg-out-এর শক্তি একসঙ্গে মূল্যায়ন**
+
+বক্তা বিষয়টিকে সহজভাবে ভাগ করছেন:
+- Normal Leg-in ও Normal Leg-out
+- Strong Leg-in ও Strong Leg-out
+- Strong Leg-in এবং Strong Leg-out—দুটিই
+
+দুটিই শক্তিশালী হলে Zone-এর পক্ষে শক্তির প্রমাণ থাকে। তবে Price যদি Closing ছাড়াই আবার নিচে ফিরে আসে, তাহলে কোনো Supply Zone কাজ করছে—এই তথ্য উপেক্ষা করা যাবে না।
+
+**17:24 — Closing ভালো হলে আরও শক্তিশালী Confirmation**
+
+যদি Leg-out শক্তিশালী হয় এবং তার Closing-ও Leg-in Candle-এর ওপরে হয়, তাহলে Zone-এর পক্ষে আরও ভালো প্রমাণ পাওয়া যায়।
+
+ধরা যাক, Leg-in Candle-এর Structure এমন যে Leg-out Candle তার ওপরে Close করেছে। তাহলে Closing আমাদের পক্ষে যাচ্ছে।
+
+**18:04 — ভালো Closing ও দুর্বল Closing-এর পার্থক্য**
+
+যদি Leg-out Candle Leg-in Candle-এর ওপরে Close করে, তাহলে Closing ভালো। আর যদি Leg-out Candle ওই Level-এর ওপরে Close করতে না পারে, তাহলে Closing ভালো নয়।
+
+তবে শুধু Closing দেখে বাকি সব বিষয় বাদ দেওয়া যাবে না। আগের Class-গুলোতে শেখানো হয়েছে, Leg-out-এর মধ্যে অন্তত কিছু Strength ও Imbalance থাকা প্রয়োজন। যদি Price কোনো উল্লেখযোগ্য Distance-ই অতিক্রম না করে এবং Imbalance না থাকে, তাহলে সেই Zone আমাদের জন্য কতটা কার্যকর—সেটি প্রশ্নের বিষয়।
+
+অর্থাৎ Leg-in/Leg-out-এর Closing-এর পাশাপাশি Movement, Strength ও Imbalance-ও দেখতে হবে।
+
+**18:45 — একাধিক Leg-in Candle থাকলে**
+
+যদি একাধিক Leg-in Candle থাকে, তাহলে শুধু একটি Candle নয়, পুরো Price Structure দেখতে হবে। Price কোনো Supply Zone থেকে নিচে আসছে কি না, সেটিও Chart-এ পর্যবেক্ষণ করতে হবে।
+
+**19:27 — পুরো Price Structure-এর Range দেখা**
+
+ধরা যাক, একটি Demand Zone থেকে Price Rally করেছে। সেই Rally-র মধ্যে এক, দুই বা তিনটি Leg-in Candle থাকতে পারে; মাঝখানে Base Candle এবং পরে Leg-out Candle-ও থাকতে পারে।
+
+এখানে প্রতিটি Candle আলাদাভাবে বিচার না করে পুরো Price Section-এর Range ও Structure দেখতে হবে। সব Candle-এর Movement একসঙ্গে বিবেচনা করলে একটি সামগ্রিক Area বা Curve বোঝা যায়।
+
+## পৃষ্ঠা ৮
+
+**20:07 — পুরো Range-এর মধ্যে Pending Sell Order কাজ করছে কি না**
+
+ধরা যাক, Price-এর একটি সম্পূর্ণ Range তৈরি হয়েছে এবং এরপর Price ওই Range-এর ওপরে যেতে পারেনি; বরং সেখান থেকেই নিচে নেমে এসেছে।
+
+এতে বোঝা যায়, ওই Area-তে Pending Sell Order কাজ করছে। এখন Price আবার Demand Zone-এ ফিরে এলে Demand Zone কাজও করতে পারে, আবার ব্যর্থও হতে পারে।
+
+Demand Zone ব্যর্থ হওয়ার সম্ভাবনার কারণ হলো—উপরের Selling Pressure ইতিমধ্যে কার্যকর হয়েছে এবং Price-কে নিচে নামিয়েছে। অর্থাৎ Pending Sell Order শক্তিশালী ছিল বলেই Price ওই Area থেকে নেমে এসেছে।
+
+**21:28 — Demand Zone যদি পুরো Supply Area-এর ওপরে Close করে**
+
+কিন্তু যদি Demand Zone থেকে তৈরি হওয়া Green Candle বা একাধিক Leg-out Candle ওই সম্পূর্ণ Supply Area-এর ওপরে Close করত, তাহলে পরিস্থিতি আলাদা হতো।
+
+এটি একটি Candle দিয়ে হতে পারে, তিনটি Leg-out Candle দিয়ে হতে পারে, কিংবা পাঁচটি Leg-out Candle দিয়েও হতে পারে। মূল বিষয় হলো—Demand Zone-এর Buying Pressure ওই Area-এর ওপরে Closing দিতে পেরেছে কি না।
+
+যদি Price ওই Area-এর ওপরে Close করার পর আবার নিচে নেমে আসে, তাহলে বলা যাবে, ওই Area-র Pending Sell Order-গুলো অতিক্রম করা হয়েছে। ফলে Supply Zone-এর Seller-দের নিয়ে আর আগের মতো উদ্বেগ থাকার কথা নয়।
+
+**22:09 — Supply Zone-এর ক্ষেত্রেও একই নিয়ম**
+
+Supply Zone-এর ক্ষেত্রেও একই যুক্তি প্রযোজ্য। শুধু Candle-এর Direction উল্টো হবে। Demand ও Supply—দুটির জন্যই Closing, Leg-in এবং Leg-out-এর মূল নিয়ম একইভাবে প্রয়োগ করতে হবে।
+
+## পৃষ্ঠা ৯
+
+**22:49 — Supply Zone-এর Closing Rule**
+
+Supply Zone-এর ক্ষেত্রে Leg-out হলো নিচের দিকে তৈরি হওয়া Red Candle। এখানে দেখতে হবে, Red Leg-out Candle কি Green Leg-in Candle-এর নিচে Close করেছে?
+
+যদি নিচে Close করতে না পারে এবং Price সেখান থেকেই আবার উপরে উঠতে শুরু করে, তাহলে Supply Zone-এর শক্তি নিয়ে প্রশ্ন থাকবে।
+
+**23:30 — সামনে অন্য Supply Zone থাকলে Demand Zone-এর সম্ভাবনা**
+
+শুধু তিনটি Candle দেখে সবসময় সম্পূর্ণ Structure বোঝা যায় না। বাস্তব Chart-এ এর আগে Rally-Base-Rally Demand Zone বা Drop-Base-Rally Demand Zone—যেকোনো Structure থাকতে পারে।
+
+যদি কোনো Demand Zone থেকে Price উপরে ওঠে এবং তার ঠিক সামনে আরেকটি Supply Zone থাকে, তাহলে সেই Supply Zone কাজ করার সম্ভাবনা থাকতে পারে। কিন্তু Demand Zone-এর Leg-out যদি ওই Supply Zone-কে অতিক্রম করে তার ওপরে Close করতে পারে, তাহলে Demand Zone-এর শক্তির প্রমাণ আরও বেশি হবে।
+
+**24:17 — Closing ঠিক থাকা Demand Zone-এর পর Gap-up**
+
+এবার আরেকটি উদাহরণ দেখানো হচ্ছে। Drop-Base-Rally Demand Zone-এর Base ও Marking আগের মতোই আছে; কোনো পরিবর্তন হয়নি।
+
+কিন্তু পরের Candle-টি আগের দিনের তুলনায় Gap-up Open হয়েছে। ফলে প্রশ্ন উঠছে—এখানে Leg-out Candle কোথায়? কারণ Leg-in ও Base স্পষ্ট দেখা গেলেও আলাদা কোনো সাধারণ Leg-out Candle দেখা যাচ্ছে না।
+
+**24:59 — Gap-up-এর পরের Candle কীভাবে Mark করবেন**
+
+পরের Candle Gap-up Open হয়েছে। আগের মতো Highest Body ও Lowest Wick ধরে Marking করা যেতে পারে। কিন্তু এখানে Leg-out Candle স্পষ্ট নয়।
+
+## পৃষ্ঠা ১০
+
+**25:41 — Leg-out Candle না থাকলেও Gap-এর ভূমিকা**
+
+এখানে Leg-in ও Base পরিষ্কার দেখা যাচ্ছে, কিন্তু প্রচলিত অর্থে Leg-out Candle নেই। বক্তা বলছেন, এ ধরনের Structure বোঝার জন্য একটি Formula মনে রাখতে হবে।
+
+**26:07 — Significant Gap + Base Candle**
+
+যখন কোনো Candle-এ Significant Gap তৈরি হয় এবং সেই Gap-এর পরে একটি Base Candle তৈরি হয়, তখন Gap-টিকে Leg-out বা Exciting Candle হিসেবে বিবেচনা করা যেতে পারে।
+
+Supply Zone-এর ক্ষেত্রেও একই ধারণা প্রযোজ্য। Gap-down হওয়ার পর যদি Base Candle তৈরি হয়, তাহলে সেই Gap-down-কে Supply-এর দিকের Exciting Candle হিসেবে দেখা যেতে পারে।
+
+**26:47 — Gap ও Base-এর Closing নিয়ে পরবর্তী ব্যাখ্যা**
+
+বক্তা বলছেন, Green Base বা Red Base—কোন ধরনের Base তৈরি হয়েছে এবং তার Closing কীভাবে বিচার করতে হবে, সেগুলোও ব্যাখ্যা করা হবে। আপাতত মনোযোগ দিয়ে Concept বুঝতে বলা হচ্ছে।
+
+সহজভাবে:
+- Significant Gap + Base Candle = Leg-out Candle হিসেবে বিবেচনা করা যেতে পারে।
+- Significant Gap + Base Candle = Exciting Candle হিসেবেও ব্যাখ্যা করা হচ্ছে।
+
+**27:41 — Gap-এর পরে Base তৈরি হলে কেন সেটি গুরুত্বপূর্ণ**
+
+এখন এর পেছনের Logic ব্যাখ্যা করা হচ্ছে।
+
+একটি Base Candle সাধারণত Buyer ও Seller-এর মধ্যে লড়াই বা Competition নির্দেশ করে। পরপর দুটি Base Candle তৈরি হলে সেখানেও Buying ও Selling-এর দ্বন্দ্ব দেখা যায়।
+
+কিন্তু দ্বিতীয় Base Candle তৈরি হওয়ার আগে Price Gap-up হয়েছে। Gap-up সাধারণত তখন হয়, যখন Pre-market পর্যায়ে Buying Pressure Selling Pressure-এর তুলনায় বেশি থাকে।
+
+**28:22 — Gap-up ও Gap-down Open-এর অর্থ**
+
+Previous Day-এর Closing Price-এর তুলনায় পরের দিনের Opening Price উপরে হলে তাকে Gap-up Opening বলা হয়। আর Previous Day-এর Closing Price-এর তুলনায় নিচে Open হলে সেটি Gap-down Opening।
+
+এখানে Base Candle Gap-up হয়ে আগের Closing-এর অনেক ওপরে Open হয়েছে। বক্তার ব্যাখ্যা অনুযায়ী, এর পেছনে Pre-market-এ ভালো Buying Pressure কাজ করেছে—অর্থাৎ Selling Pressure-এর তুলনায় Buying বেশি ছিল।
+
+**29:03 — Base Candle-এর মধ্যে Invisible Exciting Candle**
+
+তাই Gap-up-এর পরে তৈরি হওয়া Base Candle-কে শুধু সাধারণ Base Candle হিসেবে দেখলে হবে না। এর মধ্যে একটি Invisible Exciting Candle-এর বৈশিষ্ট্য রয়েছে।
+
+Live Market-এ যদি Price Gap-up Open হওয়ার পর ধারাবাহিকভাবে উপরে যায় এবং পরে Candle Close করে, তাহলে সেটিকে সরাসরি Exciting Candle হিসেবে দেখা যেত। কিন্তু Gap-এর পরে Base তৈরি হওয়ায় সেই Buying Pressure-টি Base-এর ভেতরে আংশিকভাবে লুকানো থাকে।
+
+**মূল বক্তব্য:** Significant Gap-এর পরে Base Candle তৈরি হলে Gap-টিকে Leg-out/Exciting Candle-এর অংশ হিসেবে বিবেচনা করার যুক্তি রয়েছে। পরবর্তী পৃষ্ঠা ১১-এ বক্তা এর ব্যাখ্যা চালিয়ে যাবেন।
+
+---
+
+## Checkpoint Status
+
+- Episode: 6 — Price Action Behind the Candles
+- Raw Transcript: 59 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–১০ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ৬–১০
+- Translation commit: যাচাইয়ের অপেক্ষায়
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
