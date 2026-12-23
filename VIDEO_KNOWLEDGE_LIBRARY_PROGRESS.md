@@ -21,7 +21,7 @@ Last verified: 2026-12-23
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
-| 6 — Price Action Behind the Candles | Yes, 59 pages | 40/59 pages | Pending | Pending | Resume pages 41–45 |
+| 6 — Price Action Behind the Candles | Yes, 59 pages | 45/59 pages | Pending | Pending | Resume pages 46–50 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -100,3 +100,10 @@ Episodes 1, 2, and 17 were not found in the earlier inventory. Recheck if new so
 7. Update this tracker after each verified checkpoint.
 8. After all pages are translated and page boundaries verified, create and commit the two separate research documents.
 9. Do not move to the next Episode until all three documents are committed and verified.
+
+
+Episode 6 checkpoint update:
+- Pages 41–45 translated and read-back verified.
+- Translation commit: `90765da6307261916d42d97e79cdcf6695643879`.
+- Translation checkpoint metadata commit: `88f43a5c68f3aba571e1dbaea894fd6838c9c106`.
+- Next pages: 46–50.
