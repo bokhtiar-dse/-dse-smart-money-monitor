@@ -24,7 +24,8 @@ Last verified: 2026-12-23
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
-| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Episode 9 complete; proceed to next incomplete Episode |
+| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 5/59 pages | Pending | Pending | Resume pages 6–10 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -390,3 +391,15 @@ Episode 6 checkpoint update:
 - Source boundary: original Hindi transcript ends mid-sentence on page 62; no continuation was invented.
 - Raw Hindi DOCX remains unchanged.
 - Next action: inspect the inventory and resume the lowest-numbered incomplete Episode.
+
+
+## Episode 10 — Risk Management in Stock Market
+- Raw source: ChatGPT Library DOCX `Hindi Risk Management in Stock Market _ Trading in the Zone _ Episode_ 10.docx`, 59 pages; Library file ID: `file_00000000ab9092118d6f55de01489598`. Raw source remains unchanged.
+- Translation: `02_Bangla_Translations/Episode_10_Bangla_Translation.md`.
+- Pages 1–5 translated and committed: `16c1655d06edf7bc8a32ba16453edd757f7cf002`.
+- Page 4–5 boundary correction committed: `a43e80ddc3e17b263a69422448ba3ee9a66b7600`.
+- Translation fetched back from GitHub after correction; page 4 and page 5 boundaries inspected.
+- Page 5 contains OCR-unclear numeric values in the source; these have been explicitly marked unclear rather than guessed.
+- Episode 10 translation progress: 5/59 pages.
+- Next batch: pages 6–10.
+- Technical Points Research and Trading Strategy Research pending until all 59 pages are translated and source boundaries checked.
