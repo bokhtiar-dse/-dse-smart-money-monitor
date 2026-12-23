@@ -1443,3 +1443,159 @@ Drop Candle-গুলোকে Red এবং Rally Candle-গুলোকে Gre
 **2:13:57 — Continuation Pattern-এর উদাহরণ শুরু**
 
 বক্তা একটি সম্ভাব্য Price Movement-এর উদাহরণ শুরু করছেন: Price একটি জায়গা থেকে নিচে নেমে আসে এবং সেই পতনের মধ্যে নতুন Zone তৈরি হয়। এই নতুন Zone-এর ভূমিকা কীভাবে Trend Analysis-এ যুক্ত হবে, তা পরবর্তী অংশে ব্যাখ্যা করা হবে। পৃষ্ঠা ৫০-এর শেষ বাক্য অসম্পূর্ণ; পরবর্তী ব্যাখ্যা এখানে অনুমান করে যোগ করা হয়নি।
+
+---
+
+## পৃষ্ঠা ৫১
+
+**2:14:37 — Continuation Pattern-এ নতুন Supply Zone-এর গুরুত্ব**
+
+বক্তা আগের উদাহরণে দেখান, দুটি Supply Zone-এর মধ্যে দূরত্ব থাকলেও মাঝখানে নতুন Supply Zone তৈরি হতে পারে। যদি নতুন Zone-টি বৈধ হয় এবং Price সেটিও Break করে, তাহলে Trend পরিবর্তনের হিসাব করতে দূরের পুরোনো Zone পর্যন্ত অপেক্ষা করার প্রয়োজন নেই।
+
+তিনি DBD (Drop–Base–Drop) ধারাবাহিকতার উদাহরণ দেন। Downfall-এর মধ্যে একাধিক Drop–Base–Drop Formation তৈরি হতে পারে। প্রশ্ন হলো, সব সময় কি কেবল প্রথম দিকের দূরবর্তী Supply Zone-টিকেই প্রথম Supply Zone হিসেবে ধরতে হবে? নাকি মাঝখানে তৈরি হওয়া নতুন Supply Zone-ও বিবেচনায় নিতে হবে?
+
+বক্তার ব্যাখ্যা অনুযায়ী, Price যদি প্রথম Supply Zone Break করে এবং পরে নতুন Supply Zone-ও Break করে, তাহলে পরপর দুটি Supply Zone অতিক্রমের শর্ত পূরণ হতে পারে। এই যুক্তিতে Uptrend আগেই Confirmed হতে পারে; দূরের আরেকটি Zone পর্যন্ত অপেক্ষা করতে হয় না।
+
+**2:15:21 — Reversal Pattern-এর তুলনায় Continuation Pattern বেশি দেখা যায়**
+
+বক্তা বলেন, Reversal Pattern-এর নিয়ম আগের মতোই থাকলেও এখানে একটি গুরুত্বপূর্ণ বিষয় যুক্ত হয়েছে—Continuation Pattern। তাঁর মতে, Reversal-এর আগে অনেক সময় Continuation Pattern তৈরি হয়।
+
+Sideways Market-এ Reversal Pattern দেখা যেতে পারে। কিন্তু একটি চলমান Rally বা Downfall-এর মধ্যে Price Movement পর্যবেক্ষণ করলে অনেক বেশি Continuation Pattern পাওয়া যায়। Downfall-এর মধ্যে DBD বা Drop–Base–Drop Formation এবং Rally-এর মধ্যে Rally-ভিত্তিক Continuation Formation দেখা যেতে পারে।
+
+কিছু Rally-এর মাঝখানে Reversal Pattern-ও থাকতে পারে। তবে বক্তার বক্তব্য, Chart-এ Reversal Pattern-এর তুলনায় Continuation Pattern অনেক বেশি পাওয়া যায়। তাই শুধু Reversal Pattern নয়, Continuation Pattern-ও শনাক্ত করতে হবে।
+
+**2:16:03 — Chart-এ Continuation Pattern খুঁজে Trend Analysis-এ এগিয়ে থাকা**
+
+বক্তা পুনরায় বলেন, Chart-এর মধ্যে Reversal Pattern-এর পাশাপাশি Continuation Pattern-ও প্রচুর থাকে। কোনো Chart-এ Price Movement চলমান থাকলে সেখানে Continuation Pattern একেবারেই থাকবে না—এমন নয়; বরং এগুলো খুঁজে পাওয়া সম্ভব।
+
+এগুলো শনাক্ত করতে পারলে প্রচলিত Trend Confirmation-এর জন্য অপেক্ষা করা বিশ্লেষকদের তুলনায় আগে Trend-এর দিক সম্পর্কে ধারণা পাওয়া যেতে পারে। এরপর তিনি বোঝাতে চান, এই অতিরিক্ত ধাপ বাস্তবে কীভাবে কাজে লাগবে।
+
+**2:16:44 — Daily Chart থেকে Weekly Location শনাক্ত করার প্রসঙ্গে ফিরে আসা**
+
+বক্তা আগের Chart-এর চিত্রটি সরিয়ে দিয়ে ক্লাসের শুরুর আলোচনায় ফিরে যান। তিনি বলেছিলেন, Daily Chart দেখে যদি একটি MIT Trade-এর ধারণা পাওয়া যায়, তাহলে Daily Chart থেকেই WIT Trade-এর ধারণা পাওয়া আরও সহজ হতে পারে।
+
+এখন তিনি দেখাবেন, Daily Price Action পর্যবেক্ষণ করে কীভাবে Weekly-এর Leg-in, Base এবং Leg-out শনাক্ত করা যায়।
+
+---
+
+## পৃষ্ঠা ৫২
+
+**2:17:25 — Daily Candle দিয়ে Weekly Leg-in, Base ও Leg-out শনাক্ত করা**
+
+বক্তা Daily Chart-এর উদাহরণে বলেন, কয়েকটি Daily Candle ধারাবাহিকভাবে নিচে নামলে সেগুলো Weekly Leg-in তৈরি করতে পারে। এরপর Price যদি কয়েক দিন একই Range-এর মধ্যে থেমে থাকে, তাহলে সেই Daily Candle-গুলো মিলে Weekly Base তৈরি করতে পারে। পরে Price উপরে উঠলে Weekly Leg-out গঠিত হতে পারে।
+
+একটি Weekly Candle তৈরি হতে সাধারণত পাঁচটি Daily Trading Candle লাগে; তবে সংশ্লিষ্ট সপ্তাহের কার্যদিবসের সংখ্যার ওপর ভিত্তি করে চার থেকে পাঁচটি Candle-ও হতে পারে। এভাবে Daily Chart থেকেই Weekly Location-এর সম্ভাব্য Leg-in, Base এবং Leg-out চিহ্নিত করা যায়।
+
+বক্তা বলেন, Weekly Location শনাক্ত করতে অন্তত একটি Base Candle-এর ধারণা পাওয়া গুরুত্বপূর্ণ। Price কয়েক দিন থেমে থাকলে Weekly Base তৈরি হওয়ার সম্ভাবনা থাকে। এরপর Price উপরে উঠলে Weekly Leg-out-ও Confirm হতে পারে।
+
+**2:18:08 — Weekly Location Confirm হলে Trend-এর দিক বোঝা**
+
+যদি Weekly Location-এর Leg-in, Base ও Leg-out Daily Chart থেকেই শনাক্ত করা যায়, তাহলে Weekly Trend-এর দিক সম্পর্কে ধারণা পাওয়া যায়। বক্তার উদাহরণে Weekly Location তৈরি হয়েছে এবং Price উপরের দিকে যাচ্ছে। ফলে Trend-ও Trade-এর অনুকূলে।
+
+এ অবস্থায় Daily Chart-এর Trend Trade-এর পক্ষে থাকলে Weekly Inside Trade (WIT) নেওয়ার সুযোগ তৈরি হতে পারে। বক্তা বলেন, 125 মিনিট, 75 মিনিট, 60 মিনিট বা 240 মিনিটের মতো বিভিন্ন Execution Timeframe-এ Entry পাওয়া যেতে পারে। তাঁর দেওয়া ৮০–৯০ শতাংশ সম্ভাবনার উল্লেখটি বক্তার নিজস্ব ক্লাস-আলোচনার দাবি; এটি যাচাইকৃত পরিসংখ্যান বা নিশ্চিত ফল নয়।
+
+**2:18:51 — নতুন Supply Zone Break হলে Trend আরও আগে Confirm হতে পারে**
+
+বক্তা আরও Advanced একটি পরিস্থিতি দেখান। Weekly Location তৈরি হওয়ার সময় যদি মাঝখানে সামান্য অতিরিক্ত Drop হয়ে একটি নতুন Supply Zone তৈরি হয়, এবং Price সেটিও Break করে, তাহলে তাঁর Demand/Supply ভিত্তিক নিয়ম অনুযায়ী Uptrend আরও আগেই Confirm হতে পারে।
+
+অর্থাৎ Weekly Location-এর Leg-in, Base ও Leg-out Daily Candle থেকে শনাক্ত করা গেল; একই সঙ্গে Price দুটি Supply Zone Break করল। তখন Daily Trend-ও Trade-এর অনুকূলে থাকার ধারণা পাওয়া যায়।
+
+এভাবে একই Rally-এর মধ্যে একাধিক Entry-এর সুযোগ তৈরি হতে পারে। তবে প্রতিটি Entry-এর জন্য সংশ্লিষ্ট Execution Zone ও Trade Setup আলাদাভাবে যাচাই করতে হবে।
+
+**2:19:34 — প্রচলিত Analyst-এর Confirmation-এর আগেই Trade-এর ধারণা পাওয়া**
+
+বক্তা বলেন, অনেক Analyst প্রথমে একটি নির্দিষ্ট Area এবং তার ওপর Candle Close হওয়ার অপেক্ষা করবেন; এরপর Buy-এর কথা বলবেন। কিন্তু তাঁর দেখানো পদ্ধতিতে Daily Price Action থেকে Weekly Location এবং Trend-এর পরিবর্তন আগে শনাক্ত করা সম্ভব হতে পারে।
+
+তিনি এবার একটি উদাহরণ সরাসরি Chart-এ দেখানোর কথা বলেন, যাতে আগের ব্যাখ্যাটি আরও পরিষ্কার হয়।
+
+---
+
+## পৃষ্ঠা ৫৩
+
+**2:20:17 — Lower Low ও Correction Point চিহ্নিত করে Structure বিশ্লেষণ**
+
+বক্তা একটি Chart-এ Price-এর Lower Low এবং বিভিন্ন Correction Point চিহ্নিত করেন। তিনি একের পর এক Correction Point ও High–Low চিহ্নিত করে দেখান, কীভাবে Price Structure পর্যবেক্ষণ করতে হয়।
+
+Conventional Higher High/Lower Low Theory অনুযায়ী প্রথম High অতিক্রম করা, পরবর্তী Low Respect করা এবং এরপর আরেকটি High Break করার ঘটনাগুলো পর্যবেক্ষণ করা হয়। এভাবে Price-এর High ও Low-এর ধারাবাহিকতা থেকে Trend বোঝার চেষ্টা করা হয়।
+
+**2:20:58 — Conventional Theory ও বক্তার Supply Zone-ভিত্তিক Trend Confirmation তুলনা**
+
+বক্তা প্রথমে Conventional Theory অনুযায়ী দেখান, Price একটি High অতিক্রম করেছে, Pullback-এ Low Respect করেছে এবং পরে আবার উপরে উঠেছে। এই ধারাবাহিকতা Higher High তৈরি করে এবং প্রচলিত ব্যাখ্যায় Uptrend নির্দেশ করে।
+
+এরপর তিনি নিজের Advanced Trend Analysis-এর নিয়ম প্রয়োগ করেন। Downtrend-এর পর প্রথম Supply Zone এবং দ্বিতীয় Supply Zone চিহ্নিত করা হয়। Price প্রথম Zone Break করলেও দ্বিতীয় Zone Break করতে পারেনি; এর মধ্যে Price নিচে নেমে নতুন Supply Zone তৈরি করেছে।
+
+বক্তা ব্যাখ্যা করেন, নতুন Supply Zone এবং আগের Supply Zone-এর Range একই হলে সেগুলোকে একই Zone হিসেবে বিবেচনা করা যেতে পারে। শেষ পর্যন্ত Price ওই Zone-এর ওপরে Close করলে তাঁর নিয়ম অনুযায়ী Uptrend আগেই Confirm হয়। ফলে দূরের পরবর্তী Level পর্যন্ত অপেক্ষা করার প্রয়োজন পড়ে না।
+
+**2:21:40 — Correction Point বাদ দিলে Conventional হিসাব বদলে যেতে পারে**
+
+বক্তা Chart-এর একটি Correction Line সরিয়ে দিয়ে দেখান, কিছু Correction-কে অনেক Analyst গুরুত্ব না-ও দিতে পারেন। যদি ওই Correction-কে উপেক্ষা করা হয়, তাহলে High-এর ক্রম এবং কোন High-কে প্রথম বা দ্বিতীয় High ধরা হবে—তা বদলে যেতে পারে।
+
+এতে Conventional Higher High/Lower Low Theory-এর Trend Confirmation অনেক পরে আসতে পারে। কিন্তু বক্তার Supply Zone-ভিত্তিক নিয়মে নতুন Correction Zone-ও বিবেচনায় আসে; ফলে Trend পরিবর্তনের Confirmation তুলনামূলক আগে পাওয়া যেতে পারে।
+
+**2:22:22 — Conventional Confirmation দেরিতে এলে Rally-এর বড় অংশ ইতোমধ্যে শেষ হতে পারে**
+
+বক্তা বলেন, যদি দূরের দ্বিতীয় High Break হওয়ার অপেক্ষা করা হয়, তাহলে সেই Confirmation পাওয়ার আগেই Rally-এর বড় অংশ সম্পন্ন হয়ে যেতে পারে। প্রচলিত বিশ্লেষকরা তখন Buy-এর কথা বলতে পারেন, অথচ বক্তার নিয়মে Trend আগেই Uptrend হয়েছে বলে বিবেচিত হতে পারে।
+
+তবে কোন Correction Line বা Zone-কে বৈধ ধরা হচ্ছে, তার ওপর ফল নির্ভর করবে। বক্তা জানান, তাঁর পদ্ধতিতে একটি নির্দিষ্ট পর্যায়ে Uptrend Confirm হয়; Conventional Theory-তে একই Chart-এর ব্যাখ্যা ভিন্ন হতে পারে।
+
+---
+
+## পৃষ্ঠা ৫৪
+
+**2:23:03 — Weekly Leg-in ও Base শনাক্ত করার মাধ্যমে Trend যাচাই**
+
+বক্তা এবার Daily Chart-এর Drop পর্যবেক্ষণ করে Weekly Location ব্যাখ্যা করেন। ধারাবাহিক অনেকগুলো Drop থাকলে সেগুলো Weekly Leg-in তৈরি করতে পারে। Weekly-এর জন্য সাধারণত পাঁচটি Daily Candle প্রয়োজন হয়; ফলে একাধিক Leg-in তৈরি হওয়ার সম্ভাবনাও থাকতে পারে।
+
+যদি পাঁচটি Daily Base Candle একই Range-এর মধ্যে Trade করে, তাহলে Weekly Base তৈরি হয়েছে বলে বিবেচনা করা যায়। এরপর Price উপরে উঠলে Weekly Leg-out গঠিত হতে পারে। অর্থাৎ Daily Chart থেকেই Weekly-এর Leg-in, Base এবং Leg-out-এর কাঠামো শনাক্ত করা সম্ভব।
+
+**2:23:44 — তারিখ ধরে Weekly Candle-এর গঠন বোঝানো**
+
+বক্তা Chart-এর তারিখ ধরে Weekly Candle কীভাবে তৈরি হয়েছে তা ব্যাখ্যা করেন। তিনি আগস্টের ৫ তারিখ থেকে শুরু হওয়া একটি Weekly Movement-এর কথা বলেন। কয়েকটি Daily Candle মিলে Weekly Leg-in তৈরি হয়েছে; এরপর Price কিছু সময় Sideways থাকায় Base তৈরি হয়েছে।
+
+এরপর পরবর্তী সপ্তাহে Price আবার নিচে নেমেছে। বক্তা আগস্টের ২৩, ২৬ ও ৩০ তারিখের Candle-গুলোর অবস্থান দেখিয়ে বোঝান, কোন Daily Candle-গুলো একসঙ্গে একটি Weekly Candle-এর Leg-in বা Base হিসেবে বিবেচিত হতে পারে।
+
+তিনি আরও ব্যাখ্যা করেন, কয়েক দিন একই জায়গায় থাকার পর পরবর্তী সপ্তাহে Price উপরে উঠলে Weekly Leg-out তৈরি হতে পারে। এই উদাহরণের উদ্দেশ্য হলো Daily Candle-এর ধারাবাহিকতা থেকে Weekly Candle-এর গঠন বুঝতে শেখা।
+
+**2:24:24 — পরবর্তী সপ্তাহের Candle দিয়ে Weekly Leg-out শনাক্ত করা**
+
+বক্তা সেপ্টেম্বরের শুরুর তারিখগুলো ব্যবহার করে পরবর্তী Weekly Candle-এর গঠন ব্যাখ্যা করেন। কয়েকটি Daily Candle মিলে একটি Red Leg-in তৈরি হয়েছে। এরপর কিছু Daily Candle একই Range-এর মধ্যে থাকায় Base তৈরি হয়েছে। পরবর্তী সপ্তাহে Price উপরে উঠলে Leg-out তৈরি হয়েছে।
+
+তিনি বলেন, Daily Chart-এর Candle-গুলোকে সপ্তাহভিত্তিক ভাগ করে দেখলে Weekly Leg-in, Base ও Leg-out শনাক্ত করা সহজ হয়। একই Chart-এ একাধিক Weekly Zone-ও তৈরি হতে পারে।
+
+**2:25:07 — Back-to-back Weekly Zone ও Base Candle-এর উদাহরণ**
+
+বক্তা তারিখ ধরে দেখান, একটি Weekly Candle কোথায় Open হয়েছে এবং কোথায় Close হয়েছে। কয়েকটি Daily Candle মিলে Weekly Leg-in তৈরি করেছে; এরপর Base এবং পরবর্তী সপ্তাহের Leg-out গঠিত হয়েছে।
+
+এভাবে পরপর একাধিক Weekly Zone তৈরি হতে পারে। বক্তা বলেন, Daily Price Action-এর মধ্যে Weekly-এর একাধিক Leg-in এবং Base Candle শনাক্ত করা যায়। তিনি পরের অংশে Chart-এ Vertical Line এঁকে এই বিষয়টি আরও পরিষ্কার করে দেখানোর কথা বলেন।
+
+---
+
+## পৃষ্ঠা ৫৫
+
+**2:25:47 — Back-to-back Weekly Leg-in এবং Drop–Base–Rally Formation**
+
+বক্তা Vertical Line দিয়ে Chart-এর বিভিন্ন অংশ আলাদা করে দেখান। তিনি বলেন, পরপর একাধিক Weekly Leg-in তৈরি হতে পারে এবং এর মধ্যে Base Candle-ও থাকতে পারে।
+
+এরপর তিনি একটি Drop–Base–Rally Formation দেখান। এই Formation-টি মনোযোগ দিয়ে পর্যবেক্ষণ করতে বলেন, কারণ তাঁর মতে এটি Trading-এর জন্য গুরুত্বপূর্ণ।
+
+প্রথমে Drop–Base–Rally দেখা যায়। এরপর আরেকটি Rally–Base–Rally Formation তৈরি হয়। তবে বক্তা দ্বিতীয় Rally-টিকে খুব শক্তিশালী মনে করছেন না; তাই সেটিকে বাদ দেওয়া যেতে পারে বলে উল্লেখ করেন। তিনি বোঝাতে চান, Chart-এ Formation থাকলেই সব Formation সমান মানের হয় না।
+
+**2:26:29 — বিভিন্ন Weekly Zone-এ Entry-এর সম্ভাবনা**
+
+বক্তা Chart-এর কয়েকটি Zone দেখিয়ে বলেন, বিভিন্ন Formation-এর মধ্যে Entry-এর সুযোগ পাওয়া গেছে। কোথাও Red Candle-এর মাধ্যমে Entry পাওয়া গেছে, কোথাও Leg-in চলাকালে Entry-এর সুযোগ তৈরি হয়েছে, আবার কোথাও Leg-out-এর পরবর্তী Candle-এ Entry পাওয়া গেছে।
+
+তিনি Vertical Line দিয়ে কয়েকটি Demand Zone আলাদা করেন—প্রথম, দ্বিতীয় এবং তৃতীয় Demand Zone। এরপর Daily Price Action-এর পুরো অংশকে এই Zone-গুলোর সঙ্গে মিলিয়ে দেখতে বলেন।
+
+**2:27:11 — একাধিক Leg-in ও Base Candle-এর মান যাচাই**
+
+বক্তা শিক্ষার্থীদের ক্লাসের পরে প্রতিটি Candle আলাদাভাবে পর্যবেক্ষণ করতে বলেন। তাঁর দেখানো Chart-এ Back-to-back Leg-in তৈরি হয়েছে এবং কিছু দুর্বল বা অগোছালো Candle মিলে Base তৈরি হয়েছে।
+
+তিনি আরেকটি Rally–Base–Rally Formation দেখান, যেটিকে শক্তিশালী মনে করছেন না। কারণ সেখানে বড় বা শক্তিশালী Rally নেই। অন্যদিকে একটি বড় Rally-সহ Formation তুলনামূলক শক্তিশালী বলে মনে হচ্ছে।
+
+বক্তা তারিখের ভিত্তিতে একটি Weekly Red Leg-in-এর উদাহরণ দেন এবং ব্যাখ্যা করেন, কেন একটি Rally–Base–Rally Formation দুর্বল, আরেকটি তুলনামূলক শক্তিশালী। এখানে Formation-এর নামের চেয়ে Price Movement-এর শক্তি গুরুত্বপূর্ণ।
+
+**2:27:52 — একাধিক Weekly Zone থেকে কার্যকর Zone বাছাই**
+
+বক্তা সারসংক্ষেপে বলেন, উদাহরণে মোট তিনটি Weekly Zone পাওয়া গেছে। কিন্তু সব Zone সমান গুরুত্বপূর্ণ নয়; Trade-এর জন্য কোন Zone কার্যকর, সেটিই বেশি গুরুত্বপূর্ণ।
+
+তিনি একটি Supply Zone Break হওয়ার পর Location Confirm হওয়ার কথা বলেন এবং আরেকটি Supply Zone-এর জন্য অপেক্ষার প্রসঙ্গ তোলেন। পৃষ্ঠা ৫৫-এর শেষ বাক্য অসম্পূর্ণ; পরবর্তী অংশের বক্তব্য এখানে অনুমান করে যোগ করা হয়নি।
