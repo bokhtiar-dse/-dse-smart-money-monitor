@@ -1003,16 +1003,198 @@ Demand Zone 1 এবং Demand Zone 2-এর মধ্যে কোনটি ন
 
 ---
 
+
+
+## পৃষ্ঠা ৩১
+
+**1:32:46 — Base Candle-এর চেহারা বদলালেও Price Movement-এর মূল অর্থ বদলায় না**
+
+ধরা যাক, Candle-এর Opening অন্য জায়গায় হলে Body ছোট হয়ে যেত এবং Candle-টি Base Candle-এর মতো দেখাত। কিন্তু High, Low ও Close একই থাকলে পুরো Candle-এর Price Movement কি বদলে যেত? পরবর্তী Candle বা Pending Orders-এর ওপরও এর প্রভাব পড়ত না। Price যে Move করেছে, সেটি ওই Origin থেকেই এসেছে—এটি আমরা জানি।
+
+Smaller Timeframe-এ গেলে ওই জায়গায় Demand Zone পাওয়া যেতে পারে। আগের Class-এ এই বিষয়টি আলোচনা করা হয়েছে; শিক্ষার্থীদের সেই Recording আবার দেখতে বলা হচ্ছে।
+
+**1:33:30 — L&T Finance Holdings: Weekly Location Marking**
+
+এবার L&T Finance Holdings-এর উদাহরণ নেওয়া হচ্ছে। Trading Purpose হলো Weekly Income Trade। তাই Weekly Timeframe-এ Location বা Curve Marking করা হবে এবং Daily Timeframe-এ Trend Check করা হবে।
+
+অনেক Timeframe আছে; কোনটি বেশি উপযোগী, তা বিস্তারিতভাবে পরে আলোচনা হবে। আপাতত উদাহরণের জন্য একটি Timeframe Set নেওয়া হচ্ছে।
+
+**1:34:13 — Weekly Chart-এ Demand ও Supply Marking**
+
+Weekly Chart-এ Overall View তৈরি করতে হবে—Buyer হওয়া উচিত, নাকি Seller। Demand Zone-এর Marking ঠিক আছে কি না, তা পরীক্ষা করা হচ্ছে। Current Market Price-ও চিহ্নিত করা হয়েছে। Supply Zone-ও Mark করতে হবে।
+
+**1:34:54 — Live Weekly Candle-কে Leg-out ধরা যাবে না**
+
+বক্তা বলছেন, বর্তমান Weekly Candle এখনো Live; এটি Close হয়নি। আগেই বলা হয়েছে, Leg-out Candle অবশ্যই Close হতে হবে।
+
+যদি এই একই Candle Daily Timeframe-এর হতো, তাহলে Daily Candle Close হওয়ার পর Marking করা যেত। কিন্তু Weekly Candle এখনো Close হয়নি। তাই এটিকে Location Marking-এর জন্য চূড়ান্ত Leg-out হিসেবে বিবেচনা করা যাবে না।
+
+এখানে Supply Zone-এর Marking হয়তো করা যায়, কিন্তু Leg-out Candle-এর Strength ভালো নয় এবং Selling Pressure-ও যথেষ্ট শক্তিশালী নয়। Base Candle-এর Range-ও বেশ বড়।
+
+## পৃষ্ঠা ৩২
+
+**1:35:35 — Weekly বা Monthly Live Candle-এর Closing-এর জন্য অপেক্ষা**
+
+একই Candle যদি Weekly বা Monthly Timeframe-এর হয়, তাহলে Close না হওয়া পর্যন্ত সেটিকে চূড়ান্ত Leg-out হিসেবে Mark করা যাবে না। Weekly Candle সাধারণত সপ্তাহের শেষ Trading Day-তে Close হয়। শেষ কর্মদিবস ছুটি হলে তার আগের কর্মদিবসে Close হবে।
+
+তার আগে Candle উপরে-নিচে পরিবর্তিত হতে পারে। আজ এটি একরকম দেখালেও পরদিন Price Recover করে Base Candle তৈরি করতে পারে, আবার Selling বাড়লে আরও শক্তিশালী Red Leg-out-ও হতে পারে।
+
+**1:36:16 — Live Candle-এর ভবিষ্যৎ চেহারা বদলাতে পারে**
+
+বক্তা Daily Chart-এ গিয়ে দেখাচ্ছেন, বর্তমান Daily Candle-টি Weekly Candle-এর ভেতরের একটি অংশ। ধরা যাক, আগের দিন বিশ্লেষণ করা হলে Daily Candle-এর Closing 93 ও 94-এর মাঝামাঝি থাকত। Weekly Chart-এ 93.5-এর কাছাকাছি Price দেখলে তখন সেটি Base Candle-এর মতো মনে হতে পারত।
+
+তখন কেউ হয়তো ওই Candle-কে Leg-out হিসেবে বিবেচনা করতেন না এবং অন্য Supply Zone খুঁজতেন। আজ Candle-টি Exciting দেখালেও এখনো Close হয়নি—এটি মনে রাখতে হবে।
+
+**1:36:57 — এক সপ্তাহের মধ্যে একই Candle বিভিন্ন রূপ নিতে পারে**
+
+পরের দিন Price আরও নিচে নেমে ভালো Leg-out তৈরি করতে পারে। আবার Recovery হয়ে Base Candle হতে পারে। Demand Zone-এ Entry পাওয়ার পর Price Recover করলে পরের দিন Green Base Candle তৈরি হতে পারে। Rally এত শক্তিশালী হলে যে 98 অতিক্রম করে, তখন সেটি Green Exciting Candle-ও হতে পারে।
+
+অর্থাৎ Live Candle Red Exciting, Red Base, Green Base বা Green Exciting—যেকোনো রূপ নিতে পারে। সপ্তাহ শেষ হওয়ার আগে এর চূড়ান্ত রূপ জানা যায় না।
+
+**1:37:38 — Close না হওয়া পর্যন্ত Live Candle Leg-out নয়**
+
+Candle Close না হওয়া পর্যন্ত তাকে Leg-out Candle হিসেবে বিবেচনা করা যাবে না। Live Candle কখনোই চূড়ান্ত Leg-out নয়।
+
+Monthly Chart-এর ক্ষেত্রেও একই নিয়ম—Monthly Candle Close হওয়ার জন্য অপেক্ষা করতে হবে। Federal Bank-এর আগের উদাহরণে যে Monthly Zone দেখানো হয়েছিল, সেটি আগের October Month-এর Candle; সেটি ইতিমধ্যেই Close হয়েছিল। তাই নতুন করে ওই Candle-এর Close-এর জন্য অপেক্ষা করার প্রয়োজন ছিল না। বক্তা যে Candle-টিকে Leg-out হিসেবে বিবেচনা করছেন, সেটি অন্য Candle।
+
+**1:38:19 — কোন Candle-এর Close গুরুত্বপূর্ণ**
+
+কোনো Candle যদি সত্যিই Leg-out-এর ভূমিকা পালন করে, তাহলে তার Close-এর জন্য অপেক্ষা করতে হবে। কিন্তু যে Candle Leg-out নয় এবং আগে থেকেই একটি Demand Zone তৈরি হয়ে গেছে, তার Close নিয়ে একইভাবে অপেক্ষা করার দরকার নেই।
+
+তবে যদি ওই একই আলোচনা 24 October-এ করা হতো এবং Monthly Candle তখনো Close না হতো, তাহলে ওই মাসের Candle Close হওয়া পর্যন্ত অপেক্ষা করতে হতো। Close হওয়ার পরই বোঝা যেত কোন Structure চূড়ান্ত হয়েছে।
+
+## পৃষ্ঠা ৩৩
+
+**1:39:00 — Weekly Income Trade-এর Location Marking-এ ফিরে আসা**
+
+এখন আবার Weekly Income Trade-এর উদাহরণে ফেরা হচ্ছে। Demand Zone-টি স্পষ্ট করার জন্য Line Bold করা হচ্ছে। Current Market Price-এর নিচে একটি Demand Zone রয়েছে।
+
+এবার Supply Zone খোঁজা হচ্ছে। যদি Supply Zone না থাকে—যেমন Stock All-time High-এ থাকে—তাহলে সরাসরি Trend দেখে Long Trade-এর সম্ভাবনা বিবেচনা করা যায়।
+
+**1:39:43 — Supply Zone না থাকলে Retracement ছাড়াই Trend অনুসরণ**
+
+Supply Zone না থাকলে Retracement Marking করা যাবে না, কারণ Demand ও Supply Proximal Line-এর দুই প্রান্ত পাওয়া যাচ্ছে না। তখন Go with the Trend করতে হবে।
+
+Trend যদি Long নির্দেশ করে এবং Demand Zone ইতিমধ্যে পাওয়া যায়, তাহলে Daily Execution Timeframe-এ Long Trade-এর Setup খোঁজা যেতে পারে।
+
+এখন Daily Chart-এ Zone খোঁজা হচ্ছে। অনেক Base Candle-সহ একটি Area পাওয়া যাচ্ছে; চাইলে সেটি সাময়িকভাবে বিবেচনা করা যায়, কিন্তু সেখানে পরিষ্কার Leg-out নেই। Selling Origin থাকতে পারে, তবে Structure বিভ্রান্তিকর হওয়ায় সেটি বাদ দিয়ে আরও উপরে দেখা হচ্ছে।
+
+**1:40:26 — Demand ও Supply Zone দুটিই Mark করা**
+
+আরেকটি Zone-কে Wick-to-Wick Marking করা যেতে পারে। বক্তার কাছে Marking-টি গ্রহণযোগ্য মনে হচ্ছে। এখানে Buy বা Sell Action নেওয়ার জন্য নয়, শুধু Location Marking সম্পন্ন করার জন্য Demand ও Supply Zone Mark করা হচ্ছে।
+
+এখন নিকটতম Demand ও Supply Zone Mark করা হয়েছে। পরবর্তী Step হলো Retracement Tool বসানো।
+
+**1:41:08 — Retracement Tool দিয়ে Curve-এর Section তৈরি**
+
+দুই Proximal Line-এর মধ্যে Retracement Tool বসিয়ে Area-কে তিনটি সমান অংশে ভাগ করা হয়েছে। মাঝের অংশ Equilibrium, উপরের অংশ High on the Curve এবং নিচের অংশ Low on the Curve।
+
+Demand Zone-এর অংশ Very Low on the Curve এবং Supply Zone-এর অংশ Very High on the Curve।
+
+সংক্ষেপে:
+- Very High on the Curve: VHOC
+- High on the Curve: HOC
+- Equilibrium: EQ
+- Low on the Curve: LOC
+- Very Low on the Curve: VLOC
+
+এখন Current Price Low on the Curve-এ রয়েছে। তারপরও Trend Check করতে হবে।
+
+## পৃষ্ঠা ৩৪
+
+**1:41:48 — Low on the Curve-এ থাকলেও Trend Check**
+
+Price এখন Low on the Curve-এ। কিছুদিন আগে এটি Equilibrium-এর কাছাকাছি ছিল। তাই তখনও Trend Check করা জরুরি ছিল।
+
+**1:42:29 — Live Candle ও Trend Analysis**
+
+Trend Check করার সময় Live Candle দেখা যেতে পারে; এতে সমস্যা নেই। এখানে Price Low on the Curve-এ, Equilibrium-এ থাকলেও সিদ্ধান্তের জন্য Execution Location ও Trend—দুটিই বিবেচনা করতে হবে।
+
+এই ধরনের বিভ্রান্তি এড়ানোর সহজ উপায় হলো আগে থেকেই Trend Check করে রাখা।
+
+**1:43:09 — Daily Timeframe-এ Trend Check**
+
+Weekly Location Marking করা হয়েছে। তাই Descending Order অনুযায়ী পরবর্তী Intermediate/Trending Timeframe হলো Daily। Excel Table-ও Weekly-এর পর Daily-তে যেতে বলছে।
+
+Daily Chart-এ সপ্তম Candle চিহ্নিত করতে হবে। Current Candle Live হলেও Trend Analysis-এর জন্য সেটি দেখা যেতে পারে। Vertical Line এবং Moving Average-এর অবস্থান দেখে Trend Up পাওয়া যাচ্ছে।
+
+যদি Trend Sideways হতো, তাহলে সেটি পরবর্তী Class-এ আলোচনা করা হতো। একদিনে অপ্রয়োজনীয়ভাবে সব বিষয় জটিল না করাই ভালো।
+
+**1:43:53 — Long Trade-এর View তৈরি**
+
+Weekly Timeframe-এ Location Marking এবং Daily Timeframe-এ Uptrend পাওয়া গেছে। তাই Long Trade নেওয়ার অনুমতি পাওয়া যাচ্ছে।
+
+এখন Lower/Execution Timeframe-এ যেতে হবে। সম্ভাব্য Timeframe হিসেবে 60 Minutes, 75 Minutes, 125 Minutes অথবা 240 Minutes নেওয়া যেতে পারে।
+
+**1:44:34 — বিভিন্ন Execution Timeframe পরীক্ষা**
+
+প্রথমে 60 Minutes দেখা হচ্ছে। সেখানে Setup পাওয়া যাচ্ছে। এরপর 75 Minutes, 125 Minutes এবং 240 Minutes—সব Timeframe-এই Setup দেখা যাচ্ছে।
+
+সব Timeframe-এ Setup দেখা গেলেই সবগুলোতে Trade নিতে হবে, এমন নয়। এক-দুটি Timeframe-এ Setup না থাকলেও সমস্যা নেই; যে Timeframe-এ ভালো Setup পাওয়া যায়, সেটি বিবেচনা করা যেতে পারে।
+
+**1:45:14 — একাধিক Timeframe-এ Setup থাকলে Priority**
+
+সবগুলো Timeframe-এ Setup পাওয়া গেলে বক্তা 125 Minutes-কে বেশি Priority দিচ্ছেন। এরপর 125 Minutes Chart-এ আরও একটি Demand Zone দেখা যাচ্ছে। সেটিও Mark করা হচ্ছে।
+
+সেদিন সকালে Selling Pressure শক্তিশালী ছিল, কিন্তু পরে Buying এসেছে। ফলে একটি সাধারণ Demand Structure তৈরি হয়েছে।
+
+## পৃষ্ঠা ৩৫
+
+**1:45:55 — 125 Minutes-এর নতুন Demand Zone**
+
+নতুন Zone-টি Drop-Base-Rally Structure। এতে একটি Single Base Candle রয়েছে। এটিকে Wick-to-Wick Mark করা যেতে পারে। Single Base হওয়ায় Marking তুলনামূলক পরিষ্কার।
+
+কোনটি Best—এ প্রশ্নে নিচের Zone-টি বেশি ভালো মনে হচ্ছে। তবে নতুন Zone-টিকেও পরের দিন Score দেওয়া হবে। কখনো এমনও হতে পারে, নিচের Zone-টিই একমাত্র Zone; তখন সেটি Trade করার মতো কি না, তা Score-এর মাধ্যমে বিচার করতে হবে।
+
+**1:46:38 — Very Low on the Curve ও Origin Zone**
+
+নতুন Zone-টি Very Low on the Curve-এ রয়েছে। আগে বলা হয়েছিল Very Low on the Curve-এ Action হলো Definitely Buy। এখানে সেই ধারণার সঙ্গে Zone-এর অবস্থান মিলে যাচ্ছে। Zone-টি Origin-এর Demand Zone বলেও মনে হচ্ছে।
+
+আরেকটি Zone-ও Chart-এ দেখা যাচ্ছিল, কিন্তু সেটি সকালে ভেঙে গেছে। আগের দিনের দৃষ্টিকোণ থেকে দেখলে সেটিও তখন সম্ভাব্য Zone মনে হতে পারত।
+
+**1:47:19 — Rally-Base-Rally হলেও Leg-in Garbage হতে পারে**
+
+আগের দিনের Chart অনুযায়ী ওই Area-কে Rally-Base-Rally মনে হতে পারত। কিন্তু এর Leg-in অংশটি প্রায় Garbage Area-এর মতো কাজ করছে।
+
+ধরা যাক, সেটিকে Garbage না ধরে Leg-in হিসেবেও বিবেচনা করা হলো। তবুও পরবর্তী Candle-টি প্রায় Base Candle-এর মতো। এর High পর্যন্ত Price উঠলেও Top থেকে Selling Pressure আসায় Candle নিচে Close করেছে।
+
+**1:48:00 — Buyer Price ধরে রাখতে পারেনি: Closing দুর্বল**
+
+Top থেকে Selling Pressure আসায় Price নিচে Close করেছে। অর্থাৎ Buyers ওই Higher Price ধরে রাখতে পারেনি এবং Closing ভালো হয়নি। এ কারণেই Structure-টি ভেঙে গেছে।
+
+এখন প্রশ্ন হলো, Aggressive Entry নাকি Conservative Entry নেওয়া উচিত? এর বিস্তারিত উত্তর পরবর্তী Class-এ পাওয়া যাবে।
+
+এখানে আরেকটি বিষয় দেখতে হবে—Price একটি Supply Zone এবং Weekly Supply Zone থেকে নিচে নেমে এসেছে। সেই অবস্থায় 125 Minutes-এর যে Demand Zone নেওয়ার কথা ভাবা হচ্ছে, তার Leg-out Candle সদ্য ওই Supply Zone-কে Touch করেছে। তাই Aggressive না Conservative Entry হবে, সেটিও গুরুত্বপূর্ণ।
+
+**1:48:41 — Weekly Candle-এর Leg-out শেষ পর্যন্ত Base হয়ে যেতে পারে**
+
+এই Weekly Candle-এ দুটি Leg-out Candle তৈরি হওয়ার সম্ভাবনা ছিল। কিন্তু Candle Close হওয়ার আগে তা নিশ্চিত নয়। শেষ পর্যন্ত দুটি Leg-out-এর পরিবর্তে একটি Single Leg-out-ও থাকতে পারে; এমনকি Candle Base হিসেবেও Close হতে পারে।
+
+তাই Weekly Candle Close না হওয়া পর্যন্ত সম্ভাব্য Structure-কে চূড়ান্ত ধরে নেওয়া যাবে না।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 7 — Multiple Time Frame Analysis
 - Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৩০ / ৫২
-- এই Checkpoint: পৃষ্ঠা ২৬–৩০
+- অনূদিত পৃষ্ঠা: ১–৩৫ / ৫২
+- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
+
+## Checkpoint Status
+
+- Episode: 7 — Multiple Time Frame Analysis
+- Raw Transcript: 52 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–৩৫ / ৫২
+- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
 
 ## Checkpoint Status
 
