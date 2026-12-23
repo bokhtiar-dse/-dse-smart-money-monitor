@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 45/59 pages | Pending | Pending | Resume pages 46–50 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 50/59 pages | Pending | Pending | Resume pages 51–55 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -494,4 +494,15 @@ Episode 6 checkpoint update:
 - Topics: quality over quantity; capital allocation across AIT/DIT/WIT/MIT; Trade Journal; recording and preventing repeated execution errors; low-risk learning; 100 quality trades; capital protection; avoiding FOMO and forced entries.
 - OCR-unclear numeric values and incomplete page endings were not guessed. Raw Hindi DOCX unchanged.
 - Translation progress: 45/59 pages; next batch pages 46–50.
+- Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
+
+## Episode 10 checkpoint — pages 46–50 — 2026-12-23
+- Original Hindi DOCX pages 46–50 read from Library file `file_00000000ab9092118d6f55de01489598`; raw source unchanged.
+- Bangla translation pages 46–50 appended; prior content preserved.
+- Translation commit: `cdb4fdaf085339fd886cd25f0d16fe27fb5a2267`.
+- Translation read-back blob SHA: `359e7dce83f84df3633cdc1fd17b1de4ebae8099`.
+- Read-back headings: 50; pages 1–50 confirmed sequentially.
+- Topics: follow proven methods instead of excessive experiments; avoid switching prematurely from Cash to Options; Quarterly/Weekly Demand and Supply interaction; Base Candle, Origin, Proximal/Distal; Option time decay and consolidation; lower-timeframe Demand breaking higher-timeframe Supply and vice versa.
+- Unclear OCR numbers and incomplete page endings were not guessed. Chart-specific examples remain attributed to the speaker; raw Hindi DOCX unchanged.
+- Translation progress: 50/59 pages; next batch pages 51–55.
 - Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
