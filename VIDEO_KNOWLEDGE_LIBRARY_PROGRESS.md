@@ -21,7 +21,7 @@ Last verified: 2026-12-23
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
-| 6 — Price Action Behind the Candles | Yes, 59 pages | 35/59 pages | Pending | Pending | Resume pages 36–40 |
+| 6 — Price Action Behind the Candles | Yes, 59 pages | 40/59 pages | Pending | Pending | Resume pages 41–45 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -72,7 +72,7 @@ Last verified: 2026-12-23
 ## Episode 6 — Price Action Behind the Candles
 - Raw source: ChatGPT Library DOCX, 59 pages; raw file unchanged.
 - Translation: `02_Bangla_Translations/Episode_06_Bangla_Translation.md`
-- Completed: pages 1–35 of 59.
+- Completed: pages 1–40 of 59.
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified; page headings and timestamps checked).
 - Technical Points Research: pending until translation complete.
 - Trading Strategy Research: pending until translation complete.
@@ -82,7 +82,8 @@ Last verified: 2026-12-23
 - Pages 21–25 translation commit: `4ece5956701b86ec20697c3542cb4979ac23f83e` (read-back verified); metadata commit: `9d9e4ecc03a10c43570b0fbe6ab4c0d4bd7eac40`.
 - Pages 26–30 translation commit: `43704650ba2975b39c4be100d37b3c450c96343b` (read-back verified); checkpoint metadata commit: `829eb6282480c34961900bae03b80ba029b71c52`.
 - Pages 31–35 translation commit: `477c390f30974ad1ba8eb0b5ac87472a1a992c6d` (read-back verified); checkpoint metadata commit: `6a5f7ac6853f41222837ffc12e805dc06f896af0`.
-- Next: pages 36–40.
+- Pages 36–40 translation commit: `abf7de3d2fd6472e16d0ff22402d5f5299eaac37` (read-back verified); checkpoint metadata commit: `2185b7753a2418f81f4573be0e8e2ed570890bd8`.
+- Next: pages 41–45.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
