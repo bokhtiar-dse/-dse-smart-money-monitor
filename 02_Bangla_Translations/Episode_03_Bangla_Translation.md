@@ -857,13 +857,128 @@ Line-এর ওপর Double Click করলে Properties খুলবে। �
 
 এখন মূল উদ্দেশ্য হলো Practice। কোনো Stock-এর Chart-এ যতগুলো Demand Zone আছে, সেগুলো Mark করার অনুশীলন করতে হবে। Chart-কে Left-Right করা, Zoom In এবং Zoom Out করে প্রতিটি Candle ও Price Action গভীরভাবে পর্যবেক্ষণ করতে হবে। এভাবেই Zone চেনার দক্ষতা তৈরি হবে।
 
+
+## পৃষ্ঠা ২১–২৫ (মূল DOCX পৃষ্ঠা ২১–২৫)
+
+**1:05:21 — কতগুলো Zone Mark করতে হবে**
+
+Chart-এ যত বেশি সম্ভব Zone Mark করার অনুশীলন করতে হবে। দুটি Zone পাওয়া গেলে থেমে যেতে হবে, নাকি একটি ভালো Zone পেলেই যথেষ্ট—এ ধরনের সিদ্ধান্তের নিয়ম পরবর্তী ক্লাসে শেখানো হবে। কোনো Zone-এর Leg-out খুব Explosive হলে সেটি খুব ভালো Zone হতে পারে; তখন হয়তো আরও Zone খোঁজার প্রয়োজন হবে না। কিন্তু এখন শুধু Marking Practice চলছে, তাই কতটুকু Data দেখা উচিত—এই প্রশ্ন আপাতত সরিয়ে রেখে যতটা ইচ্ছা Practice করতে হবে।
+
+কোন Timeframe-এ Practice করবেন, সেটিও নিজের অনুশীলনের সুবিধা অনুযায়ী বেছে নিতে পারেন—Daily, Weekly, Monthly, 60 মিনিট বা 15 মিনিট। কোন Timeframe বা কোন Zone চূড়ান্তভাবে বিবেচনা করতে হবে, তা পরে শেখানো হবে।
+
+**1:06:03 — Chart-এ Marking Save থাকা**
+
+Chart-এ যেসব Line বা Marking করা হয়েছে, সেগুলো স্বয়ংক্রিয়ভাবে Save থাকে। Chart বা Trading Tiger বন্ধ করে আবার খুললেও, নিজে Delete না করা পর্যন্ত Marking থেকে যাবে। তাড়াহুড়ো করে Ctrl-এর সঙ্গে Delete এবং Enter চাপলে সব Marking মুছে যেতে পারে—এ বিষয়ে সতর্ক থাকতে হবে।
+
+**1:06:44 — Chart Image হিসেবে Save করা**
+
+Chart-এর Marking Image হিসেবে রাখতে চাইলে Chart-এ গিয়ে “Save Chart to Image” ব্যবহার করতে হবে। এর Shortcut-ও আছে; অনুশীলনের মাধ্যমে ধীরে ধীরে Shortcut মনে রাখা যাবে। চাইলে Screenshot বা Snipping Tool দিয়েও Chart Capture করা যায়।
+
+Homework জমা দেওয়ার সময় Instructor-এর Chart-এর মতোই পরিষ্কার ও পরিপাটি Marking পাঠাতে হবে। শুধু Line এঁকে রাখলে হবে না—যিনি দেখবেন, তাঁর যেন সহজে বোঝা যায় কোন Line কোথায় বসানো হয়েছে।
+
+**1:07:25 — অস্পষ্ট Screenshot পাঠানো যাবে না**
+
+কোনো Zone অনেক দূরে বা ছোট করে Mark করে Screenshot নিলে অন্যের পক্ষে বোঝা কঠিন হবে। তাই পাঠানোর আগে Chart Zoom Out বা Zoom In করে এমনভাবে সাজাতে হবে, যাতে Marking এবং তার অবস্থান স্পষ্ট দেখা যায়।
+
+**1:08:06 — Homework পাঠানোর আগে Chart পরিষ্কার করা**
+
+যে Mentor-কে Chart পাঠানো হবে, তিনি যেন বুঝতে পারেন কোন Line কোথায় বসানো হয়েছে। “Save Chart to Image” ব্যবহার করে অথবা কম্পিউটারের Screenshot নিয়ে পাঠাতে হবে। মোবাইল দিয়ে Monitor-এর ছবি তুলে পাঠানো যাবে না; তাতে Chart অস্পষ্ট হয় এবং Mentor সঠিকভাবে যাচাই করতে পারবেন না।
+
+কোনো Marking পাঠানোর আগে নিজেকে প্রশ্ন করতে হবে—যিনি এটি দেখবেন, তাঁর কাছে কি বিষয়টি পরিষ্কার হবে?
+
+**1:08:47 — Chart-এ Text লেখা**
+
+Chart-এ Text লিখতে N চাপতে হবে। এরপর ABC দেখা যাবে; Enter চাপলে Text লেখার Popup আসবে। সেখানে প্রয়োজনীয় নাম বা লেখা লিখে Enter দিলে তা Save হবে। Cursor দিয়ে Text-এর অবস্থান উপরে-নিচে সরানো যায়।
+
+**1:09:28 — Text-এর Properties ও Delete**
+
+Text-এর ওপর Double Click করলে Properties খুলবে। সেখান থেকে Font Size বাড়ানো বা Bold করা যায়। Text Delete করতে সেটির ওপর একবার Click করে Select করতে হবে; Yellow Box দেখা গেলে Delete চাপলে সেটি মুছে যাবে।
+
+Homework কাকে পাঠাতে হবে, তা Class শেষে জানানো হবে। প্রত্যেকের জন্য Mentor নির্ধারণ করা হবে এবং Homework সেই Mentor-কে পাঠাতে হবে।
+
+**1:10:10 — Homework যাচাইয়ের জন্য অপেক্ষা**
+
+পরিষ্কারভাবে Homework পাঠানোর পর অপেক্ষা করতে হবে। একসঙ্গে অনেক Homework জমা পড়লে প্রতিটি যাচাই করতে সময় লাগবে। সঙ্গে সঙ্গে উত্তর না পেলেও সবাইকে Feedback দেওয়া হবে।
+
+কেউ কেউ নির্ধারিত Homework-এর বাইরেও অনেক Chart Practice করেন এবং অতিরিক্ত Chart পাঠান। কেউ একসঙ্গে ২০–৩০টি Chart-ও পাঠান। সবগুলো পরীক্ষা করতে সময় প্রয়োজন, তাই উত্তর পেতে দেরি হতে পারে।
+
+**1:10:52 — Supply Zone Marking শুরু**
+
+Demand Zone Marking শেখা হয়েছে। এবার Supply Zone Marking শুরু করা হবে। Homework Telegram-এ Mentor-কে পাঠাতে হবে; Mentor-এর নম্বর Group-এ দেওয়া হবে। যারা এখনো Group-এ যুক্ত হননি, তাঁদেরও যুক্ত করা হবে। কোন Stock এবং কোন Timeframe-এ কাজ করতে হবে, তা জানিয়ে দেওয়া হবে।
+
+**1:11:32 — Text লেখা ও Homework পাঠানোর নিয়ম পুনরায় বলা**
+
+Chart-এ Text লিখতে N চাপতে হবে, ABC এলে Click করে লেখা টাইপ করে Enter চাপলে Save হবে। Delete করতে Text Select করে Delete চাপতে হবে।
+
+Homework Group-এ নয়, প্রত্যেককে নিজের Mentor-কে আলাদাভাবে পাঠাতে হবে। Group-এ Homework দিলে অন্যরা দেখে Proximal ও Distal Line কোথায় বসানো হয়েছে তা আগেই জেনে যেতে পারে। তবে কোনো সাধারণ প্রশ্ন বা এমন Doubt, যা অন্যদেরও কাজে লাগতে পারে, সেটি Group-এ করা যেতে পারে।
+
+**1:12:51 — Supply Zone কীভাবে শনাক্ত ও Mark করতে হবে**
+
+এবার Supply Zone Marking-এর ধাপ শুরু। Chart-এ Current Market Price-এর Horizontal Line আগে থেকেই আছে, তাই সেটি আবার আঁকার প্রয়োজন নেই।
+
+**1:13:32 — Supply Zone-এর দ্বিতীয় ধাপ**
+
+Demand Zone-এর ক্ষেত্রে দ্বিতীয় ধাপ ছিল “Look Left and Down for an Explosive Up Move”—অর্থাৎ বাম ও নিচের দিকে Explosive Up Move বা Green Exciting Candle খোঁজা।
+
+Supply Zone-এর ক্ষেত্রে নিয়মটি পরিবর্তিত হবে: “Look Left and Up for an Explosive Drop”—অর্থাৎ বাম ও উপরের দিকে Explosive Drop বা Red Exciting Candle খুঁজতে হবে।
+
+**1:14:14 — Demand ও Supply Zone-এর সাধারণ পার্থক্য**
+
+Demand Zone হোক বা Supply Zone—দুটির ক্ষেত্রেই বাম দিকে দেখতে হবে। ডান দিকে ভবিষ্যতের Price Action এখনো তৈরি হয়নি, তাই সেখানে Data পাওয়া যাবে না।
+
+Demand Zone সাধারণত Current Market Price-এর নিচে খোঁজা হয়; Supply Zone খোঁজা হয় Current Market Price-এর ওপরে। Demand Zone-এর Leg-out হলো Green Exciting Candle; Supply Zone-এর Leg-out হতে হবে Red Exciting Candle।
+
+অতএব Supply Zone-এর দ্বিতীয় ধাপ হলো: বাম ও উপরের দিকে Explosive Drop বা Red Exciting Candle খোঁজা। প্রথম ও তৃতীয় ধাপ Demand Zone-এর মতোই থাকবে।
+
+**1:14:57 — Supply Zone-এর তিনটি Component Mark করা**
+
+Supply Zone-এর ক্ষেত্রে:
+1. Current Market Price-এ Horizontal Line থাকবে।
+2. বাম ও উপরের দিকে Explosive Drop বা Red Exciting Candle খুঁজতে হবে।
+3. Zone-এর তিনটি Component—Leg-in, Base এবং Leg-out—Mark করতে হবে।
+
+এখন Chart-এ উদাহরণ দেখে বিষয়টি বোঝানো হচ্ছে। এখানে একটি Drop এবং Red Exciting Candle পাওয়া যাচ্ছে।
+
+**1:15:37 — Supply Zone-এর Leg-in, Base ও Leg-out শনাক্ত করা**
+
+এখানে একটি Base Candle রয়েছে এবং একটি Candle-কে Leg-in হিসেবে ধরা হচ্ছে। Zone-এর Quality এখনই বিচার না করে প্রথমে Marking শেখার দিকে মনোযোগ দিতে হবে। Leg-out খুব শক্তিশালী না হলেও অনুশীলনের সুবিধার্থে আপাতত সেটিকে বিবেচনা করা হচ্ছে। উদাহরণে দুটি Leg-out Candle-ও দেখা যাচ্ছে।
+
+Live Market-এ Current Market Price যে অবস্থানে দেখা যাচ্ছে, সেখানে Horizontal Line বসাতে হবে। Price সামান্য ওঠানামা করলেই প্রতি সেকেন্ডে Line উপরে-নিচে সরানোর প্রয়োজন নেই। Candle সামান্য অন্য অবস্থানে থাকলেও Marking-এর মূল নিয়ম বদলাবে না।
+
+**1:16:18 — Supply Zone-এর Proximal ও Distal Line**
+
+Current Market Price-এর ওপরে দুটি Leg-out এবং দুটি Base Candle দেখা যাচ্ছে। একটি Candle-কে Leg-in হিসেবে ধরা হয়েছে। Base Candle-গুলোর ভিত্তিতে Supply Zone Mark করতে Proximal ও Distal—দুটি Line প্রয়োজন।
+
+**1:16:59 — Supply Zone-এর Line নির্ধারণের Formula**
+
+Demand Zone-এর Formula থেকে Supply Zone-এর ক্ষেত্রে দুটি বিষয় উল্টো হবে:
+
+- Proximal Line: সব Base Candle-এর মধ্যে সর্বনিম্ন Body।
+- Distal Line: সব Base Candle-এর মধ্যে সর্বোচ্চ Wick।
+
+অর্থাৎ Demand Zone-এ Proximal ছিল Highest Body এবং Distal ছিল Lowest Wick। Supply Zone-এ Proximal হবে Lowest Body এবং Distal হবে Highest Wick।
+
+**1:17:40 — Demand ও Supply Formula আলাদা কেন**
+
+Demand Zone এবং Supply Zone-এর জন্য Line-এর অবস্থান আলাদা হওয়ার কারণ হলো, দুই ক্ষেত্রে Pending Order-এর সম্ভাব্য অবস্থান এক নয়। Supply Zone-এর ক্ষেত্রে Base Candle-গুলোর সর্বনিম্ন Body এবং সর্বোচ্চ Wick অনুযায়ী Marking করা হবে। উদাহরণ ও Practical Chart Reading-এর মাধ্যমে এই বিষয়টি আরও পরিষ্কার হবে।
+
+**1:18:20 — Leg-in ও Base Candle নিয়ে বিভ্রান্তি**
+
+কোনো Green Candle-কে Base হিসেবে ধরলে তার আগে বা পরে একাধিক Candle-কে Leg-out হিসেবে ধরতে হতে পারে। তখন পুরো Structure নতুনভাবে Mark করতে হবে। কিন্তু কখন কোন Candle Base হবে আর কখন Leg-in হবে, তা এখনই সব ব্যাখ্যা করা হচ্ছে না। Practice ও পরবর্তী উদাহরণের মাধ্যমে বিষয়টি পরিষ্কার হবে।
+
+**1:19:02 — ধাপে ধাপে শেখার প্রয়োজন**
+
+Chart-এ কোনো Drop দেখা গেলে সেটি Selling Pressure-এর ইঙ্গিত দিতে পারে। Leg-in Candle-এর ভূমিকা সব ক্ষেত্রে সমান নয়; পরবর্তী সময়ে আরও কিছু Factor আলোচনা করা হবে।
+
+সব বিষয় একদিনে বিস্তারিত ব্যাখ্যা করলে নতুন শিক্ষার্থীরা বিভ্রান্ত হতে পারেন। তাই বিষয়গুলো সহজভাবে, ধাপে ধাপে শেখানো হবে। Practice করতে থাকলে কোন Candle-কে Base এবং কোনটিকে Leg-in হিসেবে বিবেচনা করতে হবে, তা ধীরে ধীরে পরিষ্কার হবে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–২০ / ৪৫
-- পরবর্তী পৃষ্ঠা: ২১–২৫
+- অনূদিত পৃষ্ঠা: ১–২৫ / ৪৫
+- পরবর্তী পৃষ্ঠা: ২৬–৩০
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
