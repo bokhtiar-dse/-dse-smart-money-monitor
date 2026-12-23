@@ -20,6 +20,7 @@ from trade_setup_engine import evaluate_trade_setup
 from adaptive_smc_rules import get_lookbacks, filter_events_by_candles
 from dse_backtest import run_dse_backtest
 from smc_backtest import run_smc_backtest
+from indicator_engines import run_indicator_engine_suite
 from market_universe import extract_symbols, quote_lookup
 from news_intelligence import get_symbol_news
 
@@ -5649,6 +5650,166 @@ if _db_ready:
         "KEYACOSMET", "ORIONPHARM", "RELIANCE1", "SILVAPHL", "TALLUSPIN"
     ]
     _smc_symbols = _smc_marginal + _smc_non_marginal
+
+    st.subheader("⚖️ 5-Share Comparative Trading Engine Lab")
+    st.caption(
+        "একই ৫টি শেয়ার ও একই historical OHLCV দিয়ে SMC, EMA, MACD, RSI + Bollinger, "
+        "Supertrend এবং Hybrid engine তুলনা করবে। প্রতিটি engine-এর entry পরের দিনের Open-এ; "
+        "indicator engine-এ ATR stop, 2R target, ৩০ candle maximum holding, প্রতি পাশে ০.৪% fee "
+        "এবং প্রতি trade-এ ১% equity risk।"
+    )
+    _cmp_symbols = ["MJLBD", "UPGDCL", "AAMRATECH", "BBS", "BDTHAI"]
+    _cmp_run = st.button(
+        "🚀 Run 5-Share Comparative Engine Test",
+        type="primary",
+        disabled=not (_storage.get("supabase", False) or _storage.get("r2", False))
+    )
+    if _cmp_run:
+        _cmp_rows = []
+        _cmp_trades = []
+        _cmp_audit_rows = []
+        _cmp_progress = st.progress(0)
+        _cmp_status = st.empty()
+        for _cmp_i, _cmp_symbol in enumerate(_cmp_symbols, start=1):
+            _cmp_status.write(f"Loading and comparing {_cmp_symbol} ({_cmp_i}/5)...")
+            _cmp_frames = []
+            _cmp_sources = []
+            if _storage.get("supabase", False):
+                try:
+                    _cmp_part = load_supabase_history(_cmp_symbol)
+                    if not _cmp_part.empty:
+                        _cmp_frames.append(_cmp_part)
+                        _cmp_sources.append("Supabase")
+                except Exception as _cmp_error:
+                    pass
+            if _storage.get("r2", False):
+                try:
+                    _cmp_part = load_r2_history(_cmp_symbol)
+                    if not _cmp_part.empty:
+                        _cmp_frames.append(_cmp_part)
+                        _cmp_sources.append("Backblaze B2")
+                except Exception as _cmp_error:
+                    pass
+            if _cmp_frames:
+                _cmp_data = pd.concat(_cmp_frames, ignore_index=True)
+                _cmp_raw_audit = audit_ohlcv_integrity(_cmp_data)
+                _cmp_data["Date"] = pd.to_datetime(_cmp_data["Date"], errors="coerce", utc=True)
+                for _cmp_col in ["Open", "High", "Low", "Close", "Volume"]:
+                    _cmp_data[_cmp_col] = pd.to_numeric(_cmp_data[_cmp_col], errors="coerce")
+                _cmp_data = _cmp_data.dropna(subset=["Date", "Open", "High", "Low", "Close", "Volume"])
+                _cmp_data = _cmp_data.sort_values("Date").drop_duplicates("Date", keep="last").reset_index(drop=True)
+                _cmp_data, _cmp_metadata_audit, _cmp_adjustment_warning = apply_verified_data_rules(_cmp_data, _cmp_symbol)
+            else:
+                _cmp_data = pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+                _cmp_raw_audit = {"Rows": 0, "Invalid Date": 0, "Duplicate Dates": 0,
+                                  "Conflicting Duplicate Dates": 0, "Invalid OHLCV": 0,
+                                  "Negative Volume": 0}
+                _cmp_adjustment_warning = "No historical data source returned candles."
+            _cmp_audit_rows.append({
+                "Symbol": _cmp_symbol, "Candles": len(_cmp_data),
+                "Sources": " + ".join(_cmp_sources) if _cmp_sources else "None",
+                "Raw Rows": _cmp_raw_audit.get("Rows"),
+                "Duplicate Dates": _cmp_raw_audit.get("Duplicate Dates"),
+                "Conflicting Duplicates": _cmp_raw_audit.get("Conflicting Duplicate Dates"),
+                "Invalid OHLCV": _cmp_raw_audit.get("Invalid OHLCV"),
+                "Metadata Warning": _cmp_adjustment_warning or ""
+            })
+            if len(_cmp_data) < 220:
+                for _cmp_engine in ["SMC", "EMA Trend", "MACD Momentum",
+                                    "RSI + Bollinger Mean Reversion", "Supertrend", "Hybrid Confluence"]:
+                    _cmp_rows.append({
+                        "Symbol": _cmp_symbol, "Engine": _cmp_engine, "Candles": len(_cmp_data),
+                        "Trades": 0, "Win Rate %": None, "Profit Factor": None,
+                        "Net Return %": None, "Max Drawdown %": None, "Average R": None,
+                        "Status": "Insufficient history (<220 candles)"
+                    })
+            else:
+                try:
+                    _cmp_smc = run_smc_backtest(_cmp_data)
+                    _cmp_smc_summary = _cmp_smc.get("summary", {})
+                    _cmp_smc_trades = _cmp_smc.get("trades", pd.DataFrame())
+                    _cmp_rows.append({
+                        "Symbol": _cmp_symbol, "Engine": "SMC",
+                        "Candles": len(_cmp_data),
+                        "Trades": int(_cmp_smc_summary.get("trade_count", len(_cmp_smc_trades))),
+                        "Win Rate %": _cmp_smc_summary.get("win_rate_pct"),
+                        "Profit Factor": _cmp_smc_summary.get("profit_factor"),
+                        "Net Return %": _cmp_smc_summary.get("net_equity_return_pct"),
+                        "Max Drawdown %": _cmp_smc_summary.get("max_drawdown_pct"),
+                        "Average R": _cmp_smc_summary.get("average_r"),
+                        "Status": "Completed" if not _cmp_smc_trades.empty else "No qualifying signals"
+                    })
+                    if not _cmp_smc_trades.empty:
+                        _cmp_smc_trades = _cmp_smc_trades.copy()
+                        _cmp_smc_trades.insert(0, "Symbol", _cmp_symbol)
+                        _cmp_smc_trades.insert(1, "Engine", "SMC")
+                        _cmp_trades.append(_cmp_smc_trades)
+                    _cmp_suite = run_indicator_engine_suite(_cmp_data)
+                    for _cmp_name, _cmp_result in _cmp_suite.items():
+                        _cmp_summary = _cmp_result.get("summary", {})
+                        _cmp_trade_df = _cmp_result.get("trades", pd.DataFrame())
+                        _cmp_rows.append({
+                            "Symbol": _cmp_symbol, "Engine": _cmp_name,
+                            "Candles": len(_cmp_data),
+                            "Trades": _cmp_summary.get("Trades", 0),
+                            "Win Rate %": _cmp_summary.get("Win Rate %"),
+                            "Profit Factor": _cmp_summary.get("Profit Factor"),
+                            "Net Return %": _cmp_summary.get("Net Return %"),
+                            "Max Drawdown %": _cmp_summary.get("Max Drawdown %"),
+                            "Average R": _cmp_summary.get("Average R"),
+                            "Status": _cmp_summary.get("Status", "Completed")
+                        })
+                        if not _cmp_trade_df.empty:
+                            _cmp_trade_df = _cmp_trade_df.copy()
+                            _cmp_trade_df.insert(0, "Symbol", _cmp_symbol)
+                            _cmp_trades.append(_cmp_trade_df)
+                except Exception as _cmp_error:
+                    _cmp_rows.append({
+                        "Symbol": _cmp_symbol, "Engine": "Engine suite",
+                        "Candles": len(_cmp_data), "Trades": 0,
+                        "Win Rate %": None, "Profit Factor": None,
+                        "Net Return %": None, "Max Drawdown %": None,
+                        "Average R": None, "Status": "Error: " + str(_cmp_error)[:180]
+                    })
+            _cmp_progress.progress(_cmp_i / 5)
+        _cmp_progress.empty()
+        _cmp_status.success("5-share comparative engine run completed.")
+        _cmp_result_df = pd.DataFrame(_cmp_rows)
+        _cmp_audit_df = pd.DataFrame(_cmp_audit_rows)
+        _cmp_trade_export = pd.concat(_cmp_trades, ignore_index=True) if _cmp_trades else pd.DataFrame()
+        st.session_state["comparative_engine_summary"] = _cmp_result_df
+        st.session_state["comparative_engine_audit"] = _cmp_audit_df
+        st.session_state["comparative_engine_trades"] = _cmp_trade_export
+        st.markdown("**Engine performance comparison**")
+        if not _cmp_result_df.empty:
+            st.dataframe(_cmp_result_df, use_container_width=True, hide_index=True)
+            _cmp_tsv = _cmp_result_df.to_csv(index=False, sep="\\t")
+            st.components.v1.html(
+                "<button id='copy-comparative-engine' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
+                "<script>const d=" + json.dumps(_cmp_tsv) + ";const b=document.getElementById('copy-comparative-engine');"
+                "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+                "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+                "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+                "setTimeout(()=>b.innerText='📋 Copy analysis table',1800);});</script>", height=48
+            )
+        with st.expander("Input data integrity details"):
+            st.dataframe(_cmp_audit_df, use_container_width=True, hide_index=True)
+        if not _cmp_trade_export.empty:
+            with st.expander("Trade-level export"):
+                st.dataframe(_cmp_trade_export, use_container_width=True, hide_index=True)
+    elif st.session_state.get("comparative_engine_summary") is not None:
+        st.caption("Last completed 5-share comparative engine result")
+        _cmp_saved = st.session_state["comparative_engine_summary"]
+        st.dataframe(_cmp_saved, use_container_width=True, hide_index=True)
+        _cmp_saved_tsv = _cmp_saved.to_csv(index=False, sep="\\t")
+        st.components.v1.html(
+            "<button id='copy-comparative-engine-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
+            "<script>const d=" + json.dumps(_cmp_saved_tsv) + ";const b=document.getElementById('copy-comparative-engine-saved');"
+            "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+            "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+            "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+            "setTimeout(()=>b.innerText='📋 Copy analysis table',1800);});</script>", height=48
+        )
     _smc_run_batch = st.button(
         "🧪 Run 16-Share SMC Batch Backtest",
         type="primary",
