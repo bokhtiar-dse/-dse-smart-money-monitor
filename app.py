@@ -5915,7 +5915,7 @@ if _db_ready:
                 )
             with st.expander("Trade-level export"):
                 st.dataframe(_cmp_trade_export, use_container_width=True, hide_index=True)
-                _trade_export_tsv = _cmp_trade_export.to_csv(index=False, sep="\\t")
+                _trade_export_tsv = _cmp_trade_export.to_csv(index=False, sep="\t")
                 st.components.v1.html(
                     "<button id='copy-smc-trade-level-export' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy trade-level table</button>"
                     "<script>const d=" + json.dumps(_trade_export_tsv) + ";const b=document.getElementById('copy-smc-trade-level-export');"
