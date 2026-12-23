@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 50/59 pages | Pending | Pending | Resume pages 51–55 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 55/59 pages | Pending | Pending | Resume pages 56–59 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -505,4 +505,15 @@ Episode 6 checkpoint update:
 - Topics: follow proven methods instead of excessive experiments; avoid switching prematurely from Cash to Options; Quarterly/Weekly Demand and Supply interaction; Base Candle, Origin, Proximal/Distal; Option time decay and consolidation; lower-timeframe Demand breaking higher-timeframe Supply and vice versa.
 - Unclear OCR numbers and incomplete page endings were not guessed. Chart-specific examples remain attributed to the speaker; raw Hindi DOCX unchanged.
 - Translation progress: 50/59 pages; next batch pages 51–55.
+- Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
+
+## Episode 10 checkpoint — pages 51–55 — 2026-12-23
+- Original Hindi DOCX pages 51–55 read from Library file `file_00000000ab9092118d6f55de01489598`; raw source unchanged.
+- Bangla translation pages 51–55 appended; earlier content preserved.
+- Translation commit: `de6e669781af5b06e78e6790c03c96289e325a98`.
+- Translation read-back blob SHA: `e10033c34c795320e1f05d47fc3d60e1c1e1508f`.
+- Read-back headings: 55; pages 1–55 confirmed sequentially.
+- Topics: cross-timeframe Demand/Supply zone breakouts; higher-timeframe support and tested supply; difference between Support/Resistance and Demand/Supply; range-bound market limitations; position sizing formula; WIT/MIT preference in speaker's teaching; stop-loss discipline; caution against premature Options trading.
+- OCR unclear figures and incomplete page ending were not guessed. Speaker's accuracy/market claims remain attributed; raw Hindi DOCX unchanged.
+- Translation progress: 55/59 pages; next batch pages 56–59.
 - Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
