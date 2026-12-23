@@ -539,7 +539,7 @@ Episode 6 checkpoint update:
 - Technical research preserves the agreed 13-point score; new concepts are candidates only pending formal definitions and DSE backtesting.
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
-| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Pending | Pending | Verify full translation against source; create both research documents |
+| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -700,3 +700,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Raw Hindi DOCX remains unchanged.
 - Episode 11 Bangla translation: 61/61 pages complete. Next: verify complete page coverage and boundaries against the original source, then create separate Technical Points Research and Trading Strategy Research documents.
 - Technical Points Research and Trading Strategy Research remain pending; do not move to Episode 12 until both are committed and read-back verified.
+
+
+## Episode 11 — final verification and research completion — 2026-12-23
+- Translation page-coverage audit found a duplicate second copy of pages 16–20 (66 page headings in the file, with pages 16–20 repeated). The duplicate block was removed after comparing the original DOCX pages 16–20; the first translated copy was retained and two repeated page-boundary timestamp labels were marked as continuations.
+- Deduplication/correction commit: `3a2cc7c482137258379d6e74c376e911150c6162`; translation file fetched back and verified.
+- Final page-heading audit: exactly 61 headings, pages 1–61 in sequential order, no missing pages and no duplicate page headings. Final translation blob SHA: `18481d26be6701d8eaf6f4fdb474d0564744b8e6`.
+- Page 61 final translation commit: `8a80b5eb7c9292c6e7908ba431349c60845934ff`; page 61 timestamps 2:43:27, 2:44:09 and 2:44:51 checked against the source.
+- Technical Points Research: `03_Technical_Points_Research/Episode_11_Technical_Points_Research.md`; commit `ca9d01f2270f3b436cc995127d41f274e24a5b0a`; fetched back and verified. It explicitly preserves the agreed 13-point score and treats new concepts as research candidates only.
+- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_11_Trading_Strategy_Research.md`; commit `52758cef1bb680b4f9b6be68a85faa42a109697c`; fetched back and verified.
+- Raw Hindi DOCX `file_0000000081f4921181282a36bd842732` remains unchanged.
+- Episode 11 complete: Bangla Translation 61/61, Technical Points Research and Trading Strategy Research committed and read-back verified.
+- Next incomplete Episode from current Library inventory: Episode 12 — Moving Average and their Correlation. Do not start until Episode 11 completion record is verified (this record).
