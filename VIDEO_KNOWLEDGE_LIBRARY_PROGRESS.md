@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, 56 pages | 56/56 pages | Translation complete; all pages committed and verified | Research documents pending | Create Technical Points and Trading Strategy Research docs |
+| 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -1291,3 +1291,12 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Final page audit: exactly 56 page headings, numbered sequentially 1–56, with no missing or duplicate page headings. Final source timestamps 2:17:18 and 2:17:59 are present.
 - Page 56 covers the final Q&A on using Confirmation after a substantial decline, closing remarks, Monday recording upload, and the assignment to practise Top-down Analysis on at least one Stock and share findings/trade setups.
 - Episode 15 translation status: 56/56 pages complete. Technical Points Research and Trading Strategy Research documents remain to be created. Raw Hindi DOCX unchanged.
+
+
+## Episode 15 research completion — 2026-12-23
+- Technical Points Research created at `03_Technical_Points_Research/Episode_15_Technical_Points_Research.md`; commit: `3d85d6a174fdf65af76078de11d3c7bcbd4c3965`; fetched back and verified.
+- Trading Strategy Research created at `04_Trading_Strategy_Research/Episode_15_Trading_Strategy_Research.md`; commit: `160e11dc554500e27e066aa48f1cd22fec064bbb`; fetched back and verified.
+- Technical research covers top-down context, DBR/RBR/RBD/DBD, candle structure, zone freshness/strength, multi-timeframe and curve analysis, trend/Advanced Trend Analysis, confirmation and candidate measurable features.
+- Strategy research covers chart preparation, Location/Intermediate/Execution workflow, zone-based entry planning, confirmation, risk management, trade review and DSE paper-testing/backtesting.
+- Approved Technical Points maximum remains 13 with existing weights unchanged. No additional Confirmation Entry, EMA/SMA or zone-break points were added. No Fundamental Analysis or Holdings/Watchlist module introduced.
+- Episode 15 status: translation 56/56 complete; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi DOCX unchanged.
