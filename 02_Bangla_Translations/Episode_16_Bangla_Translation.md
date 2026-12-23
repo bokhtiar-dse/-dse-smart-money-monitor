@@ -544,3 +544,128 @@ Nifty 50-এর তথ্য খুললে কোন Sector-এর কত Weig
 **56:05 — Quarterly Supply Zone-এর প্রসঙ্গ**
 
 বক্তা ২০২১ সালের মে মাসের একটি Candle দেখিয়ে বলেন, Quarterly Supply Zone Price-কে আটকে রেখেছিল। তাঁর ধারণা ছিল, Price সেখানে কিছু সময় থামতে পারে এবং পরে Supply Zone-কে Test করতে পারে। মূল DOCX পৃষ্ঠা ২০-এর পাঠ্যাংশ এখানে “সরাসরি আঘাত করবে, কিছুক্ষণ থামবে…” ধরনের অসম্পূর্ণ বাক্যে শেষ হয়েছে; পরবর্তী বক্তব্য পৃষ্ঠা ২১-এ অব্যাহত।
+
+
+## মূল DOCX পৃষ্ঠা ২১
+
+পৃষ্ঠা ২০-এর Quarterly Supply Zone-এর আলোচনা অব্যাহত। বক্তা বলেন, Price ওই Zone অতিক্রম করে ভবিষ্যতে আবার All-time High তৈরি করতে পারে—এমন সম্ভাবনার কথা তিনি আগে বলেছিলেন। Nifty Metal, Tata Steel, Hindalco ও JSW Steel-এর মতো Stock-এর জন্যও একই ধরনের বক্তব্য দিয়েছেন বলে উল্লেখ করেন। তিনি দাবি করেন, তাঁর Telegram/Stock Idea-র পুরোনো বার্তা ও Class Recording-এ এসব বক্তব্য খুঁজে পাওয়া যাবে। এগুলো বক্তার নিজের পূর্বাভাস-সংক্রান্ত দাবি; স্বাধীনভাবে যাচাইকৃত সাফল্যের রেকর্ড হিসেবে এখানে ধরা হচ্ছে না।
+
+**56:47 — Nifty Metal-এর নিম্নস্তরে News ও Investor Sentiment**
+
+বক্তা বলেন, Nifty Metal যখন All-time Low-এর দিকে যায়, তখন US–China Trade War-এর মতো নেতিবাচক News দিয়ে Investor-দের ভয় দেখানো হতে পারে, ফলে Buy করার সাহস কমে যায়। তিনি বলেন, Tata Steel-ও High-weightage Stock-গুলোর একটি; তাই Nifty Metal-এর সঙ্গে এর Chart তুলনা করে Demand ও Supply Zone পর্যবেক্ষণ করা যায়।
+
+**57:27 — Tata Steel ও Nifty Metal-এর Monthly Demand Zone**
+
+বক্তা Tata Steel-এর Chart-কে Nifty Metal-এর সঙ্গে পাশাপাশি তুলনা করেন। তাঁর বর্ণনা অনুযায়ী, Lockdown-এর সময় Tata Steel-ও Nifty Metal-এর Monthly Bottom Demand Zone-এ এসেছিল; সেখান থেকে Price অনেক ওপরে উঠেছে। পরবর্তী সময়ে Chart-এ একাধিক Supply Zone Price-কে প্রতিরোধ করেছে—কিছু Zone-এ Price-এর প্রতিক্রিয়া তিনি দেখান।
+
+তিনি সম্ভাবনা হিসেবে বলেন, Price আবার প্রায় ১২৭-এর আশপাশে আসতে পারে এবং সেখান থেকে Selling শুরু হতে পারে। ভালো Results প্রকাশের পরও Rally কোনো Supply Zone-এ গিয়ে থেমে আবার নিচে ফিরতে পারে। এগুলো Chart-ভিত্তিক সম্ভাব্য Scenario, নিশ্চিত Price Forecast নয়।
+
+**58:07 — Tested Supply Zone ও সম্ভাব্য Pullback**
+
+বক্তা বলেন, Price-এর সামনে একাধিক সম্ভাব্য পথ থাকতে পারে—কোনো Zone থেকে Pullback, আবার নিচে নামা, অথবা আগের Rally-র সূচনাস্থলের কাছাকাছি ফিরে যাওয়া। তাঁর মতে, Price নিচে আসার পথে Supply Zone-গুলো পরীক্ষা করেছে; এভাবে একাধিক Tested Zone-এর অবস্থান থেকে Trendline তৈরি হয়েছে। তিনি আরও বলেন, Selling Pressure আগেই একবার নিজের প্রভাব দেখিয়েছে।
+
+## মূল DOCX পৃষ্ঠা ২২
+
+**58:47 — Weekly Demand Zone-এর Support ও Monthly Supply Zone**
+
+বক্তা ব্যাখ্যা করেন, আগের All-time High তৈরিতে যে Weekly Demand Zone সহায়তা করেছিল, সেটি Monthly Supply Zone-এর প্রভাবকে একবারের জন্য ঠেকিয়ে Price-কে ওপরে ঠেলে দিয়েছিল। তাঁর মতে, Weekly Demand Zone ভেঙে গেলে Price আবার নিচের দিকে যেতে পারে। এখানে তিনি Weekly ও Monthly Time Frame-এর Zone একসঙ্গে বিশ্লেষণ করার গুরুত্ব দেখান।
+
+**59:29 — আন্তর্জাতিক Market, News এবং Sector Rotation**
+
+বক্তা বলেন, Nifty Metal-এর Price স্থায়ীভাবে শুধু All-time High বা All-time Low-তে আটকে থাকবে না। Metal Sector আন্তর্জাতিক Market-এর সঙ্গে সম্পর্কিত; Import–Export এবং বৈশ্বিক পরিস্থিতি এর ওপর প্রভাব ফেলতে পারে।
+
+তিনি Investor Sentiment-এর একটি বৈপরীত্য তুলে ধরেন: Sector All-time High-তে থাকলে সাধারণত ইতিবাচক কথা বেশি শোনা যায়, আর All-time Low-তে গেলে নেতিবাচক News ও আশঙ্কা বেশি সামনে আসে। US–China Trade War, Trump-এর সিদ্ধান্ত, Duty বা Tax বৃদ্ধির মতো খবরের উদাহরণ দেন। তাঁর বক্তব্য, এসব News Trader-দের মানসিকভাবে প্রভাবিত করতে পারে; তাই News-এর পাশাপাশি Chart ও Demand–Supply বিশ্লেষণ জরুরি।
+
+**1:00:09 — ভয় ও সুযোগের মধ্যে সিদ্ধান্ত**
+
+বক্তা বলেন, নেতিবাচক News-এর কারণে Price একদিনে ২–৩ শতাংশ নিচে নামতে পারে; তবু দীর্ঘমেয়াদি Demand Zone-এ অবস্থান করলে শুধু News দেখে সিদ্ধান্ত নেওয়া উচিত নয়। তিনি বলেন, এমন নিম্নস্তরে Buy করতে সাহস ও পরিকল্পনা প্রয়োজন। তাঁর বক্তব্য অনুযায়ী, Nifty Metal-এর High-weightage Stock-গুলোর Chart-ও Sector Index-এর সঙ্গে মিলিয়ে দেখা উচিত।
+
+**1:00:54 — Hindalco-র Demand Zone ও দীর্ঘমেয়াদি Rally**
+
+বক্তা Hindalco-র Chart-এ একটি Demand Zone দেখান। তাঁর বর্ণনায়, ওই Zone থেকে Price প্রায় ২৫২ পর্যন্ত উঠেছিল—তিনি এটিকে প্রায় পাঁচ গুণের Movement হিসেবে উল্লেখ করেন। পরে Stock আবার নিচে এসে প্রায় ৬০-এর কাছাকাছি থেকে নতুন Rally শুরু করে; পরবর্তী Movement-এ প্রায় ২৮৩ পর্যন্ত ওঠার উদাহরণ দিয়ে আনুমানিক ছয় গুণ বৃদ্ধির কথা বলেন।
+
+তিনি আরও দেখান, Covid/Lockdown-এর সময় Price আবার একই Demand Zone-এ এসে ভালো Closing-সহ Entry Setup তৈরি করেছিল এবং পরে All-time High অতিক্রম করেছিল। এগুলো বক্তার Chart-এ দেখানো ঐতিহাসিক উদাহরণ; বর্তমান মূল্য বা ভবিষ্যৎ Return-এর নিশ্চয়তা নয়।
+
+## মূল DOCX পৃষ্ঠা ২৩
+
+**1:01:36 — News-sensitive Stock ও Profit Booking-এর চাপ**
+
+বক্তা Adani-র উদাহরণ দিয়ে বলেন, কিছু Stock News দ্বারা অনেক বেশি প্রভাবিত হয়। তবে বড় পতন শুধু News-sensitive Stock-এ নয়; কোনো Stock দীর্ঘ সময় ধরে একটানা বাড়লে সেখানেও বড় Profit Booking হতে পারে। উদাহরণ হিসেবে তিনি বলেন, ৬০০-এর ওপরে থাকা কোনো Stock কয়েকটি Monthly Candle-এর মধ্যে ৩০০-তে নেমে আসতে পারে—যদিও এটি ব্যতিক্রমী বড় পতনের উদাহরণ।
+
+Price দীর্ঘ সময় ধরে বাড়ার পর Selling Pressure তৈরি হলে কাছাকাছি Demand Zone সাময়িকভাবে Price থামাতে পারে; কিন্তু একটি Zone Price-কে স্থায়ীভাবে ধরে রাখবে, এমন নিশ্চয়তা নেই।
+
+**1:02:17 — Pullback কতটা শক্তিশালী হবে: একাধিক Support-এর সমন্বয়**
+
+বক্তা বলেন, কোনো নির্দিষ্ট Demand Zone থেকে কতটা Pullback হবে, তা নির্ভর করতে পারে একই সময়ে অন্য কোন কোন Stock ও Index-ও Demand Zone-এ এসেছে তার ওপর। উদাহরণ হিসেবে তিনি প্রশ্ন করেন:
+- Hindalco কি Demand Zone-এ এসেছে?
+- একই সময়ে Nifty Metal-ও কি Demand Zone-এ আছে?
+- Tata Steel-ও কি একই সময়ে Demand Zone-এ এসেছে?
+- Jindal Steel বা JSW Steel-এর মতো অন্য Stock-ও কি Support দিচ্ছে?
+
+যত বেশি সংশ্লিষ্ট Stock ও Sector Index একই সময়ে Demand Zone-এ থাকবে, তাদের সম্মিলিত Support তত শক্তিশালী হতে পারে—এটাই তাঁর ব্যাখ্যা।
+
+**1:02:59 — Sector-এর একাধিক Stock-এর Confluence**
+
+বক্তা বলেন, Hindalco, Tata Steel, Jindal Steel ও JSW Steel-এর মতো একাধিক Stock যদি একই সময়ে Demand Zone-এ আসে, তাহলে Nifty Metal-এর সম্ভাব্য Pullback আরও শক্তিশালী হতে পারে। তবে কোন Demand Zone থেকে Trade নেওয়া হবে—উপরের Zone, নাকি Trendline Breakout-এর সূচনাস্থলের কাছের নিচের Zone—এ সিদ্ধান্ত আগেভাগে স্থির করা যাবে না।
+
+**1:03:40 — Arrival-এর সময়কার Market Condition বিবেচনা**
+
+বক্তার উত্তর হলো, Price যখন Demand Zone-এ পৌঁছাবে, তখনকার বাস্তব অবস্থা দেখে সিদ্ধান্ত নিতে হবে। সেই সময়ে Hindalco ও Nifty Metal দুটোই Demand Zone-এ থাকলে সেখান থেকে Pullback আসতে পারে। একই সঙ্গে Tata Steel-ও Demand Zone-এ থাকলে Support আরও শক্তিশালী হতে পারে। অন্য Stock-গুলোও Support দিলে Rally-র সম্ভাব্য শক্তি বাড়তে পারে।
+
+তিনি শিক্ষার্থীদের এসব বিষয় গুরুত্ব দিয়ে Notes করতে বলেন। তাঁর মতে, একাধিক Stock-এর Confluence ও Sector Support বিবেচনা করতে বড় আত্মবিশ্বাস ও অভিজ্ঞতা প্রয়োজন।
+
+## মূল DOCX পৃষ্ঠা ২৪
+
+**1:04:23 — একাধিক High-weightage Stock-এর Demand Support**
+
+বক্তা বলেন, Nifty Metal যখন All-time Low-এর কাছাকাছি ছিল, তখন তিনি ভবিষ্যতে All-time High-তে যাওয়ার সম্ভাবনার কথা বলেছিলেন। তাঁর ব্যাখ্যায়, Tata Steel, Hindalco ও JSW Steel-এর মতো High-weightage Stock-গুলো ভালো Demand Zone-এ এসেছিল। একাধিক Stock-এর Zone পরস্পরের সঙ্গে সম্পর্কিত ও Tested অবস্থায় ছিল।
+
+তিনি Monthly Chart-এ EMA-র Support-এর কথাও বলেন। তাঁর মতে, Candle-এর Closing হওয়ার আগেই Price-এর আচরণ দেখে কখনো কখনো বোঝা যেতে পারে যে বাধা দুর্বল হচ্ছে এবং বড় Breakout-এর সম্ভাবনা তৈরি হচ্ছে। তবে এটি বক্তার নিজস্ব Chart Reading-এর ব্যাখ্যা, নিশ্চিত পূর্বাভাসের নিয়ম নয়।
+
+**1:05:05 — কোন Demand Zone Hold করবে তা Arrival-এর সময় নির্ভরশীল**
+
+বক্তা Nifty Metal-এর Chart-এ একাধিক Demand Zone দেখিয়ে প্রশ্ন তোলেন—কোনটি Price-কে ধরে রাখবে? তাঁর উত্তর, Price যখন Zone-এ পৌঁছাবে তখন Nifty Metal-এর কতগুলো Constituent Stock নিজেরাও Demand Zone-এ আছে, সেটি দেখতে হবে।
+
+তিনি দুটি সম্ভাব্য Scenario বর্ণনা করেন:
+1. Tata Steel-এর ওপরের Demand Zone ভেঙে গেলে, Price নিচের Demand Zone-এ আসার সময় Nifty Metal-ও Demand Zone-এ থাকলে উভয়ের Support মিলতে পারে।
+2. Tata Steel-এর ওপরের Zone Hold করলে এবং Nifty Metal-এর Demand Zone-এ আসার সঙ্গে মিল পাওয়া গেলে, সেখানেও যৌথ Support তৈরি হতে পারে।
+
+এরপর তিনি JSW Steel, Jindal Steel ও Hindalco-র মতো Stock-এর Demand Zone-এ আসার বিষয়টিও বিবেচনা করতে বলেন। একাধিক Stock একই সঙ্গে Support দিলে Rally শক্তিশালী হওয়ার সম্ভাবনা বাড়তে পারে।
+
+**1:05:46 — Pullback-এর ধাপ ও Curve-এর আকার**
+
+বক্তা Zoom Tool দিয়ে Chart-এ সম্ভাব্য Price Path বোঝাতে চান। Price একটি Demand Zone থেকে React করে উপরে উঠতে পারে, পরে আবার নিচের Demand Zone-এ আসতে পারে এবং সেখান থেকেও নতুন Rally তৈরি হতে পারে। এভাবে Price Zigzag Movement করতে পারে।
+
+তিনি বলেন, এই Pullback বা Rally-র Curve কত বড় হবে, তা নির্ভর করতে পারে Nifty Metal-এর কতগুলো Stock একই সময়ে Demand Zone-এ Support দিচ্ছে তার ওপর।
+
+**1:06:29 — Nifty ও Sector Index-এর পারস্পরিক সম্পর্ক**
+
+বক্তা বলেন, Nifty নিজেও যদি Demand Zone-এ আসে, তাহলে Nifty Metal-এর জন্য সেটি অতিরিক্ত Support হতে পারে, কারণ Nifty Index-এও Metal Stock-এর Weightage রয়েছে। তাঁর বক্তব্য, Market Index, Sector Index এবং Constituent Stock পরস্পরের সঙ্গে সম্পর্কিত; তাই এগুলোকে বিচ্ছিন্নভাবে না দেখে একসঙ্গে বিশ্লেষণ করতে হবে।
+
+## মূল DOCX পৃষ্ঠা ২৫
+
+পৃষ্ঠা ২৪-এর Sector ও Market Index-এর পারস্পরিক Support-এর আলোচনা অব্যাহত।
+
+**1:07:10 — Sector Analysis ও Trader-এর Confidence**
+
+বক্তা বলেন, Sector Analysis Trader-এর Confidence বাড়াতে সাহায্য করতে পারে এবং Panic পরিস্থিতিতে আবেগনির্ভর সিদ্ধান্ত কমাতে পারে। তিনি নিজের Sector Analysis-এ গভীরভাবে মনোযোগ দেওয়ার অভিজ্ঞতার কথা বলেন।
+
+তাঁর ব্যাখ্যায়, Nifty ও Nifty Metal একই সময়ে Demand Zone-এ না এলে প্রথমে ছোট Pullback হতে পারে; পরে Price আবার নিচে নেমে আসতে পারে। Price যদি একাধিক Supply Zone পরীক্ষা করতে করতে নিচে নামে, তাহলে Chart-এ একটি Zigzag বা Trendline Structure তৈরি হতে পারে। সেই Structure-এর শেষে Original Demand Zone-এ পৌঁছালে একাধিক Support একত্রিত হওয়ার সম্ভাবনা থাকে।
+
+**1:07:52 — Broad Market-এর Support যুক্ত হলে সম্ভাব্য Rally**
+
+বক্তা বলেন, Nifty Metal-এর অধিকাংশ Stock Demand Zone-এ এলেও যদি Broad Market—অর্থাৎ Nifty—একই সময়ে Support না দেয়, তাহলে সম্ভাব্য Rally-র শক্তি আলাদা হতে পারে। কিন্তু Nifty-ও যদি Demand Zone-এ আসে, তাহলে Sector-এর Rally আরও বড় হতে পারে।
+
+তিনি স্পষ্ট করেন, Nifty Financial Services বা Nifty FMCG-এর মতো অন্য Sector-এর সরাসরি একই Demand Zone-এ থাকা আবশ্যক নয়; গুরুত্বপূর্ণ বিষয় হলো সামগ্রিক Market-এর Support। তাঁর বক্তব্য, বিভিন্ন Sector ও Index পরস্পরকে সামগ্রিকভাবে প্রভাবিত করতে পারে।
+
+**1:08:34 — Tested Supply Zone থেকে Demand Zone পর্যন্ত Price Path**
+
+বক্তা বলেন, Price যখন নিচের দিকে আসতে থাকে, তখন একের পর এক Supply Zone Test করতে পারে। এই Tested Zone-গুলো Chart-এ Structure বা Trendline তৈরি করতে পারে। Price শেষ পর্যন্ত Demand Zone-এ পৌঁছালে সেখানে Sector Index ও Constituent Stock-এর Support আছে কি না দেখতে হবে।
+
+তিনি দাবি করেন, এই ধরনের ধাপে ধাপে Price Movement পর্যবেক্ষণ করলে সম্ভাব্য ভবিষ্যৎ Structure সম্পর্কে ধারণা পাওয়া যায়। তবে এটি সম্ভাব্য Scenario Analysis; ভবিষ্যৎ Price Movement নিশ্চিতভাবে জানা যায়—এমন নয়।
+
+**1:09:17 — Supply Zone-এর ধারাবাহিক Testing ও সম্ভাব্য Trap**
+
+বক্তা Chart-এ একের পর এক Supply Zone-এর Testing দেখান: Price প্রথম Zone Test করে নিচে এসেছে, পরের Zone-এ গিয়েও প্রতিক্রিয়া দেখিয়েছে, এরপর আরও কয়েকটি Zone Test করেছে। তাঁর ব্যাখ্যায়, এসব Zone ধারাবাহিকভাবে Test হওয়ার ফলেই Chart-এ Trendline তৈরি হয়েছে।
+
+এরপর তিনি Demand Zone-এর Support এবং কীভাবে Market Participant-রা Trap হতে পারেন—সেই প্রসঙ্গ শুরু করেন। মূল DOCX পৃষ্ঠা ২৫-এর পাঠ্যাংশ “ট্র্যাপ” বিষয়ে বাক্যের মাঝখানে শেষ হয়েছে; পরবর্তী আলোচনা পৃষ্ঠা ২৬-এ অব্যাহত।
