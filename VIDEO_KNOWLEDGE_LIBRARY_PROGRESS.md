@@ -23,7 +23,7 @@ Last verified: 2026-12-23
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
-| 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 45/58 pages | Pending | Pending | Resume pages 46–50 |
+| 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 50/58 pages | Pending | Pending | Resume pages 51–55 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -229,3 +229,8 @@ Episode 6 checkpoint update:
 - Pages 41–45 translation commit: `ddf8863cd631f440d14f1edc62dbf835b52ffcfc`.
 - Translation read-back verified: all page headings 1–45 are present in order; latest translation file SHA `5bc5ca7fe29056b720b52ab6c1965b48029d1c48`.
 - Next translation batch: pages 46–50.
+
+
+- Pages 46–50 translation commit: `45bec877381dd39189c559b2e2ee402e6360d966`.
+- Translation read-back verified: all page headings 1–50 are present in order; latest translation file SHA `1572d8c7c80caafeaea06556e564012f8865f3d5`.
+- Next translation batch: pages 51–55.
