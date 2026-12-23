@@ -915,3 +915,116 @@ Price দীর্ঘ সময় ধরে বাড়ার পর Selling Pressur
 বক্তা বলেন, বড় ব্যবসায়িক প্রতিষ্ঠানের সিদ্ধান্ত ও অভ্যন্তরীণ পরিস্থিতি সম্পর্কে ছোট বিনিয়োগকারীরা কেবল অনুমান করতে পারেন। তাঁদের কাছে সব তথ্য থাকে না; তাই শুধু News বা অনুমানের ওপর নির্ভর করে সিদ্ধান্ত নেওয়া ঝুঁকিপূর্ণ।
 
 মূল DOCX পৃষ্ঠা ৩৫-এর পাঠ্যাংশ এখানে শেষ হয়েছে; পরবর্তী আলোচনা পৃষ্ঠা ৩৬-এ অব্যাহত।
+
+
+## মূল DOCX পৃষ্ঠা ৩৬
+
+পৃষ্ঠা ৩৫-এর News ও PSU Bank নিয়ে আলোচনার ধারাবাহিকতা।
+
+**1:36:13 — বড় প্রতিষ্ঠানের তথ্য ও সাধারণ বিনিয়োগকারীর সীমাবদ্ধতা**
+
+বক্তা বলেন, বড় ব্যবসায়ী বা প্রতিষ্ঠানের সিদ্ধান্ত নেওয়ার সক্ষমতা ও অভ্যন্তরীণ তথ্য সম্পর্কে সাধারণ বিনিয়োগকারীরা পুরোপুরি অবগত নন। তাই তাদের চেয়ে বেশি জানি—এমন ধরে নিয়ে সিদ্ধান্ত নেওয়ার পরিবর্তে নিজের সীমাবদ্ধতা বুঝে কাজ করা উচিত।
+
+**1:37:01 — News-এর চেয়ে নিজের Chart Research-এ গুরুত্ব**
+
+বক্তা বলেন, PSU Bank-গুলো কত ঋণ দিয়েছে, সেটি তাঁর Chart-based সিদ্ধান্তের প্রধান বিষয় নয়। তাঁর কাছে গুরুত্বপূর্ণ হলো, News-এর কারণে Price কোনো Demand Zone-এ এলে সেটি তাঁর কাছে Buy Opportunity তৈরি করছে কি না। তিনি বলেন, Canara Bank-এ কিছু Supply Zone-এ Profit Book করেছেন, কিন্তু Bank of Baroda-তে করেননি। আগের আলোচনায় যে Price Level-এ আসার অপেক্ষা করছিলেন, Price সেখানে এসেছিল বলেও উল্লেখ করেন।
+
+**1:37:42 — Missed Trade ও Patience**
+
+বক্তা বলেন, কোনো Trade মিস হয়ে গেলে তাতে সমস্যা নেই। অন্য কেউ ওই জায়গায় Buy করে সময়মতো Exit করতে না পারলে Loss হতে পারত। তাঁর মতে, সব News ও বাইরের Noise থেকে দূরে থেকে নিজের নির্দিষ্ট Research Process অনুসরণ করলে ধৈর্য তৈরি হয়। অপ্রয়োজনীয় News-ভিত্তিক আলোচনা বা এমন পরিবেশ থেকে দূরে থাকার পরামর্শ দেন।
+
+**1:38:24 — একাধিক Stock-এর Demand Zone-এ আসা**
+
+বক্তা Nifty PSU Bank-এর Weekly ও Monthly Demand Zone দেখিয়ে বলেন, সংশ্লিষ্ট Stock-গুলোর মধ্যে যত বেশি Stock একই Demand Zone-এ আসবে, সম্ভাব্য Pullback তত বড় হতে পারে। কোনো Stock এখনো Zone-এ না এলে নিচের Monthly Demand Zone-এর জন্য অপেক্ষা করার উদাহরণ দেন।
+
+**1:39:05 — Confluence অনুযায়ী Pullback পর্যবেক্ষণ**
+
+বক্তার ব্যাখ্যা, যে Demand Zone-এ যত বেশি Stock একসঙ্গে পৌঁছাবে, সেই সমন্বয়ের ভিত্তিতে সংশ্লিষ্ট Stock-এর সম্ভাব্য Pullback মূল্যায়ন করা যায়। তবে এটি তাঁর Market Hypothesis; নিশ্চিত ফল নয়।
+
+## মূল DOCX পৃষ্ঠা ৩৭
+
+পৃষ্ঠা ৩৬-এর Research, Patience ও Sector Confluence-এর আলোচনা অব্যাহত।
+
+**1:39:46 — Research-এর ওপর আস্থা ও Nifty Pharma উদাহরণ**
+
+বক্তা বলেন, নিজের Research-এর ওপর আস্থা দীর্ঘমেয়াদে বজায় রাখতে হবে। তিনি Nifty Pharma-র Covid-কালীন পতনের উদাহরণ দেন। তাঁর মতে, Index নিচে নামার সময় Half-yearly এবং Yearly Chart-এর Demand Zone Price-কে Support দিয়েছিল। তিনি Chart-এ Base Candle ও Demand Zone-এর অবস্থান দেখান।
+
+**1:40:28 — Nifty Auto-র Demand Zone ও Consolidation**
+
+বক্তা Nifty Auto-র উদাহরণ দেন। তাঁর পর্যবেক্ষণে, Index একটি Demand Zone থেকে উপরে উঠেছিল এবং পরে All-time High-তে পৌঁছেছিল। পতনের সময়ও Price বিভিন্ন Demand Zone-এর কাছে Consolidation তৈরি করেছিল। Trendline ও EMA-র কাছে কয়েকটি Candle Consolidate হওয়ার পর Breakout হওয়ার উদাহরণও দেখান।
+
+তিনি বলেন, এক বছর পরে PSU Bank-এ একই ধরনের Trendline–Consolidation–Rally Structure দেখে তাঁর আগের Research-এর ওপর আস্থা বেড়েছিল।
+
+**1:41:09 — Demand Zone-এ বারবার প্রতিক্রিয়া ও Nifty Auto**
+
+বক্তা বলেন, Nifty Auto-তে Supply Zone-গুলো Rally-র সময় Price-কে থামানোর চেষ্টা করেছিল; অন্যদিকে Price নিচে নেমে বিভিন্ন Demand Zone-এ প্রতিক্রিয়া দেখিয়েছে। Ashok Leyland-এর Chart-এও একই ধরনের ছবি দেখেছেন বলে উল্লেখ করেন।
+
+**1:41:49 — Nifty Auto-র নিচের Demand Zone ও Portfolio Risk**
+
+বক্তা বলেন, Nifty Auto আরও নিচে নামলে প্রথমে একটি বড় Demand Zone-এ আসতে পারে, যেখানে অনেক Candle ও একাধিক Support-এর বৈশিষ্ট্য রয়েছে। তার নিচেও আরেকটি Zone রয়েছে। তবে Price এত নিচে এলে Portfolio-র অবস্থা কী হবে, সেটিও ভাবতে বলেন।
+
+তাঁর মতে, All-time High-তে থাকা Stock-এ বিনিয়োগ করলেই সমস্যা হবে—এমন নয়; সমস্যা হতে পারে যদি বিনিয়োগকারী শুধু উপরের দামে থাকা Stock-গুলোই বেছে নেন।
+
+## মূল DOCX পৃষ্ঠা ৩৮
+
+পৃষ্ঠা ৩৭-এর Nifty Auto ও Stock Selection-এর আলোচনা অব্যাহত।
+
+**1:42:31 — High-weightage ও Low-weightage Stock আলাদা করে দেখা**
+
+বক্তা Ashok Leyland ও Tata Motors-এর উদাহরণ দেন। তাঁর বক্তব্য, Nifty Auto All-time High-তে গেলেও Tata Motors একইভাবে All-time High-তে যায়নি। তাই শুধু Sector Index-এর অবস্থান দেখে সিদ্ধান্ত না নিয়ে Stock-এর নিজস্ব Chart ও Price Location দেখতে হবে।
+
+তিনি বলেন, Ashok Leyland ও Tata Motors—দুটিই Portfolio-তে বিবেচনা করা যেতে পারে, যদি তাদের নিজস্ব Technical Setup উপযুক্ত হয়। কোনো Stock-এর Demand Zone থেকে আরও নিচে যাওয়ার সম্ভাবনা থাকলে সম্পূর্ণ বরাদ্দের বদলে অর্ধেক অর্থ বিনিয়োগ এবং বাকি অর্থ সংরক্ষণের উদাহরণ দেন।
+
+**1:43:17 — Systematic Investment ও Nifty Realty পরিচিতি**
+
+বক্তা বলেন, ধাপে ধাপে বিনিয়োগ করলে Price আরও নিচে এলে অতিরিক্ত অর্থ ব্যবহার করার সুযোগ থাকে। এরপর তিনি Nifty Bank আলোচনার আগে Nifty Realty বিশ্লেষণ শুরু করেন। Nifty Realty-র High-weightage Stock হিসেবে DLF-কে বেছে নিয়ে Chart দেখান।
+
+**1:43:58 — DLF-এর Quarterly Supply Zone পরীক্ষা**
+
+বক্তা DLF-এর Chart-এ একাধিক Supply Zone চিহ্নিত করেন। তাঁর পর্যবেক্ষণে, অনেক Supply Zone ইতিমধ্যে Tested হয়েছে; কিছু Zone Price-কে আগেই থামিয়েছে এবং কিছু পরবর্তী Rally-র সময় Tested হয়েছে। ছোট ছোট Supply Area-ও Price-এর প্রতিক্রিয়ার মাধ্যমে পরীক্ষা হয়েছে বলে তিনি ব্যাখ্যা করেন।
+
+**1:44:39 — Covid Selling Pressure-এর আগে ও পরে Supply Zone**
+
+বক্তা বলেন, কিছু Supply Zone আগের Downfall-এর সময়ই Tested হয়েছিল, আর কিছু পরবর্তী Rally-র সময় Price অতিক্রম করেছে। Covid Selling Pressure-এর সময়ও Chart-এ একটি Supply Zone-এর প্রতিক্রিয়া দেখান। তাঁর বক্তব্য, অবশিষ্ট Supply Area-গুলো কোনগুলো এবং সেগুলো কতটা Tested—তা চিহ্নিত করে রাখা প্রয়োজন।
+
+## মূল DOCX পৃষ্ঠা ৩৯
+
+**1:45:20 — DLF-এর Covid-পরবর্তী Rally ও EMA**
+
+বক্তা Covid-এর আগের Chart Action-এর সঙ্গে Hindalco ও Nifty Metal-এর Demand Zone-এ আসার উদাহরণের তুলনা করেন। তাঁর বক্তব্য, Covid-পরবর্তী Rally-র সময় একটি অবশিষ্ট Supply Line Price-কে থামিয়ে Green Candle-কে Base Candle-এ রূপ দিয়েছিল। পরে Price আবার উপরে যায় এবং আরেকটি Supply Area-তে প্রতিক্রিয়া দেখায়।
+
+**1:46:03 — Nifty Realty-এর Support ও DLF-এর Price Action**
+
+বক্তা বলেন, DLF একা নয়, Nifty Realty-র সামগ্রিক Support-ও Price-কে সাহায্য করেছিল। Demand Zone থেকে উঠে Price পরবর্তী সময়ে বিভিন্ন Supply Area-তে প্রতিক্রিয়া দেখিয়েছে। তিনি বর্তমান Chart-এ Price কোথায় থেমেছে এবং Buying Pressure এলে কোন জায়গা থেকে Movement শুরু হতে পারে, তা বিশ্লেষণ করেন।
+
+**1:46:44 — Tested Supply Zone ও সম্ভাব্য Target**
+
+বক্তার মতে, আগে চিহ্নিত দুটি Supply Line-ই Price দ্বারা Tested হয়েছে। তাই তাঁর Chart Reading অনুযায়ী, পরবর্তী বাধা ও সম্ভাব্য Target নির্ধারণে অবশিষ্ট Supply Zone খুঁজতে হবে।
+
+**1:47:25 — DLF-এর বক্তা-উল্লেখিত Price Target**
+
+বক্তা DLF-এর জন্য ৬৫৫, ৭৭৮ এবং ১,০৭৫—এই তিনটি সম্ভাব্য Target উল্লেখ করেন। এগুলো তাঁর সেই সময়কার Chart-based Projection; বর্তমান Price Target বা নিশ্চিত ভবিষ্যৎ মূল্য হিসেবে নেওয়া যাবে না। তিনি Chart-এর Screenshot নিয়ে Zone ও Line মিলিয়ে দেখার পরামর্শ দেন।
+
+## মূল DOCX পৃষ্ঠা ৪০
+
+**1:48:06 — Nifty Realty ও DLF-এর Structure তুলনা**
+
+বক্তা বলেন, Nifty Realty-র Chart এবং High-weightage Stock DLF-এর Chart-এ অনেক মিল রয়েছে। Price নিচে আসার সময় একাধিক Supply Zone Tested হয়েছে; কিছু Zone সামান্য অংশে অবশিষ্ট ছিল, পরে সেগুলোও Price পরীক্ষা করেছে।
+
+**1:48:49 — All-time High Supply Zone ও Monthly Close**
+
+বক্তা বলেন, Nifty Realty-র All-time High-এর কাছের সর্বোচ্চ Supply Zone Price অতিক্রম করলেও Monthly Chart-এ তার ওপরে Close দিতে পারেনি। Weekly Chart-এও Rally–Base–Rally ও Demand Zone-এর Support দেখান। Price আবার Supply Zone-এ পৌঁছানোর পর সেখান থেকে কিছু অংশে Rally হয়েছে বলে ব্যাখ্যা করেন।
+
+**1:49:31 — Half-yearly ও Yearly Supply Zone**
+
+বক্তা Chart-এর একটি Rectangle Box-কে Half-yearly Demand Zone হিসেবে চিহ্নিত করেন। একই সঙ্গে Yearly Supply Zone-ও দেখান। তাঁর বক্তব্য, Price Yearly ও Half-yearly Supply Zone অতিক্রম করলেও সংশ্লিষ্ট Time Frame-এ তার ওপরে Close দিতে পারেনি।
+
+তিনি Quarterly Chart-এ গিয়ে Selling-এর Origin খুঁজে বের করার চেষ্টা করেন এবং Base Candle-কে সম্ভাব্য Origin হিসেবে চিহ্নিত করেন।
+
+**1:50:13 — Monthly ও Weekly Close এবং Demand Support**
+
+বক্তা বলেন, Monthly Chart-এ Price Supply Zone অতিক্রম করলেও ওপরে Close দিতে পারেনি; Weekly Chart-এও ওপরে যাওয়ার চেষ্টা করে স্থায়ীভাবে ধরে রাখতে পারেনি। Price নিচে নামার সময় কয়েকটি Area সাময়িক Support দিয়েছিল এবং সেখান থেকে Movement তৈরি হয়েছিল।
+
+তিনি একটি Monthly Demand Zone-এর Support-কে গুরুত্বপূর্ণ হিসেবে দেখান। মূল বক্তব্য হলো, একাধিক Time Frame-এর Supply ও Demand Zone আলাদা করে পরীক্ষা করে Price কোথায় Close করছে এবং কোথায় Support পাচ্ছে—তা বোঝা জরুরি।
+
+মূল DOCX পৃষ্ঠা ৪০-এর পাঠ্যাংশ এখানে শেষ হয়েছে; পরবর্তী আলোচনা পৃষ্ঠা ৪১-এ অব্যাহত।
