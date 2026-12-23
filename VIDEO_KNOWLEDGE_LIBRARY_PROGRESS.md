@@ -539,7 +539,7 @@ Episode 6 checkpoint update:
 - Technical research preserves the agreed 13-point score; new concepts are candidates only pending formal definitions and DSE backtesting.
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
-| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 20/61 pages | Pending | Pending | Resume pages 21–25 |
+| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 25/61 pages | Pending | Pending | Resume pages 26–30 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -584,3 +584,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - The current translation file was fetched again after the checkpoint. Its verified blob SHA is `f22eeb052f66f1756188104ed9a47f9288dd2f96`.
 - The latest confirmed translation commit in repository history is `2a021030c768ca2bdf5f82867c8992cd541a1634`; pages 16–20 are present in the fetched file.
 - The earlier checkpoint note lists a different commit/blob pair (`c25a63159d642116f7450dd5b1182f744dcf6d5e` / `0bc08b155525263ad569a7a42e0ef00e06018707`); retain that historical note, but use the latest fetched blob and commit above as the verified current state.
+
+
+## Episode 11 translation checkpoint — pages 21–25 — 2026-12-23
+- Read original Hindi DOCX pages 21–25 from Library file `file_0000000081f4921181282a36bd842732`; raw source unchanged.
+- Appended Bangla translation pages 21–25; preserved existing pages 1–20.
+- Translation commit: `8c9835fef98b618b5d46b97aa6f5811a3eafe8a7`.
+- Translation blob SHA: `da694be21e46e520ec70d045ae70c865d8e96109`.
+- Topics: Top-down portfolio selection; HDFC AMC yearly/monthly demand; monthly demand and supply; avoid shorting against monthly demand; higher-timeframe supply overriding lower-timeframe demand; zone interaction; wait for clean structure; avoid forced trades; trend and execution context.
+- OCR ambiguity and page 25 incomplete ending were not reconstructed.
+- Raw Hindi DOCX remains unchanged.
+- Episode 11 translation progress: 25/61 pages.
+- Next batch: pages 26–30.
+- Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
