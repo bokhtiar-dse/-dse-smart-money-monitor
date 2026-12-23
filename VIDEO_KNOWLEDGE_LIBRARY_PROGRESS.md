@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, 56 pages | 15/56 pages | In progress; checkpoint committed | Pending until translation complete | Next pages 16–20 |
+| 15 — Revision Class | Yes, 56 pages | 20/56 pages | In progress; checkpoint committed | Pending until translation complete | Next pages 21–25 |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -1204,3 +1204,12 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source timestamps retained: 25:41, 26:22, 27:05, 27:47, 28:27, 29:15, 29:57, 30:39, 31:19, 31:59, 32:41, 33:24, 34:07, 34:47, 35:28, 36:09, 36:50, 37:32.
 - Unclear OCR chart figures were not reconstructed. Speaker's historical price/return scenarios are attributed as examples, not treated as current targets or guaranteed performance. Page 15 ends mid-sentence; continuation not invented.
 - Episode 15 progress: 15/56 pages. Next batch: pages 16–20. Raw Hindi DOCX unchanged.
+
+
+## Episode 15 translation checkpoint — pages 16–20 — 2026-12-23
+- Bangla translation pages 16–20 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `dab63937b34ceef22e7132ad3a3009039bf2aacf`.
+- Topics: experience and data before current-market-price entries; earnings-result scenarios; top-down analysis; limitations of indicator/pattern-only trading; channel breakout traps; Head-and-Shoulders/Neckline discussion; Demand-Supply as a real-world concept; institutional behaviour and artificial-demand hypotheses; Adani example and short-selling conflicts.
+- Source timestamps preserved: 38:12, 38:53, 39:34, 40:15, 40:55, 41:36, 42:17, 42:59, 43:40, 44:22, 45:05, 45:46, 46:27, 47:08, 47:50, 48:31, 49:12, 49:54.
+- Claims about artificial demand, Adani, and short-selling are presented as speaker's hypotheses/examples, not verified facts or accusations. Unclear OCR wording was not completed by guesswork. Raw Hindi DOCX unchanged.
+- Episode 15 progress: 20/56 pages. Next batch: pages 21–25.
