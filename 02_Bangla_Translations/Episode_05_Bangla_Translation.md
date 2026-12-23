@@ -773,14 +773,162 @@ Timeframe যত ছোট হবে, সাধারণত Candle-এর Price 
 
 ---
 
+
+## পৃষ্ঠা ২৬
+
+**1:16:55 — Monthly Supply Zone-এর ভেতরে Pending Sell Order**
+
+আগের SBI উদাহরণে যে বিষয়টি ব্যাখ্যা করা হয়েছিল, এখানেও একই ধারণা প্রযোজ্য। Monthly Supply Zone-এর মধ্যে বিভিন্ন Level-এ অনেক Sell Pending Order থাকতে পারে। Demand Zone হলে একইভাবে বিভিন্ন Level-এ Buy Pending Order থাকার কথা।
+
+Price কোথা থেকে Reverse করবে, তা নির্ভর করবে বিপরীত দিকের Pressure কতটা শক্তিশালী তার ওপর। স্বাভাবিক Buying Pressure থাকলে Price Proximal Line স্পর্শ করে ফিরে আসতে পারত। কিন্তু Buying Pressure যত বাড়বে, Price তত বেশি Sell Order অতিক্রম করে এগোতে পারে।
+
+**1:17:37 — একাধিক Level-এর Order অতিক্রম করেও Zone টিকে থাকা**
+
+বক্তা উদাহরণ দিয়ে দেখাচ্ছেন, Zone-এর বিভিন্ন জায়গায় Sell Order ছড়িয়ে থাকতে পারে—কোনো Level-এ ১০ লাখ, কোথাও ২০ লাখ, কোথাও ৩০ লাখ বা অন্য পরিমাণ। শক্তিশালী Buying Pressure একের পর এক এসব Order Execute করতে পারে।
+
+তবু Price শেষ পর্যন্ত Distal Line অতিক্রম করতে পারেনি। অর্থাৎ শক্তিশালী Buying Pressure থাকা সত্ত্বেও Zone-এর সর্বোচ্চ Reversal Area ভাঙেনি। বক্তার মতে, এর কারণ Supply Zone-এর ভেতরেও যথেষ্ট শক্তিশালী Sell Order ছিল। এই Zone থেকেই পরে উল্লেখযোগ্য Selling Pressure শুরু হয়।
+
+**1:18:24 — PNB-তে অস্বাভাবিক Buying Pressure-এর ঘটনা**
+
+এবার Daily Chart-এ সেই দিনের ঘটনা দেখানো হচ্ছে। বক্তার বর্ণনা অনুযায়ী, PNB-তে একদিনে প্রায় ১৫০–২০০ টাকার বেশি Movement হয়েছিল এবং Stock প্রায় ৪৫ শতাংশের মতো বেড়েছিল।
+
+এর পেছনে Government-এর PSU Bank-গুলোর Recapitalization বা মূলধন জোগানের ঘোষণা/ঘটনার প্রভাব ছিল। পরের দিন অন্যান্য PSU Bank-এও ব্যাপক Buying দেখা যায়। কিছু Stock Upper Circuit-এ Open হয়েছিল।
+
+Zone-এ প্রথম দিন Entry পাওয়া যায়নি। পরের দিন Price Gap-up Open হয়ে দ্রুত উপরে ওঠে এবং আবারও শক্তিশালী Buying আসে। কিন্তু উপরের দিকে যাওয়ার পর Buying-এর শক্তি শেষ হয়ে যায়; অবশিষ্ট Seller-রা Price-কে নিচে নামিয়ে দেয়। Monthly Chart-এও এই পরিবর্তন দেখা যায়।
+
+## পৃষ্ঠা ২৭
+
+**1:19:49 — অপ্রত্যাশিত Buying Pressure এবং Stoploss**
+
+বক্তা বলছেন, কখনো কখনো এমন Buying Pressure আসতে পারে, যা আগে থেকে অনুমান করা সম্ভব নয়। কেউই হয়তো এত শক্তিশালী Buying আশা করেনি, কিন্তু সেটি ঘটেছে। Market-এর Buying বা Selling আমাদের নিয়ন্ত্রণে নেই।
+
+আমাদের নিয়ন্ত্রণে আছে Data এবং Zone শনাক্ত করার গবেষণা। এত শক্তিশালী Buying Pressure-এর মধ্যেও যদি একটি শক্তিশালী Zone কার্যকর থাকে, তাহলে স্বাভাবিক Buying Pressure-এর সময় সেটি কাজ করার সম্ভাবনা আরও বেশি হতে পারে।
+
+**1:20:29 — 100% Accuracy নয়, 100% Research Effort**
+
+Trading-এ ১০০% Accuracy আশা করা উচিত নয়। Market-এর প্রতিটি ঘটনা আগে থেকে জানা সম্ভব নয়। আমাদের কাজ হলো Data যতটা সম্ভব ভালোভাবে বিশ্লেষণ করা এবং নিজের Research, Knowledge ও Chart Study-তে সর্বোচ্চ প্রচেষ্টা দেওয়া।
+
+Buying ও Selling আমাদের হাতে নেই; কিন্তু Data-কে শক্তিশালী করা এবং Zone-এর মান ভালোভাবে যাচাই করা আমাদের হাতে আছে।
+
+**1:21:10 — Zone Strength ধাপে ধাপে উন্নত করা**
+
+এই কারণেই কোর্সে ধাপে ধাপে Zone Strength শেখানো হচ্ছে:
+- প্রথমে Zone Marking।
+- এরপর Zone-এর Strength।
+- Zone-এর Leg-out যত বেশি ও Explosive হবে, Zone তত ভালো হতে পারে।
+- Base Candle যত কম হবে, Zone তত ভালো হতে পারে।
+- Weekly বা Monthly-এর মতো বড় Timeframe হলে Zone আরও শক্তিশালী হতে পারে।
+
+প্রতিদিন নতুন বিষয় শেখার মাধ্যমে Data ও Zone Selection আরও নির্ভরযোগ্য করার লক্ষ্য।
+
+**1:21:51 — Leg-in-এর তুলনায় Leg-out-এর Movement**
+
+আগের Base Candle-এর বিষয়টি আবার মনে করিয়ে দেওয়া হচ্ছে। এরপর এমন Zone-এর Marking দেখানো হচ্ছে, যেখানে Base Candle অনুপস্থিত বা স্পষ্ট নয়।
+
+বক্তা নতুন একটি বিষয় তুলছেন: ধরুন, Leg-out-এর Green Candle আছে, কিন্তু সেটি Leg-in-এর তুলনায় খুব বেশি উপরে উঠতে পারেনি। তাহলে শুধু Marking করা গেলেই Zone শক্তিশালী হবে কি?
+
+**1:22:32 — Leg-out-এর Closing ও Movement-এর গুরুত্ব**
+
+Leg-out Candle-এর Price Movement অন্তত কিছুটা অর্থবহ হওয়া দরকার। শুধু Candle Green হলেই যথেষ্ট নয়। Candle-এর Closing কোথায় হয়েছে এবং Price কতটা উপরে উঠেছে, তা বিবেচনা করতে হবে।
+
+বক্তা বলছেন, পরবর্তী Closing-এর ধারণা দিয়ে বিষয়টি আরও পরিষ্কার হবে। আপাতত এটুকু বোঝা দরকার যে Leg-out-এর Movement খুব ছোট হলে সেখানে শক্তিশালী Buyer-এর উপস্থিতি কম হতে পারে।
+
+## পৃষ্ঠা ২৮
+
+**1:23:14 — একাধিক Leg-out Candle-এর সম্মিলিত Movement**
+
+যদি প্রথম Leg-out Candle খুব বেশি উপরে যেতে না পারে, তাহলে পরবর্তী Candle-ও বিবেচনা করা যায়। একটি Candle-এর পরিবর্তে দুটি Leg-out Candle মিলেও Price উপরে নিয়ে যেতে পারে।
+
+তবে শুধু Leg-out Candle-এর সংখ্যা বেশি হলেই Zone শক্তিশালী হয়ে যায় না। চারটি ছোট ছোট Leg-out Candle থাকলেও তাদের সম্মিলিত Movement এবং Buying Pressure কতটা কার্যকর, তা যাচাই করতে হবে।
+
+**1:23:57 — Leg-out-এর সংখ্যা নয়, কার্যকর Movement গুরুত্বপূর্ণ**
+
+চারটি Leg-out Candle মিলে Price উপরে উঠলেও Buying Pressure খুব শক্তিশালী নাও হতে পারে। তবু Price যদি Zone-এর উপরের দিকে অগ্রসর হয়, তাহলে Zone Mark করা যেতে পারে। কিন্তু Zone-এর প্রকৃত Strength আলাদা করে বিচার করতে হবে।
+
+Buying Distribution-এর মতো বিষয় পরবর্তী Class 6-এ বিস্তারিত আলোচনা করা হবে। বক্তা বলছেন, Class 6 পর্যন্ত মূলত Foundation শক্ত করার কাজ চলবে; Class 7 থেকে নতুন পর্যায়ের Learning শুরু হবে।
+
+**1:24:38 — Foundation শক্ত করার গুরুত্ব**
+
+Zone Marking করতে করতে কোন Zone কতটা কার্যকর, তা অভিজ্ঞতার সঙ্গে পরিষ্কার হবে। এখনকার লক্ষ্য হলো ভিত্তি মজবুত করা।
+
+**1:25:08 — NIFTY উদাহরণ শুরু**
+
+বক্তা NIFTY-এর উদাহরণে ফিরছেন। তিনি সেই সময়কার Market Price প্রায় ১৮,২৭০-এর কাছাকাছি বলে উল্লেখ করছেন—মূল বক্তব্য হলো Index তখন আগের Data-এর তুলনায় অনেক উপরে এবং All-time High-এর দিকে এগোচ্ছিল।
+
+All-time High-এ পৌঁছালেই Price অবশ্যই নিচে নামবে, এমন নয়। Index আরও উপরে যেতে পারে এবং ধীরে ধীরে নতুন Level তৈরি করতে পারে। দীর্ঘ সময়ের Economic Growth এবং শীর্ষ ৫০টি কোম্পানির সম্মিলিত Performance NIFTY-কে প্রভাবিত করে।
+
+## পৃষ্ঠা ২৯
+
+**1:25:50 — Long-term Market Trend এবং Monthly Zone-এর উদাহরণ**
+
+বক্তা বলছেন, দীর্ঘমেয়াদে বড় কোম্পানিগুলোর বৃদ্ধি ও অর্থনীতির অগ্রগতির সঙ্গে Market-ও দীর্ঘ সময়ে উপরের দিকে যেতে পারে। তবে আলোচনার মূল উদ্দেশ্য NIFTY-এর Long-term Forecast নয়; Monthly Zone কতটা শক্তিশালী হতে পারে, তা বোঝানো।
+
+একটি Monthly Zone Mark করা হচ্ছে। এখানে Back-to-back দুটি Leg-out দেখা যাচ্ছে, পরবর্তী Buying Pressure-ও ভালো এবং Zone-টি Monthly Timeframe-এর। Base Candle একটি, পরিষ্কার ও তুলনামূলক Narrow Range-এর। এই উদাহরণে Wick-to-Wick Marking নেওয়া হয়েছে।
+
+**1:26:32 — Monthly Demand Zone-এর বৈশিষ্ট্য**
+
+Zone-টি প্রায় ৬,৮০০ Level-এর আশপাশে Mark করা হয়েছে। এরপর NIFTY প্রায় ৯,২০০-এর কাছাকাছি, এমনকি প্রায় ৯,১২১ পর্যন্ত উঠেছিল বলে বক্তা Chart-এ দেখাচ্ছেন।
+
+এই উদাহরণে Monthly Demand Zone-এর শক্তি বোঝানো হচ্ছে—একটি পরিষ্কার Base এবং পরপর শক্তিশালী Leg-out-এর কারণে Zone-টি উল্লেখযোগ্য।
+
+**1:27:16 — পরবর্তী Demand Zone-গুলোর কার্যকারিতা**
+
+প্রথম Monthly Demand Zone থেকে Price উপরে যাওয়ার পর পথে আরও কিছু Rally-Base-Rally Demand Zone তৈরি হয়েছে। Price এসব Zone-এ ফিরে এসে Proximal Line স্পর্শ করেছে এবং আবার উপরে উঠেছে।
+
+একটি Zone-এর Leg-out Candle পরবর্তী Demand Zone-এর Leg-in হিসেবেও কাজ করেছে। অর্থাৎ একটি Zone থেকে তৈরি হওয়া Movement পরবর্তী Zone-এর Structure গঠনে ভূমিকা রেখেছে।
+
+**1:27:59 — একাধিক Zone Played Out**
+
+বক্তা দেখাচ্ছেন, কয়েকটি Demand Zone-ই কার্যকর হয়েছে এবং Price Higher High তৈরি করে উপরের দিকে চলেছে। তিনি সেগুলোকে Played Out হিসেবে চিহ্নিত করছেন।
+
+এরপর আরও একটি অপেক্ষাকৃত দুর্বল বা Temporary Zone তৈরি হয়েছে। সেটিও Price-কে কিছুটা Movement দিয়েছে, যদিও আগের Zone-গুলোর মতো শক্তিশালী ছিল না।
+
+**1:28:40 — সব Monthly Zone কার্যকর হওয়ার পর সম্ভাব্য ঝুঁকি**
+
+NIFTY-এর Monthly Chart-এ তৈরি হওয়া Zone-গুলো একে একে Tested বা Played Out হয়ে গেছে। বক্তা সতর্ক করছেন, যদি Price এরপর নিচের দিকে আসে, তাহলে Monthly Timeframe-এ তাকে থামানোর মতো Untested Zone হয়তো আর অবশিষ্ট নেই।
+
+এরপর NIFTY-তে Correction শুরু হয়। তখন Market-এ গুজব ছড়িয়েছিল যে Index ৫,০০০ পর্যন্ত নেমে যেতে পারে।
+
+## পৃষ্ঠা ৩০
+
+**1:29:20 — বড় Correction-এর সময় Monthly Demand Zone-এর ভূমিকা**
+
+বক্তা সেই সময়ের Market Rumour-এর কথা বলছেন। NIFTY প্রায় ৯,৯০০/৯,১০০-এর অঞ্চল থেকে ৬,৮০০-এর কাছাকাছি নেমে এসেছিল বলে উদাহরণে উল্লেখ করা হয়—এটি প্রায় ২৫ শতাংশের Correction হিসেবে ব্যাখ্যা করা হচ্ছে।
+
+অনেকে আরও বড় পতনের আশঙ্কা করছিলেন। কিন্তু Price একটি শক্তিশালী Monthly Demand Zone-এ এসে আবার উপরের দিকে ঘুরে যায় এবং Rally অব্যাহত থাকে।
+
+বক্তার বক্তব্য, Monthly Demand Zone-এর শক্তি এখানেই—অন্যান্য ছোট Zone কাজ করার পরও বড় Timeframe-এর শক্তিশালী Zone Market-কে Support দিতে পারে। তিনি এমন Zone-এ বিনিয়োগের কথা জোর দিয়ে বলছেন; তবে এটি বক্তার উদাহরণভিত্তিক মত, নিশ্চিত ফলের নিশ্চয়তা নয়।
+
+**1:30:01 — পরবর্তী Monthly Zone-গুলোর কার্যকারিতা**
+
+এরপর NIFTY-তে আরও কিছু Zone তৈরি হয়। কোথাও Wick-to-Wick Marking, কোথাও Body-to-Wick Marking ব্যবহার করা হয়েছে।
+
+একটি Zone-এ দুটি Base Candle থাকায় Body-to-Wick Marking-এ বেশি গুরুত্ব দেওয়া হচ্ছে। Price Zone-এ ফিরে এসে আবার উপরে উঠেছে। পরবর্তী Rally-Base-Base-Rally Zone-এও Price এসে Movement দিয়েছে।
+
+**1:30:41 — একটি Monthly Demand Zone-এর ব্যতিক্রমী Breach**
+
+আরেকটি Drop-Base-Rally Zone-এ Price ফিরে এসে সামান্য নিচে নেমেছিল; তাই সেটিকে আংশিক Breach বলা যেতে পারে। Distal Line-এর নিচে না গেলে হয়তো সম্পূর্ণ Breach বলা যেত না।
+
+এই Zone-এর Leg-out খুব Explosive ছিল না, কিন্তু Buying Pressure ধারাবাহিক ছিল। বক্তা বলছেন, NIFTY-এর Monthly Demand Zone-গুলোর মধ্যে এটিই প্রথম Stoploss হয়েছিল বলে তাঁর পর্যবেক্ষণ।
+
+**1:31:21 — Zone কেন Stoploss হলো**
+
+বক্তা পরিষ্কার করছেন, শুধু Rally-Base-Rally Structure হলেই Zone কখনো Stoploss হবে না—এমন নয়।
+
+সেই সময় NIFTY All-time High-এর উপরে ছিল। একই সময়ে PNB-সংক্রান্ত Negative News, Long-term Capital Gains Tax চালু হওয়া এবং Global Market-এর দুর্বলতা—একাধিক বিষয় একসঙ্গে Market-এ প্রভাব ফেলেছিল।
+
+Retail Investor-দের মধ্যে Panic তৈরি হয় এবং Institutional Investor-রাও Profit Booking করেন। ফলে শক্তিশালী Selling Pressure আসে এবং Zone Breach হয়। তবে Price পরে সেখান থেকে আবার উপরে যায়। আলোচনা পরের পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 5 — Trading Psychology: Your Mind vs News
 - Raw Transcript: 51 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২৫ / ৫১
-- এই Checkpoint: পৃষ্ঠা ২১–২৫
-- Translation commit: `346104a6ff62cca3da6fe2d480a7a779bc17a309` — commit ও read-back verified
+- অনূদিত পৃষ্ঠা: ১–৩০ / ৫১
+- এই Checkpoint: পৃষ্ঠা ২৬–৩০
+- Translation commit: pending verification
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
