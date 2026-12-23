@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 25/59 pages | Pending | Pending | Resume pages 26–30 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 30/59 pages | Pending | Pending | Resume pages 31–35 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -448,4 +448,16 @@ Episode 6 checkpoint update:
 - Corrupted OCR numbers in source are not guessed; speaker opinions and unverified claims are attributed.
 - Episode 10 translation progress: 25/59 pages.
 - Next batch: pages 26–30.
+- Research documents pending until full translation is complete.
+
+
+## Episode 10 checkpoint — pages 26–30 — 2026-12-23
+- Pages 26–30 translated and appended from the original Hindi DOCX.
+- Translation commit: `936706d516896a9f9fdcc193328d028d2dd8a142`.
+- Translation read-back SHA: `ad9328a375395b5d14bfef22394740fecbdf8416`; headings for pages 1–30 confirmed.
+- Raw Hindi DOCX remains unchanged.
+- Topics: minimum 2:1 risk-reward; illustrative 40%, 50%, 60%, 70% win-rate calculations; trading as a business; realistic capital and income expectations; capital-based risk sizing.
+- Speaker's projected returns are examples/opinions, not guaranteed or independently validated returns. OCR-unclear values have not been guessed.
+- Episode 10 translation progress: 30/59 pages.
+- Next batch: pages 31–35.
 - Research documents pending until full translation is complete.
