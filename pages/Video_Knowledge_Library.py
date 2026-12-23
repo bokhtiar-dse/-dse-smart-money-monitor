@@ -32,7 +32,7 @@ def _read_docx_text(payload):
 def _list_all(client, bucket):
     items = []
     paginator = client.get_paginator("list_objects_v2")
-    for page in paginator.paginate(Bucket=bucket, Prefix=RAW_PREFIX):
+    for page in paginator.paginate(Bucket=bucket, Prefix=ROOT_PREFIX):
         items.extend(page.get("Contents", []))
     return sorted(items, key=lambda x: x.get("LastModified"), reverse=True)
 
@@ -93,9 +93,18 @@ def render_video_knowledge_library():
     st.divider()
     st.subheader("Retrieve, read and export from B2")
     try:
-        objects = [x for x in _list_all(client, bucket) if not x["Key"].endswith("/")]
+        all_objects = [x for x in _list_all(client, bucket) if not x["Key"].endswith("/")]
+        # Include DOCX files anywhere under the library root, including manually
+        # uploaded files in the root instead of the designated raw subfolder.
+        objects = [x for x in all_objects if x["Key"].lower().endswith(".docx")]
         if not objects:
-            st.info("No Raw Transcript DOCX files found yet.")
+            st.warning("Video_Knowledge_Library/ ফোল্ডারের ভিতরে কোনো DOCX পাওয়া যায়নি।")
+            if all_objects:
+                st.write("এই Library folder-এ পাওয়া object key-গুলো:")
+                st.code("\n".join(x["Key"] for x in all_objects[:100]))
+            else:
+                st.info("B2 connection সফল, কিন্তু Video_Knowledge_Library/ prefix-এ কোনো ফাইল পাওয়া যাচ্ছে না।")
+                st.caption("ফাইলটি অন্য bucket, অন্য folder, অথবা folder name-এর uppercase/lowercase ভিন্ন হতে পারে।")
             return
 
         records = []
