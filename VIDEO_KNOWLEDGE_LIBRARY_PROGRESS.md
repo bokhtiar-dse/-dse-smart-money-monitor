@@ -1078,3 +1078,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - OCR-damaged Stop Loss values and uncertain chart figures were not guessed. Pages 17–18 share the 45:37 explanation across a page break; the translation preserves the continuation. Page 20 ends mid-explanation and no continuation is invented.
 - Episode 14 translation progress: 20/51 pages. Next batch: pages 21–25.
 - Raw Hindi DOCX remains unchanged.
+
+
+## Episode 14 translation checkpoint — pages 21–25 — 2026-12-23
+- Original Hindi DOCX pages 21–25 read from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 21–25 appended to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`.
+- Translation commit: `906148724284917783c7cf21e8d7afd190a6f180`; final blob SHA: `3cb3bf6f4775f5d4148c23da972f9edb7ab4978d`.
+- Fetched back and verified exactly 25 sequential page headings (1–25); all 21 timestamps from pages 21–25 are present.
+- Topics: TVS MOTOR examples of WIT/Confirmation entries; Telegram trade-call discussion (unclear option prices/returns not reconstructed); risk of buying options without confirmation; weak vs strong Monthly/Quarterly Demand Zone assessment; waiting for Supply Zone Distal close; newly formed Demand Zone entry and stop below it; target selection using higher-timeframe zones; Federal Bank example resumed.
+- Unclear OCR-derived prices, option premiums and returns are not presented as verified figures. Historical speaker forecasts are attributed as his views, not facts or investment recommendations. Page 25 ends mid-explanation and continuation is not invented.
+- Episode 14 translation progress: 25/51 pages. Next batch: pages 26–30.
+- Raw Hindi DOCX remains unchanged.
