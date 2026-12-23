@@ -38,7 +38,10 @@ Episode 3 had previously been translated in an earlier Chat, reportedly pages 1�
 - Completed: pages 1–47 of 47
 - Final translation commit: `96d53369a61b6f27a5dd48123b2d22112cc55cec` (pages 46–47 committed; read-back verified)
 - File read-back verified: yes
-- Next: create and verify Technical Points Research and Trading Strategy Research.
+- Technical Points Research: `03_Technical_Points_Research/Episode_04_Zone_Marking_Technical_Points.md` — commit `55ac938e661057a80a5a4b8be99a0786f6159b18`, read-back verified.
+- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_04_Entry_Stoploss_Trading_Strategy.md` — commit `fccabf2af0291c9cd13365d55ebec17e4e38d926`, read-back verified.
+- Episode 4 complete: translation 47/47 and both research documents committed.
+- Next: Episode 5.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
