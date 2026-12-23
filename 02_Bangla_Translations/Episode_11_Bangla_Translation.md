@@ -1192,3 +1192,126 @@ Price প্রথম Area থেকে উপরে যাওয়ার পর �
 বক্তা Chart-এর Colour পরিবর্তন করে Daily Time Frame-এ যান। তিনি বলেন, Demand ও Supply Zone-গুলো Chart-এ Box দিয়ে Mark করলে Price কীভাবে এক Zone থেকে অন্য Zone-এর মধ্যে চলাচল করছে, তা সহজে বোঝা যায়।
 
 কখনো Chart দেখে মনে হতে পারে Price সরাসরি উপরে Rally করছে অথবা সরাসরি নিচে নামছে। কিন্তু Zone-গুলো Box দিয়ে Mark করলে বোঝা যায়, Price আসলে Demand ও Supply-এর মধ্যে কীভাবে প্রতিক্রিয়া দেখাচ্ছে। পৃষ্ঠা ৪৫-এর শেষ বক্তব্য অসম্পূর্ণ; পরবর্তী ব্যাখ্যা এখানে অনুমান করে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ৪৬
+
+**2:01:07 — ছোট Time Frame-এ Demand ও Supply Zone-এর ভূমিকা**
+
+বক্তা বলেন, Chart-এ Price কখনো উপরে, কখনো নিচে যাচ্ছে বলে সরল Rally বা Downtrend মনে হতে পারে। কিন্তু চিহ্নিত Area-গুলোকে Demand ও Supply Zone হিসেবে দেখলে বোঝা যায়, Price-এর এই ওঠানামার পেছনে Zone-গুলোর ভূমিকা রয়েছে। ছোট Time Frame-এ বিশ্লেষণ করলে বিষয়টি আরও পরিষ্কার হবে।
+
+Price একটি Box-এর মধ্যে এসে সাময়িকভাবে উপরে উঠেছে, অন্য Box-এ এসে আবার উপরে গেছে। আরেকটি Zone-এও Price Support পেয়েছে। অর্থাৎ Price-এর চলাচল একাধিক Demand ও Supply Zone-এর প্রতিক্রিয়ার ফল।
+
+**2:01:47 — Monthly Chart-এর বাইরে ছোট Time Frame-এ Price Action দেখা**
+
+বক্তা বলেন, Monthly Chart-এ Mark করা Demand Zone-টি দেখে হয়তো মনে হবে বড় কোনো Movement হয়নি বা Zone-টি ভেঙে গেছে। কিন্তু ভাঙার আগে ছোট Time Frame-এ Price অনেক গুরুত্বপূর্ণ Action করেছে। এই কারণেই সরাসরি Monthly Chart দেখে Trade নেওয়া হয় না; ছোট Time Frame-এ গিয়ে Execution ও Zone-এর ভেতরের Price Action বিশ্লেষণ করতে হয়।
+
+**2:02:27 — Monthly Demand-এর মধ্যে Weekly Demand Zone**
+
+বক্তা একই Monthly Demand Zone-এর Bottom-এ Weekly Demand Zone দেখান। Price Monthly Demand-এর মধ্যে এসে ওই Weekly Demand-এর Bottom-এও পৌঁছেছিল। এরপর কিছু Consolidation হয় এবং পরে বড় Movement তৈরি হয়।
+
+**2:03:09 — প্রায় ২০ শতাংশ Movement এবং High-Confidence Trade**
+
+বক্তা বলেন, ওই Consolidation-এর পর প্রায় ২০ শতাংশ Movement হয়েছিল। তাঁর কাছে Trade-টি সাধারণ Trade-এর তুলনায় আরও বেশি Confidence-এর ছিল। কারণ পুরো Price Action তাঁর চোখের সামনে ঘটেছিল এবং তিনি Stock-টি নিয়মিত Track করছিলেন।
+
+Monthly Zone-এর উপরের অংশ ভাঙার পরও তিনি সন্দিহান ছিলেন, Zone-এর ভেতরের অংশ কাজ করবে কি না। কিন্তু Price যখন Weekly Demand-এর Bottom পর্যন্ত আসে, তখন তাঁর Confidence বাড়ে। তিনি বলেন, আগে থেকেই Entry না নিয়ে ওই Weekly Bottom পর্যন্ত অপেক্ষা করাটা ভালো হয়েছিল।
+
+## পৃষ্ঠা ৪৭
+
+**2:03:49 — Entry-এর জন্য শক্তিশালী Zone না থাকলে অপেক্ষা**
+
+বক্তা বলেন, Monthly Chart-এ সরাসরি Trade নেওয়ার মতো ভালো Setup ছিল না। আগের Rally-তে যেসব ভালো Zone ছিল, সেগুলো ইতিমধ্যে Tested হয়ে গিয়েছিল। তাই কার্যকর সম্ভাবনাময় Area হিসেবে Weekly Demand-এর Bottom-ই অবশিষ্ট ছিল।
+
+সেখানেও সন্দেহ থাকলে Confirmation Entry নেওয়ার পদ্ধতি কাজে লাগতে পারে। বক্তা Consolidation-এর উদাহরণ দেখান: Price একটি Level-এর ওপরে Closing দিয়েছে, পরে আবার Demand Zone-এ ফিরে এসেছে। এমন Confirmation-এর পর Entry বিবেচনা করা যায়।
+
+**2:04:29 — Weekly Supply Zone-কে Target হিসেবে দেখা**
+
+বক্তা বলেন, এই Trade-এর Target ছিল Weekly Supply Zone; এটি Daily Supply Zone নয়। Price পরের দিন ওই Area পর্যন্ত পৌঁছেছিল। আগের প্রায় ১৮–২০ শতাংশ Movement-টি এক দিনের মধ্যেই হয়েছিল বলে তিনি উল্লেখ করেন।
+
+এরপর তিনি COVID-পরবর্তী Price Action-এর দিকে যান। দীর্ঘ উদাহরণ হওয়ায় প্রতিটি Zone ও Structure আলাদা করে Mark করে ব্যাখ্যা করবেন বলে জানান।
+
+**2:05:12 — Lockdown-পরবর্তী Quarterly Supply Zone**
+
+বক্তা বলেন, Lockdown-এর পর Price উপরে ওঠার সময় প্রথমে একটি শক্তিশালী Quarterly Supply Zone-এ পৌঁছাবে। Zone-টি শক্তিশালী ছিল এবং Price সেটিকে Hit করে। এই Quarterly Supply-এর সামনে Daily Trade নেওয়া ঝুঁকিপূর্ণ—আগের ব্যাখ্যার সঙ্গে এই উদাহরণও মিলে যায়।
+
+**2:05:53 — Quarterly Supply-এর বিপরীতে Daily Trade-এর Stop Loss ঝুঁকি**
+
+বক্তা সতর্ক করেন, Quarterly Supply Zone-এর সামনে Daily Chart-এর Setup ধরে Trade নিলে Stop Loss Hit হওয়ার সম্ভাবনা অত্যন্ত বেশি হতে পারে। তিনি উদাহরণে প্রায় ৯০ শতাংশের বেশি সম্ভাবনার কথা বলেন; এটি তাঁর Chart-ভিত্তিক মূল্যায়ন, কোনো সর্বজনীন পরিসংখ্যান নয়।
+
+একইভাবে Quarterly Supply-এর বিপরীতে নিচের Demand Zone-ও ভেঙে যেতে পারে। তাই শুধু Daily Picture-এর ওপর নির্ভর করা যাবে না। আশপাশে Quarterly Demand না থাকলে Monthly Chart-এ কোনো শক্তিশালী Demand Zone আছে কি না, সেটিও দেখতে হবে।
+
+**2:06:34 — Monthly Demand Zone Mark করা**
+
+বক্তা একটি Monthly Demand Zone Mark করেন এবং Price-এর সম্পূর্ণ Journey ব্যাখ্যা করতে শুরু করেন। এখানে Proximal Line-এর অবস্থানকে বিশেষ গুরুত্ব দিয়ে দেখেন। পরবর্তী অংশে তিনি পরীক্ষা করেন, Monthly Location-এর সঙ্গে Daily Execution মিলে যাচ্ছে কি না।
+
+## পৃষ্ঠা ৪৮
+
+**2:07:16 — Monthly Location ও Daily Execution মিললেও Quarterly Supply উপেক্ষা করা যাবে না**
+
+বক্তা বলেন, এখানে Monthly Demand Zone-এর সঙ্গে Daily Execution মিলে যাচ্ছে। অর্থাৎ MIT Trade-এর Location ও Execution—দুটিই পাওয়া যাচ্ছে। তবুও তিনি Trade নেবেন না, কারণ সামনে শক্তিশালী Quarterly Supply Zone রয়েছে।
+
+তিনি আবার Rally–Base–Rally হিসেবে ভুল Marking না করার কথা বলেন। এই Movement-এর Origin আগের Area-তে থাকায় এটিকে Drop–Base–Rally হিসেবে পড়তে হবে। Marking-ও Origin-এর নির্দিষ্ট সীমা পর্যন্ত হবে।
+
+**2:07:57 — ভালো MIT Setup হলেও Location-এর ওপরের Supply Zone বাধা হতে পারে**
+
+বক্তা বলেন, Weekly Trend শক্তিশালী Uptrend হলেও Quarterly Supply Zone থেকে Price নিচে আসছে। তাই এই MIT Trade-এ তাঁর Confidence আসবে না। আগের Risk Management Class-এর নিয়মে Location, Trend ও Execution—সবকিছু মিলে ভালো Trade মনে হলেও Higher Time Frame-এর Quarterly Supply-কে উপেক্ষা করা যাবে না।
+
+**2:08:38 — Quarterly Supply Zone-এ পৌঁছানোর পর Trade-এর মান বদলে যায়**
+
+বক্তা বলেন, আগের Class-গুলোর আলোচ্য শর্ত—Monthly Location, Weekly Strong Uptrend, Daily Strong Execution এবং ভালো Closing—সবই এখানে ছিল। আগের নিয়ম অনুযায়ী এটি সেরা Trade-গুলোর একটি হতে পারত।
+
+কিন্তু বর্তমান আলোচনায় নতুন তথ্য হলো, Price ইতিমধ্যে Quarterly Supply Zone-এ পৌঁছে গেছে। তাই একই Setup এখন আর আগের মতো আকর্ষণীয় নয়। তিনি Price-এর Origin পর্যন্ত অপেক্ষা করার কথা বলেন। তাঁর মতে, সবচেয়ে ভালো Origin হলো Monthly Demand Zone-এর Bottom-এর Area।
+
+**2:09:18 — COVID পতনের সময় তৈরি হওয়া Origin-এর শক্তি**
+
+বক্তা বাম পাশের Chart-এ COVID-পরবর্তী পতনের সময়ের Price Action দেখান। একদিন শক্তিশালী Buying হয়েছিল এবং Price উপরে Closing দিয়েছিল। কিন্তু পরের দিন আবার Gap Down হয় এবং Selling Pressure অব্যাহত থাকে।
+
+এতে বোঝা যায়, Seller-দের ওই Buying Pressure অতিক্রম করতে যথেষ্ট প্রচেষ্টা করতে হয়েছিল। পরে যে Demand Zone তৈরি হয়েছে, সেটি ওই শক্তিশালী Selling Structure-কে অতিক্রম করেছে। তাই এই Area-টি পুরো Upward Movement-এর গুরুত্বপূর্ণ Origin।
+
+## পৃষ্ঠা ৪৯
+
+**2:09:59 — Rally-এর সবচেয়ে শক্তিশালী Origin এবং Entry-এর জন্য অপেক্ষা**
+
+বক্তা বলেন, এই Origin-ই পুরো Upward Movement-এর উৎস। এটি একাধিক আগের Structure অতিক্রম করেছে, Consolidation শেষ করেছে এবং Price-কে Quarterly Supply Zone পর্যন্ত নিয়ে এসেছে। তাই এটি সবচেয়ে গুরুত্বপূর্ণ সম্ভাব্য Entry Area।
+
+তবে শুধু Origin চিহ্নিত করলেই সঙ্গে সঙ্গে Trade নেওয়া যায় না। Price এখনো Zigzag করছে এবং আগের Data থেকে যথেষ্ট Confidence পাওয়া যাচ্ছে না। Daily Execution যতক্ষণ Price ধরে রাখতে পেরেছিল, ততক্ষণ কাজ করেছে; কিন্তু এখন আরও শক্তিশালী Confirmation প্রয়োজন।
+
+**2:10:39 — Quarterly Supply-এর বিপরীতে অতিরিক্ত Support প্রয়োজন**
+
+বক্তা বলেন, Monthly Time Frame-এর আরেকটি শক্তিশালী Demand Zone-ও সামনে রয়েছে, কিন্তু তার বিপরীতে Quarterly Supply আছে। তাই MIT Setup যত ভালোই হোক, Trade-কে সমর্থন করার জন্য অতিরিক্ত Parameter প্রয়োজন।
+
+তিনি ১২ এপ্রিল ২০২১-এর একটি Candle দেখান, যেদিন Market-এ উল্লেখযোগ্য Selling Pressure এসেছিল এবং Federal Bank-এর Price Monthly Demand Zone-এ নেমে এসেছিল।
+
+**2:11:22 — Nifty Bank-এর Demand Zone থেকে Sector Support**
+
+বক্তা একই তারিখের Nifty Bank Chart দেখান। ১২ এপ্রিল ২০২১-এ Nifty Bank-ও একটি ভালো Daily Demand Zone-এ এসেছিল। তিনি Zone-টির Quality দেখান এবং এটিকে Rally–Base–Rally নয়, Drop–Base–Rally হিসেবে পড়তে বলেন।
+
+Federal Bank-এর MIT Setup-এর পাশাপাশি Nifty Financial Services-এও Demand Zone ছিল। বক্তার মূল বক্তব্য হলো, একই দিনে Banking Index-ও ভালো Demand Zone-এ এসেছে। অর্থাৎ Federal Bank-এর Trade-এর জন্য Sector/Index Support পাওয়া যাচ্ছিল।
+
+**2:12:02 — একই দিনে Index ও Stock-এর Demand Zone মিল**
+
+বক্তা বলেন, তিনি সব Time Frame-এর একই ধরনের Setup মেলানোর চেষ্টা করছেন না। তাঁর আগ্রহ হলো, Federal Bank-এর Price যখন Demand Zone-এ এসেছে, তখন Nifty Bank-ও একটি ভালো Demand Zone-এ এসেছে কি না। এখানে Stock ও Index—দুই জায়গাতেই Demand Support দেখা যাচ্ছিল।
+
+## পৃষ্ঠা ৫০
+
+**2:12:43 — Sector Support Trade-এর Confidence বাড়ায়**
+
+বক্তা বলেন, Nifty Bank-এর Demand Zone Federal Bank-এর Trade-কে অতিরিক্ত Support দিয়েছে। তিনি মনে করেন, এখন Trade-টির ওপর তাঁর Confidence বেড়েছে। Sector Support-এর বিষয়টি পরবর্তী আলাদা Class-এ বিস্তারিত শেখানো হবে বলেও জানান।
+
+তবে Quarterly Supply Zone এখনো Break হয়নি। তাই MIT Trade আছে বলেই Quarterly Supply Zone-টি ভেঙে যাবে—এমন আশা করা ঠিক নয়। Target নির্ধারণে কাছাকাছি Weekly Supply Zone থাকলে সেটি বিবেচনা করতে হবে; না থাকলে Quarterly Supply-এর আগের উপযুক্ত Level পর্যন্ত Target রাখা যেতে পারে। অতিরিক্ত Greedy হওয়া উচিত নয়।
+
+**2:13:23 — Quarterly Supply অতিক্রমের নিশ্চয়তা নয়**
+
+বক্তা আবার বলেন, Quarterly Supply Zone এখনো অক্ষত এবং এটি শক্তিশালী। তাই একটি MIT Trade থেকে ওই Quarterly Supply Zone নিশ্চিতভাবে Break হবে—এমন ধারণা করা যাবে না।
+
+এই Trade-এর পক্ষে একাধিক বিষয় কাজ করছে: শক্তিশালী Structure অতিক্রম করা Demand Zone, Monthly Location, Bank Nifty-এর Demand Support এবং Sector Support। প্রতিটি নতুন তথ্য Trade-এর Confidence বাড়াচ্ছে। তবে এগুলো Target-এর সীমা বা Higher Time Frame Supply-এর বাধা বাতিল করে না।
+
+**2:14:04 — অনুভূতিগত Confidence বনাম Data-ভিত্তিক Confidence**
+
+বক্তা Confidence-এর দুই ধরনের পার্থক্য করেন। এক ধরনের Confidence আসে অন্যের কথা, Media বা TV-তে কোনো Stock নিয়ে ইতিবাচক মন্তব্য শুনে। অন্য ধরনের Confidence আসে Chart ও Data থেকে—যেমন Monthly Demand, Bank Nifty Support এবং Sector Support একই সঙ্গে পাওয়া।
+
+দ্বিতীয় ধরনের Confidence হলো Data-ভিত্তিক। এই উদাহরণে একাধিক Support মিলে Trade-কে শক্তিশালী করেছে এবং MIT Trade-এ ভালো Target পাওয়া গেছে।
+
+**2:14:46 — Federal Bank-এর পরবর্তী Price Action**
+
+বক্তা বলেন, Sector Support-এর মতো অতিরিক্ত Support না থাকলে আগের আলোচনার ভিত্তিতে হয়তো আরও নিচের Level—প্রায় ৬২-এর Area—পর্যন্ত অপেক্ষা করতে হতো। এরপর Federal Bank কয়েক দিনের জন্য Consolidation Phase-এ যায় এবং পরে Price আবার উপরে ওঠে। পৃষ্ঠা ৫০-এর শেষ বাক্য Quarterly Supply Zone নিয়ে আলোচনা চলাকালে অসম্পূর্ণ; পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
