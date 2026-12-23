@@ -47,13 +47,14 @@ Last verified: 2026-12-23
 ## Episode 5 — Trading Psychology: Your Mind vs News
 - Raw source: ChatGPT Library DOCX, 51 pages; raw file unchanged.
 - Translation: `02_Bangla_Translations/Episode_05_Bangla_Translation.md`
-- Completed: pages 1–10 of 51.
+- Completed: pages 1–15 of 51.
+- Pages 11–15 translation commit: `7427b92a68b4a4cca3256d58a0e3c7d582e6175f` (read-back verified).
 - Pages 1–5 were already present in GitHub and were preserved; no retranslation.
 - Pages 3–5 page boundaries aligned with the original DOCX: commit `7b3ea0511cc271b5f527bd1f44808fc5375d153f`, read-back verified.
 - Pages 6–10 translation checkpoint: commit `f3f4f29c3fef5e79ada2f0b7e353aa43ed0b51a5`, read-back verified.
 - Technical Points Research: pending until translation complete.
 - Trading Strategy Research: pending until translation complete.
-- Next: pages 11–15.
+- Next: pages 16–20.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
