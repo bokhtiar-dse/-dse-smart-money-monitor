@@ -1034,7 +1034,7 @@ Price একটি Area থেকে উপরে উঠেছে, আবার 
 - অনূদিত পৃষ্ঠা: ১–৩৫ / ৫৯
 - এই Checkpoint: পৃষ্ঠা ৩১–৩৫
 - Pages 26–30 translation commit: `43704650ba2975b39c4be100d37b3c450c96343b` (read-back verified).
-- Pages 31–35 translation commit: pending read-back verification.
+- Pages 31–35 translation commit: `477c390f30974ad1ba8eb0b5ac87472a1a992c6d` (read-back verified).
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
