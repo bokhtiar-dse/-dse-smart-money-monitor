@@ -167,14 +167,169 @@ Wick-to-Wick Marking-এ:
 
 ---
 
+## পৃষ্ঠা ৬
+
+**14:26 — কখন Wick-to-Wick Marking ব্যবহার করবেন**
+
+একজন শিক্ষার্থী জানতে চান, বক্তার আঁকা Line কীভাবে এত সোজা আসে। Shift Tool ব্যবহার করে Line আঁকলে সেটি সোজা থাকবে—বক্তা বিষয়টি পরিষ্কার করেন।
+
+এরপর প্রশ্ন আসে, এতক্ষণ Body-to-Wick Marking শেখার পর কখন Wick-to-Wick Marking ব্যবহার করতে হবে?
+
+Wick-to-Wick Marking তখন বিবেচনা করা যায়, যখন Zone-এ Base Candle-এর সংখ্যা কম থাকে। কারণ আজকের আলোচনায় বোঝানো হয়েছে, কম Base Candle-যুক্ত Zone তুলনামূলক বেশি Powerful হতে পারে। যদি কোনো Zone-এ:
+- Base Candle-এর সংখ্যা কম থাকে,
+- Leg-out Explosive হয়,
+- একাধিক Leg-out Candle থাকে,
+
+তাহলে সেই Zone-এ Wick-to-Wick Marking বিবেচনা করা যেতে পারে।
+
+**15:06 — SBI Chart-এ Wick-to-Wick Marking-এর উদাহরণ**
+
+এখন SBI-এর আগের উদাহরণ দেখানো হচ্ছে। প্রথম দিন থেকেই এই Chart-এ Wick-to-Wick Marking করা হয়েছিল। যেসব Zone-এ Base Candle কম এবং Leg-out Candle বেশি ও শক্তিশালী, সেগুলোতে Wick-to-Wick Marking করা যায়।
+
+তবে শুধু Base Candle একটি হলেই Wick-to-Wick করা যাবে—এমন নয়। Base Candle-এর Wick যদি অস্বাভাবিকভাবে বড় হয়, তাহলে Wick-to-Wick Marking যুক্তিযুক্ত নাও হতে পারে। তাই আরও একটি শর্ত যোগ করতে হবে: Base Candle-এর Range সংকীর্ণ বা Narrow হওয়া উচিত।
+
+**16:29 — Base Candle-এর Range Narrow হওয়া জরুরি**
+
+Base Candle-এর Range Narrow হলে এবং Leg-out শক্তিশালী হলে Wick-to-Wick Marking বিবেচনা করা যায়। কিন্তু Base Candle-এর Range বড় হলে Body-to-Wick Marking ব্যবহার করাই যুক্তিযুক্ত।
+
+অর্থাৎ একই Zone-কে পরিস্থিতি অনুযায়ী Body-to-Wick অথবা Wick-to-Wick—দুইভাবে Mark করা সম্ভব। এখন আরও Chart উদাহরণ দেখা হবে।
+
+**17:18 — Single Base ও Explosive Leg-out-এর উদাহরণ**
+
+এখানে একটি Single Base Candle রয়েছে এবং এর Range খুব বড় নয়; অর্থাৎ Narrow। Leg-out Candle একটি হলেও সেটি Explosive। সামগ্রিকভাবে Price-এর মধ্যে একটি বড় Up Move দেখা যাচ্ছে।
+
+Chart-এ এমন পরিস্থিতি পেলে Wick-to-Wick Marking বিবেচনা করা যায়। আগের Marking-এর তুলনায় Distal Line একই জায়গায় থাকবে; Proximal Line-টি Wick-এর অবস্থান অনুযায়ী নির্ধারণ করতে হবে।
+
+## পৃষ্ঠা ৭
+
+**18:00 — Wick-to-Wick Marking-এ Entry ও Stoploss**
+
+আগে Entry Proximal Line-এর সামান্য উপরে রাখা হয়েছিল। এখন Wick-to-Wick Marking-এ Proximal Line-এর অবস্থান পরিবর্তিত হলে Entry-ও সেই নতুন Proximal Line-এর সামান্য উপরে বসবে। তবে Stoploss-এর নিয়মে কোনো পরিবর্তন হবে না।
+
+**18:41 — Supply Zone-এ Wick-to-Wick Marking**
+
+এবার Supply Zone-এর একটি উদাহরণ দেখা হচ্ছে। এটি RBD—Rally, Base, Drop Pattern। Normal Marking-এ Supply Zone-এর Proximal Line হবে Lowest Body-তে এবং Distal Line হবে Highest Wick-এ।
+
+এখানে যদি Wick-এর অবস্থান সামান্য আলাদা হয়, তবুও Single Base Candle এবং শক্তিশালী Drop থাকায় Wick-to-Wick Marking বিবেচনা করা যেতে পারে। Demand বা Supply—যে Zone-ই হোক, স্পষ্ট Imbalance ও শক্তিশালী Price Movement থাকা গুরুত্বপূর্ণ।
+
+**19:23 — Wick-to-Wick Zone একবার কাজ করলে পুনরায় Entry?**
+
+একটি প্রশ্ন হতে পারে—Wick-to-Wick Marking অনুযায়ী Entry পাওয়া গেল এবং Price সেখান থেকে চলে গেল। পরবর্তী সময়ে Price আবার Body-to-Wick Level-এ এলে কি দ্বিতীয়বার Entry নেওয়া যাবে?
+
+বক্তা বলেন, যে Zone-কে Wick-to-Wick হিসেবে বিবেচনা করে Entry নেওয়া হয়েছে এবং সেটি কাজ করেছে, সেটিকে Tested হিসেবে ধরতে হবে। এরপর একই Zone-এ আবার Body-to-Wick Entry নেওয়া উচিত নয়।
+
+যদিও কিছু ক্ষেত্রে Zone আবার কাজ করার সম্ভাবনা থাকতে পারে, সেই সম্ভাবনার ওপর নির্ভর করে বারবার Trade নেওয়া ঠিক নয়। Wick-to-Wick হিসেবে Zone Tested হয়ে গেলে সেটি ছেড়ে দিতে হবে।
+
+**20:05 — Body-to-Wick নাকি Wick-to-Wick: Chart অনুযায়ী সিদ্ধান্ত**
+
+যদি কোনো Zone Wick-to-Wick Entry নেওয়ার উপযুক্ত ছিল, কিন্তু Entry নেওয়া হয়নি, তাহলে পরবর্তী সময়ে Body-to-Wick Level-এর জন্য অপেক্ষা করা যায় কি না—তা Chart-এর পরিস্থিতির ওপর নির্ভর করবে।
+
+প্রতিটি Zone-এর জন্য একই নিয়ম জোর করে প্রয়োগ করা যাবে না। উদাহরণ দেখে বোঝানো হবে কোন Zone Body-to-Wick এবং কোন Zone Wick-to-Wick হিসেবে Mark করা যুক্তিযুক্ত।
+
+**20:47 — Price Origin শক্তিশালী হলে Wick-to-Wick বিবেচনা**
+
+এখানে Leg-out একটি এবং খুব বেশি Explosive নয়; তবুও Price-এর Origin থেকে একটি শক্তিশালী Up Move এসেছে। এই ধরনের পরিস্থিতিতে Wick-to-Wick Marking বিবেচনা করা যায়।
+
+ভবিষ্যতে Price আবার এসে Wick-to-Wick Proximal Level Touch করে উপরে চলে গেলে, পরেরবার একই Zone-এ Body-to-Wick Entry নেওয়ার জন্য অকারণে অপেক্ষা করা উচিত নয়।
+
+## পৃষ্ঠা ৮
+
+**21:30 — একাধিক Leg-out-সহ Supply Zone**
+
+এবার আরেকটি ছবি দেখানো হচ্ছে। এখানে কয়েকটি Candle-কে Base হিসেবে বিবেচনা করা হচ্ছে। যদি আগের Candle-টিকে Leg-in ধরা হয়, তাহলে শক্তিশালী Up Move এবং একাধিক Leg-out-এর কারণে Wick-to-Wick Marking বিবেচনা করা যেতে পারে।
+
+এটি Supply Zone-এর উদাহরণ। এখানে Single Base Candle এবং দুটি Leg-out Candle রয়েছে। Price-এর মধ্যে ভালো Down Move দেখা যাচ্ছে। এমন Level-এ Wick-to-Wick Marking করা যেতে পারে।
+
+**22:10 — Body-to-Wick ও Wick-to-Wick—দুটিই গ্রহণযোগ্য হতে পারে**
+
+এখানে Body-to-Wick এবং Wick-to-Wick—দুই ধরনের Marking-ই গ্রহণযোগ্য হতে পারে। এটি কোনটি বেশি নিরাপদ—এমন তুলনা নয়। পরিস্থিতি অনুযায়ী নিজের সিদ্ধান্ত নিতে হবে।
+
+কেউ চাইলে সবসময় Body-to-Wick Marking ব্যবহার করতে পারেন; কিন্তু শুধু সেটিই ব্যবহার করতে হবে, এমন বাধ্যবাধকতা নেই। Wick-to-Wick ব্যবহার করলেও সেটি নিয়মমাফিক ও নিরাপদ হতে পারে—যদি Chart-এ শক্তিশালী Move, Single/Narrow Base এবং উপযুক্ত Structure স্পষ্ট থাকে।
+
+**22:51 — Pending Order-এর Range ও Entry Miss হওয়ার সম্ভাবনা**
+
+Pending Order শুধু Base Candle-এর Body-তে নয়; Base Candle-এর সম্পূর্ণ Range-এর মধ্যে থাকতে পারে। তাই কিছু ক্ষেত্রে Wick-to-Wick Level-এ Entry পাওয়া সম্ভব হলেও Body-to-Wick Level পর্যন্ত অপেক্ষা করলে Entry Miss হতে পারে।
+
+Stoploss-এর নিয়মে কোনো পরিবর্তন নেই। Supply Zone হলে Stoploss Distal Line-এর উপরে এবং Demand Zone হলে Distal Line-এর নিচে থাকবে। Body-to-Wick বা Wick-to-Wick—যে Marking-ই করা হোক, এই উদাহরণে Distal Line একই থাকে। তাই Stoploss-ও একই থাকবে।
+
+**23:31 — কোন Zone-এ Wick-to-Wick Marking উপযুক্ত**
+
+যে Zone-এ:
+- Base Candle-এর সংখ্যা কম,
+- Base Candle-এর Range Narrow,
+- Leg-out Candle-এর সংখ্যা বেশি,
+- Leg-out শক্তিশালী ও Explosive,
+
+সেখানে Wick-to-Wick Marking বিবেচনা করা যায়।
+
+বিষয়টি আরও গভীরভাবে শেখানোর জন্য পরবর্তী Chart-গুলোতে অনেক উদাহরণ দেখানো হবে। প্রায় ৫০–৬০টি উদাহরণ আলোচনা হলে বিভিন্ন পরিস্থিতি পরিষ্কার হয়ে যাবে। কোন Zone Body-to-Wick এবং কোনটি Wick-to-Wick হবে, তা Mentor-কে Chart পাঠিয়েও জেনে নেওয়া যাবে।
+
+**24:12 — Exceptional Marking ও Wick-to-Wick**
+
+Wick-to-Wick Marking-এ Distal Line-এর অবস্থান পরিবর্তন করা হচ্ছে না; তাই Exceptional Marking-এর Distal Line-সংক্রান্ত নিয়মও একই থাকবে। দীর্ঘ Wick থাকলে Wick-to-Wick না করে Body-to-Wick Marking নেওয়া যেতে পারে।
+
+Demand Zone নাকি Supply Zone—কোন দিকে Trade নেওয়া উচিত, সেটি শুধু এই Marking দিয়ে নির্ধারিত হবে না। Multi-Timeframe Analysis-এর মাধ্যমে সামগ্রিক পরিস্থিতি দেখে Buyer বা Seller হওয়ার সিদ্ধান্ত নিতে হবে।
+
+## পৃষ্ঠা ৯
+
+**24:54 — Buyer নাকি Seller: সামগ্রিক Market Picture প্রয়োজন**
+
+কোন পক্ষের জেতার সম্ভাবনা বেশি—Buyer নাকি Seller—তা বুঝতে সামগ্রিক Market Picture জানতে হবে। এ জন্য আরও কিছু বিষয় শেখানো হবে।
+
+**25:12 — Without Base Candle Marking**
+
+এখন পর্যন্ত Zone সম্পূর্ণ করতে তিনটি Element প্রয়োজন বলে শেখানো হয়েছে:
+1. Leg-in
+2. Base
+3. Leg-out
+
+কিন্তু কখনো Chart-এ Leg-in-এর পর সরাসরি Leg-out থাকতে পারে; মাঝখানে আলাদা Base Candle নাও থাকতে পারে। এমন পরিস্থিতিতেও কি Zone বিবেচনা করা যায়?
+
+বক্তা বলেন, হ্যাঁ, এমন Zone-ও বিবেচনা করা সম্ভব। এবার কীভাবে Marking করতে হবে, তা ব্যাখ্যা করা হবে।
+
+**25:53 — Base Candle না থাকলেও Imbalance থেকে Zone তৈরি হতে পারে**
+
+শুরু থেকে শেখানো হয়েছে, Buyer ও Seller-এর Fight-এর পর যখন কোনো একটি পক্ষ জেতে, তখন Price-এ Imbalance তৈরি হয়। Green Candle তৈরি হয় যখন Buyer সুবিধাজনক অবস্থানে থাকে এবং Demand Supply-এর তুলনায় বেশি হয়।
+
+**26:35 — Pending Order থাকলে Price Movement হতে পারে**
+
+Price উপরে বা নিচে যাওয়ার পেছনে Imbalance এবং Pending Order-এর ভূমিকা রয়েছে। কোনো জায়গায় Order সম্পূর্ণ Execute না হলে Pending Order থেকে যেতে পারে। Price উপরে উঠেছে মানে সেখানে কোনো না কোনো Pending Order অবশিষ্ট থাকার সম্ভাবনা রয়েছে।
+
+এখানে আলাদা Base Candle নেই; তাহলে Zone Mark করা হবে কীভাবে?
+
+**27:17 — Smaller Timeframe-এ গিয়ে Zone শনাক্ত করা**
+
+এ ধরনের পরিস্থিতিতে Smaller Timeframe-এ যেতে হবে:
+- Monthly Chart হলে Weekly বা Daily Chart দেখা যেতে পারে।
+- Weekly Chart হলে Daily Chart দেখা যেতে পারে।
+- Daily Chart হলে আরও ছোট Timeframe—যেমন 125, 75, 240 বা 120 মিনিটের Chart—পরীক্ষা করা যেতে পারে।
+
+একই Timeframe-এ Marking করতে চাইলে দুই Candle-এর মাঝখানের ফাঁকা জায়গা এবং সংশ্লিষ্ট দুই Candle-এর নিচের অংশ বিবেচনা করতে হবে। অর্থাৎ Red ও Green Candle-এর Bottom অংশের মধ্যবর্তী Empty Space-টি Capture করতে হবে।
+
+## পৃষ্ঠা ১০
+
+**27:59 — Base Candle ছাড়া Zone-এর সম্ভাব্য পরিস্থিতি**
+
+বক্তা কয়েকটি আলাদা ছবি তৈরি করছেন, যাতে বিভিন্ন পরিস্থিতি একে একে আলোচনা করা যায়। Demand Zone-এর উদাহরণে Green Candle-টিকে কখনো একটু উপরে, কখনো নিচে সরিয়ে দেখানো হচ্ছে। Chart-এ এ ধরনের বিভিন্ন Formation পাওয়া যেতে পারে।
+
+**28:42 — Empty Space ও Lowest Wick ধরে Marking**
+
+এখন Marking দেখানো হচ্ছে। দুই Candle-এর মাঝখানে যে Empty Space রয়েছে, সেটি সম্পূর্ণ বিবেচনা করতে হবে। অন্য উদাহরণেও একইভাবে Empty Space-টি ধরা হচ্ছে।
+
+Wick-এর ক্ষেত্রে সবচেয়ে নিচের Wick-টি নিতে হবে। যে Wick সবচেয়ে নিচে রয়েছে, সেটিই Distal Line-এর অবস্থান নির্ধারণ করবে।
+
+Proximal Line কোথায় বসবে, তা বোঝাতে বক্তা এই দুই Candle-এর মধ্যে যার Body উপরে রয়েছে—সেই অবস্থান নিয়ে ব্যাখ্যা শুরু করছেন। আলোচনা পরের পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 5 — Trading Psychology: Your Mind vs News
 - Raw Transcript: 51 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৫ / ৫১
-- এই Checkpoint: পৃষ্ঠা ১–৫
-- Translation commit: `2e9e92a239abc5178420d3897b1afbabcde4161c` — commit ও read-back verified
+- অনূদিত পৃষ্ঠা: ১–১০ / ৫১
+- এই Checkpoint: পৃষ্ঠা ৬–১০
+- আগের পৃষ্ঠা ১–৫: পূর্ববর্তী Commit থেকে সংরক্ষিত; পুনরায় অনুবাদ করা হয়নি
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৬–১০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
