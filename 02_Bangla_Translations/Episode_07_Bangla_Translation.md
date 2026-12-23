@@ -1672,3 +1672,57 @@ Half-yearly Income Trade বা Yearly Income Trade—সব ক্ষেত্�
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী অনুবাদ: পৃষ্ঠা ৫১–৫২
+
+
+
+## পৃষ্ঠা ৫১
+
+**2:34:17 — Notes তৈরি ও All-Time High Stock-এ Short Trade-এর ঝুঁকি**
+
+বক্তা জানান, বর্তমানে নিজের Trading-এর ওপর বেশি সময় দেওয়ার কারণে Class নেওয়া কমিয়ে দিয়েছেন। তিনি Word File খুলেছেন; Recording দেখার সময় সেখান থেকে Screenshot নেওয়া যায়। তবে তাঁর মতে, শুধু Screenshot নেওয়ার চেয়ে নিজে Notes তৈরি করা বেশি ভালো।
+
+একজন প্রশ্ন করেন, All-Time High Stock-এ কি Sell Trade নেওয়া হবে? বক্তার উত্তর—না, যদি কোনো Supply Zone-ই না থাকে, তাহলে অকারণে Sell Trade নেওয়া যাবে না। কারণ Price কতদূর বাড়তে পারে, সে বিষয়ে তখন কোনো নির্ভরযোগ্য Supply Reference নেই। Price আরও High-এ থাকতে পারে।
+
+উদাহরণ হিসেবে Adani Enterprises-এর Share Price আগে ২০০–২৫০-এর আশপাশে ছিল, পরে ৪০০-তে পৌঁছালে কেউ সেটিকে অনেক বেশি ভেবে Sell করলে সে Trade-এ আটকে থাকতে পারে। বক্তার বক্তব্য, এমন ভুল করা যাবে না। Supply Zone ছাড়া শুধু Price অনেক বেড়েছে মনে করে Short নেওয়া সম্পূর্ণ Risky।
+
+**2:34:57 — 125 Minutes Timeframe এবং Intraday Target**
+
+প্রশ্ন করা হয়, 125 Minutes-এর পরিবর্তে 60 Minutes Timeframe কেন ব্যবহার করা হচ্ছে না। বক্তা বলেন, 125 Minutes সবচেয়ে ভালো Timeframe—কেন, তা পরে ব্যাখ্যা করবেন।
+
+আরেকটি প্রশ্নের উত্তরে বলা হয়, Short Trade-এর ক্ষেত্রে Intraday Trade হতে পারে। তবে MIT Trade-ও সম্ভব; MIT Trade কখনো এক দিনের মধ্যেই Target দিতে পারে। একইভাবে WIT Trade-ও এক দিনের মধ্যে Target দিতে পারে। অর্থাৎ Trading Purpose-এর নাম থেকেই Target পেতে কতদিন লাগবে, তা নিশ্চিতভাবে নির্ধারিত হয় না।
+
+**2:35:38 — Short Trade-এর Trend ও Stock List সীমিত রাখা**
+
+Short Trade-এর ক্ষেত্রে Downtrend-ই Prefer করা হয়।
+
+বক্তা আবার পরামর্শ দেন, সীমিত সংখ্যক Stock বেছে নিতে। নিজের পছন্দমতো ১০টি Stock নিয়ে শুরু করা যায়। ওই ১০টির মধ্যে Setup না পেলে আরও ২–৪টি Stock যোগ করা যেতে পারে। সেখানেও না পেলে ধীরে ধীরে আরও Stock যুক্ত করা যাবে। কিন্তু অযথা অনেক Company একসঙ্গে পর্যবেক্ষণ করার প্রয়োজন নেই।
+
+বাজারে প্রতিদিন নতুন নতুন Stock List বা সুযোগ তৈরি হয়; সব Company প্রতিদিন দেখা বাস্তবসম্মত নয়। তাই সীমিত Stock নিয়ে ধারাবাহিকভাবে কাজ করাই ভালো।
+
+**2:36:19 — Multiple Time Frame Analysis-এর মূল শিক্ষা ও Homework**
+
+বক্তা আবার বলেন, আজকের আলোচনার বিষয় ছিল Multiple Time Frame Analysis কী এবং এর গুরুত্ব কী। শিক্ষার্থীদের একটি Proper Trade Setup খুঁজে তার Identification Comment Box-এ শেয়ার করতে বলা হচ্ছে, যাতে সেটি সঠিক কি না, ভুল আছে কি না, কিংবা আরও Improvement দরকার কি না—তা যাচাই করা যায়।
+
+আজকের Episode নিয়ে কয়েকটি গুরুত্বপূর্ণ প্রশ্ন পরের Episode-এ আলোচনা করা হবে:
+- Location পাওয়া গেলে কি Execution নিশ্চিতভাবেই পাওয়া যাবে?
+- Higher Timeframe শক্তিশালী হওয়া সত্ত্বেও Location-এ সরাসরি Trade নেওয়া যাবে না কেন?
+
+## পৃষ্ঠা ৫২
+
+**2:37:00 — Episode সমাপ্তি**
+
+বক্তা জানান, আগের আলোচনার এসব প্রশ্নের উত্তর পরের Episode-এ পাওয়া যাবে। তবে এ পর্যন্ত শেখানো বিষয়গুলো নিয়ে কারও কোনো Doubt থাকলে Comment Section-এ প্রশ্ন করতে পারেন।
+
+এই Episode-এ আপাতত এতটুকুই। এরপর বক্তা Episode শেষ করেন।
+
+---
+
+## Checkpoint Status
+
+- Episode: 7 — Multiple Time Frame Analysis
+- Raw Transcript: 52 পৃষ্ঠা
+- Bangla Translation: 52/52 পৃষ্ঠা সম্পূর্ণ
+- Technical Points Research: Pending
+- Trading Strategy Research: Pending
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী কাজ: Technical Points Research এবং Trading Strategy Research তৈরি ও যাচাই
