@@ -1354,8 +1354,11 @@ Demand Zone-এর ক্ষেত্রে সংশ্লিষ্ট Base Can
 
 - Episode: 4 — Best Way to Mark Entry, Stoploss and Target
 - অনূদিত পৃষ্ঠা: ১–৪৭ / ৪৭ — সম্পূর্ণ
-- শেষ Checkpoint: পৃষ্ঠা ৪৬–৪৭
-- Technical Points Research: এখন তৈরি করা হবে
-- Trading Strategy Research: এখন তৈরি করা হবে
+- পৃষ্ঠা ৬–২০: মূল DOCX থেকে অনুপস্থিত অংশ উদ্ধার করে Backfill করা হয়েছে
+- পৃষ্ঠা ৩৬–৪০: মূল DOCX অনুযায়ী Page Boundary পুনর্বিন্যাস করা হয়েছে
+- শেষ মূল অনুবাদ Checkpoint: পৃষ্ঠা ৪৬–৪৭ — Commit `96d53369a61b6f27a5dd48123b2d22112cc55cec`
+- পরবর্তী সংশোধন Commit: পৃষ্ঠা ৬–২০ Backfill `25d0dc88931814dc3b1fa280de184e3ca4dd302f`; পৃষ্ঠা ২০ Boundary `a8c3311fd272deb59c8dab708c7408a8302403e9`; পৃষ্ঠা ৩৬–৪০ Boundary `44c184f7bf8121daff6bce1837294d6bad0f03de`
+- Technical Points Research: তৈরি করা হবে
+- Trading Strategy Research: তৈরি করা হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী ধাপ: দুটি পৃথক Research Document তৈরি ও Commit; তারপর Episode 5।
