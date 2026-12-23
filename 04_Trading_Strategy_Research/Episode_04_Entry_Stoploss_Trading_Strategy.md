@@ -1,0 +1,79 @@
+# Episode 4 — Entry, Stoploss & Trading Strategy Research
+
+**Source:** Episode 4 — *Best Way to Mark Entry, Stoploss and Target* (47-page Hindi transcript)  
+**Source translation:** `02_Bangla_Translations/Episode_04_Bangla_Translation.md`  
+**Status:** Curated strategy research. This is an extraction of what the instructor discussed, not a recommendation to trade.
+
+## 1. Zone-based Trade Direction
+
+- Demand Zone-এ সম্ভাব্য Action: **Buy / Long**।
+- Supply Zone-এ সম্ভাব্য Action: **Sell / Short**, তবে বাস্তব Market/Exchange-এ Short Selling অনুমোদিত কি না তা আগে যাচাই করতে হবে।
+- বক্তার বক্তব্য অনুযায়ী, যেখানে হাতে Share নেই সেখানে Supply Zone থেকে Sell করার প্রসঙ্গ Intraday-তে কেবল Exchange অনুমোদিত Stock-এ প্রযোজ্য; অন্যথায় Futures-এর প্রসঙ্গ এসেছে।
+- Chart-এ Demand ও Supply Zone দুটো থাকলেই একটিকে অপরটির স্বয়ংক্রিয় Target ধরে নেওয়া যাবে না।
+- কোন Timeframe Support করছে এবং Trend কী—এসব বিবেচনা করে Long/Short সিদ্ধান্ত নিতে হবে। Episode-এ এই পূর্ণ Confirmation Framework পরবর্তী ক্লাসের বিষয় হিসেবে উল্লেখ করা হয়েছে।
+
+## 2. Entry Placement
+
+- Zone-এর **Proximal Line-এর সামান্য বাইরে/উপরে** Entry রাখার কথা বলা হয়েছে।
+- উদ্দেশ্য: Proximal Line-এ দ্রুত Price Movement হলে Order আংশিক Execute হয়ে বাকি অংশ Pending থাকা বা Entry Miss হওয়ার সম্ভাবনা কমানো।
+- Demand Zone-এ Entry নেওয়ার আগে Price Zone-এ আসা প্রয়োজন; শুধু Entry-এর জন্য Price Zone-এ আসাকে Zone Tested হওয়ার প্রমাণ বলা যাবে না।
+- Entry-এর জন্য অপেক্ষার সময় Proximal Line Touch না হলে Zone Fresh থাকতে পারে।
+
+## 3. Stoploss Placement
+
+- Demand Zone-এর ক্ষেত্রে Stoploss **Distal Line-এর নিচে** রাখতে হবে।
+- Supply Zone-এর ক্ষেত্রে Stoploss **Distal Line-এর ওপরে** রাখতে হবে।
+- Distal Line থেকে কিছুটা অতিরিক্ত Room রাখার কথা বলা হয়েছে, যাতে স্বাভাবিক/দ্রুত Price fluctuation-এ অযথা Stoploss Hit না হয়।
+- অতিরিক্ত Room-এর পরিমাণ Episode-এ কোনো নির্দিষ্ট Percentage, Tick বা ATR Formula দিয়ে নির্ধারণ করা হয়নি।
+- Stoploss বড় হলে Position/Risk Management দিয়ে ঝুঁকি নিয়ন্ত্রণ করতে হবে। বড় Stoploss মানেই Trade বাতিল—এমন কথা বলা হয়নি; তবে Risk কীভাবে সামলানো হচ্ছে সেটিই গুরুত্বপূর্ণ।
+- শক্তিশালী Selling Pressure থাকলে Stoploss দূরে রাখলেও Price সেখানে পৌঁছাতে পারে। অতএব অতিরিক্ত Room Stoploss-কে নিশ্চয়তাপূর্ণ করে না।
+
+## 4. Fresh Zone থেকে Entry হওয়ার পর
+
+- Price Proximal Line Touch না করা পর্যন্ত Zone Fresh থাকতে পারে।
+- Entry trigger হওয়ার জন্য Price Zone-এ প্রবেশ করা স্বাভাবিক; শুধু এ কারণে Zone-কে Tested বলা যাবে না।
+- Entry হওয়ার পর Price Zone থেকে প্রতিক্রিয়া দেখিয়ে Target-এর দিকে এগোলে Zone-এর Pending Orders কার্যকর হয়েছে বলে বিবেচনা করা হয়; তখন Zone আর আগের Fresh অবস্থায় থাকে না।
+- Zone একবার কাজ করার পর সেটিকে একই Fresh Zone হিসেবে পুনরায় ব্যবহার করা উচিত নয়।
+- Stoploss Hit হলে Zone Invalid।
+- Entry Miss হলে—যেমন Price Proximal Line-এর কাছাকাছি এসে ফিরে যায়—সেটি কীভাবে বিবেচনা করতে হবে, বক্তা পরবর্তী উদাহরণ/ক্লাসে পরিষ্কার করার কথা বলেছেন; এখানে কোনো অনুমানভিত্তিক নিয়ম যোগ করা হয়নি।
+
+## 5. Exceptional Marking-এর Trading Implication
+
+- Exceptional Marking Normal Marking-এ বাদ পড়া গুরুত্বপূর্ণ Price Range অন্তর্ভুক্ত করতে পারে।
+- Exceptional Marking-এর ফলে Distal Line সরে গেলে Stoploss Distance বড় হতে পারে।
+- এই বড় Stoploss-কে Position sizing ও Risk Management দিয়ে সামলাতে হবে।
+- Exceptional Zone সবসময় Normal Zone-এর চেয়ে বেশি Powerful নয়; দুই ধরনের Zone-ই সমান Powerful হতে পারে।
+- Exceptional Marking-এর উদ্দেশ্য Zone-এর Range সম্পূর্ণভাবে বিবেচনা করা, নিশ্চিতভাবে Stoploss এড়ানো নয়।
+
+## 6. Target বিষয়ে Episode-এর সীমা
+
+Episode-এর শিরোনামে Target থাকলেও আলোচ্য অনুবাদে Target নির্ধারণের একটি সম্পূর্ণ, পুনরাবৃত্তিযোগ্য Formula—যেমন Fixed R:R, নির্দিষ্ট Multiple, পরবর্তী Opposite Zone বা নির্দিষ্ট Price Projection—স্পষ্টভাবে প্রতিষ্ঠিত হয়নি। তাই এই Research Document-এ কোনো Target Rule উদ্ভাবন করা হয়নি।
+
+এই Episode থেকে নিশ্চিতভাবে বলা যায়:
+- Demand ও Supply Zone একে অপরের স্বয়ংক্রিয় Target নয়।
+- Trend ও Multi-Timeframe Support বিবেচনা করতে হবে; বিস্তারিত পরবর্তী ক্লাসে।
+- Target selection-এর নির্দিষ্ট নিয়ম পরবর্তী Transcript-এ শেখানো হলে সেটি আলাদা করে Research-এ যুক্ত করতে হবে।
+
+## 7. Pre-trade Checklist (Episode 4-derived)
+
+- [ ] Zone-এর Pattern (DBR/RBR/RBD/DBD) সঠিকভাবে চিহ্নিত।
+- [ ] Normal/Exceptional Marking যাচাই করা হয়েছে।
+- [ ] Zone Fresh; আগে কাজ করা বা Invalid নয়।
+- [ ] Demand হলে Buy/Long এবং Supply হলে Sell/Short-এর বাস্তব অনুমোদন যাচাই।
+- [ ] Entry Proximal Line-এর সামান্য বাইরে/উপরে নির্ধারিত।
+- [ ] Stoploss Demand-এ Distal-এর নিচে / Supply-এ Distal-এর ওপরে।
+- [ ] Stoploss-এর অতিরিক্ত Room যুক্তিসংগত; Position/Risk Management বিবেচিত।
+- [ ] Trend ও Multi-Timeframe Support পরীক্ষা করা হয়েছে (এই Episode-এ সম্পূর্ণ নিয়ম নেই)।
+- [ ] Target আলাদা, যাচাইযোগ্য পদ্ধতিতে নির্ধারিত; শুধু বিপরীত Zone-কে স্বয়ংক্রিয় Target ধরা হয়নি।
+
+## 8. Engine/Automation-এর জন্য সতর্কতা
+
+এই Episode একা দিয়ে পূর্ণ Auto-entry/Auto-exit Rule তৈরি করা উচিত নয়। বিশেষ করে:
+- ৫০% Body Rule-কে একমাত্র mechanical classifier করা যাবে না; Origin/Context বিচার প্রয়োজন।
+- Exceptional Distal Adjustment-এর সম্পূর্ণ automation-এর আগে পরবর্তী Episodes-এর নিয়ম যাচাই করতে হবে।
+- Stoploss buffer-এর নির্দিষ্ট পরিমাণ এই Episode-এ নির্ধারিত নয়।
+- Target formula ও Multi-Timeframe confirmation অসম্পূর্ণ; অন্য Episode থেকে যাচাই ছাড়া code করা যাবে না।
+- Exchange-specific short-selling eligibility যাচাই ছাড়া Supply Zone signal-কে executable Sell instruction বানানো যাবে না।
+
+---
+**Research principle:** কেবল Episode 4-এ স্পষ্টভাবে শেখানো বিষয় অন্তর্ভুক্ত। অনুপস্থিত নিয়মকে “Pending research” হিসেবে রাখা হয়েছে, অনুমান করে পূরণ করা হয়নি।
