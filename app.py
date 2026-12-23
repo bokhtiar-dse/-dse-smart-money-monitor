@@ -5772,6 +5772,105 @@ if _db_ready:
         )
         # Keep the detailed trade dataset available internally; do not render it here.
 
+
+    st.subheader("📊 Daily vs Weekly vs Monthly SMC Performance")
+    st.caption(
+        "একই ১৬টি শেয়ার ও একই Baseline SMC rules দিয়ে Daily, completed Weekly এবং completed Monthly candle পরীক্ষা করবে। "
+        "Weekly candle বৃহস্পতিবার-শেষ এবং Monthly candle মাসশেষে সম্পূর্ণ না হলে বাদ যাবে।"
+    )
+    _tf_run = st.button(
+        "🧭 Run Daily / Weekly / Monthly Comparison",
+        disabled=not (_storage.get("supabase", False) or _storage.get("r2", False))
+    )
+    if _tf_run:
+        from smc_backtest import resample_smc_timeframe
+        _tf_rows = []
+        _tf_progress = st.progress(0)
+        _tf_status = st.empty()
+        _tf_total = len(_smc_symbols) * 3
+        _tf_done = 0
+        for _tf_symbol in _smc_symbols:
+            _tf_frames = []
+            if _storage.get("supabase", False):
+                try:
+                    _tmp = load_supabase_history(_tf_symbol)
+                    if not _tmp.empty:
+                        _tf_frames.append(_tmp)
+                except Exception:
+                    pass
+            if _storage.get("r2", False):
+                try:
+                    _tmp = load_r2_history(_tf_symbol)
+                    if not _tmp.empty:
+                        _tf_frames.append(_tmp)
+                except Exception:
+                    pass
+            if _tf_frames:
+                _tf_daily = pd.concat(_tf_frames, ignore_index=True)
+                _tf_daily["Date"] = pd.to_datetime(_tf_daily["Date"], errors="coerce", utc=True)
+                for _c in ["Open", "High", "Low", "Close", "Volume"]:
+                    _tf_daily[_c] = pd.to_numeric(_tf_daily[_c], errors="coerce")
+                _tf_daily = _tf_daily.dropna(subset=["Date", "Open", "High", "Low", "Close", "Volume"])
+                _tf_daily = _tf_daily.sort_values("Date").drop_duplicates("Date", keep="last")
+            else:
+                _tf_daily = pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+            for _tf_name in ["Daily", "Weekly", "Monthly"]:
+                _tf_done += 1
+                _tf_status.write(f"Testing {_tf_symbol}: {_tf_name} ({_tf_done}/{_tf_total})")
+                try:
+                    _tf_data = resample_smc_timeframe(_tf_daily, _tf_name)
+                    if len(_tf_data) < 80:
+                        _tf_rows.append({
+                            "Symbol": _tf_symbol, "Timeframe": _tf_name,
+                            "Candles": len(_tf_data), "Trades": 0,
+                            "Win Rate %": None, "Profit Factor": None,
+                            "Net Return %": None, "Max Drawdown %": None,
+                            "Average R": None, "Status": "Insufficient candles (<80)"
+                        })
+                    else:
+                        _tf_result = run_smc_backtest(_tf_data)
+                        _tf_sum = _tf_result.get("summary", {})
+                        _tf_rows.append({
+                            "Symbol": _tf_symbol, "Timeframe": _tf_name,
+                            "Candles": len(_tf_data),
+                            "Trades": _tf_sum.get("trade_count", 0),
+                            "Win Rate %": _tf_sum.get("win_rate_pct"),
+                            "Profit Factor": _tf_sum.get("profit_factor"),
+                            "Net Return %": _tf_sum.get("net_equity_return_pct"),
+                            "Max Drawdown %": _tf_sum.get("max_drawdown_pct"),
+                            "Average R": _tf_sum.get("average_r"),
+                            "Status": "Completed" if _tf_sum.get("trade_count", 0) else _tf_sum.get("warning", "No trades")
+                        })
+                except Exception as _tf_error:
+                    _tf_rows.append({
+                        "Symbol": _tf_symbol, "Timeframe": _tf_name,
+                        "Candles": 0, "Trades": 0, "Win Rate %": None,
+                        "Profit Factor": None, "Net Return %": None,
+                        "Max Drawdown %": None, "Average R": None,
+                        "Status": "Error: " + str(_tf_error)[:120]
+                    })
+                _tf_progress.progress(_tf_done / _tf_total)
+        _tf_df = pd.DataFrame(_tf_rows)
+        st.session_state["smc_timeframe_summary"] = _tf_df
+        _tf_status.success("Daily / Weekly / Monthly comparison completed.")
+        st.dataframe(_tf_df, use_container_width=True, hide_index=True)
+        _tf_tsv = _tf_df.to_csv(index=False, sep="\\t")
+        st.components.v1.html(
+            "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
+            "onclick='navigator.clipboard.writeText(" + json.dumps(_tf_tsv) + ").then(()=>this.innerText=\\"Copied!\\").catch(()=>this.innerText=\\"Copy failed\\")'>"
+            "📋 Copy timeframe analysis</button>", height=42
+        )
+    elif st.session_state.get("smc_timeframe_summary") is not None:
+        st.caption("Last completed timeframe comparison")
+        _tf_saved = st.session_state["smc_timeframe_summary"]
+        st.dataframe(_tf_saved, use_container_width=True, hide_index=True)
+        _tf_saved_tsv = _tf_saved.to_csv(index=False, sep="\\t")
+        st.components.v1.html(
+            "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
+            "onclick='navigator.clipboard.writeText(" + json.dumps(_tf_saved_tsv) + ").then(()=>this.innerText=\\"Copied!\\").catch(()=>this.innerText=\\"Copy failed\\")'>"
+            "📋 Copy timeframe analysis</button>", height=42
+        )
+
     st.subheader("SQURPHARMA — First Storage Test")
     _sq_test = st.button(
         "🧪 Test / Sync SQURPHARMA to Supabase",
