@@ -5706,20 +5706,31 @@ if _db_ready:
                     _smc_result = run_smc_backtest(_smc_data)
                     _smc_summary = _smc_result.get("summary", {})
                     _smc_trades = _smc_result.get("trades", pd.DataFrame())
+                    _smc_exp_result = run_smc_backtest(_smc_data, require_ob_retest=True)
+                    _smc_exp_summary = _smc_exp_result.get("summary", {})
+                    _smc_exp_trades = _smc_exp_result.get("trades", pd.DataFrame())
                     _smc_row.update({
-                        "Trades": int(_smc_summary.get("trade_count", len(_smc_trades))),
-                        "Win Rate %": _smc_summary.get("win_rate_pct"),
-                        "Profit Factor": _smc_summary.get("profit_factor"),
-                        "Net Return %": _smc_summary.get("net_equity_return_pct"),
-                        "Max Drawdown %": _smc_summary.get("max_drawdown_pct"),
-                        "Average R": _smc_summary.get("average_r"),
-                        "Status": "Completed" if not _smc_trades.empty else "No qualifying setup"
+                        "Baseline Trades": int(_smc_summary.get("trade_count", len(_smc_trades))),
+                        "Baseline Win Rate %": _smc_summary.get("win_rate_pct"),
+                        "Baseline PF": _smc_summary.get("profit_factor"),
+                        "Baseline Net Return %": _smc_summary.get("net_equity_return_pct"),
+                        "Baseline Max DD %": _smc_summary.get("max_drawdown_pct"),
+                        "Baseline Avg R": _smc_summary.get("average_r"),
+                        "Experimental Trades": int(_smc_exp_summary.get("trade_count", len(_smc_exp_trades))),
+                        "Experimental Win Rate %": _smc_exp_summary.get("win_rate_pct"),
+                        "Experimental PF": _smc_exp_summary.get("profit_factor"),
+                        "Experimental Net Return %": _smc_exp_summary.get("net_equity_return_pct"),
+                        "Experimental Max DD %": _smc_exp_summary.get("max_drawdown_pct"),
+                        "Experimental Avg R": _smc_exp_summary.get("average_r"),
+                        "Status": "Completed"
                     })
-                    if not _smc_trades.empty:
-                        _smc_trades = _smc_trades.copy()
-                        _smc_trades.insert(0, "Symbol", _smc_symbol)
-                        _smc_trades.insert(1, "Group", _smc_row["Group"])
-                        _smc_trade_frames.append(_smc_trades)
+                    for _model_name, _model_trades in (("Baseline", _smc_trades), ("OB Retest Experimental", _smc_exp_trades)):
+                        if not _model_trades.empty:
+                            _model_trades = _model_trades.copy()
+                            _model_trades.insert(0, "Model", _model_name)
+                            _model_trades.insert(1, "Symbol", _smc_symbol)
+                            _model_trades.insert(2, "Group", _smc_row["Group"])
+                            _smc_trade_frames.append(_model_trades)
                 except Exception as _smc_err:
                     _smc_row.update({
                         "Trades": 0, "Win Rate %": None, "Profit Factor": None,
@@ -5736,8 +5747,12 @@ if _db_ready:
         st.session_state["smc_batch_trades"] = _smc_all_trades
         _smc_status.success("16-share SMC batch test finished.")
         st.dataframe(_smc_summary_df, use_container_width=True, hide_index=True)
-        st.caption("Copy summary: নিচের TSV text-এর copy icon চাপলে পুরো টেবিল কপি হবে; Google Sheets-এ paste করতে পারবে।")
-        st.code(_smc_summary_df.to_csv(index=False, sep="\t"), language="text")
+        _summary_tsv = _smc_summary_df.to_csv(index=False, sep="\t")
+        st.components.v1.html(
+            "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
+            "onclick='navigator.clipboard.writeText(" + json.dumps(_summary_tsv) + ").then(()=>this.innerText=\"Copied!\").catch(()=>this.innerText=\"Copy failed\")'>"
+            "📋 Copy summary table</button>", height=42
+        )
         st.download_button(
             "Download 16-share SMC summary CSV",
             _smc_summary_df.to_csv(index=False).encode("utf-8"),
@@ -5747,8 +5762,12 @@ if _db_ready:
         if not _smc_all_trades.empty:
             st.subheader("All SMC trades")
             st.dataframe(_smc_all_trades, use_container_width=True, hide_index=True)
-            st.caption("Copy all trades: নিচের TSV text-এর copy icon চাপলে সব ট্রেড কপি হবে।")
-            st.code(_smc_all_trades.to_csv(index=False, sep="\t"), language="text")
+            _trades_tsv = _smc_all_trades.to_csv(index=False, sep="\t")
+            st.components.v1.html(
+                "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
+                "onclick='navigator.clipboard.writeText(" + json.dumps(_trades_tsv) + ").then(()=>this.innerText=\"Copied!\").catch(()=>this.innerText=\"Copy failed\")'>"
+                "📋 Copy all trades</button>", height=42
+            )
             st.download_button(
                 "Download all SMC trades CSV",
                 _smc_all_trades.to_csv(index=False).encode("utf-8"),
@@ -5758,12 +5777,20 @@ if _db_ready:
     elif st.session_state.get("smc_batch_summary") is not None:
         st.caption("Last completed 16-share SMC batch result")
         st.dataframe(st.session_state["smc_batch_summary"], use_container_width=True, hide_index=True)
-        st.caption("Copy summary: নিচের TSV text-এর copy icon চাপলে পুরো টেবিল কপি হবে।")
-        st.code(st.session_state["smc_batch_summary"].to_csv(index=False, sep="\t"), language="text")
+        _saved_summary_tsv = st.session_state["smc_batch_summary"].to_csv(index=False, sep="\t")
+        st.components.v1.html(
+            "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
+            "onclick='navigator.clipboard.writeText(" + json.dumps(_saved_summary_tsv) + ").then(()=>this.innerText=\"Copied!\").catch(()=>this.innerText=\"Copy failed\")'>"
+            "📋 Copy summary table</button>", height=42
+        )
         _smc_saved_trades = st.session_state.get("smc_batch_trades", pd.DataFrame())
         if _smc_saved_trades is not None and not _smc_saved_trades.empty:
-            st.caption("Copy all trades: নিচের TSV text-এর copy icon চাপলে সব ট্রেড কপি হবে।")
-            st.code(_smc_saved_trades.to_csv(index=False, sep="\t"), language="text")
+            _saved_trades_tsv = _smc_saved_trades.to_csv(index=False, sep="\t")
+            st.components.v1.html(
+                "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
+                "onclick='navigator.clipboard.writeText(" + json.dumps(_saved_trades_tsv) + ").then(()=>this.innerText=\"Copied!\").catch(()=>this.innerText=\"Copy failed\")'>"
+                "📋 Copy all trades</button>", height=42
+            )
 
     st.subheader("SQURPHARMA — First Storage Test")
     _sq_test = st.button(
