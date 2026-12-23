@@ -2332,7 +2332,7 @@ def score_zone_technical_points(df, order_blocks, mtf_results=None):
         points_rows.append({
             "Technical Points": round(total, 1),
             "Technical Max": 13,
-            "Technical Grade": "Exceptional" if total >= 10.8 else "Very Strong" if total >= 9.6 else "Strong" if total >= 8.4 else "Moderate" if total >= 7.2 else "Weak",
+            "Technical Grade": "Exceptional" if total >= 11.7 else "Very Strong" if total >= 10.4 else "Strong" if total >= 9.1 else "Moderate" if total >= 7.8 else "Weak",
             "Strength Pts": strength_pts,
             "Base Candle Pts": base_pts,
             "Freshness Pts": freshness_pts,
