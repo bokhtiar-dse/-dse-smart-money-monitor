@@ -24,7 +24,7 @@ Last verified: 2026-12-23
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
-| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 60/62 pages | Pending | Pending | Resume pages 61–62 |
+| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Pending | Pending | Create Technical Points and Trading Strategy research docs |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -364,3 +364,13 @@ Episode 6 checkpoint update:
 - Episode 9 translation progress: 60/62 pages.
 - Next translation batch: pages 61–62 (final batch).
 - Technical Points Research and Trading Strategy Research remain pending until all 62 pages are translated and checked.
+
+
+## Episode 9 final translation checkpoint — 2026-12-23
+- Original Hindi DOCX pages 61–62 read directly from the Library source; raw source remains unchanged.
+- Bangla translation pages 61–62 appended to the existing translation.
+- Translation commit: `192aeb22b5e20bb4aa01872a6350a25e72b0e91e`.
+- Translation file fetched back from GitHub; both final page sections and the source's incomplete ending were checked.
+- Episode 9 Bangla translation: 62/62 pages complete.
+- Source boundary note: the Hindi transcript ends mid-sentence on page 62; no missing continuation was invented.
+- Next work: review the complete 62-page source/translation, then create separate Technical Points Research and Trading Strategy Research documents.
