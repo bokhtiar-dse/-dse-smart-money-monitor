@@ -876,3 +876,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Exactly 10 headings were found: ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০; sequential 1–10: PASS.
 - Source timestamps for pages 6–10 checked: all 18 timestamps present.
 - Translation commit remains `4b19d7ab5c4c0c7749fc1944067bd10bc7f7200c`; fetched blob SHA `3e260f0bb0df8c9c679c1a8c1094f55922d4536f`.
+
+
+## Episode 13 translation checkpoint — pages 11–15 — 2026-12-23
+- Original Hindi DOCX pages 11–15 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 11–15 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–10 preserved.
+- Translation commit: `1f185a3c95184c8e95cd3fd615af3875f1561476`; fetched back and verified; current translation blob SHA: `bce9d4adc18f883152f13a18550af4f541944a10`.
+- Read-back audit: 15 page headings found (১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০, ১১, ১২, ১৩, ১৪, ১৫); sequential 1–15: PASS.
+- Source timestamps for pages 11–15 checked: all 19 timestamps present.
+- Topics: EMA squeeze and narrow-base breakout context; warning against premature options trades and high IV/time decay; top-down Higher Timeframe support; multi-timeframe Demand confluence and origin; EMA 20 support/resistance in trending markets; EMA alone is not an entry rule.
+- Page 15 ends during discussion of repeated EMA 20 tests; no continuation invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 15/64 pages. Next batch: pages 16–20.
