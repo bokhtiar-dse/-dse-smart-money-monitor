@@ -811,3 +811,124 @@ Price প্রথমে নিচে নেমে নতুন Supply Zone ত�
 **1:24:44 — অস্পষ্ট Structure জোর করে Demand Zone বানাবেন না**
 
 বক্তা বলেন, কোনো Chart Structure খুবই অস্পষ্ট বা দুর্বল হলে সেটিকে জোর করে Drop-Base-Rally কিংবা Demand Zone হিসেবে চিহ্নিত করার চেষ্টা করা উচিত নয়। TATA MOTORS-এ পরিষ্কার Confirmation না পেলে Stock-টিকে শুধু পর্যবেক্ষণে রাখা যায়; Entry নেওয়ার জন্য জোরাজুরি করার প্রয়োজন নেই।
+
+
+## পৃষ্ঠা ৩১
+
+**1:24:44-এর ধারাবাহিকতা — TATA MOTORS-এ জোর করে Trade নয়**
+
+বক্তা বলেন, কোনো Stock নিয়ে দীর্ঘমেয়াদি আস্থা থাকলে সেটিকে Investment Portfolio-তে রাখার সিদ্ধান্ত আলাদা হতে পারে; কিন্তু Trading-এর জন্য চার্টে Confirmation না থাকলে জোর করে Entry নেওয়া ঠিক নয়। TVS MOTOR-এর উদাহরণে তিনি নিজে যে ছোট Correction-কে বিবেচনা করেছিলেন, সেটি নতুনদের পক্ষে শনাক্ত করা কঠিন হতে পারে। তাই অন্যরা সেটি অনুসরণ করতে না পারলে Trade বাদ দেওয়াই ভালো।
+
+**1:25:26 — Weekly Trendline ও Daily Consolidation**
+
+বক্তা TATA MOTORS-এর Weekly Chart-এ একাধিক Correction Point-কে Trendline দিয়ে যুক্ত করেন। Daily Chart-এও Price-এর মধ্যে Consolidation বা Sideways Movement দেখা যাচ্ছিল। প্রথমে এই Structure থেকে স্পষ্ট Buy Initiative বোঝা যাচ্ছিল না।
+
+**1:26:07 — EMA20 ও Trendline-এর ওপর Price-এর অবস্থান**
+
+Price বারবার EMA20-এর কাছে বাধা পেয়েছিল। পরে Price EMA20-এর ওপরে ওঠে এবং Trendline-এর ওপরেও অবস্থান করতে শুরু করে। বক্তা এই Breakout-সদৃশ পরিবর্তনকে গুরুত্ব দেন।
+
+**1:26:49 — Higher Timeframe Demand Zone থেকে Reaction ও EMA20-এর ভূমিকা**
+
+বক্তা ব্যাখ্যা করেন, Quarterly বা Half-Yearly Demand Zone থেকে Price Reaction দেখানোর পর EMA20 Price-কে প্রথমে বাধা দিয়েছিল। পরে Price EMA20-এর ওপরে ওঠে। এরপর Pullback-এ EMA20 Resistance-এর বদলে Support হিসেবে কাজ করতে শুরু করে। তাঁর মতে, Trendline-এর ওপর Price-এর অবস্থান, EMA20-এর ওপর Close এবং Pullback-এ Support পাওয়া—সব মিলিয়ে Breakout-এর সম্ভাবনার ইঙ্গিত তৈরি হয়।
+
+**1:27:30 — Resistance থেকে Support-এ পরিবর্তন**
+
+বক্তা একই Price Action আবার ব্যাখ্যা করেন: প্রথমে EMA20 Price-কে উপরে যেতে বাধা দেয়; পরে Price EMA20-এর ওপরে ওঠার পর নিচে এলে EMA20-তেই Support পায়। এই পরিবর্তনকে তিনি সম্ভাব্য Trend Change/Breakout-এর Confirmation হিসেবে দেখেন।
+
+---
+
+## পৃষ্ঠা ৩২
+
+**1:27:30-এর ধারাবাহিকতা — Consolidation ও Breakout-এর প্রস্তুতি**
+
+বক্তা বলেন, Monthly EMA20-এর ওপরে ওঠার পর Price নিচে ফিরে এসে ওই EMA20-এর Support পেয়েছে। একই সময়ে কাছাকাছি Demand-সদৃশ Structure-ও দেখা যাচ্ছিল। দীর্ঘ Consolidation-এর পর Trendline-এর ওপরে Breakout আসতে পারে—এমন সম্ভাবনা তাঁর বিশ্লেষণে তৈরি হয়েছিল।
+
+**1:28:11 — TATA MOTORS-এ 196-এর কাছাকাছি Buy Idea**
+
+বক্তা বলেন, Consolidation-এর মধ্যে Base Candle তৈরি হওয়ার সময় তিনি TATA MOTORS প্রায় 196 দামে Buy করার Recommendation দিয়েছিলেন; উদ্দেশ্য ছিল Holding। তাঁর উল্লেখ করা Target ছিল দ্বিগুণ।
+
+**1:28:58 — 6 January 2021-এর Holding Recommendation**
+
+বক্তা Telegram/Message-এর একটি পুরোনো Recommendation দেখান: 6 January 2021-এ TATA MOTORS-এর CMP প্রায় 196 উল্লেখ করে Holding Purpose-এ Buy এবং Double Target-এর কথা লেখা হয়েছিল। পরপর কয়েকটি ছোট Base Candle তৈরি হওয়ায় তাঁর Breakout-এর Confidence আরও বেড়েছিল। পরে Price-এ Breakout আসে এবং তিনি বলেন, নির্ধারিত Target-ও শেষ পর্যন্ত অর্জিত হয়েছিল।
+
+**1:29:41 — Weekly Chart-এ স্পষ্ট বাধা না পাওয়া**
+
+বক্তা Weekly Chart-এ খুব পরিষ্কার Supply Zone দেখতে পাচ্ছিলেন না। তাই Monthly Chart-এ গিয়ে Price-এর Rally ও পরবর্তী বাধা বিশ্লেষণ করেন।
+
+**1:30:21 — Monthly Supply Zone শক্তিশালী Demand Zone ভেঙেছিল**
+
+বক্তা দেখান, একটি Monthly Supply Zone আগে ভালো Quality-এর Demand Zone-কে অকার্যকর করেছিল এবং Price-কে কিছু সময় আটকে রেখেছিল। এরপর তিনি দুইটি Green Candle-এর Close ও Upper Wick পর্যবেক্ষণ করে Selling Pressure শনাক্ত করার একটি ধারণা ব্যাখ্যা করতে শুরু করেন।
+
+**1:31:01 — Candle Close থেকে Selling Pressure-এর ইঙ্গিত**
+
+বক্তার ব্যাখ্যায়, Green Candle-এর High-এর কাছাকাছি Close না হয়ে যদি Upper Wick রেখে নিচে Close হয়, তাহলে Candle শেষ হওয়ার আগে Selling Pressure এসেছিল বলে ধারণা করা যায়। পরের Candle-ও Open হওয়ার পর প্রথমে কিছুটা নিচে নেমে পরে উপরে উঠলে দুই Candle-এর মধ্যে Buying ও Selling-এর লড়াইয়ের ইঙ্গিত পাওয়া যেতে পারে।
+
+---
+
+## পৃষ্ঠা ৩৩
+
+**1:31:01-এর ধারাবাহিকতা — Monthly Candle-এর ভিতরের Price Action**
+
+বক্তা বলেন, Monthly Candle-এর Close যদি High-এর কাছাকাছি না হয়ে নিচে হয়, তাহলে ছোট Timeframe-এ ওই Candle-এর ভিতরে Selling Pressure বা অন্য কোনো Structure তৈরি হয়ে থাকতে পারে। পরের Monthly Candle-ও সরাসরি উপরে না গিয়ে প্রথমে নিচে নেমে পরে উঠলে সেই দ্বন্দ্ব আরও বোঝা যেতে পারে। এটি মূল আলোচনার অতিরিক্ত একটি পর্যবেক্ষণ; একে একক Entry Rule হিসেবে নেওয়া যাবে না।
+
+**1:31:41 — Breakout-এর পর Consolidation ও Weekly Demand**
+
+বক্তা Weekly Chart-এ একটি সম্ভাব্য Demand Zone দেখান। তাঁর মতে, Breakout-এর পর যে Consolidation চলছিল, সেটি Monthly Supply Zone-এর ভেতরেই ঘটছিল। Weekly Chart-এ Zone-টি খুব পরিষ্কার না হলেও Price Action-এ Demand-এর কিছু ইঙ্গিত থাকতে পারে বলে তিনি আলোচনা করেন।
+
+**1:32:22 — Monthly Supply Zone-এর মধ্যে দীর্ঘ Consolidation**
+
+বক্তা বলেন, Price ওই Monthly Supply Zone-এ গিয়ে আটকে ছিল। তিনি 2021 সালের মে মাসের Class-এর কথা উল্লেখ করেন, যখন TATA MOTORS একই Area-তে Consolidation করছিল। তখন তিনি আরও কিছু Consolidation-এর পর Buy Call দেওয়ার সম্ভাবনার কথা বলেছিলেন।
+
+**1:33:04 — Consolidation-কে Breakout-এর প্রস্তুতি হিসেবে দেখা**
+
+বক্তা বলেন, তিনি একটি নির্দিষ্ট Candle/Price Level-এ Price ফিরে আসার অপেক্ষা করছিলেন। তাঁর অভিজ্ঞতায় দীর্ঘ Consolidation অনেক সময় বড় Breakout-এর আগে দেখা যায়। তবে এটি তাঁর পর্যবেক্ষণ; Consolidation হলেই বড় Breakout হবে—এমন নিশ্চয়তা নয়।
+
+---
+
+## পৃষ্ঠা ৩৪
+
+**1:33:46 — TATA MOTORS-এ 25 August 2021-এর Entry**
+
+বক্তা বলেন, 24 August-এর একটি Candle-এ Entry-এর সুযোগ তৈরি হয়েছিল; পরবর্তী 25 August 2021-এর Candle-এও Entry-এর কথা তিনি উল্লেখ করেন। তিনি TATA MOTORS-এর CMP প্রায় 285 এবং 300-এর Call-এর কথা বলেন; বিকল্প Strike ও Expiry-সংক্রান্ত OCR-এ কিছু অংশ অস্পষ্ট। তাই সেগুলো নিশ্চিতভাবে পুনর্গঠন করা হয়নি।
+
+**1:34:28 — Call-এর পরবর্তী আপডেট ও Price Movement**
+
+বক্তা আগের Call-এর Premium ও পরবর্তী Return-এর কিছু আপডেট দেখান। OCR-এ Strike, Premium ও Return-এর সংখ্যাগুলো অস্পষ্টভাবে মিশে গেছে; তাই নির্ভুল লাভের হিসাব হিসেবে সেগুলো লেখা হয়নি। তিনি বলেন, TATA MOTORS-এর Price বাড়ার পরও তিনি তখনই Sell করার পরিকল্পনা করেননি।
+
+**1:35:09 — 400 Target-এর পরও Holding নিয়ে বক্তার সিদ্ধান্ত**
+
+বক্তা জানান, তাঁর Target ছিল 400 এবং Target পূরণ হওয়ার পরও তিনি Sell করার পরিকল্পনা করেননি। কারণ Target-এর আগে দীর্ঘ Consolidation হয়েছিল; তাঁর ধারণা ছিল, Price আরও উপরে যাওয়ার সুযোগ থাকতে পারে। তিনি Cost Price-এ ফিরে এলেই Exit করার মানসিকতার সঙ্গে তুলনা করে বলেন, শুধু আগের ক্ষতি পুষিয়ে নেওয়ার জন্য নয়, বর্তমান Structure-ও বিবেচনা করা দরকার।
+
+**1:35:49 — Target পূরণ মানেই বাধ্যতামূলক Exit নয়**
+
+বক্তা বলেন, 400-এর Target পূরণ হলেও তিনি Holding চালিয়ে যাওয়ার সিদ্ধান্ত নিয়েছিলেন এবং পরবর্তী Price Update-এ আরও উঁচু দামের কথা উল্লেখ করেন। এটি তাঁর নিজস্ব Trade Management-এর উদাহরণ; অন্য Trader-এর জন্য একই Exit বা Holding সিদ্ধান্ত স্বয়ংক্রিয়ভাবে প্রযোজ্য নয়।
+
+**1:36:31 — Option Expiry ও অন্যের Risk Capacity বিবেচনা**
+
+বক্তা বলেন, আগের Option Call-এর Expiry শেষ হয়ে যাওয়ায় পরবর্তী সময়ে আরও দূরের Expiry-তে Call Recommendation দেওয়া ঝুঁকিপূর্ণ হতে পারত। Price সামান্য কমলেও নতুন Expiry-র Option-এ ক্ষতি হতে পারে। তাঁর পর্যবেক্ষণে, কিছু Trader প্রথম Call-এ লাভ না নিয়ে পরের Call-এ অতিরিক্ত বড় Quantity কিনে বসেন; পরে সামান্য Price Drop-এ বড় ক্ষতি দেখে Panic করেন।
+
+---
+
+## পৃষ্ঠা ৩৫
+
+**1:36:31-এর ধারাবাহিকতা — অতিরিক্ত Position Size-এর বিপদ**
+
+বক্তা বলেন, প্রথম Trade-এ লাভ না নেওয়ার পর দ্বিতীয় Trade-এ নিজের সামর্থ্যের বাইরে বড় Lot Size কেনা বিপজ্জনক। বড় Quantity থাকলে Price সামান্য কমলেও ক্ষতির অঙ্ক বড় দেখায় এবং Trader Panic করতে পারেন।
+
+**1:37:11 — ব্যক্তিভেদে Risk Management আলাদা**
+
+বক্তা বলেন, তাঁর Risk Management বা Holding Capacity অন্য কারও সঙ্গে মেলে না। প্রত্যেক ব্যক্তির আর্থিক সামর্থ্য, Risk Capacity ও Trade Management আলাদা। তাই তাঁর মতো করে TATA MOTORS-এ 400-এ Profit বুক না করাকে অন্যদের জন্য নিয়ম হিসেবে নেওয়া যাবে না।
+
+**1:37:52 — Trendline Breakout-এর সম্ভাবনা ও Monthly Supply Zone**
+
+বক্তা TATA MOTORS-এর দীর্ঘ Consolidation এবং Trendline দেখান। তাঁর ধারণা ছিল, কোনো একসময় Trendline-এর ওপরে Breakout আসতে পারে। তবে Price তখন Monthly Supply Zone-এর মধ্যে ছিল। কেউ Supply Zone থেকে Downside Reaction আশা করতে পারেন; আবার অন্য কেউ দেখতে পারেন, Supply Zone-এর কার্যকারিতা কম এবং Trendline Breakout আগেই হতে পারে। অর্থাৎ একই Chart-কে ভিন্নভাবে পড়ার সম্ভাবনা রয়েছে।
+
+**1:38:32 — Buying Pressure থাকা সত্ত্বেও Monthly Supply-এর বাধা**
+
+বক্তা বলেন, Monthly Candle-এ শক্তিশালী Buying Pressure দেখা গেলেও Monthly Supply Zone Price-কে আটকে রেখেছিল। তিনি উল্লেখ করেন, ভালো Financial Result বা ইতিবাচক News থাকা সত্ত্বেও তিনি শুধু সেগুলোর ভিত্তিতে Buy করেননি। তাঁর পদ্ধতিতে Technical Structure-ই প্রধান; Result বা News তাঁর Entry-এর প্রধান Trigger নয়।
+
+তিনি আরও বলেন, Price বাড়া বা কমার পরে বাজারে নানা কারণ ব্যাখ্যা করা হয়; কিন্তু তাঁর Trade Decision-এ আগে থেকেই নির্ধারিত Technical Setup গুরুত্বপূর্ণ।
+
+**1:39:14 — Tested Structure ও সম্ভাব্য Breakout-এর পর্যালোচনা**
+
+বক্তা বলেন, যদি Trendline থেকে প্রত্যাশিত Breakout না-ও আসে, তবু Price-এর আশপাশে একাধিক Tested Structure রয়েছে—যা তাঁর পর্যবেক্ষণে গুরুত্বপূর্ণ। পৃষ্ঠা ৩৫-এর শেষ বাক্যটি অসম্পূর্ণ; পরবর্তী পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
