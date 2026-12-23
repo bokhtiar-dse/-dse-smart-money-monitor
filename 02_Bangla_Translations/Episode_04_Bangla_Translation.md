@@ -491,7 +491,7 @@ Seller-রা যে এলাকায় এসে Buyer-দের অগ্র�
 - Episode: 4 — Best Way to Mark Entry, Stoploss and Target
 - অনূদিত পৃষ্ঠা: ১–৩০ / ৪৭
 - এই Checkpoint: পৃষ্ঠা ২৬–৩০
-- Translation commit: যাচাই অপেক্ষমাণ
+- Translation commit: `6c3497e103c39188143d3e82f62638e43bca89a3` — commit ও read-back verified
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
