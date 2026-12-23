@@ -799,6 +799,10 @@ Leg-in-এর পাশাপাশি Leg-out Candle-ও Exceptional হতে 
 
 তাঁর ব্যাখ্যায়, বড় Time Frame-এর Candle দীর্ঘ সময়ের Buyer-Seller কার্যক্রম ধারণ করে; তাই সেটি তুলনামূলক শক্তিশালী হতে পারে।
 
+**1:20:13 — Monthly Candle-এর সময়কাল ও Buying Control**
+
+বক্তা প্রায় ২০–২২ দিনের Buying-কে Monthly Candle, পাঁচ দিনের Buying-কে Weekly Candle এবং এক দিনের Buying-কে Daily Candle-এর সঙ্গে তুলনা করেন। কোনো Monthly Candle পুরো মাস Green থাকলে, তাঁর ব্যাখ্যায় অধিকাংশ সময় Buyers নিয়ন্ত্রণ ধরে রেখেছিল।
+
 ## মূল DOCX পৃষ্ঠা ৩৩
 
 **1:20:54 — Monthly Zone এবং আরও বড় Time Frame**
