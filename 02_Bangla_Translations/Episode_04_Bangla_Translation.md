@@ -645,7 +645,7 @@ Price কোনো উচ্চ স্তর তৈরি করার পর �
 - Episode: 4 — Best Way to Mark Entry, Stoploss and Target
 - অনূদিত পৃষ্ঠা: ১–৩৫ / ৪৭
 - এই Checkpoint: পৃষ্ঠা ৩১–৩৫
-- Translation commit: যাচাই অপেক্ষমাণ
+- Translation commit: `fb879ca58a8e05b122e2134297361a74299ccb51` — commit ও read-back verified
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
