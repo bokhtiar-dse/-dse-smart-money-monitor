@@ -1370,7 +1370,7 @@ Wick-to-Wick Marking করলেও Entry পাওয়া গেছে। ক�
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৪৫ / ৫১
 - এই Checkpoint: পৃষ্ঠা ৪১–৪৫
-- Translation commit: pending verification
+- Translation commit: `5b1022f8cf7b152071d41cc9b9edc478695013be` — commit ও read-back verified
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
