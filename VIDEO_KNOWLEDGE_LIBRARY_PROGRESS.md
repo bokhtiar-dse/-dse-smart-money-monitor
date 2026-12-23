@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 10/59 pages | Pending | Pending | Resume pages 11–15 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 15/59 pages | Pending | Pending | Resume pages 16–20 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -413,3 +413,15 @@ Episode 6 checkpoint update:
 - Episode 10 translation progress: 10/59 pages.
 - Next batch: pages 11–15.
 - Technical Points Research and Trading Strategy Research pending until all 59 pages are translated and checked.
+
+
+## Episode 10 checkpoint — pages 11–15 — 2026-12-23
+- Pages 11–15 translated and appended from the original Hindi DOCX.
+- Translation commit: `28a125a3d46da9c19f16b160f10bbe4f6a44e399`.
+- Translation read-back SHA: `48b3e3dfccc3affee08f56dd397d05b6afe153bf`; page headings 1–15 confirmed in order.
+- Raw Hindi source remains unchanged.
+- Key topics: missed-entry discipline; no averaging/additional quantity after entry; exit when SL hits; avoid cost-to-cost recovery expectations; small risk per trade; judge a strategy over a sufficiently large sample (speaker's 100-trade suggestion).
+- Numeric/OCR garbling in source is not silently repaired; speaker's claims and examples are attributed as such.
+- Episode 10 translation progress: 15/59 pages.
+- Next batch: pages 16–20.
+- Research documents pending until the full 59-page translation is complete.
