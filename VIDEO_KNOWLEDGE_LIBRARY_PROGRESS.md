@@ -23,7 +23,7 @@ Last verified: 2026-12-23
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
-| 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 55/58 pages | Pending | Pending | Resume pages 56–58 |
+| 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -239,3 +239,14 @@ Episode 6 checkpoint update:
 - Pages 51–55 translation commit: `47fc49adfe3f022bf301bbbb46504e9a35f96366`.
 - Translation read-back verified: all page headings 1–55 are present in order; latest translation file SHA `6a6188feb4555c7c3638da0ac2e1306f68539af1`.
 - Next translation batch: pages 56–58 (final batch).
+
+
+## Episode 8 Completion Record
+
+- Bangla translation (58/58 pages) commit: `f027cf570cc148c16340a9731e34c2e678500bb7`.
+- Translation read-back verified: page headings 1–58 sequential; file SHA `226a0adc349cef7057b59530cba80d7dc83a62a4`.
+- Technical Points Research commit: `2743ee1a9bfa427ae1705a7000ec994929b06728`.
+- Trading Strategy Research commit: `ae391206b2088eafc4b50e260a42ccb2bd4fc79e`.
+- Both research documents created from the complete Episode 8 translation and fetched for read-back verification.
+- Raw Hindi transcript remains unchanged.
+- Episode 8 status: Complete.
