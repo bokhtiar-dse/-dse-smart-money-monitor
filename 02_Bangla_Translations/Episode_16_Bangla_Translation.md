@@ -788,3 +788,130 @@ Price দীর্ঘ সময় ধরে বাড়ার পর Selling Pressur
 বক্তা বলেন, তিনি একই সঙ্গে Investment এবং Trading—দুই দৃষ্টিকোণ থেকে Chart বিশ্লেষণ করছেন। কোনো Stock দীর্ঘমেয়াদি Monthly Demand Zone-এ এলে Investment-এর সম্ভাবনা বিবেচনা করা যেতে পারে; একই Zone বা Weekly Demand Zone-এ স্বল্পমেয়াদি Trading Setup-ও তৈরি হতে পারে।
 
 তিনি বোঝান, Investment-এর জন্য কোনো Zone বিবেচনা করা হচ্ছে বলে সেখানে Trading করা যাবে না—এমন নয়। তবে দুই ধরনের সিদ্ধান্তের Time Frame, Entry, Stop Loss, Risk ও Exit Plan আলাদা করে নির্ধারণ করতে হবে। মূল DOCX পৃষ্ঠা ৩০-এর পাঠ্যাংশ এখানে “যখন Weekly Demand Zone-এ আসছে, তখন Carry Trading…” বাক্যের মাঝখানে শেষ হয়েছে; পরবর্তী আলোচনা পৃষ্ঠা ৩১-এ অব্যাহত।
+
+
+## মূল DOCX পৃষ্ঠা ৩১
+
+পৃষ্ঠা ৩০-এর Investment ও Trading-এর আলোচনা অব্যাহত।
+
+**1:23:09 — Weekly Demand Zone-এ Trading**
+
+বক্তা বলেন, Monthly Demand Zone-এর ওপরে থাকা Weekly Demand Zone-এ Trading-এর সুযোগ তৈরি হতে পারে। Price একটি Supply Zone থেকে বাধা পেয়ে নিচে নেমে আবার অবশিষ্ট Demand Area থেকে উপরে উঠতে পারে। তিনি Nifty PSU Bank এবং সংশ্লিষ্ট Stock নিয়ে তাঁর আগের বিস্তারিত Video-র কথা উল্লেখ করেন।
+
+এরপর Canara Bank-এর Quarterly Chart দেখিয়ে আগের আলোচিত Supply Zone-এর মতো একই ধরনের Zone Price-কে থামাতে পারে কি না, তা ব্যাখ্যা করেন।
+
+**1:23:49 — Canara Bank-এর Supply Zone ও MIT Trade**
+
+বক্তার পর্যবেক্ষণ অনুযায়ী, Chart-এর কয়েকটি Supply Zone ইতিমধ্যে Tested হয়েছে। এ কারণে তিনি আগের Video-তে একটি Initial Target এবং তার পরের সম্ভাব্য ঊর্ধ্বমুখী লক্ষ্য নিয়ে আলোচনা করেছিলেন। তিনি Monthly Demand Zone-গুলো থেকে Entry পাওয়া গেলে উপরের Rally-কে থামানোর মতো কতগুলো Supply Zone অবশিষ্ট আছে, তা পরীক্ষা করতে বলেন।
+
+**1:24:29 — Quarterly Zone ও Consolidation পর্যবেক্ষণ**
+
+বক্তা বলেন, Quarterly Chart-এ দেখানো Supply Area-গুলো Price-কে বাধা দেওয়ার কাজ অনেকটাই করে ফেলেছে বলে তাঁর মনে হয়েছে। এখন Consolidation-কে নিবিড়ভাবে পর্যবেক্ষণ করে Current Market Price-এ Trading Setup খুঁজতে হবে। তিনি জানান, কয়েক বছর ধরে ধারাবাহিকভাবে প্রতিটি Candle Close পর্যবেক্ষণ করে Stock-এর সম্ভাব্য পরবর্তী Movement বোঝার চেষ্টা করেছেন।
+
+তিনি আরও বলেন, সংশ্লিষ্ট Stock-এর Candle Behaviour দেখে Related Stock-এ অনুরূপ Candle তৈরি হচ্ছে কি না, সেটিও তিনি পর্যবেক্ষণ করেন। তাঁর Chart Analysis-এ Quarterly Line-কে গুরুত্বপূর্ণ Reference হিসেবে দেখানো হয়েছে।
+
+**1:25:10 — Final Supply Zone ও সম্ভাব্য বাধা**
+
+বক্তা বলেন, ওপরের সর্বশেষ Supply Zone Price-কে একবারের জন্য উল্লেখযোগ্যভাবে থামাতে পারে। উদাহরণ হিসেবে তিনি Canara Bank-এর Price ৭২৬ থেকে ৫০০-তে নেমে আসার সম্ভাবনার কথা বলেন; এটি তাঁর Chart-ভিত্তিক সম্ভাব্য Scenario, নিশ্চিত পূর্বাভাস নয়। অন্য Supply Zone-গুলো তুলনামূলক ছোট Pullback তৈরি করতে পারে বলেও তিনি ব্যাখ্যা করেন।
+
+তিনি আগের আলোচিত MIT Trade-এর Monthly Demand Zone-এ Entry পাওয়া গেলে Long Position বিবেচনার কথা বলেন। তবে “Full Confidence” মানে সব অর্থ একটি Stock-এ ঢেলে দেওয়া নয়—এ বিষয়ে সতর্ক করেন।
+
+## মূল DOCX পৃষ্ঠা ৩২
+
+**1:25:50 — Confidence থাকলেও এক Stock-এ সব অর্থ নয়**
+
+বক্তা বলেন, কোনো Trade সম্পর্কে যত বেশি Confidence-ই থাকুক, পুরো অর্থ একটি Stock-এ বিনিয়োগ করা উচিত নয়। তাঁর মতে, এটি Systematic Investment-এর পরিপন্থী। তিনি Chart-এর Supply Zone, সম্ভাব্য বাধা এবং Consolidation-এর অবস্থান দেখিয়ে বোঝান কেন তাঁর কাছে Setup-টি আকর্ষণীয় মনে হয়েছে।
+
+**1:26:30 — Daily ও Weekly Location–Execution**
+
+বক্তা আগের Consolidation-এর উদাহরণে বলেন, Daily Chart-এর পাশাপাশি Weekly Chart-এও ভালো Location ও Execution-এর সুযোগ ছিল। তিনি Weekly Demand Area-র কাছে Price-এর প্রতিক্রিয়া দেখান।
+
+এরপর কেউ কেউ Chart Pattern-টিকে Head and Shoulders হিসেবে চিহ্নিত করতে পারেন বলে উল্লেখ করেন। তাঁর বর্ণনায়, একটি Shoulder, Head, অন্য Shoulder এবং Neckline ধরে Pattern ব্যাখ্যা করা যায়।
+
+**1:27:11 — Head and Shoulders Pattern ও Demand Zone**
+
+বক্তা বলেন, Head and Shoulders Pattern-এর ক্ষেত্রে Neckline-এর নিচে Price চলে যাওয়া বা Candle Close হওয়াকে অনেকে Sell Signal হিসেবে দেখেন। কেউ Neckline ভাঙার সময় Aggressive Sell করেন, আবার কেউ Close-এর জন্য অপেক্ষা করেন। Pattern-এর Head থেকে Neckline পর্যন্ত উচ্চতার সমান সম্ভাব্য Downside Target হিসাব করার প্রচলিত পদ্ধতিও তিনি ব্যাখ্যা করেন।
+
+তবে তাঁর দেখানো উদাহরণে Daily Demand Zone থেকে Price-এর Rally পুরো Pattern-টিকে অকার্যকর করে দেয়। তাঁর মতে, Supply Zone-এর কারণে Shoulder ও Head-এর মতো গঠন তৈরি হয়েছিল; কিন্তু Demand Zone থেকে Recovery হওয়ায় Pattern-এর সম্ভাব্য Breakdown ঘটেনি।
+
+**1:27:54 — EMA-র আশপাশে Consolidation ও পুনরায় Entry**
+
+বক্তা বলেন, Daily Chart-এ আগে থেকেই Entry পাওয়ার পর Price EMA-র ওপরে উঠে Consolidation করেছিল। কিছু সময় Zone Price-কে আটকে রাখলেও পরে আবার নিচে এসেছিল। তিনি জানান, EMA-র কাছে Consolidation চলার সময়ই তিনি এ বিষয়ে একটি Video তৈরি করেছিলেন।
+
+তাঁর বক্তব্যে, তখন Group-এ অনেকে বলছিলেন যে Price-কে থামানোর মতো ভালো কোনো বাধা নেই। তিনি নিজের আগের বিশ্লেষণের সঙ্গে পরবর্তী Price Movement মিলিয়ে দেখান।
+
+## মূল DOCX পৃষ্ঠা ৩৩
+
+**1:28:35 — Quarterly Chart থেকে Stock Behaviour বোঝা**
+
+বক্তা বলেন, কোনো Stock বিশ্লেষণ শুরু করলে তিনি প্রথমে Quarterly Chart দেখেন। তাঁর পর্যবেক্ষণে, যদি অধিকাংশ Supply Zone Tested হয়ে থাকে, তাহলে Quarterly Chart থেকেই Stock-এর সামগ্রিক Behaviour সম্পর্কে একটি ধারণা পাওয়া যায়।
+
+তিনি September মাসের Candle Close এবং ওপরের Supply Zone-গুলোর প্রতিক্রিয়া উল্লেখ করেন। তাঁর মতে, Quarterly, Monthly, Weekly ও Daily—বিভিন্ন Time Frame-এর Zone-এ Price ইতিমধ্যে প্রতিক্রিয়া দেখিয়েছে।
+
+**1:29:16 — Supply Zone কমে আসা ও সম্ভাব্য Rally**
+
+বক্তা বলেন, তাঁর Chart-এ দূরের কোনো বড় Supply Zone আর স্পষ্টভাবে অবশিষ্ট নেই; তাই তাঁর বিশ্লেষণ অনুযায়ী Price-এর ৬২৫ পর্যন্ত Rally হওয়ার সম্ভাবনা ছিল। মাঝখানে Monthly Supply Zone সাময়িকভাবে Price-কে থামাতে পারে, কিন্তু সেটি দীর্ঘমেয়াদি বাধা হবে না—এমন মত দেন।
+
+তিনি জানান, Covid-এর সময় থেকে Stock-টি পর্যবেক্ষণ করেছেন। এটি তাঁর নিজস্ব Historical Chart Reading ও পূর্ববর্তী বিশ্লেষণের বিবরণ।
+
+**1:29:57 — Covid সময়ের Price Action ও EMA Confirmation**
+
+বক্তা Covid-কালীন Chart দেখিয়ে বলেন, তখন Price EMA-র ওপরে যেতে পারছিল না; পরে EMA-র ওপরে বেরিয়ে আসার পর একটি Confirmation Entry তৈরি হয়েছিল। তিনি বলেন, ঐ সময় থেকেই Stock Idea-তে Stock-টি নিয়ে আলোচনা শুরু করেছিলেন।
+
+তিনটি Base Candle-এর মতো গঠন এবং পরবর্তী Rally-র কথা উল্লেখ করে তিনি জানান, বড় Movement-গুলো এবং Price কোন Demand Zone থেকে উঠেছে বা কোথায় বাধা পেয়েছে—এসব তিনি Stock Idea-তে তুলে রেখেছিলেন।
+
+**1:30:37 — Bank of Baroda ও Sector Analysis-এর রেফারেন্স**
+
+বক্তা Bank of Baroda-র উদাহরণ টেনে বলেন, সংশ্লিষ্ট Stock-গুলোর Movement ও Demand Zone নিয়ে আগেই বিস্তারিত আলোচনা হয়েছে। আগের Class Recording এবং Sector Analysis-সংক্রান্ত Video আবার দেখার পরামর্শ দেন।
+
+## মূল DOCX পৃষ্ঠা ৩৪
+
+**1:31:23 — Quarterly Demand Zone-এ Covid Selling Pressure**
+
+বক্তা Quarterly Demand Zone-এর Proximal Line-এ Price পৌঁছানোর পর Gap Down Open হওয়ার উদাহরণ দেন। Covid-কালীন Selling Pressure-এর কারণে Price Gap Down হয়েছিল বলে তিনি ব্যাখ্যা করেন। এরপর একই দিনের Daily Candle-এ Price নিচের দিক থেকে Recovery করেছিল বলে Chart-এ দেখান।
+
+এই অংশে Transcript-এর কিছু Price Figure অস্পষ্টভাবে ধরা পড়েছে; তাই সেগুলোকে নির্ভুল অঙ্ক হিসেবে পুনর্গঠন করা হয়নি। বক্তার মূল বক্তব্য হলো, শক্তিশালী Selling Pressure-এর মধ্যেও Intraday Recovery হতে পারে, কিন্তু Buyer ও Seller-এর লড়াই চলতে থাকে এবং Price আবার নিচে আসতে পারে।
+
+**1:32:04 — Quarterly ও Monthly Demand Zone-এর ধারাবাহিক প্রতিক্রিয়া**
+
+বক্তা বলেন, Price Quarterly Demand Zone থেকে উঠলেও Quarterly Supply Zone-এ বাধা পেয়ে আবার নেমেছিল। এরপর Monthly Demand Zone-এ এসে পুনরায় উপরে উঠেছিল; ওপরের Area-তে বাধা পেয়ে আবার নেমে এসেছিল। তিনি Canara Bank-এর Chart-এর সঙ্গে এই Structure-এর তুলনা করেন।
+
+তাঁর পর্যবেক্ষণে, Chart-এ উপরের Supply Zone-গুলোও অনেকাংশে Tested ছিল। Quarterly থেকে Monthly Time Frame-এ নেমে Zone-গুলো পরীক্ষা করে দেখান যে কিছু Supply Area-তে Price আগে প্রতিক্রিয়া জানিয়েছে।
+
+**1:32:45 — Tested Supply এবং Monthly Demand-এর বারবার প্রতিক্রিয়া**
+
+বক্তা বলেন, Supply Zone-এর Distal অংশে সামান্য Untested Area থাকলে Price সাময়িকভাবে থামতে পারে। তবে তাঁর Chart-এ একাধিক Supply Zone ইতিমধ্যে Tested হয়েছে বলে মনে হয়েছে।
+
+অন্যদিকে, Price বারবার Monthly Demand Zone-এ এসে প্রতিক্রিয়া দেখাচ্ছিল। তিনি Rally–Base–Rally, Rally–Drop–Base–Rally ধরনের Price Movement-এর উদাহরণ দেন। তাঁর ব্যাখ্যায়, একই Monthly Demand Zone বারবার Price ধরে রাখলে সেটি Zone-এর Strength-এর একটি সম্ভাব্য ইঙ্গিত হতে পারে।
+
+তিনি Canara Bank ও Bank of Baroda-র বড় Rally-র সম্ভাবনা নিয়ে নিজের মতামত জানান এবং বলেন, সংশ্লিষ্ট Stock-গুলোকে একই ধরনের Chart Analysis দিয়ে পর্যবেক্ষণ করেছেন। এগুলো বক্তার ঐতিহাসিক বিশ্লেষণ ও মতামত; ভবিষ্যৎ ফল নিশ্চিত করে না।
+
+## মূল DOCX পৃষ্ঠা ৩৫
+
+পৃষ্ঠা ৩৪-এর Monthly Demand Zone ও PSU Bank Stock-এর আলোচনা অব্যাহত।
+
+**1:33:26 — PSU Bank Stock-এর Demand Zone ও News-এর প্রভাব**
+
+বক্তা বলেন, তাঁর বিশ্লেষণে Canara Bank ও Bank of Baroda-র Stock-গুলো বিভিন্ন Demand Zone-এ সুযোগ তৈরি করেছিল। তিনি একটি News-এর কথা উল্লেখ করেন, যেখানে বলা হয়েছিল PSU Bank-গুলো Adani Group-কে অনেক ঋণ দিয়েছে; ফলে PSU Bank থেকে দূরে থাকার পরামর্শ দেওয়া হয়েছিল।
+
+**1:34:10 — News, Institutional Knowledge ও নিজের Research**
+
+বক্তা বলেন, ওই News তাঁর নিজের Research-এর ওপর আস্থা নষ্ট করেনি। তাঁর যুক্তি ছিল, PSU Bank-এর ঋণ ও সংশ্লিষ্ট ঝুঁকির বিষয়টি বড় Institutional Investor-দের অজানা থাকার কথা নয়; তবুও তারা যদি Demand Zone-এ Buying করে, তাহলে তাদের সিদ্ধান্তের পেছনে আরও তথ্য বা বিশ্লেষণ থাকতে পারে।
+
+তিনি প্রশ্ন তোলেন, PSU Bank-এর ঋণ ছাড়া কতগুলো ব্যবসা পরিচালিত হতে পারে এবং বড় ব্যবসায়িক প্রতিষ্ঠানের আর্থিক সম্পর্ক সম্পর্কে Institutional Investor-দের ধারণা কতটা বিস্তৃত। এগুলো বক্তার অনুমান ও মতামত; কোনো প্রতিষ্ঠানের ঋণঝুঁকি বা Institutional Investor-এর তথ্যপ্রাপ্তি সম্পর্কে যাচাইকৃত প্রমাণ নয়।
+
+**1:34:50 — Adani-সংক্রান্ত অভিযোগ ও Market Sentiment**
+
+বক্তা Adani Group-কে ঘিরে Hindenburg-এর অভিযোগ এবং শেয়ারদরের উচ্চ মূল্যায়ন নিয়ে আলোচনা করেন। তাঁর বক্তব্য, Price অনেক বেশি বেড়ে গেলে Overvaluation নিয়ে উদ্বেগ আগে থেকেই থাকতে পারে; কিন্তু কোনো অভিযোগ প্রকাশ্যে আসার পর সাধারণ বিনিয়োগকারীদের মধ্যে Panic তৈরি হতে পারে।
+
+তিনি বলেন, News প্রকাশ, Public Panic এবং Market Participant-দের প্রতিক্রিয়া—সব মিলিয়ে Price Movement প্রভাবিত হতে পারে। এ অংশে বক্তার বক্তব্যকে তাঁর নিজস্ব ব্যাখ্যা হিসেবে বিবেচনা করতে হবে; অভিযোগ, মূল্যায়ন বা সংশ্লিষ্ট ঘটনার সত্যতা যাচাইয়ের বিকল্প হিসেবে নয়।
+
+**1:35:31 — বড় ব্যবসায়িক প্রতিষ্ঠানের সম্ভাব্য প্রস্তুতি নিয়ে বক্তার অনুমান**
+
+বক্তা বলেন, সাধারণ বিনিয়োগকারীরা কোনো বড় প্রতিষ্ঠানের অভ্যন্তরীণ পরিকল্পনা বা সম্ভাব্য Backup Plan সম্পর্কে খুব কমই জানেন। তিনি অনুমান করেন, বড় ব্যবসায়ী ও প্রতিষ্ঠানের নিজস্ব Risk Assessment, যোগাযোগ এবং প্রস্তুতি থাকতে পারে, যা সাধারণ বিনিয়োগকারীদের কাছে দৃশ্যমান নয়।
+
+**1:36:13 — সাধারণ বিনিয়োগকারীর সীমিত তথ্য**
+
+বক্তা বলেন, বড় ব্যবসায়িক প্রতিষ্ঠানের সিদ্ধান্ত ও অভ্যন্তরীণ পরিস্থিতি সম্পর্কে ছোট বিনিয়োগকারীরা কেবল অনুমান করতে পারেন। তাঁদের কাছে সব তথ্য থাকে না; তাই শুধু News বা অনুমানের ওপর নির্ভর করে সিদ্ধান্ত নেওয়া ঝুঁকিপূর্ণ।
+
+মূল DOCX পৃষ্ঠা ৩৫-এর পাঠ্যাংশ এখানে শেষ হয়েছে; পরবর্তী আলোচনা পৃষ্ঠা ৩৬-এ অব্যাহত।
