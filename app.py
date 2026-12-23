@@ -5972,7 +5972,7 @@ if _db_ready:
         _mtf_status.success("Multi-timeframe strategy tests completed.")
         if not _mtf_df.empty:
             st.dataframe(_mtf_df, use_container_width=True, hide_index=True)
-            _mtf_tsv = _mtf_df.to_csv(index=False, sep="\\t")
+            _mtf_tsv = _mtf_df.to_csv(index=False, sep="\t")
             st.components.v1.html(
                 "<button id='copy-mtf-current' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
                 "<script>const d=" + json.dumps(_mtf_tsv) + ";const b=document.getElementById('copy-mtf-current');"
@@ -5987,7 +5987,7 @@ if _db_ready:
         st.caption("Last completed multi-timeframe strategy result")
         _mtf_saved = st.session_state["smc_mtf_summary"]
         st.dataframe(_mtf_saved, use_container_width=True, hide_index=True)
-        _mtf_saved_tsv = _mtf_saved.to_csv(index=False, sep="\\t")
+        _mtf_saved_tsv = _mtf_saved.to_csv(index=False, sep="\t")
         st.components.v1.html(
             "<button id='copy-mtf-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
             "<script>const d=" + json.dumps(_mtf_saved_tsv) + ";const b=document.getElementById('copy-mtf-saved');"
