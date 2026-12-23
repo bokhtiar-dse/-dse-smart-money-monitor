@@ -23,6 +23,7 @@ Last verified: 2026-12-23
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
+| 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 5/58 pages | Pending | Pending | Resume pages 6–10 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -184,3 +185,11 @@ Episode 6 checkpoint update:
 - Translation read-back verified: all 52 page headings are present in order; SHA: `39fe9256a435227bf94d0c96bdb08b89fa485c92`.
 - Episode 7 Technical Points Research added; commit: `44f6e042a7d41479f541e703cc8c33a1995fbb50`.
 - Episode 7 Trading Strategy Research added; commit: `fd1cf785ec99b26e310ea07f0eb8213ad30805d2`.
+
+
+## Episode 8 — Trade Score: How to Find Best Trade Setup
+- Raw source: ChatGPT Library DOCX, 58 pages; raw file unchanged.
+- Translation: `02_Bangla_Translations/Episode_08_Bangla_Translation.md`
+- Pages 1–5 translated from the original Hindi DOCX and committed: `5c6b042e0eeabcb608c6376c1be43283b984d89e`.
+- Next translation batch: pages 6–10.
+- Technical Points Research and Trading Strategy Research: pending until translation is complete.
