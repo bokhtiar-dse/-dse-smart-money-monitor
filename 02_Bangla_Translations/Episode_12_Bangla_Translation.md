@@ -361,3 +361,102 @@ Stock-টি Market Watch-এ যোগ করার সময় Current Price থ
 **39:17 — পরবর্তী Chart উদাহরণের সূচনা**
 
 বক্তা বলেন, Monthly Time Frame-এ Mark করা Zone-গুলোর পাশাপাশি Demand Zone-এর আরও একটি আকর্ষণীয় Chart-চিত্র দেখাবেন। এখানে পৃষ্ঠা শেষ হয়েছে; পরবর্তী আলোচনা মূল উৎসের পরের পৃষ্ঠায় চলবে।
+
+
+## পৃষ্ঠা ১৬
+
+**39:57 — Monthly Supply থেকে Price নামলে Monthly Demand পর্যন্ত সম্ভাব্য গন্তব্য**
+
+প্রথমে আগের আলোচনার Monthly Demand Zone Mark করা হচ্ছে। Monthly Supply থেকে Price নিচে নামলে সাধারণভাবে পরবর্তী গুরুত্বপূর্ণ Monthly Demand Zone পর্যন্ত আসতে পারে। Weekly Chart-এ Trend এখনও Up বলে মনে হচ্ছে। তাই Long Trade বিবেচনা করা যায়। তবে MIT Long Aggressive হবে, নাকি Conservative—সেটি বিচার করতে হবে।
+
+**40:38 — Aggressive Setup-এর Achievement বিবেচনা করুন**
+
+Price কোনো Supply Zone থেকে নেমে আসছে—এটি ঝুঁকির বিষয়। কিন্তু আগের আলোচনায় দেখানো হয়েছিল, কোনো Aggressive Setup যদি অন্তত একটি Supply Zone-কে Break করে থাকে, তাহলে তার Achievement-ও বিবেচনায় নিতে হবে। এখানে Price একটি Supply Zone অতিক্রম করেছে। তাই শুধু উপরের Supply থেকে Price এসেছে বলে সম্ভাব্য সব Setup বাতিল করা ঠিক হবে না। তবে আরও উপরের শক্তিশালী Supply-এর প্রভাবও মাথায় রাখতে হবে।
+
+**41:20 — Weekly Trend Up এবং Execution-এর মান**
+
+Weekly Time Frame-এ Trend পরিষ্কারভাবে Up। Daily Chart-এ ফিরে দেখা হচ্ছে, কোনো DIT Trade নেওয়া হলে সেটির Location ভালো কি না, Closing ভালো কি না এবং সেটি কোনো Supply Zone Break করেছে কি না। একই সঙ্গে মনে রাখতে হবে, Price Monthly ও Weekly Supply Zone থেকে নেমে এসেছে এবং ওই Supply অঞ্চল Quarterly Supply/Demand কাঠামোর গুরুত্বপূর্ণ Zone-গুলোকেও প্রভাবিত করেছে।
+
+**42:01 — Monthly Demand Zone সম্ভাব্য লক্ষ্য, তবে মাঝপথের Setup-ও যাচাইযোগ্য**
+
+Price-এর সম্ভাব্য গন্তব্য Monthly Demand Zone। কিন্তু সেখানে পৌঁছানোর আগে Rally-এর মধ্যে কোনো ভালো Setup তৈরি হলে সেটিও বিবেচনা করা যেতে পারে—যদিও সেটি পুরোপুরি Perfectly Coincide না করে। কারণ Price ইতিমধ্যে অন্তত একটি Supply Zone অতিক্রম করেছে এবং Daily ও Weekly Time Frame-এ Closing দিয়েছে।
+
+## পৃষ্ঠা ১৭
+
+**Execution Closing এবং Supply Break-এর প্রমাণ**
+
+আগের আলোচনায় বলা হয়েছিল, প্রতিবার Location-এর Closing বিবেচনা করা বাধ্যতামূলক নয়; কিন্তু Execution-এর Closing গুরুত্বপূর্ণ। এখানে Price Daily এবং Weekly/Intermediate Time Frame-এ Supply Zone-এর ওপরে Closing দিয়েছে। ফলে Structure-টি যুক্তিসংগতভাবে ভালো মনে হতে পারে।
+
+**42:42 — একই Chart-এ বিভিন্ন Trader-এর Entry ভিন্ন হতে পারে**
+
+প্রত্যেক Trader-এর বোঝাপড়া ও Entry নেওয়ার পদ্ধতি আলাদা। বক্তা Chart-এ কয়েকটি সম্ভাব্য Entry দেখাবেন। আগের Mark করা Entry সরিয়ে নতুন করে দেখানো হচ্ছে, যাতে একাধিক Entry Chart-এ একসঙ্গে না থাকে।
+
+**43:23 — Wick-to-Wick Entry ও Stop Loss-এর একটি পদ্ধতি**
+
+একটি সম্ভাব্য পদ্ধতি হলো Wick-to-Wick Entry নেওয়া এবং তার নিচে Stop Loss রাখা। যদি ভবিষ্যতের Price Action আগে থেকে জানা না থাকে, তাহলে একই Chart দেখে বিভিন্ন Trader ভিন্ন Entry ও Stop Loss নির্ধারণ করতে পারেন।
+
+**44:05 — Supply Zone-এর কারণে Conservative Entry**
+
+কেউ বলতে পারেন, Setup-এর Achievement ভালো এবং এটি Daily ও Monthly Supply Break করেছে; তবু Price যেহেতু Monthly Supply থেকে নিচে এসেছে, তাই একটু Conservative হওয়া ভালো। সে ক্ষেত্রে আরও নিরাপদ Entry নেওয়া যেতে পারে। এতে 4:1 বা 3:1 না পেলেও অন্তত 2:1 Risk–Reward পাওয়া সম্ভব হতে পারে। Weekly Chart-এ সম্ভাব্য Target দেখলে 2:1-এর বেশি সুযোগও দেখা যাচ্ছে।
+
+**44:48 — Aggressive Achievement ও Higher Time Frame Supply—দুই দিকই বিবেচনা**
+
+এখানে দুটি বিষয় একসঙ্গে বিবেচনা করা হয়েছে। প্রথমত, Aggressive Setup-এর Achievement ভালো, কারণ এটি Daily ও Monthly Supply অতিক্রম করেছে। দ্বিতীয়ত, Price Monthly ও Weekly Supply Zone থেকে এসেছে—যা শক্তিশালী বাধা হতে পারে। তাই কিছুটা Conservative Entry নেওয়ার যুক্তি রয়েছে।
+
+## পৃষ্ঠা ১৮
+
+**45:29 — Trader-ভেদে Entry নির্বাচন ও Aggressive/Conservative সিদ্ধান্ত**
+
+কেউ Wick-to-Wick Entry নিতে পারেন, কেউ মাঝের Origin-সদৃশ Area থেকে Entry নিতে পারেন, আবার কেউ Body-to-Wick পদ্ধতি ব্যবহার করে Risk–Reward উন্নত করতে পারেন। কারও Entry Miss-ও হতে পারে। প্রত্যেকের সিদ্ধান্তের পেছনে নিজস্ব ব্যাখ্যা থাকে।
+
+যদি Daily Setup-এর Achievement ভালো না হতো এবং Price সরাসরি Monthly Supply থেকে নিচে নামত, তাহলে বক্তা এই Entry-গুলোর কোনোটিই নিতেন না। কিন্তু বর্তমান পরিস্থিতিতে Price-এর Supply Break করার Achievement রয়েছে। যদি উপরের Monthly Supply না থাকত, তাহলে আরও Aggressive Entry-ও বিবেচনা করা যেত। যেহেতু Supply Zone রয়েছে, তাই Entry-তে Conservative হওয়া উচিত।
+
+**46:10 — Weekly Demand-এর Support এবং Monthly Demand-এর দিকে Price-এর যাত্রা**
+
+এটাই Aggressive ও Conservative হওয়ার সহজ পদ্ধতি। Trade থেকে Target পাওয়া গেছে। Weekly Chart-এ একটি Demand Zone দেখা যাচ্ছে, যা Daily Structure-কে Support দিচ্ছে। ফলে Daily Setup-এর ওপর Confidence আরও বাড়ে। Price Monthly Demand Zone-এ পৌঁছাচ্ছে।
+
+**46:51 — Monthly Demand Zone Mark করা**
+
+এখন আবার Monthly Chart-এ ফিরে একটি Demand Zone Mark করা হচ্ছে। বক্তা জানান, উপরের আরেকটি Zone-ও Mark করা হবে; আপাতত একটি Zone দেখানো হচ্ছে।
+
+**47:32 — RB Rectangle Box T-এর পরিচয়**
+
+Chart-এ Box-এর নাম RB Rectangle Box T। এটি Monthly Demand Zone-এর মতো একটি অঞ্চল হিসেবে দেখা যাচ্ছে। Daily Chart-এও একই Box চিহ্নিত করা হয়েছে। বক্তা আগের MIT Short উদাহরণটির প্রসঙ্গ তুলছেন, যেখানে Weekly Location ও Execution বিবেচনা করা হয়েছিল। তখন প্রশ্ন ছিল—Downtrend থাকা সত্ত্বেও এই Setup কেন নেওয়া হবে না?
+
+## পৃষ্ঠা ১৯
+
+**48:13 — Monthly Demand-এ Price প্রবেশ করলে Lower Time Frame Short এড়িয়ে চলুন**
+
+Price ইতিমধ্যে Monthly Demand Zone-এ পৌঁছে গেছে। এ অবস্থায় শুধু Downtrend দেখে DIT Short নেওয়া উচিত নয়। এমনকি Daily Range-এর মধ্যেও Short Trade নেওয়া ঝুঁকিপূর্ণ হতে পারে; 15-minute Execution-এর কথা তো আরও পরে। Monthly Demand Zone-এ Price প্রবেশ করলে Daily Supply Zone যত ভালোই মনে হোক, সেটি আর আগের মতো কার্যকর নাও হতে পারে।
+
+এখানে একটি Long Setup-এর Stop Loss Hit হয়েছে, কিন্তু তার নিচের Demand Zone-এ ভালো Entry পাওয়া গেছে এবং সেটি কাজ করছে। মূল বিষয় হলো—কোন Zone-কে কোন Higher Time Frame-এর Support পাওয়া যাচ্ছে, তা বোঝা।
+
+**48:53 — Demand/Supply Analysis-এর গভীরতা ও ক্ষতি মেনে নেওয়া**
+
+যে Trader Chart-এর Demand ও Supply-এর পারস্পরিক সম্পর্ক যত গভীরভাবে বুঝতে পারবেন, তাঁর সিদ্ধান্ত তত উন্নত হতে পারে। কোনো Trade Setup কাজ না করলেই পুরো Technical Analysis অকার্যকর—এমন সিদ্ধান্ত নেওয়া যুক্তিসংগত নয়।
+
+বক্তা গাড়ি চালানোর উদাহরণ দেন: খুব ভালো Driver হলেও রাস্তায় কখনো Scratch বা ছোটখাটো দুর্ঘটনা ঘটতে পারে; কারণ অন্য Driver-ও ভুল করতে পারেন। একইভাবে, নিজের Trade Setup সঠিক হলেও বাজারে হঠাৎ Selling Pressure আসতে পারে। প্রতিটি Trade-এ ১০০% নিশ্চয়তা নেই।
+
+**49:34 — নিজের নিয়ন্ত্রণে থাকা বিষয় হলো প্রস্তুতি ও সিদ্ধান্তের মান**
+
+যেমন রাস্তায় সামনে থেকে আসা গাড়ির ভুল নিজের নিয়ন্ত্রণে নেই, তেমনি Market-এর সব Selling Pressure-ও নিজের নিয়ন্ত্রণে নেই। নিজের দায়িত্ব হলো যথাযথভাবে শেখা, Chart বোঝা এবং সর্বোত্তম সিদ্ধান্ত নেওয়া। অপ্রয়োজনীয়ভাবে Trade নেওয়া বা না শিখেই দ্রুত Entry নেওয়া হলে ভুলের সংখ্যা বাড়বে।
+
+## পৃষ্ঠা ২০
+
+**50:14 — Risk Management ও ধারাবাহিকতার গুরুত্ব**
+
+যত কম গভীরভাবে Execution ও Structure বোঝা হবে, তত বেশি Stop Loss Hit হতে পারে। আর যত বেশি দক্ষতা বাড়বে, ততই ভুলের সংখ্যা কমানোর সুযোগ তৈরি হবে। তবু একটি বা দুটি Trade-এ ক্ষতি হলে সেটিকে স্বাভাবিকভাবে নিতে হবে।
+
+আগের Risk Management ক্লাসে বলা হয়েছিল, কেউ যদি নিজের Win Rate ৫০% ধরে পরিকল্পনা করেন, তাহলে সেই অনুমানেই ধারাবাহিকভাবে কাজ করতে পারেন। ছয় মাস বা এক বছর ৫০% Win Rate থাকলেও Risk–Reward অনুপাত 2:1 হলে ভালো ফল পাওয়া সম্ভব। বক্তা উদাহরণ দিয়ে বলেন, মাসিক রিটার্ন ও অর্থ দ্বিগুণ হওয়ার সম্ভাবনার শক্তি বুঝতে হবে; তবে OCR-এ সংশ্লিষ্ট সংখ্যার অংশ অস্পষ্ট, তাই নির্দিষ্ট হার অনুমান করে লেখা হলো না।
+
+**50:56 — Top-down Approach ছাড়া শুধু Execution Mark করলে সমস্যা হবে**
+
+বক্তা বলেন, অনেকেই একটি Stock-এর Chart প্রথমবার খুলে বড় Downfall বা Selling Pressure দেখে সঙ্গে সঙ্গে Execution Mark করেন এবং মনে করেন Trade অবশ্যই কাজ করবে। কিন্তু Top-down Approach পরিষ্কার না থাকলে সেটি সম্ভব নয়। নিচের একটি তুলনামূলক দুর্বল/Temporary Area-ও কাজ করতে পারে, কারণ Price Monthly Demand Zone থেকে Bounce করে এসেছে। তাই Higher Time Frame Location-এর প্রভাব বুঝতে হবে।
+
+**51:40 — Monthly Supply থেকে Price কতদূর নামতে পারে তা Mark করুন**
+
+এখন দেখা হচ্ছে, আগের Monthly Supply Zone Price-কে কতদূর নামাতে পারে। Price কোথায় পৌঁছাতে পারে, তার একটি সম্ভাব্য গন্তব্য হলো Monthly Demand Zone। তাই প্রথমে Mark করা Monthly Supply থেকে নিচে Price-এর সম্ভাব্য পথ এবং সংশ্লিষ্ট Area-টিও Chart-এ Mark করে রাখা উচিত।
+
+**52:26 — Monthly Supply Hit হওয়ার পর Price-এর প্রতিক্রিয়া ও Higher High**
+
+Price ওই Zone-এ আঘাত করে একটি RB Rectangle Box পর্যন্ত এসেছে এবং সেখান থেকে আবার উপরে উঠেছে। আগের ক্লাসে বলা হয়েছিল, Monthly Higher High গঠন চলতে পারে যতক্ষণ না Price নির্দিষ্ট Monthly Supply Zone-এ পৌঁছায়। এখানে Monthly Demand ও Monthly Supply—এই দুটি Zone-এর ওপর মনোযোগ দিতে বলা হচ্ছে। বক্তা Supply Zone-এর শক্তি দেখিয়ে আবার MIT Long Trade-এর Mark করা Area-র প্রসঙ্গ তুলছেন। পৃষ্ঠা ২০-এর শেষ বাক্যটি উৎসে অসম্পূর্ণ; পরবর্তী পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
