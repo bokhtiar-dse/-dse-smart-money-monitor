@@ -429,6 +429,8 @@ Nifty 50-এর তথ্য খুললে কোন Sector-এর কত Weig
 
 **42:44 — Nifty Metal-এর Weightage ও কম Weightage-এর Stock**
 
+**43:26 — Nifty Metal-এর প্রধান Stock**
+
 বক্তা বলেন, Nifty Metal-এর High-weightage Stock-গুলোর মধ্যে Tata Steel, Adani Enterprises, Hindalco এবং JSW Steel রয়েছে। অন্যদিকে SAIL ও National Aluminium Company (NALCO)-র Weightage তুলনামূলক কম।
 
 তিনি একটি গুরুত্বপূর্ণ পার্থক্য বোঝান: Nifty Metal All-time High-এ আছে বলে SAIL বা NALCO-তে বিনিয়োগ করা যাবে না—এমন সিদ্ধান্ত নেওয়া ঠিক নয়। কারণ ওই Stock-গুলোর Weightage কম; তাদের নিজস্ব Chart ও Setup ভালো হলে আলাদাভাবে বিশ্লেষণ করা যেতে পারে। Sector Index-এর অবস্থানকে প্রতিটি Constituent Stock-এর জন্য একই সিদ্ধান্ত হিসেবে প্রয়োগ করা উচিত নয়।
