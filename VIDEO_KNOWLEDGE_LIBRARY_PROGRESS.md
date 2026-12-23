@@ -540,7 +540,7 @@ Episode 6 checkpoint update:
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
-| 12 — Moving Average and their Correlation | Yes, 53 pages | 20/53 pages | Pending | Pending | Resume pages 21–25 |
+| 12 — Moving Average and their Correlation | Yes, 53 pages | 25/53 pages | Pending | Pending | Resume pages 26–30 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -754,4 +754,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Monthly Demand as a destination from Monthly Supply; Aggressive versus Conservative Entry; Supply-break achievement; Execution Closing; multiple valid Entry styles and trader discretion; RB Rectangle Box; Monthly Demand invalidating lower-timeframe Shorts; Risk Management and accepting losses; Top-down analysis; Monthly Supply-to-Demand path.
 - OCR-unclear numerical return example was not guessed; page 20 ends mid-discussion and no continuation was invented.
 - Episode 12 translation progress: 20/53 pages. Next batch: pages 21–25.
+- Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
+
+
+## Episode 12 translation checkpoint — pages 21–25 — 2026-12-23
+- Original Hindi DOCX pages 21–25 read directly from Library file `file_00000000ccb8921193cd6d32fd2cfbdf`; raw source remains unchanged.
+- Bangla translation pages 21–25 appended to `02_Bangla_Translations/Episode_12_Bangla_Translation.md`; pages 1–20 preserved.
+- Translation commit: `6654e791bd09d9343092ce820e95cbad144b72dc`; fetched back; current translation blob SHA: `13a486abcb89569149aaa73fb4c3d7f2473dac4d`.
+- Read-back audit: 25 page headings found; expected sequential headings 1–25: verified; page 21–25 timestamp set: verified.
+- Topics: regular tracking and multiple valid entries; Monthly Demand/Supply and MIT Short examples; new Demand breaking Supply as a possible trend-change clue; focused Favorite Stock List; Monthly/Quarterly and strong Origin Zone colour-coding; risk of overreacting to Stop-loss; introduction to SMA 50 and simple calculation of SMA 1, SMA 2 and SMA 5.
+- Page 25 source boundary is incomplete; no continuation invented. Raw Hindi DOCX remains unchanged.
+- Episode 12 translation progress: 25/53 pages. Next batch: pages 26–30.
 - Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
