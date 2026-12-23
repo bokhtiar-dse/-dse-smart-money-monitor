@@ -259,3 +259,125 @@ Entry-এর পর কাছাকাছি কয়েকটি Supply Zone Pric
 **25:01 — অভিজ্ঞতাভিত্তিক সিদ্ধান্ত ও Multiple Time Frame Analysis**
 
 বক্তা প্রশ্ন তোলেন, তাঁর Mark করা Weekly Zone-এ Multiple Time Frame Analysis-এর নিয়ম পুরোপুরি মিলে না গেলেও তিনি কেন Trade বিবেচনা করছেন। তিনি বলেন, এখানে তাঁর অভিজ্ঞতাভিত্তিক বিচার কাজ করছে। তবে বাক্যটি পরবর্তী পৃষ্ঠায় অব্যাহত রয়েছে; পরবর্তী ব্যাখ্যা এখানে যোগ করা হয়নি।
+
+## মূল DOCX পৃষ্ঠা ১১
+
+**25:41 — ASHOK LEYLAND: দীর্ঘ সময় ধরে Buyer-এর শক্তি পর্যবেক্ষণ**
+
+বক্তা বলেন, এই Stock-টির ক্ষেত্রে তাঁর কাছে অনেক বিষয় পরিষ্কার, কারণ প্রথম দিন থেকে Price-এর Half-Yearly, Quarterly ও Yearly Structure এবং Yearly Income Trade সক্রিয় হওয়ার পরের গতিবিধি তিনি পর্যবেক্ষণ করেছেন। তাঁর পর্যবেক্ষণে Buyer এতটাই Aggressive ছিল যে Half-Yearly Supply Zone-ও Price-কে খুব বেশি নিচে নামাতে পারেনি।
+
+তিনি বলেন, এই Daily Demand Zone-এ তিনি নিজে Entry নিতেন না। কারণ Price Half-Yearly Supply Zone-কে মাত্র স্পর্শ করে এসেছে। কিন্তু Price যখন সেখান থেকে শক্তভাবে ওপরে চলে গেল, তখন Daily Demand Zone-টিও কাজ করেছে—এটি Buyer-এর শক্তির অতিরিক্ত প্রমাণ হিসেবে দেখা যায়। তাঁর ব্যাখ্যায়, Stock-টির মধ্যে Institutional Buying বা শক্তিশালী Buyer-এর আগ্রহ রয়েছে।
+
+বক্তা বলেন, Half-Yearly Supply Zone একবার Price-কে থামালেও বড় Downfall আনতে পারেনি। Daily Demand Zone-ও পরে কাজ করেনি; তাঁর মতে, এই Price Action Buyer-এর শক্তির পক্ষে গুরুত্বপূর্ণ তথ্য।
+
+**26:22 — ধারাবাহিক পর্যবেক্ষণ থেকে Confidence**
+
+বক্তা ব্যাখ্যা করেন, Supply Zone স্পর্শ করার পরও Price বড় পতন আনতে পারছে না; বরং Buyer ধীরে ধীরে Price-কে ওপরে নিয়ে যাচ্ছে। Half-Yearly ও Monthly Supply Zone-এ Selling Pressure আসার পর Monthly এবং Weekly Demand Area Price-কে ধরে রেখেছে। এর ফলে তাঁর Confidence বেড়েছে।
+
+তিনি বলেন, COVID-পরবর্তী Rally শুরু হওয়ার পর থেকে এই Stock-এ Buyer-এর শক্তি তাঁর কাছে স্পষ্ট হয়েছে। এই সিদ্ধান্ত তিনি দুই বছরের Tracking থেকে পেয়েছেন বলে জানান। সেই অভিজ্ঞতার ভিত্তিতে Weekly Demand Zone-এ সাধারণ Entry পেলেও তিনি Trade বিবেচনা করতেন। Sector, EMA 20 ইত্যাদি আরও কিছু Factor অনুকূলে থাকলে Current Market Price-এও Entry বিবেচনা করতে পারতেন।
+
+তবে বক্তা আলাদা ধরনের Trader-এর কথা বলেন—যাঁরা Stock-টি নিয়মিত Track করেন এবং Sector-সহ পুরো চিত্র জানেন, তাঁরা এক ধরনের সিদ্ধান্ত নিতে পারেন। অন্যদিকে যাঁদের এত দীর্ঘ পর্যবেক্ষণ নেই, তাঁদের জন্য একই সিদ্ধান্ত উপযুক্ত নাও হতে পারে। এই শ্রেণিবিভাগের ব্যাখ্যা পরের পৃষ্ঠায় চলেছে।
+
+## মূল DOCX পৃষ্ঠা ১২
+
+**27:47 — অভিজ্ঞ Trader ও Beginner-এর সিদ্ধান্ত আলাদা**
+
+বক্তা বলেন, Sector বা অন্যান্য বিষয় বাদ দিলেও Current Market Price-এ Entry নেওয়ার আগে সামান্য Doubt থাকলে Trap হওয়ার ঝুঁকি বিবেচনা করতে হবে। যিনি দুই বছর ধরে Stock-টি Track করেছেন এবং নিজের পর্যবেক্ষণে এটিকে Best Entry মনে করছেন, তাঁর সিদ্ধান্ত Beginner-এর সিদ্ধান্তের মতো নয়।
+
+Beginner-দের জন্য তিনি Current Market Price-এ Trade নেওয়ার পরামর্শ দেন না। তাঁদের Multiple Time Frame Analysis-এর নিয়ম অনুসারে Setup তৈরি হওয়া পর্যন্ত অপেক্ষা করা উচিত। ছয় মাস ধরে কেউ যদি পুরো Rally নিয়মিত Track করে থাকেন, তাহলে তাঁর অভিজ্ঞতা বাড়বে; কিন্তু নতুন শিক্ষার্থীর সেই অভিজ্ঞতা এখনো তৈরি হয়নি। তবে নিয়ম অনুযায়ী কোনো Trade Setup তৈরি হলে সেটি নেওয়া যেতে পারে।
+
+**28:27 — Quarterly Income Trade-এর কাঠামো**
+
+বক্তা চার্টে একটি Weekly Location ও Weekly Execution দেখান। Monthly Trend Up এবং Quarterly Demand Zone Location হিসেবে থাকলে সেটি Quarterly Income Trade-এর কাঠামো তৈরি করে। অর্থাৎ:
+
+- Quarterly Demand Zone — Location
+- Monthly — Trend
+- Weekly Demand Zone — Execution
+
+এই তিনটি Time Frame-এর অবস্থান অনুকূলে থাকলে একটি Quarterly Income Trade পাওয়া যায় বলে তিনি ব্যাখ্যা করেন।
+
+**29:15 — একই Quarterly Location-এ একাধিক Execution**
+
+বক্তা Quarterly Location, Monthly Uptrend এবং Weekly Execution আবার চিহ্নিত করেন। তিনি বলেন, এই কাঠামোতে শিক্ষার্থীরা নিয়ম অনুযায়ী Trade নিতে পারেন।
+
+একই Quarterly Demand Area-তে আরেকটি Weekly Income Trade-এর সম্ভাবনাও দেখান। Location হিসেবে Zone-এর ওপরের অংশ বা নিচের Bottom—দুটি অঞ্চলই বিবেচনা করা যায়। কেউ Weekly Chart-এ Execution Mark করতে পারেন, আবার Daily Chart-এও একই Demand Area আরও বিস্তারিতভাবে চিহ্নিত করতে পারেন। Time Frame আলাদা হলেও Demand Zone-এর অবস্থান কাছাকাছি।
+
+**29:57 — Target ও Risk/Reward-এর সম্ভাবনা**
+
+বক্তা বলেন, একই Quarterly Location থেকে দুটি সম্ভাব্য Trade কাঠামো পাওয়া যাচ্ছে। তাঁর উদাহরণে আশপাশে উল্লেখযোগ্য বাধা কম থাকায় All-Time High পর্যন্ত Target-এর সম্ভাবনা বিবেচনা করা যায়। তবে Trailing-এর সিদ্ধান্ত পরে Market Structure দেখে নিতে হবে।
+
+## মূল DOCX পৃষ্ঠা ১৩
+
+**30:39 — বড় Target এবং Risk/Reward-এর উদাহরণ**
+
+পৃষ্ঠা ১২-এর ব্যাখ্যার ধারাবাহিকতায় বক্তা বলেন, 125-minute Chart-এ Entry পাওয়া গেলে Target Trailing করে অনেক দূর পর্যন্ত নেওয়া সম্ভব হতে পারে। তিনি উদাহরণ হিসেবে Stock-এর সম্ভাব্য 300, 400 বা 500 পর্যন্ত যাওয়ার কথা বলেন এবং 10:1, 20:1 বা 30:1 Risk/Reward-এর সম্ভাবনার উল্লেখ করেন। এগুলো বক্তার ঐতিহাসিক চার্ট-উদাহরণ ও সম্ভাব্যতা—নিশ্চিত ফল বা বর্তমান Price Target নয়।
+
+তিনি আরও বলেন, কোনো কারণে ওপরের Demand Zone Breach হলেও নিচের Demand Zone-এ Entry পাওয়া গেলে Target একই থাকতে পারে; সে ক্ষেত্রে নিচের Entry থেকে Risk/Reward আরও বড় হতে পারে। উদাহরণে 5:1 থেকে 10:1-এর মতো অনুপাতের তুলনা করা হয়েছে; OCR-এ সংখ্যাগুলোর কিছু অংশ অস্পষ্ট, তাই এগুলোকে নির্ভুল পরিমাপ হিসেবে ধরা যাবে না।
+
+**31:19 — Origin-এর গুরুত্ব ও Trade মিস হলে বিকল্প পরিকল্পনা**
+
+বক্তা বলেন, Price-এর Origin অনেক শক্তিশালী হতে পারে—Weekly, Monthly বা Quarterly যে Time Frame-এই Demand/Supply Origin তৈরি হোক। তিনি উদাহরণে Price প্রায় 95 থেকে 170 পর্যন্ত যাওয়ার পূর্ববর্তী Movement উল্লেখ করেন। এই Stock-এ Quarterly, Weekly ও Monthly Support-ও রয়েছে এবং Daily Structure-ও তাঁর কাছে ভালো মনে হয়েছে।
+
+তবে Entry মিস হয়ে গেলে Price-কে তাড়া করার প্রয়োজন নেই। Price যদি সংশ্লিষ্ট Supply Zone-এর ওপরে Close দেয়, তখন নতুন Aggressive Trade বিবেচনা করা যেতে পারে। বক্তা বলেন, এই Stock-এর সম্পূর্ণ Price History ও গুরুত্বপূর্ণ Zone-গুলোর আচরণ বুঝে গেলে পরবর্তী সময়ে Stock-টি Track করা সহজ হবে।
+
+**31:59 — Stock-এর সম্পূর্ণ Price History Track করা**
+
+বক্তা বলেন, ASHOK LEYLAND-কে Favourite Stock হিসেবে Track করা যেতে পারে। ভবিষ্যতে নতুন Candle তৈরি হলে সেগুলো পর্যবেক্ষণ করতে হবে; Price কোনো Demand Zone-এ এলে Entry-এর সুযোগ তৈরি হতে পারে, আর Price ওপরে গেলে নতুন Demand/Supply Zone তৈরি হবে।
+
+এভাবে আগে থেকে জানা থাকবে—কোন Supply Zone কতদিন Price-কে আটকে রেখেছিল, কোন Demand Zone থেকে Price React করেছে, কোন Supply Zone ভেঙেছে এবং কোন Demand Zone কাজ করেছে। অর্থাৎ Stock-এর একটি পূর্ণাঙ্গ Technical History বা “কুণ্ডলী” তৈরি হবে।
+
+তিনি আগের TATA MOTORS আলোচনার প্রসঙ্গ টেনে বলেন, ভবিষ্যতে বড় Market Crash হলে আরও নিচের Monthly Demand Zone-এ Price আসতে পারে। এই আলোচনা পরের পৃষ্ঠায় অব্যাহত রয়েছে।
+
+## মূল DOCX পৃষ্ঠা ১৪
+
+**32:41 — দীর্ঘমেয়াদি বিনিয়োগ ও Diversification-এর সতর্কতা**
+
+বক্তা বলেন, ভবিষ্যতে বড় Crash হলে Price যদি নিচের Monthly Demand Zone-এর কাছে আসে, তাহলে আতঙ্কিত হওয়ার প্রয়োজন নেই; বরং সেই Area-তে Investment বিবেচনা করা যেতে পারে। তবে তিনি সতর্ক করেন, সমস্যা হয় যখন কেউ পুরো টাকা একটি Stock-এ বিনিয়োগ করেন, বিশেষ করে Margin Trading ব্যবহার করে।
+
+তিনি জানান, পরবর্তী Sector Class-এ Diversification কীভাবে করা যায় এবং বিভিন্ন Stock-এ কতটা Capital রাখা উচিত, সে বিষয়ে আলোচনা করবেন। এটি তাঁর ভবিষ্যৎ ক্লাসের ঘোষণা; এখানে কোনো নির্দিষ্ট Portfolio Allocation Rule দেওয়া হয়নি।
+
+**33:24 — Setup না থাকলে জোর করে Trade খোঁজা উচিত নয়**
+
+বক্তা একটি পরিস্থিতি দেখান যেখানে Current Price-এর কাছে Monthly, Weekly ও Daily—কোনো Time Frame-এই পরিষ্কার Setup নেই। Candle Structure-গুলো তাঁর কাছে অস্পষ্ট বা “Garbage” মনে হচ্ছে। এমন অবস্থায় জোর করে Trade খোঁজা বুদ্ধিমানের কাজ নয়।
+
+তিনি বলেন, Price Action পর্যবেক্ষণ করতে হবে এবং অপেক্ষা করতে হবে—Price নিচের Demand Area-তে আসে, নাকি ওপরে গিয়ে নতুন Setup তৈরি করে। কয়েক দিনের মধ্যে নতুন Trade Setup পাওয়া যেতে পারে; কিন্তু তার আগে অনুমান করে Entry নেওয়া উচিত নয়।
+
+**34:07 — Beginner-এর জন্য Confirmation Close গুরুত্বপূর্ণ**
+
+বক্তা বলেন, কোনো কোনো Zone বাস্তবে কাজ করলেও Beginner-এর পক্ষে সবসময় বোঝা সম্ভব নয় কোন Zone-এ ঝুঁকি নেওয়া নিরাপদ। উদাহরণে Weekly Demand Zone, EMA Support এবং অন্য Demand Area কাজ করেছে। তিনি আগের ক্লাসের Base Candle ও Origin-এর নিয়মও স্মরণ করিয়ে দেন—একাধিক Base Candle থাকলে কোনটি প্রকৃত Down Base এবং তার Origin কোথায়, তা বুঝে Zone Mark করতে হবে।
+
+কিন্তু Price এখনো সংশ্লিষ্ট Zone-এর ওপরে প্রয়োজনীয় Close দেয়নি। তাই Trap হওয়ার ঝুঁকি এড়াতে Beginner-দের তাড়াহুড়া করে Entry না নেওয়ার পরামর্শ দেন।
+
+**34:47 — সময়ের সঙ্গে Chart Reading-এর অভিজ্ঞতা তৈরি হয়**
+
+বক্তা বলেন, পুরো Rally দীর্ঘ সময় ধরে Track করলে বোঝা যাবে—অনেক Weekly Supply Zone Price-কে খুব বেশি নিচে নামাতে পারেনি এবং একাধিক Weekly Demand Zone কাজ করেছে। EMA থেকেও Price কয়েকবার Support পেয়েছে।
+
+Price নিচে এলেও একাধিক Supply ও Demand Zone-এর প্রতিক্রিয়ার মধ্য দিয়ে এসেছে। এসব পর্যবেক্ষণ একত্রে দেখলে পরবর্তী সময়ে শিক্ষার্থীদের Chart Reading-এর অভিজ্ঞতা বাড়বে। তিনি বলেন, ছয় মাস থেকে এক বছর নিয়মিত পর্যবেক্ষণ করলে Beginner-রাও এমন Setup বুঝতে শিখতে পারেন।
+
+## মূল DOCX পৃষ্ঠা ১৫
+
+**35:28 — দীর্ঘ Rally নিজে পর্যবেক্ষণ করার গুরুত্ব**
+
+বক্তা বলেন, 35:28 থেকে আগের Rally-র পুরো অংশ নিজের চোখে Track করতে পারলে পরবর্তী সময়ে অনেক বিষয় বোঝা সহজ হবে। কোনো Entry মিস হয়ে গেলেও সেই পর্যবেক্ষণ থেকে শিক্ষা পাওয়া যায়।
+
+তিনি উদাহরণে বলেন, Monthly EMA থেকে Price Support পেয়েছে; একাধিক Candle-এর Price Action দেখে মনে হতে পারে Supply Zone ভাঙার চেষ্টা চলছে। Selling Pressure আসার পর Price আবার EMA থেকে React করেছে এবং নতুন Green Candle তৈরি হয়েছে। এ ধরনের ধারাবাহিক Price Action দেখে Supply Zone ভাঙার সম্ভাবনা সম্পর্কে Confidence বাড়তে পারে।
+
+তবে এটি অভিজ্ঞতাভিত্তিক অনুভূতি; Beginner-এর জন্য নিয়মের বিকল্প নয়।
+
+**36:09 — Buying Pressure ও Supply Zone-এর প্রতিক্রিয়া**
+
+বক্তা বলেন, Demand Zone-এ Entry পাওয়ার পর Buying Pressure এতটাই শক্তিশালী হয়েছে যে Price আগের Supply Zone অতিক্রম করেছে। একই সময়ে Daily Chart-এর দুটি Demand Structure-ও কাজ করেছে।
+
+কিন্তু Price-এর সব Movement একমুখী নয়। মাঝখানে ছোট ছোট Correction বা “Garbage” ধরনের Candle তৈরি হয়েছে; Supply Zone-গুলোও বিভিন্ন জায়গায় কাজ করেছে। এই Supply Zone-গুলোর প্রতিক্রিয়ার কারণে Trendline-এর মতো একটি কাঠামো তৈরি হয়েছে।
+
+**36:50 — Weekly Demand Zone থেকে সম্ভাব্য Trend Change**
+
+শেষ পর্যন্ত Price নিচের Weekly Demand Zone-এ পৌঁছে সেখান থেকে আবার ওপরে ওঠে এবং Trendline-এর ওপর যাওয়ার চেষ্টা করে। বক্তা বলেন, পুরো Price Action একসঙ্গে দেখলে মনে হতে পারে Price এবার কোনো গুরুত্বপূর্ণ Supply বা Trendline ভাঙতে পারে।
+
+তবে তিনি জোর দেন, Beginner-দের তাঁর অনুভূতি অনুকরণ করা উচিত নয়। Price শেষ পর্যন্ত না-ও ভাঙতে পারে—এমন সম্ভাবনাও মেনে নিতে হবে। তাঁর নিজের ক্ষেত্রে Trade-এর সম্ভাব্য ক্ষতি কত এবং সেটিকে কীভাবে বড় লাভের সুযোগে রূপান্তর করা যায়, সে বিষয়ে আগে থেকেই পরিকল্পনা রয়েছে বলে তিনি জানান।
+
+**37:32 — Current Market Price-এ Entry নেওয়ার আগে অভিজ্ঞতা প্রয়োজন**
+
+বক্তা বলেন, Beginner-রা যেন এই পর্যায়ে এসে Current Market Price-এ সরাসরি Buy করার ভুল না করেন। Current Market Price-এ Trade নেওয়া নিজে থেকে ভুল নয়, কিন্তু এর জন্য অনেক বেশি অভিজ্ঞতা প্রয়োজন। দীর্ঘ সময় Stock Track করা, Price Action বোঝা এবং Trade ভুল হলে কীভাবে ঝুঁকি সামলাতে হবে—এসব জানা জরুরি।
+
+পৃষ্ঠা ১৫-এর শেষ বাক্যটি এখানেই অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
