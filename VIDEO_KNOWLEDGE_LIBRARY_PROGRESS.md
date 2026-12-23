@@ -35,7 +35,7 @@ Episode 3 had previously been translated in an earlier Chat, reportedly pages 1�
 ## Episode 4 latest checkpoint
 - File: `02_Bangla_Translations/Episode_04_Bangla_Translation.md`
 - Completed: pages 1–30 of 47
-- Latest checkpoint commit: `6c3497e103c39188143d3e82f62638e43bca89a3` (checkpoint status update follows)
+- Latest translation update: `83bbd08c1d413ad819b4a112834e29dbe2c5cc3f` (pages 26–30 checkpoint committed and read-back verified)
 - File read-back verified: yes
 - Next: pages 31–35.
 
