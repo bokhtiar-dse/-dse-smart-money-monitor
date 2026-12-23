@@ -1,10 +1,10 @@
-# Episode 3 — সম্পূর্ণ বাংলা অনুবাদ (Checkpoint: পৃষ্ঠা ১–৫)
+# Episode 3 — সম্পূর্ণ বাংলা অনুবাদ (Checkpoint: পৃষ্ঠা ১–১০)
 
 **মূল শিরোনাম:** Demand & Supply in the Stock Market — Demand & Supply Zone Marking  
 **সিরিজ:** Trading in the Zone  
 **মূল ফাইল:** Hindi Demand & Supply in the Stock Market _ Demand & Supply Zone Marking _ Trading in the Zone _ Episode_3.docx  
 **মোট পৃষ্ঠা:** ৪৫  
-**এই Checkpoint-এ অনূদিত:** ১–৫  
+**এই Checkpoint-এ অনূদিত:** ১–১০  
 **অনুবাদের নীতি:** মূল বক্তব্য, আলোচনার ক্রম, উদাহরণ এবং Timestamp যথাসম্ভব অপরিবর্তিত রাখা হয়েছে। মূল ট্রান্সক্রিপশনে কোনো বাক্য অস্পষ্ট হলে তা অনুমান করে নতুন তথ্য যোগ করা হয়নি।
 
 ---
@@ -318,14 +318,223 @@ Leg-in Drop হোক বা Rally—এতে কোনো পার্থক�
 
 এগুলো ভালোভাবে মনে রাখুন। পরে Recording দেখার সময় Notes তৈরি করতে এই নিয়মগুলো কাজে লাগবে।
 
+
+## পৃষ্ঠা ৬
+
+**17:16 — Zone সম্পূর্ণ হওয়ার শর্ত এবং Leg-out-এর শক্তি**
+
+আবার বলছি, Demand Zone হোক বা Supply Zone—যেকোনো Zone সম্পূর্ণ করতে আমাদের তিনটি উপাদান প্রয়োজন: Leg-in, Base এবং Leg-out।
+
+Leg-out Candle অবশ্যই Explosive হতে হবে। Leg-out যত ভালো ও শক্তিশালী হবে, Zone তত বেশি শক্তিশালী হবে।
+
+সর্বনিম্ন শর্ত হলো Leg-in এবং Leg-out—দুটিই Exciting Candle হতে হবে। এটি প্রথম শর্ত। Leg-in ও Leg-out Exciting না হলে Zone সম্পূর্ণ হবে না।
+
+Leg-out Candle যত বেশি Explosive হবে, Zone তত বেশি শক্তিশালী হবে।
+
+আরও একটি নিয়ম:
+- Demand Zone-এর ক্ষেত্রে Leg-out সবসময় Green হবে।
+- Supply Zone-এর ক্ষেত্রে Leg-out সবসময় Red হবে।
+
+**18:01 — Leg-in-এর রং এবং একাধিক Candle থাকা**
+
+Leg-in যেকোনো রঙের হতে পারে—Red বা Green। Demand Zone কিংবা Supply Zone, দুই ক্ষেত্রেই Leg-in-এর রং যেকোনো হতে পারে।
+
+আরেকটি বিষয় হলো, একটি Zone-এ একাধিক Leg-in, একাধিক Base Candle এবং একাধিক Leg-out থাকতে পারে।
+
+ধরা যাক, কোনো Zone-এর মধ্যে একটি অতিরিক্ত Red Candle আছে, আরেকটি Leg-out Candle আছে, এবং আরও একটি Base Candle আছে। এতে কোনো সমস্যা নেই।
+
+**18:43 — Base, Leg-in ও Leg-out-এর সংখ্যা**
+
+Base Candle একটি, দুটি, তিনটি বা চারটি—যেকোনো সংখ্যক হতে পারে। আদর্শভাবে কোন Zone সবচেয়ে ভালো হয়, সেটি পরে আলোচনা করা হবে। আপাতত Base Candle-এর সংখ্যা নির্দিষ্ট নয়।
+
+একইভাবে একাধিক Leg-in Candle থাকতে পারে—একটি, দুটি বা তিনটি। একাধিক Leg-out Candle-ও থাকতে পারে।
+
+তবে Zone সম্পূর্ণ হওয়ার জন্য ন্যূনতম একটি করে থাকতে হবে:
+- একটি Leg-in
+- একটি Base
+- একটি Leg-out
+
+একাধিক Leg-in, একাধিক Leg-out এবং একাধিক Base Candle থাকা সম্ভব। Leg-out যত বেশি হবে, তত ভালো; আর সেগুলো যত বেশি Explosive হবে, Zone তত ভালো হওয়ার সম্ভাবনা থাকবে।
+
+**19:27 — দুর্বল Leg-out ও শক্তিশালী Leg-out-এর তুলনা**
+
+একটি বিষয় দ্রুত বুঝিয়ে দিচ্ছি। ধরা যাক, একটি RBR—Rally, Base, Rally—Formation আছে। এখানে Leg-out Candle-টি বেশ Explosive দেখাচ্ছে।
+
+এখন যদি এর পরিবর্তে কয়েকটি ছোট ছোট Leg-out Candle তৈরি হতো, তাহলে নিয়ম অনুযায়ী Zone হিসেবে সেটিকে চিহ্নিত করা যেত। কিন্তু সেই Zone-এর Leg-out ততটা শক্তিশালী হতো না।
+
+## পৃষ্ঠা ৭
+
+**20:09 — Leg-out শক্তিশালী না হলে Zone-এর মান**
+
+যদি এমন ছোট Leg-out Candle থাকত, তাহলে নিয়ম অনুযায়ী সেটিকে RBR হিসেবেই পড়া যেত। অর্থাৎ Zone বলা যেত, কিন্তু Zone-টি খুব শক্তিশালী হতো না।
+
+এ ধরনের Zone আমরা সাধারণত বিবেচনা করতে চাই না। তবে শেখার পর্যায়ে Marking অনুশীলনের জন্য সেগুলো চিহ্নিত করা হবে, যাতে Marking নিখুঁত হয়।
+
+এখানে দেখুন, তিনটি Leg-out Candle তৈরি হয়েছে। কিন্তু প্রথম Leg-out Candle-টির তুলনায় পরের তিনটি একত্র করেও সমান শক্তি দেখাতে পারছে না।
+
+**20:49 — একাধিক ছোট Leg-out বনাম একটি শক্তিশালী Leg-out**
+
+একদিকে প্রথম Leg-out Candle-টির শক্তি দেখুন, অন্যদিকে পরের তিনটি Candle একত্র করলে তাদের সম্মিলিত শক্তি কতটা হয়, তা দেখুন।
+
+তিনটি Leg-out Candle তৈরি হলেও সেগুলোর মোট Range বা Price Movement প্রথম শক্তিশালী Candle-এর সমানও নয়।
+
+তাই এমন Zone তুলনামূলক দুর্বল হবে। এর চেয়ে একটি শক্তিশালী ও ভালো Leg-out Candle পাওয়া উত্তম।
+
+মূল কথা হলো, Leg-out যত বেশি হবে তত ভালো হতে পারে, কিন্তু নিশ্চিত করতে হবে যে Leg-out শক্তিশালী, Explosive এবং Powerful Candle দিয়ে গঠিত। শুধু অনেকগুলো ছোট ছোট Leg-out থাকলেই হবে না।
+
+**21:31 — Chart-এ Pattern চেনার অনুশীলন**
+
+চলুন, Chart-এ ছোট একটি অনুশীলন করি। আমি Chart খুলছি। আপনারা Pattern শনাক্ত করুন।
+
+**22:13 — DBR Pattern চিহ্নিত করা**
+
+এখানে কোন Pattern দেখতে পাচ্ছেন? এটি DBR—Drop, Base, Rally Pattern।
+
+দেখুন, Price নিচে নেমে এসেছে—এটি Drop। এরপর Base Candle তৈরি হয়েছে। এখানে দুটি Base Candle আছে, যেখানে Buyer ও Seller-এর মধ্যে লড়াই চলছে। সেই লড়াইয়ের পর Price শক্তিশালী Rally করেছে।
+
+এখন পর্যন্ত শেখা নিয়ম অনুযায়ী Zone-টি কেমন—Strong, Normal, Very Strong, নাকি Poor?
+
+প্রযুক্তিগতভাবে এটি Very Strong। কেন?
+
+**22:54 — শক্তিশালী DBR এবং RBD Pattern**
+
+কারণ এখানে Leg-out কতটা শক্তিশালী, তা দেখুন। শুধু একটি নয়, পরপর দুটি Leg-out Candle আছে এবং দুটিই শক্তিশালী। তাই Zone-টিও শক্তিশালী।
+
+এবার বলুন, এটি কোন Pattern? এটি RBD—Rally, Base, Drop Pattern।
+
+প্রথমে Price ওপরে উঠেছে, তারপর Base Candle তৈরি হয়েছে এবং এরপর Price নিচে নেমেছে। এটি Supply Zone-এর Pattern।
+
+## পৃষ্ঠা ৮
+
+**23:35 — একাধিক Leg-in এবং RBR Pattern**
+
+এখানে একাধিক Leg-in আছে। কিন্তু এটি নিয়ে আমাদের চিন্তার কিছু নেই। আগেই বলা হয়েছে, একাধিক Leg-in, একাধিক Base এবং একাধিক Leg-out থাকতে পারে।
+
+আগের Demand Zone Pattern-এ একাধিক Leg-out ছিল; এই Pattern-এ একাধিক Leg-in Candle আছে। এতে কোনো সমস্যা নেই।
+
+এবার কোন Pattern? এটি RBR—Rally, Base, Rally Pattern।
+
+প্রথমে Rally হয়েছে, তারপর Base Candle তৈরি হয়েছে, এরপর আবার Rally অব্যাহত রয়েছে। Buyer ও Seller-এর লড়াইয়ের পরও Buyer-রা সুবিধাজনক অবস্থানে রয়েছে এবং Price-এর Rally চলতে থাকে।
+
+**24:22 — RBD ও DBD Pattern চেনা**
+
+এবার কোন Pattern? এটি খুব সহজ—RBD, অর্থাৎ Rally, Base, Drop Pattern।
+
+আরেকটি Pattern বাকি আছে। সেটি হলো DBD—Drop, Base, Drop। প্রথমে Drop, এরপর দুটি Base Candle এবং তারপর আবার Drop অব্যাহত রয়েছে।
+
+এভাবে চারটি Pattern নিয়েই অনুশীলন করা হলো। বক্তা লক্ষ্য করছেন যে অংশগ্রহণকারীদের উত্তর সঠিক হচ্ছে।
+
+**25:03 — Reversal ও Continuation Pattern**
+
+এবার Slide-এ ফিরে আসি। Demand Zone-এর দুটি Pattern এবং Supply Zone-এর দুটি Pattern রয়েছে। এর মধ্যে একটি করে Pattern আগের দিন আলোচনা করা হয়েছিল, আর আজ আরও একটি করে আলোচনা করা হলো।
+
+Demand Zone-এর প্রথম Pattern এবং Supply Zone-এর প্রথম Pattern—এই দুটিকে বলা হয় Reversal Pattern।
+
+অন্যদিকে Demand Zone-এর দ্বিতীয় Pattern এবং Supply Zone-এর দ্বিতীয় Pattern—এই দুটিকে বলা হয় Continuation Pattern।
+
+**25:48 — Pattern-এর নাম মনে রাখার নিয়ম**
+
+Reversal Pattern বলতে এই দুটি Pattern বোঝানো হচ্ছে। আর Continuation Pattern বলতে Demand Zone-এর দ্বিতীয় এবং Supply Zone-এর দ্বিতীয় Pattern বোঝানো হচ্ছে।
+
+কেন এই নাম দেওয়া হয়েছে, সেটি বুঝুন।
+
+Reversal Pattern-এর ক্ষেত্রে Price-এর দিক পরিবর্তন হয়। Price নিচে যাচ্ছিল, এরপর Base Candle তৈরি হলো এবং তারপর Price ওপরে গেল। একইভাবে Price ওপরে যাচ্ছিল, Base Candle তৈরি হওয়ার পর Price নিচে নেমে গেল।
+
+অর্থাৎ Price-এর Direction বা দিক উল্টে গেছে।
+
+Continuation Pattern-এর ক্ষেত্রে আগে Price যে দিকে যাচ্ছিল, Base Candle তৈরির পরও Price একই দিকে চলতে থাকে।
+
+**26:30 — Continuation Pattern-এর অর্থ**
+
+একটি ক্ষেত্রে আগে Price ওপরে যাচ্ছিল এবং Base Candle-এর পরও আবার ওপরে গেছে। অন্য ক্ষেত্রে আগে Price নিচে যাচ্ছিল এবং Base Candle-এর পরও নিচে গেছে।
+
+অর্থাৎ আগের Direction বজায় রয়েছে, তাই এগুলো Continuation Pattern।
+
+এখন প্রশ্ন হলো, এই দুই ধরনের Pattern-এর মধ্যে কোনটি বেশি শক্তিশালী?
+
+## পৃষ্ঠা ৯
+
+**27:11 — Reversal Pattern কি বেশি শক্তিশালী?**
+
+অংশগ্রহণকারীদের অধিকাংশের উত্তর হলো Reversal Pattern বেশি শক্তিশালী। বক্তা বলেন, তাঁদের মধ্যে অনেকে হয়তো আগে থেকেই এ বিষয়ে ক্লাস বা Recording দেখেছেন। তবে যারা প্রথমবার এই Pattern ও Structure দেখছেন, তাঁদের জন্য বিষয়টি বিস্তারিতভাবে ব্যাখ্যা করা হবে।
+
+**27:53 — Reversal Pattern-এ Buyer-এর শক্তি**
+
+প্রথমে Reversal Pattern-এর ঘটনাটি দেখুন। শুরুতে Price নিচে যাচ্ছিল। এর অর্থ Seller শক্তিশালী ছিল এবং Price-কে নিচের দিকে ঠেলে দিচ্ছিল।
+
+এরপর কিছু Buyer আসে এবং Seller-দের প্রতিযোগিতা করতে শুরু করে। Buyer ও Seller-এর মধ্যে লড়াই চলতে থাকে। শেষ পর্যন্ত সেই লড়াইয়ের ফলাফল হয়—Buyer-রা জিতে যায় এবং Price-কে ওপরে নিয়ে যায়।
+
+অর্থাৎ Seller-রা আগে সুবিধাজনক অবস্থানে ছিল এবং Price নিচে নামাচ্ছিল। Buyer-রা এসে শুধু Price-এর পতন থামায়নি, বরং Price-এর Direction-ই পরিবর্তন করে দিয়েছে।
+
+যারা Price-কে আগের Direction-এর সম্পূর্ণ বিপরীত দিকে নিয়ে যেতে পারে, তারা শক্তিশালী—কারণ তারা প্রতিকূল অবস্থায় কাজ করে ফলাফল বদলে দিয়েছে।
+
+**28:36 — Reversal Pattern-এ Seller-এর শক্তি**
+
+একইভাবে অন্য Reversal Pattern-এ Price প্রথমে ওপরে যাচ্ছিল। এরপর Price থেমেছে, কারণ Seller-রা এসে Price-এর অগ্রগতি আটকে দিয়েছে।
+
+শুধু থামিয়েই দেয়নি, Seller-রা Price-কে নিচের দিকে ঠেলে দিয়েছে। অর্থাৎ Buyer-দের তুলনায় Seller-দের চাপ বেশি হয়েছে, তাই Price নিচে নেমেছে।
+
+যে Price ওপরে যাচ্ছিল, সেটিকে থামিয়ে নিচের দিকে ঠেলে দেওয়া—এটি Seller-দের শক্তির পরিচয়।
+
+**29:17 — Continuation Pattern-এ কী ঘটে**
+
+এবার Continuation Pattern দেখুন। Price ওপরে যাচ্ছিল, অর্থাৎ Buyer-রা সুবিধাজনক অবস্থানে ছিল। কিছু Seller এসে প্রতিযোগিতা করেছে এবং কিছু সময়ের জন্য লড়াইও হয়েছে।
+
+কিন্তু লড়াইয়ের পরও Buyer-রাই সুবিধাজনক অবস্থানে থাকে এবং Rally অব্যাহত রাখে। Seller-রা Price-এর ওপর বড় কোনো প্রভাব ফেলতে পারেনি।
+
+অন্যদিকে Price নিচে যাচ্ছিল এবং Base Candle তৈরি হয়েছে। এর অর্থ কিছু Buyer এসে Seller-দের প্রতিযোগিতা করেছে। কিন্তু Buyer-রা Price-এর Direction পরিবর্তন করতে পারেনি। Seller-রাই শক্তিশালী থেকেছে এবং Price-কে নিচে নিয়ে গেছে।
+
+অর্থাৎ এই দুই Continuation Pattern-এ লড়াইয়ের আগে যে পক্ষ শক্তিশালী ছিল, লড়াইয়ের পরও সেই পক্ষই শক্তিশালী থাকে।
+
+## পৃষ্ঠা ১০
+
+**29:59 — Reversal বনাম Continuation-এর তুলনা**
+
+Continuation Pattern-এ আগে Buyer শক্তিশালী থাকলে লড়াইয়ের পরও Buyer শক্তিশালী থাকে। আগে Seller শক্তিশালী থাকলে লড়াইয়ের পরও Seller শক্তিশালী থাকে।
+
+কিন্তু Reversal Pattern-এ বিপরীত ঘটনা ঘটে। প্রথমে Seller শক্তিশালী ছিল, তারপর Buyer এসে প্রতিযোগিতা করে শুধু লড়াই করেনি—Price-এর Direction-ই পরিবর্তন করে দিয়েছে। Price ওপরে যাচ্ছিল, সেটিকে পুরোপুরি ঘুরিয়ে নিচে নিয়ে এসেছে।
+
+এ কারণে বাস্তব দৃষ্টিকোণ থেকে বলা যায়, সাধারণ পরিস্থিতিতে Reversal Pattern, Continuation Pattern-এর তুলনায় বেশি শক্তিশালী হতে পারে।
+
+তবে এর অর্থ এই নয় যে Continuation Pattern কখনো Trade করা যাবে না।
+
+**30:40 — Continuation Pattern-ও শক্তিশালী হতে পারে**
+
+Continuation Pattern-ও শক্তিশালী হতে পারে। কারণ সেটি কোনো Trend-এর Direction-এ থাকতে পারে—যেমন শক্তিশালী Uptrend বা শক্তিশালী Downtrend।
+
+Demand Zone-এর Continuation Pattern শক্তিশালী Uptrend-এর মধ্যে থাকতে পারে। Supply Zone-এর Continuation Pattern শক্তিশালী Downtrend-এর মধ্যে থাকতে পারে।
+
+তাই কোন পরিস্থিতিতে কোন Pattern বেশি শক্তিশালী হবে, তা Chart-এর অবস্থা দেখে নির্ধারণ করতে হবে। এর জন্য কিছু Parameter থাকবে।
+
+যদি Chart-এ এমন কোনো বিশেষ অবস্থা না থাকে, যা দিয়ে খুব শক্তিশালী Uptrend বা Downtrend চিহ্নিত করা যায়—অর্থাৎ সাধারণ Market Condition থাকে—তাহলে Demand-এর DBR (Drop–Base–Rally) এবং Supply-এর RBD (Rally–Base–Drop) Pattern-কে তুলনামূলক বেশি গুরুত্ব দেওয়া হবে।
+
+তবে অন্য Pattern-গুলো উপেক্ষা করা হবে না। পরিস্থিতির ওপর নির্ভর করে Continuation Pattern-ও কখনো Reversal Pattern-এর চেয়ে বেশি শক্তিশালী হতে পারে। বিশেষ করে Uptrend বা Downtrend-এর মধ্যে এমন হতে পারে।
+
+**31:22 — Leg-এর আকার নিয়ে প্রশ্ন**
+
+একজন অংশগ্রহণকারীকে উত্তর দিয়ে বক্তা বলেন, Leg ছোট হতে পারে, এতে সমস্যা নেই। তবে এত ছোট হওয়া যাবে না যে সেটি Base Candle-এর Range-এর মধ্যেই থেকে যায়।
+
+যদি Leg-এর সম্পূর্ণ Movement Base Candle-এর Range-এর ভেতরেই থেকে যায়, তাহলে সেটি প্রায় Base Candle-এর মতোই হয়ে যায়।
+
+**32:02 — Leg-in-এর ধরন নিয়ে প্রশ্ন**
+
+প্রশ্নের উত্তরে বক্তা বোঝাচ্ছেন, যদি Leg-in Candle-এর আগে Red Candle না থেকে Green Candle থাকে, তাহলে Pattern কীভাবে পড়তে হবে—এটি নিয়ে বিভ্রান্তি হতে পারে।
+
+আগে শেখানো নিয়ম অনুযায়ী Leg-in, Base এবং Leg-out দেখে Pattern পড়তে হবে। তবে সামগ্রিক Structure-ও দেখতে হবে।
+
+**32:45 — Overall Structure বিবেচনা**
+
+শুধু Leg-in, Base এবং Leg-out আলাদা করে দেখলে একরকম মনে হতে পারে। কিন্তু পুরো Structure একসঙ্গে দেখলে বোঝা যেতে পারে যে Leg-in Candle-টি আসলে ওই Base Candle-এর তুলনায় কী ভূমিকা পালন করছে।
+
+মূল বক্তব্যটি পরবর্তী পৃষ্ঠায় চলবে; এখানে মূল Transcript-এর এই পৃষ্ঠার লেখা শেষ হয়েছে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–৫ / ৪৫
-- পরবর্তী পৃষ্ঠা: ৬
+- অনূদিত পৃষ্ঠা: ১–১০ / ৪৫
+- পরবর্তী পৃষ্ঠা: ১১
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
-- এই নথি: প্রথম বাংলা অনুবাদ Checkpoint
