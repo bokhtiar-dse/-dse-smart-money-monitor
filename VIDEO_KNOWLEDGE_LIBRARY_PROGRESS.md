@@ -924,3 +924,11 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 30 ends during execution/Monthly-area discussion; no continuation invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 30/64 pages. Next batch: pages 31–35.
+
+
+## Episode 13 pages 26–30 timestamp audit correction — 2026-12-23
+- Final read-back audit detected that source timestamp `1:11:17` on page 28 was not included in the first translation pass.
+- Added the corresponding paragraph on Panic Selling, Demand Zone risk, institutional buying uncertainty and disciplined risk management.
+- Correction commit: `d682d52d10afa516b97d095ee095cdb78bcd36b3`; fetched back and verified.
+- Final timestamp audit for pages 26–30: PASS — all 20 timestamps present.
+- Page headings remain 30 sequential pages (1–30); raw Hindi DOCX unchanged.
