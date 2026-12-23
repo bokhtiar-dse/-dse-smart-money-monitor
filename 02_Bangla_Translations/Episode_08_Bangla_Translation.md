@@ -1453,13 +1453,125 @@ Confluence বা Coinciding সবচেয়ে ভালো—এ বিষয়�
 
 ---
 
+## পৃষ্ঠা ৪৬
+
+**2:06:54 — Aggressive Execution বনাম Higher Time Frame Location**
+
+বক্তা ব্যাখ্যা করেন, Execution Zone বা “অর্জুন” যত শক্তিশালীই হোক, হঠাৎ অস্বাভাবিক Selling Pressure এলে সেটি ব্যর্থ হতে পারে। কিন্তু Higher Time Frame Location বা “শ্রীকৃষ্ণ”-এর Location ভাঙতে তুলনামূলক অনেক বেশি শক্তিশালী চাপ প্রয়োজন। তাই Location-এর সমর্থন থাকলে Execution কিছুটা দুর্বল হলেও Trade সফল হওয়ার সম্ভাবনা বাড়তে পারে।
+
+তাঁর সংক্ষিপ্ত পরামর্শ: কোনো Execution Zone Aggressive হলেও যদি সেটি অত্যন্ত ভালো হয়, তাহলে সেটিকে বিবেচনা করা যায়। তবে Trading Journey-তে Coinciding এবং শক্তিশালী Aggressive—দুই ধরনের Setup-ই নিয়ম মেনে বিবেচনা করতে হবে।
+
+**2:07:36 — ১০০টি Trade-এর নিজস্ব Data তৈরি করুন**
+
+বক্তা পরামর্শ দেন, Rule-based Trading-এর ভিত্তিতে ১০০টি Trade সম্পন্ন করার সময় Aggressive এবং Coinciding—দুই ধরনের Setup-ই নথিভুক্ত করুন। এরপর নিজের Data বিশ্লেষণ করুন: ১০০টির মধ্যে কতটি Aggressive ছিল, সেগুলোর কতটি সেরা মানের ছিল, কতটি সফল হয়েছে; একইভাবে Coinciding Setup-এর ফল কী হয়েছে।
+
+এই তথ্য থেকে নিজের জন্য একটি Trading Notebook ও নিজস্ব নিয়ম তৈরি হবে। অন্যের মতামতের চেয়ে নিজের বাস্তব অভিজ্ঞতা থেকে পাওয়া Data অনেক বেশি কার্যকর হতে পারে।
+
+**2:08:16 — নিজের অভিজ্ঞতার ভিত্তিতে Rule তৈরি করুন**
+
+বক্তা বলেন, তিনি নিজের Trading জীবনে নিজে Trade নিয়ে, নিজের ভুল ও অনুভূতি পর্যবেক্ষণ করে নিয়ম তৈরি করেছেন। প্রতিটি Category-তে কতটি Trade হয়েছে, কতটি Stop Loss হয়েছে—এসব হিসাব রাখলে বোঝা যায় কোন ধরনের Setup-এ ফল ভালো হচ্ছে এবং কোথায় সমস্যা হচ্ছে।
+
+এরপর সেই অভিজ্ঞতা অনুযায়ী পরবর্তী ১০০টি Trade-এর নির্বাচন ও নিয়মে পরিবর্তন আনা যায়। নিজের পর্যবেক্ষণ ও লিখিত নোটকে গুরুত্ব দেওয়াই এখানে মূল শিক্ষা।
+
+## পৃষ্ঠা ৪৭
+
+**2:08:56 — প্রশ্ন: HDFC-তে দ্বিতীয়বার Zone Test হয়েছে কি?**
+
+বক্তা আগের Class-এর ব্যাখ্যা মনে করিয়ে দেন: Location একবার Test হয়ে Price সামান্য ওপরে চলে গেলেও যদি Execution-এ Entry না পাওয়া যায়, তাহলে পরিস্থিতি অনুযায়ী সেই Location আবার বিবেচনা করা যেতে পারে। Location আংশিকভাবে Test হলেও কিছু ক্ষেত্রে Trade নেওয়া সম্ভব।
+
+HDFC-এর উদাহরণে Entry পাওয়ার আগেই Location Test হয়েছিল। Axis Bank-এর উদাহরণেও একই ধরনের পরিস্থিতি দেখা গেছে। Axis-এর পরবর্তী আরেকটি Level-এর ক্ষেত্রে Price সেখানে পৌঁছানোর আগেই Location Test হয়ে গিয়েছিল। বাস্তব উদাহরণ থেকে শেখার বিষয় হলো—Location কিছুটা Test হলেও যদি Execution Level-এ উল্লেখযোগ্য কোনো দুর্বলতা না থাকে, তাহলে সেটি বিবেচনা করা যেতে পারে।
+
+**2:10:18 — প্রশ্ন: পরবর্তী Class কবে?**
+
+একজন শিক্ষার্থী জানতে চান, পরদিন Class হবে কি না। বক্তা জানান, তখনও পরদিনের জন্য নির্দিষ্ট কোনো পরিকল্পনা নেই। যদি কোনো পরিবর্তন হয়, তাহলে যথেষ্ট আগে জানানো হবে; জরুরি বা অনিবার্য পরিস্থিতি ছাড়া শেষ মুহূর্তে জানিয়ে শিক্ষার্থীদের অসুবিধায় ফেলতে চান না।
+
+**2:10:59 — প্রশ্ন: Overnight বা আগাম Order কীভাবে রাখবেন?**
+
+বক্তা বলেন, বর্তমানে কিছু Broker-এর Platform-এ Advanced Order Function রয়েছে। সেখানে নির্দিষ্ট Price-এ Future-এর কোনো সময় Entry বা Target কার্যকর হওয়ার জন্য Order আগে থেকেই রাখা যায়—যেমন Price ভবিষ্যতে নির্দিষ্ট Level-এ পৌঁছালে Order Trigger হবে। এ ধরনের সুবিধা Broker-এর Platform-এ পাওয়া যেতে পারে।
+
+## পৃষ্ঠা ৪৮
+
+**2:11:41 — প্রশ্ন: ২:১ Target বা Risk-Reward Ratio কী?**
+
+বক্তা একটি Chart-এর উদাহরণ দিয়ে বোঝান, Risk-এর তুলনায় Target দ্বিগুণ হলে সেটি ২:১ Risk-Reward Ratio। অর্থাৎ আপনি যতটুকু Risk নিচ্ছেন, সম্ভাব্য Reward তার দ্বিগুণ। উদাহরণে Entry ও Target-এর দূরত্বের তুলনায় Risk-এর দূরত্ব প্রায় দ্বিগুণ Reward নির্দেশ করছে।
+
+**2:12:23 — প্রশ্ন: Location ভালো, কিন্তু Execution নেই—কী করবেন?**
+
+একজন শিক্ষার্থী জানতে চান, কোনো Stock-এ Location ভালো হলেও Execution Zone না থাকলে কী করা উচিত। বক্তার উত্তর: Trade বাদ দিন। শুধু Location ভালো বলে জোর করে Execution তৈরি করা যাবে না।
+
+তিনি উদাহরণ দিয়ে বলেন, একটি Zone-কে গ্রহণযোগ্য দেখানোর জন্য একের পর এক দুর্বলতা উপেক্ষা করা ঠিক নয়—যেমন সেটি Tested, Base Candle বেশি, Closing ভালো নয় বা অন্য কোনো সমস্যা রয়েছে। কেনাকাটার সময় পছন্দের কিছু না পেয়ে জোর করে নিম্নমানের জিনিস কিনে নেওয়ার মতো এটি হবে। Trading-এ এমন আপস করা উচিত নয়।
+
+**2:13:04 — Demand-Supply কি Nifty ও Bank Nifty-তেও কাজ করে?**
+
+উত্তর: হ্যাঁ। যেকোনো Candlestick Chart-এ Demand ও Supply-এর ধারণা প্রয়োগ করা যায়—Nifty, Bank Nifty বা অন্য কোনো বাজারে। Candlestick একটি Universal Price Representation।
+
+বক্তা Cryptocurrency-এর উদাহরণ উল্লেখ করেন, তবে জানান যে তিনি নিজে Crypto Trade করেননি। অন্যরা সেখানে পদ্ধতিটি কাজ করার কথা বললেও নিজের কাছে যেসব বিষয় পরিষ্কার নয়, সেগুলোর বদলে পরিচিত Stock বা Commodity Market-এ কাজ করাই তাঁর পছন্দ।
+
+**2:13:44 — Supply Zone ভাঙার ক্ষেত্রে কোন Time Frame গুরুত্বপূর্ণ?**
+
+একজন শিক্ষার্থী বলেন, Supply Zone-ও কি Higher Time Frame-এর শক্তিশালী Demand-এর প্রভাবে ভেঙে যায়? বক্তা সম্মতি জানান এবং স্পষ্ট করেন—এখানে Higher Time Frame Supply-এর কথা বলতে হবে, Lower Time Frame Supply-এর নয়। উদাহরণ হিসেবে Daily Supply-এর তুলনায় Monthly বা Weekly-এর মতো উচ্চতর Time Frame-এর Supply বিবেচনার কথা বলেন। Intermediate Time Frame-এর ভূমিকা নিয়েও আলোচনা চলতে থাকে।
+
+## পৃষ্ঠা ৪৯
+
+**2:14:26 — প্রশ্ন: Daily Trade-এ Intermediate Time Frame কীভাবে ব্যবহার করবেন?**
+
+প্রশ্নটি পুরোপুরি পরিষ্কার না হলেও বক্তা সম্ভাব্য অর্থ ধরে ব্যাখ্যা করেন। Daily Execution-ভিত্তিক Long Trade হলে Intermediate Time Frame-এ Supply Zone দেখতে হবে, যাতে Target নির্ধারণ করা যায়। আর Daily Execution-ভিত্তিক Short Trade হলে Intermediate Time Frame-এ Demand Zone দেখতে হবে।
+
+অর্থাৎ Long Trade-এর সম্ভাব্য Target হিসেবে ওপরের Supply এবং Short Trade-এর Target হিসেবে নিচের Demand Zone বিবেচনা করা হয়। Intermediate Time Frame-এর আরেকটি কাজ হলো Trend যাচাই করা।
+
+**2:15:07 — প্রশ্ন: আপনার সর্বশেষ Stop Loss কোন Trade-এ হয়েছিল?**
+
+বক্তা বলেন, তাঁরও নিয়মিত Stop Loss হয়; এটি Trading-এর স্বাভাবিক অংশ। কোনো Trader-এর Ledger-এ সব Trade সবুজ হবে—এমন বাস্তবসম্মত নয়।
+
+Stop Loss হলে তিনি নিয়মমাফিক Exit করেন, Loss Book করেন এবং সেটি নিয়ে অযথা হতাশ না হয়ে পরবর্তী Trade-এ মনোযোগ দেন। যদি মনে হয় কোনো গুরুত্বপূর্ণ বিষয় তাঁর চোখ এড়িয়ে গেছে, তাহলে সেটি নোট করে রাখেন। আর যদি নিজের বিশ্লেষণে কোনো ভুল না থাকে, তাহলে সেটিকে স্বাভাবিক ফল হিসেবে মেনে নিয়ে এগিয়ে যান।
+
+**2:15:48 — Stop Loss থেকে শেখা, কিন্তু ১০০% সঠিক হওয়ার চেষ্টা নয়**
+
+Stop Loss-এর পর নিজের বিশ্লেষণ পর্যালোচনা করতে হবে—কোনো Point বাদ পড়েছিল কি না। ভুল থাকলে তা লিখে রাখতে হবে, যাতে পরবর্তী সময়ে সংশোধন করা যায়। কিন্তু সব নিয়ম মেনে Trade নেওয়ার পরও Stop Loss হলে সেটি মেনে নিতে হবে।
+
+Target ও Stop Loss—দুটিই Trading-এর অংশ। কোনো Trader-এর সব Trade লাভজনক হবে না। তাই প্রতিটি Loss-কে ব্যক্তিগত ব্যর্থতা মনে না করে নিয়মভিত্তিকভাবে পরবর্তী Trade-এ যেতে হবে।
+
+**2:16:36 — প্রশ্ন: Scalping কী এবং কখন ব্যবহার করবেন?**
+
+বক্তা বলেন, আপাতত Scalping শব্দটি নিয়ে ভাবার দরকার নেই। এখনকার শেখার বিষয় হলো WIT ও MIT-ভিত্তিক Trade এবং সেগুলোর Practice। পরবর্তী সময়ে Intraday Trading শেখানো হবে; Scalping আরও পরের ধাপ।
+
+এ পর্যায়ে Scalping শুরু করার চেষ্টা না করে অন্তত কয়েক মাস থেকে এক-দুই বছর পর্যন্ত প্রয়োজনীয় ভিত্তি তৈরি করার কথা তিনি বলেন। OCR-এ সময়সংক্রান্ত বাক্যটি কিছুটা অস্পষ্ট; তাই নির্দিষ্ট সময়কে বাধ্যতামূলক নিয়ম হিসেবে ধরা উচিত নয়।
+
+## পৃষ্ঠা ৫০
+
+**2:17:18 — প্রশ্ন: Analysis শুরু করবেন Higher Time Frame থেকে, নাকি Lower Time Frame থেকে?**
+
+বক্তা বলেন, বর্তমান পদ্ধতিতে Higher Time Frame থেকে Lower Time Frame-এর দিকে এগোতে হবে। তিনি Tata Motors-এর উদাহরণ দিয়ে Daily Chart-এ ভালো Execution দেখা গেলেও সেটি সরাসরি গ্রহণ না করে আগে Trend ও Location যাচাই করার প্রক্রিয়া ব্যাখ্যা করেন।
+
+**2:17:59 — Daily Execution-এর জন্য Weekly Trend ও Monthly Location**
+
+ধরা যাক, Daily Chart-এ একটি ভালো Execution Zone পাওয়া গেল। Long Trade নেওয়ার আগে Weekly Chart-এ Trend Up আছে কি না দেখতে হবে। Weekly Trend অনুকূলে থাকলে এরপর Monthly Chart-এ Demand Location খুঁজতে হবে।
+
+যদি Weekly Trend Down হয়, তাহলে Daily Execution ভালো দেখালেও Long Trade-এর ক্ষেত্রে সমস্যা তৈরি হবে। Trend Up থাকলে বিশ্লেষণ চালিয়ে Monthly Location যাচাই করা যায়।
+
+**2:18:40 — Aggressive Execution-এর ক্ষেত্রে Location-এর দূরত্ব**
+
+Monthly Demand Zone অনেক দূরে থাকলে Daily Execution-কে Aggressive Setup হিসেবে বিবেচনা করতে হতে পারে। তবে Higher Time Frame Supply Zone থেকে Price বাধা পাচ্ছে কি না, সেটিও দেখতে হবে। সবকিছু ভালো হলে এবং Trend অনুকূলে থাকলে Aggressive Execution বিবেচনা করা যায়।
+
+**2:19:27 — Quarterly Location-এর উদাহরণ**
+
+বক্তা Maruti-এর Quarterly Demand Zone-এর উদাহরণ দেন। Quarterly Location বিবেচনা করলে পরবর্তী ধাপ হলো Monthly Chart-এ Trend এবং Weekly Chart-এ Execution দেখা। অর্থাৎ Quarterly Location → Monthly Trend → Weekly Execution—এই ক্রমে বিশ্লেষণ করা যায়।
+
+**2:20:08 — আরও Higher Time Frame যাচাইয়ের প্রসঙ্গ**
+
+Quarterly Execution নেওয়ার কথা ভাবলে তার ওপরের Time Frame-গুলোও দেখতে হবে—যেমন Half-Yearly ও Yearly। Yearly Chart-এ এমন Demand Zone আছে কি না, যা Quarterly Setup-কে Support করছে, এবং Half-Yearly Trend Up কি না—এসব যাচাইয়ের কথা বলা হয়।
+
+বক্তা Yearly Location-এর একটি উদাহরণ দেখাতে গিয়ে বলেন, Location আগে Test হয়েছিল কি না, সেটিও দেখতে হবে। এই পৃষ্ঠার শেষ অংশে বাক্য অসম্পূর্ণ; পরবর্তী পৃষ্ঠায় আলোচনা চলেছে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 8 — Trade Score: How to Find Best Trade Setup
 - Raw Transcript: 58 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৪৫ / ৫৮
-- সর্বশেষ Checkpoint: পৃষ্ঠা ৪১–৪৫
+- অনূদিত পৃষ্ঠা: ১–৫০ / ৫৮
+- সর্বশেষ Checkpoint: পৃষ্ঠা ৪৬–৫০
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৪৬–৫০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৫১–৫৫
