@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 59/59 pages | Complete | Complete | Complete; next Episode by lowest incomplete number |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 59/59 pages | Complete | Complete | Complete |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -539,3 +539,7 @@ Episode 6 checkpoint update:
 - Technical research preserves the agreed 13-point score; new concepts are candidates only pending formal definitions and DSE backtesting.
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
+| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 5/61 pages | Pending | Pending | Resume pages 6–10 |
+
+## Hindi Episode transcript inventory checked — 2026-12-23
+Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
