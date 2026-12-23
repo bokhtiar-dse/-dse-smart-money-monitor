@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, 56 pages | 40/56 pages | In progress; pages 1–40 committed and verified | Pending until translation complete | Next pages 41–45 |
+| 15 — Revision Class | Yes, 56 pages | 45/56 pages | In progress; pages 1–45 committed and verified | Pending until translation complete | Next pages 46–50 |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -1252,3 +1252,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source timestamps retained: 1:27:47, 1:28:27, 1:29:08, 1:29:48, 1:30:30, 1:31:10, 1:31:52, 1:32:33, 1:33:15, 1:33:56, 1:34:36, 1:35:17, 1:35:57, 1:36:39, 1:37:20, 1:38:02, 1:38:44, 1:39:26.
 - OCR-unclear portions were not reconstructed. The final sentence on page 40 is incomplete and has not been invented. Raw Hindi DOCX unchanged.
 - Episode 15 progress: 40/56 pages. Next batch: pages 41–45.
+
+
+## Episode 15 checkpoint — pages 41–45
+- Original Hindi DOCX pages 41–45 read directly from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 41–45 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `675a4b5eb2e7cf92221f73f408a36ec1f6c973e7`; fetched back and verified.
+- Translation file verification: exactly 45 page headings, pages 1–45 sequential with no missing or duplicate page headings; all 18 source timestamps from this batch are present.
+- Topics: Trade Score comparison; Leg-out/Leg-in relationship; Mahabharata analogy for Location and Execution; Higher Time Frame support and Confluence; good-Zone definition; Entry Types 1, 2 and 3; individual Risk Management and Trading Psychology; recurring Risk Management revision; maximum 10 quality Trades; 50% Accuracy and 2% risk example; Quality over Quantity; Location/Trend/Execution alignment; limits of control over Market movement and adherence to Trading Rules.
+- The source page 45 ends mid-sentence; no missing continuation was invented. OCR-unclear portions were not guessed.
+- Episode 15 progress: 45/56 pages. Next batch: pages 46–50.
