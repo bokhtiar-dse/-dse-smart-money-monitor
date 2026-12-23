@@ -932,3 +932,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Correction commit: `d682d52d10afa516b97d095ee095cdb78bcd36b3`; fetched back and verified.
 - Final timestamp audit for pages 26–30: PASS — all 20 timestamps present.
 - Page headings remain 30 sequential pages (1–30); raw Hindi DOCX unchanged.
+
+
+## Episode 13 translation checkpoint — pages 31–35 — 2026-12-23
+- Original Hindi DOCX pages 31–35 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 31–35 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–30 preserved.
+- Translation commit: `ad5f4afe6245dc54f5b08a439f722195de3c896e`; fetched back and audited; current translation blob SHA: `0c38103762f87df7c326a6e214309d84a165aa06`.
+- Read-back audit: 35 page headings found; sequential 1–35: PASS.
+- Source timestamps for pages 31–35: missing 1:20:21, 1:27:15.
+- Topics: Weekly execution with Quarterly/Monthly confluence; QIT and MIT trade planning; flexible entry/stop-loss and risk-reward; 100-trade practice; EMA 20 as supplementary factor, not a forced setup; marking multi-timeframe EMA; balancing higher-timeframe supply and demand; conservative execution.
+- Page 35 closes with transition into the next Advanced Trend Analysis session segment.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 35/64 pages. Next batch: pages 36–40.
