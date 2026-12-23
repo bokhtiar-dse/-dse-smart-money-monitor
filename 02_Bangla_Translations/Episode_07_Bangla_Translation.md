@@ -869,13 +869,158 @@ Location Timeframe এবং Trending Timeframe—এই দুইটি মি�
 
 ---
 
+
+
+## পৃষ্ঠা ২৬
+
+**1:18:55 — Execution Zone Location Zone-এর Distal Line-এর বাইরে হতে পারবে না**
+
+একটি প্রশ্ন এসেছে—Location Timeframe-এর Demand Zone-এর নিচে যদি Daily Chart-এ আরেকটি Demand Zone থাকে, সেটিও কি বিবেচনা করা যাবে? উদাহরণে Base Candle বেশি, কিন্তু দুটি Leg-out Candle রয়েছে। Base Candle কম হলে Zone-টি ভালো হতে পারত—তাহলে কি সেটিও Plan করা যাবে?
+
+বক্তা বলছেন, Location Timeframe-এর Demand Zone-এর Distal Line পর্যন্তই Execution-এর Demand Zone Mark করতে হবে। এর নিচে আর Mark করা যাবে না। একইভাবে যদি Overall View Short হয়, তাহলে Execution Timeframe-এর Supply Zone-ও Location Timeframe-এর Supply Zone-এর Distal Line পর্যন্ত সীমাবদ্ধ রাখতে হবে।
+
+**1:19:37 — Long ও Short-এর জন্য Higher Timeframe Boundary**
+
+Monthly Chart-এ ফিরে দেখা হচ্ছে। Buy Plan হলে Execution-এর Entry/Zone Location Timeframe-এর Demand Zone-এর Distal Line-এর উপরে থাকতে হবে। Short Plan হলে Execution-এর Setup Location Timeframe-এর Supply Zone-এর Distal Line-এর নিচে থাকতে হবে।
+
+কারণ Price যদি Higher Timeframe-এর Demand Zone-এর Distal Line ভেঙে নিচে চলে যায়, তাহলে Monthly Demand Zone-ই অকার্যকর হয়ে যেতে পারে। সেই Higher Timeframe Demand Zone নষ্ট হয়ে যাওয়ার পর তার নিচের Daily Demand Zone-এ Buy করার যুক্তি দুর্বল হয়ে যায়।
+
+**1:20:18 — Federal Bank: Supply Zone না থাকলে কী করবেন?**
+
+এবার Federal Bank-এর উদাহরণ নেওয়া হচ্ছে। Monthly Timeframe খুলে Monthly Income Trade-এর Location Marking করতে হবে। প্রথমে নিকটতম Demand ও Supply Zone Mark করার কথা।
+
+**1:21:00 — All-time High-এ Supply Zone না থাকলে**
+
+বক্তা প্রশ্ন করছেন, এখানে Supply Zone আছে কি না। উত্তর—না। Stock All-time High-এ রয়েছে; উপরে কোনো Supply Zone না থাকলে জোর করে Supply Zone Mark করার প্রয়োজন নেই। Demand Zone Mark করাই যথেষ্ট।
+
+**1:21:41 — Supply Zone না থাকলে Retracement Step বাদ**
+
+Supply Zone না থাকলে Demand ও Supply Proximal Line-এর মধ্যে Retracement Tool বসানোর Step-ও প্রয়োজন নেই। Supply Zone কল্পনা করে Temporary Marking তৈরি করার দরকার নেই। সোজা Trend-এর সঙ্গে চলতে হবে।
+
+এখানে Demand Zone পাওয়া গেছে। এখন Intermediate Timeframe—Weekly Chart-এ Trend Up কি না দেখতে হবে।
+
+## পৃষ্ঠা ২৭
+
+**1:22:21 — Supply Zone থাকলে Retracement ও Section নির্ধারণ**
+
+যদি Supply Zone থাকত, তাহলে তার Proximal Line থেকে Demand Zone-এর Proximal Line পর্যন্ত Retracement Tool বসানো হতো। এরপর Current Market Price কোন Section-এ রয়েছে তা দেখা হতো এবং Trend Check করা হতো।
+
+কিন্তু Supply Zone না থাকায় এই Step প্রয়োজন নেই। এখন Weekly Chart-এ Trend দেখা হচ্ছে। Trend Uptrend; তাই Buy View তৈরি হয়েছে।
+
+**1:23:01 — Demand Zone-এর সঙ্গে Uptrend থাকা প্রয়োজন**
+
+Weekly Trend Uptrend হলে Demand Zone-এর সঙ্গে Buy View সমর্থন পায়। কিন্তু Weekly Trend Downtrend হলে Buy View ততটা শক্তিশালী হতো না। Demand Zone পাওয়া গেলেও Downtrend-এর মধ্যে সেটি পাওয়া গেলে সতর্ক হতে হবে।
+
+Very Low on the Curve-এ খুব শক্তিশালী Demand Zone পাওয়া গেলে আলাদা বিবেচনা হতে পারে, তবে সাধারণভাবে Demand Zone-এর সঙ্গে Intermediate Timeframe-এ Uptrend থাকা দরকার।
+
+যদি Supply Zone থাকত, তাহলে Retracement Tool বসিয়ে Section নির্ধারণ করে Trend Check করা হতো। এখানে Supply Zone নেই, তাই ওই Step বাদ দিয়ে সরাসরি Weekly Trend দেখা হয়েছে।
+
+**1:23:41 — All-time Low-এর দিকে যাওয়া Stock-এর বিপরীত উদাহরণ**
+
+এখন এমন Stock-এর উদাহরণও দেখা হবে, যা All-time Low-এর দিকে যাচ্ছে। সেখানে Demand Zone নাও পাওয়া যেতে পারে; বরং Supply Zone পাওয়া যেতে পারে। এমন Stock-এর Trend সাধারণত Downtrend হওয়ার সম্ভাবনাই বেশি।
+
+একইভাবে All-time High-এ থাকা Stock-এর ক্ষেত্রে Demand Zone পাওয়া এবং Trend Up থাকা—এই দুটি বিষয় প্রায়ই একে অপরকে Support করে। খুব কম ক্ষেত্রে All-time High-এর Stock-এ Monthly Location দেখার পর Weekly Trend Down পাওয়া যেতে পারে।
+
+**1:24:21 — All-time High ও All-time Low-এর স্বাভাবিক প্রবণতা**
+
+All-time High-এ থাকা Stock-এর ক্ষেত্রে Demand Zone পাওয়া, Supply Zone না থাকা এবং Trend Up থাকা—এই শর্তগুলো অনেক সময় স্বাভাবিকভাবেই একে অপরকে Support করে। বিপরীতভাবে All-time Low-এর দিকে যাওয়া Stock-এ Supply ও Downtrend দেখা যেতে পারে।
+
+**1:25:04 — Daily Chart-এ Execution Zone খোঁজা**
+
+Monthly Location Marking এবং Weekly Trend Check শেষ। এখন Daily Execution Timeframe-এ যেতে হবে। শিক্ষার্থীদের আগে Mark না করেই Chart-এ কতগুলো Demand Zone দেখা যাচ্ছে তা বলতে বলা হচ্ছে। অধিকাংশের চোখে দুটি Demand Zone পড়ছে।
+
+## পৃষ্ঠা ২৮
+
+**1:25:45 — Daily Chart-এ একাধিক Demand Zone**
+
+Chart-এ একটি Demand Zone ইতিমধ্যে কাজ করেছে। অতীতের কোনো তারিখে Trade Plan করলে Monthly Candle Close হয়ে থাকতে পারে এবং Monthly Leg-out-ও তৈরি হয়ে থাকতে পারে। আরেকটি Demand Zone-ও রয়েছে। এভাবে মোট তিনটি Demand Zone দেখা যেতে পারে।
+
+তবে একটি Zone-এর Closing ভালো নয় এবং সেখানে Single Leg-out Candle রয়েছে। এমন Zone Execution-এর জন্য সাধারণত বাদ দেওয়া হবে।
+
+**1:26:25 — Uptrend-এ সাধারণ Demand Zone-ও কাজ করতে পারে**
+
+Stock All-time High-এর দিকে যাচ্ছে এবং Buying Pressure চলমান। তাই একটি সাধারণ Demand Zone থেকেও Price Move করেছে।
+
+Uptrend-এ সাধারণ Demand Zone-ও কাজ করতে পারে; Downtrend-এ সাধারণ Supply Zone-ও কাজ করতে পারে। সমস্যা হয় যখন Trend-এর বিপরীতে Trade করতে হয়। তখন শক্তিশালী Quality দরকার হয়।
+
+তাই কোনো সাধারণ Demand Zone কাজ করলেও, Execution-এর জন্য আমরা সেটি সবসময় Trade করব না। যদি তার Closing ভালো হতো এবং Price যথাযথভাবে বেরিয়ে এসে আবার ফিরে আসত, তাহলে Execution-এর জন্য বিবেচনা করা যেত। Execution Timeframe-এ Closing Concept পরীক্ষা করা হবে।
+
+**1:27:06 — দ্বিতীয় Demand Zone Mark করা**
+
+প্রথম Demand Zone-এর Closing ভালো নয়, তাই সেটি বাদ দেওয়া হবে—Price সেখান থেকে উঠেছে কি না, তা আলাদা বিষয়।
+
+এর নিচে আরেকটি Demand Zone রয়েছে। সেখানে Textbook-এর মতো পরিষ্কার Base Candle না থাকলেও Zone Mark করা যায়। আগের Class-এ Origin Concept শেখানো হয়েছে; তাই অকারণে খুব Aggressive Entry নেওয়ার জন্য উপরের Candle-কে Base হিসেবে ধরার প্রয়োজন নেই।
+
+## পৃষ্ঠা ২৯
+
+**1:27:48 — Origin ও Pending Orders-এর কারণে একাধিক জায়গা থেকে Reaction**
+
+Price Structure অনুযায়ী ছোটখাটো Marking Adjustment করা যায়। বক্তা D-Mart-এর উদাহরণ উল্লেখ করছেন: যে Origin-এর জন্য অপেক্ষা করা হচ্ছিল, Price সেখানে পৌঁছায়নি; কিন্তু Demand Zone-এর অন্য অংশে Entry পাওয়া গিয়েছিল। ওই Area থেকেই Price প্রায় 4–5% উপরে গিয়েছিল।
+
+আগের Class-এ বোঝানো হয়েছিল, Demand Zone-এর মধ্যে বিভিন্ন জায়গায় Pending Orders থাকতে পারে। তাই Price একাধিক জায়গা থেকেই React করতে পারে। একটি বড় Origin থাকলেও তার আগে ছোট Pending Order Area থাকতে পারে।
+
+**1:28:31 — কোন Pending Order Area থেকে বেশি Reaction হতে পারে**
+
+Demand Zone-এর মধ্যে একাধিক Pending Order Area থাকতে পারে—একটি এখানে, আরেকটি সেখানে এবং সবচেয়ে বেশি Pending Order হয়তো মূল Origin-এ। Price এদের যেকোনো জায়গা থেকে Move করতে পারে।
+
+অনেক উদাহরণে দেখা যায়, মাঝামাঝি অংশ থেকেও Reaction হয়। তবে Trend Up, Closing ভালো এবং অন্যান্য শর্ত ঠিক থাকলে Price কখনো Wick-এর কাছ থেকেই উপরে যেতে পারে। Trend Down বা Closing-এ সমস্যা থাকলে Price আরও নিচে নেমে দুই Pending Order Area-এর মাঝামাঝি বা মূল Bottom পর্যন্ত আসতে পারে।
+
+পরিস্থিতি অনুযায়ী Entry, Stop-loss ও Target Adjust করতে হবে।
+
+**1:29:13 — Federal Bank-এর দ্বিতীয় Demand Zone**
+
+এবার Federal Bank-এর দ্বিতীয় Demand Zone দেখা হচ্ছে। দুটি Zone-এর মধ্যে কোনটি বেশি Powerful মনে হচ্ছে—প্রশ্ন করা হলে Demand Zone 2-কে বেশি Powerful বলা হচ্ছে।
+
+Demand Zone 1-এও সবকিছু খারাপ নয়, তবে এর Closing ভালো নয়। প্রশ্ন হলো, Closing ভালো না হলে কি Zone কখনো বিবেচনা করা যাবে না?
+
+**1:29:55 — Closing দুর্বল হলে Supporting Factor প্রয়োজন**
+
+বর্তমান নিয়ম অনুযায়ী Execution Timeframe-এ Closing অবশ্যই দেখতে হবে। তবে ভবিষ্যতে কোনো Supporting Factor দিয়ে দুর্বল Closing-এর বিষয়টি Compensate করা যায় কি না, তা শেখানো হবে।
+
+উদাহরণ হিসেবে Federal Bank-এর Demand Zone-এ Price থাকলে Bank Nifty-ও Demand Zone-এ থাকতে পারে। তখন Sector বা Market Support পাওয়া যেতে পারে। অর্থাৎ দুর্বল Closing থাকলে অন্য কোনো শক্তিশালী Supporting Factor থাকতে হবে।
+
+## পৃষ্ঠা ৩০
+
+**1:30:37 — Very Low on the Curve-এর Demand Zone ও Origin**
+
+এখন দুটি Demand Zone-এর মধ্যে কোনটি ভালো, তা বিবেচনা করা হচ্ছে। একটি Zone Very Low on the Curve-এ নয়; অন্যটি Very Low on the Curve-এ রয়েছে।
+
+Very Low on the Curve-এ থাকা Demand Zone-কে Origin-এর Demand Zone বলা হচ্ছে। বক্তার মতে, এমন Origin Zone থেকে Reaction হওয়ার সম্ভাবনা বেশি হতে পারে; কেন বেশি, তা পরের Class-এ উদাহরণ দিয়ে বোঝানো হবে।
+
+Demand Zone 1 এবং Demand Zone 2-এর মধ্যে কোনটি নেওয়া উচিত, তার চূড়ান্ত উত্তর পরের Class পর্যন্ত অপেক্ষা করতে বলা হচ্ছে।
+
+**1:31:17 — Higher Timeframe Location-এর Distal Line-এর নিচের Zone**
+
+আরেকটি Demand Zone দেখা যাচ্ছে, যা Higher Timeframe Location Zone-এর Distal Line-এর নিচে। Price যদি সেখানে পৌঁছায়, তাহলে আগে Higher Timeframe-এর Demand Zone ভেঙে ফেলতে হবে। তাই ওই নিচের Zone-কে বর্তমান পরিকল্পনায় বিবেচনা করার যুক্তি নেই।
+
+ভবিষ্যতে Trap বিষয়ক একটি Class-এ এই ধরনের Zone-এর আলাদা ভূমিকা আলোচনা করা হবে। আপাতত সেটি নিয়ে চিন্তা করার প্রয়োজন নেই।
+
+**1:32:04 — Base Candle-এর Opening ও Origin-এর গুরুত্ব**
+
+বক্তা বলছেন, আগের Class-এ Base Candle কিছুটা Exciting দেখালেও Origin-কে অগ্রাহ্য করা যাবে না—এই Scenario-টি আলোচনা করা হয়েছিল। তাই শিক্ষার্থীদের আগের দিনের Recording আবার দেখতে বলা হচ্ছে।
+
+এখানে যদি Base Candle হিসেবে ধরা Candle-এর Opening অন্য জায়গায় হতো, তাহলে Structure-এর চেহারা কিছুটা আলাদা হতো। বক্তা সেই Price Action ও Origin-এর সম্পর্ক ব্যাখ্যা করতে শুরু করছেন; আলোচনা পরবর্তী পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 7 — Multiple Time Frame Analysis
 - Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২৫ / ৫২
+- অনূদিত পৃষ্ঠা: ১–৩০ / ৫২
+- এই Checkpoint: পৃষ্ঠা ২৬–৩০
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
+
+## Checkpoint Status
+
+- Episode: 7 — Multiple Time Frame Analysis
+- Raw Transcript: 52 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–৩০ / ৫২
 - সর্বশেষ Checkpoint: পৃষ্ঠা ২১–২৫
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
