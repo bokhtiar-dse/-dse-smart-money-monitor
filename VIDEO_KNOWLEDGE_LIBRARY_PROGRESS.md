@@ -21,6 +21,7 @@ Last verified: 2026-12-23
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
+| 6 — Price Action Behind the Candles | Yes, 59 pages | 5/59 pages | Pending | Pending | Resume pages 6–10 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -67,10 +68,20 @@ Last verified: 2026-12-23
 - Episode 5 complete: all 51 translation pages and both separate research documents committed and read-back verified.
 - Next: inspect Episode 6 raw DOCX and begin its translation.
 
+
+## Episode 6 — Price Action Behind the Candles
+- Raw source: ChatGPT Library DOCX, 59 pages; raw file unchanged.
+- Translation: `02_Bangla_Translations/Episode_06_Bangla_Translation.md`
+- Completed: pages 1–5 of 59.
+- Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified; page headings and timestamps checked).
+- Technical Points Research: pending until translation complete.
+- Trading Strategy Research: pending until translation complete.
+- Next: pages 6–10.
+
 ## Episode inventory found in ChatGPT Library
 Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
 Episodes 1, 2, and 17 were not found in the earlier inventory. Recheck if new source files are added.
-- Next episode to inspect: Episode 6.
+- Next episode to inspect: Episode 6 (resume pages 6–10).
 
 ## Resume protocol
 1. Read this tracker and inspect the latest GitHub commits.
