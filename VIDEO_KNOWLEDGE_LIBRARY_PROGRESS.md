@@ -22,6 +22,7 @@ Last verified: 2026-12-23
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
+| 7 — Multiple Time Frame Analysis | Yes, 52 pages | 5/52 pages | Pending | Pending | Resume pages 6–10 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -137,3 +138,10 @@ Episode 6 checkpoint update:
 - Episode 6 Trading Strategy Research commit: `f845de911c4852ff466bd01ad7ceba964d315299` — fetched back; 12 sections verified.
 - Episode 6 complete: translation 59/59, Technical Points Research and Trading Strategy Research all committed and read-back verified.
 - Next incomplete episode: Episode 7 — Multiple Time Frame Analysis.
+
+## Episode 7 — Multiple Time Frame Analysis
+- Raw source: ChatGPT Library DOCX, 52 pages; raw file unchanged.
+- Translation: `02_Bangla_Translations/Episode_07_Bangla_Translation.md`
+- Pages 1–5 translated and committed: `a5c4808c7106ea03b2545ddca3a91e63e6b094a1`.
+- Next: translate pages 6–10, then commit and verify the checkpoint.
+- Technical Points Research and Trading Strategy Research: pending until translation is complete.
