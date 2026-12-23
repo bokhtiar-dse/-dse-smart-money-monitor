@@ -391,3 +391,144 @@ Stop Loss Hit হওয়ার পর Exit করতে কোনো সমস্
 তিনি আরও সতর্ক করেন, কোনো Stock-এ Explosive Move বা Gap দেখা গেলেই সেটি নিয়ে অপ্রয়োজনীয় বিতর্কে জড়ানোর দরকার নেই। এমনকি ভালো Technical Structure থাকলেও কোনো Stock ভেঙে যেতে পারে। কোনো Setup-ই শতভাগ নিশ্চিত নয়।
 
 **পৃষ্ঠা ১৫-এর শেষাংশ:** বক্তা ব্যাখ্যা করছেন, ভালো Technical Structure থাকলেও কোনো Setup ব্যর্থ হতে পারে; তাই Risk Management ও নিয়মভিত্তিক Execution অপরিহার্য। মূল আলোচনা পরবর্তী পৃষ্ঠায় অব্যাহত।
+
+
+## পৃষ্ঠা ১৬
+
+**40:53 — ১০০টি Trade দিয়ে Trading System যাচাই**
+
+বক্তা বলেন, কোনো Setup ব্যর্থ হলে তার কারণ হিসেবে Location বা Trend-এর দুর্বলতা চিহ্নিত করা যেতে পারে। আবার এমনও হতে পারে যে দৃশ্যমান কোনো ত্রুটি না থাকা সত্ত্বেও একটি Setup ব্যর্থ হয়েছে। কিন্তু প্রশ্ন হলো, ১০০টি এমন Trade নিলে সবগুলোই কি ব্যর্থ হবে? পর্যাপ্ত Trade Record ছাড়া শুধু কয়েকটি ব্যর্থতার ভিত্তিতে সিদ্ধান্ত দেওয়া ঠিক নয়।
+
+তাঁর বক্তব্য, Trading System কতটা কার্যকর তা বিচার করতে ন্যূনতম ১০০টি Trade-এর ফলাফল দেখা উচিত। তার আগে কোনো Theory বা System-কে চূড়ান্তভাবে বিচার করা যাবে না।
+
+**41:36 — বিভিন্ন Market Phase-এ পরীক্ষা করতে হবে**
+
+মাত্র কয়েকটি Trade-এ Target Hit হলেই কোনো পদ্ধতিকে পৃথিবীর সেরা পদ্ধতি ভাবা যাবে না। ১০০টি Trade-এর Sample-এ Market-এর বিভিন্ন Phase থাকা দরকার—Sideways, Downtrend এবং Uptrend। তাহলেই বোঝা যাবে, কোন পরিস্থিতিতে ভুল হচ্ছে।
+
+বক্তা উদাহরণ দেন, Market, Nifty বা Sector-এর Support না থাকা অবস্থায় কেবল Setup-এর ওপর নির্ভর করে Trade নিলে একাধিক Stop Loss হতে পারে। Market Support থাকলে তুলনামূলক দুর্বল Setup-ও কখনও কাজ করতে পারে। তাই Market ও Sector-এর অবস্থান বিবেচনা করা জরুরি।
+
+**42:17 — Long Trade-এ Market ও Sector-এর সহায়তা**
+
+Long Trade নেওয়ার ক্ষেত্রে প্রথমে Nifty বা Bank Nifty-র অবস্থান দেখার পরামর্শ দেওয়া হয়েছে। সেগুলো অনুকূলে না থাকলে অন্তত Sector-এর অবস্থা বিবেচনা করতে হবে। Market বা Sector Neutral থাকলে Setup-এর মান ও অন্যান্য Parameter আরও সতর্কভাবে যাচাই করতে হবে।
+
+বক্তা এমন একটি শক্তিশালী Setup-এর কথাও বলেন, যেখানে Coinciding Level, যথাযথ Closing, Location, Execution, একাধিক Leg-out এবং Base Candle—সবকিছু ভালো। Market Neutral হলেও এমন Setup বিবেচনা করা যেতে পারে। তবে এগুলো বক্তার ব্যাখ্যা; নির্দিষ্ট DSE পরীক্ষার ফল নয়।
+
+**43:00 — Short Trade-এর Risk Management**
+
+এরপর বক্তা Short Trade-এর উদাহরণে যান। Entry, Stop Loss এবং Target নির্ধারণের পর Quantity কীভাবে হিসাব করতে হবে, তা পরবর্তী পৃষ্ঠায় ব্যাখ্যা করা হয়েছে।
+
+## পৃষ্ঠা ১৭
+
+**43:00-এর ধারাবাহিকতা — Short Trade-এ Position Sizing**
+
+উদাহরণে Short Trade-এর Entry থেকে Stop Loss-এর দূরত্ব আনুমানিক ২৫ টাকা এবং ২:১ Risk–Reward অনুযায়ী Target Distance প্রায় ৫০ টাকা। Risk per Trade ১,০০০ টাকা হলে Quantity হবে:
+
+`Quantity = 1,000 ÷ 25 = 40`
+
+অর্থাৎ ৫০টি নয়, ৪০টি Share Short করা যাবে। বক্তা মনে করিয়ে দেন, Quantity নির্ধারণের ক্ষেত্রে Entry ও Stop Loss-এর দূরত্বই গুরুত্বপূর্ণ।
+
+**43:42 — DIT/AIT এবং WIT/MIT-এ Short Trade-এর সীমাবদ্ধতা**
+
+বক্তার ব্যাখ্যা অনুযায়ী, DIT ও AIT-তে Short Trade একই দিনের মধ্যে সম্পন্ন করতে হয়; Exchange-এর নিয়মে সেটি পরের দিনের জন্য Carry Forward করা যায় না। WIT ও MIT-এর ক্ষেত্রে শক্তিশালী Setup হলে অনেক সময় একই দিনেই Target পাওয়া যেতে পারে।
+
+যদি একই দিনে Target না আসে, তাহলে Futures বা Options ব্যবহার করাই সমাধান—এমন ধারণা গ্রহণ করা উচিত নয়।
+
+**44:24 — Futures দিয়ে Short Trade-এর Risk নিয়ন্ত্রণ কঠিন**
+
+বক্তা Futures-এর Fixed Lot Size-এর সীমাবদ্ধতা ব্যাখ্যা করেন। সাধারণ Share Quantity-র মতো Futures Contract-এর Quantity নিজের প্রয়োজনমতো ২৫, ৩০ বা ৪০ করে ভাগ করা যায় না; নির্ধারিত Lot Size অনুযায়ী নিতে হয়।
+
+ফলে Risk per Trade-এর সঙ্গে মিলিয়ে Quantity ঠিক করা কঠিন হতে পারে। উদাহরণে এক Lot-এর পরিমাণ ১,০০০ ধরা হয়েছে। Fixed Lot Size-এর কারণে Stop Loss অনুযায়ী প্রয়োজনীয় ছোট Quantity নেওয়া সম্ভব নয়। বক্তা দেখান, ছোট Stop Loss Distance-এও Lot Size-এর কারণে Loss বড় হতে পারে।
+
+**45:06 — Fixed Lot Size-এর কারণে Capital Requirement বেড়ে যায়**
+
+Futures-এর Lot Size ১,০০০ হলে ১,৫০০ বা ১,৯০০-এর মতো নিজের পছন্দমতো Quantity নেওয়া সম্ভব নয়। এক বা একাধিক পূর্ণ Lot নিতে হয়। ফলে Stop Loss Distance বড় হলে সম্ভাব্য Loss-ও অনেক বেড়ে যেতে পারে।
+
+বক্তা বিভিন্ন Capital Requirement-এর উদাহরণ দেন। তবে OCR-এ কিছু অঙ্ক অস্পষ্ট বা বিকৃত; তাই সেগুলো নির্ভুল সংখ্যা হিসেবে পুনর্গঠন করা হয়নি।
+
+**45:47 — সংকীর্ণ Stop Loss হলেও Futures-এর ঝুঁকি**
+
+বক্তা আরও ছোট Stop Loss Distance-এর উদাহরণ দিয়ে দেখান যে Fixed Lot Size-এর কারণে তুলনামূলক সংকীর্ণ Stop Loss-এও বড় অঙ্কের Loss হতে পারে। তাঁর বক্তব্যের সারকথা—শুধু Stop Loss ছোট করলেই Futures-এর Position Size-জনিত ঝুঁকি দূর হয় না।
+
+## পৃষ্ঠা ১৮
+
+**46:28 — Futures Short বা Put Option কেন সমাধান নয়**
+
+বক্তার সিদ্ধান্ত, Futures দিয়ে Short Trade-এর Risk Management করা উপযুক্ত সমাধান নয়। এরপর তিনি Put Option কেনার বিকল্পটিও ব্যাখ্যা করেন।
+
+ধরা যাক, Price ১,০৭৫ থেকে ১,০৫০-এ নেমেছে এবং Put Option-এ লাভ হয়েছে। কিন্তু প্রত্যাশিত পতন না হয়ে Price যদি একই জায়গায় ঘোরাফেরা করে, তাহলে Option-এর Value কমে শূন্যের কাছাকাছি চলে যেতে পারে। ভালো Level থাকলেও Sideways Market-এ Option Buyer-এর Capital ক্ষতিগ্রস্ত হতে পারে।
+
+তাই বক্তার মতে, Short Trade-এর বিকল্প হিসেবে Futures Short করা বা Put Option কেনাকে নিয়মভিত্তিক Risk Management-এর সমাধান ভাবা উচিত নয়।
+
+**47:08 — Short Trade Carry Forward করা না গেলে কী করবেন**
+
+বক্তা স্বীকার করেন, Short Trade পরের দিন Carry Forward করার কোনো সহজ বা নিশ্চিত সমাধান নেই। Exchange-এর নিয়মের কারণে সব ক্ষেত্রে এটি Trader-এর নিয়ন্ত্রণে থাকে না।
+
+তাঁর আলোচিত সীমিত পদ্ধতিটি হলো—যেসব Stock-এ Intraday Trade অনুমোদিত, সেগুলোতে Intraday Setup পাওয়া গেলে Trade নেওয়া। একই দিনে Target পাওয়া গেলে Profit Book করে Exit করতে হবে।
+
+পরের দিন যদি Stock Gap Up Open হয়, তাহলে আগের দিনের তুলনায় আরও উঁচু Price-এ আবার Short Entry নেওয়ার সুযোগ তৈরি হতে পারে। তখন নতুন করে Setup ও Risk যাচাই করে Trade নেওয়া যেতে পারে। বক্তা বলেন, এই Price Difference থেকে Brokerage ও Tax-এর মতো খরচও কিছুটা সামাল দেওয়া সম্ভব হতে পারে।
+
+**47:48 — Gap Down হলে পুনরায় Short Entry নেওয়ার ক্ষেত্রে সতর্কতা**
+
+পরের দিন Stock Gap Down Open হলে আগের দিনের Exit-এর পর আবার Short নেওয়া উচিত নয়—এমন সতর্কতা দেওয়া হয়েছে। কারণ আগের দিনের Entry-র তুলনায় Gap Down-এর পরে নতুন Short নিলে মাঝের Price Difference-টি অতিরিক্ত প্রতিকূল দূরত্ব তৈরি করতে পারে। পরে Price Recovery করে Stop Loss Hit হলে Loss আরও বড় হতে পারে।
+
+## পৃষ্ঠা ১৯
+
+**48:31 — Gap-এর কারণে নতুন Entry-তে অতিরিক্ত ঝুঁকি**
+
+বক্তা একই Trade Setup-এর কয়েকটি সম্ভাব্য পরিস্থিতি ব্যাখ্যা করেন। প্রথম দিনে Trade কিছুটা বিপরীতে গেলে ছোট Loss নিয়ে Exit করা হতে পারে। পরের দিন Gap Down হলে নতুন Entry না-ও পাওয়া যেতে পারে; ফলে আগের দিনের ছোট Loss-ই থেকে যাবে।
+
+আবার পরের দিন যদি আরও উপরে Open হয়, তাহলে নতুন করে তুলনামূলক ভালো Price-এ Short করার সুযোগ আসতে পারে। পরে Target Hit হলে আগের দিনের Loss-এর চেয়ে বেশি Profit-ও হতে পারে। তবে এটি নিশ্চিত ফল নয়; Gap ও Market Behaviour অনিশ্চিত।
+
+**49:12 — Market Behaviour মেনে নেওয়া**
+
+যদি শক্তিশালী Trade Setup হয়, তাহলে অনুকূল Gap বা Price Movement কখনও Trader-এর পক্ষে যেতে পারে। আগের দিন Target পাওয়া গেলে সেই Profit গ্রহণ করতে হবে। পরের দিন অনুকূল Gap না হলে Trade-টি ছেড়ে দেওয়াই ভালো; এর বাইরে কোনো নিশ্চিত বিকল্প নেই—এমনটাই বক্তার বক্তব্য।
+
+বক্তা বলেন, শক্তিশালী Setup হলে অনেক সময় একই দিনেই Target পাওয়া যায়। কিন্তু প্রতিটি Trade-এ তা হবে না। Market-এর নিজস্ব আচরণ মেনে নিতে হবে এবং Market-এর সময়সূচির সঙ্গে যেমন Trader-কে মানিয়ে নিতে হয়, তেমনি Trade-এর বাস্তব পরিস্থিতির সঙ্গেও মানিয়ে নিতে হবে।
+
+Short Trade-এর সমস্যার বিকল্প হিসেবে Futures Short বা Put Option Buy করা উচিত নয়—এই সতর্কতা তিনি আবারও দেন।
+
+**50:34 — Monthly Demand Zone-এর উদাহরণ**
+
+বক্তা একটি Demand Zone-এর উদাহরণ শুরু করেন, যার Pattern হলো Drop–Base–Rally। Level-টি শক্তিশালী মনে হওয়ার কারণ:
+- এটি Monthly Timeframe-এর Zone;
+- Zone থেকে দুইটি শক্তিশালী Leg-out Candle তৈরি হয়েছে;
+- Candle-এর Closing-ও শক্তিশালী।
+
+এরপর তিনি Monthly Location-এর আগে ও পরের Price Action আলাদা করে দেখার জন্য Chart-এ একটি Vertical Line চিহ্নিত করেন।
+
+**51:15 — Higher Timeframe Trend যাচাই**
+
+Location Monthly Timeframe-এ দেখা হলেও Trend যাচাই করতে Weekly Timeframe দেখতে হবে। বক্তা Weekly Chart-এ Trend-কে প্রায় Downtrend হিসেবে বর্ণনা করেন। Sideways হিসেবে বিবেচনা করলেও সেটি আলাদাভাবে যাচাই করতে হবে।
+
+## পৃষ্ঠা ২০
+
+**51:15-এর ধারাবাহিকতা — Location ও Trend-এর সামঞ্জস্য**
+
+বক্তা একটি উপমা ব্যবহার করেন: Arjun-এর অবস্থান এমন জায়গায় হওয়া উচিত, যেখানে শ্রীকৃষ্ণের পূর্ণ সমর্থন পাওয়া যায়। অর্থাৎ Long Trade-এর Location শক্তিশালী হলেই যথেষ্ট নয়; Trend ও Market Context-ও অনুকূলে থাকা প্রয়োজন।
+
+Downtrend বা Sideways Market-এ Long Trade নেওয়ার ক্ষেত্রে অতিরিক্ত সতর্কতা দরকার। বক্তার উপমার মূল বক্তব্য হলো—যে Trade নেওয়া হচ্ছে, তার পক্ষে Higher Timeframe-এর সমর্থন থাকা ভালো।
+
+**51:58 — শক্তিশালী Monthly Zone হলেও Execution দুর্বল হতে পারে**
+
+উদাহরণে Entry ও Stop Loss নির্ধারণ করে প্রায় ২:১ Risk–Reward Target দেখানো হয়। Monthly Location নিঃসন্দেহে শক্তিশালী হলেও Execution-এর কিছু দুর্বলতা রয়েছে:
+1. Trend যথেষ্ট অনুকূলে নয়।
+2. Trend অনুকূলে না থাকলে বক্তার আগের আলোচনার মতো আরও শক্তিশালী Market Support প্রয়োজন।
+3. Leg-out Candle-গুলো দেখতে শক্তিশালী হলেও বাস্তবে দুটিই যথেষ্ট শক্তিশালী নয়।
+
+**52:38 — শুধু Base Candle-এর নিয়ম পূরণ হলেই Setup সেরা হয় না**
+
+বক্তা বলেন, Pattern-টিকে নিয়ম অনুযায়ী Seven out of Seven বা ৭/৭ মনে হলেও Leg-out-এর শক্তি যথেষ্ট নয়। আশপাশের Price Action-ও কিছুটা অগোছালো বা দুর্বল দেখাচ্ছে। তাই একে খুব পরিষ্কার ও উচ্চমানের Level বলা যাচ্ছে না।
+
+তবে Monthly Timeframe-এর শক্তিশালী Support-কে উপেক্ষাও করা যায় না। Monthly Zone-এ দুটি Leg-out Candle এবং ভালো Closing রয়েছে—এটি Setup-এর ইতিবাচক দিক। কিন্তু শুধু এই কারণে Trade-টি নিশ্চিতভাবে সফল হবে ধরে নেওয়া যাবে না।
+
+**53:21 — বড় Stop Loss Distance ও Target পেতে সময় লাগা**
+
+বক্তা Chart-এ ১১১ থেকে ১০৭-এর মতো Price Range-এর উদাহরণ দেন। Stop Loss-সহ মোট Risk Distance অনেক বড় হলে Target পেতে সময় লাগতে পারে। তবুও Monthly Level শক্তিশালী হলে সেখান থেকে ভালো Price Movement আসার সম্ভাবনা বিবেচনা করা যায়। Selling Pressure খুব শক্তিশালী না হওয়াও তাঁর আলোচনায় একটি প্রাসঙ্গিক বিষয়।
+
+Daily Timeframe-এ উদাহরণটি ২:১ Target দিয়েছে। কিন্তু Monthly Level-এর শক্তি বিবেচনায় প্রত্যাশিত বড় Move এসেছে কি না, সেটি আলাদা প্রশ্ন।
+
+**54:04 — Downtrend-এ Option Buy করার সীমাবদ্ধতা**
+
+Trend Down থাকা অবস্থায় কেউ যদি Option Buy করেন, বিশেষ করে সামান্য Out-of-the-Money Option নেন, তাহলে সামান্য Price Movement থেকে বড় লাভ নাও হতে পারে। বক্তা এই উদাহরণ দিয়ে বোঝাতে শুরু করেন যে শক্তিশালী Location থাকলেও Trend ও Execution-এর দুর্বলতা উপেক্ষা করে Option নেওয়া উচিত নয়।
+
+**পৃষ্ঠা ২০-এর শেষাংশ:** Option Buying-এর উদাহরণ ও Trade-এর Risk–Reward নিয়ে আলোচনা পরবর্তী পৃষ্ঠায় অব্যাহত।
