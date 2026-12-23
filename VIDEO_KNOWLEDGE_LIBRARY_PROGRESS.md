@@ -542,7 +542,7 @@ Episode 6 checkpoint update:
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
-| 14 — Trading Against the Trend | Yes, 51 pages | 5/51 pages | In progress | Pending until translation complete | Next pages 6–10 |
+| 14 — Trading Against the Trend | Yes, 51 pages | 10/51 pages | In progress | Pending until translation complete | Next pages 11–15 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -1044,3 +1044,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - OCR-damaged Rupee values are explicitly not guessed. Speaker's 90%+ accuracy statement is attributed as a claim, not a verified result.
 - Raw Hindi DOCX remains unchanged.
 - Episode 14 translation progress: 5/51 pages. Next batch: pages 6–10.
+
+
+## Episode 14 translation checkpoint — pages 6–10 — 2026-12-23
+- Original Hindi DOCX pages 6–10 read from Library file `file_0000000072dc9211af46a3d6c68aa3d6`; raw source unchanged.
+- Added Bangla translation pages 6–10 to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`.
+- Main batch commit: `99d79e5df934a5c323726857d0c1973f248057fe`; timestamp/explanation correction commit: `e51d8efd3d9827967abd74ef056e58f7f013b27c`; final translation blob SHA: `2d3720dba2538f0313c28b0b414fb63df698ffe8`.
+- Read-back verification: page headings 1–10 present in sequence; all 19 timestamps on pages 6–10 (13:09–25:36) present.
+- Topics: Confirmation Entry when Demand Zone faces strong Selling Pressure; different arrival/departure structures; prioritising Proximal-adjacent lower Demand level over aggressive upper RBR; price leaving Demand without a Base Candle; handling cases where no nearby Supply Zone exists by waiting for a new correction/supply area; Daily vs Weekly confirmation; distinct use of 125-minute confirmation for uncertain WIT/MIT execution.
+- Page 10 ends mid-explanation about checking the Daily Supply Zone after a 125-minute Supply break; marked incomplete and no continuation invented.
+- Episode 14 progress: 10/51 pages. Next batch: pages 11–15.
+- Raw Hindi DOCX remains unchanged.
