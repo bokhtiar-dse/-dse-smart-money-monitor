@@ -280,3 +280,140 @@ Nifty 50-এর তথ্য খুললে কোন Sector-এর কত Weig
 **27:59 — SBI-র আগের Demand Zone উদাহরণে ফিরে যাওয়া**
 
 বক্তা বলেন, এখন তিনি আগের SBI-র উদাহরণে ফিরে যাবেন। শিক্ষার্থীদের মনে করিয়ে দেন যে Practice Session-এ একটি Demand Zone Mark করা হয়েছিল। সেই Zone নিয়ে পরবর্তী ব্যাখ্যা মূল DOCX-এর পরবর্তী পৃষ্ঠায় অব্যাহত রয়েছে; এই পৃষ্ঠায় অসমাপ্ত অংশের কোনো সিদ্ধান্ত যোগ করা হয়নি।
+
+
+## মূল DOCX পৃষ্ঠা ১১
+
+পৃষ্ঠা ১০-এর SBI-র Demand Zone ও Market Recovery-র উদাহরণ থেকে বক্তা আগের একটি Exceptional Marking-এর প্রসঙ্গে ফিরে আসেন।
+
+**28:40 — Trend ও Location-এর Support-সহ Execution**
+
+বক্তা বলেন, আগের উদাহরণে Exceptional Marking করা হয়েছিল। তখন Multi-timeframe Analysis পুরোপুরি শেখা না থাকায় Zone-টি সাধারণভাবে Mark করা হয়েছিল এবং Entry ও Stop Loss-ও সেই অনুযায়ী নির্ধারণ করা হয়েছিল। Trade Score-এর ধারণা জানা থাকলেও Execution-এর মান ও Trade নেওয়ার উপযুক্ততা নিয়ে আরও বিশ্লেষণ প্রয়োজন ছিল—বক্তার বক্তব্যের এই অংশে কয়েকটি শব্দ OCR-এ অস্পষ্ট।
+
+তিনি ব্যাখ্যা করেন, কোনো Trade Setup-এর Execution Time Frame-এ 7/7 ধরনের ভালো ফল বা উচ্চ মানের Closing থাকলেও Trend-এর Support এবং Location-এর Support আলাদাভাবে বিবেচনা করতে হবে। Trend-এর Support থাকলে Setup-এর সম্ভাবনা উন্নত হতে পারে; Location-এর Support থাকলে আরও উন্নত হতে পারে; আর Execution-এর Closing-ও ভালো হলে সেটি অতিরিক্ত ইতিবাচক দিক।
+
+বক্তা বলেন, Sector-এর Support থাকলে Trade Setup আরও শক্তিশালী হতে পারে এবং Course-এর Trade Score-এ এ বিষয়টির জন্য একটি Point যোগ করার কথা বলেন। **এটি বক্তার Course-এর Score-এর বক্তব্য; DSE Smart Money Monitor-এর অনুমোদিত Technical Points Score-এ কোনো পরিবর্তন নয়।**
+
+**29:22 — Monthly Location ও Weekly Trend**
+
+বক্তা আগের Stock-এর Monthly Location দেখান। তিনি বলেন, Price ওই Location-এ আসার আগে Weekly Chart-এ Moving Average অনুযায়ী Trend পরিষ্কারভাবে Up ছিল। Advanced Trend Analysis অনুযায়ীও সংশ্লিষ্ট Area-কে Demand Zone হিসেবে বিবেচনা করা যায়।
+
+তবে বক্তার ব্যাখ্যায় Trend পুরোপুরি শক্তিশালী Uptrend নয়; বরং Sideways থেকে সামান্য Up-এর মধ্যবর্তী অবস্থা। Moving Average অনুযায়ী Up বলা গেলেও Demand Zone খুব শক্তিশালী নয়। তাই তিনি Trend-কে সরাসরি শক্তিশালী Uptrend না ধরে Sideways বা Sideways-to-Up ধরনের অবস্থান হিসেবে দেখতে বলেন।
+
+**30:04 — Sideways ও Uptrend-এর মধ্যবর্তী অবস্থা**
+
+বক্তা বোঝান, Trend সবসময় পরিষ্কারভাবে Up বা Sideways—এই দুই ভাগে পড়ে না; মাঝামাঝি একটি অবস্থাও থাকতে পারে। উদাহরণে তিনি বলেন, যদি আগের একমাত্র Demand Zone-টি ভেঙে যায় এবং তার আগে আর কোনো Demand Zone না থাকে, তাহলে বড় Correction-এর পর Trend-কে স্পষ্ট Sideways বলা যেতে পারে। কিন্তু শুধু সর্বোচ্চ বা Top-এর কাছের Zone ভাঙলেই Trend পুরোপুরি Down বা Sideways হয়ে গেছে—এমন সিদ্ধান্তে পৌঁছানো উচিত নয়।
+
+তিনি এই সূক্ষ্ম পার্থক্যটি বোঝাতে চান; Trend Analysis-এ এমন মধ্যবর্তী অবস্থা বিবেচনা করতে হবে।
+
+## মূল DOCX পৃষ্ঠা ১২
+
+পৃষ্ঠা ১১-এর Sideways ও Uptrend-এর মধ্যবর্তী Trend অবস্থা এবং SBI-র Trade Example-এর আলোচনা অব্যাহত।
+
+**30:45 — Trend Classification ও Trade Setup**
+
+বক্তা বলেন, আগের Demand Zone ভেঙেছে বলেই Trend-কে জোর করে Sideways থেকে Up প্রমাণ করার প্রয়োজন নেই। বিশ্লেষণের সুবিধার জন্য সেটিকে Sideways হিসেবেই বিবেচনা করা যেতে পারে। তিনি ব্যাখ্যা করেন, ভাঙা Zone-টি যদি আগের সর্বোচ্চ Demand Zone হয়ে থাকে এবং তার নিচে অন্য কোনো Demand Zone না থাকে, তাহলে পরবর্তী Trend Analysis-এ এই বিষয়টির আলাদা গুরুত্ব রয়েছে।
+
+এরপর তিনি উদাহরণে ফিরে এসে আপাতত Trend-কে Sideways ধরে বিশ্লেষণ করেন।
+
+**31:27 — Sideways Market-এ Entry কোথায় খুঁজবেন**
+
+বক্তা বলেন, Sideways Trend-এ Trade নেওয়ার ক্ষেত্রে Curve-এর Very Low অংশে থাকা Setup বিশেষভাবে বিবেচনা করা যায়। Downtrend-এর মধ্যে যেমন Very Low in the Curve-এ ভালো Setup খোঁজা হয়, Sideways Market-এও অত্যন্ত ভালো Setup পাওয়া গেলে তা বিবেচনা করা যেতে পারে। তবে Trend-এর সঙ্গে Trade করার সাধারণ নীতিও তিনি স্মরণ করিয়ে দেন।
+
+তিনি আগের উদাহরণে Monthly Location এবং Daily Execution দেখান। তাঁর ব্যাখ্যায় Daily Execution ওই Monthly Location-এর সঙ্গে ভালোভাবে Coincide করেছিল; তিনি এটিকে 7/7 ধরনের ভালো Setup এবং ভালো Closing-এর উদাহরণ হিসেবে বর্ণনা করেন।
+
+**32:09 — Target ও Reward–Risk**
+
+বক্তা বলেন, উদাহরণের Trade-এ Entry পাওয়ার পর Target-ও অর্জিত হয়েছিল; পরবর্তী সময়ে Price আবার নিচে নেমেছিল। Sideways Trend-এর মধ্যে Weekly Supply Zone পর্যন্ত অপেক্ষা করে 4:1 বা 5:1 Reward–Risk পাওয়ার চেষ্টা সবসময় প্রয়োজন নেই। পরিষ্কার ও শক্তিশালী Uptrend হলে বড় Target বিবেচনা করা যেতে পারে; কিন্তু Sideways অবস্থায় 2:1 Reward–Risk পাওয়া গেলেও সেটি ভালো হতে পারে।
+
+তিনি উদাহরণে প্রায় 3:1 Reward–Risk পাওয়ার কথাও উল্লেখ করেন। তবে ভবিষ্যতে Price ঠিক কোথায় যাবে তা আগে থেকে জানা যায় না। তাই Sideways Market-এ একই দিন বা পরের দিন পাওয়া যায় এমন স্বল্পমেয়াদি MIT Trade-ও উপযুক্ত হতে পারে, যদি সেটি পরিকল্পনা ও ঝুঁকির শর্ত পূরণ করে।
+
+বক্তা এরপর SBI ও Nifty-র আগের উদাহরণ থেকে মূল Class-এর পরবর্তী অংশে যান।
+
+**32:58 — Bank Nifty-র Stock Weightage**
+
+বক্তা Bank Nifty-র Chart ও তার Stock-গুলোর Weightage দেখান। তাঁর প্রদর্শিত তালিকায় HDFC Bank-এর Block সবচেয়ে বড়, এরপর ICICI Bank, Kotak Bank এবং Axis Bank; তারপর তুলনামূলক কম Weightage-এর Stock-গুলো ছোট Block হিসেবে দেখা যায়।
+
+## মূল DOCX পৃষ্ঠা ১৩
+
+পৃষ্ঠা ১২-এর Bank Nifty-র Stock Weightage-এর আলোচনা অব্যাহত।
+
+**33:40 — HDFC Bank ও ICICI Bank-এর সম্মিলিত Weightage**
+
+বক্তা বলেন, তাঁর দেখানো Fact Sheet অনুযায়ী HDFC Bank ও ICICI Bank-এর সম্মিলিত Weightage ৫০ শতাংশের বেশি। তিনি Fact Sheet সর্বশেষ কি না যাচাই করতে বলেন। উদাহরণ হিসেবে HDFC Bank-এর Weightage প্রায় ২৮ শতাংশ এবং ICICI Bank-এর প্রায় ২৩ শতাংশ দেখান। এগুলো ওই সময়ের Fact Sheet-এর উদাহরণ; বর্তমান Weightage হিসেবে ধরে নেওয়া যাবে না।
+
+**34:21 — Nifty ও Bank Nifty-তে Common Stock-এর প্রভাব**
+
+বক্তা বলেন, HDFC Bank Nifty এবং Bank Nifty—দুই Index-এই রয়েছে; কিন্তু Reliance Industries Nifty-র Stock হলেও Bank Nifty-র অংশ নয়। তাই Reliance Industries ৫ শতাংশ বাড়লে Nifty-তে তার প্রভাব থাকতে পারে, কিন্তু Bank Nifty-তে সরাসরি একই প্রভাব পড়বে না।
+
+অন্যদিকে HDFC Bank দুই Index-এরই গুরুত্বপূর্ণ High-weightage Stock। ফলে HDFC Bank-এ বড় ঊর্ধ্বমুখী বা নিম্নমুখী Movement হলে Nifty ও Bank Nifty—দুটিতেই উল্লেখযোগ্য Volatility তৈরি হতে পারে। বক্তা বলেন, সকালে HDFC Bank-এর Price-এ ২–৩ শতাংশের মতো বড় Movement হলেও পুরো Market-এ তাৎক্ষণিক প্রভাব দেখা যেতে পারে।
+
+**35:02 — ICICI Bank-ও গুরুত্বপূর্ণ Weightage-সম্পন্ন Stock**
+
+বক্তা বলেন, ICICI Bank-ও Nifty ও Bank Nifty—দুই Index-এ গুরুত্বপূর্ণ Weightage রাখে। তাঁর সারাংশ হলো, HDFC Bank, ICICI Bank এবং Reliance Industries-এর মতো Stock Market Index-এ উল্লেখযোগ্য প্রভাব ফেলতে পারে। Sector-specific Index-এর ক্ষেত্রে Nifty Financial Services ও Nifty IT-ও গুরুত্বপূর্ণ।
+
+তিনি শিক্ষার্থীদের এই বিষয়গুলোর Notes তৈরি করতে বলেন।
+
+**35:42 — বিভিন্ন Sectoral Index ও তাদের High-weightage Stock খুঁজে দেখা**
+
+বক্তা বলেন, Fact Sheet বা সংশ্লিষ্ট Index-এর তালিকা থেকে কোন Stock-এর কত Weightage, তা দেখা যায়। Nifty 50 এবং Nifty Smallcap-এর পাশাপাশি Sectoral Index-এ গিয়ে Nifty Auto, Nifty Bank, Nifty Financial Services, Nifty FMCG, Nifty IT, Nifty Metal, Nifty Pharma ও Nifty Realty-এর মতো Index-এর High-weightage Stock চিহ্নিত করা যায়।
+
+## মূল DOCX পৃষ্ঠা ১৪
+
+পৃষ্ঠা ১৩-এর Sectoral Index ও High-weightage Stock চিহ্নিত করার নির্দেশনা অব্যাহত।
+
+**36:24 — Nifty Bank, Private Bank ও PSU Bank-এর পার্থক্য**
+
+বক্তা বলেন, Nifty Bank-এর মধ্যে SBI ও Axis Bank—দুই ধরনের Bank-ই রয়েছে: একটি PSU Bank এবং অন্যটি Private Bank। কিন্তু Nifty Private Bank-এ শুধু Private Bank এবং Nifty PSU Bank-এ শুধু Public Sector Bank অন্তর্ভুক্ত।
+
+অর্থাৎ Nifty Bank-কে আরও নির্দিষ্টভাবে ভাগ করলে Private Bank ও PSU Bank—দুটি পৃথক Index পাওয়া যায়। প্রতিটির Chart ও Movement আলাদা হতে পারে। Nifty Bank-এর Weightage-এ Private Bank-এর অংশ তুলনামূলক বেশি বলে বক্তা উল্লেখ করেন।
+
+তিনি Nifty Auto-র উদাহরণ দিয়ে বলেন, সেখানে Mahindra & Mahindra-এর Weightage প্রায় ২০ শতাংশ এবং Tata Motors-এর প্রায় ১২ শতাংশ দেখানো হয়েছে। তাঁর বক্তব্য অনুযায়ী, কয়েকটি শীর্ষ Stock-এর সম্মিলিত Weightage প্রায় ৫০ শতাংশ হতে পারে; অন্য Stock-গুলোর Weightage তুলনামূলক কম।
+
+**37:07 — Auto Sector-এর Index-এ বড় Stock-এর ভূমিকা**
+
+বক্তা বলেন, Ashok Leyland-এর মতো তুলনামূলক কম Weightage-এর Stock ৫ শতাংশ বাড়লেই Nifty Auto যে অনেকটা বাড়বে, তা নিশ্চিত নয়। বরং Mahindra & Mahindra, Tata Motors বা Maruti-র মতো High-weightage Stock-এ বড় Movement হলে Nifty Auto-তে তার প্রভাব বেশি দেখা যেতে পারে।
+
+তিনি উদাহরণ দেন, কোনো দিনে Mahindra & Mahindra ও Tata Motors-এর মতো বড় Stock ভালো করলে Nifty Auto Top Gainer হতে পারে। অর্থাৎ Sector Index-এর Movement বোঝার জন্য শুধু Stock-এর Price Change নয়, তার Weightage-ও দেখতে হবে।
+
+**37:48 — Heat Map দিয়ে Sector-এর শক্তি ও দুর্বলতা দেখা**
+
+বক্তা Website-এর Tools অংশে Heat Map দেখান। সেখানে বিভিন্ন Sector-এর দৈনিক Performance রঙের মাধ্যমে দেখা যায়। গাঢ় Red অংশগুলো বেশি দুর্বল বা Top Loser Sector এবং গাঢ় Green অংশগুলো তুলনামূলক শক্তিশালী Sector বোঝায়।
+
+তিনি উদাহরণে Nifty Metal-কে ওই দিনের Top Loser হিসেবে দেখান। এরপর Sector-এ Double-click করলে সংশ্লিষ্ট Stock-গুলোর তালিকা ও তাদের মধ্যে Top Gainer/Top Loser দেখা যায়। উদাহরণে Vedanta ও Jindal Steel-এর মতো Stock উল্লেখ করেন।
+
+**38:28 — Market-কে কোন Sector উপরে বা নিচে নিচ্ছে তা শনাক্ত করা**
+
+বক্তা বলেন, Heat Map ব্যবহার করে কোন Sector Market-কে নিচের দিকে টানছে এবং কোন Sector ইতিবাচকভাবে সহায়তা করছে, তা পর্যবেক্ষণ করা যায়। এটি Sector Analysis-এর একটি ব্যবহারিক Tool। এরপর তিনি Nifty IT-এর Weightage পরীক্ষা করতে যান।
+
+## মূল DOCX পৃষ্ঠা ১৫
+
+পৃষ্ঠা ১৪-এর Heat Map ও Sector Performance পর্যবেক্ষণের আলোচনা অব্যাহত।
+
+**39:10 — Nifty IT-র High-weightage Stock**
+
+বক্তা Nifty IT Index খুলে TCS, Infosys ও Wipro-র Weightage দেখান। তাঁর প্রদর্শিত তথ্য অনুযায়ী, TCS ও Infosys-এর সম্মিলিত Weightage প্রায় ৫০ শতাংশ; Wipro-সহ শীর্ষ তিনটি Stock মিলিয়ে প্রায় ৬০ শতাংশ হতে পারে। L&T Technology Services, Coforge ও Mphasis-এর মতো Stock তুলনামূলক কম Weightage রাখে।
+
+তিনি বলেন, TCS, Infosys ও Wipro-র Quarterly Results বা বড় Price Movement Sector-এর Direction-এ প্রভাব ফেলতে পারে, কারণ এগুলো Nifty IT-র গুরুত্বপূর্ণ Stock। এগুলোর Results-এর সময় Sector Index-এর আচরণ পর্যবেক্ষণ করতে বলেন।
+
+এরপর তিনি কয়েকটি Thematic Index-এর উদাহরণ দেন—যেমন Nifty Energy, Nifty CPSE, Nifty PSE এবং Nifty Consumption।
+
+**39:57 — পর্যবেক্ষণের জন্য Sectoral Index-এর তালিকা তৈরি**
+
+বক্তা Nifty Energy ও Nifty Infra-কে পর্যবেক্ষণের তালিকায় যোগ করার পরামর্শ দেন। Nifty Commodities ও Nifty Consumption-ও তালিকায় রাখা যেতে পারে। তবে শুরুতেই সব Index নিয়ে কাজ না করে, প্রথমে কয়েকটি গুরুত্বপূর্ণ Sectoral Index-এর ওপর মনোযোগ দিতে বলেন; পরে ধীরে ধীরে আরও Index যোগ করা যাবে।
+
+তিনি বলেন, কোনো Sectoral Index খুললে সংশ্লিষ্ট Stock-গুলোর তালিকা ও Weightage দেখা যায়। সংশ্লিষ্ট Website-এ গিয়ে সর্বশেষ Weightage পরীক্ষা করতে হবে।
+
+**40:38 — Weightage নিয়মিত আপডেট করার অভ্যাস**
+
+বক্তা একটি ব্যবহারিক অভ্যাসের কথা বলেন: Sector-গুলোর Stock Weightage-এর তালিকা Print করে Trading Desk-এর কাছে রাখা যেতে পারে। প্রতি মাসে Weightage Update করতে হবে। কেউ চাইলে Print করা তালিকা Trading System-এর পাশে লাগিয়ে রাখতে পারেন বা Sticky Note হিসেবে রাখতে পারেন।
+
+যেমন, Nifty IT বিশ্লেষণ করার সময় দ্রুত মনে করা দরকার—এই Sector-এর সবচেয়ে বেশি Weightage কোন Stock-গুলোর। নিয়মিত পর্যবেক্ষণ করলে ধীরে ধীরে High-weightage Stock-গুলোর নাম মনে থাকবে। বক্তার মতে, এ অভ্যাস ভুল কমাতে সাহায্য করতে পারে।
+
+**41:22 — Nifty PSU Bank-এর প্রধান Stock**
+
+বক্তা Nifty PSU Bank-এর Stock-গুলোর Weightage দেখান। তাঁর প্রদর্শিত তালিকায় SBI, Bank of Baroda (BoB) এবং Canara Bank সবচেয়ে বেশি Weightage-এর Stock হিসেবে উল্লেখিত; এরপর Punjab National Bank (PNB)। Union Bank ও Bank of India-রও উল্লেখযোগ্য Weightage থাকতে পারে বলে তিনি বলেন।
+
+অন্যদিকে PSB, UCO Bank, Central Bank ও Bank of Maharashtra-র মতো Stock-গুলো তুলনামূলক কম Weightage-এর বলে তিনি দেখান। তিনি বিশেষ করে SBI, BoB, Canara Bank এবং PNB-কে মনে রাখতে বলেন, যাতে পরবর্তী Chart বিশ্লেষণের সময় Sector Index-এর সঙ্গে তাদের সম্পর্ক বোঝা যায়।
+
+পৃষ্ঠা ১৫-এর বক্তব্য এখানেই শেষ হয়েছে; পরবর্তী ব্যাখ্যা মূল DOCX-এর পৃষ্ঠা ১৬-তে অব্যাহত।
