@@ -193,6 +193,10 @@ Target নির্ধারণে Supply Zone-এর Timeframe ও Quality গ�
 
 যদি Price নিচে নেমে আবার উপরে উঠতে না পারে এবং Supply Zone-এর ওপরে Close না দেয়, তাহলে Entry নেওয়া হবে না। Price Sideways-ও হতে পারে। Confirmation Close না হওয়া পর্যন্ত সংশ্লিষ্ট নতুন Demand Zone Tradeable হবে না।
 
+**14:34 — সাময়িক Supply Zone-এ তৈরি RBR-কে অগ্রাধিকার নয়**
+
+বক্তা ব্যাখ্যা করেন, কাছাকাছি একটি Supply Zone ভাঙতে Price-এর এক দিন বেশি সময় লাগায় সাময়িকভাবে RBR Structure তৈরি হতে পারে। এটি প্রকৃত Demand-এর শক্তিশালী Origin নাও হতে পারে। তাই Proximal Line থেকে যে নিচের Area-তে মূল Move শুরু হয়েছে, সেটিকে অগ্রাধিকার দিতে হবে; উপরের Aggressive RBR-কে নয়।
+
 **13:52 — Confirmation Candle-এর গঠন ভিন্ন হতে পারে**
 
 বক্তা বলেন, Confirmation-এর জন্য সব সময় একটি মাত্র বড় Green Candle তৈরি হতে হবে, এমন নয়। Green Candle-এর পরে Base Candle তৈরি হয়ে আবার Green Candle আসতে পারে; মাঝখানে Base তৈরি হলেও শেষ পর্যন্ত Price যদি প্রয়োজনীয় Supply Zone-এর ওপরে Close দেয়, তাহলে Confirmation পাওয়া যেতে পারে।
@@ -213,6 +217,10 @@ Target নির্ধারণে Supply Zone-এর Timeframe ও Quality গ�
 
 বক্তা দ্বিতীয় ধরনের পরিস্থিতি দেখান। Price Higher Timeframe Demand Zone-এ এসে কোনো Base Candle না বানিয়েই সরাসরি উপরে চলে যেতে পারে। এমন হলে Base Candle নেই বলে Trade-এর সুযোগ একেবারে বাতিল করতে হবে না। Price যে Demand Zone-এ প্রবেশ করেছিল, সেই নিচের Area-কে Zone হিসেবে Mark করা যেতে পারে; Entry সেই Area-তে এবং Stop-loss তার নিচে বিবেচনা করা যায়।
 
+**17:20 — Base না থাকা কখনও শক্তিশালী Buying Pressure-এর ইঙ্গিত**
+
+বক্তা বলেন, Base Candle তৈরি হওয়ার আগেই Price যদি Supply Zone ভেঙে দ্রুত বেরিয়ে যায়, তাহলে Buyer-দের চাপ এত শক্তিশালী হতে পারে যে Price-কে সেখানে থামিয়ে রাখার মতো Seller-Buyer Fight হয়নি। তাই Base না হওয়া নিজে থেকেই দুর্বলতার প্রমাণ নয়।
+
 **16:38 — Zone সম্পূর্ণ হওয়ার তিনটি উপাদান এবং Base না হওয়ার ব্যাখ্যা**
 
 বক্তা স্মরণ করান, সাধারণভাবে একটি Zone-এর তিনটি উপাদান হলো Leg-in, Base ও Leg-out। এই কাঠামো দিয়ে Price-এর Fight বা Move-এর Origin খোঁজা হয়।
@@ -230,6 +238,10 @@ Target নির্ধারণে Supply Zone-এর Timeframe ও Quality গ�
 বক্তা বলেন, Base ছাড়া Demand Zone থেকে Price দ্রুত বেরিয়ে গেলে সেটি আলাদা পরিস্থিতি। এখানে Price আগে Demand Zone-কে Hit করেছে, তারপর Reaction দেখিয়েছে। তাই আগের উদাহরণের মতো নয়, যেখানে Price Zone Hit না করেই অন্যভাবে উপরে উঠছিল।
 
 এই ধরনের ব্যতিক্রমী Location বিবেচনা করতে হলে Sector Support, EMA, Golden Crossover-সহ একাধিক অতিরিক্ত Confluence থাকা প্রয়োজন। বিশেষ করে নতুনদের জন্য সাধারণ নিয়ম থেকে সরে গিয়ে এমন Location নেওয়া উচিত নয়।
+
+**19:25 — অনেক ওপরে গিয়ে Confirmation নেওয়ার ঝুঁকি**
+
+যদি Price অনেকটা উপরে উঠে যাওয়ার পরই নতুন Supply Zone তৈরি করে, তাহলে সেই Zone ভাঙার অপেক্ষায় থাকলে Rally-এর বড় অংশ মিস হতে পারে। তাই Price-এর Spike-এর পর যে Correction তৈরি হয়, সেটিকে নতুন Supply Zone হিসেবে বিবেচনা করে তার Break-এর Confirmation নেওয়ার পদ্ধতি বক্তা ব্যাখ্যা করছেন।
 
 **18:44 — Supply Zone তৈরি না হলে Confirmation কোথায় পাওয়া যাবে**
 
@@ -258,6 +270,10 @@ Target নির্ধারণে Supply Zone-এর Timeframe ও Quality গ�
 বক্তা বলেন, Monthly বা Quarterly Demand Zone-এ Price অনেক ওপর থেকে নেমে এলে দুটি উদ্বেগ তৈরি হতে পারে। প্রথমত, পুরো বড় Range Trade করলে 2:1 Risk-Reward পেতে Target অনেক দূরে হতে পারে এবং সময় লাগতে পারে। দ্বিতীয়ত, শক্তিশালী Selling Pressure-এর পর Price আরও অনেক নিচে নেমে যাবে কি না, তা নিয়ে ভয় থাকতে পারে।
 
 Confirmation Entry এই পরিস্থিতির জন্য। Monthly বা Quarterly Demand Zone-এর Proximal Line-এ Price প্রবেশ করলেই Entry নেওয়া হবে না। বরং Daily Timeframe-এ গিয়ে কাছের Supply Zone কোথায় তৈরি হয়েছে তা দেখতে হবে।
+
+**22:09 — Confirmation-সহ নতুন Daily Demand Zone Trade করা**
+
+বক্তা বলেন, Supply Zone-এর ওপরে Close দেওয়া নতুন Demand Zone-এ Entry ও Stop-loss নির্ধারণ করা যায়। Higher Timeframe Demand Zone-এর Support-এর সঙ্গে এই Daily Break অতিরিক্ত Confirmation দেয়। এটি Bottom নিশ্চিত করে না; বরং Correction শেষ হওয়ার সম্ভাবনা যাচাইয়ের একটি পদ্ধতি।
 
 **21:28 — নিকটবর্তী Daily Supply Zone Break ও Close**
 
