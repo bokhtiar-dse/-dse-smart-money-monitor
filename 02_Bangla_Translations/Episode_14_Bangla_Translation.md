@@ -317,3 +317,114 @@ Price মাঝখানে Base তৈরি করুক বা Base ছাড়
 
 তবে বক্তা পরের শর্ত ব্যাখ্যা করতে গিয়ে পৃষ্ঠা শেষ করেছেন: Supply Zone Break হওয়ার পর Price উপরে গিয়ে Daily Supply Zone-এর সঙ্গে কীভাবে আচরণ করে, সেটিও নিশ্চিত করতে হবে। এই বাক্যটি মূল পৃষ্ঠার শেষে অসম্পূর্ণ; পরবর্তী পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
 
+
+
+## পৃষ্ঠা ১১
+
+**26:17 — সন্দেহজনক WIT/MIT Trade পর্যবেক্ষণ করা**
+
+আগের পৃষ্ঠার বাক্যটি OCR-এ আংশিক অস্পষ্ট। বক্তা বলেন, কোনো Supply Zone ভাঙার Confirmation হয়তো ইতিমধ্যে পাওয়া গেছে; তবে এই ধরনের শর্ত মূলত তখনই কাজে আসে, যখন কোনো WIT/MIT Trade নেওয়া উচিত কি না—সে বিষয়ে সন্দেহ থাকে।
+
+বক্তার পরামর্শ, সব Trade নেওয়ার দরকার নেই। এমন সেরা Trade বেছে নিতে হবে, যেখানে যথাসাধ্য বিশ্লেষণ করার পরও বড় কোনো দুর্বলতা খুঁজে পাওয়া যায় না। কোনো Setup নিয়ে সন্দেহ থাকলে সেটি আপাতত Observe করা যায়। পর্যবেক্ষণের সময় যদি Supply Zone Break-এর Confirmation পাওয়া যায়, তাহলে সেটি নতুন WIT বা DITM Trade-এর সম্ভাবনা তৈরি করতে পারে।
+
+বক্তা আরও বলেন, বড় Correction বা Panic Selling-এর সময় Bottom কীভাবে শনাক্ত করা যায়, সে বিষয়ে আগের আলোচনায় ধারণা দেওয়া হয়েছে।
+
+**26:58 — Daily ও Weekly Confirmation-এর অগ্রাধিকার**
+
+Daily এবং Weekly—দুই Timeframe-ই বিবেচনা করা যায়। Daily-তে Confirmation দ্রুত পাওয়া যায় বলে সেটিকে অগ্রাধিকার দিতে হবে। Daily-তে উপযুক্ত Confirmation না পাওয়া গেলেও Weekly-তে পাওয়া গেলে সেটিও বিবেচনা করা যেতে পারে।
+
+**27:24 — MARUTI: Advanced Trend Analysis-এর উদাহরণ**
+
+বক্তা আগের দিনের MARUTI Chart-এর উদাহরণে ফিরে যান। তিনি চার্টে কয়েকটি রেখা এঁকে আগের আলোচনার Higher High ও Correction-এর বিষয়টি আবার বোঝাতে শুরু করেন।
+
+**28:05 — Conventional Entry ও WIT Trade-এর তুলনা**
+
+বক্তা ব্যাখ্যা করেন, আগের আলোচনায় Conventional Theory অনুযায়ী Entry-এর জায়গা এবং WIT Trade-এর সম্ভাব্য জায়গা আলাদা করে দেখানো হয়েছিল। Advanced Trend Analysis অনুযায়ী Daily-তে দ্বিতীয় Supply Zone-ও ভেঙে Price তার ওপরে চলে যাওয়ায় Trend Up হিসেবে বিবেচিত হয়েছে। Weekly Location-ও অনুকূলে ছিল এবং 125-minute Timeframe-এ Execution-এর সুযোগ ছিল। তাই চার্টে একাধিক WIT Trade-এর সম্ভাবনা তৈরি হয়েছে।
+
+---
+
+## পৃষ্ঠা ১২
+
+**28:46 — Advanced Trend Analysis শেখার পর Trend-এর পুনর্মূল্যায়ন**
+
+বক্তা বলেন, Multiple Time Frame Analysis-এর সাধারণ নিয়ম অনুযায়ী যে Trade আগে Trend Down থাকার কারণে বিবেচনায় আসছিল না, Advanced Trend Analysis শেখার পর সেটি নতুনভাবে বিবেচনা করা সম্ভব হয়েছে। ব্যতিক্রমী পরিস্থিতিতে Downtrend-এর মধ্যেও Trade নেওয়া যায়—এমন কথা তিনি উল্লেখ করেন; তবে এখানে উদাহরণ বোঝানোর জন্য Downtrend-এ Trade বিবেচনা না করার শর্ত ধরা হচ্ছে।
+
+**29:28 — Quarterly Demand Zone সরাসরি Trade না করার কারণ**
+
+বক্তা Quarterly Chart-এ একটি Demand Zone দেখান। Zone-টি দেখতে ভালো হলেও সরাসরি Trade করার সমস্যা হলো, Price Range অনেক বড়। OCR-এ দৃশ্যমান সংখ্যাগুলো প্রায় 5,600 থেকে 4,700—অর্থাৎ প্রায় 900 পয়েন্টের Range বলে শোনা যায়; Stop Loss-সংক্রান্ত কিছু অঙ্ক OCR-এ অস্পষ্ট, তাই সেগুলো নিশ্চিতভাবে পুনর্লিখন করা হচ্ছে না। এত বড় Range Trade করলে Stop Loss ও Target দুটোই বড় হতে পারে এবং Target অর্জনে অনেক সময় লাগতে পারে।
+
+আরেকটি ঝুঁকি হলো, Price আগে অনেক উঁচু জায়গা থেকে নেমে এসেছে। তাই Demand Zone-টি কাজ করবেই—এমন নিশ্চয়তা নেই; Price Zone-এর নিচের দিকেও যেতে পারে।
+
+**30:52 — বড় পতনের পর Confirmation-এর প্রয়োজন**
+
+বক্তা বলেন, Trend আনুষ্ঠানিকভাবে Down না হলেও বড় Correction হয়েছে। Price অনেকটা পড়ে যাওয়ার পর শুধু Demand Zone দেখতে ভালো বলে সরাসরি Entry নেওয়া উচিত নয়। Zone কার্যকর হবে কি না, তা নিয়ে সন্দেহ থাকলে Confirmation-এর জন্য অপেক্ষা করতে হবে। পরবর্তী চার্টে এই Confirmation কীভাবে নেওয়া যায়, তা দেখানো হবে।
+
+---
+
+## পৃষ্ঠা ১৩
+
+**31:33 — Quarterly Proximal-এ Price পৌঁছানোর পর Daily Chart দেখা**
+
+বক্তা Quarterly Demand Zone-এর Proximal Line-এ Price পৌঁছানোর পর Daily Timeframe-এ যান। তিনি আবারও মনে করিয়ে দেন, Proximal Line স্পর্শ করলেই Entry নেওয়া যাবে না। প্রথমে Entry-এর কাছাকাছি সবচেয়ে নিকটবর্তী Daily Supply Zone চিহ্নিত করতে হবে।
+
+**32:14 — নিকটবর্তী Supply Zone না থাকলে অপেক্ষা**
+
+যদি বর্তমান Candle-এর কাছাকাছি কোনো Supply Zone না থাকে, তাহলে Price-এর সামনে আরও উপরের Supply Zone-গুলো পর্যবেক্ষণ করতে হবে। সেগুলোও যদি অনেক দূরে থাকে, তাহলে নতুন Supply Zone তৈরি হওয়া পর্যন্ত অপেক্ষা করতে হবে। এই উদাহরণে নতুন Supply Zone তৈরি হয়েছে; তাই সেটি ভাঙার জন্য অপেক্ষা করতে হবে। শুধু Green Candle দেখে Entry নেওয়া যাবে না, কিংবা Price Zone থেকে বেরিয়ে গেছে বলে আগের Confirmation Entry-এর নিয়ম বাদ দেওয়া যাবে না।
+
+**32:55 — Supply Zone-এর Distal-এর ওপরে Close নিশ্চিত করা**
+
+বক্তা দেখান, Price পরের দিন উপরে Open হলেও আবার নিচে নেমে গিয়েছিল। তাই শুধু Intraday Movement দেখে সিদ্ধান্ত নিলে Panic তৈরি হতে পারত। শেষ পর্যন্ত Price Supply Zone-এর ওপরে Close করার পর Confirmation পাওয়া যায়। এরপর একটি ভালো Demand Zone তৈরি হয়।
+
+তবে তৈরি হওয়া উপরের RBR Demand Zone-টি তুলনামূলক Aggressive Setup। বিশেষ পরিস্থিতিতে সেটি বিবেচনা করা যেতে পারে—যেমন Price যদি তার আগের Supply Zone-ও ভেঙে শক্তিশালীভাবে এগিয়ে যেত এবং নতুন Zone-টি আরও ভালো মানের হতো। কিন্তু বক্তার শেখানো মূল নিয়ম অনুযায়ী আপাতত নিচের দিকের Origin Demand Zone-কে অগ্রাধিকার দিতে হবে।
+
+**33:37 — Origin Demand Zone-এ Entry ও Stop Loss**
+
+বক্তা বলেন, Zone-টি Reversal-এর মতো দেখাক বা Continuation-এর মতো—নিচের দিকের Origin Demand Zone-টিই এই নিয়মে Trade করার জন্য বিবেচ্য। Entry ওই Zone-এ এবং Stop Loss Zone-এর নিচে রাখতে হবে।
+
+এভাবে আগে যে প্রায় 1,000 পয়েন্টের বড় Range Trade করার কথা হচ্ছিল, Confirmation-এর পর Entry ও Stop Loss-এর ব্যবধান অনেক কমে এসেছে। বক্তার চার্টে Stop Loss-এর নির্দিষ্ট অঙ্ক OCR-এ বিকৃত; তাই নির্ভুল সংখ্যা অনুমান করে লেখা হয়নি। আগের নির্ধারিত Target অপরিবর্তিত থাকবে।
+
+---
+
+## পৃষ্ঠা ১৪
+
+**34:20 — Target নির্ধারণে Supply Zone-এর Quality**
+
+বক্তা উপরের একাধিক Supply Zone দেখান। তাঁর মতে, কয়েকটি Zone দুর্বল বা Poor Quality; তুলনামূলক ভালো Origin-সহ Supply Zone আরও ওপরে রয়েছে। তাই Price আরও উপরে গিয়ে ভালো মানের Supply Zone পর্যন্ত পৌঁছাতে পারে—এমন সম্ভাবনা বিবেচনা করা যায়।
+
+Price উপরে যাওয়ার পথে আরেকটি WIT Trade-এর সুযোগও তৈরি হয়েছে। বক্তা বলেন, এ ধরনের Trade-এ Target নির্ধারণের ক্ষেত্রে Higher Timeframe-এর Multiple Time Frame Supply Level গুরুত্বপূর্ণ।
+
+**35:02 — WIT Trade-এর Target ও Selling Pressure**
+
+যে WIT Trade-গুলোর ক্ষেত্রে Monthly বা Quarterly Demand Zone-এর সরাসরি Location নেই, সেগুলোর Target হিসেবে Multiple Time Frame Analysis-এ পাওয়া বিপরীত দিকের Supply Level বিবেচনা করতে হবে। কিন্তু এই বিশেষ Confirmation Entry উদাহরণে বক্তা ভালো Correction Point বা Selling Pressure-এর জায়গাকে Target হিসেবে ধরার কথা বলেন।
+
+**35:43 — সম্ভাব্য Target, নিশ্চিত ফল নয়**
+
+Price উপরে উঠতে থাকলে ভবিষ্যতের High আগে থেকে জানা যায় না। তবে বক্তার মতে, চার্টে চিহ্নিত Selling Pressure Area পর্যন্ত একটি সম্ভাব্য Target ধরা যেতে পারে। তিনি উদাহরণে প্রায় 71-এর মতো ফলের কথা বলেন; OCR ও চার্ট-নির্ভর প্রেক্ষাপটের কারণে এটিকে সর্বজনীন বা নিশ্চিত ফল হিসেবে ধরা যাবে না।
+
+বক্তা স্পষ্ট করেন, Entry পাওয়া নিশ্চিত নয়। অনেক ক্ষেত্রে কাছাকাছি নতুন Demand Zone-এ Entry পাওয়া যেতে পারে; একটি Zone-এ না পেলে আশপাশের অন্য নতুন Zone-এ সুযোগ তৈরি হতে পারে। Price অনেক উপরে চলে যাওয়ার পর দেরিতে Entry নেওয়া উচিত নয়।
+
+**36:26 — আগের Entry-এর তুলনায় উন্নত Confirmation**
+
+বক্তা আগের দিনের Entry-এর সঙ্গে আজকের পদ্ধতির তুলনা করেন। তাঁর বক্তব্য অনুযায়ী, Advanced Trend Analysis এবং Confirmation-এর নিয়ম প্রয়োগ করে তুলনামূলক নিচের স্তরেই Entry-এর সুযোগ শনাক্ত করা সম্ভব হয়েছে। এরপর তিনি Conventional Higher High/Lower Low Theory-এর সঙ্গে নতুন পদ্ধতির তুলনা দেখানোর জন্য Chart-কে দুই ভাগে ভাগ করেন।
+
+**37:10 — Conventional Trend Theory-এর পুনরালোচনা**
+
+বক্তা আগের আলোচনার Higher High ও Lower Low কাঠামো দেখান। একাধিক High ভাঙার পর Conventional Theory অনুযায়ী Trend Up হয়েছে; তাঁদের Price Action বিশ্লেষণেও এখানে Trend Up ধরা হচ্ছে। যদি এই কাঠামোর মধ্যে কোনো Continuation Pattern না থাকে, তাহলে Price নিচে এলে Double Demand-এর সম্ভাব্য জায়গাগুলো পর্যবেক্ষণ করা যেতে পারে।
+
+---
+
+## পৃষ্ঠা ১৫
+
+**37:52 — Trend Up হওয়ার পর সম্ভাব্য WIT Setup**
+
+বক্তা বলেন, Price যে দিক থেকেই নিচে আসুক, চিহ্নিত Low অক্ষত থাকলে সেখান থেকে আবার উপরে যাওয়ার সম্ভাবনা থাকতে পারে এবং Double IT গঠিত হতে পারে। আগের আলোচনার মতোই এখানে Trend Up হয়েছে, কারণ একাধিক Supply Zone ভেঙেছে। Weekly Location অনুকূলে এবং 125-minute Timeframe-এ Execution Setup তৈরির সম্ভাবনাও রয়েছে।
+
+**38:34 — Monthly/Quarterly Demand Zone-এর Support থাকলে আগের Entry-র চেয়ে এগিয়ে থাকা**
+
+বক্তা এবার একই ধরনের Chart-এর এমন একটি পরিস্থিতি দেখান, যেখানে Monthly বা Quarterly Demand Zone-এর Support রয়েছে এবং Price ওই Higher Timeframe Demand Zone-এ পৌঁছানোর পর বর্তমান কাঠামো তৈরি হয়েছে। এ ক্ষেত্রে আগের উদাহরণের মতো দুটি Supply Zone ভাঙার জন্য অপেক্ষা না করে, প্রথম Supply Zone Break হওয়ার পরই Entry বিবেচনা করা যেতে পারে।
+
+বক্তার ব্যাখ্যায়, আগের ধাপে Conventional Theory-এর পাশাপাশি Continuation Pattern খুঁজে পাওয়া গেলে একজন Trader এক ধাপ এগিয়ে থাকতেন; আর এই Higher Timeframe Demand Zone-এর Support যুক্ত হলে আরও এক ধাপ এগিয়ে থাকা সম্ভব।
+
+**39:15 — Confirmation ছাড়া সরাসরি Entry-এর ঝুঁকি**
+
+বক্তা সতর্ক করেন, Monthly বা Quarterly Demand Zone স্পর্শ করেছে—শুধু এই কারণে সরাসরি Entry নেওয়া ঝুঁকিপূর্ণ। Supply Zone Break-এর Confirmation পাওয়া গেলে সেই ঝুঁকি কমানোর একটি অতিরিক্ত ভিত্তি তৈরি হয়। পৃষ্ঠা ১৫-এর শেষ বাক্যটি Daily Chart-এর পরিস্থিতি নিয়ে পরবর্তী ব্যাখ্যার মধ্যে গিয়ে অসম্পূর্ণ হয়েছে; পরের পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
