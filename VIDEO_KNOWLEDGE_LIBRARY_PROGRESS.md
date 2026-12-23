@@ -26,6 +26,14 @@ Last verified: 2026-12-23
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
 | 10 — Risk Management in Stock Market | Yes, 59 pages | 59/59 pages | Complete | Complete | Complete |
+| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete |
+| 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
+| 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
+| 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
+| 15 — Revision Class | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Next incomplete Episode: inspect original DOCX and begin pages 1–5 |
+| 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
+| 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -70,7 +78,7 @@ Last verified: 2026-12-23
 - Final translation file read-back: all page headings 1–51 present; source page 51 checked against original DOCX.
 - Final translation verification metadata commit: `3849e7b92500d3324408e27cf694570ab9761496` (read-back verified).
 - Episode 5 complete: all 51 translation pages and both separate research documents committed and read-back verified.
-- Next: inspect Episode 6 raw DOCX and begin its translation.
+- Historical note: Episode 6 was subsequently completed; see its final completion section and current status table.
 
 
 ## Episode 6 — Price Action Behind the Candles
@@ -90,9 +98,9 @@ Last verified: 2026-12-23
 - Next: create Technical Points Research and Trading Strategy Research after source-page verification.
 
 ## Episode inventory found in ChatGPT Library
-Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
+Latest inventory: Episodes 3–16 (except 17), and Episodes 18–19. Episodes 1, 2 and 17 were not found in the inventory checked on 2026-12-23. Raw source file availability must be rechecked before starting each episode.
 Episodes 1, 2, and 17 were not found in the earlier inventory. Recheck if new source files are added.
-- Next episode to inspect: Episode 6 (resume pages 6–10).
+- Next episode to inspect: Episode 15 — Revision Class (verify page count, then start pages 1–5).
 
 ## Resume protocol
 1. Read this tracker and inspect the latest GitHub commits.
