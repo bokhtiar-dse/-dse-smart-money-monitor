@@ -619,19 +619,141 @@ Beginner-দের জন্য বক্তার পরামর্শ হল�
 
 বক্তা পরামর্শ দিচ্ছেন, এই Class-এর Recording অন্তত দুই থেকে তিনবার দেখা উচিত। প্রথমবারেই সব সূক্ষ্ম বিষয় পরিষ্কার না-ও হতে পারে। তবে মূল ভিত্তি পরিষ্কার হলে পরবর্তী সময়ে Chart Analysis ও Trading-এ এই ধারণাগুলো অনেক কাজে আসবে।
 
+
+## পৃষ্ঠা ২১
+
+**59:41 — Origin অনুযায়ী সংকীর্ণ Marking**
+
+বক্তা আগের আলোচনা আবার মনে করিয়ে দিচ্ছেন। Zone-এর Marking একটু বড় করে করা হোক বা Origin-এর কাছাকাছি সংকীর্ণ করে করা হোক—দুই পদ্ধতিই ব্যবহার করা সম্ভব। তবে দক্ষ Marking-এর লক্ষ্য হলো অপ্রয়োজনীয়ভাবে খুব Wide Zone তৈরি না করা। Price-এর প্রকৃত Imbalance বা Origin যদি ছোট Area-তে থাকে, তাহলে সেই Area-কে গুরুত্ব দেওয়া যায়। প্রয়োজনে Wick-to-Wick Marking-ও বিবেচনা করা যেতে পারে।
+
+**1:00:24 — কাছাকাছি দুটি Base Candle ও Origin**
+
+Base Candle-এর পরে Gap-সহ আরেকটি Base Candle তৈরি হলে দুটিকে আলাদা Zone হিসেবেও দেখা যায়, আবার কাছাকাছি থাকলে একত্রে বিবেচনাও করা যায়। কিন্তু দুটি Base Candle খুব কাছাকাছি থাকলে প্রকৃত Origin কোথায়, সেটি মনে রাখতে হবে। Price সবসময় Origin পর্যন্ত ফিরে আসবে—এমন নিশ্চয়তা নেই। Chart পর্যবেক্ষণ করে দেখতে হবে Price কোথায় React করছে।
+
+**1:01:04 — Aggressive নাকি Conservative Entry**
+
+এখন থেকেই সবসময় Origin-এর জন্য অপেক্ষা করতে হবে, নাকি তুলনামূলক Aggressive Entry নিতে হবে—এমন স্থায়ী সিদ্ধান্ত চাপিয়ে দেওয়া হচ্ছে না। Chart-এর আচরণ দেখে ধীরে ধীরে সিদ্ধান্ত নিতে হবে। কেউ তুলনামূলক উপরের Zone-এ Entry নিয়ে কাছাকাছি Stoploss রাখতে পারেন; এতে Entry পাওয়ার সম্ভাবনা বেশি, কিন্তু Target তুলনামূলক কম হতে পারে। আবার Origin-এর জন্য অপেক্ষা করলে Entry মিস হওয়ার সম্ভাবনা বেশি, কিন্তু Target ভালো হতে পারে।
+
+একাধিক Base Candle-সহ জটিল Demand Zone-এর ক্ষেত্রেও প্রকৃত Origin চিহ্নিত করতে হবে।
+
+**1:01:45 — Supply Zone-এও একই Origin Concept**
+
+একই যুক্তি Supply Zone-এর ক্ষেত্রেও প্রযোজ্য। Rally-এর পরে একাধিক Base Candle এবং তার পরে Drop তৈরি হলে পুরো Structure-কে বড় Zone হিসেবে Mark করা যায়, আবার Origin-এর কাছাকাছি সংকীর্ণ Area-ও Mark করা যায়।
+
+**1:02:26 — প্রকৃত Selling Pressure কোথা থেকে শুরু**
+
+বক্তা আগের Exceptional উদাহরণের সঙ্গে মিলিয়ে ব্যাখ্যা করছেন—পুরো Drop-এর Selling Pressure কোথা থেকে শুরু হয়েছে, সেটিই গুরুত্বপূর্ণ। প্রথমে Price Gap-up Open হয়ে আরেক দফা Buyer-Seller-এর লড়াই করেছে; এরপর প্রকৃত Drop শুরু হয়েছে নির্দিষ্ট Area থেকে। তাই Initiating বা Origin Order-এর সম্ভাব্য অবস্থান শনাক্ত করাই এখানে মূল বিষয়। কাছাকাছি দুটি Area-কে আলাদাভাবে Mark করলেও সমস্যা নেই, তবে তাদের ভূমিকা বুঝতে হবে।
+
+## পৃষ্ঠা ২২
+
+**1:03:06 — একাধিক Base Candle হলে অযথা বড় Zone নয়**
+
+বক্তা দেখাচ্ছেন, Chart-এ যদি Base Candle-এর অবস্থান আরও নিচে সরানো হয় এবং আরও Base Candle যোগ হতে থাকে, তাহলে কী হবে? প্রতিটি Base Candle-কে অন্তর্ভুক্ত করতে গেলে Proximal ও Distal Line-এর মধ্যে অত্যন্ত বড় Zone তৈরি হবে। শক্তিশালী Leg-out থাকলে এমন বিশাল Marking-এর প্রয়োজন নাও থাকতে পারে।
+
+**1:03:47 — Origin যেখানে, প্রকৃত Selling সেখান থেকে**
+
+যদি Leg-out সত্যিই শক্তিশালী হয়, অথবা পরপর একাধিক শক্তিশালী Leg-out Candle থাকে, তাহলে Zone-এর মধ্যে সমস্যা নাও থাকতে পারে। তবু সব Base Candle একসঙ্গে নিয়ে বড় Zone বানানোর আগে Origin খুঁজতে হবে। প্রকৃত Selling Pressure যে Area থেকে শুরু হয়েছে, তার আগের অংশে Buyer-Seller-এর লড়াই চলতে পারে।
+
+**1:04:29 — Gap-up-এর ধারাবাহিকতা কী বোঝায়**
+
+Daily Chart-এ পরপর কয়েক দিন সামান্য Gap-up Opening হতে পারে। Gap-up-এর অর্থ Pre-market-এ Buying Pressure ছিল। এরপর দিনের মধ্যে আবার Buyer-Seller-এর লড়াই হয়েছে, পরের দিন আবার Gap-up হয়েছে, আবার লড়াই হয়েছে। অর্থাৎ প্রতিবার দিনের শুরুতে Buyer-রা কিছুটা সুবিধা পেয়েছে এবং Price ধীরে ধীরে উপরে উঠেছে।
+
+কিন্তু প্রকৃত Selling Control যে Area থেকে শুরু হয়েছে, সেখান থেকেই পুরো Drop তৈরি হয়েছে। তাই বড় ও অপ্রয়োজনীয় Zone Mark না করে প্রকৃত Selling Origin-কে গুরুত্ব দেওয়া যায়। যদি Drop খুব Explosive হয়, তাহলে Wick-to-Wick Marking-ও বিবেচনা করা যেতে পারে।
+
+**1:05:10 — Demand ও Supply উভয় ক্ষেত্রেই এমন Structure**
+
+এ ধরনের Structure Demand Zone এবং Supply Zone—দুই ক্ষেত্রেই দেখা যেতে পারে। বক্তা এবার একই ধারণা থেকে Buying ও Selling-এর Distribution ব্যাখ্যা শুরু করছেন।
+
+**1:05:35 — Distribution of Buying and Selling**
+
+নতুন উদাহরণে পরপর দুটি Red Candle-এর পরে একটি Base Candle তৈরি হয়েছে। বক্তা বলছেন, এই Class-এর বিষয়গুলো মনোযোগ দিয়ে বোঝা জরুরি; পরে Recording দেখেও পুনরায় অনুশীলন করা যেতে পারে।
+
+## পৃষ্ঠা ২৩
+
+**1:06:17 — Significant Gap ও Base-এর পুনরালোচনা**
+
+আগের Concept দ্রুত Revision করা হচ্ছে। Drop-এর পরে Base তৈরি হয়েছে এবং Base-এর পরে Gap-সহ আরেকটি Base Candle দেখা যাচ্ছে। আগে শেখা নিয়ম অনুযায়ী Significant Gap-এর সঙ্গে Base Candle থাকলে সেটিকে Exciting Candle হিসেবে বিবেচনা করা যেতে পারে। তবে Zone Mark করা সম্ভব হলেই যে সেটি শক্তিশালী হবে, এমন নয়।
+
+**1:06:58 — প্রতিদিন Gap-up, কিন্তু শক্তিশালী Buying নেই**
+
+এবার এমন একটি Daily Structure দেখানো হচ্ছে, যেখানে একই ধরনের পরিস্থিতি একাধিক দিন ধরে চলছে। প্রশ্ন হলো, এটি কি একটি ভালো ও শক্তিশালী Zone? শুধু Green Candle বা সামান্য পরিবর্তন দেখেই শক্তিশালী Zone বলা যাবে না।
+
+**1:07:38 — Buying-এর Distribution বা ছড়িয়ে থাকা চাপ**
+
+যদি কয়েকটি Green Base Candle-এর পরে Price ধীরে ধীরে উপরে যায়, তাহলে Marking-এর মতো একটি Structure তৈরি হতে পারে। কিন্তু সব বিষয় একসঙ্গে বিবেচনা করতে হবে। Price উপরে যাওয়ার চেষ্টা করছে, কিন্তু শক্তিশালী Buying এক জায়গায় সংগঠিতভাবে দেখা যাচ্ছে না। বরং বিভিন্ন দিনে Buying Pressure তৈরি হচ্ছে, আর Seller-রা Price-কে উপরে যেতে বাধা দিচ্ছে।
+
+**1:08:19 — প্রতিদিনের Gap-up-এর পর Base তৈরি হওয়া**
+
+Daily Basis-এ Gap-up Opening হচ্ছে, কিন্তু Opening-এর পরে Price খুব বেশি উপরে যেতে পারছে না; দিনের মধ্যে Base Candle তৈরি হচ্ছে। অর্থাৎ Buyer ও Seller-এর লড়াই হচ্ছে। পরের দিন আবার Gap-up Opening হলেও একই ধরনের লড়াই চলছে।
+
+Green Base Candle-এর অর্থ Buyer-রা Seller-এর তুলনায় সামান্য এগিয়ে থাকতে পারে, কিন্তু তারা Price-কে শক্তিশালীভাবে উপরে নিয়ে যেতে পারছে না। অন্যদিকে Seller-রাও দিনের শেষে Price-কে নিচে নামিয়ে Close করাতে সক্ষম হচ্ছে। তাই উভয় পক্ষের চাপ রয়েছে।
+
+## পৃষ্ঠা ২৪
+
+**1:08:59 — Green Base মানেই শক্তিশালী Rally নয়**
+
+Green Base Candle বোঝাতে পারে যে Buyer-রা Seller-এর তুলনায় সামান্য এগিয়ে, কিন্তু Price-কে যথেষ্ট উপরে নিতে পারছে না। দিনের মধ্যে Selling Pressure এসে Price-কে নিচে নামিয়ে Close করাচ্ছে। একই সঙ্গে Pre-market-এ Buying Pressure-ও রয়েছে। তাই Buying ও Selling—দুই দিকের চাপই বিবেচনা করতে হবে।
+
+**1:09:41 — Buying-এর মধ্যে ঐক্য বা Unity নেই**
+
+ধরা যাক, কয়েকটি Daily Candle মিলে Weekly Candle তৈরি হয়েছে। সপ্তাহের শুরু থেকে শেষ পর্যন্ত Price উপরে উঠতে পারে, ফলে Weekly Candle দেখতে ভালো হতে পারে। কিন্তু Daily Chart-এ Buying Pressure একসঙ্গে বা একটি নির্দিষ্ট জায়গায় সংগঠিতভাবে আসছে না।
+
+Pending Order বিভিন্ন জায়গায় ছড়িয়ে আছে—কিছু এক জায়গায়, কিছু অন্য জায়গায়। ফলে Selling Pressure এলে Buyer-রা একত্রে দাঁড়িয়ে Price ধরে রাখতে পারছে না। বিভিন্ন স্তরের Buyer-রা আলাদাভাবে Price-কে উপরে নেওয়ার চেষ্টা করছে। বক্তা এই অবস্থাকে Buying-এর Distribution হিসেবে ব্যাখ্যা করছেন।
+
+**1:10:23 — ছড়িয়ে থাকা Buyer-দের দুর্বলতা**
+
+Buyer-রা যদি একই Area-তে সংগঠিতভাবে থাকত, তাহলে Selling Pressure মোকাবিলা করা সহজ হতে পারত। কিন্তু তারা বিভিন্ন Price Level-এ ছড়িয়ে থাকায় এক জায়গায় শক্তিশালী Buying Support তৈরি হচ্ছে না।
+
+এই ধরনের Chart-এ Daily Timeframe-এ নির্ভরযোগ্য Demand Zone Mark করা কঠিন হতে পারে। অন্য Timeframe—যেমন Weekly—এ Structure পরিষ্কার হলে সেখানে Marking করা যেতে পারে। কিন্তু Daily Chart-এর পুরো Area যদি Confusing হয়, তাহলে জোর করে Zone Mark করা উচিত নয়।
+
+**1:11:03 — অন্য Timeframe-এ যাচাই করুন**
+
+Daily Timeframe-এ সঠিক Marking পাওয়া না গেলে অন্য Timeframe-এ দেখতে হবে। সেখানেও যদি পরিষ্কার Structure না পাওয়া যায়, তাহলে পুরো Area ছেড়ে দিতে হবে। Chart-এ কোনো Stock খোলা হয়েছে বলেই সেখানে Trade Opportunity তৈরি করতেই হবে—এমন নয়।
+
+## পৃষ্ঠা ২৫
+
+**1:11:45 — জোর করে Opportunity তৈরি করবেন না**
+
+যদি কোনো Area-তে প্রকৃত Trading Setup না থাকে, তাহলে সেখানে Trade খোঁজা শুধু জেদ হবে। প্রতিটি বিষয় গভীরভাবে বোঝার উদ্দেশ্য হলো কোনটি ভালো এবং কোনটি খারাপ Setup তা শনাক্ত করা। সামান্য Leg-out তৈরি হলেই সেটিকে Exciting Candle ধরে Zone শক্তিশালী হয়ে গেছে—এমন সিদ্ধান্ত নেওয়া যাবে না।
+
+**1:12:25 — Weekly Zone-এর সম্ভাবনা ও সীমাবদ্ধতা**
+
+Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। সেখানে যদি যথাযথ Base Candle থাকে, তাহলে Weekly Chart-এ Marking করা যেতে পারে। তবে Weekly Zone-ও সবসময় Point-to-Point নিখুঁত হবে না।
+
+বক্তা উল্লেখ করছেন, একটি পরিষ্কার Zone চিহ্নিত করতে যথেষ্ট Candle ও Structure প্রয়োজন—উদাহরণ হিসেবে অন্তত ১৫টি Candle-এর প্রসঙ্গ এবং একই Area-তে প্রায় চার থেকে পাঁচটি Base Candle থাকার কথা বলা হয়েছে। বর্তমান উদাহরণে সেই রকম সংগঠিত Weekly Base স্পষ্ট নয়। আরও Base Candle তৈরি হলে Weekly Base হওয়ার সম্ভাবনা থাকতে পারে। Multiple Timeframe Analysis-এ বিষয়টি বিস্তারিত শেখানো হবে।
+
+**1:13:06 — Selling Pressure থেকে Imbalance শুরু হতে পারে, তবে নিশ্চিত নয়**
+
+এখানে Selling Pressure তৈরি হয়েছে এবং Price একটি নির্দিষ্ট Area পর্যন্ত নেমেছে—এটি উপেক্ষা করা যাবে না। এই যুক্তিতে ওই Area থেকে Imbalance শুরু হয়ে থাকতে পারে এবং Price পরে সেখানে ফিরে এসে উপরে উঠতে পারে।
+
+তবে এটি নিশ্চিত নয়। কারণ Price নিচে নামার সময় বিভিন্ন জায়গায় Buyer-দের ছড়িয়ে থাকা Order-এর মুখোমুখি হচ্ছে। Buying-এর মধ্যে Unity না থাকায় সাধারণ Selling Pressure-ও Price-কে আরও নিচে নিয়ে যেতে পারে। তাই এই ধরনের Distribution of Buying-কে ভালো Marking Area হিসেবে এড়িয়ে চলাই ভালো।
+
+অন্য Timeframe-এ যদি পরিষ্কার Zone পাওয়া যায়, তাহলে সেটি Mark করা যেতে পারে।
+
+**1:13:47 — এখন পর্যন্ত শেখা চারটি Concept**
+
+বক্তা এ পর্যন্ত চারটি Concept-এর সারাংশ দিচ্ছেন:
+1. Closing Concept
+2. Significant Gap + Base Candle = Exciting Candle হিসেবে বিবেচনা
+3. Origin of Buying and Selling
+4. Distribution of Buying and Selling
+
+এই চারটি বিষয় Price Action ও Zone Marking-এর ক্ষেত্রে একসঙ্গে বিবেচনা করতে হবে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 6 — Price Action Behind the Candles
 - Raw Transcript: 59 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২০ / ৫৯
-- এই Checkpoint: পৃষ্ঠা ১৬–২০
+- অনূদিত পৃষ্ঠা: ১–২৫ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ২১–২৫
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
 - Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
 - Pages 16–20 translation commit: `6b9de6557631caf3a07d2d8e12afc16986afc0d2` (read-back verified).
+- Pages 21–25 translation commit: যাচাইয়ের অপেক্ষায়
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
