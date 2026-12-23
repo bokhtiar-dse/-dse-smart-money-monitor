@@ -20,7 +20,7 @@ Last verified: 2026-12-23
 |---|---|---:|---|---|---|
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
-| 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 10/51 pages | Pending | Pending | Resume pages 11–15 |
+| 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 20/51 pages | Pending | Pending | Resume pages 21–25 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
