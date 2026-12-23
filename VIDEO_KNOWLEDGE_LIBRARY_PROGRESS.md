@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Next incomplete Episode: inspect original DOCX and begin pages 1–5 |
+| 15 — Revision Class | Yes, 56 pages | 5/56 pages | In progress; checkpoint committed | Pending until translation complete | Next pages 6–10 |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -1176,3 +1176,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Research separates lecture claims from testable hypotheses, describes confirmation via close beyond opposing Supply Zone Distal, conditional one-break/two-break cases, higher-timeframe Demand context, narrow execution and risk controls.
 - Approved Technical Points Engine remains unchanged at 13 maximum points; no extra Confirmation Entry or EMA point was introduced.
 - Raw Hindi DOCX remains unchanged. Next project action: audit current episode inventory/tracker and identify the lowest incomplete Episode; do not assume Episode 15 is next until repository and Library status are reconciled.
+
+
+## Episode 15 translation checkpoint — pages 1–5 — 2026-12-23
+- Original Hindi DOCX `Hindi Revision Class _ Trading in the Zone _ Episode_ 15.docx` (56 pages) read directly from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 1–5 created in `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `b342366cd0a436dd2b704490241b24664e92462a`.
+- Topics: Revision Class purpose; Demand/Supply marking and top-down chart workflow; ASHOKLEY example; Half-Yearly, Quarterly, Yearly and Monthly Demand/Supply; confirmation after deep correction; multi-timeframe location/intermediate/execution; Yearly Income Trade illustration; Candle action and nested zones.
+- All visible timestamps from pages 1–5 have been retained. OCR-unclear chart figures/phrases are not guessed; page 5 ends mid-explanation and continuation is not invented.
+- Episode 15 translation progress: 5/56 pages. Next batch: pages 6–10.
+- Raw Hindi DOCX remains unchanged.
