@@ -1491,7 +1491,7 @@ Monthly Timeframe-এ কোনো Zone ভেঙে গেছে বলে ম�
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৫০ / ৫১
 - এই Checkpoint: পৃষ্ঠা ৪৬–৫০
-- Translation commit: pending verification
+- Translation commit: `daae3561e78b684815304b07b00b5f2d5b446908` — original pages 46–50 checkpoint commit verified; subsequent checkpoint metadata retained.
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
