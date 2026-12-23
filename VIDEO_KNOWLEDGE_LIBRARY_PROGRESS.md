@@ -540,7 +540,7 @@ Episode 6 checkpoint update:
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
-| 12 — Moving Average and their Correlation | Yes, 53 pages | 25/53 pages | Pending | Pending | Resume pages 26–30 |
+| 12 — Moving Average and their Correlation | Yes, 53 pages | 30/53 pages | Pending | Pending | Resume pages 31–35 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -765,4 +765,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: regular tracking and multiple valid entries; Monthly Demand/Supply and MIT Short examples; new Demand breaking Supply as a possible trend-change clue; focused Favorite Stock List; Monthly/Quarterly and strong Origin Zone colour-coding; risk of overreacting to Stop-loss; introduction to SMA 50 and simple calculation of SMA 1, SMA 2 and SMA 5.
 - Page 25 source boundary is incomplete; no continuation invented. Raw Hindi DOCX remains unchanged.
 - Episode 12 translation progress: 25/53 pages. Next batch: pages 26–30.
+- Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
+
+
+## Episode 12 translation checkpoint — pages 26–30 — 2026-12-23
+- Original Hindi DOCX pages 26–30 read directly from Library file `file_00000000ccb8921193cd6d32fd2cfbdf`; raw source remains unchanged.
+- Bangla translation pages 26–30 appended; pages 1–25 preserved.
+- Translation commit: `4a224611571f844742fa928cf599d6d38495ad68`; timestamp correction commit: `bf1806d21a34054219f40c89806a425f27bd0e7a`; fetched back and verified; current translation blob SHA: `34837e2491609de3b390a519c9256797975e906d`.
+- Read-back audit: exactly 30 sequential page headings (1–30); page 26–30 timestamps present, including 1:12:51.
+- Topics: Moving Average period sensitivity; rolling-window calculation; why price may fall while the average rises and vice versa; Lagging Indicator; SMA 2 vs SMA 5 vs SMA 50; COVID-afterfall example; older high closing-price data leaving the 50-day window.
+- Source numerical examples contain OCR inconsistencies; calculations have been described cautiously without silently correcting uncertain source values. Page 30 ends mid-explanation; no continuation invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 12 translation progress: 30/53 pages. Next batch: pages 31–35.
 - Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
