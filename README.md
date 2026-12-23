@@ -56,3 +56,13 @@ The storage layer currently supports Daily OHLCV only, not intraday candles.
 - Chart rendering is limited to a user-selected visible candle window (150–1,500; default 600). This is a display optimisation only: SMC calculations continue to use the full analysis history.
 - News Intelligence discovers symbol and Bangladesh market headlines through Google News RSS, tags broad categories and keyword-based sentiment, and marks direct DSE/BSEC domain URLs when identifiable. It is not an official real-time DSE PSI API and does not replace checking the original DSE/BSEC/company disclosure. Sentiment and potential price relevance are informational heuristics, not forecasts.
 - News results are cached for 15 minutes; use Refresh News for an on-demand refresh.
+
+## Video Knowledge Library
+The episode-based source and research index is maintained in [VIDEO_KNOWLEDGE_LIBRARY_INDEX.md](VIDEO_KNOWLEDGE_LIBRARY_INDEX.md). Processing progress and checkpoint history are maintained in [VIDEO_KNOWLEDGE_LIBRARY_PROGRESS.md](VIDEO_KNOWLEDGE_LIBRARY_PROGRESS.md).
+
+Episode 10 (Risk Management in Stock Market) is complete:
+- [Bangla Translation](02_Bangla_Translations/Episode_10_Bangla_Translation.md)
+- [Technical Points Research](03_Technical_Points_Research/Episode_10_Technical_Points_Research.md)
+- [Trading Strategy Research](04_Trading_Strategy_Research/Episode_10_Trading_Strategy_Research.md)
+
+Raw Hindi source transcripts are preserved unchanged in ChatGPT Library. Research-derived rules remain candidates until validated with DSE data.
