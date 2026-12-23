@@ -852,7 +852,7 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 ## Episode 13 translation checkpoint — pages 1–5 — 2026-12-23
 - Original Hindi DOCX pages 1–5 read directly from Library file `file_000000003cd892119039739a692d9afd`; raw source remains unchanged.
 - Created `02_Bangla_Translations/Episode_13_Bangla_Translation.md` with complete Bangla translation of pages 1–5.
-- Translation commit: `e18a838750399fbcd33fbf3b65d2ab142e2212de`; fetched back and verified; current blob SHA: `2039b6dafe394f91b272b444fed59e8c6467d392`.
+- Initial translation commit: `e18a838750399fbcd33fbf3b65d2ab142e2212de`; timestamp correction commit (restored page 2 timestamp 3:31): `6d48e60782c6944315d656f809e4a4229a0efe5c`; fetched back and verified; current blob SHA: `38459c72ccc0450d1694ca1ff42020400067c16a`.
 - Read-back audit: 5 sequential page headings (1–5); timestamps from 0:43 through 12:35 checked.
 - Topics: Episode introduction to EMA 20 and Advanced Trend Analysis; inferring Monthly Leg-in/Base/Leg-out from Daily price action; MIT Location/Execution; Weekly Trend caveat; Golden Crossover and the lecture's proposed advanced score; Sector Support weighting; Daily-to-Monthly context inference.
 - Important project boundary: the lecture's proposed advanced score values are preserved as source content only. They do not change the project's approved 13-point score without explicit approval and DSE backtesting.
