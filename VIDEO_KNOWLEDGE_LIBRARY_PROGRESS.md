@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 15/59 pages | Pending | Pending | Resume pages 16–20 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 20/59 pages | Pending | Pending | Resume pages 21–25 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -425,3 +425,15 @@ Episode 6 checkpoint update:
 - Episode 10 translation progress: 15/59 pages.
 - Next batch: pages 16–20.
 - Research documents pending until the full 59-page translation is complete.
+
+
+## Episode 10 checkpoint — pages 16–20 — 2026-12-23
+- Pages 16–20 translated from the original Hindi DOCX and appended.
+- Translation commit: `e67a2d12412fbcadac6b897159cbf0455844f10e`.
+- Translation read-back SHA: `30b90fb1af575caacb9cd6fab239db24ddd722d5`; headings for pages 1–20 confirmed.
+- Raw Hindi DOCX remains unchanged.
+- Topics: 100-trade strategy evaluation across market phases; long/short position sizing; fixed Futures lot-size constraints; Put Option risks; intraday short-trade handling and gap scenarios; multi-timeframe location/trend alignment.
+- Source OCR has corrupted numerical passages; unclear figures are not reconstructed as facts.
+- Episode 10 translation progress: 20/59 pages.
+- Next batch: pages 21–25.
+- Technical Points and Trading Strategy research documents remain pending until all 59 pages are translated.
