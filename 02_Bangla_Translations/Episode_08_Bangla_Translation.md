@@ -768,13 +768,200 @@ Location Time Frame-এ Trade Score হিসাব করা হবে না�
 
 ---
 
+
+## পৃষ্ঠা ২১
+
+**59:53 — Best Demand Zone-এর শর্ত**
+
+আগের আলোচনার চারটি ছবির মধ্যে তৃতীয় অথবা চতুর্থ ধরনের একটি সমন্বয় পাওয়া গেলে Level খুব শক্তিশালী হয়। তবে Execution Zone-এর Score ৬/৭ হলেও, যদি Higher Time Frame Demand Location-এর Support পূর্ণ থাকে, তাহলে সেটি ভালো কাজ করার সম্ভাবনা রাখতে পারে।
+
+একটি ৬/৭ Zone-এর ঘাটতি হতে পারে Base Candle বেশি থাকা, অথবা Leg-out Candle যথেষ্ট Explosive না হওয়া। অর্থাৎ অর্জুনের তীর কিছুটা লক্ষ্যভ্রষ্ট হলেও শ্রীকৃষ্ণের পূর্ণ Support থাকলে সেই ঘাটতি অনেকটা সামাল দেওয়া সম্ভব।
+
+**1:00:33 — Best Demand Zone-এর সংজ্ঞা পুনরাবৃত্তি**
+
+বক্তা সংজ্ঞাটি বারবার মনে রাখতে বলছেন:
+
+একটি ভালো Demand Execution Zone হলো:
+1. যার Trade Score ৭/৭।
+2. যার Closing ভালো।
+3. যা Higher Time Frame Demand Location-এর সঙ্গে যথাযথভাবে Coincide করে।
+
+Coincide করার অর্থ হলো, আগের চারটি ছবির তৃতীয় বা চতুর্থ ধরনের অবস্থান—যেখানে Execution Zone Higher Time Frame Location-এর যথেষ্ট Support পায়।
+
+তবে পূর্ণ Support থাকলে ৬/৭ Zone-ও ভালো হতে পারে—এই ব্যবহারিক দিকটিও মনে রাখতে হবে।
+
+**1:01:14 — একই Score হলেও বাস্তব শক্তির পার্থক্য**
+
+দুটি Zone-ই ৭/৭ হতে পারে, কিন্তু একটি Zone-এ দুটি Leg-out Candle আছে এবং অন্যটিতে একটি মাত্র Leg-out Candle। যদি একটিমাত্র Leg-out Candle-টি অত্যন্ত শক্তিশালী ও Explosive হয়, তাহলে সেটি দুইটি তুলনামূলক দুর্বল Leg-out Candle-সহ Zone-এর চেয়েও ভালো হতে পারে।
+
+অর্থাৎ Score হলো Rule-based মূল্যায়ন; বাস্তব Chart-এ Candle-এর প্রকৃত শক্তিও বিচার করতে হবে।
+
+**1:01:56 — Rule-এর সঙ্গে Practical Knowledge**
+
+প্রথমে নির্ধারিত Rule শিখতে হবে, তারপর সেই Rule-এর সঙ্গে Practical Knowledge প্রয়োগ করতে হবে। যেমন Base Candle-এর সংখ্যা এবং Leg-out Candle-এর শক্তি দেখা হয়।
+
+দুটি Leg-out Candle থাকার কারণে একটি Zone ৭/৭ পেতে পারে। কিন্তু অন্য Zone-এ একটি মাত্র Leg-out Candle থাকলেও সেটি যদি অনেক বেশি শক্তিশালী হয়, তাহলে সেটির ৬/৭ Score-ও বাস্তবে যথেষ্ট মূল্যবান হতে পারে।
+
+দুটি পরপর শক্তিশালী ও Explosive Leg-out Candle থাকলে Zone আরও ভালো হতে পারে।
+
+## পৃষ্ঠা ২২
+
+**1:01:56-এর ধারাবাহিকতা — সেরা Level-এর বৈশিষ্ট্য**
+
+একটি শক্তিশালী Level-এর ক্ষেত্রে:
+- Leg-out Candle-এর সংখ্যা যথাসম্ভব বেশি হওয়া ভালো।
+- Leg-out Candle Explosive হওয়া উচিত।
+- Closing ভালো হওয়া দরকার।
+- Higher Time Frame Location-এর সঙ্গে যথাযথ Coincidence থাকা প্রয়োজন।
+
+এই বৈশিষ্ট্যগুলো একত্রে থাকলে Level-টি সবচেয়ে ভালো হয়।
+
+**1:02:37 — আগের Chart-এর দুটি Demand Zone-এর Score**
+
+আগের দিন Mark করা দুটি Demand Zone-এর মধ্যে উপরের Zone-টির Score ৬/৭। কারণ সেখানে একটি মাত্র Leg-out Candle রয়েছে। সেটিও খুব Explosive নয় এবং Closing-ও ভালো হয়নি। Price-এর Closing Leg-in Candle-এর উপরে হয়নি।
+
+যদিও সকালে Price কিছুটা চলেছিল, তবু ২:১ Risk-Reward Target পাওয়া যায়নি।
+
+**1:03:17 — নিচের Demand Zone-এর মূল্যায়ন**
+
+নিচের Demand Zone-টিও Score করার উপযুক্ত। এর সাম্প্রতিক Closing মোটামুটি ভালো দেখাচ্ছে।
+
+তবে Daily Chart-এ আরও গভীরভাবে দেখলে বোঝা যায়, সাম্প্রতিক Move-এর উপরে Closing হলেও আগের Move-এর উপরে Price Closing দিতে পারেনি। এর কারণ ছিল, Leg-out Move চলার সময় Price Weekly Supply Zone-কে Touch করেছিল।
+
+**1:03:58 — Good, Better, Best-এর পার্থক্য**
+
+বক্তা Good, Better ও Best—এই তিনটি স্তরের ধারণা দিচ্ছেন। Weekly Supply Zone যদি Price-এর পথে বাধা না হতো, তাহলে Demand Zone-টি আরও ভালো হতে পারত।
+
+তবুও একে খারাপ বলা যাবে না। আগের Move-এর উপরে Closing না হলেও সাম্প্রতিক Move-এর উপরে Price ভালো Closing দিয়েছে। আরও গুরুত্বপূর্ণ হলো, Demand Execution Zone-টি Higher Time Frame Location-এর সঙ্গে যথাযথভাবে Coincide করছে।
+
+**1:04:38 — Location Time Frame-এ Closing-এর ভূমিকা**
+
+Location Mark করার সময় Closing-কে Execution-এর মতো গুরুত্ব দেওয়া হয় না। কারণ Location-এর ক্ষেত্রে সব ধরনের অতিরিক্ত শর্ত প্রয়োগ করলে অনেক সময় উপযুক্ত Zone-ই পাওয়া যাবে না।
+
+তবে Location Time Frame-এও যদি Closing খুব ভালো হয়, তাহলে Level আরও শক্তিশালী হতে পারে। অর্থাৎ নিয়মে Closing-কে Location Marking-এর প্রধান শর্ত না করলেও, বাস্তবে ভালো Closing অতিরিক্ত শক্তির ইঙ্গিত দিতে পারে।
+
+## পৃষ্ঠা ২৩
+
+**1:05:20 — ভালো Location Closing-এর অতিরিক্ত সুবিধা**
+
+যদি Weekly Demand Location-এর Candle তার উপরের দিকে ভালো Closing দিত, তাহলে বোঝা যেত Selling Order-এর বড় অংশ শেষ হয়েছে এবং Price উপরে টিকে থাকতে পেরেছে। পরে Price নিচে ফিরে এলে সেই Weekly Demand Zone-এর কাজ করার সম্ভাবনা আরও বাড়তে পারত।
+
+তবুও বর্তমান Level-কে বক্তা Better হিসেবে বিবেচনা করছেন।
+
+**1:05:20 — Entry, Stop-loss ও প্রাথমিক Target**
+
+উদাহরণে Entry, Stop-loss এবং ২:১ Risk-Reward Target দেখানো হচ্ছে। সাধারণ বা মোটামুটি ভালো Level হলে ২:১ Target-ই যথেষ্ট বলে ধরা হচ্ছে। Level অসাধারণ হলে ২:১-এর বেশি Target বিবেচনা করা যেতে পারে।
+
+তবে এখনই এই উদাহরণে Trade নেওয়া হবে না। Trap Level, Risk Management এবং আরও কয়েকটি বিষয় পরবর্তী আলোচনায় আসবে।
+
+**1:06:03 — ২:১ Target-এর ব্যবহার**
+
+Level-এ কিছু দুর্বলতা থাকলে ২:১ Target পাওয়া গেলেই সন্তুষ্ট থাকা ভালো। Level খুব Exceptional হলে আরও বড় Target ভাবা যেতে পারে।
+
+বক্তা বলছেন, Better কিন্তু Best নয়—এমন Level কতটা কাজ করে, সেটি পর্যবেক্ষণ করতে হবে।
+
+**1:06:43 — Target কোথায় নির্ধারণ করা হবে**
+
+এবার PNB Housing Finance-এর উদাহরণে Target নির্ধারণের নিয়ম ব্যাখ্যা করা হচ্ছে।
+
+যদি Execution Time Frame-এ Demand Zone থেকে Buy Trade নেওয়া হয়, তাহলে Target নির্ধারণের সময় Intermediate বা Trending Time Frame-এর বিপরীত Supply Zone বিবেচনা করতে হবে।
+
+যেমন:
+- Daily Execution হলে Intermediate/Trending Time Frame হতে পারে Weekly।
+- সে ক্ষেত্রে Weekly Supply Zone হবে সম্ভাব্য Target Area।
+
+**1:07:24 — Price Arrival-এর সময় Target নির্ধারণ**
+
+Entry পাওয়ার সময় Price কোথায় আছে এবং তখন Intermediate Time Frame-এ কোন Supply Zone তৈরি হয়েছে, সেটি দেখে Target নির্ধারণ করতে হবে।
+
+এখন Price অনেক দূরে থাকলে ভবিষ্যতে Price নিচে আসার সময় একাধিক Weekly Supply Zone তৈরি হতে পারে। তাই অনেক আগে থেকেই একটি নির্দিষ্ট Target ধরে নেওয়া ঠিক নয়।
+
+অর্থাৎ Price যখন Entry Zone-এ পৌঁছাবে, তখনকার Intermediate Time Frame Supply Zone দেখে Target ঠিক করতে হবে।
+
+উদাহরণ:
+- MIT ধরনের Trade হলে সংশ্লিষ্ট Weekly Supply Zone দেখা হবে।
+- WIT ধরনের Trade হলে Daily Supply Zone Target হিসেবে বিবেচনা করা হবে।
+- 125 বা 75 মিনিটের Execution Time Frame-এ Demand Trade হলে তার উপযুক্ত Intermediate Time Frame-এর Supply Zone দেখতে হবে।
+
+## পৃষ্ঠা ২৪
+
+**1:08:07 — Intermediate Time Frame Supply Zone কেন Target**
+
+প্রশ্ন উঠতে পারে, Daily Execution-এ Demand Zone থেকে Trade নিলে Target হিসেবে Daily Supply Zone না দেখে Weekly Supply Zone কেন বিবেচনা করা হচ্ছে?
+
+কারণ Daily Demand Zone ইতিমধ্যেই Trend এবং Higher Time Frame Location-এর অতিরিক্ত Support পাচ্ছে। তাই Daily Supply Zone-এ Price থেমে যাবে—এমন ধরে নেওয়ার প্রয়োজন নেই। অতিরিক্ত Support থাকার কারণে Price Daily Supply Zone-এর কিছুটা ওপরে যাওয়ার সুযোগও থাকতে পারে।
+
+তবে Target নির্ধারণে Intermediate Time Frame-এর Supply Zone-কে অগ্রাধিকার দিতে হবে। আরও Higher Time Frame-এ চলে গেলে Location ও Curve Marking-সহ পুরো বিশ্লেষণ বদলে যেতে পারে।
+
+**1:08:47 — Target-এর জন্য Risk-Reward শর্ত**
+
+Intermediate Time Frame-এর Supply Zone পর্যন্ত Target রাখাই ভালো। তবে ওই Supply Zone পর্যন্ত গেলে অন্তত ২:১ Risk-Reward পাওয়া যাবে কি না, সেটিও দেখতে হবে।
+
+যদি Price ২:১ Target পূরণ করার আগেই Weekly Supply Zone Touch করার সম্ভাবনা থাকে, তাহলে ২:১ পাওয়া নাও যেতে পারে। সে ক্ষেত্রে ১.৫:১ বা ১:১-এর মতো কম Risk-Reward-এ সন্তুষ্ট হতে হতে পারে, অথবা Trade বাদ দিতে হতে পারে।
+
+**1:09:29 — Intermediate Supply Zone না থাকলে**
+
+যদি Price নিচে নামার সময় কোনো Supply Zone তৈরি না হয়, তাহলে দুটি পরিস্থিতি হতে পারে:
+
+1. Level যদি শুধু Good বা Better হয়, তাহলে সাধারণভাবে ২:১ Target নিয়ে Trade থেকে Exit করা হবে।
+2. Level যদি সত্যিই Best হয় এবং কোনো Supply Zone বাধা তৈরি না করে, তাহলে Trailing পদ্ধতি ব্যবহার করা যেতে পারে।
+
+Trailing কীভাবে করতে হয়, তা পরবর্তী Trailing অধ্যায়ে ব্যাখ্যা করা হবে। আপাতত Best Level হলেও Trailing-এর নিয়ম শেখার আগে ২:১ Target বুক করতে বলা হচ্ছে।
+
+**1:10:10 — পুরোনো MIT Trade-এর উদাহরণ**
+
+বক্তা পুরোনো একটি উদাহরণে ফিরে যাচ্ছেন, যা আগের ক্লাসেও আলোচনা করা হয়েছিল। এই উদাহরণ দিয়ে Trader-এর Mindset ও Psychology বোঝানো হবে।
+
+WIT ও DDIT ধরনের পুরোনো Trade-এর ক্ষেত্রে 15 মিনিট বা 125 মিনিটের অনেক পুরোনো Data খুঁজে পাওয়া কঠিন। কিন্তু MIT Trade-এর Execution Daily Time Frame-এ হওয়ায় Daily Data অনেক বছর আগের হলেও দেখা সম্ভব।
+
+## পৃষ্ঠা ২৫
+
+**1:10:51 — MIT Trade-এর পুরোনো উদাহরণ**
+
+Daily Data দীর্ঘ সময়ের জন্য পাওয়া যায় বলে পুরোনো MIT Trade বিশ্লেষণ করা সহজ। বক্তা ২০১৭ সালের একটি উদাহরণ দেখাচ্ছেন।
+
+এই উদাহরণ থেকে Best Trade Setup-এর সংজ্ঞা এবং Trader-এর Psychology বোঝানো হবে।
+
+**1:11:33 — Monthly Location Marking**
+
+বক্তা প্রথমে Monthly Chart-এ Location Mark করছেন। উদাহরণের সময় পর্যন্ত Monthly Candle-টি সম্পূর্ণ হয়েছে কি না, সেটি গুরুত্বপূর্ণ। Candle Live থাকলে সেটিকে সম্পূর্ণ Formation হিসেবে ধরে Location Mark করা যাবে না।
+
+এখানে উদাহরণ বোঝানোর সুবিধার্থে নির্দিষ্ট সময় পর্যন্ত Price Action বিবেচনা করা হচ্ছে এবং সংশ্লিষ্ট Demand ও Supply Location চিহ্নিত করা হচ্ছে।
+
+**1:12:13 — Weekly Trend যাচাই**
+
+Monthly Location Mark করার পর Weekly Chart-এ Trend পরীক্ষা করা হচ্ছে। নির্দিষ্ট সময়সীমার আগের Chart দেখে Trend Up বলে মনে হচ্ছে।
+
+অর্থাৎ:
+- Monthly Demand Location পাওয়া গেছে।
+- Weekly Trend Up।
+- ফলে Long Trade খোঁজার অনুমতি রয়েছে।
+
+এরপর Daily Chart-এ ভালো Execution Zone খুঁজতে হবে।
+
+**1:12:53 — Daily Execution Zone-এর মূল্যায়ন**
+
+Daily Chart-এ একটি Drop-Base-Rally Formation দেখা যাচ্ছে। বক্তার মতে, এটি ভালো Level।
+
+এখানে তিনটি Leg-out Candle এবং একটি Base Candle রয়েছে। প্রথম Leg-out Candle Gap-সহ তৈরি হয়েছে। তাই Strength ও Structure-এর দিক থেকে Zone-টি বেশ ভালো।
+
+Closing পরীক্ষা করলে দেখা যায়, Price নির্দিষ্ট আগের High-এর উপরে Closing দেয়নি। তবে Entry পাওয়ার আগে Price যদি ওই Level-এর উপরে উঠে ভালো Closing দেয়, তাহলে পরিস্থিতি আরও ভালোভাবে বিবেচনা করা যাবে।
+
+**1:13:34 — Closing ও Entry-এর সময়ের পার্থক্য**
+
+বক্তা বোঝাচ্ছেন, যদি Entry ঠিক ওই আগের অবস্থান থেকেই পাওয়া যেত, তাহলে হয়তো Closing-কে ভালো বলা যেত না। সে ক্ষেত্রে আরও কোনো অতিরিক্ত Parameter পরীক্ষা করার প্রয়োজন হতে পারত।
+
+এখানে পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণ; পরবর্তী পৃষ্ঠায় ব্যাখ্যা চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 8 — Trade Score: How to Find Best Trade Setup
 - Raw Transcript: 58 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২০ / ৫৮
-- সর্বশেষ Checkpoint: পৃষ্ঠা ১৬–২০
+- অনূদিত পৃষ্ঠা: ১–২৫ / ৫৮
+- সর্বশেষ Checkpoint: পৃষ্ঠা ২১–২৫
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
