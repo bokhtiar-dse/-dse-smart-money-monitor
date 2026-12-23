@@ -5783,7 +5783,7 @@ if _db_ready:
         st.markdown("**Engine performance comparison**")
         if not _cmp_result_df.empty:
             st.dataframe(_cmp_result_df, use_container_width=True, hide_index=True)
-            _cmp_tsv = _cmp_result_df.to_csv(index=False, sep="\\t")
+            _cmp_tsv = _cmp_result_df.to_csv(index=False, sep="\t")
             st.components.v1.html(
                 "<button id='copy-comparative-engine' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
                 "<script>const d=" + json.dumps(_cmp_tsv) + ";const b=document.getElementById('copy-comparative-engine');"
@@ -5801,7 +5801,7 @@ if _db_ready:
         st.caption("Last completed 5-share comparative engine result")
         _cmp_saved = st.session_state["comparative_engine_summary"]
         st.dataframe(_cmp_saved, use_container_width=True, hide_index=True)
-        _cmp_saved_tsv = _cmp_saved.to_csv(index=False, sep="\\t")
+        _cmp_saved_tsv = _cmp_saved.to_csv(index=False, sep="\t")
         st.components.v1.html(
             "<button id='copy-comparative-engine-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy analysis table</button>"
             "<script>const d=" + json.dumps(_cmp_saved_tsv) + ";const b=document.getElementById('copy-comparative-engine-saved');"
