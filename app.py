@@ -19,7 +19,7 @@ from strategy_engine import evaluate_symbol, rank_opportunities
 from trade_setup_engine import evaluate_trade_setup
 from adaptive_smc_rules import get_lookbacks, filter_events_by_candles
 from dse_backtest import run_dse_backtest
-from smc_backtest import run_smc_backtest
+from smc_backtest import run_smc_backtest, audit_ohlcv_integrity
 from indicator_engines import run_indicator_engine_suite
 from market_universe import extract_symbols, quote_lookup
 from news_intelligence import get_symbol_news
