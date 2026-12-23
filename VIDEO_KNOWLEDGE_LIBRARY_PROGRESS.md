@@ -539,7 +539,7 @@ Episode 6 checkpoint update:
 - Technical research preserves the agreed 13-point score; new concepts are candidates only pending formal definitions and DSE backtesting.
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
-| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 15/61 pages | Pending | Pending | Resume pages 16–20 |
+| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 20/61 pages | Pending | Pending | Resume pages 21–25 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -565,3 +565,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Episode 11 translation progress: 15/61 pages.
 - Next batch: pages 16–20.
 - Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
+
+
+## Episode 11 translation checkpoint — pages 16–20 — 2026-12-23
+- Read original Hindi DOCX pages 16–20 from Library file `file_0000000081f4921181282a36bd842732`; raw source remains unchanged.
+- Appended Bangla translation pages 16–20 to the existing translation; previous pages preserved.
+- Translation commit: `c25a63159d642116f7450dd5b1182f744dcf6d5e`.
+- Translation blob SHA: `0bc08b155525263ad569a7a42e0ef00e06018707`.
+- Topics: Quarterly Supply breakout confirmation by Weekly Closing; Monthly/Weekly/Daily confluence; conservative approach until higher-timeframe closing; intermediate/execution timeframe demand confluence; Bank of Baroda case study; Bank Nifty and Nifty sector/index support; 2:1 risk-reward and profit booking.
+- OCR ending on page 20 is incomplete; no missing words or numbers were invented.
+- Raw Hindi DOCX unchanged.
+- Episode 11 translation progress: 20/61 pages.
+- Next batch: pages 21–25.
+- Technical Points Research and Trading Strategy Research pending until full translation and source-boundary review.
