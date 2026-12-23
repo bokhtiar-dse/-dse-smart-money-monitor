@@ -638,15 +638,149 @@ Price কোনো উচ্চ স্তর তৈরি করার পর �
 
 বক্তা আরও এক-দুটি উদাহরণ দেখানোর কথা বলেন এবং Kanara Bank-এর Chart-এ যান। পরবর্তী অংশে এই Chart-এর উদাহরণ আলোচনা করা হবে।
 
+
+## পৃষ্ঠা ৩৬
+
+**1:49:23 — RBR Pattern-এর Marking ও Leg-out-এর Strength**
+
+এবার একটি RBR—Rally, Base, Rally Pattern-এর Marking যাচাই করা হচ্ছে। প্রশ্ন হলো, Marking সঠিক কি না। বক্তার মতে, Marking ঠিক আছে। Leg-out Candle-এর Body ৫০ শতাংশের বেশি এবং এর পরেও Rally চলেছে।
+
+এখানে Zone কিছুটা শক্তিশালী বলা যায়, কারণ Base Candle-এর পর পরপর দুই-তিনটি Candle Price-কে উপরে নিয়ে গেছে। তবে যদি একটি বড় ও শক্তিশালী Green Candle হতো, অথবা একাধিক Leg-out Candle-এর মধ্যে দুই-তিনটি খুব Explosive হতো, তাহলে আরও ভালো হতো। তবুও Zone Marking-এর দিক থেকে এটি গ্রহণযোগ্য।
+
+**1:50:04 — নিচের দিকে Zone খোঁজা ও তিনটি Component-এর শর্ত**
+
+এখন Current Market Price থেকে একটি Horizontal Reference Line টেনে বাম দিকে এবং নিচের দিকে দেখা হচ্ছে। ওই অংশে এমন কোনো Base Candle পাওয়া যাচ্ছে না, তাই এই Timeframe-এ এখনই সেখানে Zone Mark করা যাবে না। অন্য কোনো দিন বা অন্য Timeframe-এ গেলে সেখানে Zone পাওয়া যেতে পারে।
+
+এরপর বাম দিকে পরবর্তী Price Action পরীক্ষা করে একটি Base Candle পাওয়া যায়। কিন্তু শুধু Base Candle থাকলেই Marking সঠিক হবে না; Pattern-এর ধরন এবং তিনটি Component—Leg-in, Base ও Leg-out—পরীক্ষা করতে হবে।
+
+**1:50:45 — Continuation Pattern-এ Leg-out-এর Wick পরীক্ষা**
+
+উদাহরণটি RBR, অর্থাৎ Continuation Pattern। তাই Exceptional Marking-এর জন্য Base Candle এবং Leg-out Candle-এর Wick তুলনা করতে হবে। এখানে Leg-out-এর Lowest Wick Base Candle-এর চেয়ে নিচে, তাই Distal Line Leg-out-এর Lowest Wick পর্যন্ত নিতে হবে।
+
+**1:51:25 — Candle সম্পূর্ণ Close হওয়ার আগে Pattern নিশ্চিত নয়**
+
+পরবর্তী উদাহরণে Base-এর পর Green Candle দেখা যাচ্ছে। কিন্তু Candle তৈরি হওয়ার সময় সেটি প্রথমে Red ছিল এবং পরে Price উপরে উঠেছে। যদি Candle-এর Low ধরে আগেভাগে বিচার করা হতো, তাহলে মনে হতে পারত RBD—Rally, Base, Drop তৈরি হচ্ছে। পরে শক্তিশালী Buying Pressure এসে Candle-টিকে Green করেছে এবং Rally অব্যাহত রেখেছে।
+
+তাই Candle Close হওয়ার আগে Pattern চূড়ান্ত করা যাবে না। বিশেষ করে Leg-out Candle কখনো Live বা অসম্পূর্ণ Candle হতে পারে না।
+
+**1:52:06 — Leg-out Candle অবশ্যই Closed হতে হবে**
+
+বক্তা জোর দিয়ে বলছেন, Leg-out Candle সবসময় সম্পূর্ণ Closed Candle হতে হবে:
+- Daily Chart হলে Daily Candle Close হওয়ার অপেক্ষা করতে হবে।
+- Weekly Chart হলে সপ্তাহের Candle Close হওয়ার অপেক্ষা করতে হবে; প্রয়োজনে Friday পর্যন্ত অপেক্ষা করতে হবে।
+- 60-minute Chart হলে 60-minute Candle Close হওয়া পর্যন্ত অপেক্ষা করতে হবে।
+
+তারপরই সেটিকে Leg-out হিসেবে নিশ্চিত করা যাবে।
+
+এরপর আরেকটি উদাহরণে Exceptional Marking আছে কি না দেখা হচ্ছে। সেখানে Leg-in-এর কারণে Exceptional পরিবর্তন পাওয়া গেছে; তাই সেটি Mark করা হয়েছে। তবে সবসময় Exceptional খুঁজতে হবে না—যেখানে Normal Marking, সেখানে Normal Marking-ই করতে হবে।
+
+**1:53:28 — Homework: নিজে Stock ও Timeframe বেছে অনুশীলন**
+
+শিক্ষার্থীদের Homework হলো নিজের পছন্দমতো Stock এবং Timeframe বেছে নিয়ে কয়েকটি Zone Mark করা। শুধু Exceptional Marking খুঁজতে বলা হচ্ছে না; Normal ও Exceptional—দুই ধরনের Marking-এর অনুশীলন করতে হবে। চাইলে Marking Mentor-কে পাঠানো যাবে।
+
+যাদের Mentor-এর যোগাযোগের তথ্য পাওয়া যায়নি, তাদের Support Team-কে যোগাযোগ করে Mentor-এর নাম ও নম্বর জেনে নিতে বলা হচ্ছে। Group-এ এখনো কোনো ক্লাস-সংক্রান্ত আলোচনা শুরু হয়নি; সবাই যুক্ত হওয়ার পর কার্যক্রম শুরু হবে। তাই Group-এ কিছু মিস হচ্ছে—এমন চিন্তা করার প্রয়োজন নেই।
+
+**1:54:51 — Base Candle নাকি Exciting Candle: ৫০ শতাংশের সীমারেখা**
+
+এখন একটি Candle নিয়ে প্রশ্ন করা হচ্ছে—এটি Exciting Candle, নাকি Base Candle? শিক্ষার্থীদের মধ্যে কেউ Base, কেউ Exciting বলছে। এই দ্বিধা ৫০ শতাংশ Body-এর নিয়মের কাছাকাছি অবস্থানের কারণে তৈরি হয়েছে।
+
+বক্তা বোঝাচ্ছেন, দুই ধরনের ব্যাখ্যা থেকে Proximal Line একইভাবে নির্ধারিত হতে পারে, কিন্তু Distal Line আলাদা হতে পারে। কেউ Pattern-টিকে RBR বললে একভাবে এবং DBR বললে অন্যভাবে Mark করবে। তাই শুধু ৫০ শতাংশের হিসাব নয়, Price Movement-এর প্রকৃত Origin বোঝা জরুরি।
+
+## পৃষ্ঠা ৩৭
+
+**1:55:32 — Pattern নিয়ে মতভেদ হলে কীভাবে বিচার করবেন**
+
+কেউ Pattern-টিকে RBR—Rally, Base, Rally মনে করছে, আবার কেউ DBR—Drop, Base, Rally মনে করছে। এটাই মূল বিভ্রান্তি। বক্তা বলছেন, এমন পরিস্থিতিতে ৫০ শতাংশের সীমারেখাকে যান্ত্রিকভাবে প্রয়োগ না করে Price Action-এর Origin বুঝতে হবে।
+
+**1:56:13 — Body ৫০ শতাংশের বেশি হলেও Base হতে পারে**
+
+Zoom Tool দিয়ে Candle-এর আকার বড় করে দেখানো হচ্ছে, যাতে বোঝা যায় Body ৫০ শতাংশের বেশি মনে হলেও সেটিকে Base Candle হিসেবে বিবেচনা করা যেতে পারে।
+
+প্রশ্ন হলো, Price-এর Rally কোথা থেকে শুরু হয়েছে? Buying Pressure সম্পূর্ণভাবে যে Area থেকে এসেছে, সেটি চিহ্নিত করতে হবে। Candle-এর Body সামান্য বেশি বা কম—এই সংখ্যার কারণে প্রকৃত Price Origin উপেক্ষা করা উচিত নয়।
+
+**1:56:54 — Candle-এর রং ও Close-এর চেয়ে Price Origin গুরুত্বপূর্ণ**
+
+উদাহরণে Green Candle-এর Open থেকে Low পর্যন্ত Price প্রথমে নিচে নেমেছিল। অর্থাৎ এটি এক পর্যায়ে Red Candle-এর মতো ছিল। এরপর শক্তিশালী Buying Pressure এসে Price-কে উপরে তুলেছে এবং Candle-টি Green হয়েছে।
+
+Candle কোথায় Close করেছে, তার চেয়ে গুরুত্বপূর্ণ হলো Buying Pressure কোথা থেকে শুরু হয়েছে। যদি Candle সামান্য অন্য জায়গায় Close করত, তাহলে শুধু সেই কারণে Pattern-কে RBR বলা বা Marking পাল্টানো ঠিক হবে না। Price Movement-এর Origin একই থাকলে বাস্তব Marking-ও সেই যুক্তি অনুসরণ করবে।
+
+**1:57:34 — Robot-এর মতো নয়, Practicalভাবে বিশ্লেষণ**
+
+বক্তা বলছেন, ৫০ বা ৫৫ শতাংশের মতো নির্দিষ্ট সংখ্যার নিয়মে বিভ্রান্ত হওয়া যাবে না। Chart-এ যদি স্পষ্ট বোঝা যায় যে Buying Order এবং Buying Pressure একটি নির্দিষ্ট Area থেকে এসেছে, তাহলে সেই Area-কে গুরুত্ব দিতে হবে।
+
+শিক্ষার্থীদের Robot-এর মতো নিয়ম মুখস্থ না করে Practicalভাবে Chart বুঝতে হবে। এখানে Marking সঠিক বলে দেখানো হচ্ছে, যদিও শুধু Percentage Rule দিয়ে বিচার করলে বিভ্রান্তি তৈরি হতে পারে।
+
+**1:58:23 — Indicator-এর সীমাবদ্ধতা এবং মানুষের পর্যবেক্ষণ**
+
+বক্তা বলছেন, Indicator অনেক ক্ষেত্রে Ready-made Demand ও Supply Zone খুঁজে দিতে পারে। কিন্তু Price-এর Origin কতটা শক্তিশালী, সেটি সবসময় Indicator বুঝতে পারবে না। এই বিচার মানুষের Chart-reading Skill ও Practical Experience-এর ওপর নির্ভর করে।
+
+Indicator-এ বিভিন্ন Setting দেওয়া থাকলেও সেগুলো সঠিকভাবে প্রয়োগ করতে হলে ব্যবহারকারীর নিজের নিয়ম ও ধারণা পরিষ্কার থাকা প্রয়োজন। Indicator সাহায্য করতে পারে, কিন্তু Price Action-এর Origin বোঝার বিকল্প নয়।
+
+**1:59:05 — বড় Stoploss-কে Risk Management দিয়ে সামলানো**
+
+কোনো Exceptional Marking-এর কারণে Stoploss বড় হয়ে গেলে সেটিকে Risk Management-এর মাধ্যমে নিয়ন্ত্রণ করা সম্ভব—এ কথা বলা হচ্ছে। বড় Stoploss নিজে থেকেই সমস্যা নয়; Position ও Risk কীভাবে পরিচালনা করা হচ্ছে, সেটি গুরুত্বপূর্ণ।
+
+বক্তা আরও বলেন, কঠোর পরিশ্রম ও গভীর অনুশীলন ভালো ফল দেয়। খুব সহজে শেখা যায় এমন বিষয় অনেকেই জানে; কিন্তু Practical অভিজ্ঞতা ও সময় দিয়ে অর্জিত দক্ষতা আলাদা।
+
+**1:59:50 — একটি Zone Mark করে Entry-এর প্রস্তুতি**
+
+এবার একটি Drop-Base-Rally উদাহরণ Mark করা হচ্ছে। Proximal Line ও Distal Line নির্ধারণ করে Zone চিহ্নিত করা হলো। এরপর Price নিচে আসছে এবং Entry নেওয়ার সম্ভাবনা নিয়ে আলোচনা শুরু হচ্ছে।
+
+## পৃষ্ঠা ৩৮
+
+**2:00:30 — Zone Fresh নাকি Tested?**
+
+বক্তা প্রশ্ন করছেন, Price Zone-এর দিকে আসছে—এখন Zone Fresh, নাকি Tested? আগের ক্লাসে বিষয়টি ব্যাখ্যা করা হয়েছিল, তবুও অনেক শিক্ষার্থী একে Tested বলছে।
+
+**2:01:10 — Entry পাওয়ার আগে Proximal Line Touch না হলে Zone Fresh**
+
+বক্তা ব্যাখ্যা করছেন, Leg-out Candle-এর পর থেকে Price কখনো Proximal Line Touch করেনি। তাই Entry-এর অপেক্ষা করার সময় Zone এখনও Fresh। Entry নেওয়ার জন্য Price Proximal Line-এর ওপরে আসবে—এটাই তো অপেক্ষার বিষয়।
+
+যদি Entry পাওয়ার জন্য Price-এর Zone-এ আসাকেই Zone Tested হওয়ার কারণ বলা হয়, তাহলে কোনো Zone-ই Entry-এর সময় Fresh থাকবে না। কারণ Pending Order কার্যকর হওয়ার জন্য Price-কে Zone-এ আসতেই হবে।
+
+**2:01:51 — Entry হওয়ার পর Zone-এর অবস্থা কীভাবে বদলায়**
+
+Entry পাওয়ার আগে Zone Fresh ছিল। Pending Order কার্যকর হয়ে Entry হওয়ার পর Price যদি সেখান থেকে উপরে চলে যায় এবং Target-এর দিকে এগোয়, তখন বলা যাবে Zone কাজ করেছে এবং Pending Orders কার্যকর হয়েছে। এরপর একই Zone-কে আগের মতো Fresh ধরে পুনরায় ব্যবহার করা হবে না; এটি Tested হিসেবে বিবেচিত হবে।
+
+অর্থাৎ Entry পাওয়ার অপেক্ষার সময় Price-এর Proximal Line Touch না হওয়া পর্যন্ত Zone Fresh থাকতে পারে। Entry কার্যকর হওয়ার পর Price Zone থেকে প্রতিক্রিয়া দেখালে সেই Zone-এর Fresh অবস্থা শেষ হয়।
+
+## পৃষ্ঠা ৩৯
+
+**2:02:31 — Zone একবার কাজ করলে পুনরায় ব্যবহার**
+
+Zone একবার কাজ করে গেলে—Entry, Stoploss বা Target যা-ই ঘটুক—সেই একই Zone-কে আবার আগের Fresh Zone হিসেবে বিবেচনা করা হবে না।
+
+তবে Price যদি Zone-এর সামান্য ওপরে গিয়ে আবার ফিরে আসে, তাহলে কিছু ক্ষেত্রে সেটি বিবেচনা করা যেতে পারে; এতে সমস্যা নেই। Vedanta-র আগের উদাহরণ দিয়ে বক্তা বোঝাচ্ছেন, Entry পাওয়ার ঠিক আগে Price উপরে চলে গেলে এবং Proximal Line কয়েক পয়সার জন্য Entry Miss করলে কীভাবে বিচার করতে হবে, তা পরবর্তী উদাহরণে ধীরে ধীরে পরিষ্কার করা হবে।
+
+**2:03:13 — একটি Zone-এর ভেতরে আরেকটি Zone তৈরি হতে পারে**
+
+একটি বড় Zone-এর মধ্যে আরও একটি ছোট Zone তৈরি হতে পারে। Price আগের Zone থেকে ফিরে গিয়ে আবার সেই Area-তে এসেছে এবং পরে উপরে উঠেছে—এমন উদাহরণ দেখানো হচ্ছে।
+
+অর্থাৎ Zone-এর ভেতরেও নতুন Zone তৈরি হতে পারে। তবে সেগুলোকে আলাদাভাবে বিবেচনা করতে হবে; এ বিষয়ে পরবর্তী ক্লাসগুলোতে বিস্তারিত আলোচনা হবে।
+
+**2:03:47 — Class Summary শুরু**
+
+বক্তা বলছেন, এবার দ্রুত পুরো ক্লাসের বিষয়গুলো আবার মনে করিয়ে দেবেন। শিক্ষার্থীদের আগামী কয়েক মিনিট মনোযোগ দিয়ে শুনতে এবং পাশে রাখা নোটের দিকে না তাকিয়ে আলোচনায় মনোযোগ দিতে বলা হচ্ছে। এতে আগের প্রশ্ন ও বিভ্রান্তির অনেক উত্তর পরিষ্কার হবে।
+
+**2:04:30 — Demand ও Supply Zone শনাক্তকরণের পুনরালোচনা**
+
+Current Market Price-কে Reference ধরে Demand ও Supply Zone খোঁজা হয়:
+- Supply Zone খুঁজতে Current Market Price-এর উপরের দিকে দেখতে হবে।
+- Demand Zone খুঁজতে Current Market Price-এর নিচের দিকে দেখতে হবে।
+- Demand Zone খুঁজতে Look Left and Down করতে হবে।
+- একটি Green Explosive Candle খুঁজতে হবে, যার সঙ্গে Leg-in, Base ও Leg-out—তিনটি Component থাকবে।
+
+উদাহরণে চারটি Base Candle রয়েছে এবং একটি Green Leg-in Candle বিবেচনা করে Zone Mark করা হয়েছে। Proximal Line বসবে Base Candle-গুলোর Highest Body অনুযায়ী এবং Distal Line বসবে Lowest Wick অনুযায়ী। Highest Body একটি Base Candle-এ এবং Lowest Wick অন্য একটি Candle-এ থাকতে পারে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 4 — Best Way to Mark Entry, Stoploss and Target
-- অনূদিত পৃষ্ঠা: ১–৩৫ / ৪৭
-- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
-- Translation commit: `fb879ca58a8e05b122e2134297361a74299ccb51` — commit ও read-back verified
+- অনূদিত পৃষ্ঠা: ১–৪০ / ৪৭
+- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
+- Translation commit: যাচাই অপেক্ষমাণ
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
