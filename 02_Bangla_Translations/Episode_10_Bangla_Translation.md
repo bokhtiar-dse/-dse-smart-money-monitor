@@ -1166,3 +1166,99 @@ Trading-কে তিনি একটি Business হিসেবে দেখ�
 বক্তা বলেন, কোনো Supply Zone যদি Demand Zone-কে ভেঙে তার নিচে Closing দেয়, তাহলে Supply Zone-টিও নিজের শক্তি প্রমাণ করে। অর্থাৎ Demand Zone Supply-কে অতিক্রম করে উপরে Closing দিলে Demand শক্তিশালী হওয়ার প্রমাণ পাওয়া যায়; বিপরীতে Supply Zone Demand-কে অতিক্রম করে নিচে Closing দিলে Supply শক্তিশালী হওয়ার প্রমাণ পাওয়া যায়।
 
 **পৃষ্ঠা ৫০-এর শেষাংশ:** বক্তা ছোট Time Frame-এর Demand Zone দিয়ে Higher Time Frame-এর Supply Zone ভাঙার ধারণা ব্যাখ্যা করছেন। মূল DOCX-এর পৃষ্ঠা বাক্যের মাঝখানে শেষ হয়েছে; পরবর্তী অংশ এখানে অনুমান করে যোগ করা হয়নি।
+
+## পৃষ্ঠা ৫১
+
+**2:17:43 — ছোট ও বড় Time Frame-এর Zone একে অপরকে ভাঙলে শক্তির প্রমাণ**
+
+বক্তা আগের ধারণাটি সম্পূর্ণ করেন: ছোট Time Frame-এর Demand Zone যদি Higher Time Frame-এর Supply Zone অতিক্রম করে তার ওপরে Closing দেয়, তাহলে সেটি শক্তিশালী। একইভাবে, ছোট Time Frame-এর Supply Zone যদি Higher Time Frame-এর Demand Zone ভেঙে তার নিচে Closing দেয়, সেটিও শক্তিশালী। এই নীতি শুধু Daily ও Weekly-এর মধ্যে সীমাবদ্ধ নয়; ১২৫ মিনিটের Demand Daily Supply-কে অতিক্রম করতে পারে, অথবা Monthly Supply Quarterly Demand-কে অতিক্রম করতে পারে—এমন উদাহরণও তিনি দেন।
+
+**2:18:23 — Price পড়ার দুটি পদ্ধতি**
+
+বক্তা বলেন, Price বিশ্লেষণের সময় শুধু Supply Zone-এর ওপরে Closing দিতে পারছে কি না, সেটি দেখা একমাত্র পদ্ধতি নয়। যদি Higher Time Frame-এর Support থেকে Price প্রতিক্রিয়া দেখিয়ে Consolidation তৈরি করে, তাহলে Breakout-এর সম্ভাবনাও বিবেচনা করতে হবে। এমন পরিস্থিতিতে কাছাকাছি Demand Zone-এ Entry পাওয়া গেলে Closing দুর্বল—এই একটি কারণে Setup বাতিল না করে বিপরীত দৃষ্টিকোণ থেকেও Price Action দেখতে হবে।
+
+**2:19:04 — Tested Supply Zone দুর্বল হতে পারে**
+
+বক্তা ব্যাখ্যা করেন, Quarterly Demand থেকে Price উপরে উঠে বারবার Tested Supply Zone-এর দিকে গেলে Breakout-এর সম্ভাবনা তৈরি হতে পারে। তাঁর মতে, Higher Time Frame Support-এর প্রভাব থাকলে Price আগের Supply Zone-গুলোকে অতিক্রম করতে পারে। তিনি আরও বলেন, পরবর্তীতে Closing-এর ভিত্তিতে Entry পাওয়া একটি আলাদা Trade Setup; Support থেকে Price প্রতিক্রিয়া ও Consolidation-এর ভিত্তিতে আগাম সম্ভাবনা শনাক্ত করা অন্য ধরনের বিশ্লেষণ।
+
+**2:19:50 — Support–Resistance ও Demand–Supply এক নয়**
+
+বক্তা বলেন, কোনো Supply Area যতবার Test হয়, সেটি তত দুর্বল হতে পারে—এমন ধারণা Demand–Supply বিশ্লেষণে ব্যবহার করা হয়। তিনি সতর্ক করেন, Support–Resistance Theory এবং Demand–Supply Theory-কে একইভাবে দেখা ঠিক নয়। এই উদাহরণে তাঁর বক্তব্য, Closing-এর চেয়ে Higher Time Frame Support থেকে Price-এর প্রতিক্রিয়া ও বারবার Tested Supply-এর অবস্থা বেশি গুরুত্বপূর্ণ হতে পারে।
+
+## পৃষ্ঠা ৫২
+
+**2:20:32 — Higher Time Frame Location ও Lower Time Frame Execution**
+
+বক্তা বলেন, Closing-ভিত্তিক বিশ্লেষণে দেখতে হবে Price কোনো Higher Time Frame Zone-এ গিয়ে Support পেয়েছে কি না। Monthly Location-এর গুরুত্ব এবং Daily Execution—দুটিই বিবেচনা করতে হবে। Price যদি ইতিমধ্যে Monthly Demand Zone-এ পৌঁছে Daily Time Frame-এ Entry দেয়, তারপর নতুন Demand Zone তৈরি হতে থাকে এবং উপরে শক্তিশালী Supply Zone না থাকে, তাহলে পরবর্তী Demand Zone-গুলো শক্তিশালী হতে পারে। যে বড় Time Frame থেকে Price প্রতিক্রিয়া দেখিয়েছে, তার গুরুত্বও বেশি হতে পারে—Monthly, Quarterly বা Yearly Context আলাদা করে দেখতে হবে।
+
+**2:21:14 — দীর্ঘ Consolidation শেষ করা Monthly Demand**
+
+বক্তা Axis Bank-এর উদাহরণ দিয়ে এমন Monthly Demand Zone দেখান, যেখান থেকে Price দীর্ঘ Consolidation অতিক্রম করে All-Time High-এর দিকে গিয়েছে। তিনি আগের আলোচনায় Colpal ও BL-এর উদাহরণের সঙ্গেও তুলনা করেন। তাঁর মতে, যে Monthly বা Quarterly Demand Zone Price-কে All-Time High-এ নিয়ে যেতে সাহায্য করে, সেটি অত্যন্ত শক্তিশালী Zone হতে পারে।
+
+**2:21:57 — সব ছোট Consolidation Area Resistance নয়**
+
+বক্তা Daily ও Weekly Chart তুলনা করে দেখান, Price Rally করার পথে কিছু ছোট Consolidation Area-কে Resistance মনে হতে পারে। কিন্তু শুধু আগের Price থেমেছিল বলেই কোনো Area শক্তিশালী Supply Zone হয়ে যায় না। তাঁর মতে, যে Supply Zone-এ প্রকৃত Quality আছে, সেটিই Price-কে কার্যকরভাবে নিচে নামাতে পারে; দুর্বল বা Garbage Area-কে একই গুরুত্ব দেওয়া উচিত নয়।
+
+**2:22:37 — Quality-সম্পন্ন Supply Zone চিহ্নিত করুন**
+
+বক্তা Chart-এর ওপরের একটি শক্তিশালী Supply Zone-এর উদাহরণ দেন, যেখান থেকে Price আগে নিচে নেমেছিল। এরপর বিভিন্ন Demand ও Supply Zone-এর প্রতিক্রিয়া এবং Stock-এর Range-bound হয়ে যাওয়ার পর্যায় দেখান। তাঁর বক্তব্য, Zone-এর সংখ্যা নয়, বরং Zone-এর Quality ও Price Response বিবেচনা করা জরুরি।
+
+## পৃষ্ঠা ৫৩
+
+**2:23:20 — Range-bound Market-এ Support–Resistance-এর সীমাবদ্ধতা**
+
+বক্তা Daily ও Weekly Chart-এ Range-bound Price Action-এর উদাহরণ দেখান। এ ধরনের পরিস্থিতিতে Price কখনো আগের High অতিক্রম করে, কখনো Low ভেঙে যায়। ফলে শুধু Support–Resistance ধরে Entry ও Stop Loss নির্ধারণ করা কঠিন হয়ে পড়ে। কোথায় Entry এবং কোথায় Stop Loss হবে, তা স্পষ্ট থাকে না।
+
+**2:24:00 — Risk Management-এর জন্য নির্দিষ্ট Entry ও Stop Loss দরকার**
+
+বক্তা বলেন, আগের সপ্তাহের কিছু Pending Order Price-কে আবার বিপরীত দিকে ঘুরিয়ে দিতে পারে। ফলে Chart-এ Support–Resistance মনে হলেও সেখানে নির্ভরযোগ্য Entry ও Stop Loss নাও পাওয়া যেতে পারে। Risk নিয়ন্ত্রণ করতে Entry ও Stop Loss—দুটি নির্দিষ্ট উপাদান থাকা প্রয়োজন। এগুলো স্পষ্ট না হলে Position-এর Risk সঠিকভাবে পরিচালনা করা কঠিন।
+
+**2:24:41 — ১০টি Quality Trade ও ১০০টি Trade-এর নিয়ম অনুসরণ**
+
+বক্তা আবার Excel-এ নির্ধারিত নিয়মের প্রসঙ্গে ফিরে আসেন। তিনি আশা করেন, শিক্ষার্থীরা আন্তরিকভাবে মাসে ১০টি Quality Trade এবং মোট ১০০টি Trade-এর লক্ষ্য অনুসরণ করবে। সিদ্ধান্ত, অর্থ এবং Trading Journey প্রত্যেকের নিজের; তবে তিনি যে নিয়মগুলো শেখাচ্ছেন, সেগুলো অনুসরণ করার প্রত্যাশা করেন।
+
+**2:25:21 — অপ্রয়োজনীয় Experiment নয়, নিয়ম মেনে অনুশীলন**
+
+বক্তা বলেন, ভিড়ের মতো একই পথে না চলে নিজের Rule Book অনুসরণ করতে হবে। অপ্রয়োজনীয় Experiment করলে কাঙ্ক্ষিত ফল নষ্ট হতে পারে। তিনি বলেন, তাঁর শেখানো পদ্ধতিতে এমন কিছু নেই যা বাস্তবে প্রয়োগ করা অসম্ভব—এটি তাঁর নিজের মূল্যায়ন। কেউ চাইলে পরের কর্মদিবস থেকে অনুশীলন শুরু করতে পারে; আবার যারা আরও ক্লাস শেষ করে শুরু করতে চান, তাঁরাও তা করতে পারেন।
+
+## পৃষ্ঠা ৫৪
+
+**2:26:04 — শেখা শেষ করে অনুশীলনের প্রস্তুতি**
+
+বক্তা জানতে চান, আজকের ক্লাসের বিষয়গুলো আবার Revision করানো প্রয়োজন কি না। অংশগ্রহণকারীদের প্রতিক্রিয়ার পর তিনি দ্রুত Summary দেওয়ার সিদ্ধান্ত নেন।
+
+**2:27:08 — Position Sizing-এর সারাংশ**
+
+বক্তা বলেন, Position Sizing শুরু হয় মোট Capital এবং প্রতি Trade-এ কত টাকা Risk নেওয়া হবে, তা নির্ধারণের মাধ্যমে। আগে যেভাবে ইচ্ছামতো ১০০, ২০০ বা ৩০০ Share নেওয়া হতো, তা বন্ধ করতে হবে। কারণ প্রতিটি Share-এর Entry ও Stop Loss-এর দূরত্ব আলাদা; ফলে একই Quantity নিলে সম্ভাব্য Loss-ও আলাদা হবে।
+
+তিনি ১ লাখ টাকা Capital-এর উদাহরণে প্রতি Trade-এ ১,০০০ টাকা Risk ধরে হিসাব করেন। Quantity নির্ধারণের সূত্র:
+
+Quantity = Risk per Trade ÷ (Entry Price − Stop Loss Price)
+
+অর্থাৎ ১,০০০ টাকা Risk-কে Entry Price ও Stop Loss Price-এর পার্থক্য দিয়ে ভাগ করতে হবে। এই পদ্ধতি DIT, WIT বা MIT—যে Trading Style-ই হোক, Position Size নির্ধারণে ব্যবহার করা যায়।
+
+**2:28:29 — কোন Trading Style-এ বেশি মনোযোগ দেবেন**
+
+বক্তা ১০০টি Trade সম্পন্ন করার প্রসঙ্গে বলেন, শুরুতে WIT ও MIT-এর ওপর বেশি মনোযোগ দেওয়ার পরামর্শ তাঁর। DIT বা অন্য Style-এর Trade পাওয়া গেলে সেটি বিবেচনা করা যেতে পারে, তবে প্রাথমিক অগ্রাধিকার WIT/MIT-এ রাখার কথা বলেন। প্রতিটি Trade-এ Entry ও Stop Loss-এর দূরত্ব বদলাবে; সেই অনুযায়ী Quantity হিসাব করতে হবে।
+
+## পৃষ্ঠা ৫৫
+
+**2:28:29-এর ধারাবাহিকতা — Position Size বদলানোর নিয়ম**
+
+বক্তা বলেন, Entry ও Stop Loss-এর পার্থক্যই প্রতিবার Quantity পরিবর্তনের মূল কারণ। Entry পাওয়ার পর Quantity বাড়ানোর জন্য Averaging করা যাবে না। Entry নেওয়ার সুযোগ চলে গেলে Price অনেক উপরে ওঠার পর তাড়া করে Entry নেওয়াও ভুল। Stop Loss Hit হলে Exit করতে হবে; Price আবার ফিরে আসবে—এই আশায় Position ধরে রাখা যাবে না।
+
+**2:29:09 — Stop Loss মানা এবং ভালো Setup বেছে নেওয়া**
+
+বক্তা সতর্ক করেন, Stop Loss Hit হওয়ার পরও Exit না করলে একটি খারাপ অভ্যাস তৈরি হতে পারে। তাঁর মতে, এমন অভ্যাস দীর্ঘমেয়াদে ক্ষতিকর। তিনি বলেন, Stop Loss Hit হওয়ার পর একই Trade-এর সম্ভাবনা নিয়ে আশা না করে পরবর্তী ভালো Setup খুঁজতে হবে। ৫০–৫০ ধরনের অনিশ্চিত Trade-এর পরিবর্তে নিজের বিশ্লেষণে অধিক সম্ভাবনাময় মনে হওয়া Quality Setup-কে অগ্রাধিকার দিতে বলেন। তাঁর ৮০% Accuracy-র উল্লেখ তাঁর নিজস্ব Setup-সম্পর্কিত অনুমান; নিশ্চিত ফল নয়।
+
+**2:29:52 — Short Trade-এর জন্য Futures বা Put Option-কে বিকল্প করবেন না**
+
+বক্তা বলেন, Long Trade-এর তুলনায় Short Trade-এ কিছু বাস্তব সীমাবদ্ধতা থাকতে পারে। কিন্তু তার বিকল্প হিসেবে Futures Sell বা Put Option Buy করা উচিত নয়। Price দীর্ঘ সময় Sideways থাকতে পারে; কত দিন Sideways থাকবে এবং কী ধরনের Structure তৈরি হবে, তা না বুঝে Option Trade করলে ঝুঁকি থাকে।
+
+**2:30:32 — Sideways Market বোঝার আগে Option নয়**
+
+বক্তা Beginner-দের আগে শেখার পরামর্শ দেন, Price কত দিন Sideways থাকতে পারে এবং কোন Structure-এ Consolidation শেষ হয়। বিশেষ করে Option Trading-এ এই অনিশ্চয়তা বড় চ্যালেঞ্জ। এসব বিষয় ভালোভাবে না শেখা পর্যন্ত Option Trading শুরু না করার পরামর্শ দেন।
+
+তিনি আবার Equity/Cash Trading-এর ওপর মনোযোগ এবং মাসে ১০টি Quality Trade-এর নিয়মের কথা বলেন। তাঁর বক্তব্য, ৫০টি Trade করার তাড়না না রেখে ১০টি Trade-এর Quality বজায় রাখতে হবে। তিনি আগের উদাহরণগুলো এবং Subscription-এ দেখানো Chart-এর সঙ্গে এই Excel/Trading Plan-এর সম্পর্ক ব্যাখ্যা করতে শুরু করেন।
+
+**পৃষ্ঠা ৫৫-এর শেষাংশ:** বক্তা প্রাথমিক Risk Percentage এবং মাসে ১০টি Quality Trade-এর লক্ষ্য নিয়ে আলোচনা চালিয়ে যাচ্ছেন। মূল DOCX-এর পৃষ্ঠা বাক্যের মাঝখানে শেষ হয়েছে; পরবর্তী পৃষ্ঠার বক্তব্য এখানে অনুমান করে যোগ করা হয়নি।
