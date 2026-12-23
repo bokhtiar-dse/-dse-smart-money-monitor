@@ -5889,7 +5889,12 @@ if _db_ready:
                 _cal_corr_rows = []
                 for _score_col, _score_label in [("SMC Quality Score", "SMC Quality"), ("Technical Points", "Technical Points")]:
                     _tmp = _cal_smc[[_score_col, "Net Return %"]].dropna()
-                    _corr = _tmp[_score_col].corr(_tmp["Net Return %"], method="spearman") if len(_tmp) >= 3 else np.nan
+                    # Spearman correlation via ranked values; avoids optional scipy dependency.
+                    _corr = (
+                        _tmp[_score_col].rank(method="average").corr(
+                            _tmp["Net Return %"].rank(method="average"), method="pearson"
+                        ) if len(_tmp) >= 3 else np.nan
+                    )
                     _cal_corr_rows.append({
                         "Score": _score_label, "Matched Trades": len(_tmp),
                         "Spearman Correlation vs Net Return": round(float(_corr), 3) if pd.notna(_corr) else None,
