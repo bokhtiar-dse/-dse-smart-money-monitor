@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
+| 16 — Sectoral Analysis | Yes, 70 pages | 5/70 pages | In progress; pages 1–5 committed and verified | Pending until translation complete | Next pages 6–10 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1300,3 +1300,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Strategy research covers chart preparation, Location/Intermediate/Execution workflow, zone-based entry planning, confirmation, risk management, trade review and DSE paper-testing/backtesting.
 - Approved Technical Points maximum remains 13 with existing weights unchanged. No additional Confirmation Entry, EMA/SMA or zone-break points were added. No Fundamental Analysis or Holdings/Watchlist module introduced.
 - Episode 15 status: translation 56/56 complete; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi DOCX unchanged.
+
+
+## Episode 16 translation checkpoint — pages 1–5 — 2026-12-23
+- Original Hindi DOCX pages 1–5 read directly from ChatGPT Library; source length verified as 70 pages. Raw Hindi DOCX remains unchanged.
+- Bangla translation pages 1–5 created at `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation commit: `7a577bffb5d82c5ee077b2a21d33af953d6b36b8`; fetched back and verified (blob SHA: `b74ef2176b36e364d671093a06dc23585798b2be`).
+- Exactly five page headings (1–5) verified; all 22 source timestamps from this batch are present.
+- Topics: Sector Analysis introduction; speaker's claims and examples attributed to the speaker; Sector Analysis for investment versus trading; Nifty 50 composition; sector and constituent-stock weightage; Nifty Financial Services comparison; high-weightage stocks and possible index impact; Fact Sheet recency check; Index/individual-stock Demand Zone interaction.
+- The speaker's course-specific statement that Sector Analysis receives two Trade Score marks is not a change to the DSE Smart Money Monitor's approved 13-point Technical Points Engine (Sector Support remains its existing 1 point). No Fundamental Analysis rules have been added.
+- Episode 16 progress: 5/70 pages. Next batch: pages 6–10.
