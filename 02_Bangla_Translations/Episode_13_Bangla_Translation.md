@@ -283,3 +283,144 @@ Higher Timeframe থেকে আসা Buying Pressure যদি EMA 20-ভি�
 EMA 20-এর কাছে Buying ও Selling-এর লড়াই যদি আমাদের Trade-এর বিপরীতে যায়, তাহলে সতর্ক হতে হবে এবং Conservative থাকতে হবে। আর EMA 20-এর আচরণ যদি আমাদের Trade-এর পক্ষে যায়, তাহলে সেটি একটি Plus Point এবং Trade সম্পর্কে Confidence বাড়াতে পারে।
 
 EMA 20 আরেকটি কাজে সাহায্য করে—Breakout Trade খুঁজে পেতে। Price যখন EMA 20-এর দিকে আসে, তখন Price ও EMA 20-এর মধ্যকার Gap ধীরে ধীরে কমতে থাকে। বক্তা এই Gap সংকুচিত হওয়ার উদাহরণ দেখাতে শুরু করেছেন। পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণ; পরবর্তী আলোচনা অনুমান করে যোগ করা হয়নি।
+
+
+---
+
+## পৃষ্ঠা ১১
+
+পৃষ্ঠা ১০-এর EMA 20 ও Price-এর মধ্যকার Gap সংকুচিত হওয়ার আলোচনা অব্যাহত।
+
+**26:21 — EMA 20-এর সঙ্গে Price-এর Gap সংকুচিত হলে Breakout-এর সম্ভাবনা**
+
+Price বারবার EMA 20-এর দিকে যাওয়ার চেষ্টা করছে, আবার ফিরে আসছে। একসময় EMA 20 এতটাই সংকুচিত বা Price-এর সঙ্গে ঘনিষ্ঠ হয়ে যেতে পারে যে Price প্রায় Line-এর গায়ে লেগে থাকে। এ অবস্থায় Consolidation খুব Narrow হতে পারে এবং ছোট ছোট Base Candle তৈরি হতে পারে। এমন Narrow Base-এর পর Breakout হওয়ার সম্ভাবনা বাড়তে পারে।
+
+তবে Breakout-এর সম্ভাবনা বিবেচনার আগে Higher Timeframe Support আছে কি না, তা নিশ্চিত করতে হবে। আগে শেখা সব নিয়ম ও গবেষণার বিষয়ও একসঙ্গে মিলতে হবে। শুধু EMA 20 সংকুচিত হয়েছে বা ছোট Candle তৈরি হয়েছে বলেই Breakout Trade নেওয়া যাবে না।
+
+**27:03 — Higher Timeframe-এর আরও শক্তিশালী Supply থাকলে Breakout ব্যর্থ হতে পারে**
+
+ধরা যাক, Monthly Demand Zone Price-কে সাময়িকভাবে ধরে রেখেছে। কিন্তু তার ওপরের দিকে যদি Half-Yearly Supply Zone থেকে Selling Pressure শুরু হয়ে থাকে, তাহলে Monthly Demand-এর কারণে Price কিছু সময় থামলেও পরবর্তী সময়ে Downfall চলতে পারে। সুতরাং চার্টে EMA 20 সংকুচিত দেখা গেলেই Breakout নিশ্চিত—এমন ধারণা করা যাবে না।
+
+বক্তা GT/F (উচ্চতর Timeframe) Trader-দের একটি সাধারণ ভুলের কথা মনে করিয়ে দিচ্ছেন। ষষ্ঠ ক্লাসেও তিনি Breakout নিয়ে ভুলভাবে মনোযোগী না হতে বলেছিলেন। আজও একই সতর্কতা পুনরায় তুলে ধরছেন।
+
+**27:44 — শুধু Breakout-এর অপেক্ষায় Trade করা বিপজ্জনক**
+
+শুধু EMA 20 Squeeze হওয়ার অপেক্ষা করে Breakout Trade নেওয়াকে মূল Trading Strategy বানানো যাবে না। এগুলো সম্ভাবনা বা Expectation মাত্র। Consolidation যদি কোনো কারণে আরও এক মাস চলতে থাকে, তাহলে আগে থেকেই Breakout-এর আশায় Option Trade নিয়ে বসে থাকলে ক্ষতির সম্ভাবনা বাড়তে পারে।
+
+Price যখন প্রবল Selling Pressure নিয়ে নিচে নামে, তখন Stock বা Index-এর Option-এর Implied Volatility (IV) অনেক বেশি হতে পারে। তাই এই অবস্থায় Option কেনার আগে IV স্বাভাবিক বা Settle হওয়া পর্যন্ত অপেক্ষা করার প্রয়োজন রয়েছে। পৃষ্ঠা ১১-এর শেষ অংশে বক্তা IV Settlement-এর বিষয়টি ব্যাখ্যা করতে শুরু করেছেন।
+
+---
+
+## পৃষ্ঠা ১২
+
+পৃষ্ঠা ১১-এর Option Trading, Implied Volatility এবং Breakout-এর অপেক্ষা নিয়ে সতর্কতা অব্যাহত।
+
+**28:27 — Option কেনার আগে IV Settle হওয়ার অপেক্ষা**
+
+প্রথম কাজ হলো Implied Volatility (IV) Settle হওয়া পর্যন্ত অপেক্ষা করা। IV বেশি থাকা অবস্থায় Option কেনা উচিত নয়—বক্তা এ বিষয়ে কঠোর সতর্কতা দিচ্ছেন।
+
+দ্বিতীয় কাজ হলো যতটা সম্ভব সময়ের ক্ষয় বা Time Decay-এর ক্ষতি কমানো। Option Buyer-দের জানা আছে, সময় পার হওয়ার সঙ্গে Option-এর মূল্য থেকে Time Decay-এর কারণে ক্ষতি হতে পারে। তাই Breakout আসতে যেন অতিরিক্ত বেশি সময় না লাগে, সেটিও বিবেচনা করতে হবে।
+
+**29:07 — Breakout কখন আসবে বা IV কখন Settle হবে, তা আগে থেকে জানা যায় না**
+
+এখনো অনেকের জানা নেই IV কখন Settle হবে কিংবা Breakout কত দিনে আসবে। এই বিষয়গুলো সম্পর্কে ধারণা তৈরি হবে নিয়মিত Practice ও অভিজ্ঞতার মাধ্যমে।
+
+বক্তা গত কয়েক দিন ধরে যে Top-down Approach শেখাচ্ছেন, সেটি অনুসরণ করতে বলছেন: Monthly ও Quarterly Timeframe-এ Focus করতে হবে, সেখান থেকে MIT ও WIT Setup বের করতে হবে এবং ভালো মানের ১০০টি Trade নিতে হবে। এই প্রক্রিয়া সম্পন্ন হলে ধীরে ধীরে এসব Dynamic বিষয় নিজেরাই পর্যবেক্ষণ করতে পারবেন।
+
+তার আগে শুধু Breakout-এর দিকে মনোযোগ দিলে Account সম্পূর্ণ ক্ষতিগ্রস্ত হওয়ার ঝুঁকি রয়েছে। কোনো Group-এ বারবার শুধু “Breakout আসছে” ধরনের আলোচনা হলে সেটি শেখার মূল পদ্ধতি থেকে মনোযোগ সরিয়ে দিতে পারে—এ বিষয়ে বক্তা সতর্ক করছেন।
+
+**29:49 — Breakout Trading শেখার জন্য নির্ধারিত প্রক্রিয়া অনুসরণ জরুরি**
+
+Breakout Trader হওয়া সম্ভব, কিন্তু তার আগে শেখানো নিয়মগুলো অনুসরণ করতে হবে। Monthly Demand Zone-এ Price এসেছে এবং EMA Squeeze হচ্ছে—এই দুটি বিষয় দেখেই Breakout হবে বলে ধরে নেওয়া যথেষ্ট নয়। Breakout কখন আসবে বা কোন দিন আসবে, তা বুঝতে নির্দিষ্ট প্রক্রিয়া ও পর্যবেক্ষণ প্রয়োজন। সেই প্রক্রিয়া এড়িয়ে গেলে বড় ধরনের ক্ষতি হতে পারে।
+
+**30:30 — EMA 20-এর আচরণের আরও উদাহরণ**
+
+বক্তা এবার Big Trade List-এর উদাহরণ দেখাতে যাচ্ছেন। Price ভালোভাবে নিচে নামছে এবং EMA 20 Price-এর কাছে চলে আসছে। Price EMA 20-কে Touch করছে, থামছে, আবার Touch করছে—এভাবে EMA 20-এর আশেপাশে চলাচল করছে।
+
+**31:11 — Narrow Base Candle তৈরি হওয়ার প্রাথমিক লক্ষণ**
+
+Price কখনো EMA 20-এর ওপরে গেলেও সেখানে Close করতে পারছে না; কখনো Close করলেও পরে আবার নিচে নেমে আসছে। এভাবে কিছু লক্ষণ দেখা দিতে পারে, বিশেষ করে যখন Narrow Base Candle তৈরি হতে শুরু করে। বক্তা পরপর তিনটি Narrow Base Candle-এর উদাহরণ দেখাচ্ছেন; আলোচনা পরের পৃষ্ঠায় চলবে।
+
+---
+
+## পৃষ্ঠা ১৩
+
+পৃষ্ঠা ১২-এর Narrow Base Candle ও Breakout-এর সম্ভাবনা নিয়ে আলোচনা অব্যাহত।
+
+**31:53 — পরপর তিনটি Narrow Base Candle মানেই নিশ্চিত Breakout নয়**
+
+পরপর তিনটি Narrow Base Candle তৈরি হলে Breakout-এর সম্ভাবনা বাড়তে পারে। তবে বক্তা বলছেন, আগে এই পর্যবেক্ষণটি অনেক বেশি কার্যকর মনে হলেও সময়ের সঙ্গে এর কার্যকারিতা কমেছে। কারণ অনেক Trader শুধু একটি বিষয়েই Focus করতে শুরু করেছেন: Monthly, Quarterly, Half-Yearly বা Yearly Demand Zone-এ Price আসবে, EMA Squeeze হবে এবং পরপর তিনটি Narrow Base Candle তৈরি হলে Breakout হবে।
+
+যখন খুব সহজ একটি Pattern সবাই বুঝে ফেলে, তখন Institution-গুলোও সেই আচরণ থেকে সুবিধা নেওয়ার চেষ্টা করতে পারে। তারা আরও অপেক্ষা করতে পারে, যাতে Option-এর Premium কমে যায়। তাই পুরো প্রক্রিয়া অনুসরণ না করে শুধু তিনটি Candle খোঁজার ওপর নির্ভর করা বিপজ্জনক।
+
+**32:36 — Dynamic Study ও Higher Timeframe Support-এর সমন্বয়**
+
+অভিজ্ঞতার সঙ্গে আরও কিছু বিষয় পর্যবেক্ষণ করতে হয়—কত দিন অপেক্ষা করা উচিত, অন্য কোন Pattern দেখা যেতে পারে, কিংবা Breakout-এর আগে Sector Support প্রয়োজন কি না। এসব Dynamic Study নিয়মিত অভিজ্ঞতা থেকে যুক্ত হয়।
+
+EMA Squeeze-এর বিষয়টি কেবল Higher Timeframe Support থাকলেই বিবেচনা করতে হবে। Higher Timeframe Support ছাড়া Price হঠাৎ আবার নিচে নেমে যেতে পারে। তাই শুধু EMA সংকুচিত হওয়া বা Narrow Candle তৈরি হওয়াকে যথেষ্ট কারণ হিসেবে ধরা যাবে না।
+
+**33:21 — একাধিক Higher Timeframe Demand Zone-এর অবস্থান**
+
+চার্টে Yearly Demand Zone এবং Half-Yearly Demand Zone রয়েছে। তাদের Proximal Line আলাদা অবস্থানে থাকলেও Distal Line প্রায় একই জায়গায় রয়েছে। Quarterly Demand Zone-ও দেখা যাচ্ছে। Quarterly Chart-এ Zone-টির অবস্থান ভালোভাবে বোঝা যাচ্ছে।
+
+এর পাশাপাশি Monthly Demand Zone-ও রয়েছে। অর্থাৎ একাধিক বড় Timeframe-এর Demand Zone একই এলাকার কাছাকাছি রয়েছে। বক্তা দেখাচ্ছেন, Price-এর Origin বা বড় Move-এর সূচনাস্থল এসব Zone-এর সঙ্গে সম্পর্কিত।
+
+**34:03 — Origin-এর গুরুত্ব**
+
+Price যে জায়গা থেকে বড় Downfall শুরু করেছে এবং পরে যে জায়গা থেকে বড় Upward Move এসেছে, সেই Origin-এর নিজস্ব গুরুত্ব রয়েছে। Origin থেকে Price-এর বড় Move শুরু হওয়ার সম্ভাবনা থাকতে পারে।
+
+এখানে শুধু Monthly নয়, Weekly Timeframe-ও পরীক্ষা করা হচ্ছে। Weekly Chart-এ একটি বড় Downfall-এর পর Price প্রায় 900 থেকে 450-এর দিকে নেমেছিল এবং সেখান থেকে বড় Upward Move তৈরি করেছিল। বক্তার বক্তব্য অনুযায়ী, সেই বড় Upward Move-এর Origin ছিল এই নির্দিষ্ট এলাকা।
+
+---
+
+## পৃষ্ঠা ১৪
+
+**34:46 — Yearly থেকে Weekly: একাধিক Timeframe-এর Demand Zone-এর Confluence**
+
+Yearly, Half-Yearly, Quarterly, Monthly ও Weekly—সব Timeframe-এর Zone একসঙ্গে বা কাছাকাছি অবস্থানে রয়েছে। এসব Zone-এর Distal Line প্রায় একই নিচের এলাকায় রয়েছে এবং তার ওপরে Demand Zone-এর সমর্থন তৈরি হয়েছে।
+
+তবে প্রতিবার সব Timeframe-এর Zone এক জায়গায় মিলবে, এমন নয়। Quarterly, Monthly বা Weekly—দুই বা কয়েকটি Timeframe-এর Zone-ও ভালো হতে পারে। মূল বিষয় হলো Zone-এর মান ও অবস্থান। সব Timeframe একসঙ্গে মিলে গেলে সেটি আরও ভালো Confluence তৈরি করতে পারে, যেমন এই উদাহরণে দেখা যাচ্ছে।
+
+**35:29 — Price Consolidation এবং সাময়িক Demand/Supply-এর লড়াই**
+
+Price ওপরে যাওয়ার চেষ্টা করছে, কিন্তু ছোট Supply Zone-এর কারণে বাধা পাচ্ছে। Demand Zone Price-কে ওপরে নেওয়ার চেষ্টা করছে; অন্যদিকে নতুন Supply তৈরি হয়ে Price-কে আটকে দিচ্ছে। ফলে Price Consolidation করছে।
+
+Price নিচে নামার সময় সাময়িক Demand Zone তৈরি হলেও সেটি Price-কে থামাতে পারে। এভাবে একাধিক ছোট Demand ও Supply Zone-এর মধ্যে Price আটকে থাকে। পরবর্তীতে কয়েকটি Narrow Candle তৈরি হলে Breakout-এর সম্ভাবনা বাড়তে পারে।
+
+তবে বক্তা স্পষ্ট করছেন, এই উদাহরণে Confidence শুধু Narrow Base Candle বা EMA Squeeze-এর কারণে বাড়েনি। এর আগে Price বারবার ওপরে যাওয়ার চেষ্টা করেছে, আবার নিচে এসেছে; কখনো এক-দুইবার ওপরে Close-ও করেছে, তারপর আবার নেমেছে। এই পুনরাবৃত্ত আচরণও বিবেচ্য।
+
+**36:11 — Breakout-এর মূল কারণ Narrow Candle নয়, Higher Timeframe Support**
+
+Price চার-পাঁচবার EMA 20-এর আশেপাশে বাধা পেয়ে আবার ফিরে এসেছে। এরপর Price Narrow হতে শুরু করেছে। কিন্তু Narrow হওয়া বা EMA Squeeze হওয়ার চেয়েও বেশি গুরুত্বপূর্ণ হলো—Price এতগুলো Higher Timeframe-এর Support থেকে Reaction পাচ্ছে।
+
+যদি শুধু Weekly ও Monthly Support থাকত, তাহলে ওপর থেকে Yearly বা Half-Yearly Supply Zone-এর চাপ থাকতে পারত। কিন্তু এই উদাহরণে Yearly, Half-Yearly, Quarterly, Monthly—একাধিক বড় Timeframe-এর Support রয়েছে। তাই Breakout-এর সম্ভাবনা বেশি হওয়ার মূল কারণ হলো Higher Timeframe-এর এই সম্মিলিত Support; শুধু Narrow Candle নয়।
+
+---
+
+## পৃষ্ঠা ১৫
+
+**36:53 — Breakout Strategy-এর ভিত্তি: সম্পূর্ণ Top-down Analysis**
+
+শুধু EMA Squeeze ও Narrow Candle-এর ওপর Focus করলে ভুল Breakout খোঁজার সম্ভাবনা বেশি। পুরো Higher Timeframe Study ও Support-এর সমন্বয় বিবেচনা করলে ভালো সিদ্ধান্ত নেওয়ার সম্ভাবনা বাড়ে।
+
+বক্তা সতর্ক করছেন, যদি নিয়মটি এত সহজ হতো—EMA Squeeze হবে, Higher Timeframe Support থাকবে এবং Price Narrow হবে—তাহলে সবাই Option Trading করে সহজেই প্রচুর অর্থ উপার্জন করত। বাস্তবে বিষয়টি এত সহজ নয়। তাই আগে শেখানো সম্পূর্ণ প্রক্রিয়া অনুসরণ করতে হবে।
+
+**37:36 — EMA 20-এর কারণে Demand/Supply ছাড়াও Price Reaction**
+
+Big Trade List-এ Daily Basis-এ অনেক Stock পাওয়া যায়—কখনো ৫, ৪, ১০ বা ১৫টি—যেখানে দৃশ্যমান Demand বা Supply Zone ছাড়াই Price EMA 20-এর Support বা Resistance থেকে Reaction দেখিয়েছে।
+
+উদাহরণ হিসেবে Sun Pharma-এর কথা বলা হচ্ছে। এখানে আলাদা Demand Zone না থাকলেও Weekly EMA 20 Touch করার পর Price Recover করেছে। তবে মনে রাখতে হবে, Moving Average মূলত Trending Market-এ বেশি কার্যকর; Sideways Market-এ এর কার্যকারিতা অনেক কম এবং এমন Reaction তুলনামূলক বিরল।
+
+**38:18 — Trending Market-এ EMA 20-এর Support/Resistance**
+
+Trending Market বলতে এখানে এমন পরিস্থিতি বোঝানো হচ্ছে, যেখানে Price EMA 20-এর ওপরে চলে গেছে। এরপর Price EMA 20-এর দিকে ফিরে এলে Touch করে আবার ওপরে যাওয়ার সম্ভাবনা থাকতে পারে।
+
+তবে প্রতিবার EMA 20 Touch করলেই Price ওপরে যাবে, এমন নিশ্চয়তা নেই। কখনো Price EMA 20-কে Touch না করেই ওপরে চলে যেতে পারে; কখনো EMA 20 উপেক্ষা করে চলে যেতে পারে এবং প্রকৃত Demand Zone পর্যন্ত পৌঁছাতে পারে।
+
+তাই শুধু EMA 20-এর ওপর ভিত্তি করে Entry নেওয়া যাবে না। Entry কোথায় হবে এবং Stop-loss কোথায় থাকবে, সেটিও নির্ধারণ করতে হবে। EMA 20-কে অজুহাত বানিয়ে নিয়মহীন Trading করা উচিত নয়।
+
+**39:00 — EMA 20-কে বারবার Touch করে Price-এর ফিরে আসার উদাহরণ**
+
+বক্তা বলছেন, Big Trade List-এর Daily ও Weekly Candle-এ এমন আচরণ বারবার দেখা যাবে—Price EMA 20-কে Touch করছে এবং Touch করার পর ফিরে আসছে। উদাহরণ হিসেবে PVR-এর কথা বলা হচ্ছে। কয়েক দিন বা কয়েক সপ্তাহ ধরে Price-কে ওপরে যেতে দেওয়া হচ্ছে না; Price EMA 20-এর নিচে চলে যাওয়ার পর সেটি আবার ওপরে উঠতে বাধা পাচ্ছে।
+
+এর আগেও একই ধরনের ঘটনা ঘটেছে—EMA 20 Price-কে বারবার ওপরে উঠতে বাধা দিয়েছে। তবে EMA 20 একবার বারবার Test হয়ে গেলে পরবর্তী আচরণ কী হবে, সে আলোচনা এখানে শুরু হয়েছে; পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণ, তাই পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
