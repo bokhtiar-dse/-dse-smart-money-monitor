@@ -1013,3 +1013,159 @@ Price সম্প্রতি Half-Yearly ও Quarterly Supply Zone-এর ক�
 **1:30:00 — Advanced Trend Analysis-এর পরবর্তী অংশে প্রবেশ**
 
 বেশিরভাগ শিক্ষার্থী Class চালিয়ে যাওয়ার পক্ষে মত দেয়। তাই আপাতত Break না নিয়ে Session চালিয়ে যাওয়ার সিদ্ধান্ত হয়। বক্তা বলেন, Class-এর প্রথম অংশ শেষ হয়েছে; এবার Advanced Trend Analysis-এর পরবর্তী অংশে আরও গভীরভাবে Chart নিয়ে আলোচনা করা হবে।
+
+
+---
+
+## পৃষ্ঠা ৩৬
+
+**1:30:41 — Advanced Trend Analysis-এর নতুন পদ্ধতির ভূমিকা**
+
+বক্তা এবার Advanced Trend Analysis-এর নতুন পদ্ধতি সহজভাবে বোঝানোর কথা বলছেন। আগে যারা বিষয়টি শিখেছেন, তাদেরও Class বাদ না দিতে বলেন, কারণ পরবর্তী অংশে গুরুত্বপূর্ণ ধারণা আসবে। তিনি জানান, পুরো Advanced Trend Analysis শেষ করার সময় এমন একটি বিষয়ের সঙ্গে তুলনা করবেন, যা শিক্ষার্থীদের বোঝাপড়াকে আরও দুই ধাপ এগিয়ে দিতে পারে।
+
+**1:31:22 — Downtrend হলে বিভিন্ন Timeframe-এ Downtrend দেখা যেতে পারে**
+
+যদি Price ধারাবাহিকভাবে নিচে নামতে থাকে, তাহলে Chart দেখেই বোঝা যায় Trend Down। এটি Daily, Weekly বা Monthly—যে Timeframe-এই দেখা হোক, সেই Timeframe-এর Trend Down হতে পারে।
+
+**1:32:03 — Moving Average-এর বদলে Price Action দিয়ে আগেভাগে Trend বোঝা**
+
+আগে Simple Moving Average দিয়ে Trend বোঝার একটি সহজ পদ্ধতি শেখানো হয়েছিল। সাতটি Candle পর্যন্ত পর্যবেক্ষণ করে Line আঁকা এবং Clock-এর মতো চিহ্ন দিয়ে Uptrend বা Downtrend নির্ধারণ করা হতো। পরে Candle-এর রং দেখেই অনেকটা বোঝা সম্ভব হয়েছে।
+
+কিন্তু Moving Average একটি Lagging Indicator; এটি Price Movement-এর পরে প্রতিক্রিয়া দেয়। Advanced Trend Analysis-এর উদ্দেশ্য হলো, Trend পুরোপুরি বদলে যাওয়ার আগেই Price Action-এর মাধ্যমে সম্ভাব্য পরিবর্তনের ইঙ্গিত পাওয়া।
+
+**1:32:44 — Downtrend থেকে Sideways হওয়ার প্রথম শর্ত: প্রথম Supply Zone-এর ওপরে Closing**
+
+ধরা যাক, Market Downtrend-এ রয়েছে। এরপর Price একটি Rally করে আগের Supply Zone-এর ওপরে Close করল। এটি একটি Candle-এ হতে পারে, অথবা দুই-তিনটি Candle মিলেও হতে পারে। মূল বিষয় হলো, Price-কে Supply Zone-এর Distal Line-এর ওপরে Close করতে হবে।
+
+শুধু Zone-এর ওপরে Wick চলে গেলেই হবে না। Price যদি সাময়িকভাবে Distal Line অতিক্রম করে আবার নিচে নেমে আসে এবং Zone-এর ওপরে Closing ধরে রাখতে না পারে, তাহলে সেটিকে সফল Break হিসেবে ধরা যাবে না।
+
+Price Supply Zone-এর ওপরে Close করতে পারলে বক্তার নিয়ম অনুযায়ী Downtrend আর Downtrend থাকে না; সেটি Sideways হয়ে যায়। অর্থাৎ প্রথম Supply Zone Break ও তার ওপরে Closing—এটি Trend পরিবর্তনের প্রথম ধাপ।
+
+---
+
+## পৃষ্ঠা ৩৭
+
+**1:33:25 — দ্বিতীয় Supply Zone Break হলে Uptrend**
+
+প্রথম Supply Zone Break করার পর Trend Sideways হয়। এরপর Price যদি Rally চালিয়ে গিয়ে দ্বিতীয় Supply Zone-ও Break করে এবং তার ওপরে Close করে, তাহলে Trend Uptrend হয়ে যায়।
+
+সুতরাং Downtrend থেকে সরাসরি Uptrend হতে হলে দুটি Supply Zone ধারাবাহিকভাবে Break করতে হবে। একটি Supply Zone Break হলে Trend Sideways; দ্বিতীয় Supply Zone Break হলে Uptrend।
+
+**1:34:07 — Uptrend থেকে Downtrend-এ ফেরার নিয়ম**
+
+Uptrend চলার পর Price নিচে নামতে শুরু করলে প্রথম Demand Zone Break হলে Trend Sideways হয়ে যায়। এরপর Selling Pressure অব্যাহত থেকে দ্বিতীয় Demand Zone-ও Break করলে Trend আবার Downtrend হয়।
+
+এখানে গুরুত্বপূর্ণ বিষয় হলো, Advanced Trend Analysis-এ শুধু প্রচলিত Base-সহ Demand/Supply Zone নয়, Price-এর Correction বা সংশোধনী Movement-ও Demand/Supply হিসেবে বিবেচনা করা হয়।
+
+**1:34:49 — Correction-ও Demand/Supply Area হিসেবে গণ্য হতে পারে**
+
+চার্টে Red ও Green Candle-এর একটি ছোট Correction Area রয়েছে। সেখানে প্রচলিত অর্থে স্পষ্ট Base Candle না থাকলেও Advanced Trend Analysis-এর এই নিয়মে ওই Area-কে Demand হিসেবে বিবেচনা করা হবে।
+
+Price ওই Area-এর নিচে Close করলে বলা হবে একটি Demand Zone Break হয়েছে। একইভাবে কোনো Supply Zone-এর মতো স্পষ্ট Base না থাকলেও ভবিষ্যতে Price সেই Correction Area-এর ওপরে গেলে সেটিকে Supply Area হিসেবে বিবেচনা করা হতে পারে।
+
+অর্থাৎ Trend নির্ধারণে Correction-এর Area-ও গুরুত্বপূর্ণ। এর ফলে Price-এর নতুন ছোট Correction থেকে তৈরি হওয়া Zone-ও পরবর্তী Trend Analysis-এ কাজে লাগবে।
+
+**1:35:30 — Sideways থেকে Trend পরিবর্তনের নিয়ম আলাদা**
+
+Downtrend থেকে Uptrend হওয়ার জন্য দুটি Supply Zone Break করতে হবে। Uptrend থেকে Downtrend হওয়ার জন্য দুটি Demand Zone Break করতে হবে।
+
+কিন্তু Trend যদি ইতোমধ্যে Sideways থাকে, তাহলে নিয়ম সহজ: একটি Demand Zone Break হলেই Downtrend এবং একটি Supply Zone Break হলেই Uptrend হতে পারে।
+
+---
+
+## পৃষ্ঠা ৩৮
+
+**1:36:12 — Sideways Market থেকে Uptrend বা Downtrend হওয়ার শর্ত**
+
+Sideways অবস্থায় Price যদি উপরের Supply Area Break করে, তাহলে Uptrend শুরু হবে। আর নিচের Demand Area Break করলে Downtrend শুরু হবে।
+
+অর্থাৎ Sideways থেকে Uptrend বা Downtrend-এ যেতে একটি করে Zone Break যথেষ্ট। কিন্তু সম্পূর্ণ Downtrend থেকে Uptrend হতে দুটি Supply Zone এবং সম্পূর্ণ Uptrend থেকে Downtrend হতে দুটি Demand Zone Break করতে হবে।
+
+বক্তা আবার ব্যাখ্যা করছেন: Downtrend থেকে Price ওপরে উঠে প্রথম Supply Zone Break করলে Trend Sideways হবে। দ্বিতীয় Supply Zone Break হলে Uptrend হবে।
+
+**1:36:56 — নতুন Correction তৈরি হলে সেটিও নতুন Supply/Demand Area**
+
+দুটি Supply Zone-এর মধ্যে দূরত্ব সবসময় বড় হবে, এমন নয়। Chart-এ একই ধরনের দূরত্ব বা Pattern না থাকলেও সমস্যা নেই। Price প্রথম Supply Zone Break করে Sideways হওয়ার পর দ্বিতীয় পুরোনো Supply Zone পর্যন্ত পৌঁছানোর আগেই আবার নিচে নেমে আসতে পারে।
+
+সেক্ষেত্রে Price-এর নতুন Correction থেকে একটি নতুন Supply Area তৈরি হতে পারে। Trend Analysis-এ Price-এর সঙ্গে তৈরি হওয়া নতুন Demand ও Supply Area-গুলোও ধারাবাহিকভাবে বিবেচনা করতে হবে।
+
+**1:37:37 — নতুন Supply Zone পুরোনো Zone-এর জায়গা নিতে পারে**
+
+ধরা যাক, Price প্রথম Supply Zone Break করে Sideways হয়েছে। এরপর পুরোনো দ্বিতীয় Supply Zone পর্যন্ত যাওয়ার আগেই নতুন একটি Correction তৈরি হলো, যেখান থেকে Price আবার নিচে নেমেছে। তখন ওই নতুন Supply Area-টিও Mark করতে হবে।
+
+এরপর Price যদি নতুন Supply Area-এর ওপরে Close করে, তাহলে পুরোনো দূরের Supply Zone Break হওয়ার অপেক্ষা না করেও Uptrend বিবেচনা করা যাবে। কারণ নতুন Correction থেকে তৈরি Supply Zone-টিই এখন প্রাসঙ্গিক বাধা।
+
+**1:38:17 — Trend পরিবর্তনে Correction Area-এর ভূমিকা**
+
+Price নতুন Supply Zone-এর ওপরে উঠে Close করলে Uptrend নিশ্চিত হওয়ার নিয়ম পূরণ হতে পারে। এখানে Base Candle থাকা বাধ্যতামূলক নয়; একটি Correction থাকলেই সেই Area-কে Supply হিসেবে বিবেচনা করা যায়।
+
+এরপর Uptrend থেকে Downtrend-এ ফেরার জন্য দুটি Demand Zone Break করতে হবে। প্রথম Demand Zone Break হলে Sideways এবং দ্বিতীয় Demand Zone Break হলে Downtrend।
+
+**1:38:59 — পরবর্তী অংশে Chart Example দিয়ে নিয়ম বোঝানো হবে**
+
+বক্তা জানান, নিয়মটি Chart Example দিয়ে আরও পরিষ্কার করা হবে। আপাতত মূল Mechanism বুঝতে হবে: Trend কখন Sideways হয়, কখন Uptrend হয় এবং কখন Downtrend-এ ফিরে যায়।
+
+---
+
+## পৃষ্ঠা ৩৯
+
+**1:39:43 — Uptrend থেকে Sideways, তারপর Downtrend: ধাপে ধাপে পুনরাবৃত্তি**
+
+বক্তা পুরো ধারণাটি আবার শুরু থেকে বোঝাচ্ছেন। প্রথমে Uptrend ছিল। এরপর Price নিচে নেমে প্রথম Demand Zone Break করল, ফলে Trend Sideways হলো। কিন্তু দ্বিতীয় Demand Zone Break করার আগেই Price আবার ওপরে উঠে Supply Zone Break করল। তাই Trend আবার Uptrend হয়ে গেল।
+
+এখন আবার Downtrend হতে হলে Price-কে প্রথম Demand Zone Break করে Sideways হতে হবে এবং তারপর দ্বিতীয় Demand Zone-ও Break করতে হবে।
+
+**1:40:24 — Downtrend থেকে Uptrend: প্রথম Supply Break-এ Sideways**
+
+শুরুতে Price Downtrend-এ ছিল। প্রথম Supply Zone Break করার পর Trend Sideways হলো। এরপর Price দ্বিতীয় Supply Zone-ও Break করে তার ওপরে Close করায় Trend Uptrend হয়ে গেল।
+
+এরপর Price নিচে নামতে শুরু করলে প্রথম Demand Zone Break করে Trend Sideways হলো। দ্বিতীয় Demand Zone-ও Break হলে Trend Downtrend হয়ে গেল।
+
+**1:41:07 — Uptrend থেকে Downtrend-এ পরিবর্তন**
+
+Uptrend হওয়ার পর Price নিচে নামতে থাকলে প্রথম Demand Zone Break-এ Trend Sideways হয়। এরপর দ্বিতীয় Demand Zone-এর নিচে Close করলে Downtrend হয়।
+
+অর্থাৎ Uptrend থেকে Downtrend-এ পরিবর্তনের ক্ষেত্রে দুইটি Demand Zone ধারাবাহিকভাবে Break হওয়া প্রয়োজন।
+
+**1:41:49 — Downtrend থেকে আবার Uptrend হওয়ার উদাহরণ**
+
+Price আবার ওপরে উঠলে প্রথম Supply Zone Break করে Trend Sideways হয়। কিন্তু পুরোনো দ্বিতীয় Supply Zone পর্যন্ত অপেক্ষা করার আগেই ছোট একটি Correction তৈরি হয়ে নতুন Supply Zone গঠন করতে পারে। Price সেই নতুন Supply Zone-এর ওপরে Close করলে Uptrend শুরু হয়েছে বলে বিবেচনা করা যায়।
+
+বক্তা চার্টে Marking-এর অবস্থান নিয়ে বিভ্রান্ত না হতে বলেন। কিছু Line তিনি শুধু Label লেখার সুবিধার জন্য একটু নিচে রেখেছেন; প্রকৃত Zone-এর অবস্থান বোঝার জন্য Chart-এর Price Action দেখতে হবে।
+
+---
+
+## পৃষ্ঠা ৪০
+
+**1:42:29 — Uptrend চলমান থাকলে Trend Up-ই থাকবে**
+
+Price Uptrend-এ থেকে আরও ওপরে গেলে Uptrend চলতে থাকবে। Price নিচে নামতে শুরু করলে প্রথম Demand Zone Break-এ Trend Sideways হবে। এরপর দ্বিতীয় Demand Zone Break হলে Downtrend হবে।
+
+বক্তা আবার বলেন, নতুন Correction থেকে নতুন Supply/Demand Area তৈরি হলে সেটিও Mark করতে হবে। সবসময় আগের অনেক দূরের Zone পর্যন্ত অপেক্ষা করার প্রয়োজন নেই।
+
+**1:43:15 — নতুন Supply Break এবং পরপর দুটি Demand Break-এর উদাহরণ**
+
+একটি পর্যায়ে Price নতুন Supply Area-এর ওপরে Close করেছিল, তাই Trend আবার Uptrend হয়েছিল। এরপর Price ধারাবাহিকভাবে নিচে নেমে প্রথম Demand Zone Break করায় Trend Sideways হয়। পরে দ্বিতীয় Demand Zone-ও Break করায় Trend Downtrend-এ ফিরে যায়।
+
+এভাবে প্রথম Supply Zone Break মানে Sideways, দ্বিতীয় Supply Zone Break মানে Uptrend; প্রথম Demand Zone Break মানে Sideways এবং দ্বিতীয় Demand Zone Break মানে Downtrend।
+
+**1:43:58 — Advanced Trend Analysis-এর মূল নিয়ম সংক্ষেপে**
+
+- Downtrend থেকে Price ওপরে উঠলে প্রথম Supply Zone Break-এ Trend Sideways হবে।
+- দ্বিতীয় Supply Zone Break করলে Trend Uptrend হবে।
+- Uptrend থেকে Price নিচে নামলে প্রথম Demand Zone Break-এ Trend Sideways হবে।
+- দ্বিতীয় Demand Zone Break করলে Trend Downtrend হবে।
+- Sideways থেকে Uptrend হতে একটি Supply Zone Break যথেষ্ট।
+- Sideways থেকে Downtrend হতে একটি Demand Zone Break যথেষ্ট।
+
+**1:44:38 — Sideways অবস্থায় একটি Zone Break-ই যথেষ্ট কেন**
+
+Sideways Trend-এর মধ্যে একটি দিকের Zone ইতোমধ্যে Break হয়ে গেছে বলে ধরে নেওয়া হচ্ছে। তাই Sideways থেকে Uptrend হতে আর একটি Supply Zone Break করতে হবে। Sideways থেকে Downtrend হতে আর একটি Demand Zone Break করতে হবে।
+
+কিন্তু Price যদি সম্পূর্ণ Uptrend-এ থাকে এবং Downtrend-এ যেতে চায়, তাহলে দুটি Demand Zone Break করতে হবে। একইভাবে সম্পূর্ণ Downtrend থেকে Uptrend হতে দুটি Supply Zone Break প্রয়োজন।
+
+এটাই বক্তার ব্যাখ্যা করা Advanced Trend Analysis-এর মূল Mechanism।
+
+**1:45:21 — নিয়মটি অনুশীলনের জন্য সময় দিতে হবে**
+
+বক্তা বলেন, প্রথমে বিষয়টি কিছুটা কঠিন মনে হতে পারে। তবে Chart-এ উদাহরণ দেখলে সহজ হবে। এই নিয়ম শেখার জন্য শিক্ষার্থীদের অনুশীলনের সময় দিতে হবে। তিনি ১০ দিনের কথা উল্লেখ করে বোঝাচ্ছেন, একবারে সবকিছু আয়ত্ত করার প্রয়োজন নেই; ধাপে ধাপে শিখতে হবে।
