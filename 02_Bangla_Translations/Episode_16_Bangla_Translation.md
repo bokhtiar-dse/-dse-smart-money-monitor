@@ -1449,3 +1449,144 @@ Monthly Chart-এ তিনি দুটি Demand Zone চিহ্নিত �
 বক্তা বলেন, Market ধীরে ধীরে কোনো Negative কারণ ছাড়াই নিচে নামলে Retail Investor-দের Confidence সহজে ভাঙবে না। Confidence না ভাঙলে Panic তৈরি হবে না, আর Panic না হলে ব্যাপক Selling-ও নাও আসতে পারে। তাই তাঁর ধারণা, বড় পতনের আগে Market-এ কোনো না কোনো নেতিবাচক কারণ বা আতঙ্কের পরিবেশ তৈরি হতে পারে।
 
 তিনি বলেন, এমন পরিস্থিতিতে Retail Investor-দের Panic সবচেয়ে বেশি হতে পারে এবং অনেক High-weightage Stock-এর Structure একসঙ্গে প্রভাবিত হতে পারে। এরপর তিনি Bank Nifty-তে আগে দেখানো একাধিক Demand Zone-এর কথা আবার উল্লেখ করেন এবং বলেন, তাঁর আলোচিত বিভিন্ন Area থেকেই ভবিষ্যতে Rally তৈরি হওয়ার সম্ভাবনা তিনি বিবেচনা করছেন। বক্তার বক্তব্যটি তাঁর নিজস্ব Scenario Analysis; নিশ্চিত ভবিষ্যদ্বাণী নয়।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৫৬
+
+**2:31:08-এর ধারাবাহিকতা — ভবিষ্যতের বড় Rally সম্পর্কে বক্তার Scenario**
+
+বক্তা আগের Bank Nifty-র Demand Zone-গুলোর প্রসঙ্গ টেনে বলেন, ভবিষ্যতে Price যদি তাঁর চিহ্নিত Area-গুলোতে আসে, তাহলে সেখান থেকে বড় ধরনের Rally তৈরি হতে পারে। তাঁর অনুমান, দীর্ঘমেয়াদি Correction-এর পর V-shaped শক্তিশালী Recovery-ও দেখা যেতে পারে। তিনি এটিকে Covid-সময়ের মতো বড় সুযোগের সঙ্গে তুলনা করেন; এটি তাঁর সম্ভাব্য Market Scenario, নিশ্চিত পূর্বাভাস নয়।
+
+**2:31:51 — Tested Supply, Monthly Demand ও Market Cycle**
+
+বক্তা বলেন, বিভিন্ন Stock ও Index-এর Chart-এ Demand–Supply-এর নিয়ম অনুযায়ী Price চলাচল করছে। একাধিক Tested Supply Zone Price-কে আটকে দিচ্ছে; অন্যদিকে Price যখন Monthly Demand Zone-এ আসে, তখন সেখান থেকে শক্তিশালী Movement শুরু হতে পারে। তাঁর মতে, Price উপরে উঠতে উঠতে নতুন Demand Zone তৈরি করে এবং আগের Zone-গুলো Tested হয়ে যায়।
+
+তিনি Axis Bank-সহ বিভিন্ন Stock-এর উদাহরণ দিয়ে বলেন, ভবিষ্যতে Price আবার নিচে এলে আগে থেকে চিহ্নিত Demand Zone-গুলো কাজে লাগতে পারে। তাঁর মতে, Rally চলার সময় অতিরিক্ত ভয় বা Panic না থাকলে Chart-ভিত্তিক সিদ্ধান্ত নেওয়া সহজ হয়।
+
+**2:32:32 — Panic নিয়ন্ত্রণ ও স্বাধীন Trader হিসেবে গড়ে ওঠা**
+
+বক্তা বলেন, ভবিষ্যতে Market তাঁর আলোচিত Zone-গুলোতে এলে অনেকেই ভয় পেতে পারেন; অতিরিক্ত Panic থাকলে সঠিক সিদ্ধান্ত নেওয়া কঠিন হবে। তিনি শিক্ষার্থীদের News Channel বা অন্যের মতামতের ওপর অতিরিক্ত নির্ভরতা কমিয়ে নিজের Analysis ও Trading Journey গড়ে তোলার পরামর্শ দেন।
+
+তিনি বলেন, একজন স্বাধীন ও দক্ষ Trader হতে হলে Market-এর প্রতিটি ওঠানামায় অন্যের মতামত অনুসরণ না করে নিজের Time Frame, Demand–Supply Zone এবং পূর্বনির্ধারিত পরিকল্পনা বুঝে কাজ করতে হবে।
+
+**2:33:17 — AU Bank: Yearly, Half-yearly, Quarterly ও Monthly Analysis**
+
+বক্তা AU Bank-এর Chart দেখান। Yearly Time Frame-এ তাঁর কাছে পরিষ্কার কোনো Zone পাওয়া যাচ্ছে না; Half-yearly Chart-এও নির্দিষ্ট Marking করতে অসুবিধা হচ্ছে। তাই তিনি Yearly ও Half-yearly Chart আপাতত বাদ দিয়ে Quarterly Chart-এ যান।
+
+Quarterly Chart-এ তিনি নিচের দিকে একটি Demand Zone চিহ্নিত করেন। Monthly Chart-এ দুটি Demand Zone দেখতে পান—একটি Quarterly Zone-এর কাছাকাছি Confluence তৈরি করছে। তাঁর মতে, এই Zone-গুলোর কিছু Bank Nifty-র সম্ভাব্য বড় পতনের সময়কার Support Area-র সঙ্গে মিলে যেতে পারে।
+
+**2:33:59 — AU Bank-এর Tested Zone ও Weekly Channel**
+
+বক্তা বলেন, Monthly Chart-এ উপরের একাধিক Demand Zone ইতোমধ্যে কাজ করেছে বা Tested হয়েছে। Weekly Chart-এ Price একটি Channel-এর মধ্যে চলাচল করছে বলে তিনি দেখান। Price বারবার High তৈরি করার চেষ্টা করছে; পতন এলে Demand Zone Price-কে ধরে রাখছে।
+
+তাঁর মতে, Price যতক্ষণ এই Channel-এর মধ্যে থাকবে, ততক্ষণ আবার উপরের দিকে যাওয়ার সম্ভাবনা রয়েছে—বিশেষ করে Bank Nifty-ও Bullish থাকলে। তবে এটি একটি Conditional View; Channel ভাঙা বা পুনরুদ্ধারের সম্ভাবনা Price Action দিয়ে যাচাই করতে হবে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৫৭
+
+**2:34:41 — AU Bank-এর Direction ও Bank Nifty-র নির্ভরতা**
+
+বক্তা বলেন, AU Bank নিজে Bank Nifty-র Direction নির্ধারণ করবে না; বরং Bank Nifty-র Direction AU Bank-এর Movement-কে প্রভাবিত করতে পারে। তাঁর ব্যাখ্যা অনুযায়ী, Bank Nifty উপরে গেলে AU Bank-ও তার Channel-এর উপরের দিকে যেতে পারে; Bank Nifty-তে Selling Pressure এলে AU Bank-ও নিচে আসতে পারে।
+
+অর্থাৎ AU Bank-কে সম্পূর্ণ স্বতন্ত্রভাবে না দেখে Bank Nifty-র সামগ্রিক Structure ও Direction-এর সঙ্গে মিলিয়ে পর্যবেক্ষণ করতে হবে।
+
+**2:35:23 — Bank Nifty-র Demand Zone Confluence ও সম্ভাব্য Trap**
+
+বক্তা বলেন, AU Bank-এর নিচের দিকের একটি Demand Zone আগে থেকে Price-কে Support দিয়েছে। তবে নিচের Candle-এর Origin থেকে সম্ভাব্য Support কার্যকর হবে কি না, তা Bank Nifty-র অবস্থার ওপর নির্ভর করতে পারে। Bank Nifty নিজেও Demand Zone-এ থাকলে AU Bank-এর Zone Tested হলেও সেখান থেকে ভালো Movement আসতে পারে—এমন তাঁর ধারণা।
+
+তিনি সতর্ক করেন, Weekly Channel-এর নিচে Price নেমে গেলে অনেকে এটিকে Breakdown ভাবতে পারেন। কিন্তু Bank Nifty যদি একই সময়ে Demand Zone-এ থাকে, তাহলে AU Bank আবার Channel-এর মধ্যে ফিরে আসতে পারে এবং নিচের দিকে Breakout-এ Short করা Trader-দের Trap করতে পারে। এটি একটি সম্ভাব্য Scenario, নিশ্চিত Pattern নয়।
+
+**2:36:04 — AU Bank-এর সম্ভাব্য Crash Support ও Weekly Zone**
+
+বক্তা বলেন, ভবিষ্যতে বড় পতন হলে AU Bank-এর জন্য দুটি গুরুত্বপূর্ণ Area থাকতে পারে: একটি আগে চিহ্নিত Demand Zone এবং অন্যটি Quarterly Demand Zone-এর সঙ্গে Confluence তৈরি করা Area। Monthly ও Weekly Chart-এর Zone-গুলোও কাছাকাছি অবস্থান করছে বলে তিনি দেখান।
+
+তিনি বলেন, AU Bank-কে আলাদাভাবে Trade না করে Bank Nifty-র Support ও Demand–Supply Structure-এর সঙ্গে মিলিয়ে সিদ্ধান্ত নেওয়া উচিত। Bank Nifty-র Movement AU Bank-এর Demand–Supply কার্যকারিতাকে প্রভাবিত করতে পারে।
+
+**2:36:45 — IDFC First Bank: Yearly ও Half-yearly পর্যবেক্ষণ**
+
+বক্তা এবার IDFC First Bank-এর Chart দেখান এবং বলেন, তিনি Trading ও Investment—দুই দৃষ্টিকোণ থেকেই বিষয়টি ব্যাখ্যা করছেন। Yearly Chart-এ তাঁর কাছে পরিষ্কার কোনো View তৈরি হচ্ছে না। Half-yearly Chart-এ Price নিচে নামার সময় একাধিক পুরোনো Zone Test করছে বলে তিনি দেখান।
+
+তিনি একটি Half-yearly Demand Zone থেকে Price উঠেছিল বলে উল্লেখ করেন, যদিও সেই Zone-এর Closing বা Structure তাঁর কাছে খুব ভালো ছিল না। এরপর তিনি Quarterly Chart-এ যান।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৫৮
+
+**2:37:26 — IDFC First Bank-এর Quarterly Resistance ও Monthly Supply**
+
+বক্তা Quarterly Chart-এ একটি Demand Zone দেখান, যেখান থেকে বর্তমান Price উঠছে বলে তাঁর পর্যবেক্ষণ। উপরের দিকে তিনি প্রায় 79 স্তরের একটি Area চিহ্নিত করেন, যেখানে Price সাময়িকভাবে বাধা পেতে পারে। এই Area অতিক্রম করলে All-time High-এর দিকে যাওয়ার সম্ভাবনা রয়েছে বলে তিনি বলেন।
+
+এরপর Monthly Chart-এ তিনি একটি Supply Zone দেখান, যেখানে আগের পতনের সময় Price এসে প্রতিক্রিয়া দেখিয়েছিল। বক্তা বলেন, ঐ সময়কার একটি Video-তে তিনি এই Area নিয়ে আলোচনা করেছিলেন এবং তাঁর Portfolio-তে প্রায় 37 স্তর থেকে Stock যোগ করা শুরু করেছিলেন। তাঁর মতে, সব সময় Price-কে Quarterly Demand Zone পর্যন্ত নামতেই হবে এমন নয়; Monthly Demand Zone থেকেও Recovery হতে পারে।
+
+**2:38:06 — Quarterly, Half-yearly ও Monthly Zone-এর Confluence**
+
+বক্তা বলেন, Price ধীরে ধীরে Quarterly, Half-yearly এবং Monthly Time Frame-এর নিচের দিকের Zone-গুলোর Confluence Area-তে এসেছে। বর্তমান Rally-তে উপরের দিকে একটি নির্দিষ্ট স্তর পর্যন্ত বড় বাধা তিনি দেখতে পাচ্ছেন না; তবে মাঝপথে কোনো Area Price-কে সাময়িকভাবে আটকে দিতে পারে।
+
+তিনি ব্যাখ্যা করেন, আগের Rally-টি কোনো সুস্পষ্ট Demand Zone থেকে শুরু হয়নি বলে সেটি একটি Supply Area-তে এসে থেমে যেতে পারে। Green Candle-এর আগের অবস্থান ও পরবর্তী Base Formation-কে তিনি Selling Pressure-এর সম্ভাব্য ইঙ্গিত হিসেবে দেখান।
+
+**2:38:47 — Daily Chart-এ Supply Zone-এর Origin**
+
+বক্তা বলেন, Weekly Chart-এর পাশাপাশি Daily Chart-এ গেলে সম্পূর্ণ Supply Zone আরও পরিষ্কারভাবে দেখা যায়। তিনি Rally–Base–Drop Structure-কে Supply Zone-এর Origin হিসেবে চিহ্নিত করেন। তাঁর মতে, Weekly ও Monthly Chart-এ যে Selling Pressure দেখা যাচ্ছে, তার উৎস এই Area-র সঙ্গে সম্পর্কিত।
+
+এরপর তিনি Weekly Chart-এ ফিরে Price-এর Tested Demand–Supply Structure দেখান। তিনি DBD (Drop–Base–Drop) Pattern-এর উদাহরণ দেন এবং বলেন, Price একাধিক পুরোনো Zone Test করে নিচে এসেছে। বর্তমান Price-এর কাছাকাছি একটি Weekly Supply Zone রয়েছে।
+
+**2:39:28 — Weekly Supply Zone-এর তিনটি Base Candle**
+
+বক্তা একটি Monthly Area-র মধ্যে থাকা Weekly Supply Zone দেখান। এই Supply Zone-এ তিনটি Base Candle রয়েছে বলে তিনি উল্লেখ করেন। পরের আলোচনায় তিনি প্রতিটি Base Candle-এর আলাদা প্রতিক্রিয়া এবং Price-এর সম্ভাব্য পরবর্তী Movement ব্যাখ্যা করতে শুরু করেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৫৯
+
+**2:40:08 — IDFC First Bank-এর Monthly ও Weekly Demand Zone-এ সম্ভাব্য Entry**
+
+বক্তা বলেন, Price যদি তাঁর চিহ্নিত Monthly Demand Zone-এ আবার আসে, তাহলে সেখানে Buy করার সুযোগ পেলে তিনি আগ্রহী হবেন। ওই Monthly Area-র মধ্যে Weekly Demand Zone রয়েছে এবং Daily Chart-এও একটি Demand Zone চিহ্নিত করা যায়। তাঁর কাছে Monthly, Weekly ও Daily—তিন Time Frame-এর অবস্থান একসঙ্গে গুরুত্বপূর্ণ।
+
+তিনি বলেন, এই Zone-এ Entry পেলে Position ধাপে ধাপে গড়ার বা Average করার বিষয়টি বিবেচনা করবেন। তবে এটি তাঁর নিজের Trade Plan-এর উদাহরণ; প্রত্যেকের জন্য একই সিদ্ধান্ত প্রযোজ্য নয়।
+
+**2:40:51 — সম্ভাব্য Rally Target, Consolidation ও Entry Aggressiveness**
+
+বক্তা সম্ভাব্য Rally-র একটি উপরের Target Area দেখান, যা আগে চিহ্নিত Monthly Supply Zone পর্যন্ত বিস্তৃত হতে পারে। তবে Price-কে সেই Zone পর্যন্ত যেতেই হবে—এমন নয়। মাঝখানে Movement ও Consolidation হতে পারে।
+
+তিনি বলেন, Price যদি উপরের Supply Candle পর্যন্ত যায়, এরপর আবার Consolidation তৈরি করে, তাহলে পরবর্তী Buy কতটা Aggressive হবে তা তখনকার Structure দেখে নির্ধারণ করতে হবে। Bank Nifty-র Support-ও এই সিদ্ধান্তে বিবেচ্য হতে পারে।
+
+**2:41:33 — Buy on Every Dip ও সম্ভাব্য Target সম্পর্কে বক্তার মত**
+
+বক্তা IDFC First Bank-এর ক্ষেত্রে “Buy on Every Dip” ধারণাটি তুলে ধরেন। তাঁর মতে, প্রথম উপরের Area-টি শুধু সাময়িক বাধা হতে পারে; তিনি সেটিকে প্রধান Target হিসেবে ধরছেন না। তাঁর কাছে পরবর্তী Target এবং তারপর All-time High বেশি গুরুত্বপূর্ণ।
+
+তিনি বলেন, পরবর্তী ক্লাসগুলোতে Trailing বা চলমান লাভ ধরে রাখার পদ্ধতি ব্যাখ্যা করবেন। তিনি Stock-এর Management ও Business সম্পর্কেও ইতিবাচক মন্তব্য করেন এবং বলেন, কোনো প্রতিষ্ঠানের Business কে পরিচালনা করছে, Management-এর Background কী এবং আগে সফল Business গড়ে তোলার অভিজ্ঞতা আছে কি না—এসব বিষয়ও তিনি বিবেচনা করেন। তিনি তাঁর YouTube-এ দেওয়া একটি Video-র কথাও উল্লেখ করেন।
+
+**2:42:14 — Technical Analysis-এর পাশাপাশি Business ও Management সম্পর্কে মন্তব্য**
+
+বক্তা বলেন, তাঁর Technical Analysis অনুযায়ী IDFC First Bank-এ বড় কোনো সমস্যা তিনি দেখছেন না। Business ও Management সম্পর্কে কিছু অতিরিক্ত ইতিবাচক ধারণাও তাঁর রয়েছে। এরপর তিনি আবার Bank Nifty-র Chart-এ ফিরে যান।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬০
+
+**2:42:54 — Bank Nifty-তে একাধিক Time Frame-এর Support ও Pullback**
+
+বক্তা বলেন, Bank Nifty তাঁর চিহ্নিত Demand Zone-এ এলে Buy করার কথা বিবেচনা করা যেতে পারে। তাঁর মতে, যত বেশি Index ও Stock একই সময়ে Support দেবে, সম্ভাব্য Pullback তত শক্তিশালী হতে পারে।
+
+তিনি Quarterly, Monthly ও Weekly Demand Zone-এর অবস্থান আবার দেখান এবং বলেন, ভবিষ্যতের বড় পতনের ক্ষেত্রেও এই Zone-গুলো পর্যবেক্ষণ করা দরকার। এটি তাঁর নিজস্ব Market View; বাস্তব Entry নেওয়ার আগে Price Action, Risk ও নিজস্ব Trading Plan যাচাই করা প্রয়োজন।
+
+**2:43:38 — Bank Nifty-র দীর্ঘমেয়াদি ইতিহাস ও বড় Demand Zone-এর সংজ্ঞা**
+
+বক্তা বলেন, তাঁর দেখা Chart-এ Bank Nifty-র প্রায় ১৮ বছরের ইতিহাস রয়েছে। এই সময়ে Covid, Covid-পরবর্তী পরিস্থিতি, Russia–Ukraine যুদ্ধ এবং Adani-সংক্রান্ত News-সহ নানা ঘটনা ঘটেছে। এত ঘটনার পরও Index দীর্ঘমেয়াদে বর্তমান অবস্থানে রয়েছে—এটি দিয়ে তিনি বোঝাতে চান যে Market-এ সময়ের সঙ্গে সঙ্গে বিভিন্ন সংকট আসতে পারে।
+
+তিনি আবার বলেন, Bank Nifty-কে তাঁর চিহ্নিত অনেক নিচের স্তরে আনতে হলে সাধারণত বড় ধরনের Market Event বা শক্তিশালী Selling Pressure প্রয়োজন হতে পারে। এরপর তিনি একটি গুরুত্বপূর্ণ Technical Point ব্যাখ্যা করেন: ভালো Quality-র Demand Zone সাধারণত তখন তৈরি হয়, যখন সেখান থেকে খুব বড় Rally বা শক্তিশালী Leg-out Movement আসে।
+
+**2:44:19 — Strong Leg-out ও Multiple Leg-out-সহ Demand Zone**
+
+বক্তা উদাহরণ দিয়ে বলেন, কোনো Stock যদি 300 থেকে 400-এ ওঠে এবং সেই Movement এক বা দুটি অত্যন্ত শক্তিশালী Leg-out Candle দিয়ে তৈরি হয়, তাহলে সেই Rally-র Base থেকে ভালো Demand Zone তৈরি হতে পারে। তাঁর মতে, একটি শক্তিশালী ও বড় Up-move-এর পেছনে থাকা Base তুলনামূলকভাবে গুরুত্বপূর্ণ Demand Zone-এর ইঙ্গিত দেয়।
+
+তিনি Temporary Demand Zone-এর সঙ্গে এই ধরনের শক্তিশালী Demand Zone-এর পার্থক্য করেন। Temporary Zone-এ Price সাময়িকভাবে ওঠানামা করতে পারে; কিন্তু বড় Rally-র জন্য Entry তৈরি করতে হলে অনেক সময় Price-কে যথেষ্ট গভীর Correction করেও আসতে হয়।
+
+**2:44:59 — ভালো Demand Zone-এর বৈশিষ্ট্য: Multiple ও Strong Leg-out**
+
+বক্তা বলেন, তাঁর আলোচনার মূল শিক্ষা হলো—একটি ভালো Demand Zone-এর পেছনে একাধিক Leg-out এবং শক্তিশালী Leg-out Movement থাকা গুরুত্বপূর্ণ। তিনি বোঝাতে চান, শুধু যেকোনো Base বা সাময়িক Price Bounce-কে ভালো Demand Zone হিসেবে বিবেচনা করা উচিত নয়।
+
+মূল DOCX পৃষ্ঠা ৬০-এর দৃশ্যমান অংশের শেষ বাক্যটি অসম্পূর্ণ; বক্তা Multiple ও Strong Leg-out-এর বিষয়টি আরও ব্যাখ্যা করতে যাচ্ছিলেন। পরবর্তী পৃষ্ঠার বক্তব্য ছাড়া বাক্যটির কোনো অনুপস্থিত অংশ অনুমান করে যোগ করা হয়নি।
