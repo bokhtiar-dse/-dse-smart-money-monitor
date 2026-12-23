@@ -1315,3 +1315,108 @@ Federal Bank-এর MIT Setup-এর পাশাপাশি Nifty Financial Se
 **2:14:46 — Federal Bank-এর পরবর্তী Price Action**
 
 বক্তা বলেন, Sector Support-এর মতো অতিরিক্ত Support না থাকলে আগের আলোচনার ভিত্তিতে হয়তো আরও নিচের Level—প্রায় ৬২-এর Area—পর্যন্ত অপেক্ষা করতে হতো। এরপর Federal Bank কয়েক দিনের জন্য Consolidation Phase-এ যায় এবং পরে Price আবার উপরে ওঠে। পৃষ্ঠা ৫০-এর শেষ বাক্য Quarterly Supply Zone নিয়ে আলোচনা চলাকালে অসম্পূর্ণ; পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
+
+---
+
+## পৃষ্ঠা ৫১
+
+**Quarterly Supply দুর্বল হওয়া এবং Monthly Demand-এর ধারাবাহিকতা**
+
+বক্তা কয়েকটি Monthly Demand Zone চিহ্নিত করেন। একটি Monthly Demand Zone-এ Price এলেও সেখানে পরিষ্কার Entry Setup দেখা যাচ্ছে না। শুধু Monthly Demand Zone-এর উপস্থিতির কারণে Trade নেওয়া যাবে না। Bottom থেকে শুরু করে পুরো Price Movement-এ কোথাও ভালো Execution পাওয়া যাচ্ছে না; তাই সেটআপটি সন্দেহজনক।
+
+তবে একটি ইতিবাচক দিক হলো, Quarterly Supply Zone একবার Test হওয়ার পর Price সেখানে Consolidation করছে। এই Consolidation-এর মধ্যে Price নতুন Monthly Demand Zone-ও তৈরি করেছে। নতুন Monthly Demand Zone-গুলো এখনো ভাঙেনি, অন্যদিকে Quarterly Supply Zone বারবার Test হচ্ছে। বক্তার ব্যাখ্যা অনুযায়ী, Supply Zone যত বেশি Test হবে, সেটি তত দুর্বল হতে পারে। বিপরীতে, Monthly Demand Zone-গুলো একে অন্যকে Support করতে থাকলে Bullish Pressure বাড়ার ইঙ্গিত পাওয়া যায়।
+
+তবুও Entry কোথায় নেওয়া হবে, সেটি এখনো পরিষ্কার নয়। বক্তা একটি সম্ভাব্য Entry-কে আপাতত বাদ দিয়ে বলেন, Confirmation-এর ক্লাসে দেখানো হবে কোন দিনে এবং কীভাবে সেখানে একটি ভালো Entry পাওয়া যেত। এই মুহূর্তে সেটি আলোচনার বিষয় নয়।
+
+**2:16:49 — Confirmation ছাড়া Entry নয়**
+
+Monthly Demand Zone-এ Price এসেছে বলেই Entry নিতে হবে—এমন নয়। পুরো Consolidation-এর মধ্যে কোথায় Entry পাওয়া যায়, কীভাবে পাওয়া যায় এবং কেন সেটি গ্রহণযোগ্য, তা Confirmation-এর আলোচনায় ব্যাখ্যা করা হবে। আপাতত ওই Zone-টি রেখে পরবর্তী Price Action দেখা হচ্ছে।
+
+Price Monthly Demand থেকে উঠে শেষ পর্যন্ত আগে Test হওয়া Quarterly Supply Zone অতিক্রম করেছে। কিন্তু Higher Time Frame-এর বিশ্লেষণ এখানেই শেষ নয়।
+
+## পৃষ্ঠা ৫২
+
+**2:17:30 — Monthly Supply-এর সামনে সতর্কতা**
+
+Quarterly Supply অতিক্রম করার পর Price আরেকটি Supply Zone-এ প্রবেশ করেছে—এবার সেটি Monthly Supply Zone। বক্তা Zone-টিকে ভালো Origin হিসেবে চিহ্নিত করেন: Rally–Base–Drop Structure-এর মাধ্যমে একটি উল্লেখযোগ্য পতন হয়েছিল এবং সেই পতনের Origin-ই বর্তমান Monthly Supply Zone।
+
+এই Monthly Supply Zone-এর মধ্যে Price প্রবেশ করেছে। এর আগে Monthly Demand থেকে যে Rally এসেছে, সেখানে Entry কোথায় নেওয়া যায় তা পরিষ্কার ছিল না। তাই বক্তা ওই অংশের Entry-কে Pending রেখেছিলেন।
+
+পরবর্তী সময়ে Price Supply Zone অতিক্রম করে আরেকটি Supply Zone-এ পৌঁছায়। সেখানে আরেকটি Demand Zone থাকলেও সেটি দেখে আবার Aggressive হয়ে যাওয়ার ঝুঁকি আছে। একটি Drop–Base–Rally Pattern তৈরি হয়েছে বলেই সেটি কার্যকর Trade হবে, এমন নয়।
+
+**2:18:51 — Reaction নয়, গ্রহণযোগ্য Target জরুরি**
+
+কোনো Zone থেকে সাময়িক Reaction এলেই Trade সফল হয়েছে বলা যায় না। Entry ও Stop Loss বিবেচনা করলে ওই উদাহরণে 2:1 Risk–Reward পাওয়া যাচ্ছিল না। বক্তার মতে, শুধু Reaction নয়—একটি যথাযথ Target প্রয়োজন; অন্তত 2:1 বা তার বেশি Risk–Reward প্রত্যাশা করা হচ্ছে।
+
+সাময়িকভাবে Price ঘুরে দাঁড়ালেও শেষ পর্যন্ত সেটআপটি ভেঙে যায়। বিশেষ করে DIT/ছোট Time Frame-এর Trade-ও সহজে ব্যর্থ হতে পারে, কারণ Price Monthly Supply Zone থেকে চাপ পাচ্ছিল। তাই Monthly Supply ইতিমধ্যে Test বা Hit হয়ে থাকলে সেখানে Aggressive হওয়া উচিত নয়।
+
+**2:19:34 — DIT, WIT বা MIT—সব ক্ষেত্রেই Higher Time Frame দেখুন**
+
+বক্তা বলেন, DIT, WIT বা MIT—যে Trading Style-ই বিবেচনা করা হোক, Monthly ও Quarterly-এর সব Demand এবং Supply Zone-এর দিকে নজর রাখতে হবে। কোন Style-এ Trade নেওয়া হবে, সেই সিদ্ধান্তেও এই Higher Time Frame-এর অবস্থান গুরুত্বপূর্ণ।
+
+বক্তার উদ্দেশ্য হলো, দশটি Trade-এর মধ্যে চারটি Stop Loss যেন একই ধরনের Higher Time Frame-এর ভুল উপেক্ষা করার কারণে না লাগে। এমন Trade-গুলো এড়িয়ে যেতে পারলে বাছাই করা Trade-এর Accuracy বাড়তে পারে। তিনি উদাহরণ দিয়ে বলেন, ভুল Trade বাদ দিতে পারলে সীমিত সংখ্যক Trade-এর মধ্যেও উচ্চ Accuracy পাওয়া সম্ভব—এটি তাঁর ব্যাখ্যামূলক উদাহরণ, নিশ্চিত ফলের প্রতিশ্রুতি নয়।
+
+## পৃষ্ঠা ৫৩
+
+**2:20:16 — ছোট ভুল বাদ দিলেই Selection উন্নত হয়**
+
+যে ভুলগুলো এড়ানো সম্ভব, সেগুলো বন্ধ করার চেষ্টা করলে Trade Selection ও Accuracy উন্নত হতে পারে। Price আবার Monthly Demand Zone-এ ফিরে এসেছে এবং এখানে একাধিক Monthly Demand Zone রয়েছে।
+
+**2:21:05 — পরিষ্কার Zone না থাকলে অপেক্ষা করুন**
+
+নতুন করে চিহ্নিত করার মতো ভালো কোনো Zone পাওয়া যাচ্ছে না। চার্টে অনেক এলাকা অস্পষ্ট বা নিম্নমানের মনে হলে জোর করে সেগুলো Mark বা Trade করার প্রয়োজন নেই। Price-কে কিছু সময় দেওয়া যেতে পারে; নতুন Price Action তৈরি হলে নতুন Demand Zone-ও গড়ে উঠতে পারে।
+
+একটি জায়গায় Price নিচে নেমে এসে একটি Candle-এ Close করেছে। Leg-out আগের মতো শক্তিশালী থাকলেও Closing-এর কারণে সেটআপটি নিয়ে সন্দেহ তৈরি হয়েছে। আরও সময় পেলে সেখানে Base তৈরি হতে পারত, অথবা পরবর্তী Red Candle-এর Selling Pressure ওই জায়গায় যুক্ত হতে পারত—এমন সম্ভাবনাও ছিল। তাই সন্দেহজনক জায়গায় Trade না নিয়ে অপেক্ষা করাই ভালো।
+
+পরবর্তীতে Price-এর Reaction থেকে একটি নতুন Demand Zone তৈরি হয়েছে। বক্তা এটিকে আলাদা করে Mark করেন এবং বলেন, Price উপরে যাওয়ার আগে ওই Zone-টির গঠন ও আশপাশের Context বোঝা জরুরি।
+
+**2:22:28 — Weekly Demand ও Monthly Demand-এর অবস্থান**
+
+Price ওঠানামা করছে; বিভিন্ন Supply ও Demand Zone কাজ করছে। বক্তা যে Weekly Demand Zone-এর কথা বলছিলেন, সেটি Monthly Demand Zone-এর Bottom-এর কাছাকাছি অবস্থিত। এই Weekly Demand Zone-টি তুলনামূলকভাবে পরিষ্কার Structure হিসেবে দেখা যাচ্ছে।
+
+**2:23:14 — Monthly Proximal Line থেকে Reaction**
+
+Price Monthly Demand Zone-এর Proximal Line স্পর্শ করে সেখান থেকে ঘুরে দাঁড়িয়েছে। Monthly Demand-এর Proximal Line থেকেও Reaction আসতে পারে—এটি অস্বাভাবিক নয়। এরপর Price উপরে উঠেছে এবং সেই পতনের Origin-এর কাছাকাছি পৌঁছেছে, যেখান থেকে আগে Downfall শুরু হয়েছিল। পরে আবার Price নিচে নেমে Weekly Demand Zone-এর মধ্যে প্রবেশ করেছে।
+
+## পৃষ্ঠা ৫৪
+
+**2:23:54 — Monthly Location-এর ভেতরে Weekly Demand**
+
+Price একবার Monthly Demand-এর Proximal Line থেকে ফিরে গেলেও পরে আবার Monthly Zone-এর ভেতরে এসেছে। এবার Price এমন একটি Weekly Demand Zone-এ প্রবেশ করেছে, যার Bottom-এ দুটি Leg-out Candle এবং একটি তুলনামূলকভাবে পরিষ্কার Drop–Base–Rally Structure রয়েছে।
+
+Price সেখান থেকে উপরে ওঠার চেষ্টা করছে। মাঝখানে কিছু Supply Zone Price-কে সাময়িকভাবে আটকে রেখেছে। তবে বৃহত্তর ছবিতে দেখা যাচ্ছে, Monthly Time Frame-এর Demand Zone-গুলো Price-কে Support দিচ্ছে—এমনকি কিছু Zone Non-authentic বা Non-tradable হলেও Price সেগুলোর প্রতিক্রিয়া অনুসরণ করছে। একটি Quarterly Supply ইতিমধ্যে Break হয়েছে এবং অন্যটি বারবার Test হচ্ছে।
+
+**2:24:34 — Tested Zone এবং নতুন Buying Pressure**
+
+বক্তার পর্যবেক্ষণ অনুযায়ী, Price-কে আটকে রাখার মতো Fresh Zone ক্রমশ কমে আসছে। Weekly Demand থেকে Price উপরে উঠেছে। ওই এলাকার মধ্যে Weekly Supply এবং Daily Supply-ও ছিল; সেখান থেকে একটি ছোট পতন হয়েছে। পরে তৈরি হওয়া Follow-up Demand Zone আবার Price-কে উপরে তুলেছে।
+
+Price একাধিক Supply Zone Test করেছে এবং সেগুলোর কিছু অতিক্রমও করেছে। বক্তা দেখান, একই Origin বা Supply Area থেকে তৈরি হওয়া বিভিন্ন Zone-এ Price বারবার ফিরে এসেছে। Monthly Supply Zone Test হওয়ার পর Price আবার উপরে উঠেছে এবং আগে অবশিষ্ট থাকা Supply Area-গুলোও অতিক্রম করেছে।
+
+**2:25:59 — Fresh Supply না থাকলে বাধা কমতে পারে**
+
+বক্তা চার্টের আগের অংশের সঙ্গে বর্তমান অবস্থার তুলনা করেন। আগে Price-এর সামনে একাধিক Untested বা Fresh Area ছিল, যেগুলো বাধা তৈরি করতে পারত। কিন্তু বর্তমান পর্যায়ে তাঁর বিশ্লেষণ অনুযায়ী, অধিকাংশ গুরুত্বপূর্ণ Zone ইতিমধ্যে Test হয়েছে। তাই Price-এর সামনে আগের মতো Fresh Supply বাধা অবশিষ্ট নেই বলে তিনি মনে করছেন।
+
+## পৃষ্ঠা ৫৫
+
+**Fresh Zone শেষ হলে Breakout-এর সম্ভাবনা**
+
+বক্তা বলেন, বর্তমান চার্টে যে Zone-গুলো দেখা যাচ্ছে, সেগুলো একাধিকবার Test হয়েছে। Price দীর্ঘ সময় Consolidation করার পর একটি Breakout-এর মতো Movement তৈরি করেছে। তাঁর ব্যাখ্যায়, আগে Price-এর সামনে যেসব Supply Area বাধা হিসেবে ছিল, সেগুলো Test হয়ে যাওয়ায় Buying Pressure শক্তিশালী হলে Price-এর উপরে যাওয়ার জায়গা তৈরি হয়েছে।
+
+**2:26:42 — Federal Bank-এর Rally ও All-Time High**
+
+Federal Bank-এর Price পরবর্তী সময়ে উপরে উঠেছে এবং প্রায় ১৪৫-এর কাছাকাছি All-Time High-এ পৌঁছেছে বলে বক্তা উদাহরণ দেন। তাঁর মতে, দীর্ঘ Consolidation-এর পর Price-এর সামনে উল্লেখযোগ্য Fresh Supply Zone অবশিষ্ট না থাকায় Rally শুরু হওয়ার পরিবেশ তৈরি হয়েছিল। মাঝখানে কিছু ছোট Consolidation হলেও Buying Pressure শক্তিশালী থাকায় Price উপরে চলতে থাকে।
+
+**2:27:24 — ভালো Quality-এর Zone-এর প্রতিক্রিয়া**
+
+বক্তা বলেন, Price একবার উপরে চলতে শুরু করলে ভালো Quality-এর Zone-গুলোও কাজ করতে থাকে। এরপর তিনি মজা করে বলেন, এর জন্য আলাদা কোনো Advanced Course-এর প্রয়োজন নেই; মূল ধারণাটি ভালোভাবে বোঝাই গুরুত্বপূর্ণ।
+
+**2:28:06 — Trendline Breakout দেখেই Buy নয়**
+
+ভবিষ্যতে Price আবার এই এলাকায় এলে ভয় পাওয়ার প্রয়োজন আছে কি না, সেই প্রশ্ন তোলেন বক্তা। তিনি স্বীকার করেন যে এখানে Trendline Breakout হয়েছে। Conventional Technical Analysis-এও অনেকে এটিকে Breakout হিসেবে চিহ্নিত করতে পারেন। কিন্তু শুধু Trendline Breakout দেখেই Buy করা তাঁর বক্তব্য নয়।
+
+কারণ, Breakout-এর পর Price সামনে থাকা Supply Zone-এ গিয়ে বাধা পেতে পারে। সেখান থেকে Price আবার নিচের Bottom বা আগের Demand Area-তে ফিরে আসতে পারে। অন্য Chart Example-এ Bank of Baroda ও TVS Motors-এর ক্ষেত্রেও এমন Higher Time Frame Supply-এর বাধা নিয়ে আলোচনা করা হয়েছে।
+
+**2:28:49 — All-Time High-এর কাছাকাছি Supply চিহ্নিত করা**
+
+বক্তা Federal Bank-এর Chart-এ আরেকটি Supply Area Mark করতে শুরু করেন। তিনি All-Time High-এর Point দেখিয়ে জানতে চান, ওই Level-টি কে অতিক্রম করেছে। মূল Hindi OCR পৃষ্ঠা ৫৫-এর শেষ বাক্যটি “इस ऑल टाइम…” অংশে অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী শব্দ বা ব্যাখ্যা অনুমান করে যোগ করা হয়নি।
+
