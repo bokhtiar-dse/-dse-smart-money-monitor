@@ -100,31 +100,9 @@ ACC, Dixon, Adani Enterprises, Ambuja Cement—যে Stock-ই দেখুন,
 
 ## পৃষ্ঠা ৪
 
-**10:42 — Position Size নির্ধারণের প্রচলিত ভুল পদ্ধতি**
+**10:42 — Position Size-এর পরিচিতি**
 
-ধরা যাক, একটি Demand Zone রয়েছে। আপনারা এখন Zone Marking শিখেছেন। এই Zone-এ Trade করতে চাইলে Entry কোথায় হবে, Stop Loss কোথায় হবে—এসব নির্ধারণ করতে হবে। উদাহরণ বোঝানোর জন্য বক্তা একটি Entry ও Stop Loss দেখান। তিনি Stop Loss-কে Round Figure হিসেবে ২০ ধরে নিচ্ছেন। এটি শুধু উদাহরণ; প্রকৃত Chart-এ Wick-to-Wick বা অন্য Boundary নেওয়া হতে পারে।
-
-**11:24 — Stock Price অনুযায়ী Quantity নেওয়া ভুল**
-
-এতদিন আপনারা হয়তো Stock-এর Price অনুযায়ী Quantity নির্ধারণ করেছেন। যেমন, কোনো Stock-এর দাম ১,০০০ টাকার কাছাকাছি হলে ৫০টি Share কিনলেন। কোনো Stock-এর দাম ২,০০০ টাকা হলে ২৫টি Share কিনলেন। আবার কোনো Stock-এর দাম ৫০০ টাকা হলে ১০০টি Share কিনলেন। অর্থাৎ Stock-এর দাম বেশি হলে Quantity কম, দাম কম হলে Quantity বেশি—এভাবে একটি নিজস্ব Range তৈরি করে নিয়েছেন।
-
-কিন্তু এতে একটি বড় সমস্যা রয়েছে: আপনার Stop Loss কত দূরে, সেটি বিবেচনা করা হচ্ছে না। সাধারণত যেসব Beginner Risk Management জানেন না, তাঁদের অনেকেই এভাবেই Quantity নির্ধারণ করেন। Stock Expensive হলে কম Quantity এবং Cheap হলে বেশি Quantity নেওয়া হয়।
-
-**12:06 — একই Quantity হলেও Risk এক নয়**
-
-ধরা যাক, প্রথম Trade Setup-এ আপনি ১০০টি Share কিনলেন। Stop Loss Hit হলে নির্দিষ্ট একটি পরিমাণ Loss হবে।
-
-এবার দ্বিতীয় একটি Trade Setup বিবেচনা করুন। এটি একই Stock হতে পারে, যেমন TVS Motor, অথবা একই Price Range-এর অন্য কোনো Stock। কিন্তু দ্বিতীয় Setup-এর Stop Loss প্রথমটির মতো ২০ নয়; সেটি অন্য দূরত্বের হতে পারে। ফলে একই ১০০টি Share কিনলেও Stop Loss Hit হলে Loss-এর পরিমাণ আলাদা হবে।
-
-অর্থাৎ দুটি Trade Setup তুলনা করলে দেখা যায়, একটির Stop Loss ২০ টাকার মতো, অন্যটির Stop Loss-এর পরিমাণ ভিন্ন। তাই শুধু Stock Price বা Quantity দেখে Trade নেওয়া যায় না; Stop Loss কত দূরে, সেটিও বিবেচনা করতে হবে।
-
-**12:47 — Risk ও Reward হিসাবের প্রয়োজন**
-
-এখন ধরুন, প্রথম Trade-এ Stop Loss-এর দূরত্ব ২০ এবং দ্বিতীয় Trade-এ Stop Loss-এর দূরত্ব আলাদা। দুই ক্ষেত্রেই যদি একই Quantity নেওয়া হয়, তাহলে Stop Loss Hit হলে দুই Trade-এ Loss সমান হবে না।
-
-বক্তা একটি উদাহরণে প্রথম Trade-এ Target ১:১ ধরে হিসাব সহজ করছেন। তিনি স্পষ্ট করেন, সাধারণত ২:১-এর কম Risk–Reward নেওয়ার কথা বলেন না; এখানে শুধু Calculation বোঝানোর জন্য ১:১ ব্যবহার করছেন। এরপর প্রথম Trade-এ Stop Loss ও Target অনুযায়ী সম্ভাব্য Loss এবং Profit তুলনা করা হচ্ছে।
-
-মূল শিক্ষা হলো, Stock-এর দাম দেখে Quantity নির্ধারণ না করে Stop Loss-এর দূরত্ব এবং সেই অনুযায়ী সম্ভাব্য Monetary Risk হিসাব করতে হবে।
+ধরা যাক, একটি Demand Zone ও একটি Supply Zone রয়েছে, যেখান থেকে আজ Reaction এসেছে। এই Demand Zone-এ Trade করতে চাইলে Entry ও Stop Loss কীভাবে নির্ধারণ করবেন, সেটি বোঝানো হবে। বক্তা একটি উদাহরণ দিয়ে Position Size-এর হিসাব শুরু করছেন। পরবর্তী পৃষ্ঠায় Entry ও Stop Loss-এর দূরত্ব ধরে হিসাবটি দেখানো হয়েছে।
 
 ## পৃষ্ঠা ৫
 
