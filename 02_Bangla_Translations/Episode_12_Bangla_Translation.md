@@ -460,3 +460,140 @@ Price ইতিমধ্যে Monthly Demand Zone-এ পৌঁছে গেছ
 **52:26 — Monthly Supply Hit হওয়ার পর Price-এর প্রতিক্রিয়া ও Higher High**
 
 Price ওই Zone-এ আঘাত করে একটি RB Rectangle Box পর্যন্ত এসেছে এবং সেখান থেকে আবার উপরে উঠেছে। আগের ক্লাসে বলা হয়েছিল, Monthly Higher High গঠন চলতে পারে যতক্ষণ না Price নির্দিষ্ট Monthly Supply Zone-এ পৌঁছায়। এখানে Monthly Demand ও Monthly Supply—এই দুটি Zone-এর ওপর মনোযোগ দিতে বলা হচ্ছে। বক্তা Supply Zone-এর শক্তি দেখিয়ে আবার MIT Long Trade-এর Mark করা Area-র প্রসঙ্গ তুলছেন। পৃষ্ঠা ২০-এর শেষ বাক্যটি উৎসে অসম্পূর্ণ; পরবর্তী পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
+
+
+---
+
+## পৃষ্ঠা ২১
+
+**53:08 — একটি Entry না পেলেও নিয়মিত Tracking চালিয়ে যান**
+
+কোনো নির্দিষ্ট Entry হয়তো এখনো পাওয়া যায়নি; সেটি Valid হতে পারে, কিন্তু তার মানে এই নয় যে শুধু ওই একটি Entry-এর ওপর নির্ভর করে থাকতে হবে। আগের ক্লাসে যখন ওই Structure-এ Entry Mark করা হয়েছিল, তখন হয়তো আর কিছুই পরিষ্কার ছিল না এবং কোনো Entry-ও পাওয়া যাচ্ছিল না। কিন্তু নিয়মিত Tracking করার পর অনেকগুলো Entry সামনে এসেছে, যেগুলোতে Entry পাওয়া গেছে এবং ভালো Move-ও পাওয়া গেছে। বক্তা উদাহরণগুলো দেখিয়ে বোঝাচ্ছেন, নিয়মিত পর্যবেক্ষণ করলে একাধিক সুযোগ চিহ্নিত করা যায়।
+
+এখানে মূল সুবিধা হলো Monthly, Weekly ও Quarterly—সব Time Frame-এর ছবি আগে থেকেই পরিষ্কার ছিল। তাই ভুল হওয়ার ঝুঁকি কমেছে। Price-এর Higher High কতদিন ধরে চলেছে এবং কোথায় গিয়ে থামতে পারে, সেটি বোঝার জন্য আগের Chart-এ ফিরে দেখা হচ্ছে।
+
+**53:50 — Channel Pattern-এর পেছনেও Demand-Supply Zone থাকতে পারে**
+
+Chart-এ যে Channel-এর মতো রেখা আঁকা হয়, বক্তার ব্যাখ্যা অনুযায়ী সেগুলোর অনেকগুলোই Demand-Supply-এর প্রভাবে তৈরি হওয়া Price Movement-এর ফল। Price বিভিন্ন Supply Zone-এ গিয়ে বাধা পেয়েছে। Higher High চলতে পারে নির্দিষ্ট Monthly Supply Point পর্যন্ত; এরপর Price নিচে আসতে পারে। সম্ভাব্য গন্তব্য হতে পারে Monthly Demand Zone।
+
+তবে Rally চলার মধ্যেই একাধিক Monthly Demand Zone তৈরি হয়েছে। Price নিচে এলে সেগুলোর কোনো একটি Price-কে থামাতে পারে। উদাহরণে Price একটি Demand Zone-এ এসে থেমেছিল।
+
+**54:30 — নতুন Monthly Supply এবং MIT Short-এর উদাহরণ**
+
+পরবর্তী সময়ে Price আগের Area ভেঙে উপরের Area-তে পৌঁছে আবার নিচে এসেছে। আগের Monthly Demand Zone ভেঙেছে—কেন ভেঙেছে, সেটিও Chart-এ দেখা যাচ্ছে। এরপর নতুন Monthly Location এবং Weekly Execution মিলিয়ে একটি Trade Plan করা হয়েছে। নতুন Monthly Supply তৈরি হওয়ার পর দুটি MIT Short Setup Mark করা হয়েছিল; বক্তা দেখাচ্ছেন, দুটি Trade-ই কাজ করেছে।
+
+এখনকার Price Action দেখে ভবিষ্যতে Price ওই Area-তে এলে কী করা উচিত, তা আগে থেকেই পরিকল্পনা করা যায়। Monthly Chart-এ পরপর কয়েক মাস Base Candle তৈরি হয়েছে। Price-কে আগে কোনো একটি দিকে পরিষ্কারভাবে যেতে দেওয়া দরকার।
+
+**55:11 — Monthly Chart-এ নতুন Demand তৈরি হওয়ার অপেক্ষা**
+
+Price যদি উপরে যায় এবং নতুন Demand Zone তৈরি করে, সেই Demand Zone যদি কোনো Supply Zone-কে ভেঙে দেয়, তাহলে সেটি গুরুত্বপূর্ণ পরিবর্তনের ইঙ্গিত হবে। এ ধরনের Break Weekly Trend-কে Up করার ভিত্তিও তৈরি করতে পারে। কেন Trend পরিবর্তিত হতে পারে, বক্তা পরের অংশে তার কারণ ব্যাখ্যা করবেন।
+
+---
+
+## পৃষ্ঠা ২২
+
+**55:53 — Trend Down থাকলে MIT Long নিয়ে সন্দেহের সমাধান**
+
+যদি Price উপরে গিয়ে নতুন Demand তৈরি করে এবং সেই Demand কোনো Supply Zone ভেঙে দেয়, তাহলে আবার Long Setup খোঁজা শুরু করা যেতে পারে। অন্যথায় অপেক্ষা করতে হবে নিচের দিকে থাকা তুলনামূলক ভালো Trade Setup-এর জন্য।
+
+কেউ যদি মনে করেন Weekly Trend Down থাকা অবস্থায় Price অনেক উপর থেকে আসছে, তাই ভালো Execution Closing ও অন্যান্য শর্ত মিললেও MIT Trade নেওয়া উচিত কি না—তাহলে সেই সন্দেহের জন্য Confirmation-ভিত্তিক সমাধান পরের ক্লাসে আলোচনা করা হবে। Setup-এর মান 7/7 বা 8/8 হলেও Weekly Trend Down এবং Price অনেক উপরে থাকার বিষয়টি বিবেচনা করতে হবে। সন্দেহ থাকলে Confirmation ছাড়া Trade নেওয়ার প্রয়োজন নেই।
+
+**56:35 — Price-এর Zigzag Correction-এর পেছনে Demand-Supply**
+
+Price-এর Correction বা Zigzag Formation-এর পেছনে Demand-Supply-এর ভূমিকা রয়েছে; অন্যান্য Conventional Rule পরে আসে—এটাই বক্তার বক্তব্য।
+
+**Homework — সীমিত Favorite Stock List তৈরি করুন**
+
+সব ৬,০০০ কোম্পানি একসঙ্গে বিশ্লেষণ করার প্রয়োজন নেই। একটি বড় Stock List থেকে যেসব Stock-এর Structure পরিষ্কার, সেগুলো বেছে নিন। যেসব Chart খুব অগোছালো বা বোঝা কঠিন, আপাতত সেগুলো বাদ দিন। পরিষ্কার Structure-যুক্ত Stock-গুলোকে Favorite List-এ যোগ করুন এবং প্রতিটির Monthly ও Quarterly Zone Mark করুন।
+
+**57:16 — Monthly ও Quarterly Zone আলাদা রঙে Mark করুন**
+
+Monthly Zone-এর জন্য একটি রং এবং Quarterly Zone-এর জন্য আরেকটি রং নির্ধারণ করুন। এতে কোনটি বড় Time Frame-এর Zone, তা দ্রুত বোঝা যাবে। Demand Zone সবুজ এবং Supply Zone লাল দিয়ে Mark করার মতো আলাদা রঙের ব্যবহার বিভ্রান্তি কমায়।
+
+শুধু সব Zone-কে একই রঙে Mark করলে কোনটি সাধারণ Zone আর কোনটি Best বা শক্তিশালী Origin Zone, তা বোঝা কঠিন হতে পারে। তাই গুরুত্বপূর্ণ Zone-এর জন্য আলাদা Shade বা সম্পূর্ণ আলাদা রং ব্যবহার করার পরামর্শ দেওয়া হচ্ছে।
+
+---
+
+## পৃষ্ঠা ২৩
+
+**57:56 — Best Origin Zone-কে আলাদা রঙে চিহ্নিত করুন**
+
+যে Demand Zone বা Supply Zone শক্তিশালী Origin থেকে তৈরি হয়েছে, সেটিকে সাধারণ Zone থেকে আলাদা করে Mark করুন। উদাহরণ হিসেবে সাধারণ Supply Zone লাল হলে Best Origin Supply-কে Dark Red বা Black-এর মতো আলাদা রঙে দেখানো যেতে পারে। একইভাবে Best Origin Demand-ও আলাদা রঙে Mark করা যায়।
+
+এর ফলে Price ওই বিশেষ Area-তে প্রবেশ করলে মনে থাকবে যে সেখানে বেশি Conservative হতে হবে। Daily Chart-এ Price এমন রঙের Zone-এ প্রবেশ করলে বুঝতে পারবেন যে এটি Higher Time Frame-এর গুরুত্বপূর্ণ Area। Zone-এর গুণগত মান আলাদা করে বোঝা যাবে।
+
+**58:36 — শক্তিশালী Zone-এর কাছে Trade এড়িয়ে চলার শৃঙ্খলা**
+
+কোনো শক্তিশালী Higher Time Frame Zone-এর মধ্যে Price থাকলে Weekly Chart-এও Short নেওয়ার আগে সতর্ক হওয়া প্রয়োজন। MIT Short-এর Location ও Execution একসঙ্গে ভালো দেখালেও Trend Down থাকার কারণে শুধু সেটুকু দেখে Trade নেওয়া ঠিক নয়। Location ও Execution-এর মধ্যে দূরত্ব বা অসামঞ্জস্য থাকলে Setup এড়িয়ে যাওয়াই ভালো হতে পারে।
+
+নিজের Stock-গুলোর গুরুত্বপূর্ণ Box/Zone আগে থেকেই Mark করে রাখুন। Quarterly, Monthly এবং Best Origin Zone—প্রতিটির জন্য নিজের সুবিধামতো রং নির্ধারণ করুন। Daily বা DIT Execution দেখার সময় যদি Price শক্তিশালী Higher Time Frame Zone-এ থাকে, তাহলে অপ্রয়োজনীয় Trade নেওয়ার প্রবণতা কমবে।
+
+**59:18 — Stop-loss Hit হলে নিজের বা Technical Analysis-কে দোষ দেবেন না**
+
+কোনো Trade-এ Stop-loss Hit হলেই নিজের ওপর সন্দেহ করা বা নতুন Analysis খুঁজতে শুরু করা ঠিক নয়। Technical Analysis-এ সব Trade সফল হবে—এমন নিশ্চয়তা নেই। প্রতিটি বিষয় বুঝতে সময় লাগে; নিয়মিত পরিশ্রম ও Chart পর্যবেক্ষণ প্রয়োজন।
+
+বক্তা বলেন, আগের আলোচনা থেকে শেখার বিষয় হলো—নিজের Stock-গুলোর Monthly, Quarterly এবং অন্যান্য গুরুত্বপূর্ণ Zone আগে Mark করে রাখলে Structure বোঝা সহজ হয়। এরপর আজকের মূল Topic শুরু করা হবে।
+
+**1:00:05 — শিক্ষার্থীদের কাজের প্রশংসা**
+
+মূল Topic শুরু করার আগে কয়েকজন শিক্ষার্থীর কাজের প্রশংসা করা হয়। Jatin Sir-এর সুপারিশ অনুযায়ী Dusant Singh, Shivraj, Masum, Kaya এবং Chandra Prakash-এর নাম উল্লেখ করে তাদের পরিশ্রমের প্রশংসা করা হয়। Lucky-র বিশেষভাবে উল্লেখ করা হয়, কারণ তিনি নিজের Research-এর ওপর একটি সম্পূর্ণ Video তৈরি করে যথাযথ Marking-সহ পাঠিয়েছেন। অন্যদেরও এভাবে পরিশ্রম চালিয়ে যেতে উৎসাহ দেওয়া হয়।
+
+**1:00:47 — পরবর্তী শিক্ষার্থীদেরও স্বীকৃতি দেওয়া হবে**
+
+যাদের নাম উল্লেখ করা হয়নি, তারা কাজ করছেন না—এমন নয়। Mentor-দের কাছ থেকে সুপারিশ এলে অন্যদের কাজেরও প্রশংসা করা হবে।
+
+---
+
+## পৃষ্ঠা ২৪
+
+**1:01:28 — Moving Average and their Correlation**
+
+বক্তা আজকের Topic শুরু করছেন। বিষয়টি সহজভাবে ব্যাখ্যা করা হবে বলে জানানো হয়।
+
+**1:01:42 — Moving Average and their Correlation**
+
+কেউ আগে Moving Average পড়ে থাকলেও ক্লাস ছেড়ে না যাওয়ার পরামর্শ দেওয়া হচ্ছে। প্রতিবার নতুন উদাহরণ ও নতুন Learning থাকতে পারে; তাই আগের Recording দেখা থাকলেও পুরো আলোচনা অনুসরণ করা উচিত।
+
+**1:02:24 — Simple Moving Average (SMA) 50-এর পরিচয়**
+
+Chart-এ Simple Moving Average 50 (SMA 50) যোগ করা হয়েছে। এটি Trend বোঝার কাজে ব্যবহার করা হয়। এখানে HDFC-এর Chart উদাহরণ হিসেবে দেখানো হচ্ছে।
+
+Moving Average শব্দটির অর্থ হলো গড় মান, যা সময়ের সঙ্গে সামনে এগোয়। Simple Moving Average-এর হিসাবও সরল: শেষ ৫০টি Candle-এর Closing Price যোগ করে ৫০ দিয়ে ভাগ করতে হবে। যে গড় পাওয়া যায়, সেটিই ওই সময়ের Moving Average Value; Chart-এ সেই মান অনুযায়ী Line আঁকা হয়।
+
+**1:03:05 — Moving Average কেন ‘Moving’**
+
+ধরা যাক, আজকের Candle-এর Closing Price, গতকালের Candle-এর Closing Price এবং তার আগের Candle-গুলোর Closing Price—এভাবে শেষ ৫০টি Candle-এর Closing Price যোগ করা হলো। মোট যোগফলকে ৫০ দিয়ে ভাগ করলে যে Average পাওয়া যায়, সেটি Moving Average।
+
+এটি Moving হয়, কারণ পরের দিন নতুন Candle তৈরি হলে তার Closing Price হিসাবের মধ্যে যুক্ত হবে এবং ৫০টি Candle-এর তালিকা থেকে সবচেয়ে পুরোনো Candle-এর Data বাদ যাবে। এরপর আবার নতুন ৫০টি Closing Price-এর Average হিসাব করা হবে। ফলে নতুন Data আসার সঙ্গে সঙ্গে Moving Average-এর অবস্থানও পরিবর্তিত হয়।
+
+**1:03:46 — প্রতিদিন নতুন Data যুক্ত ও পুরোনো Data বাদ পড়ে**
+
+পরের দিন নতুন Candle তৈরি হলে তার Data যুক্ত হবে এবং আগের ৫০টি Candle-এর মধ্যে প্রথম Candle-এর Data বাদ যাবে। তার পরের দিন আবার নতুন Candle যুক্ত হবে এবং তালিকার দ্বিতীয় পুরোনো Candle বাদ পড়বে। এভাবেই প্রতিদিন হিসাব চলতে থাকে এবং Moving Average Line নতুন Average অনুযায়ী Chart-এ Plot হয়।
+
+---
+
+## পৃষ্ঠা ২৫
+
+**1:04:26 — SMA 1: এক দিনের Closing Price**
+
+যদি Moving Average-এ Period 1 দেওয়া হয়, তাহলে Line-টি প্রতিদিনের Closing Price অনুসরণ করবে। Green Candle-এর Closing Price এবং Red Candle-এর Closing Price—প্রতিটি দিনের Closing Price অনুযায়ী Line-এর মান নির্ধারিত হবে। অর্থাৎ SMA 1 কার্যত সেই দিনের Closing Price-ই দেখায়।
+
+**1:05:08 — SMA 2: শেষ দুই দিনের Closing Price-এর গড়**
+
+এবার Period 2 দিলে শেষ দুই দিনের Closing Price যোগ করে ২ দিয়ে ভাগ করতে হবে। উদাহরণে দুটি Closing Price 1627 এবং 1603 দেখানো হয়েছে। হিসাবটি হবে:
+
+[
+(1627+1603)div 2
+]
+
+এই দুই দিনের Closing Price-এর গড় যে মানে আসে, Moving Average Line সেই মানে অবস্থান করবে। আগের দুই Candle-এর Closing Price-এর মাঝামাঝি অবস্থানটি এভাবেই তৈরি হয়।
+
+**1:05:49 — নতুন Candle এলে SMA 2-এর অবস্থান বদলায়**
+
+ধরা যাক, আগামীকাল HDFC-এর নতুন Candle তৈরি হলো। তখন আজকের Closing Price এবং আগামীকালের Closing Price—এই দুইটির গড় হিসাব করা হবে। নতুন Closing Price কোথায় হয়, তার ওপর Average নির্ভর করবে। ফলে Moving Average Line-ও নতুন গড় মানের জায়গায় সরে যাবে।
+
+**SMA 5-এর ধারণা**
+
+একই নিয়মে Period 5 দিলে শেষ পাঁচ দিনের Closing Price যোগ করে ৫ দিয়ে ভাগ করতে হবে। অর্থাৎ Moving Average Period যত হবে, ঠিক ততটি সাম্প্রতিক Candle-এর Closing Price হিসাবের মধ্যে নেওয়া হবে। নতুন Candle যুক্ত হলে সবচেয়ে পুরোনো Candle-এর Data বাদ যাবে এবং Average পুনরায় হিসাব হবে।
+
+*উৎস পৃষ্ঠা ২৫-এর শেষ অংশে বক্তা Period 5-এর হিসাব বোঝাচ্ছেন; বাক্যটি পৃষ্ঠা-সীমায় অসম্পূর্ণভাবে শেষ হয়েছে।*
