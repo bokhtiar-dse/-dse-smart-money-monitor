@@ -746,8 +746,8 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 
 - Episode: 6 — Price Action Behind the Candles
 - Raw Transcript: 59 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৫০ / ৫৯
-- এই Checkpoint: পৃষ্ঠা ৪৬–৫০
+- অনূদিত পৃষ্ঠা: ১–৫৫ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ৫১–৫৫
 - Pages 46–50 translation commit: `98378c96f0279c9fd03adfe9e9b8c316194ded33` (read-back verified).
 - Pages 41–45 translation commit: `90765da6307261916d42d97e79cdcf6695643879` (read-back verified).
 - Pages 36–40 translation commit: `abf7de3d2fd6472e16d0ff22402d5f5299eaac37` (read-back verified).
@@ -760,7 +760,7 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৫১–৫৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৫৬–৫৯
 
 
 ## পৃষ্ঠা ২৬
@@ -1443,3 +1443,141 @@ Supply Origin ও Demand Origin আলাদা করে চিহ্নিত 
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী অনুবাদ: পৃষ্ঠা ৫১–৫৫
+
+
+## পৃষ্ঠা ৫১
+
+**2:27:17 — কঠিন ক্লাস বুঝতে সময় লাগলেও সেটিই স্বাভাবিক**
+
+বক্তা বলছেন, এই ক্লাসের বিষয়গুলো অনেকের কাছে কিছুটা বেশি কঠিন মনে হতে পারে। তাই Trend বিষয়টি আজকের বদলে পরের দিনের জন্য রাখা হয়েছে, যাতে সবাইকে সঙ্গে নিয়ে এগোনো যায়।
+
+আজকের ক্লাসের মাত্র ২০ শতাংশও যদি কেউ বুঝে থাকেন, সেটিও যথেষ্ট। কারণ তিনি জানেন, পরবর্তী সময়ে Mentor-এর সঙ্গে আলোচনা, আরও এক-দুবার Recording দেখা এবং Notes তৈরি করার মাধ্যমে বোঝাপড়া ৪০, ৬০, ৮০ বা ৯০–১০০ শতাংশ পর্যন্ত উন্নত হতে পারে।
+
+এমন কেউ নেই যে ২০টি ক্লাস দেখেও ষষ্ঠ ক্লাসের বিষয় বুঝতে পারেননি। সবাইকে এই ক্লাসের Recording আবার দেখতে হবে—যারা বুঝেছেন, তাদেরও। যারা Expert বা Professional হয়েছেন, তারাও এই Recording বহুবার দেখেছেন এবং Notes তৈরি করেছেন।
+
+**2:27:58 — Recording বারবার দেখা ও Notes তৈরি করা জরুরি**
+
+অনেক শিক্ষার্থী পাঁচবার পর্যন্ত Recording দেখেছেন এবং পাঁচবার Notes তৈরি করে Mentor-কে পাঠিয়েছেন। বক্তা নিজেও অনেক Notes পান, যদিও সব Message পড়ার সময় পান না। তবে নিয়মিত Notification থেকে বুঝতে পারেন, শিক্ষার্থীরা কতবার Recording দেখছেন।
+
+তাই এই ক্লাসের Recording যতবার সম্ভব দেখতে হবে। বক্তা নিজের আন্তরিকতা ও বাস্তব অভিজ্ঞতা থেকে বলছেন, এটি অত্যন্ত গুরুত্বপূর্ণ ক্লাস। Level Marking এবং Price Action-এর যে বিষয়গুলো আলোচনা করা হয়েছে, সেগুলো ভালোভাবে আয়ত্ত করতে হবে।
+
+**2:28:41 — এটি পরীক্ষার জন্য নয়, সম্পূর্ণ Practical শেখা**
+
+এই ক্লাসের বিষয়গুলো কোনো পরীক্ষায় Point-to-point উত্তর লেখার জন্য নয়। পরীক্ষায় সাধারণত নির্দিষ্ট প্রশ্নের নির্দিষ্ট উত্তর দিতে হয়। কিন্তু এখানে শেখানো হচ্ছে সম্পূর্ণ Practical বিষয়—বাস্তব Chart-এ এমন Structure দেখলে কীভাবে পড়তে হবে।
+
+কোনো Structure-কে RBR, DBD বা DBR হিসেবে পড়তে হবে—এমন প্রশ্ন পরীক্ষায় আসবে না। বাস্তবে Pattern-এর কিছু পরিবর্তনও হতে পারে। তাই Pattern-এর নাম নিয়ে বিভ্রান্ত না হয়ে Practical Price Action বুঝতে হবে।
+
+## পৃষ্ঠা ৫২
+
+**2:29:23 — Pattern-এর নাম নয়, Structure-এর বাস্তব আচরণ বুঝুন**
+
+একটি Structure-এ Base Candle বেশি থাকলে সেটি বাদ দিতে হবে—এমন নয়। আবার Base Candle কম থাকলেই সেটিকে গ্রহণ করতে হবে, এমনও নয়। একই Structure-এ যদি Candle-এর অবস্থান কিছুটা বদলাত, তবুও মূল Price Action একই থাকতে পারত। এই বিচার করার অভিজ্ঞতাই এখানে শেখানো হচ্ছে।
+
+**2:29:51 — Episode-এর Foundation Revision শুরু**
+
+বক্তা এখন দ্রুত Revision শুরু করছেন। পঞ্চম ক্লাসে শেখানো বিষয়গুলো ছিল ভিত্তি বা Foundation। সেই ভিত্তিকে আরও শক্ত করার জন্য আজকের ক্লাস নেওয়া হয়েছে, যাতে Candle-এর সূক্ষ্ম বৈশিষ্ট্যগুলোও বোঝা যায়।
+
+আগের পাঁচটি ক্লাসের Practice করতে গিয়ে শিক্ষার্থীদের মনে যে প্রশ্নগুলো এসেছে—যেমন Base Candle ওপর-নিচে থাকলে কীভাবে Mark করতে হবে, Origin বলতে কী বোঝায়, Leg-in ও Leg-out-এর আগে Base থাকলে কীভাবে Mark করতে হবে—সেসব প্রশ্নের উত্তর খুঁজতেই আজকের পাঁচটি গুরুত্বপূর্ণ Concept তৈরি করা হয়েছে।
+
+এই ক্লাসের নাম “Logic + Price Action Behind the Candle”; কারণ Candle-এর Formation কী হচ্ছে, Candle কী বোঝাতে চাইছে এবং তার পেছনের Price Action-এর গল্প কী—সেটি বিবেচনা করেই শেখানো হচ্ছে।
+
+**2:30:34 — প্রথম Concept: Closing Concept**
+
+ধরা যাক, কোনো Demand Zone-এর Formation Drop-Base-Rally ধরনের। এ ক্ষেত্রে Closing-কে সংশ্লিষ্ট গুরুত্বপূর্ণ Area-এর ওপরে হতে হবে। কতটা ওপরে Close হওয়া প্রয়োজন, তা বিভিন্ন উদাহরণে দেখা হয়েছে। কোনো Movement যদি পুরো একটি Range অতিক্রম করে, তাহলে Closing-ও সেই সম্পূর্ণ গুরুত্বপূর্ণ Range-এর ওপরে হওয়া প্রয়োজন হতে পারে।
+
+এর কারণ হলো, Price যদি ওই Area থেকে নিচে নেমে আসে, তাহলে বোঝা যেতে পারে যে সেটি কোনো Supply Zone থেকে Selling Pressure নিয়ে আসছে। Supply Zone একই Timeframe-এর বা ছোট Timeframe-এর হতে পারে। অর্থাৎ সেখানে Pending Sell Order Trigger হচ্ছে এবং Seller Price-কে নিচে নামানোর চেষ্টা করছে।
+
+**2:31:14 — Seller নিজেকে প্রমাণ করেছে; Buyer-কে এখনও প্রমাণ করতে হবে**
+
+যদি Price Selling Pressure নিয়ে নিচে আসে, তাহলে অন্তত এটুকু বোঝা যায় যে Seller শক্তিশালী এবং Buyer এখনও নিজের শক্তি প্রমাণ করতে পারেনি। Buyer পরে Price-কে উপরে তুলতে পারে এবং Demand Zone-টিও কাজ করতে পারে। কিন্তু তুলনামূলকভাবে তার সম্ভাবনা কিছুটা কম, কারণ Selling Area ইতিমধ্যে নিজের শক্তি প্রমাণ করেছে।
+
+## পৃষ্ঠা ৫৩
+
+**2:31:55 — Demand-এর Closing পুরো Selling Pressure অতিক্রম করলে শক্তি প্রমাণ হয়**
+
+যদি Price সংশ্লিষ্ট পুরো Selling Area-এর ওপরে গিয়ে Close করতে পারে, তাহলে বোঝা যাবে Buying Pressure এত শক্তিশালী ছিল যে সেটি Selling Pressure-কে শেষ বা Consume করেছে। তখন Buyer নিজের শক্তি প্রমাণ করেছে।
+
+পরবর্তী সময়ে Price আবার নিচে এলে ওই Demand Level কাজ করার সম্ভাবনা আগের তুলনায় বেশি হতে পারে। এই কারণেই Closing Concept গুরুত্বপূর্ণ।
+
+**দ্বিতীয় Concept: Significant Gap + Base Candle = Exciting Candle**
+
+এ ধরনের Level Marking সাধারণত সহজ। কিন্তু কখনো Leg-out Candle দেখতে Exciting Candle-এর মতো নয়; সেটি Base Candle-এর মতো, তবে Gap-সহ তৈরি হয়েছে। Gap থাকলে বুঝতে হবে Pre-market-এর মধ্যে Buying এসেছে। যদিও Gap-up Opening হয়েছে, তারপর সারাদিন Price একই জায়গায় থেকে Buyer ও Seller-এর লড়াই চলতে পারে।
+
+যদি Price সেখান থেকে নিচে আসে, তাহলে বড় Movement হওয়ার সম্ভাবনা তুলনামূলকভাবে কম হতে পারে। ছোট Reaction এসে Price আবার নিচে নামতে পারে, এমনকি পরে Zone ভেঙেও যেতে পারে। কতটা শক্তিশালী Movement হবে, তা Candle Green না Red—এবং তার Closing কেমন—তার ওপর নির্ভর করবে।
+
+**2:32:36 — Gap-up-এর পর Base Candle হলে দিনের লড়াইও বিবেচনা করুন**
+
+Gap-up Opening হলেও সারাদিন Price যদি একই Range-এ থাকে, তাহলে দিনের মধ্যে Buying ও Selling-এর লড়াই চলেছে। Green Candle হলে কিছু Buying Strength রয়েছে, তবে একে অসাধারণ শক্তি বলা যাবে না।
+
+**2:33:18 — Gap-এর পরবর্তী Green Exciting Candle নতুন Demand তৈরি করতে পারে**
+
+Gap-up-এর পর Base Candle তৈরি হলেও তার Closing ভালো হলে কিছু শক্তি থাকতে পারে। এরপর আরেকটি Green Candle তৈরি হলে বোঝা যায়, প্রথম দিনের Gap-up-এর পরেও লড়াই চলেছে। Gap-কে একটি Invisible Leg-out Candle হিসেবে বিবেচনা করা যেতে পারে, কিন্তু ওই দিনের Candle Base-এর ভূমিকা পালন করেছে।
+
+এরপর যদি আলাদা Green Exciting Candle তৈরি হয়, তাহলে সেটি আরেকটি Demand Zone তৈরি করতে পারে। প্রশ্ন হলো, দুটি Demand Zone-এর মধ্যে কোনটি বিবেচনা করা উচিত?
+
+কেউ কেউ প্রথম Base ও পরবর্তী Base—দুটিকে একসঙ্গে ধরে Entry ও Stop-loss নির্ধারণ করেন। কিন্তু এত বড় Zone নেওয়া সবসময় প্রয়োজন নেই। অনেক ক্ষেত্রে দুটি Zone আলাদা করে বিবেচনা করা যায়।
+
+## পৃষ্ঠা ৫৪
+
+**2:33:58 — Aggressive ও Conservative Entry পরিস্থিতি অনুযায়ী বেছে নিন**
+
+ভবিষ্যতে এমন পরিস্থিতি আসবে, যেখানে Level-এর ওপরের Level-ও বিবেচনা করতে হবে। কখনো দুটি Level-এর মাঝখানে Entry রাখা যেতে পারে। কোন সময়ে Aggressive এবং কোন সময়ে Conservative হতে হবে, তা নির্ভর করবে Market Context-এর ওপর।
+
+যদি Price কোনো Supply Zone Touch না করে এবং ভালো Closing-এর পর নিচে আসে, তাহলে উপরের Level-টিও বিবেচনা করা যেতে পারে। কিন্তু Price যদি Supply Zone Touch করে, অথবা Leg-out-এর Power ও Closing ভালো না হয়, তাহলে নিচের Demand Zone-এ বেশি মনোযোগ দেওয়া উচিত।
+
+**2:34:38 — Lower Demand Zone-এর Origin ও Pending Order-এর গুরুত্ব**
+
+Lower Demand Zone-টি যদি Narrow হয়, তাহলে Wick-to-Wick Marking-ও করা যেতে পারে। Lower Demand Zone কাজ করার সম্ভাবনা তুলনামূলকভাবে বেশি হতে পারে, কারণ এটি সেই Origin, যেখান থেকে পুরো Price Movement শুরু হয়েছিল।
+
+Price যখন Lower Demand Zone-এ ফিরে আসবে, তখন তার আগেই উপরের Demand Zone-এ অনেক Potential Buyer এবং Seller-এর Order Consume হয়ে থাকতে পারে। ফলে নিচের Origin-এ থাকা Pending Order গুরুত্বপূর্ণ হতে পারে।
+
+**2:35:19 — Demand Zone 1-এর Risk–Reward সুবিধা**
+
+Demand Zone 1-এ Entry নিলে Risk–Reward ভালো হতে পারে। কারণ একই Target থাকলে Entry যত নিচে হবে, সম্ভাব্য Reward তত বড় হতে পারে। উদাহরণে একটি নির্দিষ্ট Target পর্যন্ত Price উপরের Zone থেকে গেলে Reward ছোট, কিন্তু নিচের Zone থেকে গেলে Reward অনেক বড় হতে পারে।
+
+তাই Demand Zone 1 তুলনামূলকভাবে বেশি Powerful হতে পারে। তবে Demand Zone 1 ও Demand Zone 2—দুটিকে আলাদা পরিস্থিতিতে বিবেচনা করা যায়। Demand Zone 1-এ Target ভালো হতে পারে, কিন্তু Entry Miss হওয়ার সম্ভাবনা বেশি। Demand Zone 2-তে Entry Miss হওয়ার সম্ভাবনা কম হলেও Target ছোট হতে পারে এবং Stop-loss Hit হওয়ার সম্ভাবনা তুলনামূলকভাবে বেশি হতে পারে।
+
+**2:36:00 — সফল Trader-কে Aggressive ও Conservative—দুইভাবেই ভাবতে হবে**
+
+কেউ শুধু Demand Zone 1-এ Focus করতে পারেন, আবার কেউ দুই Zone-ই বিবেচনা করতে পারেন। একজন সফল Trader-এর জানা প্রয়োজন কখন Aggressive হতে হবে এবং কখন Conservative হতে হবে। শুধু নিরাপদ থাকার জন্য সবসময় Conservative হয়ে থাকা উচিত নয়।
+
+পরবর্তী ক্লাসগুলোতে এই বিষয়গুলোর আরও স্পষ্টতা আসবে।
+
+## পৃষ্ঠা ৫৫
+
+**2:36:42 — Base Candle-এর অবস্থান বদলালেও প্রকৃত Origin আলাদা হতে পারে**
+
+Base Candle কখনো ওপরের দিকে, কখনো নিচের দিকে থাকতে পারে। এর অর্থ হলো, পুরো Area-র মধ্যে Buying বা Selling-এর লড়াই হয়েছে, কিন্তু প্রকৃত Imbalance যে জায়গা থেকে তৈরি হয়েছে, সেটি আলাদা হতে পারে।
+
+Price যে Area থেকে উপরে উঠেছে, সেখানে সবচেয়ে বেশি Pending Order থাকতে পারে। তাই পুরো Base Area বিবেচনা করলেও প্রকৃত Movement-এর Origin-কে আলাদা করে চিহ্নিত করা জরুরি।
+
+যদি Movement ভালো হয়, তাহলে সরাসরি Origin-এ Entry রাখা যেতে পারে। Level-এর মধ্যে সমস্যা না থাকলে এবং Movement শক্তিশালী হলে তিনটি Base Candle থাকলেও Proximal Line-এর ওপরে Wick-to-Wick Entry বিবেচনা করা যায়।
+
+**2:37:24 — Stop-loss বড় হলে Target ও Reward-এর সঙ্গে তুলনা করুন**
+
+দুটি Base Candle-এর মধ্যে দূরত্ব বেশি হলে Stop-loss অনেক Wide হয়ে যেতে পারে। Risk Management দিয়ে সর্বোচ্চ Loss নির্ধারণ করা সম্ভব, কিন্তু Target-এর সঙ্গে তখনও সমস্যা থাকতে পারে। System যে Target নির্ধারণ করবে, তার তুলনায় Entry খুব ওপরে হলে Reward কমে যেতে পারে।
+
+বড় Target চাইলে Entry আরও Deep রাখতে হতে পারে। তাই কখন কোথায় Entry নিতে হবে—উপরের Level-এ নাকি নিচের Origin-এ—এবং তাতে সম্ভাব্য Profit কত হতে পারে, তা বুঝতে হবে।
+
+Buyer ও Seller-এর লড়াই পুরো Area-তে হলেও Price শেষ পর্যন্ত যে নির্দিষ্ট Area থেকে ফিরে এসেছে, সেটিকেও Origin হিসেবে বিবেচনা করতে হবে।
+
+**2:38:07 — Supply Zone-এও প্রকৃত Origin খুঁজুন**
+
+Supply-এর উদাহরণে Rally-Base এবং একাধিক Base Candle রয়েছে। কিন্তু Price প্রতিদিন Buying Pressure তৈরি করে Gap-up Open হচ্ছে এবং ক্রমাগত উপরে যাচ্ছে। তাই এতগুলো Base Candle একসঙ্গে Mark করার যৌক্তিকতা নেই।
+
+এই Aggressive লড়াইয়ের মধ্যেও Buyer ধীরে ধীরে কিছুটা সুবিধাজনক অবস্থানে ছিল। Seller যে জায়গা থেকে নিয়ন্ত্রণ নিয়েছে, সেটিই প্রকৃত Origin। যদি দুটি Leg-out Candle থাকে, তাহলে Wick-to-Wick Marking করা যেতে পারে। পরবর্তী Window Gap-এর উদাহরণগুলোতে Entry এমন জায়গাতেও রাখা হবে, যাতে Entry Miss হওয়ার সম্ভাবনা কমে।
+
+পৃষ্ঠা ৫৫-এর শেষ বাক্য পরবর্তী পৃষ্ঠায় চলেছে।
+
+---
+
+## Checkpoint Status
+
+- Episode: 6 — Price Action Behind the Candles
+- Raw Transcript: 59 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–৫৫ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ৫১–৫৫
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৫৬–৫৯
