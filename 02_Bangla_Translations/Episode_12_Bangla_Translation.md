@@ -148,3 +148,121 @@ Price ওই Area-তে আসার পর Target দিয়েছে। Weekly
 DIT Trade-এ সাধারণত ভালো Location ও ভালো Execution দেখা হয়। যদি Location-এর Closing-ও ভালো হয় এবং Execution যথাযথভাবে মিলে যায়, তাহলে Setup আরও আকর্ষণীয় মনে হতে পারে। এই ব্যাখ্যার পর বক্তা পরবর্তী অংশে আলোচনা চালিয়ে যান।
 
 পৃষ্ঠা ৫-এর মূল DOCX-এর শেষ বাক্যটি এখানে অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী পৃষ্ঠার বক্তব্য অনুমান করে এই অংশে যোগ করা হয়নি।
+
+## পৃষ্ঠা ৬
+
+**13:34 — Monthly Supply-এর মধ্যে থাকা অবস্থায় Daily Demand Setup-এর ঝুঁকি**
+
+শুধু Daily Chart-এর এই ছবিটি দেখলে মনে হবে, সব Demand Zone-ই Respect করছে। এই Zone-টিও Respect করেছে, আরেকটি Zone তো আরও ভালো; Closing-ও ভালো। তাই স্বাভাবিকভাবে মনে হতে পারে, Price অবশ্যই উপরে যাবে। কিন্তু Monthly Location Mark করা না থাকলে একটি গুরুত্বপূর্ণ বিষয় চোখ এড়িয়ে যাবে—Price আসলে Monthly Supply Zone-এর ভেতরে রয়েছে। ফলে এই Daily Setup কাজ করবেই, এমন কোনো নিশ্চয়তা নেই।
+
+এটাই ছোট ছোট Common Mistake। কেউ যদি সরাসরি DIT Trade খুঁজতে বসেন, তাহলে এই ভুলটি ধরতে পারবেন না। তাই ভালো Trader হতে চাইলে একটি অনুশীলন করুন: আপনার দেখা প্রতিটি Chart-এ—আপনার সামর্থ্য অনুযায়ী ৫০, ১০০ বা ২০০টি Stock—Monthly Demand এবং Quarterly/Monthly Supply-Demand Zone Mark করে রাখুন। প্রথমে Monthly থেকে শুরু করে Quarterly-ও Mark করতে পারেন। Supply-এর জন্য Red এবং Demand-এর জন্য Green Box ব্যবহার করুন।
+
+যখনই দেখবেন Price Red Area-তে ঢুকেছে, তখন Conservative হবেন। সেখানে DIT/Execution Trade-এর Stop Loss Hit হওয়ার যথেষ্ট সম্ভাবনা থাকতে পারে। Monthly Zone আগে থেকে Mark করা না থাকলে Level-টি খুব ভালো মনে হতে পারে, অথচ Higher-timeframe Context বাদ পড়ে যায়।
+
+**14:15 — প্রতিটি Trade-এর আগে Monthly ও Quarterly Picture পরিষ্কার রাখা**
+
+যে ধরনের Trade Setup-ই দেখুন না কেন, Monthly ও Quarterly Chart-এর Picture পরিষ্কার থাকা উচিত—বক্তা বারবার এই কথাই বলছেন। এবার Daily Location-এর মতো আরেকটি Setup দেখা যাক। এখানে Drop–Base–Rally ধরনের Structure তৈরি হয়েছে। Closing ভালো হওয়ায় কেউ DIT Trade নেওয়ার কথা ভাবতে পারেন।
+
+প্রথমে লক্ষ্য করুন, Price ইতিমধ্যে উপরের Zone-টিকে Fit/Break করে ফেলেছে। কিন্তু এখানে যে দুটি Daily Location দেখা যাচ্ছে, সেগুলোও বিবেচনায় আসতে পারে। Price শেষ পর্যন্ত উপরে গেছে—সেটি ভালো ফল; তবে Trade নেওয়ার সময় ফলাফল জানা ছিল না।
+
+**14:56 — DIT/DIT Execution-এর ক্ষেত্রে Location-এর Closing গুরুত্বপূর্ণ**
+
+এখানে দুটি Daily Location-এর কথাই বিবেচনা করা হচ্ছে। Price শেষ পর্যন্ত চলেছে, সেটি ভালো। কিন্তু আগের ক্লাসে Closing-এর দিন আমরা কী আলোচনা করেছিলাম, তা মনে করুন। এমনও হতে পারে, এই Setup চলবে, অন্যটিও চলবে। তবে যদি DIT Execution—বিশেষ করে 15-minute Execution—নিয়ে কাজ করেন, তাহলে Location-এর Closing-ও ভালো হওয়া আরও ভালো। বিশেষ করে সামনে যখন এমন Higher-timeframe Picture রয়েছে, তখন এই বিষয়টি গুরুত্ব দিয়ে দেখতে হবে।
+
+## পৃষ্ঠা ৭
+
+**15:37 — Location-এর Closing দুর্বল হলে Execution-এর Closing অন্তত ভালো হওয়া চাই**
+
+ষষ্ঠ ক্লাসে এবং আগের দিনের আলোচনায় আমরা বুঝেছি—DIT Trade নেওয়ার ক্ষেত্রে Location-এর Closing ভালো হওয়া উচিত। কোনো কারণে Location-এর Closing ভালো না হলেও Execution-এর Closing অন্তত ভালো হতে হবে। শুধু 7-এর মধ্যে 7 Structure হলেই হবে না; Structure-টি Coincide-ও করতে হবে। Coincidence-এর মধ্যে অন্তত Execution-এর Closing ভালো আছে কি না, সেটি দেখতে হবে। বিশেষ করে সামনে যদি এমন Higher-timeframe Picture থাকে, তাহলে এই সতর্কতা আরও জরুরি।
+
+**16:18 — 15-minute Chart-এ ভালো Structure থাকলেও Context যাচাই জরুরি**
+
+এবার বক্তা একটি Vertical Line দিয়ে আগের Daily Location আলাদা করে দেখান এবং 15-minute Chart-এ যান। এই Area-তে শুধু Daily ও 15-minute Execution বিবেচনা করলে বক্তার কাছে Setup-টি খুব ভালো মনে হচ্ছে। 7-এর মধ্যে 7 Structure, অপ্রয়োজনীয় বা দুর্বল কোনো অংশ নেই; Leg-out Candle-ও রয়েছে। বক্তা প্রথমে তিনটি বললেও পরে সংশোধন করে চারটি Leg-out Candle বলেন—দুটি, তিনটি, চারটি; চারটিই ভালো দেখাচ্ছে। Structure-টিও যথাযথ।
+
+অর্থাৎ শুধু এই Execution Picture দেখলে সমস্যা মনে হয় না। কিন্তু মূল সমস্যা হলো Location-এর ওপরে Closing নেই। বাস্তবে Execution-এরও ভালো Closing নেই এবং Level-গুলো যথাযথভাবে Coincide-ও করছে না।
+
+**17:08 — DIT/AIT-এ বেশি Conservative হওয়া প্রয়োজন**
+
+যদি এটি WIT বা MIT Trade হতো, তাহলে Setup-টি সবচেয়ে ভালো হতে পারত; MIT-এ এই ধরনের সমস্যা থাকত না। কিন্তু এখানে ছোট Time Frame-এর DIT ও AIT Trade-এর কথা বলা হচ্ছে। এসব ক্ষেত্রে আরও Conservative হওয়া দরকার। DIT/AIT-এ যথাযথভাবে Coincide করা Level-এই বেশি গুরুত্ব দিতে হবে।
+
+কেউ যদি এই Setup-এ Entry নেন, Stop Loss Mark করেন এবং পরে Stop Loss Hit হয়, তাহলে অবাক হয়ে ভাবতে পারেন—Demand/Supply অনুযায়ী এত ভালো Trade খুঁজে পাওয়া কঠিন, অথচ এত ভালো Level-এ Stop Loss Hit হলো কেন? এর কারণ সামনে থাকা শক্তিশালী Daily Supply Zone।
+
+**17:50 — Aggressive Entry-এর সঙ্গে অতিরিক্ত Confirmation বা Sector Support দরকার**
+
+এমনকি Supply Zone না থাকলেও বক্তা বলছেন, যথাযথভাবে Coincide করা Level বেছে নিন। আর সামান্য Aggressive হওয়ার কথাও ভাবলে দুটি বিষয়ের অন্তত একটি থাকা দরকার: Aggressive Setup-এর Execution Closing ভালো হতে হবে, অথবা কোনো Sector থেকে Support থাকতে হবে। কোনো না কোনোভাবে অতিরিক্ত Support দিয়ে ঝুঁকির ভারসাম্য আনতে হবে। শুধু এই Setup-এর দিকে তাকালে Stop Loss Hit হওয়ার যথেষ্ট সম্ভাবনা রয়েছে।
+
+**18:32 — Daily Supply থেকে আসা Selling Pressure**
+
+এখানে Price একটি মাত্র Candle-এর মধ্যেই Stop Loss Hit করেছে। কারণ Price Daily Supply Zone থেকে নিচের দিকে আসছিল। নিচের Level-টিতে কিছু Location Support ছিল; Price একবার Move করেছিল, কিন্তু হয়তো 2:1 দেয়নি। কারণ সেটি 7-এর মধ্যে 7 Structure ছিল না—দুটি বা তিনটি Base Candle এবং একটি মাত্র Leg-out Candle ছিল। Structure-এর মান তাই সীমিত।
+
+নিচের আরেকটি Level-এ 7-এর মধ্যে 7-এর মতো Structure দেখা যায়। বক্তা বলেন, সেটি একেবারে Great নয়, কিন্তু যথাযথভাবে Coincide করছে এবং Location-এর প্রায় মাঝামাঝি রয়েছে। সেখানে 7-এর মধ্যে 7 Structure-ও দেখা যাচ্ছে।
+
+## পৃষ্ঠা ৮
+
+**19:14 — একাধিক Demand Zone ভেঙে যাওয়ার পর Selling Pressure বিবেচনা**
+
+Price যখন নিচের Level-এ পৌঁছায়, ততক্ষণে দুটি Demand Zone ইতিমধ্যে ভেঙে গেছে। তাই Selling Pressure কিছুটা কমে আসতে পারে—এমন ধারণা করা যায়। আবার বলা যায়, Price Daily Supply Zone থেকে আসছে; Daily Location-এরও একটি Area রয়েছে, যা Price-কে সহজে আরও নিচে যেতে দেয়নি।
+
+Trade-টি কাজ করেছে, কিন্তু বক্তা মনে করিয়ে দেন—এটিরও কোনো Guarantee নেই। কারণ পুরো Price Action-টাই Monthly Time Frame-এর ভেতরে ঘটছে। এই ছোট ছোট বিষয়গুলো মনে রাখতে হবে। তা না হলে ভালো Level ভেঙে যাওয়ার পর Trader হতাশ হতে পারেন এবং ভাবতে পারেন, Intraday Trader হওয়া সম্ভব নয়। বক্তার বক্তব্য, এই Approach অনুসরণ করলে Intraday Trade করা সম্ভব; কিন্তু সরাসরি Daily Chart দেখে Trade খুঁজলে এই ভুল এড়ানো কঠিন।
+
+**19:55 — MIT ও WIT দিয়ে শুরু করে ১০০টি Trade অনুশীলন**
+
+বক্তা আগেই বলেছেন, প্রথমে MIT ও WIT Trade-এর ওপর মনোযোগ দিয়ে ১০০টি Trade সম্পন্ন করুন। এর পেছনে তাঁর যুক্তি হলো, WIT Trade নেওয়ার সময় 75-minute Time Frame-এর ওপরের Chart-এ দেখা হয়—কোন Daily Supply Zone Break হয়েছে, কোন Daily Demand Zone ভেঙেছে এবং Price কী ধরনের Progress করেছে।
+
+Trade-এ Entry পাওয়ার পর Target-এর দিকে Price এগোতে থাকলে আরও ছোট Time Frame-এ গিয়ে দেখা হয়, কোনো 75-minute Supply Zone Price-কে আটকে দিচ্ছে কি না। Entry পাওয়ার পর Trader বারবার Chart খুলে বিভিন্ন Zone পর্যবেক্ষণ করেন। Price সামান্য নিচে নামলে বোঝার চেষ্টা করেন, 75-minute Time Frame-এ নতুন কোনো Down Move তৈরি হয়েছে কি না। আবার সামান্য উপরে উঠলে দেখেন, নিচে তৈরি হওয়া 75-minute Zone অতিক্রম করে Price আরও ওপরে গেছে কি না।
+
+**20:35 — বড় Time Frame-এর Trade পর্যবেক্ষণ থেকেই ছোট Time Frame শেখা যায়**
+
+এইভাবে 75-minute, 125-minute এবং Daily Chart নিয়মিত Track করা হয়। এর ফলে 15-minute ও 75-minute Chart-এ কোন ধরনের Price Action হচ্ছে, কোনটি কাজ করছে এবং কোনটি করছে না—সেসব সম্পর্কে ধারণা তৈরি হয়।
+
+বক্তা বলেন, WIT ও MIT-এর ওপর প্রথমে ১০০টি Trade-এর জন্য মনোযোগ দিতে তিনি যথেষ্ট ভেবেচিন্তেই পরামর্শ দিয়েছেন। ওই ১০০টি Trade-এর মধ্যেই DIT-এর ভালো Practice হয়ে যাবে। Trader হয়তো বুঝতেও পারবেন না, তাঁর মন নীরবে কত তথ্য সংগ্রহ করছে।
+
+## পৃষ্ঠা ৯
+
+**21:15 — WIT Trade পর্যবেক্ষণ করে DIT Execution-এর ঝুঁকি বোঝা**
+
+WIT Trade-এর মধ্যে যখন বড় Move দেখা যায়, তখন 15-minute Execution-ও চোখে পড়তে পারে। কিন্তু একই সঙ্গে দেখা যায়, Price Daily Supply-তে পৌঁছে গেছে। ফলে চোখের সামনেই Stop Loss Hit হওয়ার ঘটনা ঘটে এবং আগে থেকেই বোঝা সম্ভব ছিল যে Stop Loss Hit হওয়ার সম্ভাবনা বেশি।
+
+কিন্তু কেউ যদি উল্টোভাবে শুধু DIT Chart দেখেন, Daily Location দেখেন এবং অন্য কিছু বিবেচনা না করেন, তাহলে একই ভুল হওয়ার সম্ভাবনা থাকে। বক্তা তাই বলেন, নতুন কোনো Stock-এ সরাসরি DIT Trade খোঁজার চেষ্টা করবেন না।
+
+**21:56 — নতুন Stock প্রথমবার খুললে ভালো Closing দেখে অতিরিক্ত আত্মবিশ্বাস তৈরি হতে পারে**
+
+ধরা যাক, কেউ আজই প্রথমবার এই Chart খুলেছেন। সেখানে খুব ভালো Move ও ভালো Closing দেখলে তাঁর মনে হতে পারে, Location এত ভালো যে এখানে Execution অবশ্যই পাওয়া উচিত। আগের একটি Setup-ও চলেছে, তাই পরেরটিও নিশ্চয়ই চলবে—এমন আত্মবিশ্বাস তৈরি হতে পারে।
+
+উপরের Area-তেও Stop Loss Hit হয়েছে। কেউ ভাবতে পারেন, Location খুব ভালো ছিল না; Closing-এর সময় Price সামান্য নিচে চলে এসেছে এবং Entry একটু দেরিতে পাওয়া গেলে হয়তো Location তৈরি হতো না। কিন্তু বক্তা বলেন, এসব বিষয় Candle-এর Timing ও Market Circumstances-এর ওপর নির্ভর করে।
+
+**22:36 — Candlestick Breakdown ও Timing-এর প্রভাব**
+
+আগের আলোচনায় Candlestick Breakdown-এর সময় বলা হয়েছিল, অনেক কিছুই Timing ও পরিস্থিতির কারণে ঘটে। Market আরও কিছুক্ষণ খোলা থাকলে যে Green Candle দেখা যাচ্ছে, সেটি Red Candle-এ পরিণত হতে পারত। আবার Entry দেরিতে পেলে Candle হয়তো আরও নিচে Close করত এবং তখন Setup-টি আরও Explosive মনে হতো।
+
+কিন্তু এসব পরিবর্তন হলেও শক্তিশালী Daily Supply Zone-এর উপস্থিতি অগ্রাহ্য করা যায় না। এই উদাহরণে দুটি MIT Short Trade Valid ছিল এবং দুটিই ভালো Target দিয়েছে। তাই মূল লক্ষ্য হওয়া উচিত সঠিক MIT Trade খুঁজে পাওয়া; ছোট ছোট Common Mistake-এ আটকে থাকা নয়।
+
+**23:17 — আরও উপরের Monthly Supply Zone-ও Mark করতে হবে**
+
+এরপর বক্তা বলেন, এর আগের Chart-এ আরও উপরে একটি Monthly Supply Zone রয়েছে। সেটিও Mark করে দেখানো হবে, যাতে বোঝা যায় কোন Area থেকে পরবর্তী পরীক্ষা করতে হবে।
+
+## পৃষ্ঠা ১০
+
+**23:59 — উপরের Monthly Supply Zone-এর নিচে নতুন Trade বিবেচনা**
+
+বক্তা উপরের Monthly Supply Zone Mark করে দেন এবং Zone-এর মধ্যে একটি Reference Line টানেন। এই Supply Zone তৈরি হওয়ার পরের Price Action এখন আলাদাভাবে দেখতে হবে। আবার Daily Chart-এ ফিরে আসতে হবে। ধরা যাক, Monthly Candle-সহ সব Candle Close হয়ে গেছে এবং Price এখন এই অবস্থানে রয়েছে।
+
+**24:39 — MIT Short Setup মনে হলেও Execution দুর্বল হতে পারে**
+
+এ অবস্থায় প্রথমে মনে হতে পারে, এখানে একটি Execution পাওয়া যাচ্ছে এবং MIT Short Trade নেওয়া যায়। কিন্তু এর চেয়ে ভালো কোনো Execution আছে কি না, সেটি খুঁজতে হবে। আগের উদাহরণে উপরের দিকেও ভালো Execution পাওয়া গিয়েছিল; এখানে Candlestick Breakdown তেমন ভালো নয়।
+
+আনুষ্ঠানিকভাবে কয়েকটি Candle বা সম্ভাব্য Setup দেখানো যেতে পারে, কিন্তু সেগুলোর প্রত্যেকটিতে মাত্র একটি করে আকর্ষণীয় Candle রয়েছে। সেটিও খুব Explosive নয়; একেবারে সাধারণ Candle। ফলে প্রকৃতপক্ষে ভালো Execution খুব বেশি দেখা যাচ্ছে না।
+
+এখানে Trade-টি Aggressive হবে, কারণ Location ও Execution যথাযথভাবে Coincide করছে না। এমনকি Price Curve-এর Very High Area-তেও নাও থাকতে পারে; High Area-তেও নয়, বরং Equilibrium-এর কাছাকাছি থাকতে পারে।
+
+**25:20 — Trend Down হলেও Aggressive Setup নিশ্চিতভাবে কাজ করে না**
+
+এ অবস্থায় Trend দেখা যেতে পারে। Trend Down হওয়ায় কেউ ভাবতে পারেন, Trade-টি নেওয়া যায় এবং সেই অনুযায়ী Price নিচে যাওয়ার কথা। কিন্তু Setup-টি কাজ করেনি। কেন কাজ করেনি, তার কারণ বক্তা পরে ব্যাখ্যা করবেন।
+
+তার আগে দেখা যাক, Daily Chart-এ কোনো Trade না পাওয়া গেলে কী করা যায়। এমন পরিস্থিতিতে কিছুক্ষণের জন্য Daily Chart-এর বিষয়টি পাশে রেখে Intermediate Time Frame দেখা যেতে পারে। কখনও Weekly Chart-এ একটি Narrow Picture পাওয়া যায়, যেখানে পরপর তিনটি Selling Candle রয়েছে এবং Level যথাযথভাবে Coincide করছে।
+
+**26:02 — Intermediate Time Frame-এ পরিষ্কার Setup থাকলে বিবেচনা করা যায়**
+
+এ ধরনের Area বিবেচনা করা যেতে পারে। এখানে Wick-to-Wick Marking-ও নেওয়া যায়। Entry পাওয়ার পর Price নিচের দিকে নেমেছে, অর্থাৎ এই Area কাজ করেছে। এর ওপরে আরেকটি Area-ও রয়েছে।
+
+আগের Monthly Supply Zone-এর উদাহরণে MIT Short-এর জন্য Daily Chart-এ দুটি Execution দেখা গিয়েছিল। কিন্তু বর্তমান উদাহরণে Daily Chart-এর Execution দুর্বল বা Garbage; Weekly Chart-এ দুটি ভালো Execution রয়েছে। উপরের Area-তে Entry পাওয়া যায়নি, কিন্তু নিচের Area-তে Entry পাওয়া গেছে এবং সেটিই কাজ করেছে। মূল DOCX-এর পৃষ্ঠা ১০-এর শেষ বাক্য এখানেই অসম্পূর্ণ; পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
