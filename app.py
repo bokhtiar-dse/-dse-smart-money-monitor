@@ -5997,6 +5997,132 @@ if _db_ready:
             "setTimeout(()=>b.innerText='📋 Copy analysis table',1800);});</script>", height=48
         )
 
+    st.subheader("🧪 Walk-Forward / Out-of-Sample Validation")
+    st.caption(
+        "Chronological 70% development / 30% unseen test split. Rules stay fixed; "
+        "only the final 30% is used for out-of-sample reporting. Trades crossing the split are excluded from both periods. "
+        "This is a first validation pass, not proof of future profitability."
+    )
+    _wf_run = st.button(
+        "🔬 Run Walk-Forward Validation (16 Shares)",
+        disabled=not (_storage.get("supabase", False) or _storage.get("r2", False))
+    )
+    if _wf_run:
+        from smc_backtest import resample_smc_timeframe, align_causal_trend, summarize_smc_trade_slice
+        _wf_rows = []
+        _wf_progress = st.progress(0)
+        _wf_status = st.empty()
+        _wf_total = len(_smc_symbols)
+        for _wf_i, _wf_symbol in enumerate(_smc_symbols, start=1):
+            _wf_frames = []
+            if _storage.get("supabase", False):
+                try:
+                    _wf_part = load_supabase_history(_wf_symbol)
+                    if not _wf_part.empty:
+                        _wf_frames.append(_wf_part)
+                except Exception:
+                    pass
+            if _storage.get("r2", False):
+                try:
+                    _wf_part = load_r2_history(_wf_symbol)
+                    if not _wf_part.empty:
+                        _wf_frames.append(_wf_part)
+                except Exception:
+                    pass
+            if _wf_frames:
+                _wf_daily = pd.concat(_wf_frames, ignore_index=True)
+                _wf_daily["Date"] = pd.to_datetime(_wf_daily["Date"], errors="coerce", utc=True)
+                for _wf_col in ["Open", "High", "Low", "Close", "Volume"]:
+                    _wf_daily[_wf_col] = pd.to_numeric(_wf_daily[_wf_col], errors="coerce")
+                _wf_daily = _wf_daily.dropna(subset=["Date", "Open", "High", "Low", "Close", "Volume"])
+                _wf_daily = _wf_daily.sort_values("Date").drop_duplicates("Date", keep="last").reset_index(drop=True)
+            else:
+                _wf_daily = pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+            _wf_weekly = resample_smc_timeframe(_wf_daily, "Weekly")
+            _wf_monthly = resample_smc_timeframe(_wf_daily, "Monthly")
+            _wf_cases = []
+            if len(_wf_daily) >= 80 and len(_wf_weekly) >= 80:
+                _wf_cases.append(("A: Daily + Weekly", _wf_daily,
+                    align_causal_trend(_wf_daily, _wf_weekly)))
+                if len(_wf_monthly) >= 80:
+                    _wf_cases.append(("B: Daily + Weekly + Monthly", _wf_daily,
+                        align_causal_trend(_wf_daily, _wf_weekly) & align_causal_trend(_wf_daily, _wf_monthly)))
+            if len(_wf_weekly) >= 80 and len(_wf_monthly) >= 80:
+                _wf_cases.append(("C: Weekly + Monthly", _wf_weekly,
+                    align_causal_trend(_wf_weekly, _wf_monthly)))
+            for _wf_name, _wf_frame, _wf_mask in _wf_cases:
+                _wf_split = int(len(_wf_frame) * 0.70)
+                if _wf_split < 60 or len(_wf_frame) - _wf_split < 20:
+                    _wf_rows.append({"Symbol": _wf_symbol, "Strategy": _wf_name,
+                        "Train Trades": 0, "OOS Trades": 0, "Status": "Insufficient split history"})
+                    continue
+                _wf_cutoff = pd.to_datetime(_wf_frame["Date"].iloc[_wf_split], utc=True)
+                try:
+                    _wf_result = run_smc_backtest(_wf_frame, entry_allowed=_wf_mask)
+                    _wf_trades = _wf_result.get("trades", pd.DataFrame()).copy()
+                    if not _wf_trades.empty:
+                        _wf_trades["Signal Date"] = pd.to_datetime(_wf_trades["Signal Date"], utc=True)
+                        _wf_trades["Entry Date"] = pd.to_datetime(_wf_trades["Entry Date"], utc=True)
+                        _wf_trades["Exit Date"] = pd.to_datetime(_wf_trades["Exit Date"], utc=True)
+                        _wf_train = _wf_trades.loc[_wf_trades["Exit Date"] < _wf_cutoff]
+                        _wf_oos = _wf_trades.loc[_wf_trades["Signal Date"] >= _wf_cutoff]
+                        _wf_boundary = len(_wf_trades) - len(_wf_train) - len(_wf_oos)
+                    else:
+                        _wf_train = _wf_trades
+                        _wf_oos = _wf_trades
+                        _wf_boundary = 0
+                    _wf_train_metrics = summarize_smc_trade_slice(_wf_train)
+                    _wf_oos_metrics = summarize_smc_trade_slice(_wf_oos)
+                    _wf_rows.append({
+                        "Symbol": _wf_symbol, "Strategy": _wf_name,
+                        "Cutoff Date": _wf_cutoff.date().isoformat(),
+                        "Train Trades": _wf_train_metrics["Trades"],
+                        "Train Win Rate %": _wf_train_metrics["Win Rate %"],
+                        "Train PF": _wf_train_metrics["Profit Factor"],
+                        "Train Return %": _wf_train_metrics["Net Return %"],
+                        "OOS Trades": _wf_oos_metrics["Trades"],
+                        "OOS Win Rate %": _wf_oos_metrics["Win Rate %"],
+                        "OOS PF": _wf_oos_metrics["Profit Factor"],
+                        "OOS Return %": _wf_oos_metrics["Net Return %"],
+                        "OOS Max DD %": _wf_oos_metrics["Max Drawdown %"],
+                        "OOS Average R": _wf_oos_metrics["Average R"],
+                        "Boundary Excluded": int(_wf_boundary),
+                        "Status": "Completed"
+                    })
+                except Exception as _wf_error:
+                    _wf_rows.append({"Symbol": _wf_symbol, "Strategy": _wf_name,
+                        "Train Trades": 0, "OOS Trades": 0,
+                        "Status": "Error: " + str(_wf_error)[:120]})
+            _wf_status.write(f"Validating {_wf_symbol} ({_wf_i}/{_wf_total})")
+            _wf_progress.progress(_wf_i / max(1, _wf_total))
+        _wf_df = pd.DataFrame(_wf_rows)
+        st.session_state["smc_walk_forward_summary"] = _wf_df
+        _wf_status.success("Walk-forward validation completed.")
+        if not _wf_df.empty:
+            st.dataframe(_wf_df, use_container_width=True, hide_index=True)
+            _wf_tsv = _wf_df.to_csv(index=False, sep="\\t")
+            st.components.v1.html(
+                "<button id='copy-wf-current' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy validation table</button>"
+                "<script>const d=" + json.dumps(_wf_tsv) + ";const b=document.getElementById('copy-wf-current');"
+                "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+                "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+                "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+                "setTimeout(()=>b.innerText='📋 Copy validation table',1800);});</script>", height=48
+            )
+    elif st.session_state.get("smc_walk_forward_summary") is not None:
+        st.caption("Last completed walk-forward validation")
+        _wf_saved = st.session_state["smc_walk_forward_summary"]
+        st.dataframe(_wf_saved, use_container_width=True, hide_index=True)
+        _wf_saved_tsv = _wf_saved.to_csv(index=False, sep="\\t")
+        st.components.v1.html(
+            "<button id='copy-wf-saved' style='padding:8px 15px;border:1px solid #888;border-radius:7px;cursor:pointer;background:#fff;color:#222;font-size:14px'>📋 Copy validation table</button>"
+            "<script>const d=" + json.dumps(_wf_saved_tsv) + ";const b=document.getElementById('copy-wf-saved');"
+            "b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(d);b.innerText='✓ Copied';}"
+            "catch(e){const t=document.createElement('textarea');t.value=d;document.body.appendChild(t);t.select();"
+            "const ok=document.execCommand('copy');t.remove();b.innerText=ok?'✓ Copied':'Copy failed';}"
+            "setTimeout(()=>b.innerText='📋 Copy validation table',1800);});</script>", height=48
+        )
+
     st.subheader("SQURPHARMA — First Storage Test")
     _sq_test = st.button(
         "🧪 Test / Sync SQURPHARMA to Supabase",
