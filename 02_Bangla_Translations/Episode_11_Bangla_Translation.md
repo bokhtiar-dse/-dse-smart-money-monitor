@@ -591,3 +591,118 @@ Price পরে 3:1, 4:1 বা 5:1-ও দিতে পারে; কিন্�
 বক্তা সততার সঙ্গে জানান, এই Setup-এ তিনি নিজে Trade নেননি। তবে Price যদি পরের দিন নির্দিষ্ট Area-তে ফিরে আসত, তাহলে তিনি Entry নিতেন। তিনি নিজেকে এখানে কিছুটা বেশি Conservative বলে বর্ণনা করেন। Entry নিলেও দ্রুত Profit Book করে বেরিয়ে আসতেন—এমনটাই তাঁর বক্তব্য।
 
 তিনি আরও বলেন, Price যদি আরও নিচে এসে ভালো ভালো Area-তে পৌঁছায়, তাহলে সেখানে আবার বিনিয়োগের সুযোগ তৈরি হতে পারে; কারণ উপরের অনেক Area ইতিমধ্যে Tested। এই পৃষ্ঠার শেষ বাক্যটি DOCX-এ অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ২১
+
+**52:37 — Top-down Approach অনুযায়ী Entry ও Portfolio Allocation**
+
+বক্তা বলেন, Top-down Approach অনুসারে ভালো Entry, Stop Loss এবং Target যথাযথভাবে পাওয়া গেলে সেসব ক্ষেত্রে Portfolio-তে Stock যুক্ত করা হবে। আবার Trading-এর মধ্যেও 2:1 বা 3:1 Risk–Reward-এর কিছু Trade নেওয়া হবে, যেগুলো থেকেও আয় করা সম্ভব। মূল উদ্দেশ্য হলো—কখন Aggressive এবং কখন Conservative হতে হবে, তা পরিস্থিতি অনুযায়ী বোঝা।
+
+**53:04 — HDFC AMC Example: Yearly Demand Zone**
+
+বক্তা আগের দিনের HDFC AMC উদাহরণটি দ্রুত আলোচনা করেন। প্রথমে Yearly Time Frame খোলা হয়, যাতে Price-এর অবস্থান বোঝা যায়। Price Yearly Demand Zone-এ প্রবেশ করে সেখান থেকে Reverse হয়ে উপরে উঠেছিল। Price আগের বছরেই ওই Zone-এ প্রবেশ করেছিল; চলতি বছরে তখনো খুব বেশি সময় অতিবাহিত হয়নি।
+
+তিনি বলেন, Stock-টি IPO-তে তালিকাভুক্ত হওয়ার পর পুরো বছর Buyer ও Seller-এর মধ্যে লড়াই হয়েছিল এবং শেষ পর্যন্ত Price উপরে উঠেছিল। সেখানে প্রচলিত অর্থে Leg-in না থাকলেও Buyer–Seller-এর লড়াইয়ের ফলে একটি Imbalance তৈরি হয়েছিল। তাই শুধু Leg-in নেই বলে Imbalance উপেক্ষা করা যাবে না।
+
+**53:45 — Monthly Demand Zone-এর ধারাবাহিকতা**
+
+বক্তা বলেন, Yearly Time Frame-এর বিষয়টি শুধু মনে রাখার জন্য উল্লেখ করেছেন; মূল বিশ্লেষণ Monthly Chart-এ। Monthly Chart-এ Price একাধিক Demand Zone-এ এসে Support পেয়েছে এবং সেখান থেকে উপরে উঠেছে। অর্থাৎ একাধিক Monthly Demand Zone কাজ করেছে। তিনি আরেকটি Monthly Demand Zone Mark করেন।
+
+**54:26 — Monthly Demand Zone কীভাবে Monthly Supply Break করেছে**
+
+বক্তা ব্যাখ্যা করেন, IPO-র পর Buyer–Seller-এর লড়াই এবং Price-এর পতনের পর একটি দীর্ঘ Upward Movement শুরু হয়েছিল। এই Movement চলাকালে বিভিন্ন জায়গায় Monthly Demand Zone তৈরি হয়। Price Correction করলে এই Zone-গুলো Price-কে নিচে নামা থেকে ধরে রেখেছে।
+
+শেষ পর্যন্ত Price প্রায় IPO Listing Price-এর কাছাকাছি ফিরে আসে। এই Monthly Demand Zone-ই উপরের Monthly Supply Zone-কে Break করতে সহায়তা করেছে। অর্থাৎ Monthly Demand থেকে Price-এর ঊর্ধ্বমুখী যাত্রা Supply Zone ভাঙার পেছনে গুরুত্বপূর্ণ ছিল।
+
+## পৃষ্ঠা ২২
+
+**55:06 — Monthly Demand থেকে Price উঠলে ছোট Time Frame-এর Supply-তে Short না নেওয়া**
+
+বক্তা Weekly Time Frame খুলে বলেন, Price যখন Monthly Demand Zone-এ প্রবেশ করছে, তখন ছোট Time Frame-এর Weekly Location বা Execution নিয়ে অযথা বিভ্রান্ত হওয়ার প্রয়োজন নেই। Daily Execution থাকলে আরও ভালো হতে পারত; সেটি না থাকলেও Price Consolidation করতে পারে বা ছোট Green Candle Base-এ রূপ নিতে পারে। তবে এসবের কোনো নিশ্চয়তা নেই এবং সেখান থেকে 2:1 Risk–Reward পাওয়া নিশ্চিত নয়।
+
+Price যেহেতু Monthly Demand Zone থেকে উপরে উঠছে, তাই আশপাশের ছোট Time Frame-এর Supply Zone-গুলো Break হওয়ার সম্ভাবনাও রয়েছে। এমন পরিস্থিতিতে অন্তত Monthly Time Frame-এর Support বিবেচনা করতে হবে। ছোট Time Frame-এর Origin-জাতীয় কোনো শক্তিশালী Area থাকলে সেটিও দেখা যেতে পারে। বক্তা Weekly Supply Zone-এর মতো একটি Origin-সদৃশ Area Mark করেন।
+
+**56:26 — Monthly Demand-এর বিপরীতে Short Position এড়িয়ে চলা**
+
+বক্তা স্পষ্ট করেন, Price Monthly Demand Zone থেকে উঠছে—এমন অবস্থায় Daily বা Weekly-এর নিকটবর্তী Supply Zone-এ Short নেওয়া উচিত নয়। তিনি নিজেও ওই অবস্থায় Short নেওয়ার কথা ভাববেন না। ভুল করে Long Trade নিয়ে ফেললেও Profit Book করতে পারেন; কিন্তু একই জায়গা থেকে নতুন করে Sell Position তৈরি করবেন না। কারণ সংশ্লিষ্ট Supply Zone Weekly Time Frame-এর—Origin-এর মতো দেখালেও সেটি Weekly Zone-ই।
+
+**57:08 — Higher Time Frame Supply-এর প্রতিক্রিয়া ও Lower Time Frame Demand ভাঙার ঝুঁকি**
+
+বক্তা বলেন, যেখানে পরিস্থিতি সন্দেহজনক, সেখানে অপ্রয়োজনীয় Experiment করার দরকার নেই। Weekly Supply Zone থেকে Selling Pressure তৈরি হয়েছিল। Price যখন এই Weekly Supply Zone-এ আঘাত করে, তখন Daily-এর Aggressive Demand Zone-গুলো কাজ করেনি; সেগুলো Break হয়েছে। Monthly Supply Zone-এ Price পৌঁছালে আরও বড় মাত্রায় Break হওয়ার সম্ভাবনা থাকে।
+
+Aggressive Approach নিতে গিয়ে এতটা Aggressive হওয়া যাবে না যে Higher Time Frame Supply Zone-এর প্রভাব ভুলে যাওয়া হয়। তিনি পরের অংশে একটি Daily Supply Zone-এর উদাহরণ দেখানোর কথা বলেন।
+
+## পৃষ্ঠা ২৩
+
+**57:50 — Daily Supply Zone কেন কাজ করেছে**
+
+বক্তা একটি Daily Supply Zone দেখান, যেখানে Rally–Base–Drop ধরনের Structure রয়েছে। Zone-টি কার্যকর হওয়ার কারণ হিসেবে তিনি বলেন, Price নিচে Closing দিয়ে এর শক্তি প্রমাণ করেছে। এর Leg-out Candle-গুলোও ভালো এবং দুটি Leg-out Candle দেখা যায়। Weekly Supply Zone-এর Support-ও ছিল; Daily Price ওই Zone-এর নিচে Closing দিয়েছিল। এই কারণগুলো Zone-টিকে কার্যকর করেছে।
+
+**58:36 — একাধিক Demand ও Supply Zone-এর পারস্পরিক প্রতিক্রিয়া**
+
+বক্তা আরেকটি Daily Demand Zone-এর উদাহরণ দেন। Price শুধু একটি Level-এর ওপর নয়, তার ওপরের আরেকটি Level-এরও ওপরে Closing দিয়েছিল। তাই Price নিচে এসে প্রথম Demand Zone তৈরি ও কার্যকর করার পর উপরে উঠে দ্বিতীয় Zone-টিও কার্যকর করতে পারে। পরে দ্বিতীয় Zone Tested হয়ে যায়।
+
+তিনি আগের দিনের আলোচনার কথা স্মরণ করিয়ে বলেন, কোনো Weekly Supply Zone থেকে Price নিচে নামলে শুধু ওই Zone-এ Short নেওয়ার কথা ভাবা যথেষ্ট নয়। Price ইতিমধ্যে কতটা দূরত্ব অতিক্রম করেছে, সেটিও বিবেচনা করতে হবে। Supply থেকে নিচের দিকে যথেষ্ট Movement হয়ে থাকলে ওই Supply Zone-এর সম্ভাব্য Target ইতিমধ্যে পূরণ হয়ে থাকতে পারে; এরপর Demand Zone-ও কাজ করতে পারে। অর্থাৎ Supply ও Demand Zone পালাক্রমে একে অপরকে সম্মান করতে পারে।
+
+**59:19 — নিকটবর্তী Zone-এর Closing ও নতুন Structure-এর অপেক্ষা**
+
+বক্তা দেখান, একটি Supply Zone কাজ করেছে, কারণ তার নিচে Closing ছিল। তবে তার আগে আরেকটি Area ছিল, যার ওপরে Closing দেখা গেলেও সেটিকে আলাদা Zone হিসেবে বিবেচনা করা হয়নি; কারণ সেটি Weekly Zone-এর খুব কাছাকাছি।
+
+যদি Price ওই Area-এর ওপরে Closing দিত, তাহলে সেটি বিবেচনা করা যেত। এমনকি সেখানে নতুন Base Candle তৈরি হলেও সেটি দেখা যেত। কিন্তু যখন Chart-এর অবস্থা অস্পষ্ট এবং কোন Structure কাজ করছে বোঝা যাচ্ছে না, তখন অপেক্ষা করাই ভালো।
+
+**1:00:01 — নতুন Price Action তৈরি না হওয়া পর্যন্ত অপেক্ষা**
+
+বক্তা বলেন, Monthly Demand Zone ইতিমধ্যে কাজ করেছে এবং সেটিও Tested। নতুন Structure তৈরি না হলে শুধু পুরোনো Zone ধরে Trade নেওয়ার দরকার নেই। কখনো কোনো Stock-কে এক বা দুই মাসের জন্য ছেড়ে দিয়ে নতুন Price Action তৈরি হওয়ার অপেক্ষা করতে হয়।
+
+যদি Price নির্দিষ্ট Level-এর ওপরে Closing দিত, তাহলে Daily Demand Zone Weekly Supply Zone-কে Break করেছে বলে বিবেচনা করা যেত। সে ক্ষেত্রে নতুন Setup-টিও ভালো হলে Trade নেওয়া সম্ভব হতো। কিন্তু প্রয়োজনীয় Confirmation না থাকলে অপেক্ষা করতে হবে।
+
+## পৃষ্ঠা ২৪
+
+**1:00:41 — Weekly Supply ও Weekly Demand—দুই Zone-ই কাজ করতে পারে**
+
+বক্তা বলেন, Price সেখান থেকে নিচে নেমে এসেছে। নিকটবর্তী Zone-টি কাজ করেনি; তুলনামূলক দূরের Zone-টি কাজ করেছে। কারণ ওই দূরের Zone-এর নিজস্ব Weekly Time Frame-এর গুরুত্ব বা Achievement ছিল। সংশ্লিষ্ট Daily Zone-টি Weekly Demand Zone-এর কিছু Support-ও পেয়েছিল।
+
+অর্থাৎ Weekly Supply Zone-ও কাজ করেছে, আবার Weekly Demand Zone-ও কাজ করেছে; এরপর Price উপরে উঠেছে। Daily Supply Zone-এর কাছাকাছি আরেকটি Weekly Supply Zone-ও তৈরি হয়েছিল। এই ধারাবাহিকতা বুঝতে হবে—Price যখন Supply Zone-এর কাছে যায়, তখন তার নিচের Daily বা 125-minute Demand Zone-গুলোতে অযথা হাত দেওয়া উচিত নয়।
+
+**1:01:22 — দুর্বল DIT Trade নিয়ে Trade Count নষ্ট না করা**
+
+বক্তা বলেন, একটি DIT Trade দেখতে খুব ভালো লাগলেও Higher Time Frame Supply-এর নিচে থাকা ছোট Demand Zone-এর ওপর ভিত্তি করে নেওয়া Trade-এর Stop Loss Hit হতে পারে। এমন Trade নিলে Trading Sheet-এ একটি ব্যর্থ Trade যোগ হবে। তিনি Penalty Shootout-এর উদাহরণ দিয়ে বোঝান—একটি সুযোগ নষ্ট হলে সেটি আর ফেরত পাওয়া যায় না।
+
+যদি ১০টি Trade-এর মধ্যে একটি এমন দুর্বল Trade নেওয়া হয়, তাহলে একটি সুযোগ ইতিমধ্যে নষ্ট হলো। সেটি বাদ দিলে Trader আরও নিরাপদ থাকতে পারতেন। কোনো Setup নিয়ে সন্দেহ থাকলে Trade না নেওয়াই ভালো।
+
+**1:02:04 — চার-পাঁচ মাসের আগে অতিরিক্ত জটিলতা নয়**
+
+বক্তা বলেন, কোনো Setup যথাযথভাবে পরিষ্কার মনে না হলে সেটি না নেওয়ার সিদ্ধান্তও গ্রহণযোগ্য। অন্তত চার থেকে পাঁচ মাসের অভিজ্ঞতা হওয়ার আগে এসব জটিল পরিস্থিতিতে Experiment না করে Clean ও Clear Setup-এর ওপর মনোযোগ দেওয়া উচিত।
+
+তিনি শিক্ষার্থীদের Candle ও Structure-এর ধারণাগুলো নিয়মিত Practice করতে বলেন। কোন Demand Zone কাজ করছে, কোনটি করছে না—এসব প্রতিদিন পর্যবেক্ষণ করতে হবে। Trade পাওয়া বা না-পাওয়া উভয় অবস্থাতেই এই পর্যবেক্ষণ চালিয়ে যেতে হবে।
+
+**1:02:44 — পর্যবেক্ষণের মাধ্যমে নিজস্ব Market Data তৈরি**
+
+বক্তা বলেন, নিয়মিত পর্যবেক্ষণের মাধ্যমে Trader-এর মন নিজে থেকেই Market-এর এই তথ্য ও ইতিহাস সংগ্রহ করতে থাকে। সময়ের সঙ্গে এই তথ্য ভবিষ্যতে আরও ভালো বোঝাপড়া তৈরি করতে সাহায্য করবে।
+
+## পৃষ্ঠা ২৫
+
+**1:02:44 — বর্তমান Weekly Demand Zone নিয়ে সিদ্ধান্তে সতর্কতা**
+
+বক্তা বর্তমান পরিস্থিতি নিয়ে প্রশ্ন তোলেন—এখানে কি Weekly Demand Zone ধরে Trade নেওয়া যায়? তাঁর মনে কিছুটা সন্দেহ রয়েছে। কারণ Weekly Trend এখনো স্পষ্টভাবে Uptrend হয়নি; আবার একে নিশ্চিত Downtrend-ও বলা যাচ্ছে না। এই Weekly Zone-এর কাছাকাছি Price অন্য একটি Weekly Zone-এও আঘাত করেছে।
+
+**1:03:26 — Trend দুর্বল হলে জোর করে Trade নয়**
+
+বক্তা বলেন, Price এখনো Weekly Supply Zone থেকে আসছে এবং বিপরীতে Weekly Demand Zone রয়েছে—এটি সত্য। কিন্তু Weekly এবং Daily—দুই Time Frame-এই Trend বেশ শক্তিশালীভাবে Down হয়েছে। ভালো Structure-ও দেখা যাচ্ছে না। তাই অপ্রয়োজনীয়ভাবে Trade নেওয়ার কারণ নেই।
+
+তিনি সতর্ক করেন, Trade না পেলে দুর্বল Setup-কে জোর করে ভালো Setup বানিয়ে নেওয়া যাবে না। Trade খুঁজে না পেয়ে যেকোনো নিম্নমানের সুযোগকে গ্রহণ করার প্রবণতা এড়িয়ে চলতে হবে।
+
+**1:04:09 — Group-এ শেয়ার করা MIT Trade-এর উদাহরণ**
+
+বক্তা বলেন, Group-এ একজন একটি Trade শেয়ার করেছিলেন, যেটিকে তিনি MIT Trade হিসেবে বিবেচনা করা যেতে পারে বলে সম্মতি দিয়েছিলেন। সেখানে Monthly Location, Weekly Trend এবং Daily Execution ছিল। Daily Chart-এ কয়েকটি সম্ভাব্য Execution Area দেখা যাচ্ছিল; এর মধ্যে কিছু Area ভালো, আবার কিছু দুর্বল বা অস্পষ্ট।
+
+**1:04:50 — Monthly Supply Hit হওয়ার পর Aggressive হওয়া উচিত নয়**
+
+বক্তা বলেন, Price যদি Rally করতে করতে Monthly Supply Zone-এ পৌঁছে যায়, তাহলে ওই Supply Zone Hit হওয়ার পর নিচের ছোট Demand Zone-গুলোকে আর Aggressive Trade-এর সুযোগ হিসেবে দেখা উচিত নয়। সেগুলো Break হওয়ার সম্ভাবনা রয়েছে। এমনকি DIT Long নিলেও Stop Loss Hit হতে পারে।
+
+**1:05:30 — Execution-কে অগ্রাধিকার, তবে Location-এর প্রভাব ভুলে নয়**
+
+বক্তা আগের শিক্ষার কথা স্মরণ করিয়ে বলেন, Execution-কে Priority দিতে হবে; Location পাওয়া গেলে সেটি অতিরিক্ত সুবিধা। তবে Execution ভালো হলেই Higher Time Frame Location-এর প্রভাব উপেক্ষা করা যাবে না। তিনি একটি সম্ভাব্য Closing-এর উদাহরণ দিয়ে ব্যাখ্যা শুরু করেন—Price যদি কোনো Level-এর ওপরে Closing দিত, তাহলে সেটির মূল্যায়ন ভিন্ন হতে পারত।
+
+পৃষ্ঠা ২৫-এর শেষ বাক্যটি অসম্পূর্ণ; পরবর্তী পৃষ্ঠার বক্তব্য এখানে আগাম যোগ করা হয়নি।
