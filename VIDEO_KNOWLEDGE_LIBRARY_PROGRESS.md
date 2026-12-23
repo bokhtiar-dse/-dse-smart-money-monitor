@@ -1067,3 +1067,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - OCR-damaged Stop Loss values and unclear chart-derived figures were not guessed. Page 15 ends mid-explanation about the Daily-chart case; continuation is not invented.
 - Episode 14 translation progress: 15/51 pages. Next batch: pages 16–20.
 - Raw Hindi DOCX remains unchanged.
+
+
+## Episode 14 translation checkpoint — pages 16–20 — 2026-12-23
+- Original Hindi DOCX pages 16–20 read from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 16–20 appended to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`.
+- Translation commit: `b5ec940ac1472f3932a633a0d8a816909b4983d2`; final blob SHA: `462af532663e3ad0444d7b22f0f8353dcffcaa71`.
+- Fetched back and verified exactly 20 sequential page headings (1–20); all 23 timestamps from pages 16–20 are present.
+- Main concepts: with Monthly/Quarterly Demand Zone support, one Supply Zone break and close may confirm; without that support, wait for two consecutive Supply Zone breaks. Entry is based on a newly formed Demand Zone after the required close, with Stop Loss below it; targets refer to relevant Supply/Correction areas. Examples include the same stock's Quarterly Demand Zone and TVS MOTOR.
+- OCR-damaged Stop Loss values and uncertain chart figures were not guessed. Pages 17–18 share the 45:37 explanation across a page break; the translation preserves the continuation. Page 20 ends mid-explanation and no continuation is invented.
+- Episode 14 translation progress: 20/51 pages. Next batch: pages 21–25.
+- Raw Hindi DOCX remains unchanged.
