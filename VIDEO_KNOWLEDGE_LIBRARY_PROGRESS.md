@@ -479,7 +479,7 @@ Episode 6 checkpoint update:
 - Bangla translation pages 36–40 appended, retaining earlier content.
 - Translation commit: `f3d5a0a401b6287314cd75b3e47a04901470ef3a`.
 - Translation read-back blob SHA: `e768dfeec4133c31a486c342c768e43f561b5d5d`.
-- Read-back headings: 0; pages 1–40 not confirmed; review required.
+- Translation fetched back from GitHub; all 40 Bengali page headings (পৃষ্ঠা ১–৪০) confirmed sequentially.
 - Topics: Capital Management; not partitioning capital into fixed style buckets; avoiding forced low-quality trades; quantity and required cash based on price and entry-stop distance; broker exposure/forced square-off risks; preserving capital for later high-quality setups.
 - OCR-corrupted values are not guessed. Raw Hindi source remains unchanged.
 - Translation progress: 40/59 pages; next batch pages 41–45.
