@@ -24,7 +24,7 @@ Last verified: 2026-12-23
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
-| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Pending | Pending | Create Technical Points and Trading Strategy research docs |
+| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Episode 9 complete; proceed to next incomplete Episode |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -374,3 +374,19 @@ Episode 6 checkpoint update:
 - Episode 9 Bangla translation: 62/62 pages complete.
 - Source boundary note: the Hindi transcript ends mid-sentence on page 62; no missing continuation was invented.
 - Next work: review the complete 62-page source/translation, then create separate Technical Points Research and Trading Strategy Research documents.
+
+
+## Episode 9 research completion — 2026-12-23
+- Complete Bangla translation: 62/62 pages.
+- Translation commit: `192aeb22b5e20bb4aa01872a6350a25e72b0e91e`.
+- Technical Points Research created and fetched back for verification:
+  - `03_Technical_Points_Research/Episode_09_Technical_Points_Research.md`
+  - Commit: `77335477aed12a71557c8d07fa86c32fb7d34611`
+- Trading Strategy Research created and fetched back for verification:
+  - `04_Trading_Strategy_Research/Episode_09_Trading_Strategy_Research.md`
+  - Commit: `b178c845db5ebe4e32b935b172094509bae8534b`
+- Both research files were read back from GitHub; expected sections and conclusions are present.
+- Episode 9 status: translation complete; Technical Points Research complete; Trading Strategy Research complete.
+- Source boundary: original Hindi transcript ends mid-sentence on page 62; no continuation was invented.
+- Raw Hindi DOCX remains unchanged.
+- Next action: inspect the inventory and resume the lowest-numbered incomplete Episode.
