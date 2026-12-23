@@ -18,7 +18,7 @@ Last verified: 2026-12-23
 | Episode | Raw transcript in Library | Bangla translation in GitHub | Technical Points | Trading Strategy | Next action |
 |---|---|---:|---|---|---|
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Episode 3 complete; resume Episode 4 pages 26–30 |
-| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 45/47 pages | Pending until translation complete | Pending until translation complete | Resume pages 46–47 |
+| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Pending — create now | Pending — create now | Create both research documents |
 
 ## Important recovery note
 Episode 3 had previously been translated in an earlier Chat, reportedly pages 1–45, and research notes were drafted there. However, the complete translated text and research documents were not present in GitHub or the Library when checked on 2026-12-23. The complete prior text could not be recovered from available prior-chat context. To avoid fabricating or claiming that unsaved work is preserved, Episode 3 is being reconstructed from the original Hindi DOCX and committed in verified 5-page checkpoints. The raw source remains unchanged.
