@@ -540,6 +540,7 @@ Episode 6 checkpoint update:
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
+| 12 — Moving Average and their Correlation | Yes, 53 pages | 5/53 pages | Pending | Pending | Resume pages 6–10 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -712,3 +713,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Raw Hindi DOCX `file_0000000081f4921181282a36bd842732` remains unchanged.
 - Episode 11 complete: Bangla Translation 61/61, Technical Points Research and Trading Strategy Research committed and read-back verified.
 - Next incomplete Episode from current Library inventory: Episode 12 — Moving Average and their Correlation. Do not start until Episode 11 completion record is verified (this record).
+
+
+## Episode 12 translation checkpoint — pages 1–5 — 2026-12-23
+- Raw Hindi DOCX: `Hindi Moving Average and their Correlation _ Trading in the Zone _ Episode_ 12.docx`, Library file `file_00000000ccb8921193cd6d32fd2cfbdf`, 53 pages; raw source unchanged.
+- Pages 1–5 translated and saved to `02_Bangla_Translations/Episode_12_Bangla_Translation.md`.
+- Translation commit: `4aef68c58052d52e4309ff5cebe932b6691baf2c`; fetched back and verified. Blob SHA: `5ba2266a4a21af7586629637505ccc52c8e0f9d4`.
+- Read-back checks: page headings 1–5 present in order; timestamps from 0:02 through 12:53 present. Page 5 source ends mid-discussion; the incomplete ending was preserved without guessing.
+- Topics: Episode introduction; Budget/news discipline; PNB Housing Finance and Kotak Bank top-down examples; WIT/MIT and 2:1 target context; HINDPETRO example beginning with Weekly downtrend, Monthly Supply and Daily Execution.
+- Episode 12 translation progress: 5/53 pages. Next batch: pages 6–10.
+- Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
