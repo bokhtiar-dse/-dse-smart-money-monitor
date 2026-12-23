@@ -999,3 +999,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 55 ends mid-sentence; continuation not invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 55/64 pages. Next batch: pages 56–60.
+
+## Episode 13 translation checkpoint — pages 56–60 — 2026-12-23
+- Original Hindi DOCX pages 56–60 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 56–60 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–55 preserved.
+- Translation commit: `8cd87efde8fcda1a7cbff362c9a1e1db417dadd9`; fetched back and verified; current translation blob SHA: `be94f6de9dac08a1c49689b4c54d0dd6195cdab2`.
+- Read-back audit: 60 page headings found; sequential 1–60: PASS.
+- Source timestamps for pages 56–60: all 18 timestamps present.
+- Topics: weekly location and daily trend confluence; moving-average lag; supply-zone break based advanced trend confirmation; WIT examples; trading against trend teaser; confirmation entry and sector analysis preview; practice and trade-call discussion.
+- Speaker's claimed accuracy and risk-reward figures are explicitly attributed to the speaker, not presented as verified performance.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 60/64 pages. Next batch: pages 61–64.
