@@ -1361,13 +1361,145 @@ Leg-out যত বেশি শক্তিশালী হবে, Zone তত �
 অতএব শুধু Definition পূরণ হলেই যথেষ্ট নয়; ভালো ও শক্তিশালী Zone শনাক্ত করাও অনুশীলনের লক্ষ্য। মূল DOCX-এর পৃষ্ঠা ৪০-এর দৃশ্যমান অংশে বক্তা এই ব্যাখ্যা চালিয়ে যাচ্ছেন; পরবর্তী পৃষ্ঠায় আলোচনা অব্যাহত।
 
 
+
+## পৃষ্ঠা ৪১–৪৫ (মূল DOCX পৃষ্ঠা ৪১–৪৫)
+
+**পৃষ্ঠা ৪১ — 2:08:48: Reversal ও Continuation Pattern-এর পার্থক্য**
+
+Demand Zone-এর প্রথম Pattern এবং Supply Zone-এর প্রথম Pattern-কে Reversal Pattern বলা হয়। কারণ এখানে Price আগের Direction পরিবর্তন করে।
+
+Demand-এর Reversal উদাহরণে Price নিচে যাচ্ছিল, Base তৈরি হওয়ার পর উপরে উঠেছে। অর্থাৎ Buyer শুধু Price-এর পতন থামায়নি, Price-কে বিপরীত দিকে নিয়ে গেছে।
+
+Supply-এর Reversal উদাহরণে Price উপরে উঠছিল। Seller-এর সঙ্গে Buyer-এর লড়াইয়ের পর Seller শক্তিশালী হয়েছে এবং Price-কে নিচে নামিয়েছে। অর্থাৎ Buyer-দের Up Move থেমে গিয়ে Price নিচের দিকে Reversal করেছে।
+
+অন্যদিকে Demand-এর দ্বিতীয় Pattern-এ Price আগে থেকেই উপরে যাচ্ছিল। Base-এর মধ্যে Buyer ও Seller-এর লড়াই হলেও এরপর Price আবার উপরে যায়। একইভাবে Supply-এর দ্বিতীয় Pattern-এ Price আগে থেকেই নিচে যাচ্ছিল; Base-এর পরও Down Move অব্যাহত থাকে।
+
+**2:09:30 — Continuation Pattern কেন বলা হয়**
+
+আগে Rally চলছিল, Base-এর পরও Rally চলেছে—এটি Continuation। আগে Drop চলছিল, Base-এর পরও Drop চলেছে—এটিও Continuation।
+
+Reversal Pattern-এ Direction পরিবর্তিত হয়; Continuation Pattern-এ আগের Direction বজায় থাকে। Direction পরিবর্তন হলে বিপরীত পক্ষ আগের পক্ষকে পরাস্ত করেছে—এটি তুলনামূলক শক্তিশালী Price Action-এর ইঙ্গিত হতে পারে।
+
+তবে Continuation Zone-কে উপেক্ষা করা যাবে না। Chart-এর বাস্তব পরিস্থিতি দেখে কোন Zone বেশি শক্তিশালী, তা নির্ধারণ করতে হবে। সাধারণ Price Action-এর ক্ষেত্রে দুটি Pattern তুলনা করলে Reversal Pattern-কে Continuation Pattern-এর তুলনায় বেশি শক্তিশালী ধরা যেতে পারে—এটি প্রাথমিক ধারণা, সব Chart-এর জন্য নিশ্চিত নিয়ম নয়।
+
+**2:10:10 — Marking শেখার প্রস্তুতি**
+
+Zone-এর তিনটি Component হলো Leg-in, Base এবং Leg-out। এগুলো Chart-এ কীভাবে Mark করতে হবে, তা বোঝার জন্য আগে অনুশীলন করা হয়েছে। এরপর Zone Marking-এর নিয়মগুলো সাজানো হয়েছে।
+
+**পৃষ্ঠা ৪২ — 2:10:55: Demand ও Supply Zone শনাক্ত করার সাধারণ নিয়ম**
+
+Demand বা Supply—দুই ক্ষেত্রেই Chart-এর Left Side-এর Price Action বিবেচনা করতে হবে। Right Side-এ ভবিষ্যতের Price Action এখনো তৈরি হয়নি; তাই Marking হবে ইতিমধ্যে তৈরি হওয়া Left Side-এর তথ্যের ভিত্তিতে।
+
+Demand Zone খুঁজতে নিচের দিকে তাকাতে হবে। নিয়ম: “Look Left and Down” এবং একটি Green Exciting Candle বা Explosive Up Move খুঁজতে হবে।
+
+**2:11:35 — Demand Zone Marking-এর ধাপ পুনরালোচনা**
+
+Weekly Chart-এর Marking সরিয়ে Daily Chart-এ উদাহরণ দেখানো হচ্ছে, যাতে Timeframe-এর তথ্য মিশে বিভ্রান্তি না হয়।
+
+প্রথমে Current Market Price-এ Horizontal Line বসাতে হবে। এরপর Left and Down দিকে Explosive Up Move খুঁজতে হবে। সেটি পাওয়া গেলে Zone-এর তিনটি Component—Leg-in, Base এবং Leg-out—Mark করতে হবে।
+
+Marking হবে Base Candle-গুলোর ভিত্তিতে। এজন্য দুটি Line প্রয়োজন:
+- Proximal Line
+- Distal Line
+
+**2:12:16 — Demand Zone-এর Proximal ও Distal Formula**
+
+Demand Zone-এর Proximal Line = সব Base Candle-এর Highest Body।
+Demand Zone-এর Distal Line = সব Base Candle-এর Lowest Wick।
+
+একটি Base Candle থাকলে সেই Candle-এর Highest Body-তে Proximal এবং Lowest Wick-এ Distal Line বসবে।
+
+একাধিক Base Candle থাকলে সব Base Candle পরীক্ষা করতে হবে। উদাহরণে তিনটি Base Candle ধরা হয়েছিল; তাদের মধ্যে যে Candle-এর Body সবচেয়ে উঁচু, সেটি Proximal Line নির্ধারণ করেছে এবং প্রথম Base Candle-এর Lowest Wick Distal Line নির্ধারণ করেছে।
+
+Zone Mark করার পর Fresh নাকি Tested, তা পরীক্ষা করতে হবে।
+
+**2:12:57 — Freshness-এর নিয়ম**
+
+প্রথম Leg-out Candle-এর পর ভবিষ্যতে Price Proximal Line Touch করেছে কি না দেখতে হবে। যদি Touch না করে, Zone Fresh। যদি Touch করে এবং সেখান থেকে Price সরে যায়, Zone Tested।
+
+এই প্রাথমিক নিয়মে Tested Zone বিবেচনা করা হবে না; Fresh Zone শনাক্ত করতে হবে। উদাহরণের Zone-টি Fresh হওয়ায় Demand Zone 1 নামে চিহ্নিত করা হয়েছিল।
+
+এর নিচে আরও Zone খোঁজার জন্য Reference হিসেবে Proximal Line ব্যবহার করে পরবর্তী নিচের Price Section পরীক্ষা করা হয়েছিল।
+
+**পৃষ্ঠা ৪৩ — 2:13:37: দ্বিতীয় Demand Zone ও Freshness**
+
+পরবর্তী Price Section-এ আরেকটি Explosive Green Candle পাওয়া যায়। এখানে Leg-in, Base ও Leg-out—তিনটি Component-ই রয়েছে। Base Candle-এ Marking করে একই Formula প্রয়োগ করতে হবে: Highest Body হলো Proximal Line এবং Lowest Wick হলো Distal Line।
+
+এরপর প্রথম Leg-out-এর পর Price Proximal Line Touch করেছে কি না দেখতে হবে। উদাহরণে ভবিষ্যতে Price Proximal Line Test করেনি, তাই Zone Valid/Fresh ছিল।
+
+যদি Price Proximal Line Touch করে উপরে চলে যেত, তাহলে Zone Tested হতো। Pending Order কিছু অবশিষ্ট আছে কি না—এমন যুক্তিতে এই প্রাথমিক পর্যায়ে Tested Zone আবার ব্যবহার করা যাবে না। আপাতত শুধু Fresh Zone শনাক্ত করতে হবে। ভবিষ্যতে Lightly Tested বা Pending Zone নিয়ে আলাদা আলোচনা হতে পারে; এখন সেটি প্রয়োগ করা যাবে না।
+
+**2:14:19 — Supply Zone Marking-এর নিয়ম**
+
+Supply Zone খুঁজতেও Left Side দেখতে হবে, তবে এবার উপরের দিকে—“Look Left and Up”। তিনটি Component খুঁজতে হবে এবং Explosive Drop শনাক্ত করতে হবে।
+
+উদাহরণে দুটি Base Candle ছিল। Marking করার পর দেখা গেল দ্বিতীয় Leg-out Candle-এর পর Price Proximal Line Touch করেছে। তাই Zone-টি Tested হিসেবে চিহ্নিত করা হয়েছিল।
+
+এরপর আরও উপরে গেলে একটি Drop পাওয়া গেল, কিন্তু Base Candle অনুপস্থিত—তাই সেটি Zone নয়। আরও উপরে গিয়ে আরেকটি Drop পাওয়া গেলে Base Candle-এ Proximal ও Distal Line বসিয়ে Supply Zone Mark করতে হবে।
+
+**2:15:00 — Supply Zone-এর Tested উদাহরণ ও Timeframe Shortcut**
+
+Weekly Chart-এও একই নিয়মে অনুশীলন করা হয়েছে। Timeframe পরিবর্তনের Shortcut:
+- Weekly: W
+- Daily: D
+- Monthly: M
+- Quarterly: Q
+
+Weekly Chart-এ CMP Line ধরে Demand Zone খোঁজা হয়েছিল। Marico-এর Weekly Chart-এ Fresh Demand Zone পাওয়া গেলেও Fresh Supply Zone পাওয়া যায়নি। যে Supply Zone-গুলো পাওয়া গিয়েছিল, সেগুলো Tested ছিল।
+
+**পৃষ্ঠা ৪৪ — 2:15:41: Weekly Chart-এর ফলাফল ও Homework**
+
+Marico-এর Weekly Chart-এ পাওয়া Supply Zone-গুলোর মধ্যে একটি Tested ছিল; আরেকটি সম্ভাব্য Area পরীক্ষা করেও সেটি Tested পাওয়া গেছে। এভাবে Demand ও Supply Zone Mark করার ধাপগুলো অনুশীলন করা হয়েছে।
+
+Homework:
+- Kotak Bank-এর 60-minute Chart-এ Demand ও Supply Zone খুঁজতে হবে।
+- D-Mart-এর Daily Chart-এ Demand ও Supply Zone খুঁজতে হবে।
+- Marking পরিষ্কার ও পরিপাটি হতে হবে।
+- Homework Mentor-কে ব্যক্তিগতভাবে পাঠাতে হবে, Group-এ নয়।
+
+যারা এখনো Group-এ যুক্ত হতে পারেননি, তারাও Homework করে রাখবেন। পরবর্তী ক্লাসে Homework নিয়ে আলোচনা হবে।
+
+**2:16:22 — Homework জমা দেওয়ার নিয়ম**
+
+Homework এমনভাবে তৈরি করতে হবে, যাতে অন্য কেউও সহজে বুঝতে পারে। Mentor-কে ব্যক্তিগতভাবে পাঠাতে হবে। Group-এ উত্তর দিলে অন্যরা সহজে কপি করতে পারে; ব্যক্তিগতভাবে পাঠালে প্রত্যেকের নিজস্ব পরিশ্রম যাচাই করা সম্ভব।
+
+**2:16:55 — Q&A Session**
+
+প্রশ্ন: Demand Zone ও Supply Zone কি কখনো একই হতে পারে?
+
+উত্তর: Demand Zone ও Supply Zone একই Zone হতে পারে না। তবে একটি Demand Zone-এর Leg-out Candle অন্য একটি Demand Zone-এর Leg-in Candle হতে পারে। ভবিষ্যতে উদাহরণ দিয়ে বিষয়টি ব্যাখ্যা করা হবে।
+
+আরেকটি প্রশ্ন হলো, Price Proximal Line-এর একেবারে কাছে এসে Touch না করেই ফিরে গেলে এবং Entry Miss হলে কী করতে হবে। Entry ও Stop-loss সম্পর্কিত পরবর্তী ক্লাসে এটি আলোচনা করা হবে।
+
+**2:17:35 — শিক্ষার্থীদের প্রতিক্রিয়া**
+
+কয়েকজন শিক্ষার্থী ক্লাসের শেষ অংশের Revision ও ব্যাখ্যার প্রশংসা করেছেন। বক্তা প্রতিদিন শেষের দিকে Revision করার চেষ্টা করবেন বলে জানিয়েছেন।
+
+**2:18:15 — Episode-এর বিষয়বস্তু সংক্ষেপ**
+
+এই Episode-এ Zone-এর Strength, Demand ও Supply Zone-এর বিভিন্ন Pattern, কোন Pattern তুলনামূলক শক্তিশালী হতে পারে এবং একটি Zone সম্পূর্ণ করতে কী কী Element প্রয়োজন—এসব আলোচনা করা হয়েছে।
+
+এছাড়া Demand ও Supply Zone Mark করার ধাপগুলো শেখানো হয়েছে।
+
+**পৃষ্ঠা ৪৫ — 2:18:56: Final Homework ও Episode সমাপ্তি**
+
+ক্লাসটি Live Class-এর Recording। তাই Recording দেখার সঙ্গে সঙ্গে সংশ্লিষ্ট Homework করতে হবে।
+
+Homework:
+- Nifty 50, Nifty 100, Nifty 200 অথবা Nifty 500 থেকে যেকোনো Stock বেছে নিতে হবে।
+- বিভিন্ন Timeframe-এ Demand ও Supply Zone শনাক্ত করতে হবে।
+- Chart-এ এক বা দুটি Demand Zone এবং এক বা দুটি Supply Zone Mark করা যেতে পারে।
+- কোনো Stock-এ Zone Marking নিয়ে প্রশ্ন বা বিভ্রান্তি হলে Comment Section-এ জিজ্ঞাসা করা যাবে।
+
+এই Episode-এ Demand ও Supply Zone Marking-এর আলোচনা শেষ হলো। পরবর্তী Episode-এ আবার দেখা হবে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–৪০ / ৪৫
-- পরবর্তী পৃষ্ঠা: ৪১–৪৫
+- অনূদিত পৃষ্ঠা: ১–৪৫ / ৪৫ — সম্পূর্ণ
+- Translation commit: pending verification
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
