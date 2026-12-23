@@ -184,3 +184,32 @@ def run_smc_backtest_ob_retest(data, **kwargs):
     """Experimental variant: wait for a bullish OB revisit before entry."""
     kwargs.pop("require_ob_retest", None)
     return run_smc_backtest(data, require_ob_retest=True, **kwargs)
+
+
+
+def resample_smc_timeframe(data, timeframe):
+    """Aggregate daily DSE OHLCV into completed weekly/monthly candles only."""
+    x = _prepare(data)
+    if x.empty or timeframe == "Daily":
+        return x
+    x = x.copy()
+    x["Date"] = pd.to_datetime(x["Date"], utc=True)
+    x = x.set_index("Date")
+    rule = {"Weekly": "W-THU", "Monthly": "ME"}.get(timeframe)
+    if rule is None:
+        raise ValueError("timeframe must be Daily, Weekly, or Monthly")
+    grouped = x.resample(rule, label="right", closed="right").agg({
+        "Open": "first", "High": "max", "Low": "min",
+        "Close": "last", "Volume": "sum"
+    }).dropna(subset=["Open", "High", "Low", "Close", "Volume"])
+    last_date = x.index.max()
+    # Keep only buckets whose calendar close has passed in the source data.
+    grouped = grouped.loc[grouped.index <= last_date]
+    if timeframe == "Weekly" and last_date.weekday() < 3:
+        # DSE week ends Thursday; a week without Thursday's close is incomplete.
+        grouped = grouped.iloc[:-1]
+    if timeframe == "Monthly" and last_date.normalize() < (last_date + pd.offsets.MonthEnd(0)).normalize():
+        grouped = grouped.iloc[:-1]
+    grouped = grouped.reset_index()
+    grouped["Date"] = pd.to_datetime(grouped["Date"], utc=True)
+    return grouped[COLS].reset_index(drop=True)
