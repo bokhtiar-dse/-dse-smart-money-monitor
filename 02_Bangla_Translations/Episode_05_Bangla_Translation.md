@@ -1218,7 +1218,7 @@ Profit Book করতে হলে তাঁদের Buy করতে হবে
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৪০ / ৫১
 - এই Checkpoint: পৃষ্ঠা ৩৬–৪০
-- Translation commit: pending verification
+- Translation commit: `070b5772f4c7631cee48c44875cbc54544adedfd` — commit ও read-back verified
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
