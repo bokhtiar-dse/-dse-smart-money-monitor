@@ -22,7 +22,7 @@ Last verified: 2026-12-23
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
-| 7 — Multiple Time Frame Analysis | Yes, 52 pages | 20/52 pages | Pending | Pending | Resume pages 21–25 |
+| 7 — Multiple Time Frame Analysis | Yes, 52 pages | 25/52 pages | Pending | Pending | Resume pages 26–30 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -154,3 +154,7 @@ Episode 6 checkpoint update:
 - Pages 16–20 translation commit: `fcfcf236eedf23b914eeda5fd918321a50093a02`.
 - Episode 7 pages 1–20 fetched back; page headings 1–20 verified in order.
 - Next translation batch: pages 21–25.
+
+- Pages 21–25 translation commit: `01a9c31aa1b6304cd47f41e4762e074ef8c6a134`.
+- Translation read-back verified through page 25; page headings 1–25 are present in order.
+- Next translation batch: pages 26–30.
