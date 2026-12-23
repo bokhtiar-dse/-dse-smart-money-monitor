@@ -6,3 +6,5 @@ plotly
 requests
 supabase
 boto3
+
+python-docx
