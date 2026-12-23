@@ -722,3 +722,148 @@ Mentorship Support শিক্ষার্থীদের দক্ষতা �
 **1:03:44 — EMA 20-এর আশেপাশের Trade Setup পর্যবেক্ষণ**
 
 যে Trade Setup-গুলো EMA 20-এর আশেপাশে পাওয়া যায়, সেগুলো বিশেষভাবে পর্যবেক্ষণ করতে হবে। বক্তা PNB Housing-এর Yearly Timeframe-এর উদাহরণ দিয়ে বিশ্লেষণ শুরু করছেন। পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণ; পরবর্তী আলোচনা অনুমান করে যোগ করা হয়নি।
+
+
+---
+
+## পৃষ্ঠা ২৬
+
+**1:04:25 — PNB Housing-এর Multi-Timeframe EMA 20 ও Zone Analysis**
+
+Weekly Timeframe-এ Trend নেই, তাই সেটি বাদ দেওয়া হচ্ছে। Daily Timeframe-এও Sideways অবস্থা, তাই সেটিও বাদ। Yearly, Half-Yearly ও Quarterly Timeframe পরীক্ষা করা হচ্ছে। কিছু Timeframe-এ EMA 20 স্পষ্টভাবে দেখা যাচ্ছে না, কারণ সেখানে প্রয়োজনীয় সংখ্যক Candle এখনো সম্পূর্ণ হয়নি। Quarterly Timeframe-এ EMA 20 কিছুটা ওপরে রয়েছে; Price ওপরে গেলে এটি সাময়িক বাধা তৈরি করতে পারে। কোনো Short Trade Setup তৈরি হলে এই অবস্থান সেটিকে আরও সহায়তা করতে পারে।
+
+Monthly Timeframe-এ Downtrend রয়েছে। এখানে Monthly EMA 20-ও চিহ্নিত করা হচ্ছে। আগে যে উপরের Supply Area চিহ্নিত করার কথা ছিল, সেটি এখন দেখা হচ্ছে। Supply Zone-এর সঙ্গে Monthly EMA 20 একই এলাকায় থাকলে Price-কে ওপরে যেতে বাধা দেওয়ার সম্ভাবনা আরও বাড়তে পারে।
+
+Quarterly EMA 20 Price-কে ওপরে যেতে বাধা দিতে পারে, আর Monthly EMA 20 নিচের দিকে Price-কে আটকে রাখতে পারে—অর্থাৎ ভিন্ন Timeframe-এর EMA ভিন্ন দিকের Price Movement-এ প্রভাব ফেলতে পারে।
+
+**1:05:05 — Weekly Sideways হলে বাদ, Daily-ও বাদ**
+
+Weekly Chart-এ Sideways অবস্থা থাকায় সেটি বাদ দেওয়া হচ্ছে। Daily-ও Sideways, তাই Daily-কে বাদ দিতে হবে। Chart-এ আগে থেকে আঁকা অনেক Horizontal Line থাকতে পারে; বক্তা Blue EMA Line-এ মনোযোগ দিতে বলছেন। প্রয়োজনে পুরোনো Horizontal Line সরিয়ে Box অনুযায়ী নতুন করে Marking করা যায়।
+
+নিচের Demand Zone 2-এর ভেতরে একটি Weekly EMA 20 Line রয়েছে। অর্থাৎ Weekly Demand Zone 2-এর মধ্যে EMA 20-এর অবস্থান আছে।
+
+**1:05:46 — একাধিক Timeframe-এর EMA একই Trade-কে Support করলে**
+
+এই কারণে Trade Setup আগের তুলনায় আরও ভালো হতে পারে। বক্তা আগের উদাহরণে বলেছিলেন, Execution-এর ক্ষেত্রে কোনো সমস্যা মনে হলে Proximal ও Distal-এর মাঝামাঝি Entry নেওয়ার কথা ভাবা যায়। কিন্তু এখন উপরের Level ভেঙে গেলে হয়তো সেখানে Entry না নিয়ে নিচের Level-এর অপেক্ষা করা ভালো হতে পারে।
+
+আরেকটি বিষয় হলো, Weekly EMA Line রয়েছে এবং তার নিচে Monthly EMA Line-ও আছে। Monthly EMA 20 Distal-এর ওপরের দিকে অবস্থান করছে। ফলে Trade-এর আশেপাশে দুটি Timeframe-এর EMA পাওয়া যাচ্ছে। Stop-loss Distal Line-এর নিচে থাকবে—এই অবস্থায় EMA-গুলোর অবস্থান Trade-এর জন্য অতিরিক্ত সহায়ক হতে পারে।
+
+---
+
+## পৃষ্ঠা ২৭
+
+**1:06:27 — দুটি EMA থাকলেও অতিরিক্ত Score একটিই**
+
+একটি Trade-এর ক্ষেত্রে দুটি EMA 20 থাকলেও বক্তা Score দুইবার দেওয়ার কথা বলছেন না; EMA Support-এর জন্য অতিরিক্ত Score একটিই থাকবে। তবে দুটি EMA একই Trade-এর কাছাকাছি থাকাটা একটি ইতিবাচক বিষয়। এতে Trade-এর চলার সম্ভাবনা কিছুটা বাড়তে পারে।
+
+যে কোনো Timeframe-এর EMA 20 Trade-কে Support করলে সেটি অতিরিক্ত শক্তি বা সহায়ক Factor হতে পারে। তবে EMA অবশ্যই Trending Timeframe-এর হতে হবে। Sideways Timeframe-এর EMA-কে একইভাবে বিবেচনা করা যাবে না।
+
+**1:07:08 — EMA 20-এর পাশে Algorithmic Buying-এর সম্ভাব্য প্রভাব**
+
+বক্তা ব্যাখ্যা করছেন, EMA 20-কে গুরুত্ব দেওয়ার একটি কারণ হলো Algorithmic Trader-দের সম্ভাব্য কার্যক্রম। Price নিচে নেমে EMA 20-এর কাছে এলে কিছু Algorithmic Trader সেখানে Buy করতে পারে। ফলে তাদের Buying এবং আমাদের Demand Zone-ভিত্তিক Buying একই জায়গায় মিলতে পারে।
+
+আগে সমস্যা হতে পারত—আমরা Buy করছি, অথচ অন্যরা Sell করছে। কিন্তু EMA 20-এর আশেপাশে যদি Algorithmic Buying-ও হয়, তাহলে সেটি আমাদের Trade-কে অতিরিক্ত Support দিতে পারে।
+
+Price Demand Zone-এর মধ্যে যত নিচে নামে, Zone-এর Buyers তত দুর্বল হয়ে পড়তে পারে। কিন্তু EMA 20-এর কাছাকাছি থাকা Buy Order Price-কে কিছুটা অতিরিক্ত শক্তি দিতে পারে। এতে Demand Zone-এর নিজস্ব শক্তি কম হলেও Price সাময়িকভাবে Support পেতে পারে।
+
+**1:07:48 — Demand Zone ও EMA 20-এর Support একত্রে কাজ করতে পারে**
+
+Demand Zone-এ Selling Pressure বাড়লেও EMA 20-এর আশেপাশের Buyers কিছুটা বাধা তৈরি করতে পারে। বক্তা এটিকে অতিরিক্ত সহায়ক Factor হিসেবে বিবেচনা করতে বলছেন।
+
+তিনি মনে করিয়ে দিচ্ছেন, EMA 20 কখনো দৃশ্যমান Demand বা Supply Zone ছাড়াও Price-কে থামাতে পারে। সুতরাং কোনো Trade-এর পাশে Demand Zone এবং EMA 20 দুটোই থাকলে সেগুলোর সম্মিলিত প্রভাব বিবেচনা করা যায়।
+
+এখানে মূল ধারণাটি হলো—একই জায়গায় একাধিক সম্ভাব্য Buyer যুক্ত হলে Trade-এর পক্ষে Support বাড়তে পারে। তবে এটি নিশ্চিত ফল নয়।
+
+**1:08:30 — Coforge-এর উদাহরণ: শক্তিশালী Selling Pressure-এর মধ্যেও Recovery**
+
+বক্তা Coforge Stock-এর একটি উদাহরণ দেখাচ্ছেন। সেখানে বড় Downfall হয়েছে। COVID সময়ের একটি বড় Red Candle-সহ Price অনেক নিচে নেমেছিল। উপরের Demand Zone-গুলোর বেশিরভাগই ইতোমধ্যে Test হয়েছে বলে মনে হচ্ছে।
+
+**1:09:12 — Tested Demand Zone ও শক্তিশালী Downfall-এর প্রভাব**
+
+চার্টে উপরের কয়েকটি Demand Zone Test হয়েছে বলে বক্তা মনে করছেন। বড় Selling Pressure-এর পর শুধু Rally-Base-Rally গঠন থাকলেই কোনো Demand Zone শক্তিশালী হবে—এমন নয়। Price-এর Origin এবং সামগ্রিক Selling Pressure-ও বিবেচনা করতে হবে।
+
+যখন Price ২০০০ থেকে প্রায় ৮০০-এর দিকে নেমে আসে, তখন ওই Demand Zone-এ Trade নেওয়ার সাহস অনেকের নাও হতে পারে। এত বড় পতনের পর কোনো Zone Price-কে নিশ্চিতভাবে থামাবে—এমন নিশ্চয়তা থাকে না।
+
+---
+
+## পৃষ্ঠা ২৮
+
+**1:09:55 — Half-Yearly EMA 20-এর Support-এ Demand Zone থেকে Recovery**
+
+Coforge-এর উদাহরণে Price প্রায় Distal Line পর্যন্ত নেমে এসেছিল। কিন্তু সেখান থেকে Recover করেছে। বক্তার ব্যাখ্যা অনুযায়ী, ওই জায়গায় Half-Yearly EMA 20 ছিল এবং EMA Line-টি Demand Zone-এর Distal-এর কাছাকাছি Overlap করছিল।
+
+চার্টে EMA Line ও Zone-এর অবস্থান কাছাকাছি হওয়ায় Price কিছুটা অতিরিক্ত Support পেয়েছে। এই Support না থাকলে Pending Order দুর্বল হয়ে Price Distal ভেঙে দিতে পারত—এমন সম্ভাবনাও ছিল। তবে EMA 20-এর Support থাকায় Price Recover করেছে বলে বক্তা ব্যাখ্যা করছেন।
+
+এখানে Zone-এর নিজস্ব শক্তি হয়তো যথেষ্ট ছিল না, কারণ Selling Pressure ছিল অনেক বেশি। EMA 20-এর কাছাকাছি Buyers যুক্ত হওয়ায় Price কিছুটা শক্তি পেয়েছে এবং ওপরে উঠেছে।
+
+**1:10:35 — Institutional Buying ও Market-এর অনিশ্চয়তা**
+
+বক্তা Adani Group-এর Stock-এর উদাহরণ টেনে বলেন, কিছু Stock-এ ধারাবাহিক Downfall ও Panic Selling চলতে থাকলে Demand Zone-এও সাধারণ Trader-রা Buy করতে ভয় পেতে পারেন।
+
+এমন পরিস্থিতিতে বড় Institutional Player-রা কোনো Level-কে আকর্ষণীয় মনে করলে সেখানে Bulk Buying করতে পারেন। কিন্তু তারা কোন Level-এ Buy করবেন, তা আগে থেকে জানা সম্ভব নয়।
+
+Adani Group-কে ঘিরে বিভিন্ন রাজনৈতিক ও অন্যান্য অনিশ্চয়তার কারণে Market Participant-দের মধ্যে ভিন্ন ভিন্ন ধারণা থাকতে পারে। বক্তা বলেন, এসব বিষয় নিয়ে গভীর অনুমান করার পরিবর্তে নিজের Risk ও Trade Setup-এর নিয়ম অনুসরণ করা উচিত।
+
+---
+
+## পৃষ্ঠা ২৯
+
+**1:11:58 — Beginner-দের অনিশ্চিত ও ঝুঁকিপূর্ণ Stock এড়িয়ে চলা উচিত**
+
+বক্তা বলছেন, এমন অনিশ্চিত Stock Beginner-দের এড়িয়ে চলা উচিত। তিনি নিজেও Beginner-দের জন্য এ ধরনের Stock-এ Call দেননি।
+
+কেউ এমন Stock-এ লাভ করে থাকলে তাঁকে অভিনন্দন জানানো যায়, কিন্তু সেই অভিজ্ঞতার কারণে একই ধরনের ঝুঁকি বারবার নেওয়া উচিত নয়। একটি ছোট Demand Zone-এ Trade নেওয়ার পর Price একবার উপরে গেলেও সেটি নিশ্চিত নিরাপত্তা দেয় না।
+
+বিশেষ করে Beginner-রা Emotionally দুর্বল হলে একটি ক্ষতিগ্রস্ত Trade-কে Investment-এ রূপান্তর করে ফেলতে পারেন। অর্থাৎ Trading-এর উদ্দেশ্যে কেনা Stock Loss-এ গেলে সেটি দীর্ঘমেয়াদি Investment হিসেবে ধরে রাখা শুরু করতে পারেন। এতে বড় ক্ষতি হতে পারে।
+
+**1:12:39 — Trading ও Investment আলাদা রাখতে হবে**
+
+কোনো Stock Trading-এর জন্য নেওয়া হলে সেটিকে Trading Plan অনুযায়ী Manage করতে হবে। কেউ যদি নির্দিষ্ট Level-কে ভালো মনে করে Experiment করতে চান, তাহলে কঠোর Stop-loss ও Exit Plan থাকতে হবে।
+
+বক্তার মতে, এ ধরনের Experiment কেবল Advanced Trader-দের জন্য বিবেচ্য, যারা নিজের সিদ্ধান্তের ভালো-মন্দ বোঝেন। Beginner-দের অপ্রয়োজনে এমন ঝুঁকিপূর্ণ Experiment করার দরকার নেই।
+
+**1:13:20 — Monthly ও Half-Yearly EMA 20-এর Support**
+
+বক্তা আবার Coforge-এর উদাহরণে ফিরে আসছেন। বড় Red Candle ও প্রবল Selling Pressure থাকা সত্ত্বেও Price Distal-এর কাছাকাছি থেকে Recover করেছে। তাঁর ব্যাখ্যায়, Monthly Zone-এর পাশাপাশি Half-Yearly EMA 20 Price-কে Support দিয়েছিল।
+
+যদি EMA 20 Price-এর ওপরে থাকে এবং Price নিচে নামতে থাকে, তাহলে EMA 20-এর কাছাকাছি সম্ভাব্য Buying Price-কে কিছুটা Support দিতে পারে। একইভাবে EMA-এর নিচে থাকা Price ওপরে উঠতে গেলে EMA Resistance হিসেবে কাজ করতে পারে। এই সম্ভাব্য Buyer বা Seller-এর উপস্থিতি Trade-এর জন্য অতিরিক্ত তথ্য।
+
+**1:14:01 — EMA Support না থাকলেও ভালো Trade বাতিল করা যাবে না**
+
+কোনো Trade-এ EMA 20-এর Support নেই বলে Trade বাতিল করা উচিত নয়। Demand Zone, 7/7 Research, Candle Closing, Higher Timeframe Confluence এবং অন্যান্য নির্ধারিত বিষয়কে অগ্রাধিকার দিতে হবে।
+
+EMA Support না থাকাটা একা কোনো Trade-এর সমস্যা নয়। বরং অন্য Research Factor-এ দুর্বলতা থাকলে সেগুলো বিবেচনা করতে হবে। EMA 20-কে অতিরিক্ত Factor হিসেবে দেখতে হবে, বাধ্যতামূলক শর্ত হিসেবে নয়।
+
+---
+
+## পৃষ্ঠা ৩০
+
+**1:14:43 — EMA 20 একটি Extra Point; Golden/Death Crossover-এর চেয়েও কার্যকর হতে পারে**
+
+বক্তা EMA 20-এর Support-কে Golden Crossover ও Death Crossover-এর মতো অতিরিক্ত একটি Point হিসেবে ব্যাখ্যা করছেন। তাঁর ব্যক্তিগত অভিমত, কিছু পরিস্থিতিতে EMA 20-এর Support এই Crossover-এর চেয়েও বেশি কার্যকর হতে পারে।
+
+এরপর MCX-এর একটি Chart দেখিয়ে তিনি বোঝাচ্ছেন, EMA 20 কখনো দৃশ্যমান Supply Zone ছাড়াই Price-কে থামাতে পারে। Price ওপরে যাওয়ার চেষ্টা করলেও EMA 20 বাধা দিয়েছে। আগেও একই ধরনের ঘটনা ঘটেছে।
+
+**1:15:24 — EMA 20 সবসময় Price-কে থামাতে পারবে না**
+
+কখনো EMA 20 Price-কে যথেষ্টভাবে থামাতে পারে না এবং Price নিচে নেমে যায়। Price-এর Slope বা EMA-এর Slope পরিবর্তিত হতে পারে; সামান্য ওঠানামাও স্বাভাবিক।
+
+তাই কোনো Chart-এ EMA 20-এর আচরণ দেখে সরাসরি Buy বা Sell করা যাবে না। বক্তা একটি Daily Supply Zone-এর উদাহরণ দিচ্ছেন, যেখানে Price নিচে নেমেছে এবং Candle Closing-ও দুর্বল। কিন্তু শুধু এই ছবি দেখে Sell করা হবে না; সম্পূর্ণ Research ও Trade Rules অনুসরণ করতে হবে।
+
+**1:16:05 — নতুন Trade খোঁজার জন্য Monthly থেকে Top-down Analysis**
+
+কোনো Stock-এ নতুন Trade খুঁজতে হলে Monthly Timeframe থেকে শুরু করতে হবে। প্রথমে Monthly Demand ও Supply Zone Mark করতে হবে। বক্তা দেখাচ্ছেন, একটি বড় Monthly Supply Zone রয়েছে, যা Test হয়েছে বলে মনে হচ্ছে। এরপর Monthly Demand Zone-ও Mark করতে হবে।
+
+তারপর Weekly Timeframe-এ যেতে হবে এবং Trend পরীক্ষা করতে হবে।
+
+**1:16:48 — Weekly Sideways/সামান্য Uptrend হলে Execution বাছাই**
+
+Weekly Chart প্রায় Sideways, যদিও কিছুটা ওপরে যাওয়ার চেষ্টা দেখা যাচ্ছে। Daily Timeframe-এ দুটি সম্ভাব্য Execution Level দেখা যাচ্ছে।
+
+Sideways বা সামান্য Uptrend-এর মধ্যে উপরের Level বিবেচনা করলে সেটি কিছুটা Aggressive সিদ্ধান্ত হতে পারে। নিচের Level তুলনামূলকভাবে ভালোভাবে Support বা Zone-এর সঙ্গে মিলে যাচ্ছে। তাই নিচের Level-টি বেশি পরিষ্কার মনে হচ্ছে।
+
+**1:17:29 — Execution-এর জন্য Confirmation বিবেচনা**
+
+উপরের Level-এ Entry নিলে Price সেখানে পৌঁছানোর আগেই সামান্য Downtrend তৈরি করতে পারে—এমন আশঙ্কা রয়েছে। Confirmation-এর মাধ্যমে এই অনিশ্চয়তা সামলানো যেতে পারে।
+
+তবে এই মুহূর্তে Execution-এ বড় কোনো সমস্যা দেখা যাচ্ছে না বলে বক্তা মনে করছেন। Monthly Area-এর সঙ্গে Execution যথাযথভাবে মিলে যাচ্ছে কি না, সেটি পরীক্ষা করা হচ্ছে। পৃষ্ঠা ৩০-এর শেষ বাক্যটি অসম্পূর্ণ; পরবর্তী পৃষ্ঠার আলোচনা অনুমান করে যোগ করা হয়নি।
