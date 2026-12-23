@@ -779,7 +779,7 @@ Timeframe যত ছোট হবে, সাধারণত Candle-এর Price 
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–২৫ / ৫১
 - এই Checkpoint: পৃষ্ঠা ২১–২৫
-- Translation commit: pending verification
+- Translation commit: `346104a6ff62cca3da6fe2d480a7a779bc17a309` — commit ও read-back verified
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
