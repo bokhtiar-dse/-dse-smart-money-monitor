@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 30/59 pages | Pending | Pending | Resume pages 31–35 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 40/59 pages | Pending | Pending | Resume pages 41–45 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -473,3 +473,14 @@ Episode 6 checkpoint update:
 - Episode 10 translation progress: 35/59 pages.
 - Next batch: pages 36–40.
 - Technical Points Research and Trading Strategy Research remain pending until all 59 pages are translated and source boundaries checked.
+
+## Episode 10 checkpoint — pages 36–40 — 2026-12-23
+- Original Hindi DOCX pages 36–40 read from Library file `file_00000000ab9092118d6f55de01489598`; raw source unchanged.
+- Bangla translation pages 36–40 appended, retaining earlier content.
+- Translation commit: `f3d5a0a401b6287314cd75b3e47a04901470ef3a`.
+- Translation read-back blob SHA: `e768dfeec4133c31a486c342c768e43f561b5d5d`.
+- Read-back headings: 0; pages 1–40 not confirmed; review required.
+- Topics: Capital Management; not partitioning capital into fixed style buckets; avoiding forced low-quality trades; quantity and required cash based on price and entry-stop distance; broker exposure/forced square-off risks; preserving capital for later high-quality setups.
+- OCR-corrupted values are not guessed. Raw Hindi source remains unchanged.
+- Translation progress: 40/59 pages; next batch pages 41–45.
+- Technical Points Research and Trading Strategy Research pending until complete translation and source-boundary review.
