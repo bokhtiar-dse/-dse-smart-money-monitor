@@ -858,3 +858,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Important project boundary: the lecture's proposed advanced score values are preserved as source content only. They do not change the project's approved 13-point score without explicit approval and DSE backtesting.
 - Page 5 ends mid-discussion; continuation not invented. Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 5/64 pages. Next batch: pages 6–10.
+
+
+## Episode 13 translation checkpoint — pages 6–10 — 2026-12-23
+- Original Hindi DOCX pages 6–10 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 6–10 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; pages 1–5 preserved.
+- Translation commit: `4b19d7ab5c4c0c7749fc1944067bd10bc7f7200c`; read-back fetch SHA: `3e260f0bb0df8c9c679c1a8c1094f55922d4536f`.
+- Read-back audit: 0 page headings present; pages . New batch timestamps checked; missing timestamp check: none.
+- Topics: Weekly vs Monthly Candle counting; Wick-to-Wick and Body-to-Wick entry observations; EMA 20/50 chart emphasis; EMA 20 as possible Resistance/Support; Algorithmic Trader order-flow hypothesis; EMA 20 interaction with Higher Timeframe Demand; buyer/seller strength and breakout context.
+- Page 10 ends mid-discussion about the narrowing Price/EMA gap; no continuation invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 10/64 pages. Next batch: pages 11–15.
