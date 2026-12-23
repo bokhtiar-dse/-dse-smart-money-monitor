@@ -751,3 +751,118 @@ Stop Loss Zone-এর নিচে কিছুটা Distance রেখে ত�
 **1:14:42 — Stop Loss ব্যাখ্যার অসম্পূর্ণ অংশ**
 
 বক্তা বাসের U-turn এবং Selling Pressure-এর উদাহরণ চালিয়ে গিয়ে বলেন, এ কারণে Stop Loss-কে শুধু Distal Line-এ রাখার বিষয়টি যথেষ্ট নয়—এমন ব্যাখ্যা শুরু করেন। মূল DOCX পৃষ্ঠা ৩০-এর শেষাংশে বাক্যটি অসম্পূর্ণভাবে কেটে গেছে; পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
+
+
+## মূল DOCX পৃষ্ঠা ৩১
+
+**Target ও Risk–Reward অনুপাত**
+
+আগের পৃষ্ঠার Stop Loss আলোচনার ধারাবাহিকতায় বক্তা Target নির্ধারণের কথা বলেন। Entry ও Stop Loss-এর মধ্যকার Distance-এর তুলনায় Target দ্বিগুণ, অর্থাৎ 2:1 Risk–Reward Ratio রাখার নিয়ম তিনি ব্যাখ্যা করেন। উদাহরণে Entry ও Stop Loss-এর ব্যবধান 90 বলা হয়েছে; কিন্তু OCR-এ Target-এর টাকার অঙ্কটি অস্পষ্টভাবে “₹10” এসেছে। তাই নির্ভুল অঙ্ক অনুমান করে সংশোধন করা হয়নি।
+
+**1:15:24 — 2:1 Target এবং Exceptional Marking-এর নিয়ম**
+
+বক্তা বলেন, 2:1 Target-এর ধারণাটি পরে আরও বিস্তারিতভাবে ব্যাখ্যা করা হয়েছিল; Multiple Time Frame Analysis-এ Intermediate Time Frame ধরে Target রাখার বিষয়টি আলোচনা হবে। আপাতত 2:1 অনুপাতের Target বিবেচনা করতে বলেন।
+
+এরপর Exceptional Marking ব্যাখ্যা করেন। Demand Zone-এ Leg-in অথবা Leg-out Candle-এর Wick যদি Base Candle-এর নিচে নেমে যায়, তাহলে সেই অংশকেও Zone Marking-এ বিবেচনা করতে হবে। এ ধরনের ক্ষেত্রে পরিবর্তন হবে শুধু Distal Line-এ; Proximal Line অপরিবর্তিত থাকবে।
+
+**1:16:06 — Demand Zone-এ Exceptional Distal Line**
+
+বক্তার ব্যাখ্যা অনুযায়ী, Buyer ও Seller-এর লড়াই Base-এর নির্দিষ্ট অংশে দৃশ্যমান হলেও Selling Pressure বা লড়াইয়ের Origin আরও আগে শুরু হয়ে থাকতে পারে। Red Candle-এর মধ্যে Recovery দেখা গেলেও Selling Pressure-এর সূচনা আগের Wick বা Price Level থেকে হয়ে থাকতে পারে। তাই সেই Origin-কে বাদ না দিয়ে Distal Line আরও নিচে নিতে হবে।
+
+**1:16:48 — Exceptional Leg-in ও Leg-out বিবেচনা**
+
+বক্তা বলেন, যে অংশ থেকে Selling Pressure শুরু হয়েছে, সেটি গুরুত্বপূর্ণ; শক্তিশালী Selling Pressure এলে ওই অংশের ভূমিকা থাকতে পারে। তাই Stop Loss-এর অবস্থানও Exceptional Distal Line অনুযায়ী আরও নিচে হতে পারে।
+
+Leg-in-এর পাশাপাশি Leg-out Candle-ও Exceptional হতে পারে। উদাহরণ হিসেবে, Price Gap Down দিয়ে নিচে নেমে পরে Green Candle হিসেবে Recover করলে বক্তার মতে প্রকৃত Buying-এর Origin আগের নিচের অংশে থাকতে পারে। সে ক্ষেত্রে সেই অংশও Marking-এ বিবেচনা করতে হবে এবং Stop Loss সংশ্লিষ্ট Distal Line অনুযায়ী নির্ধারণ করতে হবে।
+
+**1:17:30 — Supply Zone-এ একই নিয়মের বিপরীত প্রয়োগ**
+
+বক্তা বলেন, Demand Zone-এর Exceptional Marking-এর নিয়ম Supply Zone-এও একইভাবে প্রযোজ্য, তবে দিক বিপরীত হবে। Supply Zone-এর Leg-in যদি Base-এর ওপরের দিকে অতিরিক্ত Wick তৈরি করে, তাহলে Selling Pressure-এর Origin ওই উচ্চতর অংশে থাকতে পারে; সে অনুযায়ী Distal Line উপরে নেওয়া হবে।
+
+## মূল DOCX পৃষ্ঠা ৩২
+
+**1:18:11 — Supply Zone-এর Exceptional Leg-out ও Continuation Pattern**
+
+বক্তা ব্যাখ্যা করেন, Supply Zone-এর Leg-out Candle ওপরে উঠে পরে নিচে নেমে এলে Buyer-Seller-এর লড়াই শুধু Base পর্যন্ত সীমাবদ্ধ ছিল—এমন ধরে নেওয়া যাবে না। Price Gap Up দিয়ে আরও ওপরে উঠেছে, Green Candle তৈরি করেছে, তারপর নিচে নেমেছে—এ থেকে তিনি Selling-এর প্রকৃত Origin আরও ওপরের অংশে থাকতে পারে বলে ব্যাখ্যা করেন। সেই অংশকে Exceptional Marking-এ বিবেচনা করতে হবে।
+
+এরপর তিনি Reversal Pattern-এর Exceptional Marking পুনরায় স্মরণ করিয়ে দেন: এ ক্ষেত্রে Leg-in ও Leg-out—দুই দিকের ব্যতিক্রমী Wick/Origin-ই বিবেচনা করা হতে পারে। কিন্তু Demand ও Supply-এর দ্বিতীয় Pattern, অর্থাৎ Continuation Pattern-এ Exceptional Marking কেবল Leg-out-এর অংশে প্রযোজ্য হবে।
+
+এখানে Base-এর পরের Leg-out Candle কেন বিপরীত দিকে গিয়েছিল, তা দেখতে হবে। Price সাময়িকভাবে নিচে গেলে Selling Pressure আবার এসেছিল; পরে Buying Pressure তৈরি হলে সেই Origin বিবেচনা করতে হবে। Supply Zone-এর ক্ষেত্রেও একই যুক্তি বিপরীতভাবে প্রযোজ্য।
+
+**1:18:52 — Normal ও Exceptional Zone-এর মূল্যায়ন**
+
+বক্তা বলেন, Normal Zone এবং Exceptional Marking-সহ Zone—দুটিকেই বিবেচনায় রাখতে হবে। শুধু Exceptional Zone খুঁজতে হবে, এমন নয়; আবার Exceptional হলেই সেটি Normal Zone-এর চেয়ে বেশি শক্তিশালী বা Normal Zone দুর্বল—এমন সিদ্ধান্তও নেওয়া যাবে না। মূল উদ্দেশ্য হলো, Zone-এর মধ্যে Exceptional অংশ থাকলে Entry ও Stop Loss যথাযথ জায়গায় নির্ধারণের জন্য Marking-এ সেটি অন্তর্ভুক্ত করা।
+
+**1:19:33 — Higher Time Frame Candle-এর শক্তি: Daily, Weekly ও Monthly**
+
+এরপর বক্তা আগের ক্লাসগুলোর Psychology-সম্পর্কিত আলোচনায় ফিরে যান। Daily, Weekly ও Monthly Candle-এর তুলনা করে তিনি বলেন, সাধারণভাবে Monthly Candle বেশি শক্তিশালী, তারপর Weekly এবং তারপর Daily। কারণ একটি Monthly Candle প্রায় ২০–২২টি Trading Day-এর Buying-Selling ধারণ করে, Weekly Candle প্রায় পাঁচ দিনের এবং Daily Candle এক দিনের।
+
+তাঁর ব্যাখ্যায়, বড় Time Frame-এর Candle দীর্ঘ সময়ের Buyer-Seller কার্যক্রম ধারণ করে; তাই সেটি তুলনামূলক শক্তিশালী হতে পারে।
+
+## মূল DOCX পৃষ্ঠা ৩৩
+
+**1:20:54 — Monthly Zone এবং আরও বড় Time Frame**
+
+বক্তা বলেন, Monthly Candle আকারে ছোট দেখালেও সেটির Price Range কখনো Weekly বা Daily Candle-এর তুলনায় বড় হতে পারে। একটি Horizontal Line টেনে Candle-গুলোর Range তুলনা করলে বিষয়টি বোঝা যায়।
+
+তিনি PNB, Nifty, Axis Bank ও Bharat Forge-এর উদাহরণ দিয়ে Monthly Demand Zone-এর শক্তি ব্যাখ্যা করেন। বক্তার দাবি অনুযায়ী, Nifty যখন Monthly Demand Zone-এ এসেছে, তাঁর পর্যবেক্ষণে ৯০ শতাংশের বেশি ক্ষেত্রে সেই Zone কার্যকর হয়েছে। এটি বক্তার ক্লাসে দেওয়া ঐতিহাসিক উদাহরণ ও দাবি; স্বাধীনভাবে যাচাইকৃত পরিসংখ্যান হিসেবে এখানে উপস্থাপন করা হচ্ছে না।
+
+Monthly-এর চেয়েও বড় Time Frame হতে পারে Quarterly, Half-Yearly এবং Yearly। এসব Time Frame-এ আরও বেশি দিনের Data যুক্ত হয়।
+
+**1:21:35 — News ও Corporate Event-এর আগে Chart Reaction**
+
+এরপর বক্তা Trading Psychology নিয়ে আলোচনা করেন। কোনো কোম্পানির Product বন্ধ হওয়া, কোনো ব্যাংকে তদন্ত বা Raid, অথবা CEO পদত্যাগের মতো News প্রকাশিত হলে সেটির প্রভাব Chart-এ আগে থেকেই প্রতিফলিত হয়ে থাকতে পারে—এমন ধারণা তিনি তুলে ধরেন।
+
+News সাধারণ মানুষের কাছে পরে প্রকাশ পেলেও সংশ্লিষ্ট কিছু পক্ষ আগে থেকেই বিষয়টি জানত—এমন একটি ব্যাখ্যা দেন বক্তা। তিনি Flat Sale-এর উদাহরণ দিয়ে বোঝান, কোনো ঘটনা আজ News হিসেবে প্রকাশ পেলেই Market আজ প্রথমবার তার প্রতিক্রিয়া দেখাবে, এমন নয়।
+
+কোম্পানির Result খারাপ হতে পারে—এ তথ্য Management আগে জানতে পারে এবং Market-এ তার প্রভাব আগে থেকেই পড়তে পারে বলে তিনি বলেন। তাই শুধু ভালো Result দেখে Buy বা খারাপ Result দেখে Sell করা উচিত নয়—এমন সতর্কতা দেন। কারণ ভালো Result-এর পরও Price কমতে পারে, আবার খারাপ Result-এর পরও Price বাড়তে পারে।
+
+## মূল DOCX পৃষ্ঠা ৩৪
+
+**1:22:56 — News-এর বদলে Price ও Volume পর্যবেক্ষণ**
+
+বক্তা আগের বক্তব্যের ধারাবাহিকতায় বলেন, Corporate Result, Product বা কোনো কর্মকর্তার পদত্যাগের News দেখে সরাসরি সিদ্ধান্ত নেওয়া উচিত নয়। তাঁর মতে, Chart-এ Price ও Volume-এর মাধ্যমে Market Participants-এর Buying-Selling প্রতিফলিত হয়। কেউ একাধিক Share কিনলে তার Volume-ও Chart-এ যুক্ত হয়; একইভাবে Selling-এর Volume-ও যুক্ত হয়।
+
+তিনি Chart-কে নির্ভরযোগ্য Data Source হিসেবে গুরুত্ব দেন এবং বিভিন্ন Report কতটা নির্ভরযোগ্য, সে বিষয়ে প্রশ্ন তোলেন। তবে “Chart কখনো মিথ্যা বলে না”—এটি বক্তার জোরালো বক্তব্য; বাস্তবে Chart Data-ও Data Quality, Market Structure ও Interpretation-এর সীমাবদ্ধতার বাইরে নয়।
+
+**1:23:38 — Foundation শক্ত করা ও Rule-based Trader হওয়া**
+
+বক্তা বলেন, দ্বিতীয় থেকে ষষ্ঠ ক্লাস পর্যন্ত মূল লক্ষ্য ছিল Trading Psychology, Foundation ও Basic ধারণা শক্ত করা। ভুলগুলো এড়িয়ে চলা, অপ্রয়োজনীয় App Install/Uninstall বা অতিরিক্ত তথ্যের পেছনে না ছোটা, News-এর দ্বারা প্রভাবিত না হওয়া এবং একজন Disciplined, Rule-based Trader-এর মতো আচরণ করার Home Work দেওয়া হয়েছিল।
+
+প্রথম দিন যে Candle নিয়ে আলোচনা শুরু হয়েছিল, সেটিকে আরও গভীরভাবে বোঝার জন্য ষষ্ঠ ক্লাসে আবার Price Action-এর দিকে ফিরে আসা হয়।
+
+**1:24:23 — Candle-এর পেছনের Logic ও Price Action**
+
+বক্তা বলেন, প্রথম পাঁচ দিন Foundation শক্ত করার পর ষষ্ঠ ক্লাসে “Logic + Price Action Behind the Candle” নিয়ে আলোচনা শুরু হয়। ASHOK LEYLAND-এর উদাহরণে তিনি বোঝান, একাধিক Candle তৈরি হলেও প্রকৃত Buying-এর Origin সবসময় সর্বশেষ Candle-এর কাছে নাও থাকতে পারে; Origin আরও নিচে থাকতে পারে।
+
+যদি Buying সত্যিই খুব শক্তিশালী হয়, Green Explosive Candle তৈরি হয় এবং Closing ভালো হয়, তাহলে তুলনামূলক Aggressive Entry বিবেচনা করা যেতে পারে—এমন উদাহরণ দেন। অন্যথায় প্রকৃত Origin-এ Entry বিবেচনার কথা বলেন।
+
+**1:25:04 — Base Candle ও Pending Order-এর অবস্থান**
+
+বক্তা বলেন, একাধিক Base Candle তৈরি হলে কোন অংশে Pending Order বেশি থাকতে পারে, তা শনাক্ত করা গুরুত্বপূর্ণ। পুরো Demand Zone-এর Proximal ও Distal সীমার মধ্যে Order-এর অবস্থান একরকম নাও হতে পারে। তিনি এই অংশে Closing Concept-এর দিকে আলোচনা এগিয়ে নেন।
+
+## মূল DOCX পৃষ্ঠা ৩৫
+
+**Closing Concept — Leg-out Candle-এর Closing দিয়ে Zone Strength যাচাই**
+
+বক্তা বলেন, কোনো Zone-এর Strength যাচাই করতে হলে Leg-out Candle-এর Closing ভালো হওয়া জরুরি। তিনি আগে অন্তত Leg-in-এর ওপরে Candle Close হওয়ার ধারণা দিয়েছিলেন। একাধিক Leg-in থাকলে কোনটিকে Reference ধরা হবে, সে বিষয়ে প্রশ্ন উঠেছিল। পরবর্তী উদাহরণগুলোতে তিনি ব্যাখ্যা করেন, Price যে Correction Move তৈরি করেছে, তার ওপর Close করলে সেই Closing-কে বিবেচনা করতে হবে।
+
+**1:25:44 — Closing Confirmation ও Zone Validation**
+
+বক্তা বলেন, কোনো Zone Validate করতে Closing গুরুত্বপূর্ণ। কোনো Demand Zone থেকে Price ওপরে যাওয়ার পর যদি সেখান থেকে নিচে নেমে আসে, তাহলে Price কোনো Supply Zone থেকে প্রতিক্রিয়া দেখাচ্ছে—এমন হতে পারে। এতে Demand Zone-এর শক্তি নিয়ে সন্দেহ তৈরি হয়; কারণ Buyers হয়তো দুর্বল হয়ে পড়েছে, যদিও Demand Zone এখনো নিজের কার্যকারিতা প্রমাণ করতে পারে।
+
+অন্যদিকে Supply Zone যদি Price-কে নিচে নামাতে সক্ষম হয়, তাহলে সেটি নিজের কার্যকারিতা দেখিয়েছে। কিন্তু Price যদি শক্তিশালী Closing দিয়ে Supply Zone-কে Break করে, তাহলে বক্তার মতে Demand Zone-এর শক্তি প্রমাণিত হতে পারে।
+
+তিনি আরও বলেন:
+- কোনো Demand Zone যদি Supply Zone-কে Break করে, তাহলে Demand Zone শক্তিশালী হওয়ার ইঙ্গিত পাওয়া যায়।
+- কোনো Supply Zone যদি Demand Zone-কে Break করে, তাহলে Supply Zone শক্তিশালী হওয়ার ইঙ্গিত পাওয়া যায়।
+
+**1:26:25 — Gap-এর পর Base Candle: সম্ভাব্য Invisible Leg-out**
+
+বক্তা একটি বিশেষ পরিস্থিতির কথা বলেন: Base Candle-এর পর Gap তৈরি হয়ে আরেকটি Base Candle হলে, সেটি কখনো Invisible Leg-out Candle-এর ভূমিকা পালন করতে পারে। তখন সেই Base Candle-কে Marking-এর নিয়মে বিবেচনা করে Zone শনাক্ত করা যায়। তবে Zone কতটা Reliable, তা বোঝার জন্য Gap-যুক্ত Base Candle-এর পরবর্তী Price Action এবং Closing পরীক্ষা করতে হবে।
+
+**1:27:05 — পাশাপাশি তৈরি হওয়া পৃথক Zone**
+
+পরবর্তী Price Action উপযুক্ত হলে বক্তা দুইটি পৃথক Zone হিসেবে Structure পড়ার উদাহরণ দেন। একটি Candle-এর Leg-out পরবর্তী Candle-এর Leg-in হিসেবে কাজ করতে পারে। Price-এর Closing ভালো হলে, শক্তিশালী Movement থাকলে এবং সামনে কোনো Supply Zone Hit না করলে সংশ্লিষ্ট Zone বিবেচনা করা যায়।
+
+কিন্তু Price যদি সাময়িকভাবেও কোনো Supply Zone-এ পৌঁছে যায়, তাহলে বক্তার পরামর্শ হলো আরও নিচের Level-এর Zone বিবেচনা করা। মূল DOCX পৃষ্ঠা ৩৫-এর শেষ বাক্যটি অসম্পূর্ণভাবে কেটে গেছে; পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
