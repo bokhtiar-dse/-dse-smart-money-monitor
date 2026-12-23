@@ -21,7 +21,7 @@ Last verified: 2026-12-23
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
-| 6 — Price Action Behind the Candles | Yes, 59 pages | 50/59 pages | Pending | Pending | Resume pages 51–55 |
+| 6 — Price Action Behind the Candles | Yes, 59 pages | 55/59 pages | Pending | Pending | Resume pages 56–59 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -114,3 +114,10 @@ Episode 6 checkpoint update:
 - Translation commit: `98378c96f0279c9fd03adfe9e9b8c316194ded33`.
 - Translation checkpoint metadata commit: `be1017b0ec5dec678321dac343e921b4d7c9b016`.
 - Next pages: 51–55.
+
+
+Episode 6 checkpoint update:
+- Pages 51–55 translated and read-back verified.
+- Translation commit: `94bcc65420b35d604fb14705f1c94d902a0454b2`.
+- Translation checkpoint metadata commit: `7696d0f586cd3825aa03e44144fbb30afcf4bd19`.
+- Next pages: 56–59.
