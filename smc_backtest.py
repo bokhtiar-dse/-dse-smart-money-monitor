@@ -282,3 +282,39 @@ def summarize_smc_trade_slice(trades):
         "Max Drawdown %": float(min(drawdowns)) if drawdowns else 0.0,
         "Average R": float(r.mean()),
     }
+
+
+def audit_ohlcv_integrity(data):
+    """Report raw OHLCV issues before cleaning/deduplication; never alters input."""
+    required = set(COLS)
+    if data is None or data.empty:
+        return {"Rows": 0, "Invalid Date": 0, "Duplicate Dates": 0,
+                "Conflicting Duplicate Dates": 0, "Invalid OHLCV": 0,
+                "Negative Volume": 0}
+    missing = sorted(required - set(data.columns))
+    if missing:
+        return {"Rows": int(len(data)), "Missing Columns": ", ".join(missing),
+                "Invalid Date": None, "Duplicate Dates": None,
+                "Conflicting Duplicate Dates": None, "Invalid OHLCV": None,
+                "Negative Volume": None}
+    x = data[COLS].copy()
+    x["Date"] = pd.to_datetime(x["Date"], errors="coerce", utc=True)
+    for col in COLS[1:]:
+        x[col] = pd.to_numeric(x[col], errors="coerce")
+    valid_date = x["Date"].notna()
+    duplicate_mask = valid_date & x["Date"].duplicated(keep=False)
+    conflicting = 0
+    if duplicate_mask.any():
+        for _, group in x.loc[duplicate_mask].groupby("Date"):
+            values = group[["Open", "High", "Low", "Close", "Volume"]].drop_duplicates()
+            if len(values) > 1:
+                conflicting += 1
+    prices = x[["Open", "High", "Low", "Close"]]
+    valid_ohlc = (prices.notna().all(axis=1) & (prices > 0).all(axis=1) &
+                  (x["High"] >= prices[["Open", "Low", "Close"]].max(axis=1)) &
+                  (x["Low"] <= prices[["Open", "High", "Close"]].min(axis=1)))
+    return {"Rows": int(len(x)), "Invalid Date": int((~valid_date).sum()),
+            "Duplicate Dates": int(x.loc[valid_date, "Date"].duplicated(keep="first").sum()),
+            "Conflicting Duplicate Dates": int(conflicting),
+            "Invalid OHLCV": int((~valid_ohlc).sum()),
+            "Negative Volume": int((x["Volume"] < 0).sum())}
