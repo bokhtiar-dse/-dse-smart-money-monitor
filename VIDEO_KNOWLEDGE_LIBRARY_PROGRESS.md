@@ -10,56 +10,51 @@ Last verified: 2026-12-23
   2. Technical Points Research
   3. Trading Strategy Research
 - Translation checkpoints are committed after every 5 source pages.
-- Always append to the existing translation file after fetching its current contents and SHA.
+- Always fetch the current translation file and SHA before appending or correcting it.
 - A checkpoint is complete only after the GitHub commit and read-back verification succeed.
+- Check page headings, page order, timestamps and source boundaries against the original DOCX before marking an Episode complete.
 
 ## Current verified status
 
 | Episode | Raw transcript in Library | Bangla translation in GitHub | Technical Points | Trading Strategy | Next action |
 |---|---|---:|---|---|---|
-| 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Episode 3 complete |
-| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Complete — verified | Complete — verified | Episode complete |
-| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Complete — verified | Complete — verified | Episode complete |
+| 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
+| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 
-## Important recovery note
-Episode 3 had previously been translated in an earlier Chat, reportedly pages 1–45, and research notes were drafted there. However, the complete translated text and research documents were not present in GitHub or the Library when checked on 2026-12-23. The complete prior text could not be recovered from available prior-chat context. To avoid fabricating or claiming that unsaved work is preserved, Episode 3 is being reconstructed from the original Hindi DOCX and committed in verified 5-page checkpoints. The raw source remains unchanged.
-
-## Episode 3 latest checkpoint
-- File: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
+## Episode 3
+- Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
 - Completed: pages 1–45 of 45
-- Commit: `ee12b40bb96cf8b956297f9ff73b743558abe61b`
-- Read-back verified: yes
+- Translation checkpoint commit: `ee12b40bb96cf8b956297f9ff73b743558abe61b`, read-back verified.
 - Technical Points Research: `03_Technical_Points_Research/Episode_03_Demand_Supply_Technical_Points.md` — commit `505003abc3f6f15c5855affafd8407d6f2848091`, read-back verified.
 - Trading Strategy Research: `04_Trading_Strategy_Research/Episode_03_Demand_Supply_Trading_Strategy.md` — commit `6ff314c4bc16df7bc8aba2756ce6be1d48a08967`, read-back verified.
-- Next: resume Episode 4 pages 26–30.
+- Note: Episode 3 was reconstructed from the original DOCX because the prior-chat translation was not preserved in the repository. The raw source remains unchanged.
 
-## Episode 4 latest checkpoint
-- File: `02_Bangla_Translations/Episode_04_Bangla_Translation.md`
-- Completed: pages 1–47 of 47
-- Final translation commit: `96d53369a61b6f27a5dd48123b2d22112cc55cec` (pages 46–47 committed; read-back verified)
-- File read-back verified: yes
-- Technical Points Research: `03_Technical_Points_Research/Episode_04_Zone_Marking_Technical_Points.md` — commit `55ac938e661057a80a5a4b8be99a0786f6159b18`, read-back verified.
-- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_04_Entry_Stoploss_Trading_Strategy.md` — commit `6f2b2b77f75b4bf51350dab9c815f661cb0b185c` (2:1 target and Demand/Supply entry rules; verified), read-back verified.
-- Episode 4 complete: translation 47/47 and both research documents committed.
-- Next: Episode 5.
+## Episode 4 — Best Way to Mark Entry, Stoploss and Target
+- Raw source: ChatGPT Library DOCX, 47 pages; raw file unchanged.
+- Translation: `02_Bangla_Translations/Episode_04_Bangla_Translation.md`
+- Completed: pages 1–47 of 47, all 47 page headings checked in correct order.
+- Latest translation-file commit: `a090dcf11ecd21fea8352ed9c30325727e8d099f`; read-back verified.
+- Recovery / correction history:
+  - Pages 6–20 backfilled from original DOCX: `25d0dc88931814dc3b1fa280de184e3ca4dd302f`.
+  - Page 20 boundary corrected: `a8c3311fd272deb59c8dab708c7408a8302403e9`.
+  - Pages 36–40 boundaries corrected against original DOCX: `44c184f7bf8121daff6bce1837294d6bad0f03de`.
+  - Final status and source verification note: `a090dcf11ecd21fea8352ed9c30325727e8d099f`.
+- Technical Points Research: `03_Technical_Points_Research/Episode_04_Entry_Stoploss_Target_Technical_Points.md` — commit `fbdee2b5c77bcfadeae29f19ce3f7960c6337458`, read-back verified.
+- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_04_Entry_Stoploss_Target_Trading_Strategy.md` — commit `92398e65b102ad16a0ba94672bf6c50d6cd68042`, read-back verified.
+- Episode 4 complete: translation and both separate research documents committed and verified.
 
 ## Episode inventory found in ChatGPT Library
-Episodes found: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
-Episodes 1, 2, and 17 were not found in the prior Library inventory. Recheck only if new source files are added.
+Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
+Episodes 1, 2, and 17 were not found in the earlier inventory. Recheck if new source files are added.
+- Next episode to inspect: Episode 5.
 
 ## Resume protocol
 1. Read this tracker and inspect the latest GitHub commits.
-2. Fetch the current translation file and its SHA before appending.
-3. Read the next 5 pages from the original Hindi DOCX.
-4. Translate faithfully, preserving timestamps and page order.
-5. Commit the full updated file and verify by reading it back.
-6. Update this tracker with the new verified status.
-7. After all translation pages for an episode are complete, create and commit the two separate research documents.
-
-
-## Episode 5 latest checkpoint
-- Raw Transcript: `Hindi Trading Psychology _ Your Mind vs News _ Trading in the Zone _ Episode_ 5.docx` — 51 pages in Library.
-- Translation: `02_Bangla_Translations/Episode_05_Bangla_Translation.md`
-- Completed: pages 1–5 of 51.
-- Latest checkpoint commit: `2e9e92a239abc5178420d3897b1afbabcde4161c` (pages 1–5 committed; read-back verified).
-- Next: pages 6–10.
+2. Search the Library for the next incomplete Episode's original Hindi DOCX.
+3. Fetch the existing translation file and SHA before appending.
+4. Read the next 5 source pages from the original DOCX.
+5. Translate faithfully, preserving timestamps, page order, examples and explanations.
+6. Commit the complete updated translation file and verify by reading it back.
+7. Update this tracker after each verified checkpoint.
+8. After all pages are translated and page boundaries verified, create and commit the two separate research documents.
+9. Do not move to the next Episode until all three documents are committed and verified.
