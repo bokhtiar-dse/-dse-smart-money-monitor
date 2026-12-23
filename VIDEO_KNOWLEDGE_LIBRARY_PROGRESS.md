@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, 56 pages | 30/56 pages | In progress; pages 1–30 committed and verified | Pending until translation complete | Next pages 31–35 |
+| 15 — Revision Class | Yes, 56 pages | 35/56 pages | In progress; pages 1–35 committed and verified | Pending until translation complete | Next pages 36–40 |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -1232,3 +1232,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source timestamps retained for pages 26–30: 1:02:59, 1:03:40, 1:04:22, 1:05:06, 1:05:47, 1:06:31, 1:07:12, 1:07:52, 1:08:34, 1:09:15, 1:09:55, 1:10:36, 1:11:17, 1:11:57, 1:12:39, 1:13:20, 1:14:02, 1:14:42.
 - Unclear OCR/chart figures were not reconstructed. Page 30 ends mid-explanation about Stop Loss placement; continuation is not invented. Raw Hindi DOCX unchanged.
 - Episode 15 progress: 30/56 pages. Next batch: pages 31–35.
+
+
+## Episode 15 translation checkpoint — pages 31–35 — 2026-12-23
+- Original Hindi DOCX pages 31–35 read from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 31–35 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `80b33a089d214dde290a95c2d721e944fcab5237`; timestamp/boundary correction commits: `593582c4aa87672a341ee50f4848eea54baf2961` and `befd624dcf14ad973b6d9a6a9ba989bd93b1eefd`.
+- Topics: 2:1 Risk–Reward target; Exceptional Demand/Supply Zone Marking; exceptional Leg-in/Leg-out and Distal Line; Daily/Weekly/Monthly and larger timeframes; speaker's interpretation of news versus chart reaction; Trading Psychology and rule-based discipline; Candle logic and Price Action; Closing Concept, Zone validation and invisible Leg-out possibilities.
+- Source timestamps retained: 1:15:24, 1:16:06, 1:16:48, 1:17:30, 1:18:11, 1:18:52, 1:19:33, 1:20:13, 1:20:54, 1:21:35, 1:22:15, 1:22:56, 1:23:38, 1:24:23, 1:25:04, 1:25:44, 1:26:25, 1:27:05.
+- OCR-unclear Target amount on page 31 was not guessed. Speaker's market/news claims are attributed to the speaker, not presented as independently verified facts. Page 35 ends mid-sentence; continuation is not invented. Raw Hindi DOCX unchanged.
+- Episode 15 progress: 35/56 pages. Next batch: pages 36–40.
