@@ -253,3 +253,32 @@ def align_causal_trend(lower_data, higher_data):
     right = higher_state.sort_values("Date")
     merged = pd.merge_asof(left, right, on="Date", direction="backward")
     return merged["Trend"].fillna(0).to_numpy(dtype=int) == 1
+
+
+def summarize_smc_trade_slice(trades):
+    """Recalculate compounded 1%-risk metrics for a chronological trade slice."""
+    if trades is None or trades.empty:
+        return {"Trades": 0, "Win Rate %": None, "Profit Factor": None,
+                "Net Return %": None, "Max Drawdown %": None, "Average R": None}
+    t = trades.sort_values(["Entry Date", "Exit Date"]).copy()
+    r = pd.to_numeric(t["R Multiple"], errors="coerce").dropna()
+    if r.empty:
+        return {"Trades": 0, "Win Rate %": None, "Profit Factor": None,
+                "Net Return %": None, "Max Drawdown %": None, "Average R": None}
+    equity = 100.0
+    peak = 100.0
+    drawdowns = []
+    for value in r:
+        equity *= (1.0 + 0.01 * float(value))
+        peak = max(peak, equity)
+        drawdowns.append((equity / peak - 1.0) * 100.0)
+    wins = r[r > 0].sum()
+    losses = abs(r[r <= 0].sum())
+    return {
+        "Trades": int(len(r)),
+        "Win Rate %": float((r > 0).mean() * 100.0),
+        "Profit Factor": float(wins / losses) if losses > 0 else (float("inf") if wins > 0 else 0.0),
+        "Net Return %": float(equity - 100.0),
+        "Max Drawdown %": float(min(drawdowns)) if drawdowns else 0.0,
+        "Average R": float(r.mean()),
+    }
