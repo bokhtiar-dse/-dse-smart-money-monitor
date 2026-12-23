@@ -5759,21 +5759,8 @@ if _db_ready:
             file_name="dse_16_share_smc_summary.csv",
             mime="text/csv"
         )
-        if not _smc_all_trades.empty:
-            st.subheader("All SMC trades")
-            st.dataframe(_smc_all_trades, use_container_width=True, hide_index=True)
-            _trades_tsv = _smc_all_trades.to_csv(index=False, sep="\t")
-            st.components.v1.html(
-                "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
-                "onclick='navigator.clipboard.writeText(" + json.dumps(_trades_tsv) + ").then(()=>this.innerText=\"Copied!\").catch(()=>this.innerText=\"Copy failed\")'>"
-                "📋 Copy all trades</button>", height=42
-            )
-            st.download_button(
-                "Download all SMC trades CSV",
-                _smc_all_trades.to_csv(index=False).encode("utf-8"),
-                file_name="dse_16_share_smc_trades.csv",
-                mime="text/csv"
-            )
+        # Detailed trade rows remain stored in session state for internal analysis,
+        # but are intentionally hidden from the page. Show only the analysis summary.
     elif st.session_state.get("smc_batch_summary") is not None:
         st.caption("Last completed 16-share SMC batch result")
         st.dataframe(st.session_state["smc_batch_summary"], use_container_width=True, hide_index=True)
@@ -5783,14 +5770,7 @@ if _db_ready:
             "onclick='navigator.clipboard.writeText(" + json.dumps(_saved_summary_tsv) + ").then(()=>this.innerText=\"Copied!\").catch(()=>this.innerText=\"Copy failed\")'>"
             "📋 Copy summary table</button>", height=42
         )
-        _smc_saved_trades = st.session_state.get("smc_batch_trades", pd.DataFrame())
-        if _smc_saved_trades is not None and not _smc_saved_trades.empty:
-            _saved_trades_tsv = _smc_saved_trades.to_csv(index=False, sep="\t")
-            st.components.v1.html(
-                "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
-                "onclick='navigator.clipboard.writeText(" + json.dumps(_saved_trades_tsv) + ").then(()=>this.innerText=\"Copied!\").catch(()=>this.innerText=\"Copy failed\")'>"
-                "📋 Copy all trades</button>", height=42
-            )
+        # Keep the detailed trade dataset available internally; do not render it here.
 
     st.subheader("SQURPHARMA — First Storage Test")
     _sq_test = st.button(
