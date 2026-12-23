@@ -540,7 +540,7 @@ Episode 6 checkpoint update:
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
-| 12 — Moving Average and their Correlation | Yes, 53 pages | 40/53 pages | Pending | Pending | Resume pages 41–45 |
+| 12 — Moving Average and their Correlation | Yes, 53 pages | 45/53 pages | Pending | Pending | Resume pages 46–50 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -801,4 +801,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 40 ends during the caution that Golden Crossover should not trigger an automatic Buy; continuation not invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 12 translation progress: 40/53 pages. Next batch: pages 41–45.
+- Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
+
+
+## Episode 12 translation checkpoint — pages 41–45 — 2026-12-23
+- Original Hindi DOCX pages 41–45 read directly from Library file `file_00000000ccb8921193cd6d32fd2cfbdf`; raw source remains unchanged.
+- Bangla translation pages 41–45 appended; previous pages 1–40 preserved.
+- Translation commit: `e3fa173fbdf57c90ade7d5136e54f07338d9b3c6`; fetched back and verified; current translation blob SHA: `55f928a40fff06f4cbc4d543bbefa8e2f37c6fdc`.
+- Read-back audit: exactly 45 sequential page headings (1–45); all source timestamps from pages 41–45 present.
+- Topics: conventional Golden/Death Crossover entry-exit limitations; lagging signals; Demand/Supply zone priority; Crossover as optional extra Trade Score only; alignment near Proximal/Distal and Leg-in/Leg-out.
+- Page 45 ends mid-discussion of an aggressive entry near the setup range; continuation not invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 12 translation progress: 45/53 pages. Next batch: pages 46–50.
 - Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
