@@ -1067,7 +1067,7 @@ Quarterly Chart-এও দেখা যাচ্ছে, Price Quarterly Demand Z
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৩৫ / ৫১
 - এই Checkpoint: পৃষ্ঠা ৩১–৩৫
-- Translation commit: pending verification
+- Translation commit: `8f917da18bd62bab836286f03b528be3e626b076` — commit ও read-back verified
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
