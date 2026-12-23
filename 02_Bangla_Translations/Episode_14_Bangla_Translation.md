@@ -118,6 +118,28 @@ Price ধারাবাহিকভাবে নিচে নামার প�
 
 ## পৃষ্ঠা ৪
 
+**8:21 — নতুন Daily Demand Zone-এ Entry ও Stop-loss**
+
+প্রথম Daily Supply Zone ভেঙে Distal-এর ওপরে Close হলে, নতুন তৈরি হওয়া Daily Demand Zone-কে Trade করার কথা বলা হয়েছে।
+
+যদি Narrow Base বা Single Base থেকে Explosive Candle তৈরি হয়, তাহলে Wick-to-Wick Entry ব্যবহার করা যেতে পারে। অন্যথায় Body-to-Wick Entry বিবেচনা করা হবে। Entry হবে নতুন Daily Demand Zone-এ এবং Stop-loss থাকবে সেই Zone-এর নিচে।
+
+অর্থাৎ আগে যে বড় Monthly Demand Zone-এর পুরো Range Trade করার কথা ভাবা হচ্ছিল, এখন তার পরিবর্তে নতুন Daily Structure-এর ছোট Range Trade করা হবে।
+
+**9:01 — Confirmation কেন গুরুত্বপূর্ণ**
+
+বক্তা ব্যাখ্যা করেন, Price ওপর থেকে নিচে নামার সময় Selling Pressure থাকে। Price Demand Zone-এ পৌঁছালে সেখানে Pending Buying Order সক্রিয় হয়ে Price-কে উপরে তুলতে চেষ্টা করে। কিন্তু ওপরের কোনো Supply Zone থাকলে Selling Pressure আবার Price-কে নিচে নামাতে পারে।
+
+যদি সেই Selling Pressure কাটিয়ে Daily Candle Supply Zone-এর Distal-এর ওপরে Close করতে পারে, তাহলে এটি ইঙ্গিত দেয় যে Higher Timeframe Demand Zone-এর Pending Buy Order শক্তিশালী হতে পারে। Price Supply Zone ভেঙে উপরে Close করার মাধ্যমে সেই শক্তির প্রমাণ দিচ্ছে—এটাই বক্তার ব্যাখ্যা।
+
+**9:42 — Supply Zone ভাঙা Higher Timeframe Demand-এর শক্তির প্রমাণ**
+
+বক্তা বলেন, Monthly Demand Zone কতটা শক্তিশালী, তা বোঝার জন্য নিকটবর্তী Daily Supply Zone ভাঙতে দেওয়া যেতে পারে। যদি Price সেই Supply Zone ভেঙে তার ওপরে Close করে, তাহলে এটি Monthly Demand Zone-এর পক্ষে একটি Confirmation হিসেবে কাজ করতে পারে।
+
+---
+
+## পৃষ্ঠা ৫
+
 **9:42-এর ধারাবাহিকতা — Confirmation ছাড়া Price আবার নিচে নেমে যেতে পারে**
 
 বক্তা বলেন, Daily Supply Zone ভাঙার Confirmation না এলে Price Demand Zone থেকে সামান্য উপরে উঠে আবার নিচে নেমে যেতে পারে অথবা Sideways Range তৈরি করতে পারে। তাই শুধু Green Candle তৈরি হওয়া বা Price সামান্য উপরে ওঠাকে যথেষ্ট Confirmation ধরা যাবে না।
@@ -151,11 +173,7 @@ Target নির্ধারণে Supply Zone-এর Timeframe ও Quality গ�
 - প্রথম পদ্ধতিতে Monthly Demand Zone-এর বড় Range সরাসরি Trade করা হয়। এতে Entry ও Stop-loss-এর দূরত্ব বেশি হতে পারে, Risk-Reward অনুকূল নাও হতে পারে এবং Zone কাজ করবে কি না সে বিষয়ে অনিশ্চয়তা থাকে।
 - দ্বিতীয় পদ্ধতিতে Price Zone-এ আসার পর Daily Supply Zone Break ও Distal-এর ওপরে Close হওয়ার Confirmation-এর জন্য অপেক্ষা করা হয়। এরপর নতুন Daily Demand Zone-এর ছোট Range Trade করা হয়।
 
-বক্তকের ব্যাখ্যা অনুযায়ী, দ্বিতীয় পদ্ধতিতে অতিরিক্ত Confirmation পাওয়া যায় এবং ছোট Range-এর কারণে Risk-Reward তুলনামূলক ভালো হতে পারে। তবে এটি নিশ্চিত Accuracy বা লাভের নিশ্চয়তা নয়; Setup-এর মান ও বাস্তব Price Action যাচাই করতে হবে।
+বক্তার ব্যাখ্যা অনুযায়ী, দ্বিতীয় পদ্ধতিতে অতিরিক্ত Confirmation পাওয়া যায় এবং ছোট Range-এর কারণে Risk-Reward তুলনামূলক ভালো হতে পারে। তবে এটি নিশ্চিত Accuracy বা লাভের নিশ্চয়তা নয়; Setup-এর মান ও বাস্তব Price Action যাচাই করতে হবে।
 
----
-
-## পৃষ্ঠা ৫
-
-**পৃষ্ঠা ৫-এর শেষাংশ:** এই পৃষ্ঠার শেষ দৃশ্যমান বক্তব্যে বক্তা আগের বড় Range-এর পরিবর্তে Confirmation-সহ নতুন Daily Demand Zone-এর ছোট Range Trade করার সুবিধা ব্যাখ্যা করছেন। এখানে বক্তব্য চলমান; পরবর্তী পৃষ্ঠার অংশ এই অনুবাদে যোগ করা হয়নি।
+**পৃষ্ঠা ৫-এর শেষাংশ:** মূল Transcript-এর এই পৃষ্ঠার শেষে বক্তা Confirmation-সহ নতুন Daily Demand Zone-এর ছোট Range Trade করার সুবিধা ব্যাখ্যা করছেন। এখানে বক্তব্য চলমান; পরবর্তী পৃষ্ঠার অংশ এই অনুবাদে যোগ করা হয়নি।
 
