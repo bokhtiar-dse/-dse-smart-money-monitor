@@ -888,3 +888,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 15 ends during discussion of repeated EMA 20 tests; no continuation invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 15/64 pages. Next batch: pages 16–20.
+
+
+## Episode 13 translation checkpoint — pages 16–20 — 2026-12-23
+- Original Hindi DOCX pages 16–20 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 16–20 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–15 preserved.
+- Translation commit: `18d15ca5beb1fd9a23e2976e80a016e203f68532`; fetched back and verified; current translation blob SHA: `5d8ec4fb00e5bda28487854e6ecddc6f521fb221`.
+- Read-back audit: 20 page headings found; sequential 1–20: PASS.
+- Source timestamps for pages 16–20 checked: all 19 timestamps present.
+- Topics: EMA 20 weakening after repeated tests and changing slope; Supply/Demand priority; avoiding EMA use in sideways markets; EMA as trade-management context rather than standalone entry/exit; chart line styling; personal stock tracking vs portfolio investing; resuming multi-timeframe trend analysis.
+- Page 20 ends during Weekly Timeframe review; no continuation invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 20/64 pages. Next batch: pages 21–25.
