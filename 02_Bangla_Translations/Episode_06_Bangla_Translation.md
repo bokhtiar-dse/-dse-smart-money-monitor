@@ -748,6 +748,7 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 - Raw Transcript: 59 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৫৫ / ৫৯
 - এই Checkpoint: পৃষ্ঠা ৫১–৫৫
+- Pages 51–55 translation commit: `94bcc65420b35d604fb14705f1c94d902a0454b2` (read-back verified).
 - Pages 46–50 translation commit: `98378c96f0279c9fd03adfe9e9b8c316194ded33` (read-back verified).
 - Pages 41–45 translation commit: `90765da6307261916d42d97e79cdcf6695643879` (read-back verified).
 - Pages 36–40 translation commit: `abf7de3d2fd6472e16d0ff22402d5f5299eaac37` (read-back verified).
