@@ -19,7 +19,7 @@ Last verified: 2026-12-23
 |---|---|---:|---|---|---|
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Episode 3 complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Complete — verified | Complete — verified | Episode complete |
-| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Pending — create now | Pending — create now | Create both research documents |
+| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Complete — verified | Complete — verified | Episode complete |
 
 ## Important recovery note
 Episode 3 had previously been translated in an earlier Chat, reportedly pages 1–45, and research notes were drafted there. However, the complete translated text and research documents were not present in GitHub or the Library when checked on 2026-12-23. The complete prior text could not be recovered from available prior-chat context. To avoid fabricating or claiming that unsaved work is preserved, Episode 3 is being reconstructed from the original Hindi DOCX and committed in verified 5-page checkpoints. The raw source remains unchanged.
