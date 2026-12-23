@@ -63,6 +63,7 @@ Last verified: 2026-12-23
 - Pages 46–50 translation commit: `6b1e24226254fda760e33140ad3b055e2f4e6d90` (read-back verified; an earlier duplicate append commit also exists: `daae3561e78b684815304b07b00b5f2d5b446908`).
 - Page 51 final translation commit: `fb399733546e74ffc911b990518eda0f9b642020` (read-back verified).
 - Final translation file read-back: all page headings 1–51 present; source page 51 checked against original DOCX.
+- Final translation verification metadata commit: `3849e7b92500d3324408e27cf694570ab9761496` (read-back verified).
 - Episode 5 complete: all 51 translation pages and both separate research documents committed and read-back verified.
 - Next: inspect Episode 6 raw DOCX and begin its translation.
 
