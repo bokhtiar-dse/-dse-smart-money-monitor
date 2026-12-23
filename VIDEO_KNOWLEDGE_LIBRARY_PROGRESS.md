@@ -1140,3 +1140,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Speaker's personal trading and Option examples are attributed, not endorsed. Unclear OCR fragments and unshown continuation are not invented. Page 45 ends mid-discussion; continuation is not fabricated.
 - Episode 14 translation progress: 45/51 pages. Next batch: pages 46–50.
 - Raw Hindi DOCX remains unchanged.
+
+
+## Episode 14 checkpoint — pages 46–50 — 2026-12-23
+- Original Hindi DOCX pages 46–50 read directly from ChatGPT Library; raw source remains unchanged.
+- Complete Bangla translation pages 46–50 appended to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`.
+- Translation commit: `2b8f6707b8164a41f76cddd6c1bc504182e807c6`; translation blob SHA: `c86f8cbb6e4ec327eeb051a8ee3c3d9951c3d2ba`.
+- Topics: Group Q&A and revision schedule; All-Time Low trend/bottom confirmation using consecutive Demand breaks; job alongside trading; MIT/WIT and bracket orders; daily research discipline; 100-trade practice and 0.5% stop-loss example; workstation/multiple monitors; job-leaving decision caution; Trade Score cross-check and closing Q&A.
+- Speaker's trading claims, career views and hardware examples are attributed as his opinions, not universal guarantees or requirements. OCR fragments are not reconstructed. Source page 50 ends with the session closing and page 51 remains to be translated.
+- Episode 14 translation progress: 50/51 pages. Next batch: page 51.
+- Raw Hindi DOCX remains unchanged.
