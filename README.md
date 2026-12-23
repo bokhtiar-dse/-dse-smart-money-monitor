@@ -66,3 +66,9 @@ Episode 10 (Risk Management in Stock Market) is complete:
 - [Trading Strategy Research](04_Trading_Strategy_Research/Episode_10_Trading_Strategy_Research.md)
 
 Raw Hindi source transcripts are preserved unchanged in ChatGPT Library. Research-derived rules remain candidates until validated with DSE data.
+
+
+### Episode 16 — Sectoral Analysis
+- [Complete Bangla Translation](02_Bangla_Translations/Episode_16_Bangla_Translation.md)
+- [Technical Points Research](03_Technical_Points_Research/Episode_16_Technical_Points_Research.md)
+- [Trading Strategy Research](04_Trading_Strategy_Research/Episode_16_Trading_Strategy_Research.md)
