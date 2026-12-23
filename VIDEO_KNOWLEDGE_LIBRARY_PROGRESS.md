@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Translation complete; 70/70 pages committed and verified | Pending research documents | Translation complete; create Technical Points and Trading Strategy Research |
+| 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1442,3 +1442,11 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Top-down Analysis before Sector confluence; ICICI Bank vs HDFC Bank context; Nifty/Bank Nifty support; Sector Time Frame independence; Q&A; Sun Pharma/Nifty Pharma relative performance; episode summary.
 - Episode 16 Bangla translation is complete. Technical Points Research and Trading Strategy Research remain pending.
 - Raw Hindi DOCX remains unchanged. Speaker's forecasts and performance claims remain attributed to the speaker, not verified recommendations. No changes to the approved 13-point Technical Points Engine.
+
+
+## Episode 16 research completion — 2026-12-23
+- Translation file: `02_Bangla_Translations/Episode_16_Bangla_Translation.md` — 70/70 pages; final translation commit `0377e940c922064eee98e39144d89278f29732a4`; fetched back and verified.
+- Technical Points Research created: `03_Technical_Points_Research/Episode_16_Technical_Points_Research.md`; commit `39c3972981ebd104af286121efababd49274b2b5`; fetched back and verified.
+- Trading Strategy Research created: `04_Trading_Strategy_Research/Episode_16_Trading_Strategy_Research.md`; commit `785b126cd4e50a935e210af263a3681ca4e7491e`; fetched back and verified.
+- Research preserves the approved 13-point maximum. Sector Support remains 1 point; no new score or automatic trading rule is approved.
+- Master Index and README links are being updated in this completion checkpoint.
