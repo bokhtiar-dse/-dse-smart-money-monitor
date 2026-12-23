@@ -190,16 +190,192 @@ MA যদি 3 থেকে 6-এর মধ্যে থাকে এবং র�
 
 ---
 
+
+
+## পৃষ্ঠা ১১
+
+**30:50 — Trading Purpose অনুযায়ী Higher Timeframe-এর উদাহরণ**
+
+Quarterly Income Trade হলে Location বা Higher Timeframe হবে Quarterly; Monthly Income Trade হলে হবে Monthly; আর Half-yearly Income Trade-এর ক্ষেত্রে Higher Timeframe হবে Half-yearly। Yearly Income Trade হলে Higher Timeframe হবে Yearly।
+
+এখানে একই ধরনের সংক্ষিপ্ত নামের কারণে বিভ্রান্তি হতে পারে। তাই বক্তা Table-এ সংক্ষিপ্ত রূপ না লিখে পুরো নাম লিখে দিচ্ছেন, যাতে Yearly এবং Half-yearly Income Trade গুলিয়ে না যায়।
+
+**31:30 — Descending Order-এ Timeframe সাজানো**
+
+Table আরও বড় করলে Yearly, Half-yearly, Quarterly, Monthly, Weekly এবং Daily—এভাবে সাজানো যায়। তবে আপাতত এত বড় Table মনে রাখার প্রয়োজন নেই। শুধু মনে রাখতে হবে, Timeframe-গুলো Descending Order-এ সাজানো হচ্ছে।
+
+Yearly-এর পর Half-yearly, তার পর Quarterly, Monthly, Weekly এবং Daily। অর্থাৎ বড় Timeframe থেকে ছোট Timeframe-এর দিকে নামতে হবে।
+
+**32:12 — চারটি Trading Purpose-এর জন্য Timeframe Set**
+
+এখন আপাতত চারটি Trading Purpose নিয়ে কাজ করা হচ্ছে। Monthly Income Trade-এর জন্য Monthly, Weekly ও Daily Timeframe; Weekly Income Trade-এর জন্য Weekly, Daily ও 60 Minutes; Daily Income Trade-এর জন্য Daily, 60 Minutes ও 15 Minutes; আর Hourly/Intraday Income Trade-এর জন্য 60 Minutes, 15 Minutes ও 5 Minutes ব্যবহার করা হবে।
+
+**32:53 — 60, 75, 125 ও 240 মিনিটের বিকল্প**
+
+বক্তা ব্যাখ্যা করছেন, 60 মিনিটের পরের উপযুক্ত Lower Timeframe হিসেবে 15 Minutes এবং তার পরেরটি 5 Minutes নেওয়া হয়েছে। 60 মিনিটের পরে 30 বা 45 মিনিট নেওয়ার পরিবর্তে তাঁর শেখানো পদ্ধতিতে 15 মিনিটকে উপযুক্ত ধাপ হিসেবে দেখানো হচ্ছে।
+
+তবে 60 Minutes-এর জায়গায় চাইলে 75 Minutes-ও নেওয়া যেতে পারে। একইভাবে Table-এর অন্য 60 Minutes-এর জায়গাতেও 75 Minutes ব্যবহার করা সম্ভব। বক্তা আরও কয়েকটি Timeframe—60, 75, 125 এবং 240 Minutes—উল্লেখ করছেন। এগুলোর প্রত্যেকটির আলাদা ভূমিকা আছে; কোনটি বেশি উপযোগী, তা পরবর্তী সময়ে ব্যাখ্যা করা হবে।
+
+## পৃষ্ঠা ১২
+
+**33:35 — Timeframe নির্বাচন ও প্রয়োজনে পরিবর্তন**
+
+60, 75, 125 এবং 240 Minutes—এই চারটি Timeframe-এর প্রয়োজনীয়তা আলাদা। আপাতত 60 অথবা 75 Minutes—যেকোনোটি নেওয়া যেতে পারে। অনুশীলন ও অভিজ্ঞতার সঙ্গে সঙ্গে বোঝা যাবে কোনটির ওপর বেশি Focus করা দরকার।
+
+ভবিষ্যতে কোনো নির্দিষ্ট Timeframe-এ প্রয়োজনীয় তথ্য না পাওয়া গেলে আরও ছোট Timeframe ব্যবহার করা যেতে পারে। যেমন, 5 Minutes-এ কোনো বিষয় পরিষ্কার না হলে 3 Minutes দেখা যেতে পারে; 15 Minutes-এ না পাওয়া গেলে 25 বা 10 Minutes দেখা যেতে পারে। তবে আপাতত Table-টি সহজ রাখার জন্য এই অতিরিক্ত বিকল্পগুলো বাদ দেওয়া হচ্ছে।
+
+**34:20 — Trading Style-এর পার্থক্য**
+
+Trading Purpose আসলে Trading Style-এর সঙ্গে সম্পর্কিত। Intraday Trading-এর মধ্যেও দ্রুত Trade নিয়ে দ্রুত বেরিয়ে আসার ধরন আছে; আবার এমন Trade-ও আছে, যেটি সম্পন্ন হতে এক, দুই বা তিন ঘণ্টা লাগতে পারে।
+
+Weekly Income Trade বলতে Daily-এর চেয়ে দীর্ঘ সময়ের Trade বোঝানো হচ্ছে—যেমন চার-পাঁচ দিন বা এক-দুই সপ্তাহ। Monthly Income Trade-এর ক্ষেত্রে সময় আরও দীর্ঘ হতে পারে—১৫ দিন, ২০ দিন, এক মাস, দেড় মাস বা দুই মাস।
+
+অর্থাৎ Trading Purpose যত দীর্ঘ হবে, সংশ্লিষ্ট Timeframe-ও তত বড় হবে।
+
+**35:01 — নিজের Trading Style অনুযায়ী প্রথম Timeframe খুলুন**
+
+Intraday Trading-এর মধ্যেও ভিন্ন ভিন্ন ধরন আছে। কেউ Trade নেওয়ার পর খুব দ্রুত বিক্রি করেন, আবার কেউ কিছু সময় ধরে রাখেন। এগুলো Intraday Trading-এরই ভিন্ন Style।
+
+এভাবে চারটি Trading Style-এর পাশাপাশি আরও দীর্ঘ সময়ের Trading Style-ও থাকতে পারে। যে Trading Style-ই নির্বাচন করা হোক, প্রথমে সেই Style-এর জন্য নির্ধারিত Higher/Location Timeframe খুলতে হবে। সেখানে প্রথমে সিদ্ধান্ত নিতে হবে—এই Stock-এ Buyer হওয়া উচিত, নাকি Seller।
+
+**35:43 — Swing Trade-এর উদাহরণ**
+
+ধরা যাক, কেউ Swing Trade খুঁজছেন। তখন তাঁর নির্বাচিত Trading Purpose অনুযায়ী Higher Timeframe খুলে প্রথমে Buyer না Seller—সেই Overall View নির্ধারণ করতে হবে।
+
+**36:27 — দীর্ঘ সময়ের Trade হলে Monthly Timeframe-এর ভূমিকা**
+
+কেউ যদি ১০ দিন, ১৫ দিন, এক মাস বা দুই মাস ধরে রাখার মতো Trade খুঁজতে চান, তাহলে Monthly Timeframe-এ Overall View দেখা যেতে পারে।
+
+এখানে Monthly Chart-এ Entry, Stop-loss বা Target Plot করা হবে না। Monthly Timeframe শুধু এই ধারণা দেবে যে Stock-এ Buyer হওয়া উচিত, নাকি Seller। Entry ও Stop-loss-এর জন্য পরবর্তী Timeframe ব্যবহার করা হবে।
+
+## পৃষ্ঠা ১৩
+
+**37:07 — Location বা Curve Marking-এর উদ্দেশ্য**
+
+Higher Timeframe-এ শুধু এই বিষয়টি দেখা হবে—আমাদের Buyer হতে হবে, নাকি Seller। একেই Location Marking বা Curve Marking বলা হচ্ছে।
+
+Location Marking কীভাবে করতে হয় এবং কেন করতে হয়, তা এখন Practicalভাবে শেখানো হবে। এর উদ্দেশ্য হলো Overall Market Location বুঝে Long না Short—সেই ধারণা পাওয়া। এরপর অন্য দুটি Timeframe-এর কাজ শেখানো হবে।
+
+**37:49 — PNB Housing-এর Monthly Chart-এ উদাহরণ**
+
+বক্তা PNB Housing-এর Chart খুলছেন। এখানে Monthly Timeframe নির্বাচন করা হয়েছে। এই উদাহরণে Monthly Income Trade-এর Location Marking দেখানো হবে।
+
+এটি শুধু একটি উদাহরণ। Weekly বা Daily Timeframe খুললে সেগুলোর ভিত্তিতেও সংশ্লিষ্ট Trading Purpose-এর Location Marking করা যেত। একসঙ্গে সব Timeframe-এর উদাহরণ দেখানো সম্ভব নয় বলে Monthly Chart দিয়ে শুরু করা হচ্ছে।
+
+**38:30 — Monthly Chart-এ শুধু Location Marking**
+
+এখন Monthly Chart-এ Location Marking করা হচ্ছে; Trend Analysis নয়। Monthly Chart খোলা হয়েছে বলে এমন ভাবার প্রয়োজন নেই যে সবসময় Monthly Income Trade-ই করতে হবে। যে Trading Purpose নির্বাচন করা হবে, সেই অনুযায়ী Higher Timeframe নেওয়া হবে।
+
+**39:12 — Current Market Price এবং Fresh Demand/Supply Zone চিহ্নিত করা**
+
+প্রথমে Chart-এর Current Market Price (CMP) চিহ্নিত করতে হবে। চলমান Monthly Candle এখনো Close হয়েছে কি না, তা এখানে গুরুত্বপূর্ণ নয়; বর্তমান Market Price-ই দরকার। CMP-তে একটি Horizontal Line টানা হবে।
+
+এরপর Demand Zone খুঁজতে হবে Look Left and Down পদ্ধতিতে এবং Supply Zone খুঁজতে হবে Look Left and Up পদ্ধতিতে। একটি Fresh Demand Zone এবং একটি Fresh Supply Zone Mark করতে হবে। এই দুটিই Fresh হওয়া প্রয়োজন।
+
+## পৃষ্ঠা ১৪
+
+**39:53 — Fresh Demand Zone Mark করা**
+
+Look Left and Down করলে একটি Green Exciting Candle, একটি Base Candle এবং Leg-in Candle দেখা যাচ্ছে। এটি একটি RBR Pattern এবং এখানে Single Base Candle রয়েছে।
+
+এই Demand Zone Mark করার সময় Proximal Line ও Distal Line নির্ধারণ করতে হবে। বক্তা Zone-টিকে Fresh হিসেবে চিহ্নিত করছেন এবং CMP-র জন্য একটি Horizontal Line রেখেছেন। এভাবে Fresh Demand Zone Mark করা হলো।
+
+**40:36 — Fresh Supply Zone Mark করা**
+
+এবার Supply Zone-এর দিকে যেতে হবে। Price-এর আগের Drop থেকে Supply-এর Origin খুঁজতে হবে। এখানে Base Candle-এর সংখ্যা নিয়ে কারও তিনটি, কারও চারটি মত থাকতে পারে। বক্তা আপাতত চারটি Base Candle ধরে Marking দেখাচ্ছেন; তিনটি ধরে বিবেচনা করলেও যুক্তি ব্যাখ্যা করা হবে।
+
+চারটি Base Candle ধরলে Marking-এর নিয়ম অনুযায়ী Proximal Line হবে Lowest Body এবং Distal Line হবে Highest Wick। এভাবে Supply Zone-ও Mark করা হলো।
+
+**41:17 — Location Marking ও Curve Marking একই বিষয়**
+
+Location Marking এবং Curve Marking—দুটি নাম একই কাজ বোঝায়। বক্তা কখনো Location Marking, কখনো Curve Marking বললে বিভ্রান্ত হওয়া যাবে না।
+
+Location Marking-এর প্রথম ধাপ হলো:
+1. Current Market Price (CMP) Mark করা।
+2. সবচেয়ে কাছের একটি Fresh Demand Zone Mark করা।
+3. সবচেয়ে কাছের একটি Fresh Supply Zone Mark করা।
+
+এটাই Location/Curve Marking-এর প্রথম Step।
+
+**42:06 — Demand ও Supply-এর মধ্যবর্তী Area ভাগ করার প্রস্তুতি**
+
+দ্বিতীয় Step হলো Demand এবং Supply Zone-এর মধ্যবর্তী Area ভাগ করা। এজন্য প্রথম দিনের Class-এ করা Fibonacci Retracement Settings মনে করতে হবে।
+
+Retracement Settings-এ কিছু অপ্রয়োজনীয় Number সরিয়ে 33.33, 66.66 এবং 100 যোগ করা হয়েছিল। 0 থেকে 100 পর্যন্ত Range-কে তিনটি সমান ভাগে ভাগ করার জন্যই 33.33 ও 66.66 ব্যবহার করা হয়েছিল।
+
+**42:46 — Fibonacci Retracement Tool ব্যবহার**
+
+Retracement Tool-এর Shortcut হলো Ctrl + R। Tool নির্বাচন করে Supply Zone-এর Proximal Line-এ Click করতে হবে এবং Drag করে Demand Zone-এর Proximal Line-এ এনে Drop করতে হবে। অর্থাৎ Supply-এর Proximal Line থেকে Demand-এর Proximal Line পর্যন্ত Retracement Tool বসাতে হবে।
+
+## পৃষ্ঠা ১৫
+
+**43:28 — Demand ও Supply Proximal Line-এর মধ্যে Retracement বসানো**
+
+বক্তা আবার ধাপটি দেখাচ্ছেন। প্রথমে নিকটতম Fresh Demand Zone এবং নিকটতম Fresh Supply Zone Mark করতে হবে। এরপর এই দুই Zone-এর Proximal Line-এর মধ্যবর্তী Area-কে Retracement Tool দিয়ে ভাগ করতে হবে।
+
+**44:09 — Retracement Tool বসানোর দুইটি সমতুল্য পদ্ধতি**
+
+Ctrl + R চাপলে Mouse Cursor-এর সঙ্গে Retracement Tool যুক্ত হবে। এরপর দুইভাবে কাজটি করা যায়:
+- Supply Zone-এর Proximal Line থেকে Drag করে Demand Zone-এর Proximal Line-এ Drop করা।
+- Demand Zone-এর Proximal Line থেকে Drag করে Supply Zone-এর Proximal Line-এ Drop করা।
+
+দুটি পদ্ধতির ফল একই। এতে Demand ও Supply Zone-এর Proximal Line-এর মধ্যবর্তী Distance তিনটি সমান অংশে ভাগ হবে।
+
+**44:51 — তিনটি সমান অংশের উদাহরণ**
+
+উদাহরণে Price Range 450 থেকে 622 পর্যন্ত। Retracement Tool এই Range-কে তিনটি সমান অংশে ভাগ করেছে:
+- 450 থেকে 507
+- 507 থেকে 565
+- 565 থেকে 622
+
+প্রতিটি অংশ প্রায় 33.33% করে। এভাবেই Demand ও Supply-এর মধ্যবর্তী Area-কে তিনটি সমান ভাগে ভাগ করতে হবে।
+
+**45:33 — Location Marking-এর দ্বিতীয় Step**
+
+দ্বিতীয় Step-টি হলো Demand ও Supply-এর মধ্যবর্তী Area-কে Retracement Tool ব্যবহার করে তিনটি সমান অংশে ভাগ করা। অর্থাৎ Demand Zone-এর Proximal Line থেকে Supply Zone-এর Proximal Line, অথবা Supply Zone-এর Proximal Line থেকে Demand Zone-এর Proximal Line—যেকোনো দিক থেকে Tool বসানো যায়। দুই পদ্ধতিই একই ফল দেয়।
+
+**46:18 — তিনটি ভাগের নাম: Low, Equilibrium ও High on the Curve**
+
+এখন Rule Number One বলা হচ্ছে। Current Market Price (CMP) যদি Curve-এর Low অংশে Trade করে, তাহলে Action হবে Buy। বক্তা এখন তিনটি সমান ভাগের নাম দিচ্ছেন।
+
+**47:00 — Low, Equilibrium ও High on the Curve**
+
+তিনটি সমান অংশের মধ্যে নিচের অংশের নাম Low on the Curve, উপরের অংশের নাম High on the Curve এবং মাঝের অংশের নাম Equilibrium।
+
+এভাবে তিনটি অংশ হলো:
+1. Low on the Curve
+2. Equilibrium
+3. High on the Curve
+
+এগুলোর পাশাপাশি Demand Zone-এর নিজস্ব অংশ এবং Supply Zone-এর নিজস্ব অংশও রয়েছে। সেগুলো সমান দৈর্ঘ্যের হবে না। Demand ও Supply Zone-এর Width আলাদা হতে পারে; তাতে সমস্যা নেই। Retracement Tool দিয়ে মাঝের Area-কে তিনটি সমান ভাগে ভাগ করাই এখানে মূল বিষয়।
+
+**47:42 — Demand ও Supply Zone-এর Width আলাদা হতে পারে**
+
+Demand Zone-এর দৈর্ঘ্য ছোট এবং Supply Zone-এর দৈর্ঘ্য তুলনামূলক বড় হলেও এতে তিনটি সমান অংশ ভাগ করার নিয়ম বদলাবে না। Zone-এর নিজস্ব Marking Base Candle-এর নিয়ম অনুযায়ীই থাকবে। বক্তা এখান থেকে পরবর্তী ব্যাখ্যায় এগোচ্ছেন; আলোচনা পরবর্তী পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 7 — Multiple Time Frame Analysis
 - Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–১০ / ৫২
-- এই Checkpoint: পৃষ্ঠা ৬–১০
+- অনূদিত পৃষ্ঠা: ১–১৫ / ৫২
+- এই Checkpoint: পৃষ্ঠা ১১–১৫
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
+
+## Checkpoint Status
+
+- Episode: 7 — Multiple Time Frame Analysis
+- Raw Transcript: 52 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–১৫ / ৫২
+- এই Checkpoint: পৃষ্ঠা ১১–১৫
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
 
 
 ## পৃষ্ঠা ৬
