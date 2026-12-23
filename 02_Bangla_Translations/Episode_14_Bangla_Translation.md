@@ -567,3 +567,124 @@ Price আবার নিচে ফিরে এসে একটি Curve বা
 **54:59 — Leg In, Leg Out ও Base-এর Confirmation**
 
 বক্তা যুক্তিটি সহজ করে বলেন: পুরো Consolidation Area-কে একটি Structure ধরলেও Daily Chart-এ Trend Up হয়েছে। এতগুলো Candle তৈরি হওয়ায় Leg In নিশ্চিত এবং পরবর্তী শক্তিশালী Movement-এর মাধ্যমে Leg Out-ও নিশ্চিত বলে তিনি ব্যাখ্যা করেন। তাই মাঝখানে Base তৈরি হওয়ার সম্ভাবনাও রয়েছে। তিনি আরও বলেন, এখানে একাধিক Weekly Location এবং 125-minute Timeframe-এ ভালো Execution-এর সুযোগ তৈরি হয়েছিল। পৃষ্ঠা ২০-এর শেষ বাক্যটি পরবর্তী ব্যাখ্যার দিকে এগিয়েছে; পরের পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ২১
+
+**54:59-এর ধারাবাহিকতা — TVS MOTOR-এ Confirmation Entry-এর সুযোগ**
+
+বক্তা বলেন, আগের ব্যাখ্যায় চিহ্নিত Structure-গুলোকে যেভাবেই ভাগ করা হোক, WIT Trade-এর সুযোগ তৈরি হয়েছিল। কেউ যদি কাছাকাছি Supply Zone-গুলো আলাদা করে Trend Up ধরেন, তাহলে আগের WIT Trade-এর সুযোগগুলো পাওয়া যেত। আবার কেউ যদি তখন Trend Up না ধরেন, তবুও নতুন শেখানো Confirmation পদ্ধতি অনুযায়ী পরবর্তী Entry নেওয়া সম্ভব ছিল।
+
+**55:39 — WIT ও Confirmation Entry-এর সম্ভাব্য স্তর**
+
+বক্তা Chart-এ কয়েকটি সম্ভাব্য Entry Level দেখান। তাঁর ব্যাখ্যায়, একটি Entry WIT-এর নিয়মে এবং অন্যটি Confirmation-এর নিয়মে পাওয়া যায়। তিনি আরও একটি Supply Zone বিবেচনা করে অতিরিক্ত Entry-এর উদাহরণ দেখান। তবে নতুনদের বিভ্রান্তি এড়াতে তিনি বলেন, আপাতত সহজভাবে মনে রাখতে হবে—WIT পদ্ধতিতে একটি Level এবং Confirmation পদ্ধতিতে আরেকটি Level-এ Entry-এর সুযোগ তৈরি হতে পারে।
+
+**56:20 — 30 August 2019-এর TVS MOTOR উদাহরণ**
+
+বক্তা আরও Advanced বিশ্লেষণে একটি অতিরিক্ত Supply Zone চিহ্নিত করেন। Price ওই Supply Zone-এর ওপরে Close করার পর Entry-এর Confirmation পাওয়া যায়। এই উদাহরণে তিনি 30 August 2019 তারিখে Entry-এর কথা বলেন এবং Telegram-এ একই তারিখের TVS MOTOR সংক্রান্ত পূর্বের বার্তা দেখানোর কথা উল্লেখ করেন।
+
+**57:03 — Telegram-এ পূর্বের Trade Idea-এর উল্লেখ**
+
+বক্তা বলেন, ওই তারিখে TVS MOTOR নিয়ে একাধিক Entry Idea দেওয়া হয়েছিল। তিনি Telegram Group-এর বার্তায় দেওয়া Trade Idea-গুলোর ফলাফল দেখানোর প্রস্তুতি নেন।
+
+**57:46 — TVS MOTOR Call-এর ফলাফল দেখানো**
+
+বক্তা Telegram-এ 30 August 2019-এর TVS MOTOR সংক্রান্ত Call-এর উল্লেখ করেন। OCR-এ Strike Price, Premium ও Support-সংক্রান্ত কিছু সংখ্যা অস্পষ্টভাবে এসেছে; তাই সেগুলোকে নিশ্চিত তথ্য হিসেবে পুনর্লিখন করা হয়নি। বক্তা বলেন, পরবর্তী আপডেটে 420-এর Target-ও উল্লেখ করা হয়েছিল এবং যাঁরা আগে Buy করতে পারেননি, তাঁদের জন্যও সুযোগ থাকতে পারে বলে জানানো হয়েছিল।
+
+---
+
+## পৃষ্ঠা ২২
+
+**58:27 — TVS MOTOR-এর Call-এর পরবর্তী আপডেট**
+
+বক্তা Telegram-এর পরবর্তী বার্তাগুলো দেখিয়ে বলেন, TVS MOTOR-এর Price ও Option Call-এর ফল ধাপে ধাপে আপডেট করা হয়েছিল। OCR-এ বিভিন্ন Call-এর Premium ও Return-এর সংখ্যাগুলো অসংলগ্নভাবে এসেছে; তাই সেগুলো নির্ভুল হিসাব হিসেবে উপস্থাপন করা হচ্ছে না। বক্তার বক্তব্য অনুযায়ী, 420-এর Target পূরণ হয়েছিল এবং তিনি তখনও Stock-টির বিষয়ে Bullish ছিলেন।
+
+**59:09 — আগের Call ও Stock Holding-এর উল্লেখ**
+
+বক্তা আগের Option Call-গুলোর ফল এবং TVS MOTOR-এ Holding-এর কথা উল্লেখ করেন। তিনি বলেন, 30 August-এর একই সময় থেকে Stock-টি পর্যবেক্ষণ করছিলেন এবং অনেক আগে থেকেই এই Stock নিয়ে বিভিন্ন Class-এ আলোচনা করেছেন।
+
+**59:50 — ধারাবাহিক পর্যবেক্ষণ ও Confirmation-এর গুরুত্ব**
+
+বক্তা বলেন, TVS MOTOR-কে তিনি দীর্ঘদিন ধরে পর্যবেক্ষণ করেছেন এবং বিভিন্ন Batch-এর Class-এ Stock-টি নিয়ে আলোচনা করেছেন। তাঁর বক্তব্য অনুযায়ী, কেউ যদি আগের পর্যায়ে Entry ধরতে না পারেন, তাহলে Confirmation পাওয়ার পর Entry নেওয়ার সুযোগ থাকতে পারে; এমনকি পরবর্তী Confirmation Setup-ও পাওয়া যেতে পারে।
+
+**1:00:31 — Confirmation-এর শক্তি ও অপ্রয়োজনীয় Trade এড়িয়ে চলা**
+
+বক্তা দেখান, Price উপরের Supply Zone-এ পৌঁছে সেখান থেকে কিছুটা নেমে এসেছিল। তাঁর মতে, পুরো Consolidation-এর মধ্যে কোনো Entry না নিয়ে সঠিক Setup-এর জন্য অপেক্ষা করাই Confirmation পদ্ধতির শক্তি।
+
+তিনি সতর্ক করেন, Quarterly Demand Zone-এর Proximal Line স্পর্শ করলেই দ্রুত Option Buy করে সামান্য Recovery-তে বেরিয়ে যাওয়ার ধারণা ঝুঁকিপূর্ণ। Demand Zone ভালো মানের হলেও Price সঙ্গে সঙ্গে Recover নাও করতে পারে।
+
+**1:01:12 — Confirmation ছাড়া Option কেনার ঝুঁকি**
+
+বক্তা বলেন, উদাহরণে Price কয়েক দিন ধরে দ্রুত Recover করেনি; বরং সামান্য উঠেও আবার নিচে নেমেছে। এ ধরনের অবস্থায় Option Premium সম্পূর্ণ ক্ষয়ে যেতে পারে। তাই শুধু Proximal Line স্পর্শের ভিত্তিতে দ্রুত Option কেনার পরিবর্তে Confirmation-এর জন্য অপেক্ষা করা উচিত।
+
+তিনি আরও স্পষ্ট করে বলেন, এই পর্যায়ে Option Trading-এর অনেক বিষয় শেখা হয়নি; তাই এখন Option Trade না করে Equity Cash Segment-এ মনোযোগ দিতে হবে।
+
+---
+
+## পৃষ্ঠা ২৩
+
+**1:01:53 — TVS MOTOR-এ পরবর্তী Correction ও নতুন Demand Zone খোঁজা**
+
+বক্তা TVS MOTOR-এর পরবর্তী বড় Correction—বিশেষ করে Covid-কালীন Price Movement—দেখান। Price আরও নিচে গেলে নতুন Quarterly বা Monthly Demand Zone তৈরি হতে পারে। তিনি Quarterly Chart-এ নিচের Zone পরীক্ষা করেন এবং বলেন, একটি Area আগে থেকেই Wick-to-Wick Tested হওয়ায় সেটিকে খুব শক্তিশালী Support হিসেবে ধরা যাচ্ছে না। এরপর Monthly Chart-এ যান।
+
+**1:02:33 — Monthly Demand Zone-এর Quality নিয়ে সন্দেহ**
+
+বক্তা Monthly Chart-এর Proximal Line চিহ্নিত করেন। তাঁর মতে, উপরের Quarterly Zone-এর মতো এই Zone-এর Quality ভালো নয়। এতে অনেক Base Candle রয়েছে; তাই Zone-টি শক্তিশালী Origin থেকে তৈরি হয়েছে কি না, তা নিয়ে সন্দেহ থাকে। Price-এর একটি সম্ভাব্য Origin দেখা গেলেও Zone-এর Quality এবং Selling Pressure-এর মধ্যে Price টিকে থাকতে পারবে কি না—দুটি প্রশ্ন তৈরি হয়।
+
+**1:03:15 — দুর্বল Zone-এ সরাসরি Trade নয়, Confirmation-এর অপেক্ষা**
+
+বক্তা বলেন, এই Zone-এ সরাসরি Trade করা উচিত নয়। Price যদি Confirmation দেয়, তখন Trade বিবেচনা করা যাবে; না হলে নয়। Confirmation পাওয়ার আগে Entry না থাকায় Price Zone ভেঙে নিচে গেলেও কোনো ক্ষতি নেই। তিনি একটি Vertical Line দিয়ে পরবর্তী Price Action দেখাতে শুরু করেন এবং আগের Federal Bank উদাহরণের একটি চিহ্নিত অংশের প্রসঙ্গ তোলেন।
+
+**1:03:56 — দুর্বল Zone থেকেও দ্রুত Recovery: Quality বনাম ফল**
+
+বক্তা দেখান, Entry-এর ঠিক আগের অবস্থায় Price Quarterly Demand Zone স্পর্শ করেও দ্রুত Recover করেনি—যদিও সেই Zone তুলনামূলক শক্তিশালী ছিল। বিপরীতে দুর্বল Monthly Zone থেকে দ্রুত Recovery দেখা গেছে। উদাহরণে Proximal প্রায় 244 এবং Price 270-এর ওপরে চলে যাওয়ার কথা বলা হয়েছে।
+
+তিনি বলেন, কোনো দুর্বল Zone থেকে সাময়িকভাবে দ্রুত লাভ হওয়া মানেই সেটি ভালো Setup নয়। ভালো Quality-এর Zone-এও দ্রুত Movement না আসতে পারে; তাই সাময়িক Recovery-কে ভিত্তি করে Trade নেওয়া জুয়াখেলার মতো হতে পারে।
+
+---
+
+## পৃষ্ঠা ২৪
+
+**1:04:38 — Quality-কে অগ্রাধিকার দিয়ে Supply Break-এর অপেক্ষা**
+
+বক্তা বলেন, দুর্বল Zone থেকে দ্রুত Movement এসেছে বলে সেটিকে অনুসরণ করা উচিত নয়। বরং কাছাকাছি Supply Zone চিহ্নিত করে Price-কে তার Distal-এর ওপরে Close করতে দিতে হবে। Confirmation-এর ক্ষেত্রে Proximal নয়, Distal-এর ওপরে Candle Close-ই গুরুত্বপূর্ণ।
+
+**1:05:29 — Confirmation-এর পর নতুন Demand Zone-এ Entry**
+
+Price নির্ধারিত Distal-এর ওপরে Close করেছে। বক্তার মতে, এই Close-ই Confirmation। নতুন Demand Zone-এর নিচে Stop Loss রেখে Entry নেওয়া যেতে পারে। তিনি বলেন, উপরের পুরো Area-তে এমন কোনো স্পষ্ট ও শক্তিশালী Supply Zone নেই, যা Price-কে নিশ্চিতভাবে থামাবে।
+
+তবে একটি Area থেকে আগে Selling Pressure এসেছিল; তাই Monthly বা Quarterly Chart-এ কোনো Zone Price-কে সাময়িকভাবে থামাতে পারে। কিন্তু সেটি স্থায়ীভাবে Price আটকে রাখবে—এমন নিশ্চয়তা নেই।
+
+**1:06:12 — TVS MOTOR-এর দীর্ঘমেয়াদি সম্ভাবনা সম্পর্কে বক্তার মত**
+
+বক্তা বলেন, তাঁর Live Class-এ তিনি TVS MOTOR-এর ভবিষ্যৎ Price Movement নিয়ে আশাবাদী ছিলেন, কারণ তাঁর বিশ্লেষণে উপরের দিকে Price-কে আটকে দেওয়ার মতো শক্তিশালী Supply Zone খুব বেশি ছিল না। কিছু Area-তে Price সাময়িক Consolidation করতে পারে, কিন্তু শেষ পর্যন্ত আরও উপরে যাওয়ার সম্ভাবনা তিনি দেখেছিলেন।
+
+এটি বক্তার ঐতিহাসিক Market View; নিশ্চিত ভবিষ্যদ্বাণী বা বর্তমান বিনিয়োগ-পরামর্শ হিসেবে ধরা যাবে না।
+
+**1:06:54 — উপরের Supply Zone-এর সাময়িক বাধা ও পূর্বের বিশ্লেষণ**
+
+বক্তা দেখান, কয়েকটি Supply Zone Price-কে সাময়িকভাবে আটকে রাখলেও Price পরে আরও উপরে উঠেছে। তিনি আগের আলোচনায় Half-Yearly Supply Zone ভাঙার উদাহরণের কথাও উল্লেখ করেন।
+
+---
+
+## পৃষ্ঠা ২৫
+
+**1:06:54-এর ধারাবাহিকতা — Confirmation Trade-এ Target আগে নির্ধারণ**
+
+বক্তা বলেন, Trade যখন Confirmation-এর ভিত্তিতে নেওয়া হচ্ছে, তখন All-Time High পর্যন্ত অপেক্ষা না করে চার্টে আগে থেকে চিহ্নিত Target-এ Profit বুক করা যেতে পারে। Confirmation পাওয়া মানেই অসীম ঊর্ধ্বগতির নিশ্চয়তা নয়; পরিকল্পিত Target-কে গুরুত্ব দিতে হবে।
+
+**1:07:35 — TVS MOTOR-এ Target ও Higher Timeframe Demand Zone**
+
+বক্তা বলেন, চার্টে যে Target তৈরি হয়েছে, সেটিই নেওয়া উচিত; All-Time High-এর জন্য অপেক্ষা করা জরুরি নয়। তাঁর Confidence-এর আরেকটি কারণ ছিল, Price Yearly ও Half-Yearly Demand Zone থেকে উপরে উঠছিল। তাঁর বিশ্লেষণে এই দুটি Higher Timeframe Area ভালো মানের ছিল, আর উপরের অনেক Supply Structure দুর্বল ছিল।
+
+**1:08:18 — একাধিক Timeframe-এ Zone-এর Quality যাচাই**
+
+বক্তা Yearly Chart-এ Demand Zone দেখান এবং বলেন, Quarterly ও Half-Yearly Demand Zone-ও একই বৃহত্তর Area-তে রয়েছে। Daily ও Weekly Chart-এ উপরের Supply Structure-গুলো দুর্বল বলে তাঁর মূল্যায়ন ছিল। তাই Price আরও উপরে যাওয়ার সম্ভাবনা নিয়ে তিনি আত্মবিশ্বাসী ছিলেন। তবে Target নির্ধারণে আগে চিহ্নিত Level-ই অনুসরণ করতে হবে।
+
+**1:08:58 — কখন Aggressive, কখন Conservative: Federal Bank উদাহরণে ফিরে যাওয়া**
+
+বক্তা আগের “When to be Aggressive and When to be Conservative” আলোচনার Federal Bank উদাহরণে ফিরে যান। অনেকগুলো Demand Zone চিহ্নিত করায় বিভ্রান্তি তৈরি হতে পারে—এ কথা উল্লেখ করে তিনি Monthly Timeframe-এর একটি Demand Zone নিয়ে আগের Class-এর আলোচনা স্মরণ করান।
+
+**1:09:39 — Entry না পাওয়া গেলে Supply Zone Break-এর অপেক্ষা**
+
+বক্তা বলেন, Monthly Demand Zone-এর মধ্যে উপযুক্ত Entry বা Execution Setup পাওয়া যাচ্ছিল না—Aggressive বা Conservative কোনো পদ্ধতিতেই নয়। তাই Entry না পেলে অপেক্ষা করতে হবে। Price যদি নির্ধারিত Supply Zone-এর ওপরে Close করে, তাহলে সেই Confirmation-এর ভিত্তিতে নতুন Entry বিবেচনা করা যাবে। পৃষ্ঠা ২৫-এর শেষ বাক্যটি Supply Zone-এর ওপর Close-এর ব্যাখ্যার মধ্যে অসম্পূর্ণ; পরের পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
