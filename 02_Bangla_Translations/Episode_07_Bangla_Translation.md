@@ -1174,16 +1174,183 @@ Top থেকে Selling Pressure আসায় Price নিচে Close কর�
 
 ---
 
+
+
+## পৃষ্ঠা ৩৬
+
+**1:48:41-এর ধারাবাহিকতা — Live Weekly Candle-এর চূড়ান্ত রূপ**
+
+আগের পৃষ্ঠার উদাহরণে Weekly Candle শেষ পর্যন্ত দুটি Leg-out Candle না হয়ে একটি Single Leg-out বা Base Candle-ও হতে পারে। তাই Close হওয়ার আগে সেটিকে শক্তিশালী Structure ধরে নেওয়া যাবে না।
+
+**1:49:23 — Weekly Income Trade-এর উদাহরণ সম্পন্ন**
+
+এভাবে Weekly Income Trade-এর উদাহরণ শেষ হচ্ছে। কেউ প্রশ্ন করতে পারেন, Short Trade কেন পাওয়া যাচ্ছে না। বক্তা বলছেন, নিজের ইচ্ছামতো Long বা Short খোঁজা হচ্ছে না; System যে Direction অনুমোদন করবে, সেই Direction-এর Trade নেওয়া হবে। যদি Long অনুমোদিত হয়, Long; Short অনুমোদিত হলে Short নেওয়া হবে।
+
+পরবর্তী উদাহরণে Short Trade-ও দেখা যেতে পারে। সব প্রশ্নের উত্তর দেওয়া হবে এবং শেষে পুরো বিষয়গুলো আবার Recap করা হবে।
+
+**1:50:04 — একই Stock-এ Monthly ও Weekly Trade দুটিই হতে পারে?**
+
+একটি Stock-এ Monthly Income Trade পাওয়া গেলে Weekly Income Trade-ও পাওয়া যেতে পারে কি? উত্তর—হ্যাঁ, পারে; আবার নাও পারে। Monthly Income Trade পাওয়া মানেই Weekly Income Trade পাওয়া যাবে না—এমন নয়। একই Stock-এ Daily বা অন্যান্য Trading Purpose-এর Trade-ও পাওয়া সম্ভব। কখনো একাধিক Trade কাছাকাছি সময়েও তৈরি হতে পারে।
+
+**1:50:47 — Monthly Short এবং Weekly Long একই Stock-এ সম্ভব**
+
+আরও একটি প্রশ্ন: Monthly Income Trade যদি Short হয় এবং Weekly Income Trade যদি Long হয়, তা কি সম্ভব? বক্তা বলছেন, হ্যাঁ, এমনও হতে পারে। যে Timeframe-এ যে Direction-এর Entry পাওয়া যাবে, সেই অনুযায়ী Trade Plan করতে হবে।
+
+এবার Tata Motors-এর উদাহরণ নেওয়া হচ্ছে।
+
+**1:51:29 — Long ও Short-এর অর্থ**
+
+Long বলতে Buy Trade এবং Short বলতে Sell Trade বোঝানো হচ্ছে। Monthly Timeframe-এ Current Market Price বিবেচনা করে নিকটতম Fresh Demand Zone Mark করা হবে।
+
+**1:52:12 — Monthly Location-এর জন্য Supply Zone-ও Mark করা**
+
+Supply Zone Mark করা যায় কি না, তা দেখা হচ্ছে। Wick-to-Wick Marking গ্রহণযোগ্য মনে হচ্ছে। Demand ও Supply—দুটি Zone-ই Fresh কি না, তা যাচাই করা হচ্ছে।
+
+বক্তা বলছেন, Location Purpose-এর জন্য এই Supply Zone Mark করা যায়। Closing ভালো নয়, কিন্তু এখানে Execution নয়, Location নিয়ে আলোচনা হচ্ছে।
+
+## পৃষ্ঠা ৩৭
+
+**1:52:52 — Location Timeframe-এ দুর্বল Zone-ও গ্রহণযোগ্য**
+
+Location Timeframe-এ Garbage Area হলেও সমস্যা নেই; Closing ভালো না হলেও সমস্যা নেই; Base Candle বেশি হলেও সমস্যা নেই; Leg-out দুর্বল হলেও সমস্যা নেই। এই কঠোর Quality Rules Execution Timeframe-এ প্রয়োগ করতে হবে, Location Timeframe-এ নয়।
+
+**1:53:43 — Retracement ও High on the Curve**
+
+এখন Demand ও Supply—দুইটি Zone Mark করা হয়েছে। Retracement Line বসাতে হবে। শিক্ষার্থীদের জিজ্ঞাসা করা হচ্ছে, Price কোন Section-এ রয়েছে? উত্তর—High on the Curve।
+
+High on the Curve-এ Action হলো Sell। তবে Confirmation-এর জন্য Trend-এর সঙ্গে চলতে হবে। Location Timeframe Monthly; তাই Intermediate/Trending Timeframe হবে Weekly। Weekly Chart-এ Trend Downtrend দেখা যাচ্ছে। সুতরাং Short Trade খোঁজা উচিত।
+
+**1:54:23 — Daily Execution Timeframe-এ Supply Zone খোঁজা**
+
+Price High on the Curve-এ এবং Trend Downtrend—দুটি বিষয়ই Short Bias-কে Support করছে। এখন Daily Chart-এ গিয়ে Execution-এর জন্য Supply Zone খুঁজতে হবে।
+
+প্রথম Supply Zone-টি Tested মনে হচ্ছে এবং এতে অনেক Base Candle রয়েছে। এটি Mark করা উচিত কি না, তা নিয়ে প্রশ্ন হচ্ছে। Zone-টি খুব ভালো মানের নয়; তাই আপাতত বাদ দিয়ে উপরের অংশ দেখা হচ্ছে।
+
+**1:55:13 — প্রথম Supply Zone Mark করা**
+
+কেউ Mark করতে বলছেন, কেউ Garbage Area মনে করছেন। তুলনার জন্য Zone-টি Mark করা হচ্ছে। Marking Rule অনুযায়ী Lowest Body ও Highest Wick ব্যবহার করা হয়েছে।
+
+Zone-টির Quality খুব ভালো নয়, তবে উল্লেখযোগ্য Downfall হয়েছে বলে তুলনার জন্য বিবেচনা করা হচ্ছে। Base Candle বেশি হওয়ায় পরের দিন Score দিলে এর Potential পরিষ্কার হবে।
+
+**1:55:55 — দ্বিতীয় Supply Zone তুলনামূলক ভালো**
+
+আরও উপরে আরেকটি Supply Zone পাওয়া যাচ্ছে। এখানে Lowest Body ও Highest Wick অনুযায়ী Marking করা হচ্ছে। এতে দুটি Leg-out Candle রয়েছে, তাই এটি তুলনামূলক ভালো Quality-র মনে হচ্ছে।
+
+এখন দুটি Supply Zone পাওয়া গেছে—Supply Zone 1 এবং Supply Zone 2। দ্বিতীয়টি বেশি ভালো মনে হচ্ছে। তবুও পরের Class-এ উভয় Zone-কে Score দেওয়া হবে।
+
+## পৃষ্ঠা ৩৮
+
+**1:56:36 — অন্য Trading Purpose-এ Long Trade-ও পাওয়া যেতে পারে**
+
+শিক্ষার্থীরা ভাবতে পারেন, Monthly Income Trade-এর জন্য Price নির্দিষ্ট Level-এ আসা পর্যন্ত অপেক্ষা করতে হবে কি না। বক্তা বলছেন, Weekly Income Trade বা Daily Income Trade খুঁজলে অন্য জায়গায় Long Trade-ও পাওয়া যেতে পারে।
+
+Homework হিসেবে বিভিন্ন Stock-এ Daily, Weekly এবং Hourly/60-minute Income Trade খুঁজে উদাহরণ Share করতে বলা হচ্ছে। পরের Class-এ Daily এবং Hourly Trade-ও আলোচনা হবে।
+
+Daily ও Hourly Timeframe-এ বেশি Setup পাওয়া যায়, কারণ প্রতিদিন একটি Daily Candle এবং প্রতি নির্দিষ্ট মিনিটে একটি নতুন Intraday Candle তৈরি হয়। Monthly-এর জন্য পুরো মাস এবং Weekly-এর জন্য পুরো সপ্তাহ অপেক্ষা করতে হয়; কিন্তু Daily ও Intraday-তে নিয়মিত নতুন Zone তৈরি হয়, কাজ করে বা ভেঙে যায়।
+
+**1:57:19 — Tata Motors-এ Short Setup এবং Weekly Long খোঁজা**
+
+এখন পর্যন্ত Tata Motors-এ Short Trade-এর সম্ভাবনা পাওয়া গেছে। দুটি Supply Zone-এর মধ্যে কোনটি ভালো, তা পরের দিন Score দিয়ে নির্ধারণ করা হবে।
+
+এবার একই Stock-এ Weekly Income Trade খোঁজা হচ্ছে। এজন্য Weekly Chart-এ গিয়ে Zone Mark করার কথা ভাবা হচ্ছে।
+
+**1:58:01 — Live Weekly Candle Mark করা যাবে না**
+
+Weekly Chart-এ একটি সম্ভাব্য Demand Zone দেখা যাচ্ছে, কিন্তু Candle Live; Close হয়নি। তাই সেটিকে এখনই Leg-out ধরে Mark করা যাবে না। Candle Close হলে বিবেচনা করা যাবে।
+
+অন্য একটি Fresh Weekly Demand Zone Mark করা হচ্ছে। Current Market Price-ও চিহ্নিত করা হয়েছে। Supply Zone-এর ক্ষেত্রে একটি Zone Tested মনে হচ্ছে।
+
+**1:58:43 — Supply Zone নিয়ে অনিশ্চয়তা**
+
+আগের মতোই প্রশ্ন হচ্ছে, এই Supply Zone Mark করা উচিত কি না। শিক্ষার্থীদের মতামত জানতে চাওয়া হচ্ছে। কেউ না বলায় সেটি আপাতত বাদ দেওয়া হচ্ছে। অন্য Supply Zone খুঁজেও খুব ভালো কিছু পাওয়া যাচ্ছে না।
+
+**1:59:24 — Supply Zone না থাকলে Short Trade-এর অনুমতি নেই**
+
+আরেকটি Supply Zone Tested হতে পারে। তাই সেটিও বাদ দেওয়া যায়। শেষ পর্যন্ত হয়তো কোনো উপযুক্ত Supply Zone পাওয়া যাচ্ছে না। এমন অবস্থায় Trend Down হলেও Short Trade নেওয়ার জন্য যথাযথ Supply Zone দরকার।
+
+## পৃষ্ঠা ৩৯
+
+**1:59:24-এর ধারাবাহিকতা — দুর্বল Supply Zone বাদ দেওয়া**
+
+কেউ যদি মনে করেন সবগুলো Base Candle-ই আসলে Base এবং Price ইতিমধ্যে নিচে এসেছে, তাহলে সেই Zone বাদ দিতে পারেন। এখন দেখা হবে Trend কী। Trend Downtrend।
+
+**2:00:19 — Trend Down হলেই Short Trade নেওয়া যাবে না**
+
+Trend Down হলেও Short Trade নেওয়ার জন্য উপযুক্ত Supply Zone পাওয়া যায়নি। Trend এবং Supply Zone—দুটিরই একে অপরকে Support করা দরকার।
+
+ধরা যাক, একটি দুর্বল Zone-কে Supply হিসেবে বিবেচনা করাও হলো; তবুও Execution Timeframe-এ ভালো Quality-র Setup থাকতে হবে। Location Timeframe-এ দুর্বল Quality গ্রহণযোগ্য হলেও Execution-এ কিছু শক্তি ও পরিষ্কার Structure দরকার।
+
+**2:01:00 — Downtrend-এর বিপরীতে Long Setup-এর উদাহরণ**
+
+এবার বিপরীত পরিস্থিতি বোঝানো হচ্ছে। Location Timeframe-এ Demand Zone ভালো এবং Execution Timeframe-এও খুব ভালো Demand Setup পাওয়া গেল, কিন্তু Trend Downtrend। অর্থাৎ Weekly Income Trade-এ Long নেওয়ার কথা ভাবা হচ্ছে, অথচ Trend অনুকূলে নেই।
+
+Low on the Curve-এ হলে ঝুঁকি বেশি। Very Low on the Curve-এ হলে বিশেষ পরিস্থিতিতে সুযোগ বিবেচনা করা যেতে পারে; তবে তা নির্ভর করবে Execution Setup কতটা ভালো তার ওপর।
+
+**2:01:43 — একাধিক Execution Timeframe পরীক্ষা**
+
+প্রথমে 125 Minutes দেখা হচ্ছে; সেখানে একটি Execution Setup রয়েছে। এর নিচেও Origin-এর একটি Zone দেখা যাচ্ছে। 60 Minutes-এও Setup পাওয়া যাচ্ছে, 75 Minutes-এও, 240 Minutes-এও। অর্থাৎ একাধিক Timeframe-এ সম্ভাব্য Demand Setup তৈরি হয়েছে।
+
+বক্তা আবার 125 Minutes-এ ফিরে বিস্তারিত Marking দেখাচ্ছেন।
+
+**2:02:24 — Origin ও Wick-to-Wick Marking**
+
+125 Minutes Chart-এ একটি ভালো Move রয়েছে, Gap-সহ। এটি Wick-to-Wick Mark করা হয়েছে। এর ঠিক নিচে আরেকটি Zone রয়েছে, যেখানে কিছু Confusion ছিল। বক্তা Origin Capture করার জন্য Marking সামান্য পরিবর্তন করেছেন।
+
+Base Candle বেশি মনে হলেও Actual Buying Origin কাছাকাছি অন্য জায়গায় থাকতে পারে। তাই শুধু Candle-এর সংখ্যা দেখে নয়, Price Movement ও Origin দেখে Marking করতে হবে।
+
+## পৃষ্ঠা ৪০
+
+**2:03:08 — তিনটি Demand Zone-এর তুলনা**
+
+এখন তিনটি সম্ভাব্য Demand Zone পাওয়া গেছে। পরের দিন Score দিয়ে কোনটি ভালো তা নির্ধারণ করা হবে।
+
+বর্তমান প্রশ্ন হলো, কোন Zone-এ Logic অনুযায়ী Entry নেওয়া উচিত? একটি Zone Low on the Curve-এ এবং Trend তার বিপরীতে; তাই সেটি বিবেচনায় ঝুঁকিপূর্ণ।
+
+অন্য Zone-টি Very Low on the Curve-এ রয়েছে। Chart-এর দুইটি Thick Line-এর মধ্যে অবস্থান দেখে বোঝা যাচ্ছে, এই Zone-গুলো Very Low on the Curve-এর অংশে পড়েছে।
+
+**2:03:48 — Very Low on the Curve-এ Trend-এর বিপরীতেও সুযোগ বিবেচনা**
+
+Very Low on the Curve-এ থাকা Demand Zone-এ Trend-এর বিপরীতেও কখনো বিশেষ সুযোগ বিবেচনা করা যেতে পারে। যদি Trend Down না হয়ে Sideways হতো, তাহলে পরিস্থিতি আরও ভালো হতো।
+
+**2:04:31 — Advanced Trend Analysis-এর কথা**
+
+Uptrend থাকলে Long Setup-এর জন্য অবশ্যই ভালো হতো। তবে Sideways Trend-ও Downtrend-এর তুলনায় কিছুটা ভালো পরিস্থিতি তৈরি করতে পারে।
+
+ভবিষ্যতে Advanced Trend Analysis শেখানো হবে, যা Simple Moving Average-এর চেয়েও আগে Trend সম্পর্কে ধারণা দিতে পারে। তার আগে Moving Average কীভাবে কাজ করে, সেটি শেখা প্রয়োজন। এরপর Advanced Trend Analysis-এর একটি আলাদা Theory শেখানো হবে।
+
+**2:05:11 — Advanced Trend Analysis-এর সম্ভাব্য সুবিধা**
+
+বক্তা বলছেন, Higher High, Higher Low, Lower High, Pivot Point বা Indicator/Moving Average-ভিত্তিক প্রচলিত Trend Analysis-এর তুলনায় এই Advanced Theory আরও উন্নত হতে পারে। একই Candle-এর মধ্যেই Trend সম্পর্কে ধারণা পাওয়া যাবে বলে তিনি উল্লেখ করছেন।
+
+শিক্ষার্থীদের বর্তমান Chart-এর Screenshot রেখে দিতে বলা হচ্ছে। বক্তার মতে, Advanced Theory অনুযায়ী এই Chart-এর Trend Up; কিন্তু আপাতত Moving Average-এর নিয়ম অনুসারে Downtrend হিসেবেই বিবেচনা করতে হবে।
+
+**2:05:53 — পরবর্তী সময়ে নতুন Theory কাজে লাগবে**
+
+বক্তা আশা করছেন, শিক্ষার্থীরা কয়েক দিন Moving Average-ভিত্তিক নিয়ম Practice করার পর Advanced Trend Theory শিখলে বিষয়টি আরও পরিষ্কার হবে এবং Long Trade নিয়ে দ্বিধা কমবে। বক্তব্য পরবর্তী পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 7 — Multiple Time Frame Analysis
 - Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৩৫ / ৫২
-- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
+- অনূদিত পৃষ্ঠা: ১–৪০ / ৫২
+- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
+
+## Checkpoint Status
+
+- Episode: 7 — Multiple Time Frame Analysis
+- Raw Transcript: 52 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–৪০ / ৫২
+- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
 
 ## Checkpoint Status
 
