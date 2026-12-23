@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, 56 pages | 5/56 pages | In progress; checkpoint committed | Pending until translation complete | Next pages 6–10 |
+| 15 — Revision Class | Yes, 56 pages | 10/56 pages | In progress; checkpoint committed | Pending until translation complete | Next pages 11–15 |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -1186,3 +1186,12 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - All visible timestamps from pages 1–5 have been retained. OCR-unclear chart figures/phrases are not guessed; page 5 ends mid-explanation and continuation is not invented.
 - Episode 15 translation progress: 5/56 pages. Next batch: pages 6–10.
 - Raw Hindi DOCX remains unchanged.
+
+
+## Episode 15 translation checkpoint — pages 6–10 — 2026-12-23
+- Bangla translation pages 6–10 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `03b1df0599abee77479f7a74b67444613b698087`.
+- Topics: selling origin and nested timeframe zones; Demand/Supply reaction; Federal Bank reference; higher-timeframe context before Daily execution; avoiding anticipation before a confirmed close; Weekly/Monthly Demand structures; Weekly execution with Daily context; 125-minute execution example.
+- Source timestamps retained: 13:16, 13:56, 14:37, 15:18, 15:58, 16:40, 17:20, 18:01, 18:43, 19:24, 20:05, 20:46, 21:27, 22:10, 22:59, 23:40, 24:20, 25:01. Page 9 begins as continuation from page 8 and has no new timestamp at its page boundary.
+- OCR-unclear phrases and chart-only numeric levels were not reconstructed. Page 10 ends mid-explanation; no continuation invented.
+- Episode 15 progress: 10/56 pages. Next batch: pages 11–15. Raw Hindi DOCX unchanged.
