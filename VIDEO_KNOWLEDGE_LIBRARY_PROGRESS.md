@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 15/70 pages | In progress; pages 1–15 committed and verified | Pending until translation complete | Next pages 16–20 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 20/70 pages | In progress; pages 1–20 committed and verified | Pending until translation complete | Next pages 21–25 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1330,3 +1330,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: trend classification and sideways-to-up context; Monthly Location/Daily Execution example; reward-risk in sideways markets; Bank Nifty constituent weights; common Nifty/Bank Nifty stocks; sectoral index weights; Heat Map use; Nifty IT and PSU Bank high-weightage constituents; monthly weightage monitoring practice.
 - The speaker's illustrative historical weights, trade ratios and course scoring statements are attributed to the speaker and not treated as current verified data or a change to the approved 13-point DSE Technical Points Engine. Sector Support remains 1 point.
 - Episode 16 progress: 15/70 pages. Next batch: pages 16–20.
+
+
+## Episode 16 translation checkpoint — pages 16–20 — 2026-12-23
+- Original Hindi DOCX pages 16–20 read directly from Library; raw source unchanged.
+- Bangla translation pages 16–20 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation commit: `c825e2cf6b82f69f9b7d719a105e668a99d954ce`; fetched back and verified (blob SHA before timestamp correction: `41b75555ab7504b78b0adc50dfd3c084c1d5a600`). Timestamp 43:26 was added in a separate correction commit.
+- Translation now contains 20 sequential page headings (১–২০). All page 16–20 timestamps preserved, including 43:26.
+- Topics: sectoral constituent weights (Realty, Pharma, Metal); Sector Rotation; Demand/Supply explanation; individual Stock vs Sector behaviour; FMCG example; Nifty Metal Monthly historical chart and Monthly Demand/EMA/Weekly context; Nifty PSU Bank historical zones, sentiment and Quarterly Supply discussion.
+- Historical weights, price levels, forecasts and speaker's claimed calls are attributed to the speaker, not treated as current verified data or guaranteed outcomes. Approved DSE Technical Points maximum remains 13.
+- Episode 16 progress: 20/70 pages. Next batch: pages 21–25.
