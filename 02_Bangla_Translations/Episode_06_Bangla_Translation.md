@@ -753,7 +753,7 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
 - Pages 16–20 translation commit: `6b9de6557631caf3a07d2d8e12afc16986afc0d2` (read-back verified).
 - Pages 21–25 translation commit: `4ece5956701b86ec20697c3542cb4979ac23f83e` (read-back verified).
-- Pages 26–30 translation commit: pending read-back verification.
+- Pages 26–30 translation commit: `43704650ba2975b39c4be100d37b3c450c96343b` (read-back verified).
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
