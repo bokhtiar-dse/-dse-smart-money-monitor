@@ -355,16 +355,223 @@ Demand Zone-এর দৈর্ঘ্য ছোট এবং Supply Zone-এর 
 
 ---
 
+
+
+## পৃষ্ঠা ১৬
+
+**47:42 — Very Low on the Curve ও Very High on the Curve**
+
+Low on the Curve-এর নিচে Demand Zone-এর যে অংশ রয়েছে, সেটির নাম হবে Very Low on the Curve। একইভাবে Supply Zone-এর উপরের অংশের নাম হবে Very High on the Curve।
+
+**48:25 — মোট পাঁচটি Section ও তাদের Action**
+
+আগে তিনটি সমান অংশের নাম দেওয়া হয়েছে—High on the Curve, Equilibrium এবং Low on the Curve। Low on the Curve-এর নিচে Demand Zone-এর অংশকে বলা হচ্ছে Very Low on the Curve; High on the Curve-এর উপরে Supply Zone-এর অংশকে বলা হচ্ছে Very High on the Curve।
+
+এভাবে মোট পাঁচটি Section হলো:
+1. Very Low on the Curve
+2. Low on the Curve
+3. Equilibrium
+4. High on the Curve
+5. Very High on the Curve
+
+এখন এই পাঁচটি Section-এ কী Action নিতে হবে, তা নির্ধারণ করা হচ্ছে।
+
+**49:06 — Low on the Curve-এ Action: Buy**
+
+Current Market Price যদি Low on the Curve-এ Trade করে, তাহলে Action হবে Buy। এখানে শুধু Action বা Bias লিখে রাখা হচ্ছে; এর অর্থ এই নয় যে ওই জায়গায় যেকোনোভাবে সঙ্গে সঙ্গে Buy করতে হবে। Entry অন্য Timeframe-এ Plan করা হবে।
+
+Current Market Price যদি Very Low on the Curve-এ Trade করে, তাহলেও Action হবে Buy।
+
+**49:46 — High on the Curve-এ Action: Sell**
+
+Current Market Price যদি High on the Curve-এ Trade করে, তাহলে Action হবে Sell। আর Price যদি Very High on the Curve-এ Trade করে, তাহলেও Action হবে Sell।
+
+**50:30 — Equilibrium-এ Action: Trend অনুসরণ**
+
+এখন পর্যন্ত চারটি Section-এর Action নির্ধারণ হয়েছে:
+- Low on the Curve এবং Very Low on the Curve: Buy।
+- High on the Curve এবং Very High on the Curve: Sell।
+
+বাকি Section হলো Equilibrium। Current Market Price যদি Equilibrium-এ থাকে, তাহলে Action হবে Go with the Trend—অর্থাৎ Trend যে দিকে, সেই দিক অনুসরণ করতে হবে।
+
+**51:12 — Location Marking-এর সম্পূর্ণ Revision**
+
+Location Marking-এর জন্য প্রথমে সবচেয়ে কাছের Fresh Demand Zone এবং সবচেয়ে কাছের Fresh Supply Zone Mark করা হয়েছে। এরপর Demand Zone-এর Proximal Line থেকে Supply Zone-এর Proximal Line পর্যন্ত Retracement Tool ব্যবহার করে মধ্যবর্তী Area-কে তিনটি সমান অংশে ভাগ করা হয়েছে। Shortcut হলো Ctrl + R।
+
+এই তিনটি সমান অংশের নাম Low on the Curve, Equilibrium এবং High on the Curve। এর সঙ্গে Demand Zone-এর অংশ Very Low on the Curve এবং Supply Zone-এর অংশ Very High on the Curve হিসেবে চিহ্নিত হয়েছে।
+
+## পৃষ্ঠা ১৭
+
+**51:53 — পাঁচটি Section-এর Action পুনরায় দেখা**
+
+পাঁচটি Section-এর Action হলো:
+- Low on the Curve বা Very Low on the Curve হলে Buy।
+- High on the Curve বা Very High on the Curve হলে Sell।
+- Equilibrium হলে Trend Check করতে হবে এবং Trend-এর সঙ্গে চলতে হবে।
+
+এখন প্রশ্ন হচ্ছে, Trend সবসময় কোন Timeframe-এ Check করতে হবে?
+
+**52:38 — Trend Intermediate Timeframe-এ Check করতে হবে**
+
+পরবর্তী Step হলো Trend Check করা। বক্তা Excel Table দেখিয়ে বলছেন, Trend সবসময় Intermediate Timeframe-এ Check করতে হবে।
+
+যে Trading Purpose নির্বাচন করা হয়েছে, Location Marking সেই Purpose-এর Higher Timeframe-এ করা হবে। এরপর এক ধাপ নিচে Intermediate Timeframe-এ গিয়ে Trend Check করতে হবে।
+
+উদাহরণে Location Timeframe Monthly হলে তার এক ধাপ নিচে Weekly। তাই Monthly থেকে Weekly Chart-এ গিয়ে Trend দেখা হবে।
+
+**53:18 — Weekly Chart-এ Trend নির্ধারণ**
+
+বক্তা Monthly থেকে Weekly Timeframe-এ যাচ্ছেন। সপ্তম Candle নির্ধারণ করে তার ওপর Vertical Line বসাতে হবে এবং Moving Average-এর অবস্থান দেখার জন্য Horizontal Line ব্যবহার করতে হবে।
+
+আগে Chart কিছুটা Sideways ছিল; কিন্তু এখন Moving Average Line স্পষ্টভাবে উপরের দিকে উঠেছে। তাই বর্তমান Trend হলো Uptrend।
+
+এখন প্রশ্ন হলো, আমাদের Buy-এর কথা ভাবা উচিত, নাকি Sell-এর? এর উত্তর পেতে আবার Monthly Chart-এ ফিরে Current Market Price কোন Section-এ আছে তা দেখতে হবে।
+
+**53:59 — Equilibrium-এ থাকলে Trend-এর ভিত্তিতে সিদ্ধান্ত**
+
+Monthly Chart-এ Current Market Price Equilibrium Section-এর মধ্যে রয়েছে। Equilibrium-এ থাকলে Intermediate Timeframe-এর Trend Check করতে হয়। Weekly Chart-এ Trend Check করে Uptrend পাওয়া গেছে।
+
+**54:39 — Go with the Trend এবং Low on the Curve-এ সতর্কতা**
+
+Equilibrium-এ Price থাকলে Trend-এর সঙ্গে চলতে হবে। এখানে Trend Uptrend হওয়ায় Buy-এর দিকে ভাবা যায়।
+
+Low on the Curve বা Very Low on the Curve-এ Price থাকলেও বক্তা প্রতিবার Trend Check করার পরামর্শ দিচ্ছেন, কারণ এতে Accuracy উন্নত হতে পারে। Low on the Curve-এ Price থাকলেও যদি Trend Downtrend হয়, তাহলে Buy করা ঝুঁকিপূর্ণ হতে পারে। শুধু Low on the Curve-এ আছে বলেই Buy করতে হবে—এমন নয়।
+
+Very Low on the Curve-এ থাকলেও Trend Check করা উচিত। বক্তা বলছেন, সেখানে কেউ Trend উপেক্ষা করার কথা ভাবতে পারেন, কিন্তু তাঁর সুপারিশ হলো সেখানেও Trend পরীক্ষা করা।
+
+**55:21 — একাধিক Example দিয়ে নিয়ম পরিষ্কার করা হবে**
+
+একটি Example দিয়ে সবকিছু বোঝা সম্ভব নয়। তাই একাধিক Example আলোচনা করা হবে। বর্তমান Example-এ Price Equilibrium-এ ছিল; Trend Check করে Uptrend পাওয়া গেছে। তাই Buy-এর Bias নেওয়া যায়।
+
+এখন Buy করার জন্য Entry, Stop-loss এবং Target প্রয়োজন। এগুলো কোন Timeframe-এ Plan করা হবে, তা পরবর্তী অংশে ব্যাখ্যা করা হচ্ছে।
+
+## পৃষ্ঠা ১৮
+
+**56:03 — Entry, Stop-loss ও Target Execution Timeframe-এ**
+
+Buy-এর Entry, Stop-loss ও Target Daily Chart-এ Plan করা হবে, কারণ এই উদাহরণে Daily হলো Execution Timeframe বা Lower Timeframe।
+
+একে Execution Timeframe বলা হয়, কারণ প্রকৃত Trade এই Timeframe-এই Execute হবে। অর্থাৎ Entry, Stop-loss এবং Target—সবই Lower/Execution Timeframe-এ নির্ধারণ করা হবে।
+
+Monthly Income Trade-এর উদাহরণে Current Market Price বিবেচনা করে Daily Chart-এ একটি ভালো Demand Zone খুঁজতে হবে।
+
+**56:46 — Higher ও Lower Timeframe-এ Zone Marking-এর পার্থক্য**
+
+Higher Timeframe বা Location Timeframe-এ Demand ও Supply—দুই ধরনের Zone-ই Mark করা হয়েছে। Lower Timeframe-এও Demand ও Supply Zone Mark করা হবে, কিন্তু সেখানে দুইটির মধ্যে শুধু প্রয়োজনীয় এক ধরনের Zone-এ Focus করা হবে।
+
+Higher Timeframe-এ দুই ধরনের Zone Mark করার উদ্দেশ্য ছিল Overall View নির্ধারণ করা—Buyer হব, নাকি Seller। Location এবং Trend Analysis থেকে যদি Buy Bias পাওয়া যায়, তাহলে Execution Timeframe-এ Demand Zone খুঁজতে হবে। Sell Bias হলে Supply Zone-এ Focus করতে হবে।
+
+অর্থাৎ দুই ক্ষেত্রেই Zone Marking করা হচ্ছে, কিন্তু Higher Timeframe-এ দুটো Zone দরকার Overall Location বোঝার জন্য; Lower Timeframe-এ Trade-এর Direction অনুযায়ী একটি ধরনের Zone-এ Focus করা হবে।
+
+**57:27 — Location Timeframe-এ সাধারণ Zone গ্রহণযোগ্য**
+
+Location Timeframe-এ তুলনামূলক সাধারণ বা Temporary Zone-ও বিবেচনা করা যায়। সেখানে Base Candle-এর সংখ্যা বেশি হলেও সমস্যা নেই; Leg-out খুব Explosive না হলেও সাধারণ Leg-out-সহ Zone বিবেচনা করা যেতে পারে।
+
+কিন্তু Execution Timeframe-এ সর্বোচ্চ মানের Zone প্রয়োজন। সেখানে Base Candle যত কম হবে তত ভালো এবং Leg-out শক্তিশালী হওয়া দরকার।
+
+উদাহরণ হিসেবে চারটি Base Candle-সহ একটি Drop-Base-Base-Base-Rally Structure Location Timeframe-এর জন্য গ্রহণযোগ্য হতে পারে; কিন্তু সেটি Execution Timeframe-এর জন্য সেরা Zone নয়।
+
+**58:09 — Location Timeframe-এর Zone-এর Quality Criteria আলাদা**
+
+Location Timeframe-এ Multiple Base Candle গ্রহণযোগ্য। Exciting Candle খুব বেশি Explosive হওয়াও বাধ্যতামূলক নয়; Normal Zone-ও বিবেচনা করা যায়।
+
+এমনকি Location Timeframe-এর Zone কিছুটা Tested হলেও তা বিবেচনা করা যেতে পারে। সেখানে Closing-এর বিষয়েও একই কঠোরতা নেই।
+
+বক্তা আবারও জোর দিয়ে বলছেন—Location Timeframe-এ সাধারণ Demand ও Supply Zone গ্রহণযোগ্য; Zone-টি খুব Strong হওয়া, Multiple Leg-out থাকা বা অসাধারণ Explosive হওয়া বাধ্যতামূলক নয়।
+
+## পৃষ্ঠা ১৯
+
+**58:50 — Execution Timeframe-এ Best Zone-এর শর্ত**
+
+Location Timeframe-এ Normal Demand ও Supply Zone গ্রহণযোগ্য। Zone কিছুটা Tested হলেও, এমনকি পরবর্তী ব্যাখ্যায় বলা সীমার মধ্যে প্রায় ২৫% Tested হলেও, Location-এর জন্য বিবেচনা করা যেতে পারে।
+
+কিন্তু Execution Timeframe-এর ক্ষেত্রে আগের ষষ্ঠ Class-এ শেখানো Best Zone-এর সংজ্ঞা প্রয়োগ করতে হবে। Execution-এর Zone একেবারেই Tested হওয়া চলবে না; Base Candle বেশি হওয়া চলবে না; Normal বা দুর্বল Leg-out গ্রহণযোগ্য নয়। Base Candle কম এবং Leg-out যতটা সম্ভব ভালো হওয়া দরকার।
+
+অর্থাৎ Best Zone-এর কঠোর মানদণ্ড Execution Timeframe-এর জন্য। Location Timeframe-এ Closing-এর বিষয়টি কঠোরভাবে বিবেচনা করা হবে না; Execution Timeframe-এ অবশ্যই Closing ও Zone Quality পরীক্ষা করতে হবে।
+
+**59:32 — Location ও Execution Marking-এর Quality Requirement আলাদা**
+
+দুই জায়গাতেই Zone Mark করা হচ্ছে, কিন্তু Quality যাচাইয়ের নিয়ম আলাদা। Location Marking-এ Zone-এর Quality সর্বোচ্চ হতে হবে—এমন বাধ্যবাধকতা নেই। Execution Marking-এ Quality অবশ্যই গুরুত্বপূর্ণ।
+
+একটি Zone-এ প্রয়োজনীয় Quality না থাকলে সেটি বাদ দিয়ে পরবর্তী Zone পরীক্ষা করতে হবে।
+
+বক্তা Chart-এ নিচের আরেকটি Demand Zone দেখাচ্ছেন। সেখানে পরবর্তী Structure হলো Rally-Base-Base-Rally এবং এতে দুটি Leg-out Candle রয়েছে।
+
+**1:00:15 — Execution Timeframe-এ দ্বিতীয় Demand Zone Mark করা**
+
+এই Structure-টি Mark করা যায় কি না, তা জিজ্ঞাসা করা হচ্ছে। বক্তা বলছেন, এটি যথাযথ Marking। এর মাধ্যমে Execution-এর জন্য আরেকটি Demand Zone পাওয়া গেল।
+
+এর ঠিক নিচেও আরেকটি Demand Zone দেখা যাচ্ছে। উদাহরণ দেখানোর জন্য সেটিও Mark করা হচ্ছে, যদিও বাস্তবে সর্বোচ্চ Quality-র Zone-এ Focus করা উচিত।
+
+**1:00:57 — তিনটি Demand Zone শনাক্ত**
+
+এখানে একটি গুরুত্বপূর্ণ বিষয় দেখা যাচ্ছে: নিচের Zone-এর Leg-out Candle উপরের Zone-এর Leg-in Candle হিসেবেও কাজ করছে। ফলে একই Chart-এ একাধিক সম্পর্কযুক্ত Zone তৈরি হতে পারে।
+
+এভাবে Execution Timeframe-এ তিনটি Demand Zone পাওয়া গেল:
+- Demand Zone 1
+- Demand Zone 2
+- Demand Zone 3
+
+**1:01:38 — তিনটি Zone-এর মধ্যে কোনটি বেছে নেবেন?**
+
+এখন প্রশ্ন হলো, এই তিনটি Demand Zone-এর মধ্যে কোনটিতে Entry নেওয়া উচিত? কেউ প্রথম Zone-কে ভালো মনে করছেন, কেউ দ্বিতীয় বা তৃতীয় Zone-কে।
+
+প্রথম Zone-এ Entry নিলে Entry Proximal Line-এর কাছাকাছি হবে এবং Stop-loss Distal Line-এর নিচে রাখা হবে। দ্বিতীয় Zone বেছে নিলে Entry ও Stop-loss সেই Zone অনুযায়ী নিচে সরে যাবে।
+
+## পৃষ্ঠা ২০
+
+**1:02:19 — Wick-to-Wick Marking এবং তিনটি Zone-এর তুলনা**
+
+তৃতীয় Zone-এর ক্ষেত্রে Entry আরও নিচে এবং Stop-loss Distal Line-এর নিচে থাকবে। এখানে বক্তা Wick-to-Wick Marking ব্যবহার করেছেন, কারণ Base Candle মাত্র একটি এবং সেটি খুব সরু। তাই এই উদাহরণে Wick-to-Wick Marking নেওয়া হয়েছে।
+
+এখন তিনটি Zone-ই Mark করা হয়েছে। Entry, Stop-loss এবং Target কোথায় Plan করতে হবে, তা পরের দিনের Class-এর জন্য রাখা হচ্ছে। আপাতত Marking বোঝাই লক্ষ্য।
+
+**1:03:00 — কোন Zone ভালো, তার উত্তর পরের Class-এ**
+
+শিক্ষার্থীদের মনে প্রশ্ন রাখতে বলা হচ্ছে—তিনটি Demand Zone-এর মধ্যে কোনটি বিবেচনা করা উচিত এবং কোনটি ভালো? এই প্রশ্নের উত্তর পরবর্তী Class-এ Practicalভাবে বোঝানো হবে।
+
+আপাতত ধরে নিতে হবে, তিনটি Zone-ই সম্ভাব্য Demand Zone এবং তিনটিই বিবেচনায় রাখা হচ্ছে। পরবর্তী Class-এ প্রত্যেক Zone-এর Trade Score নির্ধারণ করা হবে।
+
+**1:03:41 — Trade Score কীসের ভিত্তিতে হবে**
+
+তিনটি Demand Zone-এর মধ্যে কোনটি বেশি Powerful, তা নির্ধারণের জন্য Trade Score ব্যবহার করা হবে। Score নির্ধারণে কয়েকটি Parameter বিবেচনা করা হবে:
+- Leg-out Candle-এর সংখ্যা ও শক্তি।
+- Base Candle-এর সংখ্যা।
+- Zone Fresh নাকি Tested।
+
+এই Parameter-এর ভিত্তিতে Demand Zone 1, Demand Zone 2 এবং Demand Zone 3-এর আলাদা Trade Score নির্ধারণ করা হবে।
+
+দুটি Zone-এর Trade Score সমান হলে কোনটি বেছে নিতে হবে, তারও সমাধান আলোচনা করা হবে।
+
+**1:04:21 — আপাতত তিনটি Zone-ই সম্ভাব্য Entry হিসেবে বিবেচনা**
+
+বক্তা বলছেন, আপাতত তিনটি Zone-ই বিবেচনায় রাখা হবে। Price প্রথম Demand Zone-এ এলে সেখানে Entry নেওয়ার কথা ভাবা হবে; দ্বিতীয় Zone-এ এলে সেখানেও; তৃতীয় Zone-এ এলে সেটিও বিবেচনায় থাকবে।
+
+বাস্তবে এমনও হতে পারে যে তিনটি Zone-ই যথাযথভাবে কাজ করবে। Price প্রথম Zone-এ এসে Entry দিলে Profit হতে পারে; ভবিষ্যতে আবার দ্বিতীয় Zone-এ Price ফিরে এলেও, যদি সব শর্ত ঠিক থাকে, সেটিও একটি সম্ভাব্য Setup হতে পারে। আলোচনা পরবর্তী পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 7 — Multiple Time Frame Analysis
 - Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–১৫ / ৫২
-- এই Checkpoint: পৃষ্ঠা ১১–১৫
+- অনূদিত পৃষ্ঠা: ১–২০ / ৫২
+- এই Checkpoint: পৃষ্ঠা ১৬–২০
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
+
+## Checkpoint Status
+
+- Episode: 7 — Multiple Time Frame Analysis
+- Raw Transcript: 52 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–২০ / ৫২
+- এই Checkpoint: পৃষ্ঠা ১৬–২০
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
 
 ## Checkpoint Status
 
