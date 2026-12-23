@@ -732,3 +732,120 @@ Price উপরে উঠলেও Moving Average কেন নিচে না�
 নতুন Candle তৈরি হতে থাকলেও পুরোনো উচ্চ Closing Price-যুক্ত Candle যদি এখনও ৫০ দিনের হিসাবের মধ্যে থাকে, তাহলে Moving Average-এর ওপর তার প্রভাব বজায় থাকবে। তাই Price ইতিমধ্যে উপরে উঠলেও Moving Average কিছু সময় নিচের দিকে চলতে পারে।
 
 *উৎস পৃষ্ঠা ৩০-এর শেষ অংশে ৫০ দিনের প্রথম Candle-এর অবস্থান নিয়ে ব্যাখ্যা চলমান রয়েছে; বাক্যটি পৃষ্ঠা-সীমায় অসম্পূর্ণ।*
+
+
+---
+
+## পৃষ্ঠা ৩১
+
+**1:22:05 — SMA 50-এর রং পরিবর্তনে পুরোনো Data-এর ভূমিকা**
+
+Chart-এ Moving Average-এর রং যেখানে সামান্য পরিবর্তিত হয়েছে, বক্তা সেই অংশের আশপাশের Candle গুনে দেখাচ্ছেন। ৫০টি Candle-এর Window-তে পুরোনো Candle ধীরে ধীরে সরে যাচ্ছে এবং নতুন Candle যুক্ত হচ্ছে।
+
+**1:22:46 — নতুন উচ্চ Closing Price যুক্ত হলে Average উপরে যায়**
+
+যে পুরোনো Candle-টির Closing Price প্রায় ৭০০–৮০০-এর আশপাশে, সেটি Window থেকে বাদ পড়ছে; তার জায়গায় প্রায় ৯০০–৯৯৬-এর মতো তুলনামূলক উচ্চ Closing Price যুক্ত হচ্ছে। ফলে নতুন Data বেশি এবং বাদ পড়া Data কম হওয়ায় Moving Average-এর রং Green হতে পারে।
+
+পরের দিন Price সামান্য কমলেও Moving Average উপরে থাকতে পারে, কারণ নতুন যুক্ত হওয়া Data এখনও বাদ পড়া পুরোনো Data-এর তুলনায় বেশি। অর্থাৎ তাৎক্ষণিক Price Movement নয়, ৫০টি Candle-এর Data-র তুলনাই Average-এর দিক নির্ধারণ করছে।
+
+**1:23:26 — এক দিনের বড় Price Movement-এও SMA 50 দ্রুত ঘোরে না**
+
+Price তাৎক্ষণিকভাবে উপরে বা নিচে যেতে পারে, কিন্তু ৫০ দিনের Moving Average-এর দিক বদলাতে হলে Window-এর সামগ্রিক Data-তে পরিবর্তন প্রয়োজন। এক দিনে Price অনেক বেড়ে গেলেও ৫০টি Candle-এর মধ্যে বাকি Data আগের অবস্থায় থাকে। তাই Average এক লাফে নতুন Price-এর কাছে চলে আসে না।
+
+Period যত বড়, Trend-এর পরিবর্তন বুঝতে তত বেশি সময় লাগতে পারে। পাঁচ দিনের Moving Average-এর তুলনায় ৫০ দিনের Moving Average অনেক ধীরে ঘোরে।
+
+---
+
+## পৃষ্ঠা ৩২
+
+**1:24:47 — Downfall চললেও SMA 50 Green থাকতে পারে**
+
+Price কিছুটা নিচে এলেও Moving Average সঙ্গে সঙ্গে Red হয় না। Price যদি কিছুদিন ধরে নিচে থাকে এবং ৫০ দিনের Window থেকে উচ্চ Closing Price-যুক্ত পুরোনো Candle বাদ পড়তে থাকে, তখন Average নিচের দিকে সরতে পারে।
+
+যতক্ষণ উচ্চ Data বাদ যাচ্ছে এবং তার বদলে নিম্ন Data যুক্ত হচ্ছে না, ততক্ষণ Moving Average-এর দিক পরিবর্তন নাও হতে পারে। Price Sideways হলে নতুন ও বাদ পড়া Data কাছাকাছি মানের হতে পারে; তখন Moving Average-এর রং সামান্য Green বা Red হয়ে ওঠানামা করতে পারে।
+
+**1:25:29 — Sideways Market-এ Average-এর ছোট ওঠানামা**
+
+Price একই জায়গায় ঘোরাফেরা করলে কখনো তুলনামূলক বেশি Closing Price যুক্ত হয়, কখনো কম Data বাদ পড়ে। এ কারণে Moving Average সামান্য Green বা Red হতে পারে। কিন্তু Price যদি উপরে গিয়ে নতুন উচ্চ Closing Price তৈরি করে, তাহলে ৫০ দিনের Window-এর তুলনায় নতুন Data বেশি হওয়ার কারণে Average আবার Green হতে পারে।
+
+**1:26:12 — Trend নির্ধারণে Time Frame গুরুত্বপূর্ণ**
+
+Moving Average-এর প্রতিক্রিয়া সংশ্লিষ্ট Time Frame-এর ৫০টি Candle-এর Closing Price-এর ওপর নির্ভর করে। Daily Chart-এ Daily Candle-এর ৫০টি Closing Price, Weekly Chart-এ Weekly Candle-এর ৫০টি Closing Price এবং 125-minute Chart-এ ওই Time Frame-এর ৫০টি Candle ব্যবহার করতে হবে।
+
+**1:26:53 — HINDPETRO: Daily ও Weekly Trend আলাদা হতে পারে**
+
+HINDPETRO উদাহরণে Daily Time Frame-এ Uptrend দেখা যাচ্ছে, কিন্তু Weekly Time Frame-এ Trend Down। Daily-তে ৫০টি Daily Candle-এর Average এবং Weekly-তে ৫০টি Weekly Candle-এর Average আলাদা হিসাব। তাই একই Stock-এ ভিন্ন Time Frame-এ Trend আলাদা হওয়া স্বাভাবিক।
+
+---
+
+## পৃষ্ঠা ৩৩
+
+**1:27:34 — বড় Time Frame-এ Trend দ্রুত বদলায় না**
+
+একটি Monthly Candle তৈরি হতে পুরো মাস লাগে। তাই Monthly Moving Average-এর ৫০টি Candle-এর হিসাব বদলাতে অনেক সময় প্রয়োজন হয়। অন্যদিকে ১৫ মিনিটের Chart-এ এক দিনে অনেক Candle তৈরি হয়; ফলে সেখানে Trend ও Moving Average তুলনামূলক দ্রুত পরিবর্তিত হতে পারে।
+
+যে কোনো Time Frame-এ সেই Time Frame-এর শেষ ৫০টি Candle-এর Closing Price যোগ করে ৫০ দিয়ে ভাগ করলেই সংশ্লিষ্ট Moving Average পাওয়া যায়। কোন Time Frame-এর Trend দেখা হবে, তা Trader-এর Trading Style-এর ওপর নির্ভর করবে।
+
+**1:28:16 — Weekly Trend কখন Up হবে**
+
+Weekly Trend Up হতে Price-কে এমনভাবে এগোতে হবে যাতে ৫০টি Weekly Candle-এর Window-তে নতুন উচ্চ Closing Price যুক্ত হয় এবং আগের তুলনায় কম Closing Price-যুক্ত Candle বাদ পড়তে থাকে। তখন Average ধীরে ধীরে উপরে উঠবে।
+
+Price যদি আগে থেকেই অনেক উপরে উঠে যায়, তাহলে Weekly Trend শক্তিশালী হতে পারে; কিন্তু পরবর্তীতে Price অনেক নিচে নামলে Window থেকে উচ্চ Data বাদ পড়া এবং কম Data যুক্ত হওয়ার মাধ্যমে Trend আবার Down হতে পারে।
+
+**1:28:56 — Price অনেক উপরে যাওয়ার পর পতন হলে Trend Down হওয়ার সম্ভাবনা**
+
+Price যত বেশি উপরে উঠে পরে নিচে ফিরে আসে, ৫০টি Candle-এর Window-তে উচ্চ Closing Price-যুক্ত Candle থাকার সম্ভাবনা তত বেশি। পরবর্তীতে সেগুলো বাদ পড়ার সময় কম Closing Price যুক্ত হলে Moving Average নিচের দিকে যেতে পারে।
+
+বক্তা আগের KCP/Kolpal উদাহরণের প্রসঙ্গ টেনে বোঝাচ্ছেন, Price আরও উপরে গিয়ে সেখান থেকে ফিরলে Trend আরও দুর্বল হতে পারত।
+
+**1:29:41 — Weekly Income Trade-এর Trend নিয়ে প্রশ্নের ভূমিকা**
+
+বক্তা এবার শিক্ষার্থীদের একটি প্রশ্নের উত্তর দিতে যাচ্ছেন: Weekly Income Trade-এর Execution Time Frame-এ পৌঁছানোর আগেই Price অনেক উপরে উঠে গেলে Trend কি Down হয়ে যেতে পারে?
+
+---
+
+## পৃষ্ঠা ৩৪
+
+**1:30:22 — MIT ও DIT Trade-এর Trend কতদিন স্থায়ী থাকতে পারে**
+
+Weekly Time Frame-এর ৫০টি Candle-এর Average দ্রুত পরিবর্তিত হয় না। তাই MIT Trade-এর ক্ষেত্রে Weekly Trend সাধারণত দ্রুত Down হয়ে যায় না; Price অনেক উপরে উঠে পরে যথেষ্ট সময় ধরে নিচে এলে তবেই Weekly Trend পরিবর্তিত হতে পারে।
+
+অন্যদিকে DIT Trade-এর Execution Time Frame যদি ১৫ মিনিট হয়, সেখানে ৫০টি Candle দ্রুত তৈরি হয়। Price অনেক উপরে উঠে পরে নিচে নামলে ওই Time Frame-এর Trend তুলনামূলক দ্রুত Down হতে পারে। Trade-এর Entry, Stop-loss এবং Location একই থাকলেও Trend পরিবর্তিত হলে Trade-এর প্রেক্ষাপট বদলাতে পারে।
+
+**1:31:04 — বড় Time Frame-এ Trend পরিবর্তনের জন্য বেশি Data প্রয়োজন**
+
+HINDPETRO-এর উদাহরণে Daily Trend Up এবং 75-minute Chart-এও Uptrend দেখানো হচ্ছে। Price আরও উপরে উঠলে Location ও Execution-এর আগের চিত্র একই থাকলেও পরবর্তী পতনে ৫০টি Candle-এর Average পরিবর্তিত হতে পারে। তবে Weekly বা MIT Time Frame-এ এই পরিবর্তন আরও ধীর হবে।
+
+**1:31:44 — Sideways Market-এ Trend বিশ্লেষণ জটিল**
+
+যদি Price ধারাবাহিকভাবে উপরে যায় এবং পথে কোনো Supply Zone না থাকে, তাহলে Daily, Weekly ও Monthly—সব Time Frame-এই Uptrend থাকতে পারে। একইভাবে Downtrend-এর ক্ষেত্রেও একাধিক Time Frame-এ Trend একই দিকে থাকতে পারে।
+
+সমস্যা বেশি হয় Sideways Market-এ। বক্তা আগের Shriram উদাহরণের প্রসঙ্গ উল্লেখ করে বলেন, Sideways Market-এও কীভাবে Trade নিতে হয় তা আগের আলোচনায় ব্যাখ্যা করা হয়েছে।
+
+**1:32:25 — Trend বদলালে Trade-এর বৈধতা পুনর্বিবেচনা**
+
+Weekly Income Trade বা অন্য কোনো Trade ততক্ষণই বৈধ থাকবে, যতক্ষণ সংশ্লিষ্ট Time Frame-এর Trend পরিবর্তিত না হয়। Entry, Stop-loss, Execution ও Location আগের মতো থাকলেও Price অনেক উপরে উঠে পরে নিচে নামলে Trend Down হতে পারে। তাই শুধু আগের Setup Marking দেখে Trade-কে অনির্দিষ্টকাল বৈধ ধরে নেওয়া যাবে না।
+
+---
+
+## পৃষ্ঠা ৩৫
+
+**1:33:06 — Price ধারাবাহিকভাবে উপরে গেলে নতুন Weekly ও Daily Setup তৈরি হতে পারে**
+
+Weekly Location-এ Entry না পাওয়ার আগেই Price যদি কয়েক সপ্তাহ ধরে উপরে উঠতে থাকে, তাহলে Weekly Trend আরও শক্তিশালী হতে পারে। একই সময়ে Monthly Location এবং নতুন Daily Execution তৈরি হওয়ার সম্ভাবনাও বাড়ে।
+
+যদি কেউ পুরোনো ১৫ মিনিটের Execution-এর জন্য অপেক্ষা করতে থাকেন, ততক্ষণে Price নতুন Weekly Location তৈরি করে ফেলতে পারে। কয়েক দিন ধারাবাহিক Green Candle তৈরি হলে Daily Trend-ও Up হওয়ার সম্ভাবনা থাকে।
+
+**1:33:46 — অনেক দূরের পুরোনো WIT/DIT Setup অনুসরণ করা যুক্তিযুক্ত নয়**
+
+Price যদি কোনো Location থেকে অনেক দূরে চলে যায়, তাহলে সেই দূরত্বের পর পুরোনো Weekly বা Daily Income Trade-এর Setup খোঁজা অর্থবহ নাও হতে পারে। পুরো Price Movement ও Higher Time Frame-এর অবস্থান বিবেচনা করতে হবে।
+
+বক্তা বলেন, Price অনেক দূরে চলে গেলে Trend ইতিমধ্যে Down হয়ে যাওয়ার সম্ভাবনাও থাকতে পারে। তাই দূরের পুরোনো WIT বা DIT-এর বদলে বর্তমান Market Structure অনুযায়ী MIT Setup-এর দিকে মনোযোগ দেওয়া ভালো হতে পারে।
+
+**1:34:27 — পুরোনো Setup-এর বদলে নতুন সুযোগ পর্যবেক্ষণ**
+
+WIT ও DIT তুলনামূলক ছোট Time Frame-এর Setup; তাই এগুলো বারবার নতুন করে তৈরি হতে পারে। কয়েক মাস আগের একটি DIT বা WIT Setup-কে বর্তমান Price-এর জন্য সরাসরি ব্যবহার করা উচিত নয়। বক্তা একটি MIT Setup-এর উদাহরণ দিচ্ছেন, যেখানে আগে Entry পাওয়া যায়নি। তবে সেটি একটিমাত্র Trade-এর উদাহরণ; তাই শুধু ওই Trade-এর ওপর নির্ভর করা যাবে না।
+
+Price Alert ব্যবহার করে নির্দিষ্ট Entry Price-এর কাছে Price এলে সতর্ক হওয়া যায়। Chart-এ Price Alert-এর Option নির্বাচন করে নির্দিষ্ট Price—উদাহরণে ১৯০—দিয়ে Alert সেট করার কথা বলা হচ্ছে।
+
+*উৎস পৃষ্ঠা ৩৫-এর শেষ বাক্যে ১৯০ Entry Price-এর উদাহরণ চলমান; পরবর্তী ব্যাখ্যা এই পৃষ্ঠায় সম্পূর্ণ নেই।*
