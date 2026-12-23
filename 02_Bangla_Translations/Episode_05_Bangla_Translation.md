@@ -1212,14 +1212,166 @@ Profit Book করতে হলে তাঁদের Buy করতে হবে
 
 ---
 
+
+## পৃষ্ঠা ৪১
+
+**2:01:16-এর পর — Result নয়, Chart-এর Demand ও Supply Zone-এ মনোযোগ**
+
+বক্তা বলছেন, কোনো কোম্পানির ভালো বা খারাপ Result অনুযায়ী Share Price সবসময় প্রত্যাশামতো আচরণ করবে—এমন কোনো নিয়ম নেই। ভালো Result এলেই Price অবশ্যই কমবে, কিংবা খারাপ Result এলেই বাড়বে—এমন সিদ্ধান্ত নেওয়া ঠিক নয়।
+
+তাঁর মূল বক্তব্য হলো, অনেক সময় খারাপ Result-এর খবর প্রকাশের আগেই Chart-এ Selling হয়ে গেছে। তাই News শুনে কী করতে হবে তা নিয়ে অপ্রয়োজনীয় অনুমান না করে নিজের Trading System-এর মানসম্মত Demand ও Supply Zone-এ মনোযোগ দেওয়া উচিত।
+
+**2:01:57 — কোম্পানির ভিতরের তথ্য আগে ছড়িয়ে পড়ে: একটি উদাহরণ**
+
+বক্তা একটি আবাসিক Society-র Flat বিক্রির উদাহরণ দিচ্ছেন। কেউ নিজের Flat বিক্রি করতে চাইলে বাইরের আত্মীয় বা দূরের বন্ধুদের আগে না জানিয়ে প্রথমে Society-র বাসিন্দাদের জানাতে পারেন। কারণ তাঁদের মধ্যেই সম্ভাব্য Buyer থাকতে পারেন।
+
+বাইরের মানুষ পরে জানতে পারে—যেমন ফোনে কথাবার্তার সময়। কিন্তু Society-র ভিতরের মানুষ আগে থেকেই জানে যে Flat বিক্রি হবে।
+
+বক্তার তুলনা অনুযায়ী, কোম্পানির ভিতরেও Top Management ও সংশ্লিষ্ট ব্যক্তিরা সম্ভাব্য Result সম্পর্কে আগে জানতে পারেন এবং সেই অনুযায়ী Position তৈরি করতে পারেন। Retail Trader-এর এসব অভ্যন্তরীণ তথ্য অনুসরণ করার প্রয়োজন নেই।
+
+**2:02:38 — News অনুমান না করে Quality Zone অনুসরণ**
+
+বক্তা আবারও বলছেন, Result খারাপ হবে নাকি ভালো হবে, সে অনুযায়ী Buy বা Sell করার চেষ্টা না করে ভালো মানের Demand ও Supply Zone-এ মনোযোগ দেওয়া উচিত।
+
+**2:03:19 — HDFC Bank Merger News-এর উদাহরণ**
+
+বক্তা সাম্প্রতিক HDFC ও HDFC Bank Merger-সংক্রান্ত News-এর উদাহরণ দিচ্ছেন। Merger-এর খবরের পর Price দ্রুত বেড়েছিল। Chart-এ একটি Green Candle তৈরি হচ্ছিল, কিন্তু পরে সেটি Base Candle-এ রূপ নেয়। এরপর Price আরও নিচে নেমে যায়—এমনকি আগের Origin-এর নিচেও চলে যায়।
+
+কেন এত ভালো Merger News থাকা সত্ত্বেও Price-এ Selling Pressure দেখা গেল, সেটিই তিনি ব্যাখ্যা করতে যাচ্ছেন।
+
+## পৃষ্ঠা ৪২
+
+**2:04:00 — Weekly Supply Zone-এ Price আটকে যাওয়া**
+
+বক্তা ব্যাখ্যা করছেন, Price-এর উপরে একটি Weekly Supply Zone ছিল। Price সরাসরি সেই Supply Zone-এ পৌঁছে সেখান থেকে নিচে নেমে আসে। ওই সময় Zone-টি Fresh ছিল; তাই Price-এর ওপর তার প্রভাব দেখা যায়।
+
+অর্থাৎ ইতিবাচক Merger News থাকা সত্ত্বেও Price Supply Zone-এ গিয়ে Selling-এর মুখে পড়ে। বক্তার মতে, অনেক Market Participant খবরটি সাধারণ Retail Investor-এর আগে থেকেই জানতেন এবং তাঁরা ইতিমধ্যে Rally-র সুবিধা নিয়েছিলেন। Retail Investor যখন ধারাবাহিক Green Candle দেখে আরও উপরে যাওয়ার আশায় Buy করেন, তখন তাঁরা Trap হতে পারেন।
+
+**2:04:43 — News প্রকাশের আগেই অনেকে Rally উপভোগ করেছেন**
+
+বক্তা প্রশ্ন করছেন, Merger-এর মতো ভালো News থাকার পরও Price কেন আগের উচ্চতায় স্থির না থেকে নিচে নেমে গেল? তাঁর ব্যাখ্যা, News-টি অনেকের কাছে আগেই পৌঁছেছিল। তাঁরা আগেই Position তৈরি করেছিলেন; News প্রকাশের পর তাঁদের কাজ ছিল Profit Book করা।
+
+Retail Trader তখন প্রায় ৩,০০০-এর দিকে Price যাওয়ার আশায় Rally-তে অংশ নিতে Buy করেন। ফলে উচ্চ দামে Buy করে Trap হওয়ার ঝুঁকি তৈরি হয়।
+
+**2:05:23 — Nestlé Maggi-সংক্রান্ত Negative News-এর উদাহরণ**
+
+বক্তা বলেন, অনেক মানুষ Maggi পছন্দ করেন। Nestlé-র Maggi Product একসময় বন্ধ হওয়ার News এসেছিল—তিনি আনুমানিক ২০১৬ সালের ঘটনার কথা উল্লেখ করছেন।
+
+News প্রকাশের পর Chart-এ Red Candle তৈরি হয় এবং Price Monthly Demand Zone-এ আসে। এরপর Price ওই Zone থেকে ফিরে উপরে উঠতে থাকে। বক্তার পর্যবেক্ষণ, পরবর্তী Monthly Demand Zone-গুলোও কাজ করেছে এবং Price ক্রমাগত উপরে উঠেছে।
+
+**2:06:07 — একটি Product-এর সমস্যা মানেই পুরো কোম্পানি শেষ নয়**
+
+বক্তা বোঝাচ্ছেন, Nestlé শুধু Maggi তৈরি করে না; তাদের আরও অনেক Product রয়েছে। এত বড় কোম্পানির ক্ষেত্রে একটি Product বন্ধ হয়ে যাওয়া মানেই পুরো কোম্পানি শেষ হয়ে যাওয়া নয়।
+
+তাঁর মতে, কোম্পানির কাছে আগে থেকেই বিভিন্ন সমস্যা সম্পর্কে কিছু ধারণা বা প্রস্তুতি থাকতে পারে। Retail Investor-দের মধ্যে Media News-এর মাধ্যমে এমন ধারণা তৈরি হতে পারে যে Maggi বন্ধ মানেই Nestlé শেষ। কিন্তু Chart-এ Price একটি Demand Zone-এ এসে সেখান থেকে ঘুরে দাঁড়ায়।
+
+এরপর তিনি Bank of Baroda-এর আরেকটি উদাহরণ দেখাতে শুরু করেন।
+
+## পৃষ্ঠা ৪৩
+
+**2:07:30 — Bank of Baroda: Negative News-এর মধ্যেও Demand Zone কাজ করেছে**
+
+Bank of Baroda-এর Chart-এ একটি Demand Zone দেখানো হচ্ছে। Price নিচে নেমে ওই Demand Zone-এর কাছে আসছিল। একই সময়ে কিছু Negative News-ও ছিল। Price হঠাৎ উপরে উঠে একটি Supply Zone-এ পৌঁছায়, সেখান থেকে আবার নিচে নামে।
+
+বক্তা ২০১৬ সালের একটি ঘটনার কথা উল্লেখ করেন, যখন Bank of Baroda-তে বিভিন্ন জায়গায় CBI Raid-এর News প্রকাশিত হচ্ছিল। ব্যাংকের ভিতরে কী ঘটছে, তা সংশ্লিষ্ট ব্যক্তিদের অনেকেরই আগে থেকে জানার কথা—এমন প্রশ্ন তিনি তুলছেন।
+
+News প্রকাশের পর Retail Investor-রা Panic করেন। কিন্তু Price একটি ভালো Demand Zone-এ এসে Entry দেয় এবং সেখান থেকে আবার দ্রুত উপরে ওঠে।
+
+**2:08:10 — Missed Zone-এর জন্য অপেক্ষা না করে নতুন Zone খোঁজা**
+
+বক্তা প্রশ্ন করেন, News-এর প্রভাব এত দ্রুত কমে যায় কেন? তাঁর ব্যাখ্যা, অনেক সময় News Price-কে Demand বা Supply Zone পর্যন্ত নিয়ে আসে; এরপর Zone-এর Price Action গুরুত্বপূর্ণ হয়ে ওঠে।
+
+কোনো Supply বা Demand Zone Miss হয়ে গেলে সেটি নিয়ে আটকে থাকার প্রয়োজন নেই। নতুন Demand ও Supply Zone তৈরি হবে। পরবর্তী সময়ে Price নতুন Demand Zone-এ Entry দিতে পারে—এমন উদাহরণও তিনি দেখাচ্ছেন।
+
+ছোট ছোট Supply Zone থেকে Price নিচে নামতে পারে, আবার Demand Zone থেকে উপরে উঠতে পারে। অর্থাৎ Price Demand ও Supply-এর মধ্যে চলাচল করে। ভালো Quality-র Zone-গুলো কার্যকর হতে পারে।
+
+**2:08:52 — COVID Crash-ও Bank of Baroda-এর শক্তিশালী Zone ভাঙতে পারেনি**
+
+বক্তা একটি শক্তিশালী Demand Zone দেখিয়ে বলছেন, COVID Crash-ও ওই Zone-এর কার্যকারিতা নষ্ট করতে পারেনি। শেষ পর্যন্ত Bank of Baroda ওই অঞ্চল থেকেই বড়ভাবে Reverse করেছিল।
+
+তিনি স্মরণ করছেন, ২০২১ সালের জানুয়ারিতে তিনি Bank of Baroda Buy করার বিষয়ে “Full Force” দিয়ে লিখেছিলেন এবং Price-এর সম্ভাব্য শক্তিশালী Movement-এর কথাও বলেছিলেন।
+
+**2:09:33 — শক্তিশালী Rally হলেও Quarterly Supply Zone মাথায় রাখতে হবে**
+
+বক্তা সতর্ক করছেন, Price অনেক উপরে উঠে গেছে বলে সেখানে গিয়ে Buy করা উচিত নয়। কারণ উপরে Quarterly Supply Zone রয়েছে। এটি Drop-Base-Drop Structure এবং Quarterly Timeframe-এর Zone—অর্থাৎ প্রায় তিন মাসের Selling Structure।
+
+Price ওই Supply Zone-এ পৌঁছালে কিছু সময়ের জন্য আটকে যেতে পারে। Chart-এ দেখা যাচ্ছে, Green Candle পরে Base-এ রূপ নেয় এবং Price ওই অঞ্চলে কিছু সময় আটকে থাকে।
+
+## পৃষ্ঠা ৪৪
+
+**2:10:14 — High Price-এ Excitement থেকে Buy করার ঝুঁকি**
+
+Quarterly Supply Zone Price-কে কিছু সময় আটকে রাখার পর Selling Pressure তৈরি হয় এবং Red Candle দেখা যায়। কিন্তু Retail Trader-রা অনেক সময় Price অনেক উপরে উঠে যাওয়ার পর সেই Green Candle দেখে Buy করেন।
+
+বক্তার মতে, এভাবে নিজেরাই Trading System-এ সমস্যা তৈরি করেন। অথচ Chart-এ ভালো মানের Demand ও Supply Zone অনেক ক্ষেত্রেই কাজ করছে।
+
+কোনো একটি কোম্পানির ভবিষ্যৎ শেষ—এমন সিদ্ধান্ত শুধু একটি News দেখে নেওয়া উচিত নয়। তবে Yes Bank-এর মতো ব্যতিক্রমী ঘটনা থাকতে পারে, যেখানে নিচ থেকে উপরের ব্যবস্থাপনা স্তর পর্যন্ত বড় ধরনের অনিয়ম বা Scam-এর বিষয় ছিল।
+
+**2:10:56 — Infosys-এর উদাহরণ: Rally-Base-Rally Zone**
+
+বক্তা এবার Infosys-এর Chart দেখাচ্ছেন। একটি Rally-Base-Rally Level তিনি Body-to-Wick পদ্ধতিতে Mark করছেন। Digital Line এবং Proximal Line-এর অবস্থানও দেখাচ্ছেন।
+
+Wick-to-Wick Marking করলেও Entry পাওয়া গেছে। কারণ Structure-এর মধ্যে দুটি Leg-out ছিল এবং দুটিই ভালো ছিল। Price All-time High-এ যাওয়ার পর আবার নিচে এসে ওই Zone-এ Entry দিয়েছে এবং উপরে উঠেছে।
+
+পরবর্তী সময়ে Price আবার নিচে এলে একই Zone-এর Body-to-Wick Marking থেকেও Entry পাওয়া গেছে।
+
+**2:11:37 — Body-to-Wick ও Wick-to-Wick—দুই Marking-ই কার্যকর হতে পারে**
+
+বক্তা বোঝাচ্ছেন, কোনো ক্ষেত্রে Wick-to-Wick Marking কাজ করার পর Price আবার Body-to-Wick Marking থেকেও Support পেতে পারে। তাই Wick-to-Wick Entry কাজ করেছে বলে Body-to-Wick Zone-এর জন্য অপেক্ষা করতেই হবে—এমন নয়।
+
+তিনি উদাহরণ দিয়ে বলছেন, একাধিক ধরনের Zone Marking-ই বিভিন্ন সময়ে কার্যকর হতে পারে। এরপর তিনি Infosys-এর আরেকটি Demand Zone দেখাচ্ছেন।
+
+**2:12:18 — Infosys CEO Vishal Sikka-এর পদত্যাগের সময়কার উদাহরণ**
+
+বক্তা বলছেন, ১৮ আগস্ট ২০১৭ তারিখে Infosys-এর CEO Vishal Sikka পদত্যাগ করেন। ওই ঘটনার সময় একটি বড় Red Candle তৈরি হয় এবং Price একটি Demand Zone-এ আসে। এরপর Price আর আগের মতো নিচে ফিরে যায়নি; বরং Zone থেকে উপরে ওঠে।
+
+অনেকের মনে হয়েছিল, CEO পদত্যাগ করেছেন মানেই কোম্পানি শেষ। বক্তা বলছেন, বড় কোম্পানিতে CEO-র পদত্যাগ সাধারণত হঠাৎ করে ঘটে না; অভ্যন্তরীণ আলোচনা ও পরিবর্তনের প্রক্রিয়া অনেক আগে থেকেই চলতে পারে। দায়িত্ব নেওয়ার জন্য বিকল্প ব্যক্তিও প্রস্তুত থাকতে পারেন।
+
+## পৃষ্ঠা ৪৫
+
+**2:13:00 — বড় কোম্পানিতে Succession Plan আগে থেকেই থাকে**
+
+বক্তা বলছেন, বড় কোম্পানিতে কে দায়িত্ব নেবেন, কখন দায়িত্ব পরিবর্তন হবে—এসব অনেক সময় আগে থেকেই পরিকল্পিত থাকে। একজন ব্যক্তি চলে গেলেই কোম্পানি শেষ হয়ে যায় না।
+
+কিন্তু Retail Investor-রা এসব News শুনে অপ্রয়োজনীয়ভাবে Panic করেন।
+
+**2:13:41 — Infosys Whistleblower News ও Quarterly Demand Zone**
+
+এরপর বক্তা Infosys-এর আরেকটি উদাহরণ দেখান। Whistleblower ও সম্ভাব্য Insider Trading-সংক্রান্ত News-এর কারণে Share-এ বড় Selling Pressure তৈরি হয়েছিল। Price শক্তিশালীভাবে Gap-down Open হয়েছিল এবং আরও Circuit-এর মতো বড় পতন দেখা গিয়েছিল।
+
+কিন্তু Price একটি ভালো Quality-র Demand Zone-এ পৌঁছায় এবং সেখান থেকে আগের অঞ্চলে ফিরে যায়। COVID-এর সময়ও Price আবার নিচে এসেছিল; তখনও Quarterly Demand Zone থেকে Support পেয়েছিল।
+
+বক্তা জোর দিয়ে বলছেন, Quarterly Timeframe-এর Zone কতটা শক্তিশালী, তা এই উদাহরণে বোঝা যায়।
+
+**2:14:22 — News-এর মূল প্রভাব ও Retail Trader-এর Trap**
+
+বক্তার মতে, Whistleblower News হোক বা অন্য কোনো News—অনেক ক্ষেত্রেই News-এর প্রভাবে Price-কে Demand বা Supply Zone পর্যন্ত নিয়ে আসা হয়। এতে Retail Investor-রা Panic করে ভুল সিদ্ধান্ত নিতে পারেন।
+
+তাই News-এর পেছনে না ছুটে Chart-এর শক্তিশালী Demand ও Supply Zone-এ মনোযোগ দিতে হবে।
+
+**2:15:03 — দ্বিতীয় অংশের উপসংহার**
+
+বক্তা পুরো আলোচনার সারাংশ পুনরাবৃত্তি করছেন:
+- Quarterly Result-এর News সাধারণ Retail Investor অনেক সময় সবার শেষে জানতে পারেন।
+- Axis Bank-এর উদাহরণে খারাপ Result-এর পরও Price বেড়েছিল।
+- Flat বিক্রির Society-র উদাহরণ দিয়ে বোঝানো হয়েছে, অভ্যন্তরীণ তথ্য আগে সংশ্লিষ্টদের কাছে পৌঁছায়।
+- একটি Product বন্ধ হলেই পুরো কোম্পানি শেষ হয়ে যায় না—Nestlé Maggi-এর উদাহরণ।
+- Bank-এর বিরুদ্ধে CBI Raid-এর News থাকলেও Bank of Baroda-এর Demand Zone কাজ করেছিল।
+- CEO পদত্যাগ করলেই কোম্পানি শেষ হয় না; বড় প্রতিষ্ঠানে Succession Plan আগে থেকেই থাকতে পারে।
+- Infosys-এর Whistleblower News-এর সময়ও শক্তিশালী Demand Zone কার্যকর হয়েছিল।
+
+**এই Session-এর মূল শিক্ষা:** News অনুসরণ করে Panic Buy বা Panic Sell না করে শক্তিশালী Demand Zone ও Supply Zone এবং Price Action-এর ওপর মনোযোগ দিতে হবে। বক্তার মতে, এসব ঘটনার প্রভাব Chart-এ আগে থেকেই প্রতিফলিত হতে পারে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 5 — Trading Psychology: Your Mind vs News
 - Raw Transcript: 51 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৪০ / ৫১
-- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
-- Translation commit: `070b5772f4c7631cee48c44875cbc54544adedfd` — commit ও read-back verified
+- অনূদিত পৃষ্ঠা: ১–৪৫ / ৫১
+- এই Checkpoint: পৃষ্ঠা ৪১–৪৫
+- Translation commit: pending verification
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৪৬–৫০
