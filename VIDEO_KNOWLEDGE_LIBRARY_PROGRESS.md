@@ -1118,3 +1118,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Corrected translation commit: `b414c70c6861e72633a5472b1acd931aaea8fcd6`; final blob SHA: `f62d9114c5cb56070a60540c141be262c5be2f6b`.
 - Final audit confirms exactly 35 sequential page headings (1–35), with no duplicate headings; page 31–35 timestamps are present.
 - Current progress remains 35/51; next batch pages 36–40.
+
+
+## Episode 14 translation checkpoint — pages 36–40 — 2026-12-23
+- Original Hindi DOCX pages 36–40 read from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 36–40 appended to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`.
+- Translation commit: `00672723f6bb7b06e8a8e5ad87d218a93fe8c944`; final blob SHA: `ba67fffe0bb20193cf71a811ae59e4946afd5004`.
+- Read-back audit: exactly 40 sequential page headings (1–40), no duplicates; all 18 timestamps from pages 36–40 present.
+- Topics: Quarterly/Monthly/Weekly/Yearly Demand and Supply context in TATA MOTORS; possible breakout and all-time-high scenario (attributed as speaker's view); long-term holding and phased accumulation examples; consolidation/breakout thesis; hypothetical aggressive option/futures and hedge scenarios; position sizing, individual risk capacity, WIT/MIT/QIT and expectation-based trade timing.
+- Historical speaker views, holdings and recommendations are not endorsed as current investment advice. Hypothetical leveraged/option strategies are explicitly identified as speaker's personal risk-capacity scenario, not general instructions. OCR-unclear figures are not reconstructed. Page 40 ends mid-explanation; continuation not invented.
+- Episode 14 translation progress: 40/51 pages. Next batch: pages 41–45.
+- Raw Hindi DOCX remains unchanged.
