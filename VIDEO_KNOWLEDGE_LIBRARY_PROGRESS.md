@@ -125,9 +125,9 @@ Episode 6 checkpoint update:
 
 ## Episode 6 final translation checkpoint — 2026-12-23
 - Pages 56–59 translated from the original Hindi DOCX and appended without altering pages 1–55.
-- Translation commit: `a8c29086b09d26b5bda10bb78bea664a8bee34d8`.
+- Translation commit: `a8c29086b09d26b5bda10bb78bea664a8bee34d8`; final source-alignment correction commit: `b73757b0e495216a3d216056363f68bf6a60c1f2`.
 - Translation file read-back verified: all 59 page headings are present in order; pages 56, 57, 58 and 59 are present.
-- Final translation file blob SHA: `e9a232dc60698aa6bee37a0b49c76de51ffd82a4`.
+- Final translation file blob SHA after source-alignment correction: `4f371c853bc33a735f474bae51d84d407ed5abaa`.
 - Source page 59 ends with an incomplete sentence; the translation preserves that incomplete ending and does not invent missing words.
 - Raw Hindi DOCX remains unchanged.
 - Episode 6 translation: 59/59 pages complete.
