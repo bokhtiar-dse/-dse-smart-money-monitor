@@ -5804,6 +5804,106 @@ if _db_ready:
         with st.expander("Input data integrity details"):
             st.dataframe(_cmp_audit_df, use_container_width=True, hide_index=True)
         if not _cmp_trade_export.empty:
+            _cal_smc = _cmp_trade_export[
+                _cmp_trade_export.get("Engine", pd.Series(index=_cmp_trade_export.index, dtype=str)).astype(str).eq("SMC")
+            ].copy()
+            if not _cal_smc.empty:
+                st.markdown("**Score Calibration Analysis — SMC trades only**")
+                st.caption(
+                    "Score-ভিত্তিক historical trade outcome পরীক্ষা। Win = Net Return > 0; "
+                    "Profit Factor = মোট positive Net Return / absolute মোট negative Net Return। "
+                    "কম sample-এর ফলাফলকে নির্ভরযোগ্য সিদ্ধান্ত ধরা যাবে না।"
+                )
+                for _cal_col in ["SMC Quality Score", "Technical Points", "Net Return %", "R Multiple"]:
+                    if _cal_col in _cal_smc.columns:
+                        _cal_smc[_cal_col] = pd.to_numeric(_cal_smc[_cal_col], errors="coerce")
+                _cal_smc = _cal_smc.dropna(subset=["SMC Quality Score", "Technical Points", "Net Return %"])
+                def _cal_group(frame, score_col, bins, labels, score_name):
+                    if frame.empty:
+                        return pd.DataFrame()
+                    work = frame.copy()
+                    work["Score Band"] = pd.cut(
+                        work[score_col], bins=bins, labels=labels, right=False, include_lowest=True
+                    )
+                    rows = []
+                    for band in labels:
+                        part = work[work["Score Band"].astype(str) == str(band)]
+                        if part.empty:
+                            continue
+                        returns = pd.to_numeric(part["Net Return %"], errors="coerce").dropna()
+                        wins = returns[returns > 0]
+                        losses = returns[returns < 0]
+                        pf = (wins.sum() / abs(losses.sum())) if len(losses) and abs(losses.sum()) > 0 else (float("inf") if len(wins) else np.nan)
+                        avg_r = pd.to_numeric(part.get("R Multiple", pd.Series(index=part.index, dtype=float)), errors="coerce").mean()
+                        rows.append({
+                            "Score Band": str(band), "Trades": int(len(returns)),
+                            "Win Rate %": round(float((returns > 0).mean() * 100), 2),
+                            "Profit Factor": round(float(pf), 3) if pd.notna(pf) and np.isfinite(pf) else ("∞" if pf == float("inf") else None),
+                            "Avg Net Return %": round(float(returns.mean()), 3),
+                            "Total Net Return % (sum)": round(float(returns.sum()), 3),
+                            "Average R": round(float(avg_r), 3) if pd.notna(avg_r) else None,
+                            "Sample Status": "Reviewable (n≥10)" if len(returns) >= 10 else "Small sample"
+                        })
+                    return pd.DataFrame(rows)
+                _cal_q = _cal_group(
+                    _cal_smc, "SMC Quality Score",
+                    [0, 60, 70, 80, 90, 101],
+                    ["0–59", "60–69", "70–79", "80–89", "90–100"],
+                    "SMC Quality"
+                )
+                _cal_t = _cal_group(
+                    _cal_smc, "Technical Points",
+                    [0, 6, 8, 10, 11.7, 13.01],
+                    ["0–5.99", "6–7.99", "8–9.99", "10–11.69", "11.7–13"],
+                    "Technical Points"
+                )
+                if not _cal_q.empty:
+                    st.markdown("**A. SMC Quality Score অনুযায়ী ফলাফল**")
+                    st.dataframe(_cal_q, use_container_width=True, hide_index=True)
+                if not _cal_t.empty:
+                    st.markdown("**B. Technical Points অনুযায়ী ফলাফল**")
+                    st.dataframe(_cal_t, use_container_width=True, hide_index=True)
+                _cal_symbol_rows = []
+                for _cal_symbol, _cal_part in _cal_smc.groupby("Symbol"):
+                    for _cal_metric, _cal_col, _cal_edges, _cal_labels in [
+                        ("SMC Quality", "SMC Quality Score", [0, 60, 70, 80, 90, 101], ["0–59", "60–69", "70–79", "80–89", "90–100"]),
+                        ("Technical Points", "Technical Points", [0, 6, 8, 10, 11.7, 13.01], ["0–5.99", "6–7.99", "8–9.99", "10–11.69", "11.7–13"])
+                    ]:
+                        _tmp = _cal_part.copy()
+                        _tmp["Score Band"] = pd.cut(_tmp[_cal_col], bins=_cal_edges, labels=_cal_labels, right=False, include_lowest=True)
+                        for _band in _cal_labels:
+                            _part = _tmp[_tmp["Score Band"].astype(str) == _band]
+                            if _part.empty:
+                                continue
+                            _ret = pd.to_numeric(_part["Net Return %"], errors="coerce").dropna()
+                            _cal_symbol_rows.append({
+                                "Symbol": _cal_symbol, "Score Type": _cal_metric, "Score Band": _band,
+                                "Trades": len(_ret), "Win Rate %": round(float((_ret > 0).mean() * 100), 2),
+                                "Avg Net Return %": round(float(_ret.mean()), 3),
+                                "Average R": round(float(pd.to_numeric(_part.get("R Multiple", pd.Series(index=_part.index, dtype=float)), errors="coerce").mean()), 3)
+                                    if "R Multiple" in _part.columns else None
+                            })
+                if _cal_symbol_rows:
+                    with st.expander("Per-share score calibration details"):
+                        st.dataframe(pd.DataFrame(_cal_symbol_rows), use_container_width=True, hide_index=True)
+                _cal_corr_rows = []
+                for _score_col, _score_label in [("SMC Quality Score", "SMC Quality"), ("Technical Points", "Technical Points")]:
+                    _tmp = _cal_smc[[_score_col, "Net Return %"]].dropna()
+                    _corr = _tmp[_score_col].corr(_tmp["Net Return %"], method="spearman") if len(_tmp) >= 3 else np.nan
+                    _cal_corr_rows.append({
+                        "Score": _score_label, "Matched Trades": len(_tmp),
+                        "Spearman Correlation vs Net Return": round(float(_corr), 3) if pd.notna(_corr) else None,
+                        "Interpretation": "Positive association" if pd.notna(_corr) and _corr > 0.1 else
+                            "Negative association" if pd.notna(_corr) and _corr < -0.1 else
+                            "No clear monotonic association" if pd.notna(_corr) else "Insufficient data"
+                    })
+                st.markdown("**C. Score ও বাস্তব ফলাফলের সম্পর্ক**")
+                st.dataframe(pd.DataFrame(_cal_corr_rows), use_container_width=True, hide_index=True)
+                st.caption(
+                    "এটি in-sample historical calibration, ভবিষ্যৎ লাভের নিশ্চয়তা নয়। "
+                    "Score band-এ ১০টির কম ট্রেড থাকলে সিদ্ধান্ত স্থগিত রাখুন। "
+                    "SMC Quality/Technical Points কেবল SMC ট্রেডে প্রযোজ্য; অন্য Engine-এর score ফাঁকা থাকা স্বাভাবিক।"
+                )
             with st.expander("Trade-level export"):
                 st.dataframe(_cmp_trade_export, use_container_width=True, hide_index=True)
     elif st.session_state.get("comparative_engine_summary") is not None:
