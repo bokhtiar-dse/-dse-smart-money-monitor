@@ -1100,3 +1100,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Historical speaker views and examples are attributed; uncertain OCR price figures and returns are not reconstructed as facts.
 - Episode 14 translation progress: 30/51 pages. Next batch: pages 31–35.
 - Raw Hindi DOCX remains unchanged.
+
+
+## Episode 14 translation checkpoint — pages 31–35 — 2026-12-23
+- Original Hindi DOCX pages 31–35 read from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 31–35 appended to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`.
+- Translation commit: `d44eb4a52e7ea915c9b6b9dcebaef92e67281076`; final blob SHA: `e320f723e4084f7424959af03b2d119f824fa0e3`.
+- Read-back audit: 35 sequential page headings (1–35); all 21 timestamps from pages 31–35 present.
+- Topics: TATA MOTORS Weekly Trendline and Daily consolidation; EMA20 resistance-to-support; 196-price holding idea (6 January 2021); Monthly Supply Zone and candle-close clues for selling pressure; consolidation and breakout discussion; August 2021 entry/call examples; target and holding decisions; Option expiry/position sizing risk; individual risk capacity; technical setup prioritized over results/news.
+- OCR-damaged option prices/returns are not reconstructed. Speaker's historical opinions and trades are attributed, not treated as guaranteed outcomes. Page 35 ends mid-sentence; continuation not invented.
+- Episode 14 translation progress: 35/51 pages. Next batch: pages 36–40.
+- Raw Hindi DOCX remains unchanged.
