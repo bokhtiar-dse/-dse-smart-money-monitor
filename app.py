@@ -5854,20 +5854,20 @@ if _db_ready:
         st.session_state["smc_timeframe_summary"] = _tf_df
         _tf_status.success("Daily / Weekly / Monthly comparison completed.")
         st.dataframe(_tf_df, use_container_width=True, hide_index=True)
-        _tf_tsv = _tf_df.to_csv(index=False, sep="\\t")
+        _tf_tsv = _tf_df.to_csv(index=False, sep="\t")
         st.components.v1.html(
             "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
-            "onclick='navigator.clipboard.writeText(" + json.dumps(_tf_tsv) + ").then(()=>this.innerText=\\"Copied!\\").catch(()=>this.innerText=\\"Copy failed\\")'>"
+            "onclick=\"navigator.clipboard.writeText(" + json.dumps(_tf_tsv) + ").then(()=>this.innerText='Copied!').catch(()=>this.innerText='Copy failed')\">"
             "📋 Copy timeframe analysis</button>", height=42
         )
     elif st.session_state.get("smc_timeframe_summary") is not None:
         st.caption("Last completed timeframe comparison")
         _tf_saved = st.session_state["smc_timeframe_summary"]
         st.dataframe(_tf_saved, use_container_width=True, hide_index=True)
-        _tf_saved_tsv = _tf_saved.to_csv(index=False, sep="\\t")
+        _tf_saved_tsv = _tf_saved.to_csv(index=False, sep="\t")
         st.components.v1.html(
             "<button style='padding:7px 14px;border:1px solid #888;border-radius:7px;cursor:pointer' "
-            "onclick='navigator.clipboard.writeText(" + json.dumps(_tf_saved_tsv) + ").then(()=>this.innerText=\\"Copied!\\").catch(()=>this.innerText=\\"Copy failed\\")'>"
+            "onclick=\"navigator.clipboard.writeText(" + json.dumps(_tf_saved_tsv) + ").then(()=>this.innerText='Copied!').catch(()=>this.innerText='Copy failed')\">"
             "📋 Copy timeframe analysis</button>", height=42
         )
 
