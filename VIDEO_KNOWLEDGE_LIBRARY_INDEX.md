@@ -18,9 +18,10 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 10 | Risk Management in Stock Market | 59 | Complete | Complete | Complete |
 | 11 | When to be Aggressive and When to be Conservative | 61 | Complete | Complete | Complete |
 | 12 | Moving Average and their Correlation | 53 | Complete | Complete | Complete |
+| 13 | Advanced Trend Analysis | 64 | In progress (5/64) | Pending | Pending |
 | 11 | When to be Aggressive and When to be Conservative | 61 | Complete | Complete | Complete |
 
-*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 11 and 12 have now been completed and verified.*
+*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 11 and 12 have been completed and verified; Episode 13 is the next available incomplete source.*
 
 ## Episode 10 artifact links
 
