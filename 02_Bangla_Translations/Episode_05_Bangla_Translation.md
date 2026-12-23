@@ -322,14 +322,152 @@ Proximal Line কোথায় বসবে, তা বোঝাতে বক্�
 
 ---
 
+
+## পৃষ্ঠা ১১
+
+**29:24 — Demand Zone-এর বিভিন্ন Marking Case**
+
+বক্তা আগের পৃষ্ঠায় দেখানো বিভিন্ন Demand Zone-এর সম্ভাব্য পরিস্থিতির Marking শেষ করছেন। Green Candle-এর Low এবং Red Candle-এর High-এর অবস্থান একেক উদাহরণে একেক রকম হতে পারে। যে ক্ষেত্রে Wick রয়েছে, সেখানে সংশ্লিষ্ট Wick-এর Extreme বিবেচনা করতে হবে; Wick না থাকলে সাধারণ Marking প্রয়োগ করতে হবে।
+
+এরপর বক্তা প্রশ্ন করছেন—এই Marking কি একেবারে নিখুঁত? Proximal Line-এর সামান্য ওপরে Entry এবং Distal Line-এর নিচে কিছুটা Buffer রেখে Stoploss—আগের শেখানো নিয়ম অনুযায়ী এভাবে রাখা যায়। কিন্তু আরও নির্ভুল Entry কোথায় হবে, তা জানতে Smaller Timeframe-এ যেতে হবে।
+
+**30:06 — Smaller Timeframe-এ Entry আরও Refine করা**
+
+একই Zone-এর Proximal ও Distal Line বড় Timeframe-এ নির্ধারণ করা গেলেও Smaller Timeframe-এ Base Candle কোথায় রয়েছে, তা আরও পরিষ্কার হতে পারে। ফলে Entry আরও নির্দিষ্টভাবে চিহ্নিত করা সম্ভব।
+
+Demand Zone-এর ক্ষেত্রে Proximal Line উপরের দিকে এবং Distal Line নিচের দিকে থাকবে। এই অবস্থান চারটি সম্ভাব্য Marking Case-এই একই মূল নিয়ম অনুসরণ করবে।
+
+**30:48 — Supply Zone-এর Leg-in ও Leg-out**
+
+এবার Supply Zone-এর উদাহরণে যাওয়া হচ্ছে। Supply Zone হলে Leg-out Candle Red হবে; Demand Zone হলে Leg-out Candle Green হবে।
+
+এখানে Green Candle-এর পর Red Candle রয়েছে, কিন্তু মাঝখানে Base Candle অনুপস্থিত। Demand Zone-এর মতোই Supply Zone-এর বিভিন্ন সম্ভাব্য পরিস্থিতি তৈরি করে Marking-এর নিয়ম বোঝানো হবে।
+
+## পৃষ্ঠা ১২
+
+**31:32 — Supply Zone-এর সম্ভাব্য Case তৈরি**
+
+বক্তা Green ও Red Candle-এর অবস্থান পরিবর্তন করে Supply Zone-এর কয়েকটি সম্ভাব্য পরিস্থিতি দেখাচ্ছেন। কিছু Case প্রায় একই রকম; একটি Case-এ Wick-এর অবস্থান সামান্য পরিবর্তন করা হয়েছে, যাতে সব ধরনের পরিস্থিতি বোঝানো যায়।
+
+**32:14 — Supply Zone-এর Distal ও Proximal Line**
+
+Supply Zone-এর Marking-এ:
+- **Distal Line (DL):** Green বা Red—যে Candle-এর High সবচেয়ে উঁচু, সেই Highest Point-এ Distal Line বসবে।
+- **Proximal Line (PL):** দুই Candle-এর মধ্যে যার Body সবচেয়ে নিচে, তার Lowest Body-এর অবস্থানে Proximal Line বসবে।
+
+অর্থাৎ Supply Zone-এর ক্ষেত্রে Highest Wick/High দিয়ে Distal এবং Lowest Body দিয়ে Proximal নির্ধারণ করতে হবে।
+
+**32:54 — Supply Zone-এর Entry ও Stoploss**
+
+Supply Zone-এর Entry Proximal Line-এর সামান্য নিচে রাখতে হবে। Stoploss Distal Line-এর সামান্য ওপরে কিছু Buffer রেখে বসাতে হবে। আগের Class-এ শেখানো Entry ও Stoploss-এর নিয়ম এখানেও অপরিবর্তিত।
+
+**33:36 — Canara Bank Chart: Base Candle ছাড়া Zone খোঁজা**
+
+এবার আগের দিনের Canara Bank Chart-এ ফিরে যাওয়া হচ্ছে। আগের দিন একটি Level Mark করা হয়েছিল, কিন্তু আরেকটি জায়গায় Explosive Green Candle দেখা গেলেও Base Candle অনুপস্থিত থাকায় Zone Mark করা হয়নি।
+
+বক্তা বলছেন, Base Candle না থাকলেও Price সেখান থেকে উপরে উঠেছে—এই বিষয়টি উপেক্ষা করা যাবে না। এমন Up Move হলে বোঝা যায়, সেখানে Buyer-এর Pending Order ছিল। এখন প্রশ্ন হলো, সেই Pending Order-এর সম্ভাব্য অবস্থান কীভাবে Mark করা যায়।
+
+## পৃষ্ঠা ১৩
+
+**34:16 — Base Candle ছাড়া Demand Zone-এর সম্ভাব্য Area**
+
+আগের Chart-এ যে জায়গাটি বাদ দেওয়া হয়েছিল, সেখানে Base Candle নেই; কিন্তু সেখান থেকে একটি স্পষ্ট Up Move এসেছে এবং Green Candle তৈরি হয়েছে। এটি সেখানে Buyer-এর Pending Order থাকার ইঙ্গিত দেয়।
+
+এই সম্ভাব্য Zone Mark করার সময়:
+- Distal Line আগের নিয়মেই Lowest Wick-এ থাকবে।
+- Proximal Line দুই Candle-এর মধ্যে যে Body-এর অবস্থান প্রাসঙ্গিক, সেটি ধরে নির্ধারণ করতে হবে।
+- দুই Candle-এর Body প্রায় একই Level-এ হলে Proximal Line সেই অনুযায়ী বসানো যেতে পারে।
+
+**34:58 — Smaller Timeframe-এ Base Candle খোঁজা**
+
+Marking আরও নির্ভুল কি না যাচাই করতে Smaller Timeframe-এ যেতে হবে।
+
+**35:39 — 240, 125 ও 60 মিনিটের Chart পরীক্ষা**
+
+প্রথমে 240 মিনিটের Chart-এ দেখা হচ্ছে; সেখানে যথাযথ Base Candle পাওয়া যাচ্ছে না। এরপর 125 মিনিটেও পরিষ্কার Base পাওয়া যায় না। 60 মিনিটের Chart-এ একটি Base Candle-এর মতো Structure দেখা যায়।
+
+Smaller Timeframe-এ Base পাওয়া গেলে Distal Line সাধারণত আগের মতোই থাকবে, কারণ Price Origin-এর সর্বনিম্ন অংশ ইতোমধ্যে ধরা হয়েছে। তবে Proximal Line সংশ্লিষ্ট Candle-এর Body অনুযায়ী সামঞ্জস্য করা যেতে পারে।
+
+**36:21 — Timeframe বাছাইয়ের ক্ষেত্রে সতর্কতা**
+
+75 মিনিটের Chart-এও Base Candle পাওয়া যেতে পারে। বিভিন্ন Timeframe পরীক্ষা করা যায়; তবে শুধু একের পর এক Timeframe বদলে নিজের পছন্দমতো Line বসাতে থাকা ঠিক নয়। পরবর্তী Class-গুলোতে কোন নির্দিষ্ট Timeframe-এ Zone পরীক্ষা করা উচিত, সে বিষয়ে একটি Standard পদ্ধতি শেখানো হবে।
+
+এখনকার উদ্দেশ্য হলো Smaller Timeframe-এ গিয়ে Base Candle বা Zone Structure শনাক্ত করা এবং বড় Timeframe-এর Marking-এ কোনো গুরুত্বপূর্ণ অংশ বাদ পড়েছে কি না দেখা।
+
+## পৃষ্ঠা ১৪
+
+**37:07 — Red Candle থেকে সরাসরি Green Candle: Smaller Timeframe-এ যাচাই**
+
+এখানে একটি Red Candle-এর পর সরাসরি Green Candle এসেছে; মাঝখানে Base Candle নেই। প্রথমে আগের শেখানো পদ্ধতিতে Zone Mark করা হয়। এরপর Quarterly/Monthly থেকে Weekly Timeframe-এ গিয়ে দেখা হয়, সেখানে আরও পরিষ্কার Base Structure পাওয়া যায় কি না।
+
+Weekly Chart-এ Base Structure পাওয়া গেলে Proximal Line সামঞ্জস্য করা যায়, যাতে Entry Miss হওয়ার সম্ভাবনা কমে। তবে Distal Line আগের জায়গাতেই থাকবে; এতে Distal-এর অবস্থান পরিবর্তন হবে না।
+
+**37:49 — Multi-Timeframe Analysis-এর বিস্তারিত পরে**
+
+কোন Trade Setup-এর জন্য কোন Timeframe ব্যবহার করতে হবে, তা পরবর্তী Multi-Timeframe Analysis-এর আলোচনায় নির্ধারণ করা হবে। আপাতত Smaller Timeframe ব্যবহার করার উদ্দেশ্য হলো Zone-এর গঠন আরও ভালোভাবে শনাক্ত করা।
+
+**38:30 — আগের Marking-এ Entry Miss হওয়ার ঝুঁকি যাচাই**
+
+একই Zone Weekly Chart-এ Mark করলে Proximal Line কোথায় বসত, তা পরীক্ষা করা হচ্ছে। বড় Timeframe-এর Proximal Line অনুসারে Entry Miss হওয়ার সম্ভাবনা থাকলে Smaller Timeframe-এর Structure দেখে Line আরও নির্দিষ্ট করা যেতে পারে।
+
+**39:13 — D-Mart Monthly Zone Marking**
+
+এখন D-Mart-এর Monthly Chart-এ Zone Mark করতে বলা হচ্ছে। Current Market Price ধরে **Look Left and Down** করতে হবে এবং Green Explosive Candle শনাক্ত করতে হবে।
+
+**39:57 — Exact Entry-এর জন্য Smaller Timeframe**
+
+বড় Timeframe-এ Zone Mark করার পরও প্রশ্ন থাকে—Entry ও Stoploss কি আরও নির্ভুল করা যায়? Stoploss-এর অবস্থান আগের মতোই থাকতে পারে; কিন্তু Entry কোথায় সবচেয়ে যথাযথ হবে, তা দেখতে Smaller Timeframe-এ যেতে হবে।
+
+## পৃষ্ঠা ১৫
+
+**40:38 — D-Mart Zone-এর Homework Marking ও Refinement**
+
+বক্তা দেখাচ্ছেন, Homework করার সময় অনেক শিক্ষার্থী Proximal ও Distal Line একটি নির্দিষ্ট Range ধরে Mark করেছেন। সম্ভবত কেউ কেউ Advanced Class বা ষষ্ঠ Class-এর ধারণাও আগে দেখে নিয়েছেন। সেখানে Base Candle-এর পর আরেকটি Base Candle Gap-সহ থাকলে সেটিকে Leg-out হিসেবে বিবেচনা করা যায় কি না—এমন বিষয় আলোচনা হবে। বক্তা বলছেন, সেটি পরবর্তী Class-এ শেখানো হবে।
+
+আগের Class-এ যে Marking করা হয়েছিল, সেখানে সব Base Candle বিবেচনা করে Entry ও Stoploss বসানো হয়েছিল। সেটি একটি গ্রহণযোগ্য প্রাথমিক Marking।
+
+**41:19 — Entry Refinement ও Pending Order-এর অবস্থান**
+
+কেউ যদি আরও Refined Entry চান—অর্থাৎ কোথায় Pending Order থাকার সম্ভাবনা বেশি, তা আরও নির্দিষ্টভাবে বুঝতে চান—তাহলে নতুন Marking অনুযায়ী Zone-এর ভেতরের অংশ আলাদা করে বিবেচনা করতে পারেন।
+
+আরও একটি Foundation Class বাকি রয়েছে। সেখানে Base Candle-এর পর Gap-সহ আরেকটি Base Candle থাকলে কীভাবে বিচার করতে হবে, কোথায় সবচেয়ে বেশি Pending Buyer থাকতে পারে এবং সঠিক Entry কোথায় হবে—এসব প্রশ্নের উত্তর দেওয়া হবে।
+
+**42:01 — Conservative ও Aggressive Entry**
+
+আপাতত আগের Class-এ শেখানো Marking-ও ব্যবহার করা যেতে পারে। এখনই Entry নেওয়ার প্রয়োজন নেই; বক্তা ষষ্ঠ Class-এর পর অনেক Doubt পরিষ্কার হবে বলে জানাচ্ছেন।
+
+কিছু Trader চান Stoploss যতটা সম্ভব ছোট হোক এবং Pending Order-এর সম্ভাব্য অবস্থানও নির্ভুলভাবে ধরা যাক। আবার কেউ চান Entry Miss হওয়ার সম্ভাবনা কমাতে Entry আরও উপরে নিতে—তাতে Stoploss বড় হতে পারে।
+
+**42:41 — Entry নির্বাচন ব্যক্তিগত Trade Decision**
+
+Stoploss-এর নিয়মে পরিবর্তন নেই; মূল পার্থক্য Entry কোথায় নেওয়া হবে, তা নিয়ে। Conservative Entry নিলে কখনো কখনো Entry Miss হতে পারে। Aggressive বা তুলনামূলক উপরের Entry নিলে Entry Miss হওয়ার সম্ভাবনা কমতে পারে, কিন্তু Stoploss বড় হতে পারে। বড় Stoploss Risk Management-এর মাধ্যমে সামলাতে হবে।
+
+কোন Entry নেওয়া হবে—Conservative নাকি Aggressive—সেটি Trader-এর নিজের সিদ্ধান্ত।
+
+**43:23 — Supply Zone-এর Entry ও Stoploss পুনরালোচনা**
+
+Entry বা Target Line মুছে ফেলার প্রসঙ্গে বক্তা জানান, Entry মুছে ফেললে Stoploss-ও স্বয়ংক্রিয়ভাবে মুছে যেতে পারে। এরপর Supply Zone-এর একটি উদাহরণ দেখানো হচ্ছে।
+
+Supply Zone-এ Distal Line সবসময় সর্বোচ্চ অংশে থাকবে। Proximal Line নির্ধারণ করতে দুই Candle-এর মধ্যে যার Body সবচেয়ে নিচে, সেটি বিবেচনা করতে হবে।
+
+**44:05 — Weekly Chart-এ Supply Zone-এর PL ও DL**
+
+Weekly Timeframe-এ Distal Line সর্বোচ্চ অংশে এবং Proximal Line Lowest Body-এর অবস্থানে বসানো হয়েছে। Proximal ও Distal অনুযায়ী Entry ও Stoploss নির্ধারণ করা হচ্ছে। বক্তা শিক্ষার্থীদের আপাতত এই দুইটি বিষয়—Entry ও Stoploss—মনে রাখতে বলছেন।
+
+**44:45 — Weekly থেকে Daily Chart-এ Zone Refine করা**
+
+কেন Zone আরও Refine করা প্রয়োজন, তা বোঝাতে বক্তা Weekly Chart-এর Box Area Daily Chart-এ দেখাচ্ছেন। Daily Chart-এ গেলে আরও পরিষ্কার Zone Structure পাওয়া যাচ্ছে। Distal Line আগের জায়গায় থাকবে; Proximal Line সংশ্লিষ্ট Lowest Body-এর অবস্থান অনুযায়ী আরও নির্দিষ্ট করা হবে। আলোচনা পরের পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 5 — Trading Psychology: Your Mind vs News
 - Raw Transcript: 51 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–১০ / ৫১
-- এই Checkpoint: পৃষ্ঠা ৬–১০
-- আগের পৃষ্ঠা ১–৫: পূর্ববর্তী Commit থেকে সংরক্ষিত; পুনরায় অনুবাদ করা হয়নি
+- অনূদিত পৃষ্ঠা: ১–১৫ / ৫১
+- এই Checkpoint: পৃষ্ঠা ১১–১৫
+- Translation commit: pending verification
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
