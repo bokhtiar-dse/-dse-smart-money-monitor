@@ -948,3 +948,122 @@ Price যখন Yearly Demand Zone থেকে উপরে উঠছিল, �
 বক্তা বলেন, পুরো বিষয়টি সহজ করে ব্যাখ্যা করবেন। Price Yearly Demand Zone থেকে উপরে আসছিল এবং Half-Yearly Supply Zone-এর দিকে যাচ্ছিল। প্রথমে মনে হতে পারে Supply Zone-টি Break হয়ে গেছে। কিন্তু Break হওয়ার ঠিক আগে কী ঘটেছিল, সেটি লক্ষ্য করতে হবে।
 
 তিনি Reference-এর জন্য একটি Vertical Line আঁকেন, যাতে Daily Chart-এ কোন সময়ের Price Action দেখতে হবে তা পরিষ্কার থাকে। এই ব্যাখ্যা পৃষ্ঠা ৩৫-এর শেষে অসম্পূর্ণ অবস্থায় রয়েছে; পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ৩৬
+
+**1:32:47 — TVS Motors: Yearly Demand, Monthly Location, Weekly Trend ও Daily Execution**
+
+বক্তা বলেন, Price ইতিমধ্যে Demand Zone-এ এসেছে এবং এখানে Monthly Location রয়েছে। Vertical Line-এর আগের অংশে Weekly Trend পরিষ্কারভাবে Uptrend ছিল এবং Daily Chart-এ Execution-ও পাওয়া যাচ্ছিল। এই শর্তগুলো মিলিয়ে একটি MIT Trade-এর সুযোগ তৈরি হয়েছিল।
+
+তবে প্রয়োজনীয় Closing না হলে তিনি ওই Setup-গুলোর কোনোটি বিবেচনা করতেন না। Closing না থাকলে সংশ্লিষ্ট Area-গুলোকে তিনি কার্যত অকার্যকর বা “Garbage Area” হিসেবে দেখতেন। সে ক্ষেত্রে নিচের Bottom Area পর্যন্ত অপেক্ষা করতে পারতেন; কিন্তু সেখানেও সম্পূর্ণ Confidence পেতেন না। কারণ Price Half-Yearly Supply Zone থেকে নিচে আসছিল। এর বিপরীতে Monthly Demand Zone থাকলেও তাঁর মতে অন্তত Quarterly Demand-এর মতো শক্তিশালী Support, অথবা Monthly-তে অসাধারণ শক্তিশালী Leg-out Candle-সহ Origin-সদৃশ Structure প্রয়োজন হতো।
+
+**1:33:29 — Monthly Demand Zone কীভাবে তৈরি হয়েছিল**
+
+বক্তা এবার বোঝান, TVS Motors-এর Monthly Demand Zone কীভাবে তৈরি হয়েছে। Daily Chart-এ একটি Base Candle ছিল। পরের দিন Stock-টি সরাসরি Gap Up Open হয়। Opening Price থেকে Closing Price পর্যন্ত একই দিনে Price Half-Yearly Supply Zone-এর অর্ধেকেরও বেশি অংশ অতিক্রম করে।
+
+তবে Supply Zone-এর মধ্যে কিছু Pending Sell Order ছিল। কোনো একটি Area থেকে Seller-রা Price-কে নিচে নামিয়ে ওই দিনের Closing করাতে সক্ষম হয়। কিন্তু Buyer-দের চাপও শক্তিশালী ছিল। পরের দিন আবার তারা চেষ্টা করে এবং একটি Green Base Candle তৈরি হয়। তৃতীয় দিনে Buyer-দের শক্তি এতটাই ছিল যে তারা অবশিষ্ট Supply Zone-ও অতিক্রম করে। অর্থাৎ মাত্র তিন দিনের মধ্যে Half-Yearly Supply Zone-এর বাধা দূর হয়।
+
+**1:34:12 — তিন দিনের শক্তিশালী Buying Pressure ও Supply Zone Break**
+
+বক্তা জোর দিয়ে বলেন, একই দিনে Supply Zone-এর অর্ধেকের বেশি অংশ অতিক্রম করা, পরের দিন আবার Green Base তৈরি করা এবং তৃতীয় দিনে Zone সম্পূর্ণ অতিক্রম করা—এই তিন দিনের Price Action Buyer-দের শক্তি প্রকাশ করে। Supply Zone-এ থাকা Pending Seller-রা একবার Price-কে নিচে নামাতে পারলেও Buyer-দের ধারাবাহিক প্রচেষ্টা থামাতে পারেনি।
+
+**1:34:55 — Monthly Location-এর Origin ও Rally-এর উৎস**
+
+বক্তা দেখান, পুরো Imbalance-এর Origin আসলে আগের একটি Area, যেখান থেকে Rally শুরু হয়েছিল। Price প্রথমে শক্তিশালী Rally তৈরি করে, কিছু সময় থেমে Base Candle তৈরি করে এবং আবার উপরে যায়। Gap Up-ও ওই Candle-এর পর হয়েছে। অর্থাৎ Buying Pressure শুধু Gap Up-এর দিনে শুরু হয়নি; আগের Origin Area থেকেই তা চলছিল।
+
+যদি Seller-দের সামনে Buyer-রা ওই জায়গায় ক্লান্ত হয়ে যেত, তাহলে Price সেখান থেকেই দ্রুত নিচে নেমে আসতে পারত। কিন্তু তা হয়নি। ফলে এই Origin Area-কে Monthly Location হিসেবে এবং Daily Execution-কে শক্তিশালী হিসেবে দেখা যায়। Weekly Trend-ও পরিষ্কার Uptrend ছিল। তাই বক্তার মতে, সব শর্ত মিলিয়ে এই Trade নেওয়া যেত।
+
+## পৃষ্ঠা ৩৭
+
+**1:35:35 — Daily Closing-ই যথেষ্ট Confirmation হতে পারে**
+
+বক্তা বলেন, এখানে Closing খুব ভালো ছিল। এই Closing না হলে হয়তো Setup বিবেচনা করা হতো না। তিনি পরিষ্কার করেন, এই উদাহরণে Monthly Closing প্রয়োজন হয়নি; Daily Closing-ই পাওয়া গেছে এবং সেটি যথেষ্ট শক্তিশালী ছিল। Monthly Closing পাওয়া গেলে Probability আরও বাড়ত, কিন্তু এখানে তিনটি Candle-এর Price Action থেকেই শক্তির প্রমাণ পাওয়া যাচ্ছিল।
+
+Daily Demand Zone Half-Yearly Supply Zone-কে অতিক্রম করেছে—এটি গুরুত্বপূর্ণ বিষয়। বক্তা সিনেমার উদাহরণ দিয়ে বলেন, নিজের চেয়ে দ্বিগুণ ওজনের Champion-কে Challenge করার মতো ঘটনা ঘটেছে। অর্থাৎ তুলনামূলক ছোট Time Frame-এর Demand Zone উচ্চতর Time Frame-এর Supply Zone-এর বাধা ভেঙেছে।
+
+**1:36:17 — Yearly Demand থেকে ধারাবাহিক Monthly Demand এবং বড় Rally**
+
+Price যখন সংশ্লিষ্ট Area-তে আসে, তখন সামান্য Consolidation-এর পর Entry নেওয়ার সুযোগ তৈরি হয়। পরের দিনের প্রায় ২০ শতাংশ Movement বক্তার কাছে অপ্রত্যাশিত ছিল না; নির্দিষ্ট কত শতাংশ হবে তা জানা না গেলেও বড় Movement-এর সম্ভাবনা ছিল।
+
+এর পেছনে কয়েকটি কারণ ছিল:
+- Price Yearly Demand Zone থেকে উপরে উঠছিল।
+- পরপর Monthly Demand Zone তৈরি হচ্ছিল।
+- এই Demand Zone-গুলোর ধারাবাহিকতায় Half-Yearly Supply Zone অতিক্রম করা হয়েছে।
+- Price-এর আগের Consolidation ও Base Structure-ও Buying Pressure-এর ধারাবাহিকতা দেখাচ্ছিল।
+
+বক্তা বলেন, যদি Price অত্যন্ত শক্তিশালী Selling Pressure-এর মধ্যে দিয়ে উপরে উঠত, তাহলে Rally করতে বেশি সময় লাগতে পারত। কিন্তু এখানে Consolidation-এর পর শক্তিশালী Movement এসেছে।
+
+**1:37:00 — পরবর্তী Demand Zone-ও কাজ করতে পারে**
+
+Price আবার নিচে নামতে শুরু করলে নতুন তৈরি হওয়া আরেকটি Area-ও কাজ করেছে। ওই Area-তে Price আসার দিনেই প্রায় ৬০০ পয়েন্টের Movement এবং প্রায় দুই দিনের মধ্যে ৫৮,৬০০-এর বেশি স্তরে ওঠার কথা বক্তা উল্লেখ করেন। অর্থাৎ একাধিক Demand Area কার্যকর হয়েছে।
+
+তবে এখান থেকে আরও বড় Rally হবে—এমন আশা করলেও তা নিশ্চিত নয়। প্রত্যাশিত বড় Movement না এলে Stop Loss মেনে নিতে হবে। 2:1 Risk–Reward পাওয়া গেলে সেটিতে সন্তুষ্ট না হয়ে 7:1 বা 8:1-এর জন্য অপেক্ষা করলে লাভ হাতছাড়া হতে পারে। বড় Target না এলে Stop Loss নিয়ে বেরিয়ে যাওয়াও স্বাভাবিক সিদ্ধান্ত।
+
+## পৃষ্ঠা ৩৮
+
+**1:38:22 — Closing না হলে শক্তিশালী Origin পর্যন্ত অপেক্ষা**
+
+বক্তা বলেন, Price যদি ওই Level-এর ওপরে Closing না দিয়ে নিচে নেমে আসত, তাহলে তিনি নিচের Bottom Area পর্যন্ত অপেক্ষা করতেন। কারণ ওই Bottom থেকেই পুরো Rally শুরু হয়েছিল। একে Rally-এর Origin Point বলা যায়—যেখানে অত্যন্ত বড় Imbalance তৈরি হয়েছিল।
+
+এই Origin Point একই সঙ্গে পুরো Rally, Monthly Demand Zone-এর Formation এবং Quarterly Supply Zone Break হওয়ার পেছনের মূল উৎস। তাই Price নিচে এলে ওই Area পর্যন্ত অপেক্ষা করা তাঁর কাছে গুরুত্বপূর্ণ ছিল।
+
+**1:39:02 — Monthly Demand Zone-এ Price-এর প্রতিক্রিয়া ও Pending Order**
+
+বক্তা বলেন, Price আবার Monthly Demand Zone-এ যথাযথভাবে প্রবেশ করেছে। কখনো Price Monthly Demand Zone-এ শুধু Proximal Line স্পর্শ করেই Red Candle থেকে Green Candle-এ রূপ নিতে পারে এবং দ্রুত Spike তৈরি করতে পারে। এর একটি কারণ হতে পারে Proximal Line-এর কাছে থাকা বিপুল Pending Buy Order।
+
+অনেক Trader ওই Zone-এ Buy করতে চান। আবার যারা আগে Sell করেছিলেন, তাঁদের কেউ কেউ Demand Zone-এ পৌঁছে Profit Booking করতে পারেন। Short Position বন্ধ করতে তাঁদের Buy Order লাগে। একই সময়ে নতুন Buyer-রাও Buy Order দিলে একসঙ্গে Buying Pressure তৈরি হয় এবং Price-এ Spike দেখা যেতে পারে।
+
+**1:39:44 — Buyer ও Seller-এর লড়াই থেকে Consolidation**
+
+তবে বক্তা সতর্ক করেন, Spike তৈরি হলেই Selling Pressure শেষ হয়ে গেছে—এমন নয়। Price আবার Zone-এ ফিরে এসেছে। তিনি ব্যাখ্যা করেন, Price উপরের দিক থেকে নিচে আসছে এবং এমন একটি Demand Zone-এ পৌঁছেছে যেখানে Pending Buy Order রয়েছে; একই সময়ে উপরের দিক থেকে Selling Pressure-ও আসছে। Buyer ও Seller—কেউই সহজে হার মানতে চাইছে না। ফলে তাদের মধ্যে লড়াই চলতে থাকে এবং Consolidation তৈরি হয়।
+
+**1:40:26 — শেষ পর্যন্ত কার Pressure শেষ হয়, তার ওপর Price নির্ভর করে**
+
+বক্তা বলেন, শেষ পর্যন্ত Seller-দের Selling Pressure শেষ হলে Price উপরে উঠবে; আর Buyer-দের Buying Pressure শেষ হয়ে গেলে Seller-রা Price আরও নিচে নামাতে পারবে। এই Monthly Demand Zone থেকে Price উপরে উঠেছে এবং পরে বড় Rally তৈরি হয়েছে। এর আগে Price সংশ্লিষ্ট Level-গুলোর ওপরে Closing দিয়েছিল—এটিও গুরুত্বপূর্ণ Confirmation।
+
+## পৃষ্ঠা ৩৯
+
+**1:41:24 — Monthly Supply Zone-এ Price পৌঁছালে Aggressive না হওয়া**
+
+বক্তা Chart আবার Monthly Time Frame-এ নিয়ে বলেন, Price-এর Rally শেষ পর্যন্ত কোনো না কোনো Monthly Supply Zone-এ গিয়ে আঘাত করছে। এমন অবস্থায় কেউ যদি Top-এর কাছে অতিরিক্ত Aggressive হয়ে Buy করেন, তাহলে Stop Loss Hit হওয়ার যথেষ্ট সম্ভাবনা রয়েছে।
+
+**1:42:04 — শুধু Price উপরে গেলেই Supply Zone Break নিশ্চিত নয়**
+
+বক্তা বলেন, Price Supply Zone-এর ওপরে কিছুটা গেলেও সেটিকে Break হিসেবে ধরে নেওয়া যাবে না। Monthly Closing তো হয়নি; এমনকি Weekly Closing-ও হয়নি। সবচেয়ে ছোট Time Frame Daily Chart-এও Price ওই Supply Zone-এর ওপরে Closing দিতে পারেনি।
+
+যখন কোনো Time Frame-এই প্রয়োজনীয় Closing পাওয়া যায় না এবং একটি শক্তিশালী Red Candle তৈরি হয়, তখন সেটি Bearish Selling Pressure-এর সংকেত হতে পারে। Price উপরে গেলেও যদি ওই Level-এর ওপরে Closing ধরে রাখতে না পারে, তাহলে Buyer-রা সেখানে টিকে থাকতে পারছে না—এমন ইঙ্গিত পাওয়া যায়।
+
+**1:42:44 — Bearish Candle ও Selling Pressure-এর Confirmation**
+
+বক্তা একটি Red Candle-এর উদাহরণ দেখান, যার Opening-এর চেয়ে Closing নিচে। Candle-টি আগে Green ছিল এবং Price উপরে উঠেছিল, কিন্তু শেষ পর্যন্ত উপরে Closing ধরে রাখতে পারেনি। এটি Selling Pressure-এর ইঙ্গিত দেয়। তাঁর মতে, এমন Price Action-এর পর উল্লেখযোগ্য Selling Pressure আসতে পারে।
+
+পরবর্তী Price Action-এও Selling Pressure অব্যাহত থাকে এবং Aggressive Demand Zone-গুলো কাজ করেনি। Price শেষ পর্যন্ত নতুন Monthly Demand Zone-এ গিয়ে থামে—যেটি আগের Monthly Demand Zone-এর Reaction থেকে তৈরি হয়েছিল।
+
+## পৃষ্ঠা ৪০
+
+**1:43:24 — নতুন Monthly Demand Zone থেকে Rally শুরু**
+
+বক্তা বলেন, আগের Monthly Demand Zone-এর Reaction থেকে যে নতুন Monthly Demand Zone তৈরি হয়েছিল, Price সেখানে এসেছে। পরবর্তী Rally-টিও ওই Area থেকেই শুরু হয়েছে। এর আগে Price-কে থামানোর মতো শক্তিশালী Support ছিল না।
+
+**1:44:06 — Higher Time Frame Selling Pressure-এর বিপরীতে শক্তিশালী Demand প্রয়োজন**
+
+বক্তা ব্যাখ্যা করেন, পুরো Rally-এর মধ্যে কিছু Daily Execution Area সাময়িকভাবে Price ধরে রেখেছিল, কিন্তু সেগুলোর কোনোটিই খুব শক্তিশালী ছিল না। Price নিচে নামার সময় কোনো Base Candle থেকে সামান্য উপরে উঠলেও তা স্থায়ী হওয়ার নিশ্চয়তা ছিল না।
+
+যখন উপরের দিক থেকে শক্তিশালী Selling Pressure আসছে, তখন তার সমপর্যায়ের শক্তিশালী Support প্রয়োজন। Quarterly Supply থেকে Selling Pressure এলে সেটিকে থামাতে Quarterly অথবা খুব শক্তিশালী Monthly Demand Zone প্রয়োজন হতে পারে। এ অবস্থায় শুধু Daily বা Weekly Chart দেখে Long Trade নেওয়া ভুল হতে পারে। বক্তা Shriram Finance-এর আগের উদাহরণের কথা স্মরণ করিয়ে বলেন, Monthly Context বাদ দিলে Weekly Location ভালো দেখালেও ভুল সিদ্ধান্তের ঝুঁকি থাকে।
+
+**1:44:46 — Monthly Demand-এর ভেতরে Weekly Origin-এর গুরুত্ব**
+
+Price শেষ পর্যন্ত Monthly Demand Zone-এর একটি Origin Area পর্যন্ত এসেছে। বক্তা বলেন, ওই Monthly Demand-এর ভেতরে একটি Weekly Origin-ও ছিল। Monthly Zone-এর মধ্যে যে অংশটি সবচেয়ে শক্তিশালী বা Potential Area, Price অনেক সময় সেই অংশ পর্যন্তই আসে। এই উদাহরণে Price ওই Potential Area পর্যন্ত নেমে আবার উপরে উঠেছে।
+
+এদিকে মাঝের কিছু Area-ও Price-কে থামানোর চেষ্টা করেছিল। তবে সেগুলো তুলনামূলক দুর্বল ছিল। Monthly Demand Zone থেকে Buying Pressure অব্যাহত ছিল, যদিও মাঝখানে কিছু Level সাময়িকভাবে Price-কে থামাতে পারে।
+
+**1:45:26 — Tested Zone-এও Pending Order থাকতে পারে**
+
+বক্তা বলেন, Monthly Demand Zone আগে Tested হলেও সেখানে কিছু Pending Order অবশিষ্ট থাকতে পারে। Price আবার ওই Top-এর ওপরে গেলে সেগুলো অতিক্রম করতে Effort লাগতে পারে। ফলে Green Candle-এর Formation সাময়িক ধীর হতে পারে বা Base Candle তৈরি হতে পারে।
+
+তবু শেষ পর্যন্ত Price ওই বাধা অতিক্রম করে উপরে উঠেছে। এরপর বক্তা বর্তমান পরিস্থিতির Marking নিয়ে আরও Advanced ব্যাখ্যা শুরু করেন।
+
+**1:46:07 — বর্তমান Chart Situation-এর Advanced বিশ্লেষণ শুরু**
+
+বক্তা বলেন, বর্তমান Chart-এ একটি ভালো Demand Zone দেখা যাচ্ছে এবং Price সেটিকে ইতিমধ্যে সম্মানও করেছে। তিনি এবার বর্তমান Marking-এর ভিত্তিতে কিছুটা Advanced বিশ্লেষণ শুরু করেন। পৃষ্ঠা ৪০-এর শেষ বক্তব্য অসম্পূর্ণ; পরবর্তী অংশ এখানে অনুমান করে যোগ করা হয়নি।
