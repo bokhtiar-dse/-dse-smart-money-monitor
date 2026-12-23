@@ -906,6 +906,10 @@ QIT Trade-এর ক্ষেত্রে Location, Trend ও Execution-এর �
 
 উদাহরণ হিসেবে, একটি Stop-loss এবং অন্যটি Target Hit হলে 2:1 Risk-Reward-এর ক্ষেত্রেও মোট ফল লাভজনক হতে পারে। Target 3:1 হলে সম্ভাব্য লাভ আরও বাড়তে পারে। তবে এটি নির্দিষ্ট উদাহরণের হিসাব; ফল নিশ্চিত নয়।
 
+**1:20:21 — QIT ও MIT Trade-এর সম্ভাব্য ফলাফল**
+
+Quarterly Income Trade-এর Entry ও Stop-loss পরিকল্পনা করার পর Daily Execution-ভিত্তিক Monthly Income Trade-টিও আলাদাভাবে বিবেচনা করা যায়। বক্তা বলেন, দুটি Trade একসঙ্গে নেওয়াও সম্ভব। একটি Trade-এ Stop-loss Hit হলেও অন্যটিতে Target পাওয়া গেলে মোট ফল লাভজনক হতে পারে। উদাহরণ হিসেবে একটি Stop-loss ও একটি Target Hit হলে 2:1 Risk-Reward পরিকল্পনাতেও লাভ থাকতে পারে; 3:1 Target হলে সম্ভাব্য ফল আরও ভালো হতে পারে। এটি উদাহরণভিত্তিক ব্যাখ্যা, নিশ্চিত ফল নয়।
+
 **1:21:01 — Higher Timeframe Support-এ দুর্বল Daily Setup উন্নত হতে পারে**
 
 Daily Chart-এ যে Setup প্রথমে দুর্বল বা অগোছালো মনে হচ্ছিল, Weekly Timeframe-এ গেলে সেটি তুলনামূলকভাবে পরিষ্কার হচ্ছে। আবার Weekly Setup Quarterly Support-ও পাচ্ছে। ফলে আগের সন্দেহ কিছুটা কমছে।
@@ -981,6 +985,10 @@ Daily Timeframe-এ EMA 20-এর অবস্থান প্রতিদিন
 Trade খোঁজার পরে যদি EMA 20-এর Support পাওয়া যায়, তাহলে সেটি অতিরিক্ত সুবিধা। এতে Confidence বাড়তে পারে এবং Setup অনুযায়ী 2:1-এর পরিবর্তে 3:1 বা 4:1 Risk-Reward Target বিবেচনা করা যেতে পারে। তবে Target বাড়ানোর সিদ্ধান্তও সম্পূর্ণ Setup ও Risk Management-এর ভিত্তিতে নিতে হবে।
 
 EMA 20 দেখে আগে Trade খোঁজা এবং পরে কোনোভাবে সেটিকে গ্রহণযোগ্য প্রমাণ করার চেষ্টা করা যাবে না।
+
+**1:27:15 — EMA 20 না থাকলেও ভালো Trade-এর Confidence বজায় রাখা**
+
+পূর্ণাঙ্গ Top-down Research-এর ভিত্তিতে Trade খুঁজে পাওয়ার পর EMA 20-এর Support না থাকলেও Trade-এর মান কমে যায় না, যদি মূল নিয়ম ও শর্তগুলো পূরণ হয়। পরে EMA 20-এর Support পাওয়া গেলে সেটি বাড়তি সুবিধা। সব Factor অনুকূলে থাকলে Temporary Supply Zone-এ অকারণে দ্রুত Profit Book না করে Setup অনুযায়ী 3:1 বা 4:1 Risk-Reward-ও বিবেচনা করা যেতে পারে। তবে Risk Management ও Trade Rules অক্ষুণ্ণ রাখতে হবে।
 
 **1:27:56 — Higher Timeframe-এর Supply ও Demand একসঙ্গে পরীক্ষা**
 
