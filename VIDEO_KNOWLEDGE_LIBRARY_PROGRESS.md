@@ -539,7 +539,7 @@ Episode 6 checkpoint update:
 - Technical research preserves the agreed 13-point score; new concepts are candidates only pending formal definitions and DSE backtesting.
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
-| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 30/61 pages | Pending | Pending | Resume pages 31–35 |
+| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 35/61 pages | Pending | Pending | Resume pages 36–40 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -609,4 +609,17 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Raw Hindi DOCX remains unchanged.
 - Episode 11 translation progress: 30/61 pages.
 - Next batch: pages 31–35.
+- Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
+
+
+## Episode 11 translation checkpoint — pages 31–35 — 2026-12-23
+- Read original Hindi DOCX pages 31–35 from Library file `file_0000000081f4921181282a36bd842732`; raw source unchanged.
+- Appended Bangla translation pages 31–35; preserved earlier translation pages 1–30.
+- Translation commit: `63d2fb44bfca9efa4196baf49c870d6d32fcc143`.
+- Translation blob SHA: `0830bdeb89dd771d622de9c260470a2aca4e1484`.
+- Topics: manageable stock universe; beginner trading-style discipline; MIT Long/Short examples; intermediate-timeframe execution; avoid trades against strong Monthly/Weekly Supply; personal confidence over copying others; TVS Motors Yearly and Half-Yearly context.
+- Incomplete source ending on page 35 retained; no continuation guessed.
+- Raw Hindi DOCX remains unchanged.
+- Episode 11 translation progress: 35/61 pages.
+- Next batch: pages 36–40.
 - Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
