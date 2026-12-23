@@ -347,7 +347,8 @@ Live Market-এ যদি Price Gap-up Open হওয়ার পর ধারা�
 - Raw Transcript: 59 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–১০ / ৫৯
 - এই Checkpoint: পৃষ্ঠা ৬–১০
-- Translation commit: যাচাইয়ের অপেক্ষায়
+- Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
+- Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
