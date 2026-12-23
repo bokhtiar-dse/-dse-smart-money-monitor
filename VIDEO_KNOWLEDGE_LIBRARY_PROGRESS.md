@@ -24,7 +24,7 @@ Last verified: 2026-12-23
 | 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
-| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 45/62 pages | Pending | Pending | Resume pages 46–50 |
+| 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 50/62 pages | Pending | Pending | Resume pages 51–55 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -330,4 +330,16 @@ Episode 6 checkpoint update:
 - Page 45 ends mid-sentence in the source; translation stops at the same boundary and does not invent the continuation.
 - Episode 9 translation progress: 45/62 pages.
 - Next translation batch: pages 46–50.
+- Technical Points Research and Trading Strategy Research remain pending until all 62 translation pages are complete.
+
+
+## Episode 9 checkpoint update — 2026-12-23
+- Original Hindi DOCX pages 46–50 were read directly from Library file `file_000000007fdc9211869d2dcabaddb331`; raw source remains unchanged.
+- Bangla translation pages 46–50 appended; existing pages 1–45 preserved.
+- Translation commit: `c9254670f1105759b1b530f75cf86ad3594236f5`.
+- Page-boundary correction for pages 49–50 committed: `c27968a22e114ecb48a3ec7c71bcbff5d264a2be`.
+- Translation fetched back after correction; page headings 46, 47, 48, 49 and 50 all confirmed present in sequence.
+- Page 50 ends with an incomplete sentence in the source; the translation preserves the incomplete ending and does not invent continuation.
+- Episode 9 translation progress: 50/62 pages.
+- Next translation batch: pages 51–55.
 - Technical Points Research and Trading Strategy Research remain pending until all 62 translation pages are complete.
