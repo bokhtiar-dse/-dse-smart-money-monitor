@@ -212,3 +212,225 @@ Supply Zone-এর ক্ষেত্রে:
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - এই Checkpoint সম্পূর্ণ Episode অনুবাদ নয়।
+
+
+## পৃষ্ঠা ৬
+
+**14:06 — আরেকটি Supply Zone-এর দুর্বলতা যাচাই**
+
+যদি এই Candle-টিকে Leg-in ধরি, তাহলে Drop–Base–Drop (DBD) গঠনের মাধ্যমে আরেকটি Supply Zone তৈরি হচ্ছে। কিন্তু আগের Zone-এর মতো এখানেও Leg-out উল্লেখযোগ্য কোনো Achievement দেখাতে পারেনি। লক্ষ্য করলে দেখা যাবে, Leg-out Candle-টি Zone-এর বাইরে যেতে পারেনি।
+
+এখানে Proximal Line এভাবে আঁকলেও দেখা যাবে, Price Proximal Line-এর বাইরেও যায়নি। অন্তত Price-কে Proximal Line অতিক্রম করতে হবে; তাহলেই বোঝা যাবে যে সেখানে কিছু Imbalance তৈরি হয়েছে। Imbalance কোথায় হলো, যদি Price Proximal Line-এর বাইরে পর্যন্তই না যায়?
+
+Price যত বেশি Proximal Line-এর বাইরে যাবে, তত বেশি Pending Order থাকার সম্ভাবনা বোঝা যায়। কিন্তু এখানে Price এখনো Proximal Line-এর সীমার মধ্যেই রয়েছে।
+
+**14:47**
+
+এখানে Proximal Line বসবে Base Candle-গুলোর সর্বনিম্ন Body-এর অবস্থানে এবং Distal Line বসবে একই Base Candle-এর সর্বোচ্চ Wick-এ।
+
+কেউ যদি শুধু এই ছোট অংশটিকে Zone হিসেবে বিবেচনা করেন, তাহলে দেখলেই বোঝা যাবে এখানে তেমন কিছু নেই। কিন্তু পুরো Price Action বা সামগ্রিক ছবিটি বিবেচনা করলে কি এই এলাকাটিকে Zone হিসেবে ধরা যায়? হ্যাঁ, তখন হয়তো বিবেচনা করা যেতে পারে। কারণ সামগ্রিকভাবে এখানে Selling Pressure অব্যাহত ছিল এবং Price এখনো ওপরে উঠে Proximal Line স্পর্শও করেনি।
+
+**15:28**
+
+অর্থাৎ এলাকাটি এখনো Fresh। তবে যে বিষয়টি আমাদের স্পষ্টভাবে দেখা দরকার, সেটি এখানে পরিষ্কার নয়। আমরা যদি এখানে একটি শক্তিশালী Red Candle দেখতে পেতাম, তাহলে বলতে পারতাম যে Zone-টির সত্যিই সম্ভাবনা রয়েছে। কিন্তু এখানে সেটি দেখা যাচ্ছে না।
+
+গতকাল আমি বলেছিলাম, কোনো Drop বা Rally-এর ক্ষেত্রে মাঝখানের Gap-টিকেও নিজস্বভাবে একটি Candle-এর মতো বিবেচনা করা যায়। Gap নিয়ে বিস্তারিত আলোচনার সময় বিষয়টি ব্যাখ্যা করব। আপাতত শুধু মনে রাখুন, এই পুরো এলাকাকে Zone হিসেবে বিবেচনা করলে সেটি সামগ্রিক Selling Pressure-এর ভিত্তিতে করা হচ্ছে।
+
+যাঁরা একেবারে Beginner এবং আপাতত শুধু শেখানো নিয়ম কঠোরভাবে অনুসরণ করতে চান, তাঁরা যদি এই Zone-টি বাদ দিয়ে আরও ওপরের দিকে Zone খোঁজেন, তাতেও কোনো সমস্যা নেই।
+
+**16:09**
+
+আমরা যত সামনে এগোব, বিশেষ করে পরবর্তী কয়েকটি ক্লাসের মধ্যে এসব বিষয় আরও পরিষ্কার হয়ে যাবে। আগামীকাল পঞ্চম ক্লাস এবং এরপর ষষ্ঠ ক্লাস পর্যন্ত অনেক বিষয় স্বাভাবিকভাবেই পরিষ্কার হবে।
+
+যাঁরা এই Zone Mark করেছেন, তাঁরাও ভুল করেননি। আবার কেউ যদি এটি বাদ দিয়ে আরও ওপরের দিকে খুঁজে থাকেন, সেটিও গ্রহণযোগ্য। আরও ওপরের দিকে গেলে আবার Look Left and Up করতে হবে। সেখানে দেখা যাচ্ছে একটি Leg-out Candle, আরেকটি Leg-out Candle, দুটি Base Candle এবং একটি Leg-in Candle রয়েছে। এটি Drop–Base–Drop (DBD) Pattern।
+
+## পৃষ্ঠা ৭
+
+**16:51 — DBD Supply Zone Marking**
+
+এটিকে কি Supply Zone হিসেবে বিবেচনা করা যায়? হ্যাঁ, যায়।
+
+এখন Proximal Line কোন Base Candle-এ বসবে? দ্বিতীয় Base Candle-এ।
+
+কারণ Supply Zone-এর Proximal Line নির্ধারণের Formula হলো সব Base Candle-এর মধ্যে সর্বনিম্ন Body। এখানে সর্বনিম্ন Body দ্বিতীয় Base Candle-এ রয়েছে।
+
+Distal Line কোন Base Candle-এ বসবে? প্রথম Base Candle-এ, কারণ Supply Zone-এর Distal Line হবে সব Base Candle-এর মধ্যে সর্বোচ্চ Wick-এর অবস্থানে।
+
+এভাবেই Proximal Line (PL) এবং Distal Line (DL) নির্ধারণ করতে হবে।
+
+**17:34**
+
+একইভাবে Demand Zone-এর ক্ষেত্রেও Proximal Line ও Distal Line নির্ধারণের নিয়ম আগেই আলোচনা করা হয়েছে।
+
+**18:16 — Zone Fresh নাকি Tested**
+
+সর্বশেষ যে তৃতীয় Supply Zone Mark করা হয়েছে, সেটি Fresh নাকি Tested?
+
+ভালোভাবে দেখুন—এটি Fresh। কারণ Leg-out Candle তৈরি হওয়ার পর Price কখনো Proximal Line স্পর্শ করেনি। যদি পরবর্তী কোনো Candle Proximal Line স্পর্শ করে আবার নিচে নেমে যেত, তাহলে Zone-টিকে Tested বলা হতো।
+
+**18:57 — PL ও DL মনে রাখার সহজ উপায়**
+
+যাঁরা একেবারে Beginner, তাঁদের অনেকের PL এবং DL নিয়ে বিভ্রান্তি হয়। Demand Zone-এ একটি লাইন উপরের দিকে থাকে, আর Supply Zone-এ সেটি নিচের দিকে থাকে।
+
+এটি মনে রাখার সহজ উপায় হলো—Current Market Price-এর কাছের লাইনটি হবে Proximal Line (PL), আর Current Market Price থেকে দূরের লাইনটি হবে Distal Line (DL)।
+
+মনে রাখুন:
+- **P = Pass/কাছের লাইন = Proximal Line (PL)**
+- **D = দূরের লাইন = Distal Line (DL)**
+
+Demand Zone এবং Supply Zone—উভয় ক্ষেত্রেই Current Market Price-এর কাছের লাইন PL এবং দূরের লাইন DL।
+
+**19:37**
+
+এভাবে আমরা Demand Zone ও Supply Zone Mark করেছি। এখন কেউ যদি বিভ্রান্ত হন যে কোন Zone বিবেচনা করা উচিত, কারণ কোনো Zone-এ কিছু সমস্যা আছে, আবার অন্য Zone-এ অন্য সমস্যা আছে—তাহলে মনে রাখবেন, এই মুহূর্তে কোন Zone-এ Trade নিতে হবে, সেটি আপনার কাজ নয়।
+
+এখনো এসব Zone থেকে কোনো Trade নেওয়া হচ্ছে না। আপাতত শুধু Zone Marking সঠিকভাবে শেখার দিকে মনোযোগ দিন।
+
+চলুন, এবার দ্রুত Kotak Bank-এর চার্টে যাই।
+
+**20:24 — শুধু Zone Mark করলেই Buy নয়**
+
+কেউ হয়তো ভাবছেন D-Mart-এর Price কিছুদিনের মধ্যে অনেক বেড়ে যাবে। কিন্তু এখনই এমন সিদ্ধান্ত নেওয়া যাবে না। শুধু Demand Zone Mark হয়েছে বলেই Price সেখানে এলেই সরাসরি Blind Buy করা যাবে না।
+
+আমাদের আরও অনেক বিষয় শিখতে হবে। Demand Zone কোন Timeframe-এর, সেটিও দেখতে হবে। এরপর আরও যাচাই করে সিদ্ধান্ত নিতে হবে।
+
+## পৃষ্ঠা ৮
+
+**21:05 — Kotak Bank-এর Demand Zone Marking**
+
+গতকালের Closing Price-কে Current Market Price হিসেবে ধরলে সেটি এখানে রয়েছে।
+
+এই Current Market Price থেকে Demand Zone শনাক্ত করতে হলে বাম দিকে এবং নিচের দিকে তাকাতে হবে (Look Left and Down)। সেখানে একটি Green Exciting Candle খুঁজতে হবে।
+
+এখানে একটি Green Exciting Candle পাওয়া যাচ্ছে। এবার এর সঙ্গে Zone-এর তিনটি উপাদান—Leg-in, Base এবং Leg-out—আছে কি না পরীক্ষা করতে হবে। এখানে তিনটি উপাদানই পাওয়া যাচ্ছে এবং Base Candle মাত্র একটি।
+
+তাই Marking সহজ:
+- Proximal Line হবে Base Candle-এর সর্বোচ্চ Body-তে।
+- Distal Line হবে Base Candle-এর সর্বনিম্ন Wick-এ।
+
+এভাবেই প্রথম Demand Zone Mark হলো।
+
+**21:47 — দ্বিতীয় Demand Zone**
+
+এবার দ্বিতীয় Demand Zone খুঁজতে হলে আরও নিচের দিকে যেতে হবে। পরবর্তী Price Action খুঁজে দেখতে হবে।
+
+এখানে প্রথমে কোনো Green Candle দেখা যাচ্ছে না। এরপর একটি Green Candle পাওয়া যাচ্ছে। এটিকে বিবেচনা করলে একটি Base Candle এবং একটি Leg-in Candle পাওয়া যাচ্ছে। Leg-in Candle-এর Body ৫০ শতাংশের সামান্য বেশি।
+
+Body কম হলে সেটিকে Leg-in হিসেবে বিবেচনা করা যেত; আপাতত শেখানো নিয়ম অনুযায়ী এটিকেই Leg-in ধরা হচ্ছে।
+
+এখানেও একটি Base Candle রয়েছে। তাই সর্বোচ্চ Body হবে Proximal Line এবং সর্বনিম্ন Wick হবে Distal Line। এভাবে দ্বিতীয় Demand Zone Mark করা হলো।
+
+**22:29 — Supply Zone Marking**
+
+Supply Zone খুঁজতে হলে Current Market Price থেকে সবসময় ওপরের দিকে তাকাতে হবে। অর্থাৎ Look Left and Up করে একটি Red Explosive Drop খুঁজতে হবে।
+
+এখানে একটি Red Explosive Drop পাওয়া যাচ্ছে। এতে তিনটি উপাদানই রয়েছে—Leg-in, Base এবং Leg-out। Base Candle একটি।
+
+তাই Marking হবে:
+- Proximal Line: সর্বনিম্ন Body।
+- Distal Line: সর্বোচ্চ Wick।
+
+এভাবেই Supply Zone Mark হলো।
+
+মনে রাখবেন:
+- Demand Zone-এর জন্য Look Left and Down।
+- Supply Zone-এর জন্য Look Left and Up।
+
+**23:11 — Zone Freshness**
+
+এর ওপরে আরও Zone Mark করতে হলে আরও ওপরের দিকে গিয়ে আগের উদাহরণের মতো পরীক্ষা করতে হবে।
+
+এখন পর্যন্ত এই Supply Zone-টিও Fresh মনে হচ্ছে। কারণ Leg-out Candle তৈরি হওয়ার পর Price কখনো Proximal Line স্পর্শ করেনি। এই Demand Zone-টিও Fresh এবং নিচের Demand Zone-টিও Fresh। অর্থাৎ তিনটি Zone-ই আপাতত Fresh।
+
+## পৃষ্ঠা ৯
+
+**23:52 — এখনই কোন Zone ভালো, তা বাছাই নয়**
+
+কেউ হয়তো ভাবছেন, এই Supply Zone ভালো, আর দুটি Demand Zone-এর মধ্যে কোনটি ভালো? কিন্তু এই মুহূর্তে সেটি নির্ধারণ করা আপনাদের কাজ নয়।
+
+আমরা এখন শুধু Zone Marking শিখছি। কোন Demand Zone কাজ করছে, কোনটি কাজ করছে না বা কোনটি Break হচ্ছে—এসব বিষয় এখনই বিচার করতে হবে না।
+
+পরবর্তী ক্লাসগুলোতে ধীরে ধীরে এসব বিষয়ে ধারণা দেওয়া হবে। আগামী ক্লাসে হয়তো Candlestick Breakdown নিয়ে আলোচনা হবে। তখন Smaller Timeframe, Higher Timeframe এবং তারও বড় Timeframe-এর মধ্যে কোনটি বেশি শক্তিশালী, তা বোঝা সহজ হবে।
+
+প্রথম দিন থেকেই অনেকের মনে প্রশ্ন থাকতে পারে—Zone Marking করার সময় কোন Timeframe সবচেয়ে শক্তিশালী? সেই প্রশ্নের উত্তরও পরবর্তী ক্লাসগুলোতে পাওয়া যাবে।
+
+D-Mart-এর Demand Zone-এ Price এলেই যে সেটি অবশ্যই কাজ করবে, এমন নয়। Demand Zone ভেঙেও যেতে পারে। আজ আপনারা একটি ৬০ মিনিটের Demand Zone ভাঙতে দেখেছেন। সকালে Market Volatile থাকায় সেটি ভেঙে গেছে।
+
+**24:34**
+
+সেখান থেকে আবার Sharp Move হতে পারে, তবে সেটি অনেকগুলো বিষয়ের ওপর নির্ভর করবে। যেমন—এই Timeframe-টি কোনো বড় Timeframe-এর Support পাচ্ছে কি না।
+
+এসব বিষয় বুঝতে হলে পরবর্তী ক্লাসের জন্য অপেক্ষা করতে হবে।
+
+এবার আজকের Price বিবেচনা করে Supply Zone খুঁজি। এই এলাকাটিকে Supply Zone হিসেবে Mark করা যায় কি না, সেটি আগে দেখি।
+
+**25:15 — একটি Supply Zone Marking**
+
+ধরে নিই, Current Market Price এখন এখানে। এর কাছেই একটি DBD Pattern পাওয়া যাচ্ছে এবং Base Candle একটি।
+
+এখানে Proximal Line হবে সর্বনিম্ন Body-তে এবং Distal Line হবে সর্বোচ্চ Wick-এ।
+
+কোনো Supply Zone-এর Candle-এ যদি Wick না থাকে, তাহলে কী হবে? প্রথম ও দ্বিতীয় দিনেই বলা হয়েছে, কোনো Candle-এ Wick একেবারেই না থাকলে তার Opening Price-ই সর্বোচ্চ Price Point হিসেবে বিবেচনা করতে হবে। সেই নিয়ম অনুযায়ী এখানে Distal Line বসানো হয়েছে।
+
+**25:58 — এক Zone-এর Leg-out অন্য Zone-এর Leg-in হতে পারে**
+
+আগে একটি বিষয় বলেছিলাম: একটি Demand Zone-এর Leg-out Candle অন্য একটি Demand Zone-এর Leg-in Candle হতে পারে।
+
+একইভাবে, একটি Supply Zone-এর Leg-in Candle অন্য একটি Supply Zone-এর Leg-out Candle হতে পারে।
+
+এখন এই Formation-টি বিবেচনা করা যায় কি না দেখুন। হ্যাঁ, এটি RBD Pattern—Rally–Base–Drop।
+
+## পৃষ্ঠা ১০
+
+**26:40 — আরও Supply Zone শনাক্তকরণ**
+
+এখন পর্যন্ত যে Marking করা হয়েছে, শেখানো নিয়ম অনুযায়ী তা সঠিক। পরে নতুন বিষয় শেখার পর কিছু পরিবর্তন হতে পারে, কিন্তু আপাতত Marking ঠিক আছে।
+
+এখানে এর পাশাপাশি আরও একটি Supply Zone রয়েছে। এবার দেখুন, এই Supply Zone-এ কতটি Base Candle আছে—তিনটি।
+
+Proximal Line কোথায় বসবে? তৃতীয় Base Candle-এর সর্বনিম্ন Body-তে। আর Distal Line হবে সব Base Candle-এর সর্বোচ্চ Wick-এর অবস্থানে।
+
+**27:29 — Supply Zone-এ Demand-এর Formula ব্যবহার করবেন না**
+
+না, আগের Marking-টি ভুল ছিল। কারণ সেখানে Supply Zone-এর বদলে Demand Zone-এর Formula ব্যবহার করা হয়েছিল।
+
+Demand Zone-এ Proximal Line সর্বোচ্চ Body-তে বসে। কিন্তু Supply Zone-এ নিয়ম আলাদা:
+- Proximal Line হবে সব Base Candle-এর সর্বনিম্ন Body-তে।
+- Distal Line হবে সব Base Candle-এর সর্বোচ্চ Wick-এ।
+
+এবার Marking সঠিক হয়েছে।
+
+সংক্ষেপে Supply Zone-কে SG এবং Demand Zone-কে DG লিখে চিহ্নিত করা যেতে পারে।
+
+**28:13 — চারটি Supply Zone-এর Freshness পরীক্ষা**
+
+এখন বলুন, এই চারটি Supply Zone-এর মধ্যে কোনোটি Tested কি না। না, কোনো Supply Zone-ই Tested নয়; সবগুলো Fresh।
+
+কারণ প্রতিটি Zone-এর প্রথম Leg-out Candle-এর পর Price কখনো Proximal Line স্পর্শ করেনি।
+
+একটি বিষয় খেয়াল করুন—একটি Supply Zone-এর Leg-in Candle-ই পরবর্তী Supply Zone-এর Leg-out Candle হতে পারে। অর্থাৎ প্রথম Supply Zone-এর Leg-in Candle দ্বিতীয় Supply Zone-এর Leg-out হিসেবে কাজ করতে পারে। এতে কোনো সমস্যা নেই।
+
+**28:55**
+
+এই Zone-টিও Fresh, কারণ Price কখনো Proximal Line স্পর্শ করেনি। একইভাবে পরবর্তী Zone-গুলোও Fresh, কারণ প্রতিটির Leg-out-এর পর Price Proximal Line স্পর্শ করেনি।
+
+এখানেও আরেকটি বিষয় দেখা যাচ্ছে—একটি Supply Zone-এর Leg-in Candle সর্বশেষ Supply Zone-এর Leg-out Candle হিসেবে কাজ করছে।
+
+তাহলে কোন Zone Mark করতে হবে? সবগুলোই Mark করতে হবে।
+
+কারণ এখনই আমরা এগুলোর কোনোটি থেকে Buy বা Sell করতে যাচ্ছি না। আমাদের Marking যত নিখুঁত হবে, ভিত্তি তত শক্তিশালী হবে এবং ভবিষ্যতে Accuracy বাড়ানোর সুযোগ তত বেশি হবে।
+
+**29:37**
+
+এই কারণেই এতগুলো উদাহরণ দেখানো হচ্ছে। নইলে খুব সহজ একটি Chart নিয়ে এত বিস্তারিত আলোচনা করার প্রয়োজন হতো না।
+
+---
+
+## Checkpoint Status
+
+- সম্পন্ন: পৃষ্ঠা ১–১০
+- মোট: ৪৭ পৃষ্ঠা
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১১ থেকে
+- Technical Points Research: এখনো তৈরি হয়নি
+- Trading Strategy Research: এখনো তৈরি হয়নি
+- এই ফাইলটি এখনো অসম্পূর্ণ Episode-এর Checkpoint।
