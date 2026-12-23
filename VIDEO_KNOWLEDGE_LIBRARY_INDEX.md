@@ -16,9 +16,11 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 8 | Trade Score: How to Find Best Trade Setup | 58 | Complete | Complete | Complete |
 | 9 | Trading Style: How to Deal with Emotions | 62 | Complete | Complete | Complete |
 | 10 | Risk Management in Stock Market | 59 | Complete | Complete | Complete |
-| 11 | When to be Aggressive and When to be Conservative | 61 | In progress (5/61) | Pending | Pending |
+| 11 | When to be Aggressive and When to be Conservative | 61 | Complete | Complete | Complete |
+| 12 | Moving Average and their Correlation | 53 | Complete | Complete | Complete |
+| 11 | When to be Aggressive and When to be Conservative | 61 | Complete | Complete | Complete |
 
-*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episode 11 is the next lowest incomplete available source.*
+*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 11 and 12 have now been completed and verified.*
 
 ## Episode 10 artifact links
 
@@ -45,3 +47,25 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 5. Complete source-boundary review before creating the two research documents.
 6. Fetch every committed artifact back from GitHub and verify it.
 7. Update this index and the progress tracker after each Episode completion.
+
+
+## Episode 11 artifact links
+
+- [Complete Bangla Translation](02_Bangla_Translations/Episode_11_Bangla_Translation.md)
+- [Technical Points Research](03_Technical_Points_Research/Episode_11_Technical_Points_Research.md)
+- [Trading Strategy Research](04_Trading_Strategy_Research/Episode_11_Trading_Strategy_Research.md)
+
+## Episode 12 artifact links
+
+- [Complete Bangla Translation](02_Bangla_Translations/Episode_12_Bangla_Translation.md)
+- [Technical Points Research](03_Technical_Points_Research/Episode_12_Technical_Points_Research.md)
+- [Trading Strategy Research](04_Trading_Strategy_Research/Episode_12_Trading_Strategy_Research.md)
+- [Progress Tracker](VIDEO_KNOWLEDGE_LIBRARY_PROGRESS.md)
+
+## Episode 12 research boundaries
+
+- Translation coverage: 53/53 source pages; page headings 1–53 verified sequentially and source timestamps checked.
+- Raw Hindi DOCX remains unchanged.
+- Moving Average crossovers are optional confluence only; no standalone Buy/Sell/Exit or trailing rule is approved.
+- The agreed Technical Points score remains at 13 maximum; no new points or thresholds are approved.
+- Candidate concepts require DSE backtesting before implementation.
