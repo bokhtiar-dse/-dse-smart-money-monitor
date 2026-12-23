@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 35/70 pages | In progress; pages 1–35 committed and verified | Pending until translation complete | Next pages 36–40 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 40/70 pages | In progress; pages 1–40 committed and verified | Pending until translation complete | Next pages 41–45 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1370,3 +1370,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Weekly/Monthly Demand Zones and MIT Trade; Canara Bank Quarterly Supply and consolidation; Head and Shoulders pattern invalidation by Demand; EMA and Daily/Weekly execution; Quarterly-to-Monthly Supply testing; Covid-era price action; PSU Bank examples; news, institutional knowledge and Adani-related sentiment discussion.
 - Unclear numerical speech recognition in page 34 has not been guessed; the translation flags the ambiguity. Speaker opinions, historical examples and unverified claims are attributed, not presented as verified facts or guarantees. Approved DSE Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
 - Episode 16 progress: 35/70 pages. Next batch: pages 36–40.
+
+
+## Episode 16 translation checkpoint — pages 36–40 — 2026-12-23
+- Original Hindi DOCX pages 36–40 read directly from Library; raw source unchanged.
+- Bangla translation pages 36–40 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation commit: `0a09bfb7d2b7c7f2da22b6ca5e98f76c39b1da16`; fetched back and verified (blob SHA: `58928742fb0f9f83970e695d18a5d3d6accc7b0b`).
+- Translation contains 40 page headings in sequential order; all 20 timestamps from pages 36–40 are present (1:37:01 through 1:50:13).
+- Topics: News vs independent research and missed-trade patience; multi-stock Demand Zone confluence; Nifty Pharma and Nifty Auto; Ashok Leyland/Tata Motors; systematic staged allocation discussed by speaker; Nifty Realty/DLF multi-timeframe Supply/Demand testing; DLF speaker-projected price targets; Yearly/Half-yearly/Quarterly/Monthly/Weekly structure.
+- Speaker's opinions and historic projections are attributed and not treated as current facts or guarantees. Approved DSE Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
+- Episode 16 progress: 40/70 pages. Next batch: pages 41–45.
