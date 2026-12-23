@@ -39,9 +39,15 @@ def _trend(x, left=3, right=3):
     return state
 
 def _higher_trend(x, rule):
+    last_date=x.Date.max()
     y=x.set_index("Date").resample(rule,label="right",closed="right").agg(
         {"Open":"first","High":"max","Low":"min","Close":"last","Volume":"sum"}
     ).dropna().reset_index()
+    # Higher-timeframe alignment must use only fully completed candles.
+    if rule=="W-THU" and pd.Timestamp(last_date).weekday()<3:
+        y=y.iloc[:-1]
+    if rule=="ME" and pd.Timestamp(last_date).normalize() < (pd.Timestamp(last_date)+pd.offsets.MonthEnd(0)).normalize():
+        y=y.iloc[:-1]
     if len(y)<10: return None
     return _trend(y)
 
