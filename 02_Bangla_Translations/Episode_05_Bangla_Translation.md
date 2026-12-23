@@ -921,14 +921,154 @@ Retail Investor-দের মধ্যে Panic তৈরি হয় এবং In
 
 ---
 
+
+## পৃষ্ঠা ৩১
+
+**1:31:21-এর পর — আগের Supply ও Demand ধারণার সঙ্গে NIFTY উদাহরণ যুক্ত করা**
+
+বক্তা আগের আলোচনায় ফিরে এসে বলছেন, একটি Red Candle-এর পরের Candle-কে Leg-in এবং Leg-out হিসেবে বিবেচনা করলে তার পরের অংশে Base Candle শনাক্ত করা যেতে পারে। Smaller Timeframe—বিশেষ করে Weekly Chart—এ গিয়ে Structure আরও পরিষ্কারভাবে দেখা যায়।
+
+সেখানে Drop-Base-Rally (DBR) Structure তৈরি হয়েছে। Price Zone-এ ফিরে এসে Entry দিয়েছে এবং সেখান থেকেই আবার উপরে উঠেছে। NIFTY-এর Monthly Bottom-এ যে Zone-এর কথা বলা হচ্ছিল, সেটির পেছনে এই ধরনের Structure ছিল।
+
+**1:32:03 — Monthly Bottom-এর ভিতরে Weekly Demand Zone**
+
+Weekly Chart-এ Drop-Base-Rally Structure দেখা যাচ্ছে। Price ওই Zone-এ ফিরে এসে Entry দিয়েছে এবং পরে উপরে উঠেছে। অর্থাৎ Monthly Chart-এ যে Bottom দেখা যাচ্ছিল, তার ভিতরে Weekly Timeframe-এ একটি কার্যকর Demand Zone ছিল।
+
+**1:32:44 — Temporary Zone-ও কাজ করতে পারে, কিন্তু সব Zone Tested হলে সতর্কতা**
+
+এরপর আরেকটি Demand Zone তৈরি হয়েছিল—Drop-Base-একাধিক Base-Rally Structure। Base Candle অনেকগুলো হলেও Price সেখানে ফিরে এসে Zone-টি কার্যকর করেছে।
+
+বক্তা প্রশ্ন করছেন, যদি এখান থেকে Selling Pressure শুরু হয়, তাহলে Price-কে থামানোর মতো Fresh Demand Zone কি আর অবশিষ্ট আছে? পুরো Rally-তে প্রায় সব Demand Structure-ই Tested বা Played Out হয়েছে। একটি Demand Zone Breach হয়েছিল; সেটিও একাধিক নেতিবাচক কারণ একসঙ্গে কাজ করার সময়।
+
+**1:33:25 — সব Demand Zone Tested হলে বড় পতনের ঝুঁকি**
+
+বক্তা COVID-19 সময়ের উদাহরণ দিচ্ছেন। NIFTY যখন প্রায় ৮,২০০ Level-এর কাছে ছিল, তখন ক্লাসে আলোচনা হয়েছিল—ভবিষ্যতে Price আবার ওই Level-এ এলে এবং Market-এর Rally-তে সব Demand Zone একে একে Tested হয়ে গেলে, পরবর্তী পতন ঠেকানোর মতো Fresh Demand Zone নাও থাকতে পারে।
+
+এটি একটি গুরুত্বপূর্ণ সতর্কতা: Market যদি ধারাবাহিকভাবে উপরে উঠতে উঠতে তার সব Demand Zone Test করে ফেলে, তাহলে পরবর্তী Downfall-এর সময় নিচে Support কম থাকতে পারে। ফলে পতন অনেক বড় হতে পারে এবং অনেক Investor-কে Market থেকে বেরিয়ে যেতে বাধ্য করতে পারে।
+
+**1:34:07 — একই নিয়ম Supply Zone-এর ক্ষেত্রেও প্রযোজ্য**
+
+বিপরীত পরিস্থিতিও দেখা যায়। Market যদি ধীরে ধীরে নিচে নামে—যেমন একদিন Gap-up Open হয়ে Red Close, পরের দিন আবার Gap-up Open হয়ে Red Close—তাহলে Price পথে থাকা Supply Zone-গুলো একে একে Test করতে পারে।
+
+যখন সব Supply Zone Tested হয়ে যায়, তখন পরবর্তী Buying Pressure-কে থামানোর মতো Fresh Supply Zone কমে যেতে পারে। তখন Rally খুব Explosive হতে পারে। বক্তা এই বিষয়টিকে গুরুত্বপূর্ণ নোট হিসেবে রাখতে বলছেন।
+
+## পৃষ্ঠা ৩২
+
+**1:34:48 — COVID সময়ের Selling Pressure ও Weekly Demand Zone Breach**
+
+NIFTY-এর পতনের সময় পরপর দুটি Weekly Demand Zone Breach হয়েছিল। শুরুতে Zone-গুলো ভালো মনে হলেও ধারাবাহিক Selling Pressure বোঝাচ্ছিল যে Market-এ বিক্রির চাপ অস্বাভাবিকভাবে বেড়ে গেছে।
+
+COVID-এর সময় যে ভয়াবহ Selling Pressure তৈরি হয়েছিল, সেটি ছিল ব্যতিক্রমী ঘটনা। বক্তা বলছেন, প্রায় ৮,২০০ Level-এও সঙ্গে সঙ্গে Entry নেওয়া হয়নি; আরও কিছুটা নিচে এসে পরিস্থিতি বোঝার পর Entry নেওয়া হয়েছিল।
+
+**1:35:28 — NIFTY ও Bank NIFTY-তে Demand Zone-এর সমন্বয়**
+
+যখন NIFTY ও Bank NIFTY Demand Zone-এ এসেছিল, তখন তাদের High-weightage Stock-গুলোর অধিকাংশই তখনও Demand Zone-এ আসেনি। কিন্তু পরে NIFTY, Bank NIFTY এবং তাদের অধিকাংশ গুরুত্বপূর্ণ Stock একসঙ্গে Demand Zone-এ আসতে শুরু করে।
+
+বক্তার ব্যাখ্যা অনুযায়ী, তখন Market-এর ঘুরে দাঁড়ানোর সম্ভাবনা তৈরি হয়েছিল। তিনি নিজেও সেই পরিস্থিতিতে Buy করার সিদ্ধান্ত নিয়েছিলেন, কারণ তাঁর ধারণা ছিল Price ওই অঞ্চল থেকে Reverse করতে পারে।
+
+**1:36:10 — ২৬ মার্চ ২০২০-এর NIFTY Option Trade-এর উদাহরণ**
+
+বক্তা ২৬ মার্চ ২০২০ তারিখের একটি পুরোনো Call Option Trade-এর কথা স্মরণ করছেন। তাঁর বর্ণনা অনুযায়ী, NIFTY-এর ৯,০০০ Strike-এর একটি Call Option প্রায় ₹১১০০ পর্যন্ত High করেছিল—এখানে Transcript-এর সংখ্যাগুলো কিছুটা অস্পষ্ট, তাই মূল রেকর্ডের সংখ্যাকে নিশ্চিত বাজারতথ্য হিসেবে ধরা উচিত নয়।
+
+তিনি বলেন, Weekly Rally-Base-Rally Demand Zone-এ Price ফিরে এসেছিল এবং Daily Timeframe-এ Confirmation পাওয়ার পর Entry নেওয়া হয়েছিল। Confirmation-এর বিষয়টি পরবর্তী Class-এ বিস্তারিত আলোচনা করা হবে।
+
+এরপর Option-এর Price উল্লেখযোগ্যভাবে বেড়েছিল। বক্তা জানান, তিনি সাধারণত NIFTY বা Bank NIFTY-তে Call দেন না; ওই দিনটি বিশেষভাবে মনে আছে।
+
+**1:36:50 — Weekly Demand Zone থেকে Rally অব্যাহত**
+
+Weekly Chart-এ Rally-Base-Rally Structure-এর মধ্যে Price আবার ফিরে এসেছিল। Zone-এর Bottom-এ এবং Daily Chart-এ Confirmation পাওয়ার পর Entry নেওয়া হয়েছিল। এরপর Rally অব্যাহত থাকে।
+
+বক্তা এরপর আরও সাম্প্রতিক একটি উদাহরণে যাচ্ছেন—Russia ও Ukraine-এর যুদ্ধের সময়কার Market Decline।
+
+## পৃষ্ঠা ৩৩
+
+**1:37:32 — Russia-Ukraine War-এর সময় Monthly Demand Zone**
+
+বক্তা ২৪ ফেব্রুয়ারির Market Decline-এর উদাহরণ দিচ্ছেন। War-সংক্রান্ত খবরের কারণে Market-এ বড় Selling Pressure তৈরি হয়েছিল। সেই সময় Price একটি Monthly Demand Zone-এ আসে এবং Zone থেকে উপরে ফিরে যায়।
+
+এখানে Body-to-Wick বা Wick-to-Wick—দুই ধরনের Marking-ই করা যেতে পারে। বক্তার মূল বক্তব্য হলো, এত নেতিবাচক News ও ভয়ভীতির মধ্যেও Monthly Demand Zone কার্যকর হয়েছিল।
+
+**1:38:15 — Negative News থাকলেও শক্তিশালী Monthly Zone কাজ করতে পারে**
+
+Media—Print, Digital ও Television—সব জায়গায় War নিয়ে উদ্বেগজনক খবর চলছিল। অনেকের মনে হয়েছিল পরিস্থিতি আরও খারাপ হতে পারে। কিন্তু সেই পরিবেশেও NIFTY-এর Monthly Demand Zone Price-কে Support দিয়েছিল।
+
+ভবিষ্যতে Price আবার নিচে এলে Weekly Timeframe-এ আরও Demand Zone থাকতে পারে। Chart-এ প্রায় ১৪,৮০০ Level-এর আশপাশে একটি সম্ভাব্য Demand Area-ও দেখানো হচ্ছে।
+
+বক্তা অতীতের Structure দেখিয়ে বলছেন, একাধিক Selling Pressure-এর ঘটনা ঘটলেও Monthly Demand Zone-গুলো সব একসঙ্গে Breach হয়নি।
+
+**1:38:55 — বিভিন্ন বড় Selling Event-এর প্রভাব**
+
+বক্তা কয়েকটি বড় Selling Pressure-এর উদাহরণ আলাদা করে দেখাচ্ছেন:
+- PNB-সংক্রান্ত ঘটনার সময়ের Selling Pressure।
+- Long-term Capital Gains Tax চালুর সময়কার Selling Pressure।
+- Finance/NBFC কোম্পানিগুলোর একটি বড় Fraud বা Scam-সংক্রান্ত ঘটনার সময়ের Selling Pressure।
+
+শেষের ঘটনাটি India Bulls Housing Finance, DHFL এবং অন্যান্য Finance/NBFC কোম্পানিকে ঘিরে ছিল বলে বক্তা উল্লেখ করছেন। সেই সময় Financial Sector-এ ব্যাপক Selling হয়েছিল এবং একটি Demand Zone Breach হয়েছিল; অন্য একটি Demand Zone কার্যকর ছিল।
+
+**1:39:37 — Financial Services Sector-এর গুরুত্ব**
+
+বক্তা ব্যাখ্যা করছেন, NIFTY-তে NIFTY Financial Services একটি উচ্চ Weightage-সম্পন্ন Sector। তাই ওই Sector-এ বড় Selling হলে NIFTY-তেও তার উল্লেখযোগ্য প্রভাব পড়তে পারে।
+
+যখন একটি গুরুত্বপূর্ণ Sector-এ ব্যাপক Selling হয়, তখন একটি Demand Zone Breach হওয়া অস্বাভাবিক নয়। কিন্তু নিচের Demand Zone কার্যকর থাকতে পারে।
+
+## পৃষ্ঠা ৩৪
+
+**1:40:17 — দুটি Correction-এর তুলনা**
+
+বক্তা দুটি বড় পতন Percentage-এর হিসাবে তুলনা করছেন। প্রথম Correction-এ NIFTY প্রায় ১১,১০০ থেকে ১০,০০০-এর দিকে নেমেছিল—আনুমানিক ১০–১২ শতাংশ। দ্বিতীয় Correction-এ প্রায় ১১,৭০০ থেকে ১০,০০০-এর দিকে নেমেছিল—আনুমানিক ১৪–১৫ শতাংশ।
+
+দুটি পতনই আগের প্রায় ২৫ শতাংশের বড় Correction-এর তুলনায় ছোট ছিল। তবু ছোট Correction-গুলোতেও অনেক Retail Trader বড় ক্ষতির মুখে পড়েছিলেন।
+
+**1:41:01 — ছোট পতনেও বড় ক্ষতি হওয়ার কারণ**
+
+বক্তা বলছেন, পুরো Rally-তে অনেক Trader যতটা Profit করতে পারেননি, তার চেয়ে বেশি Loss করেছেন তুলনামূলক ছোট Downfall-এ। এর পেছনে News এবং Investor Psychology বড় ভূমিকা রাখে।
+
+Rally চলাকালে Market বারবার All-time High করছে—এমন খবর ও আলোচনা চলতে থাকে। অনেক Trader Stock কিনে সামান্য Profit হলেই বিক্রি করেন। Price আরও উপরে গেলে আবার Buy করেন এবং অল্প লাভে আবার Sell করেন। এভাবে তারা পুরো Rally-এর বড় অংশ উপভোগ করতে পারেন না।
+
+**1:42:26 — Behavioural Gap**
+
+এই আচরণকে বক্তা Psychology-এর ভাষায় Behavioural Gap বলছেন। উদাহরণ হিসেবে, কেউ ₹১০০-তে Stock কিনে ₹১১০-তে Profit Book করলেন। Price ₹১২০ ছাড়িয়ে গেলে আবার Buy করতে ইচ্ছা হলো। পরে ভয় পেয়ে ₹১৩০-তে বিক্রি করলেন; Price ₹১৫০-তে গেলে আবার Buy করলেন এবং ₹১৫৫-তে সামান্য লাভে বেরিয়ে গেলেন।
+
+এভাবে বারবার Buy-Sell করার কারণে Investor পুরো Rally ধরে রাখতে পারেন না। Stock-এর প্রকৃত Upward Movement-এর তুলনায় নিজের আচরণের কারণে অনেক কম Profit করেন।
+
+## পৃষ্ঠা ৩৫
+
+**1:43:08 — High Price-এ Buy এবং Negative News-এ Panic Sell**
+
+Price যখন অনেক উপরে উঠে যায় এবং Investor বারবার Buy-Sell করতে করতে উচ্চ Level-এ Position তৈরি করেন, তখন Negative News-এর প্রভাব বেশি হতে পারে।
+
+বক্তার মতে, Media-তে তখন এমন News বেশি প্রচারিত হতে পারে যা Retail Investor-দের মধ্যে ভয় তৈরি করে। আগের Class-এ আলোচনা করা বিভিন্ন ধরনের News আবার সামনে আসে। Investor Panic হয়ে উচ্চ Level-এ কেনা Position বিক্রি করতে শুরু করেন।
+
+**1:43:48 — Rally-তে কম Profit, Correction-এ বেশি Loss**
+
+বক্তা বলছেন, পুরো Rally-তে সঠিকভাবে Position ধরে রাখতে না পারা এবং পরে Downfall-এ ভয় পেয়ে দ্রুত Position Square-off করা—এই দুই আচরণ মিলেই Loss বাড়ায়।
+
+Investor-এর মনে হয়, এখনই বিক্রি না করলে পুরো Capital হারিয়ে যেতে পারে। তাই তারা আতঙ্কে Position বন্ধ করেন। অথচ Market-এর Correction স্বাভাবিক বিষয়; প্রতিটি পতন মানেই দীর্ঘমেয়াদি Trend শেষ হয়ে যাওয়া নয়।
+
+**1:44:31 — Correction Market-এর স্বাভাবিক অংশ**
+
+Market কখনোই একটানা সরলরেখায় উপরে উঠবে না। Correction ও Profit Booking নিয়মিত ঘটবে। Institutional Investor-দের Profit Book করতে হলে তারা Stock Sell করবেন; সেই Selling-এর বিপরীতে Buyer প্রয়োজন।
+
+কখনো Market-এ অতিরিক্ত আশাবাদ তৈরি করে Retail Investor-দের উচ্চ দামে Buy করতে উৎসাহিত করা হতে পারে। আবার Institutional Investor-রা কম দামে Buy করতে চাইলে Market-এ ভয় ও Panic বাড়তে পারে—এটি বক্তার ব্যাখ্যা।
+
+তাই Correction-কে শুধু বিপদ হিসেবে না দেখে সম্ভাব্য Opportunity হিসেবেও বিবেচনা করা উচিত। NIFTY যখন Monthly Demand Zone-এ আসে, তখন ভালো Demand Zone-এ থাকা Stock-গুলো পর্যবেক্ষণ করা যেতে পারে।
+
+**1:45:12 — Stoploss হলেও বৃহত্তর Structure বিবেচনা**
+
+ধরা যাক, কোনো Trade-এ ভুলবশত Stoploss Hit হলো। তাতে পুরো Market Structure অকার্যকর হয়ে যায় না। বক্তা আবার মনে করিয়ে দিচ্ছেন, দীর্ঘ Rally-তে মাত্র একটি Monthly Demand Zone Breach হয়েছিল—সেটিও NBFC Scam-সংক্রান্ত বড় Selling Pressure এবং Financial Services Sector-এর উচ্চ Weightage-এর মতো একাধিক কারণ একসঙ্গে কাজ করার সময়।
+
+Quarterly Chart-এও দেখা যাচ্ছে, Price Quarterly Demand Zone থেকে Support পেয়েছিল। বক্তা সদ্য শেখানো ধারণাটি পুনরায় জোর দিয়ে বলছেন—Quarterly Timeframe Monthly-এর চেয়েও বড়, তাই Quarterly Demand Zone আরও শক্তিশালী হতে পারে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 5 — Trading Psychology: Your Mind vs News
 - Raw Transcript: 51 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৩০ / ৫১
-- এই Checkpoint: পৃষ্ঠা ২৬–৩০
-- Translation commit: `2a783c2c12133f3d8193cb86cff8e43a6d9cd7bf` — commit ও read-back verified
+- অনূদিত পৃষ্ঠা: ১–৩৫ / ৫১
+- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
+- Translation commit: pending verification
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
