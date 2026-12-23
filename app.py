@@ -6008,7 +6008,7 @@ if _db_ready:
         disabled=not (_storage.get("supabase", False) or _storage.get("r2", False))
     )
     if _wf_run:
-        from smc_backtest import resample_smc_timeframe, align_causal_trend, summarize_smc_trade_slice, audit_ohlcv_integrity
+        from smc_backtest import resample_smc_timeframe, align_causal_trend, summarize_smc_trade_slice, audit_ohlcv_integrity, audit_backtest_execution
         _wf_rows = []
         _wf_data_audit_rows = []
         _wf_progress = st.progress(0)
@@ -6099,6 +6099,7 @@ if _db_ready:
                             _wf_train = _wf_trades
                             _wf_oos = _wf_trades
                             _wf_boundary = 0
+                        _wf_execution_audit = audit_backtest_execution(_wf_prefix, _wf_trades)
                         _wf_train_metrics = summarize_smc_trade_slice(_wf_train)
                         _wf_oos_metrics = summarize_smc_trade_slice(_wf_oos)
                         _wf_rows.append({
@@ -6118,6 +6119,12 @@ if _db_ready:
                             "OOS Max DD %": _wf_oos_metrics["Max Drawdown %"],
                             "OOS Average R": _wf_oos_metrics["Average R"],
                             "Boundary Excluded": int(_wf_boundary),
+                            "Execution Audit": _wf_execution_audit.get("Integrity Status", "N/A"),
+                            "Entry Timing Errors": _wf_execution_audit.get("Entry Timing Errors", 0),
+                            "Entry Price Errors": _wf_execution_audit.get("Entry Price Errors", 0),
+                            "Invalid Risk Levels": _wf_execution_audit.get("Invalid Risk Levels", 0),
+                            "Date Order Errors": _wf_execution_audit.get("Date Order Errors", 0),
+                            "Overlapping Trades": _wf_execution_audit.get("Overlapping Trades", 0),
                             "Status": "Completed"
                         })
                 except Exception as _wf_error:
