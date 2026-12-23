@@ -944,3 +944,11 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 35 closes with transition into the next Advanced Trend Analysis session segment.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 35/64 pages. Next batch: pages 36–40.
+
+
+## Episode 13 pages 31–35 timestamp audit correction — 2026-12-23
+- Final read-back audit found two source timestamps omitted in the initial translation pass: `1:20:21` and `1:27:15`.
+- Added the corresponding QIT/MIT risk-reward explanation and EMA 20 as supplementary support after full top-down research.
+- Correction commit: `82d457ad761fc32f34fa1fe7dbf5ee62d8acad9b`; fetched back and verified.
+- Final timestamp audit for pages 31–35: PASS — all 18 timestamps present.
+- Page headings remain 35 sequential pages (1–35); raw Hindi DOCX unchanged.
