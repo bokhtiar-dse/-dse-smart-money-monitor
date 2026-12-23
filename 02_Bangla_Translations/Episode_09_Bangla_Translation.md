@@ -149,13 +149,157 @@ Entry নেওয়ার নিয়ম হলো Zone-এর ভেতরে দ�
 
 ---
 
+## পৃষ্ঠা ৬
+
+**13:24 — Entry Type 3: আরও বেশি Confirmation**
+
+এবার Entry Type 3 আলোচনা করা হবে। Entry Type 2 ও Entry Type 3-এর সুবিধা-অসুবিধাও পরে তুলনা করা হবে।
+
+এখানেও Level আগের উদাহরণের মতো 6/7—অর্থাৎ কোনো না কোনো দিক থেকে দুর্বল। 5/7 Level-ও Entry Type 3-এর জন্য বিবেচনা করা যেতে পারে। Entry Type 1 সাধারণত 7/7 Level-এর জন্য; আর Entry Type 2 ও 3—দুটিই 6/7 বা 5/7 Level-এ ব্যবহার করা যায়।
+
+Zone Marking আগের মতোই থাকবে। Price Zone-এ আসবে এবং প্রথম Candle Zone-এর মধ্যে Close করবে। দ্বিতীয় Candle-ও Zone-এর ভেতরে Open হবে। এই পর্যন্ত Entry Type 2 ও Entry Type 3 একই।
+
+কিন্তু Entry Type 3-এ দ্বিতীয় Candle Zone-এর ভেতরে Open হলেই Entry নেওয়া হবে না। Entry নেওয়া হবে যখন Candle Zone থেকে বাইরে বের হবে। Demand Zone হলে Proximal Line-এর ওপরের দিকে বের হতে হবে; Supply Zone হলে Proximal Line-এর নিচের দিকে বের হতে হবে।
+
+**14:06 — Zone থেকে বের হওয়ার সময় Entry**
+
+Demand Zone-এর উদাহরণে, দ্বিতীয় Candle Zone-এর ভেতরে Open হওয়ার পর যখন Price Proximal Line অতিক্রম করে উপরের দিকে বের হবে, তখন Entry নেওয়া হবে। পুরো Candle Close হওয়া পর্যন্ত অপেক্ষা করতে হবে না; Candle Zone থেকে বের হওয়ার মুহূর্তেই Entry নেওয়া হবে।
+
+অর্থাৎ Entry Type 2-এ দ্বিতীয় Candle Zone-এর মধ্যে Open হলেই Entry নেওয়া হয়, কিন্তু Entry Type 3-এ সেই Candle Zone থেকে বাইরে বের হওয়ার পর Entry নেওয়া হয়। Entry ও Stop Loss-এর মূল নিয়ম আগের মতোই থাকবে।
+
+**14:46 — Entry Type 3-এর Entry ও Stop Loss**
+
+এখানে Candle Zone-এর বাইরে বের হওয়ার মুহূর্তে Entry নেওয়া হবে। Stop Loss-এর নিয়মে কোনো পরিবর্তন নেই।
+
+আবার 6/7 Level-এর উদাহরণে ফিরে আসি। Base Candle বেশি হওয়ার কারণে Level কিছুটা দুর্বল। Entry Type 2-এর মতোই Price Zone-এ প্রবেশ করবে এবং প্রথম Candle Zone-এর মধ্যে Close করবে। পরের Candle Zone-এর ভেতরে Open করবে। তবে Entry Type 3-এ সেই Candle Zone থেকে বের না হওয়া পর্যন্ত অপেক্ষা করতে হবে।
+
+**15:28 — Entry Type 3-এ অতিরিক্ত Confirmation কেন?**
+
+দ্বিতীয় Candle-এর শর্ত পূরণ হওয়ার পরও Entry নেওয়া হচ্ছে না। আরও একটি Confirmation চাওয়া হচ্ছে—Price Zone থেকে বাইরে বের হচ্ছে কি না।
+
+আপনি বিষয়টি এভাবে বুঝতে পারেন: Entry Type 1-এ Zone-এ Price আসার সময় Entry নেওয়া হয়—অর্থাৎ Arrival-এর সময়। Entry Type 3-এ Zone থেকে Price বের হওয়ার সময় Entry নেওয়া হয়—অর্থাৎ Departure-এর সময়।
+
+## পৃষ্ঠা ৭
+
+**16:09 — Departure-এর সময় Entry নেওয়ার যুক্তি**
+
+Zone দুর্বল হলে আমরা চাই, Pending Order-এর কিছু Potential আছে—এমন একটি ইঙ্গিত পাওয়া যাক। Entry Type 2-এ প্রথম Candle-কে Zone-এর মধ্যে Close হতে দিয়েছি এবং দ্বিতীয় Candle-কে Zone-এর মধ্যে Open হতে দিয়েছি। কিন্তু এবারও সঙ্গে সঙ্গে Entry নিচ্ছি না। আরও বেশি Confirmation চাইছি।
+
+যখন Candle Zone থেকে বাইরে বের হয়, তখন বোঝা যায় Zone-এর ভেতরে থাকা Buying Pressure বা Pending Buyer কিছুটা শক্তি দেখিয়েছে। Price-কে Zone-এর বাইরে ঠেলে দিতে পেরেছে বলেই Candle বের হচ্ছে।
+
+Candle Zone-এ প্রবেশ করেছে, সেখানে থেমেছে, তারপর আবার বাইরে বের হয়েছে—এটি এক ধরনের Reversal-এর ইঙ্গিত। Pending Order যদি এমন Reversal ঘটাতে পারে, তাহলে তারা নিজেদের Potential কিছুটা প্রমাণ করেছে। তাই Entry Type 3-কে **Confirmation Entry** বলা হয়।
+
+**16:50 — Confirmation Entry-এর অর্থ**
+
+Zone থেকে Price বাইরে বের হওয়া অতিরিক্ত Confirmation দেয় যে Zone কিছুটা শক্তিশালী হতে পারে এবং Pending Order Selling Pressure ঠেকিয়ে Price-কে বিপরীত দিকে নিতে সক্ষম হয়েছে।
+
+তবে এর অর্থ এই নয় যে Price একবার উপরে গেলেই আর নিচে আসবে না। Entry নেওয়ার পরপরই Price আবার নিচে নেমে Distal Line বা Stop Loss Hit করতে পারে। এমন সম্ভাবনা সব সময় থাকে।
+
+**17:32 — Confirmation Entry নিয়ে একটি সতর্কতা**
+
+Entry Type 3-কে Confirmation Entry বলা হচ্ছে, কারণ এখানে অতিরিক্ত একটি Confirmation পাওয়া যাচ্ছে। তবে ভবিষ্যতের কোনো Class-এ Confirmation Entry নামে অন্য একটি পদ্ধতি আলোচনা হতে পারে; সেটি এই Entry Type 3-এর Confirmation Entry থেকে সম্পূর্ণ আলাদা। দুটিকে এক মনে করা যাবে না।
+
+এখানে Confirmation বলতে বোঝানো হচ্ছে—Zone Price-কে Hold করতে পেরেছে এবং Price-কে Zone-এর বাইরে ঠেলে দেওয়ার মতো কিছু শক্তি দেখিয়েছে। তবে এটি সাফল্যের নিশ্চয়তা নয়।
+
+**18:14 — দীর্ঘ সময় Zone-এর মধ্যে থাকলে কী বোঝায়?**
+
+ধরা যাক, প্রথম Candle Zone-এর মধ্যে Close করেছে এবং দ্বিতীয় Candle Zone-এর মধ্যে Open করেছে। কিন্তু দ্বিতীয় Candle বাইরে বের হয়নি। বরং সেটি Zone-এর মধ্যে Base তৈরি করেছে, তৃতীয় Candle-ও Base তৈরি করেছে, তারপর অনেক পরে কোনো Candle Zone-এর বাইরে বের হয়েছে।
+
+নিয়ম অনুযায়ী Entry Type 3-এর শর্ত তখনও পূরণ হতে পারে, কারণ Candle শেষ পর্যন্ত Zone-এর বাইরে বের হয়েছে। কিন্তু Zone-এর মধ্যে এত বেশি সময় ধরে লড়াই চললে এটিকে খুব শক্তিশালী Confirmation বলা যায় না। Buyer-রা যদি সত্যিই শক্তিশালী হতো, তাহলে Selling Pressure-এর বিরুদ্ধে এত দীর্ঘ লড়াই না করে Price-কে দ্রুত Zone-এর বাইরে নিয়ে যেতে পারত।
+
+## পৃষ্ঠা ৮
+
+**18:57 — Confirmation-এর গুণমান ও Entry Type 3-এর নিয়ম**
+
+Zone-এর মধ্যে যত বেশি সময় ধরে Buyer ও Seller-এর লড়াই চলে, তত বেশি বোঝা যায় যে Buyer-দের Price বাইরে নিতে সংগ্রাম করতে হয়েছে। তাই কেবল Rule পূরণ হলেই Confirmation-এর মান ভালো—এমন ধরে নেওয়া যাবে না।
+
+বক্তা নিয়মটি লিখে দেন:
+
+**19:37 — Entry Type 3-এর Rule**
+
+- প্রথম Candle Zone-এর মধ্যে Open এবং Close করবে।
+- দ্বিতীয় Candle Zone-এর মধ্যে Open করবে।
+- Demand Zone হলে দ্বিতীয় Candle Zone থেকে উপরের দিকে বের হবে।
+- Supply Zone হলে দ্বিতীয় Candle Zone থেকে নিচের দিকে বের হবে।
+- Candle সম্পূর্ণ Close হওয়া পর্যন্ত অপেক্ষা করা বাধ্যতামূলক নয়; Zone থেকে বের হওয়ার সময় Entry নেওয়া হবে।
+
+এটাই Entry Type 3।
+
+**20:19 — তিন ধরনের Entry-এর তুলনা**
+
+Entry Type 1 হলো এতদিন শেখা সাধারণ Entry পদ্ধতি। Level সবচেয়ে ভালো হলে—অর্থাৎ 7/7 হলে—অতিরিক্ত কোনো Confirmation-এর জন্য অপেক্ষা করতে হবে না। প্রচলিত Entry ও Stop Loss-এর নিয়ম অনুযায়ী Set and Forget Entry নেওয়া যায়।
+
+কিন্তু Level 6/7 বা 5/7 হলে Pending Order যথেষ্ট শক্তিশালী কি না, তা নিয়ে কিছু অনিশ্চয়তা থাকে। তখন অতিরিক্ত Confirmation-এর জন্য Entry Type 2 বা Entry Type 3 বিবেচনা করা যায়।
+
+Entry Type 2-এর উদাহরণে Level 6/7 এবং Base Candle বেশি। তাই প্রথম Candle Zone-এর মধ্যে Close করা এবং দ্বিতীয় Candle Zone-এর মধ্যে Open করার জন্য অপেক্ষা করা হয়।
+
+**21:01 — Entry Type 2-এর সুবিধা ও অসুবিধা**
+
+দ্বিতীয় Candle Zone-এর মধ্যে Open হলেই Entry নেওয়া হয়। কিন্তু দ্বিতীয় Candle Gap Up বা Gap Down দিয়ে Zone-এর বাইরে Open করলে Entry Miss হবে।
+
+Entry Miss হওয়া মানেই Loss নয়। Gap Down হলে Stop Loss Hit হওয়া থেকেও বেঁচে যেতে পারেন; Gap Up হলে Entry নেওয়ার সুযোগ নাও থাকতে পারে।
+
+Entry Type 2-এর একটি সুবিধা হলো Entry ও Stop Loss-এর মধ্যকার Range ছোট হতে পারে। ফলে আগের তুলনায় Zone-এর Width কমে যায় এবং একই Target থাকলে সম্ভাব্য Risk-Reward Ratio উন্নত হতে পারে।
+
+## পৃষ্ঠা ৯
+
+**21:43 — Entry Type 2 ও Entry Type 3-এর তুলনামূলক সুবিধা-অসুবিধা**
+
+Entry Type 2-এর প্রধান অসুবিধা হলো Entry Miss হতে পারে। এটি মেনে নিতে হবে। Level 6/7 হলেও দুর্বলতা পুরোপুরি দূর হয় না।
+
+Entry Type 3-এ আরও বেশি Confirmation চাওয়া হয়। দ্বিতীয় Candle Zone-এর মধ্যে Open হলেই Entry নেওয়া হয় না; Candle Zone থেকে বাইরে বের হলে Entry নেওয়া হয়। Demand Zone-এর ক্ষেত্রে Proximal Line-এর ওপরের দিকে এবং Supply Zone-এর ক্ষেত্রে Proximal Line-এর নিচের দিকে বের হলে Entry নেওয়া হয়।
+
+Entry Type 1-এ Price Zone-এ প্রবেশ করার সময় Entry নেওয়া হয়। Entry Type 3-এ Price Zone থেকে বের হওয়ার সময় Entry নেওয়া হয়। এতে Pending Buyer বা Seller Price-কে বিপরীত দিকে সরাতে পেরেছে কি না, তার একটি অতিরিক্ত ইঙ্গিত পাওয়া যায়।
+
+**22:24 — Entry Type 3-এর সুবিধা ও সীমাবদ্ধতা**
+
+Entry Type 3-এর সুবিধা হলো, Entry নেওয়ার আগে আরও একটি Confirmation পাওয়া যায়। ফলে দুর্বল Level-এ তুলনামূলক বেশি সতর্কভাবে Trade করা সম্ভব।
+
+তবে অসুবিধাও রয়েছে। Level এখনও 7/7 নয়; দুর্বলতা থেকেই যায়। Entry নেওয়ার পর Price আবার ফিরে এসে Stop Loss Hit করতে পারে। এ ছাড়া প্রথম Candle-এর Close, দ্বিতীয় Candle-এর Open এবং এরপর Zone থেকে বের হওয়ার জন্য অপেক্ষা করা—সব মিলিয়ে প্রক্রিয়াটি কিছুটা জটিল।
+
+**23:06 — তিন ধরনের Entry-এর সারাংশ**
+
+সংক্ষেপে Entry Type 1, Entry Type 2 এবং Entry Type 3-এর পার্থক্য ব্যাখ্যা করা হয়েছে। এরপর প্রশ্ন তোলা হয়—বাস্তবে Entry Type 2 ও Entry Type 3-এর প্রয়োজন আছে কি না?
+
+কিছু শিক্ষার্থী মনে করেন প্রয়োজন নেই, আবার কেউ বলেন পরিস্থিতির ওপর নির্ভর করে। বক্তা এবার নিজের মতামত ব্যাখ্যা করবেন।
+
+## পৃষ্ঠা ১০
+
+**23:48 — বক্তার মতামত: Entry Type 2 ও 3 কি সত্যিই প্রয়োজন?**
+
+বক্তার মতে, Entry Type 2 ও Entry Type 3-এর আদৌ প্রয়োজন হওয়া উচিত নয়। কারণ এই দুই পদ্ধতি ব্যবহার করতে হলে সকাল 9:15 থেকে বিকেল 3:30 পর্যন্ত Market Track করতে হয়।
+
+উদাহরণস্বরূপ, 60 মিনিটের Candle হলে প্রথমে অপেক্ষা করতে হবে সেটি Zone-এর মধ্যে Close করে কি না। তারপর দ্বিতীয় Candle Zone-এর মধ্যে Open হচ্ছে কি না, সেটিও দেখতে হবে। Daily Candle হলে সারাদিন অপেক্ষা করতে হবে Candle Zone-এর মধ্যে Close করে কি না; পরের দিন সকালে আবার দেখতে হবে সেটি Zone-এর মধ্যে Open হচ্ছে কি না।
+
+**24:29 — Entry Type 3-এ আরও বেশি সময় পর্যবেক্ষণ**
+
+Entry Type 3-এ অপেক্ষা আরও দীর্ঘ হয়। Entry Type 2-এ দ্বিতীয় Candle Zone-এর মধ্যে Open হওয়া পর্যন্ত অপেক্ষা করতে হয়। কিন্তু Entry Type 3-এ সেই Candle Zone থেকে বাইরে বের হচ্ছে কি না, সেটিও পর্যবেক্ষণ করতে হয়।
+
+আরেকটি প্রশ্ন হলো, আমরা কেন 6/7 বা 5/7 Level নিয়ে এত কাজ করব? Entry Type 2 ও 3-এর প্রয়োজন মূলত তখনই দেখা দেয়, যখন Level কিছুটা দুর্বল।
+
+Level দুর্বল বেশি পাওয়া যায় যখন আমরা অনেক বেশি Level খুঁজি। 7/7-এর মতো উচ্চমানের Level খুব সীমিত পাওয়া যায়। কিন্তু 6/7 Level তুলনামূলক অনেক বেশি পাওয়া যায়; 5/7 Level-ও প্রচুর পাওয়া যেতে পারে।
+
+**25:12 — বেশি Level খোঁজার পরিবর্তে ভালো Level খোঁজা**
+
+6/7 Level-এর উদাহরণে Base Candle বেশি হতে পারে, অথবা Base Candle একটি হলেও Leg-out দুর্বল হতে পারে। Chart-এ এ ধরনের Setup অনেক পাওয়া যায়।
+
+আমরা যদি এই ধরনের Setup-ই বেশি বেশি Trade করতে চাই, তাহলে Entry Type 2 বা 3 ব্যবহার করে সেগুলো Trade করার একটি উপায় পাওয়া যায়। কিন্তু মনে রাখতে হবে, এই Entry নেওয়ার জন্য সকাল থেকে সন্ধ্যা পর্যন্ত Market Track করতে হতে পারে।
+
+**25:53 — সময়ের ব্যবহার নিয়ে প্রশ্ন**
+
+শুধু Entry Type 2 বা 3-এর জন্য সকাল থেকে সন্ধ্যা পর্যন্ত Market Track করে থাকা কতটা যুক্তিযুক্ত—বক্তা সেই প্রশ্ন তুলেছেন। তার মতে, এর চেয়ে ভালো Level খুঁজে বের করার জন্য সময় দেওয়া বেশি কার্যকর হতে পারে।
+
+কারণ আপনার হাতে যদি সত্যিই সময় থাকে, তাহলে কেন এমন কাজে ব্যয় করবেন যেখানে প্রথম Candle Close হওয়া, পরের Candle Open হওয়া এবং Entry Type 3-এর ক্ষেত্রে Candle Zone থেকে বের হওয়া পর্যন্ত সারাদিন Screen-এর দিকে তাকিয়ে থাকতে হয়? এই অংশের আলোচনা পরবর্তী পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 9 — Trading Style: How to Deal with Emotions
 - Raw Transcript: 62 পৃষ্ঠা
-- বাংলা অনুবাদ: ৫/৬২ পৃষ্ঠা
-- সর্বশেষ Checkpoint: পৃষ্ঠা ১–৫
+- বাংলা অনুবাদ: ১০/৬২ পৃষ্ঠা
+- সর্বশেষ Checkpoint: পৃষ্ঠা ৬–১০
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৬–১০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
