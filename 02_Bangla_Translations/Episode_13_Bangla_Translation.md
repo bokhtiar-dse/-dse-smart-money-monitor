@@ -1304,3 +1304,142 @@ Chart-এ Price নতুন Supply Area-এর ওপরে যাওয়ার 
 নতুন Price Action থেকে নতুন Supply ও Demand Area তৈরি হলে আগের সম্পূর্ণ অগোছালো অংশকে আর আলাদা করে বিশ্লেষণ করার প্রয়োজন নাও থাকতে পারে। নতুন Area-গুলোই তখন Trend নির্ধারণের জন্য বেশি প্রাসঙ্গিক হয়ে ওঠে।
 
 বক্তা Chart-এ Sideways অবস্থা থেকে শেষ পর্যন্ত Uptrend হওয়ার উদাহরণ দেখাচ্ছেন। তবে পৃষ্ঠা ৪৫-এর শেষ বাক্যটি অসম্পূর্ণ—তিনি শিক্ষার্থীদের সম্ভাব্য প্রশ্নের কথা বলতে শুরু করেছেন; পরবর্তী অংশ এখানে যোগ করা হয়নি।
+
+
+---
+
+## পৃষ্ঠা ৪৬
+
+**1:59:17 — Moving Average-এর আগে Price Action সংকেত দিতে পারে**
+
+আগের উদাহরণে Moving Average আগে Confirmation দিয়েছিল, কিন্তু পরে Price আবার নিচে নেমে আসে; কারণ Supply Zone তখনও কার্যকর ছিল। তাই শুধু Moving Average-এর Confirmation পেলেই Trade নেওয়া যথেষ্ট নয়।
+
+বক্তা বলেন, অনেক ক্ষেত্রে Demand/Supply Analysis-ই আগে ফলাফল দেখাবে। আবার কিছু জটিল পরিস্থিতিতে কোন Zone-কে কীভাবে গণনা করতে হবে, তা বোঝা কঠিন হতে পারে। তখন Moving Average Confirmation দিলে সেটিকে অতিরিক্ত তথ্য হিসেবে বিবেচনা করা যায়। তবে নিশ্চিত হতে হবে যে Price খুব শক্তিশালী ও মানসম্মত Supply Zone-এ গিয়ে বাধা পাচ্ছে না। নইলে কখন Aggressive এবং কখন Conservative হতে হবে, সেই সিদ্ধান্তের বিষয়টি আবার সামনে আসবে।
+
+**1:59:58 — Tata Motors উদাহরণ: নতুন Supply Zone-ও গণনায় আনতে হবে**
+
+Tata Motors-এর Chart-এ প্রথমে Downtrend থেকে Sideways হওয়ার মতো অবস্থা দেখা যাচ্ছিল। Price ধীরে ধীরে ওপরে উঠতে শুরু করে। এখানে দুটি Supply Zone ছিল। Price প্রথমটির ওপরে Close করায় Sideways হওয়ার কথা; কিন্তু তার আগেই Price আরেকটি Correction তৈরি করে নতুন Supply Zone গঠন করেছিল।
+
+তাই নতুন Supply Zone-এর ওপরে Close করার পরই Price Action অনুযায়ী Uptrend হয়েছে। Moving Average তখনও Downtrend দেখাতে পারে। বক্তা জোর দিয়ে বলেন, Moving Average অনেক সময় দেরিতে ফল দেখায়; Price Action-এর নতুন Supply Zone বিবেচনায় নিলে Trend পরিবর্তন আগে বোঝা সম্ভব।
+
+**2:00:39 — বিভিন্ন Chart-এর জটিলতা নিয়ে Practice**
+
+প্রতিটি Stock-এ একই রকম Chart পাওয়া যাবে না। HDFC, Ashok Leyland এবং অন্যান্য উদাহরণে আলাদা আলাদা জটিলতা দেখা গেছে। বক্তা বলেন, যেসব Chart নিয়ে সন্দেহ হয়, সেগুলোতে Advanced Trend Analysis Mark করে Mentor-এর সঙ্গে আলোচনা করতে হবে।
+
+চাইলে Chart-এ Pencil দিয়ে সম্ভাব্য Area চিহ্নিত করে Mentor-কে জিজ্ঞেস করা যায়—নিজের হিসাবে Trend কী মনে হচ্ছে এবং Mentor-এর হিসাবে কী। কোনো Chart সহজ মনে হলে নিজের বিশ্লেষণও জানাতে হবে; আর জটিল মনে হলে কোন অংশে সমস্যা হচ্ছে, তা স্পষ্ট করে প্রশ্ন করতে হবে।
+
+**2:01:22 — একই ধরনের Case আলোচনা করলে সংশ্লিষ্ট বিভ্রান্তিও দূর হবে**
+
+একই ধরনের একটি Case কয়েকবার আলোচনা করলে তার সঙ্গে সম্পর্কিত অন্য Chart-গুলোর বিভ্রান্তিও অনেকটা পরিষ্কার হবে। সব Chart জটিল নয়; বক্তার ধারণা, জটিলতার ধরন সীমিত কয়েকটি শ্রেণিতে পড়ে। সেসব উদাহরণ Mentor-এর সঙ্গে আলোচনা করলে একে একে Case-গুলো সমাধান করা যাবে।
+
+---
+
+## পৃষ্ঠা ৪৭
+
+**2:02:02 — সর্বোচ্চ ১০ দিনের Practice এবং Moving Average-কে Reference রাখা**
+
+যেখানে সন্দেহ থাকবে, Mentor-কে জিজ্ঞেস করতে হবে। বক্তা শিক্ষার্থীদের সর্বোচ্চ ১০ দিন সময় দিচ্ছেন; তাঁর ধারণা, কয়েক দিনের Chart Practice-এই অনেক বিষয় পরিষ্কার হতে পারে। তবে Recording দেখা এবং বাস্তব Chart-এ অনুশীলন করা জরুরি।
+
+Simple Moving Average বাদ দেওয়া হচ্ছে না। যেসব Chart-এ Advanced Trend Analysis পরিষ্কার সংকেত দেয়, সেখানে Moving Average-এর আগেই Price Action থেকে Trend বোঝা যেতে পারে—এটি একটি অতিরিক্ত সুবিধা। আবার যেখানে ছবি অস্পষ্ট, সেখানে Moving Average-কে Reference হিসেবে ব্যবহার করা যেতে পারে।
+
+**2:02:42 — দ্রুত Recovery হলে Moving Average পিছিয়ে থাকতে পারে**
+
+বক্তা ব্যাখ্যা করেন, Price যদি মাত্র দুই বা তিনটি Candle-এর মধ্যে দ্রুত Recovery করে এবং পরপর দুটি Supply Zone Break করে, তাহলে Moving Average-এর Data এত দ্রুত পরিবর্তিত হবে না।
+
+আগের আলোচনায় বোঝানো হয়েছে, Moving Average নির্দিষ্ট সময়ের Price Data ব্যবহার করে। যেমন ৫০ দিনের Moving Average-এর ক্ষেত্রে পুরোনো Data বাদ পড়া এবং নতুন Data যুক্ত হওয়ার ধারাবাহিক প্রভাব রয়েছে। তাই Price কয়েক দিনের মধ্যে দ্রুত ঘুরে দাঁড়ালেও Moving Average-এর দিক পরিবর্তনে সময় লাগতে পারে।
+
+**2:03:23 — পরপর দুটি Supply Zone Break এবং Buyer-এর শক্তি**
+
+Moving Average-এর পরিবর্তনের জন্য দীর্ঘ সময় অপেক্ষা করতে হতে পারে। কিন্তু Price যদি পরপর দুটি পৃথক Supply Zone Break করে এবং Zone-এর ওপরে Close ধরে রাখতে পারে, তাহলে সেটি Buyer-এর শক্তি বা Buying Momentum-এর ইঙ্গিত।
+
+এখানে Break বলতে শুধু Wick দিয়ে Zone অতিক্রম করা নয়; Candle Close Zone-এর ওপরে থাকতে হবে। দুটি Zone-ও যথেষ্ট দূরত্বে হতে হবে—একেবারে পাশাপাশি নয়। Price যদি এমন দুটি মানসম্মত Supply Zone Break করে ওপরে টিকে থাকে, তাহলে শুধু Lagging Moving Average-এর অপেক্ষায় থেকে Trade মিস করা উচিত নয়।
+
+**2:04:05 — সহজ Chart-এ Price Action, জটিল Chart-এ Moving Average সহায়ক**
+
+বক্তা আবার পরিষ্কার করেন: যে Chart-এ Advanced Trend Analysis সহজে বোঝা যাচ্ছে, সেখানে Moving Average-এর আগেই Trend Confirmation পাওয়া যেতে পারে। কিন্তু জটিল Chart-এ Moving Average দেখে ধারণা নেওয়া যেতে পারে।
+
+তবুও বিভ্রান্তিকর Chart Mentor-এর সঙ্গে আলোচনা করতে হবে। একই ধরনের Case বারবার দেখলে পরবর্তী সময়ে সেগুলো শনাক্ত করা সহজ হবে।
+
+**2:04:46 — পরবর্তী ১০–১৫ দিন Practice চালিয়ে যাওয়ার পরামর্শ**
+
+সব Chart একদিনে বোঝা সম্ভব নয়। কেউ ১০ দিনে শিখতে পারেন, কারও ১৫ দিন লাগতে পারে—এতে সমস্যা নেই। মূল বিষয় হলো নিয়মিত Chart নিয়ে আলোচনা ও Practice করা।
+
+এরপর বক্তা Conventional Trend Analysis-এর Higher High ও Lower Low Theory নিয়ে আলোচনা শুরু করেন।
+
+---
+
+## পৃষ্ঠা ৪৮
+
+**2:05:27 — Conventional Higher High ও Lower Low Theory**
+
+Conventional Trend Analysis-এ Price-এর Higher High এবং Lower Low পর্যবেক্ষণ করা হয়। Price যদি ধারাবাহিকভাবে Lower Low তৈরি করে, তাহলে সাধারণভাবে Downtrend হিসেবে বিবেচনা করা হয়।
+
+উদাহরণে Price নিচে নামার সময় আগের Low Break করছে, কিন্তু উপরের High-কে অতিক্রম করতে পারছে না। Price আবার উপরে উঠলেও আগের High অক্ষত থাকে; পরে নিচে নেমে আগের Low-এর নিচে Close করে। এভাবে নতুন নতুন Lower Low তৈরি হচ্ছে এবং High-গুলো Respect হচ্ছে।
+
+**2:06:09 — Lower Low-এর অর্থ**
+
+Price বারবার নিচে নেমে আগের Low Break করছে, কিন্তু উপরের High Break করতে পারছে না—এটাই Lower Low Structure-এর ধারণা। Conventional Theory অনুযায়ী এটি Downtrend-এর লক্ষণ।
+
+---
+
+## পৃষ্ঠা ৪৯
+
+**2:06:50 — Lower Low থেকে Higher High-এ পরিবর্তন**
+
+Conventional Theory অনুযায়ী Price যখন আগের High-এর ওপরে Close করে, তখন Structure পরিবর্তনের ইঙ্গিত পাওয়া যায়। পরবর্তী Pullback-এ যদি আগের Low Break না করে সেটিকে Respect করে এবং Price আবার উপরে উঠে আগের High Break করে, তাহলে Higher High তৈরি হয়।
+
+**2:07:32 — Higher High ও Lower Low দিয়ে Trend চিহ্নিত করা**
+
+Price যদি Pullback-এর সময় Low Respect করে এবং Rally-এর সময় আগের High Break করে, তাহলে Higher High তৈরি হয়। Conventional Theory অনুযায়ী ধারাবাহিক Higher High Uptrend নির্দেশ করে। Uptrend চলতে থাকবে যতক্ষণ Price গুরুত্বপূর্ণ Low Respect করে এবং নতুন High তৈরি করে।
+
+অন্যদিকে Price যদি ধারাবাহিকভাবে Low Break করে এবং High অতিক্রম করতে না পারে, তাহলে Lower Low তৈরি হয় এবং সেটি Downtrend নির্দেশ করে।
+
+বক্তা ব্যাখ্যা করেন, Conventional Trend Analysis-এ সাধারণভাবে পরপর দুটি Higher High হলে Uptrend এবং পরপর দুটি Lower Low হলে Downtrend হিসেবে ধরা হয়।
+
+**2:08:12 — Candle-এর উদাহরণ তৈরি করে Pattern বোঝানো**
+
+এরপর বক্তা কয়েকটি Candle দিয়ে একটি উদাহরণ তৈরি করছেন। সময় বাঁচাতে প্রথমে একই রঙের Candle ব্যবহার করছেন। তিনি Drop, Rally, আবার Drop এবং Rally-এর ধারাবাহিকতা দেখিয়ে Price Movement-এর Structure ব্যাখ্যা করছেন।
+
+**2:08:53 — Drop ও Rally-এর ধারাবাহিকতা**
+
+Chart-এ একাধিক Drop ও Rally দেখানো হচ্ছে। প্রথমে Price নিচে নামে, কিছুটা Rally করে, আবার নিচে নামে; এরপর আবার Rally ও Drop ঘটে। এই ধারাবাহিক Movement-গুলোকে আলাদা করে বোঝানোর জন্য বক্তা চিত্র তৈরি করছেন।
+
+**2:09:44 — Price Movement-এর ধাপগুলো আলাদা করা**
+
+বক্তা Drop-এর পর Rally, আবার Drop এবং পুনরায় Rally-এর উদাহরণ দেখিয়ে Pattern সাজাচ্ছেন। এরপর Candle-গুলোর রং দিয়ে কোনটি Drop, কোনটি Rally এবং কোনটি Base Candle—তা আলাদা করে বোঝানোর প্রস্তুতি নিচ্ছেন।
+
+**2:10:27 — Drop ও Base Candle-এর রং আলাদা করা**
+
+Drop Candle-গুলোকে Red এবং Rally Candle-গুলোকে Green হিসেবে দেখানো হচ্ছে। Base Candle Green বা Red—দুই রঙেরই হতে পারে। উদাহরণে কিছু Base Candle-কে Green এবং কিছু Base Candle-কে Red দিয়ে চিহ্নিত করা হচ্ছে। পরের অংশে এই Candle Structure-কে Demand/Supply Zone-এর নিয়মের সঙ্গে তুলনা করা হবে।
+
+---
+
+## পৃষ্ঠা ৫০
+
+**2:11:09 — Conventional Theory ও Demand/Supply Break-এর মিল**
+
+বক্তা বলেন, Downtrend থেকে Uptrend নির্ধারণের জন্য তাঁর ব্যাখ্যা করা নিয়মে দুটি পৃথক Supply Zone Break করতে হয়। উদাহরণে Price প্রথম Supply Zone Break করেছে। এর পরে দ্বিতীয় Supply Zone তৈরি হওয়ার আগেই একটি নতুন Supply Zone তৈরি হয়েছিল এবং Price সেটিও Break করেছে। তাই নতুন Zone-সহ Price Action বিবেচনায় Trend আগেই পরিবর্তিত হয়েছে।
+
+একইভাবে Downtrend শুরু হওয়ার জন্য দুটি Demand Zone Break করার ধারণা প্রয়োগ করা হয়। বক্তা উপরের Candle চিত্রের সঙ্গে নিচের Line চিত্র মিলিয়ে দেখান—দুটি চিত্রের Price Structure একই।
+
+**2:11:50 — Conventional Theory-এর সঙ্গে Advanced Trend Analysis-এর পার্থক্য কোথায়?**
+
+বক্তা বলেন, এখানে পর্যন্ত Conventional Theory এবং তাঁর Demand/Supply ভিত্তিক ব্যাখ্যার মধ্যে মিল রয়েছে। Downtrend-এ পরপর Demand Zone Break, আর Uptrend-এ পরপর Supply Zone Break—এগুলো Conventional Higher High/Lower Low ধারণার সঙ্গে সামঞ্জস্যপূর্ণ।
+
+তাহলে Advanced Trend Analysis-এ নতুন বিষয়টি কী? শিক্ষার্থীদের কাছে তিনি এই প্রশ্ন রাখেন। তাঁর বক্তব্য, শুধু এই মিলটুকু দেখলে Advanced অংশের বিশেষত্ব বোঝা যাবে না; আরও একটি বিষয় এখানে অনুপস্থিত রয়েছে।
+
+**2:12:31 — Reversal Pattern-এর বাইরে Continuation Pattern**
+
+বক্তা জানান, এতক্ষণ যে Pattern-গুলো দেখানো হয়েছে, সেগুলো মূলত Reversal Pattern। অর্থাৎ Downtrend থেকে Uptrend বা Uptrend থেকে Downtrend-এ পরিবর্তনের উদাহরণ।
+
+তিনি প্রশ্ন করেন, Downfall চলার মধ্যেই যদি মাঝখানে একটি নতুন Supply Zone তৈরি হয়, তাহলে Uptrend হওয়ার জন্য অনেক দূরের পরবর্তী Supply Zone পর্যন্ত অপেক্ষা করার প্রয়োজন আছে কি? নতুন Supply Zone-টিও যদি Valid হয় এবং Price সেটি Break করে, তাহলে Trend পরিবর্তনের হিসাব আগেই করা সম্ভব হতে পারে।
+
+**2:13:17 — নতুন Supply Zone থাকলে আগের দূরের Level-এর অপেক্ষা নাও লাগতে পারে**
+
+উদাহরণে Downfall-এর মধ্যে একটি নতুন Supply Zone তৈরি হয়েছে। সেটি Break হলে Trend পরিবর্তনের জন্য পরবর্তী দূরের Supply Zone পর্যন্ত অপেক্ষা করতে হবে না। এই নতুন Zone-কে Valid হিসেবে বিবেচনা করলে Price Action থেকে আগেই Trend পরিবর্তনের Confirmation পাওয়া সম্ভব।
+
+বক্তা আরও বলেন, Zone-গুলোকে দূরে সরিয়ে কল্পনা করলেও Conventional Theory-এর সরল রেখাভিত্তিক ব্যাখ্যা একই থাকবে। কিন্তু মাঝখানে যদি একটি নতুন Continuation Pattern তৈরি হয়, সেটিও Supply Zone হিসেবে বিবেচনা করতে হবে।
+
+**2:13:57 — Continuation Pattern-এর উদাহরণ শুরু**
+
+বক্তা একটি সম্ভাব্য Price Movement-এর উদাহরণ শুরু করছেন: Price একটি জায়গা থেকে নিচে নেমে আসে এবং সেই পতনের মধ্যে নতুন Zone তৈরি হয়। এই নতুন Zone-এর ভূমিকা কীভাবে Trend Analysis-এ যুক্ত হবে, তা পরবর্তী অংশে ব্যাখ্যা করা হবে। পৃষ্ঠা ৫০-এর শেষ বাক্য অসম্পূর্ণ; পরবর্তী ব্যাখ্যা এখানে অনুমান করে যোগ করা হয়নি।
