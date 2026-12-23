@@ -619,3 +619,127 @@ Exciting Candle-এর পর বক্তা Base Candle ব্যাখ্য�
 তিনি Zone Strength-এর একটি উদাহরণ দেন: কোনো সাধারণ Green বা Red Candle Price-কে নিচে নামালে সেটি Selling Pressure বেশি থাকার ইঙ্গিত হতে পারে। এরপর Base Candle তৈরি হলে Buyer ও Seller-এর মধ্যে লড়াই বা Balance তৈরি হয়েছে বলে বোঝা যায়। এই লড়াইয়ের পর Price ওপরে যেতে পারে, আবার নিচেও যেতে পারে—শুধু Base Candle দেখেই দিক নিশ্চিত করা যায় না।
 
 পৃষ্ঠা ২৫-এর শেষ বাক্যটি অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
+
+
+## মূল DOCX পৃষ্ঠা ২৬
+
+**1:02:59 — Buying Strength ও Supply Zone-এর সমান্তরাল ধারণা**
+
+বক্তা আগের আলোচনার ধারাবাহিকতায় বলেন, Price নিচে যাবে কি না, তা আগে থেকে নিশ্চিতভাবে জানা যায় না; এ অবস্থায় অপেক্ষা করতে হবে, কারণ তখনো পর্যাপ্ত Data নেই। কিন্তু Price যদি ওপরে যায়, তাহলে তাঁর ব্যাখ্যা অনুযায়ী সেখানে Buying-এর Pending Order ছিল বলেই Price ওপরে উঠেছে। সব Order যদি সম্পূর্ণভাবে Execute হয়ে যেত, অথবা যত Demand এসেছে তার সমপরিমাণ Supply পাওয়া যেত, তাহলে Price আবার Base Candle-এর মতো স্থির থাকতে পারত। Demand ও Supply Balance থাকা পর্যন্ত Price-এর এমন Base অবস্থায় থাকার ধারণা তিনি ব্যাখ্যা করেন; Imbalance তৈরি হলে Price ওপরে বা নিচে যায়।
+
+তিনি আরও বলেন, Green Candle কত বড় এবং কতগুলো Green Candle তৈরি হয়েছে, তার ওপর Normal Buying, Strong Buying বা Very Strong Buying-এর ধারণা নির্ভর করতে পারে। Supply Zone-এর ক্ষেত্রেও একই ধরনের বিশ্লেষণ প্রযোজ্য—শুধু দিকটি বিপরীত।
+
+**1:03:40 — Demand Zone-এর দুটি সম্ভাব্য Pattern**
+
+বক্তা Zone Marking শেখানোর আগে Demand ও Supply Pattern কীভাবে কাজ করে, তা আবার ব্যাখ্যা করেন। Demand Zone-এর একটি সম্ভাব্য চিত্রে Price প্রথমে নিচে নেমে Base Candle তৈরি করে; Buyer ও Seller-এর মধ্যে লড়াইয়ের পর Green Candle তৈরি হলে Buyers নিজেদের শক্ত অবস্থান দেখায়। এই পরিস্থিতিতে সেখানে Buying Pending Order থাকতে পারে—এমন সম্ভাবনা তিনি ব্যাখ্যা করেন।
+
+আরেকটি সম্ভাব্য চিত্রে Price শুরু থেকেই ওপরে উঠছিল; এরপর Buyer ও Seller-এর মধ্যে লড়াই হলেও Price আবার ওপরে যায়। অর্থাৎ লড়াইয়ের আগেও Buyers শক্তিশালী ছিল এবং লড়াইয়ের পরও তাদের অবস্থান বজায় থাকে। বক্তার মতে, Demand Zone-এর এই দুই ধরনের Pattern-এর যেকোনোটি দেখা যেতে পারে। সাধারণ বৈশিষ্ট্য হলো Base-এর পর Green Candle তৈরি হয়ে Price ওপরে যায়; সেটি Normal, Explosive বা একাধিক Green Candle হতে পারে।
+
+**1:05:06 — Supply Zone-এর Pattern**
+
+Supply Zone-এর একটি Pattern আগের ক্লাসে আলোচনা করা হয়েছিল: Price ওপরে যাওয়ার পর Base তৈরি হয় এবং Seller-রা Buyer-দের তুলনায় শক্তিশালী হয়ে Price-কে নিচে নামায়। বক্তা এটিকে Supply Zone-এর একটি Structure হিসেবে ব্যাখ্যা করেন।
+
+তবে Supply Zone তৈরি হওয়ার জন্য Price-কে আগে অবশ্যই ওপরে উঠতে হবে—এমন নয়। Price আগে থেকেই নিচে নামতে পারে; মাঝখানে কিছু Buyer এসে Buyer-Seller-এর লড়াই তৈরি করতে পারে, কিন্তু এরপরও Seller-রা Price-কে নিচের দিকে নিয়ে যেতে পারে। অর্থাৎ Supply Zone-এরও একাধিক সম্ভাব্য Structure রয়েছে।
+
+## মূল DOCX পৃষ্ঠা ২৭
+
+**1:05:47 — Demand/Supply Zone-এর তিনটি Component**
+
+বক্তা বলেন, Demand এবং Supply—উভয় Zone সম্পূর্ণভাবে চিহ্নিত করতে তিনটি Component প্রয়োজন:
+1. **Leg-in:** Base Candle-এর বাম পাশের Candle বা Price Movement।
+2. **Base:** মাঝখানের Base Candle বা Candle-সমষ্টি।
+3. **Leg-out:** Base Candle-এর ডান পাশের Candle বা Price Movement।
+
+এই তিনটি Component Demand ও Supply—দুই ক্ষেত্রেই একইভাবে প্রযোজ্য। Red Candle-কে Drop এবং Green Candle-কে Rally হিসেবে পড়তে হবে; Base Candle-কে Base বলা হবে। এই নামকরণের ভিত্তিতে তিনি কয়েকটি Pattern-এর উদাহরণ দেন: Drop-Base-Rally (DBR), Rally-Base-Rally (RBR), Rally-Base-Drop (RBD) এবং Drop-Base-Drop (DBD)।
+
+**1:06:31 — Leg-in ও Leg-out-এর Candle-এর শর্ত**
+
+বক্তার ব্যাখ্যা অনুযায়ী, Demand Zone-এর Leg-out Candle অবশ্যই Green হবে এবং Supply Zone-এর Leg-out Candle অবশ্যই Red হবে। Leg-in Candle যেকোনো রঙের হতে পারে। তবে Leg-in ও Leg-out—দুটিই Exciting Candle হওয়া প্রয়োজন। বিশেষ করে Leg-out যত বেশি Explosive হবে, Zone তত শক্তিশালী হওয়ার সম্ভাবনা বেশি—এভাবে তিনি Zone Strength ব্যাখ্যা করেন।
+
+**1:07:12 — Reversal Pattern ও Continuation Pattern**
+
+বক্তা বলেন, Demand ও Supply Zone-এর প্রথম Pattern হলো **Reversal Pattern**। এখানে Price আগের দিক পরিবর্তন করে: নিচে নামতে থাকা Price থেমে ওপরে যায়, অথবা ওপরে উঠতে থাকা Price থেমে নিচে নামে।
+
+দ্বিতীয় Pattern-কে তিনি **Continuation Pattern** বলেন। এখানে আগে থেকেই Buyers শক্তিশালী থাকলে Buyer-Seller-এর লড়াইয়ের পরও Buyers শক্তিশালী থাকে; একইভাবে আগে Sellers শক্তিশালী থাকলে লড়াইয়ের পরও Sellers শক্তিশালী থাকতে পারে। অর্থাৎ আগের Price Flow বজায় থাকে, দিক পরিবর্তন হয় না।
+
+তিনি আগের আলোচনার সঙ্গে তুলনা করে বলেন, Reversal Pattern-এ আগের শক্তিশালী পক্ষের বিপরীতে নতুন পক্ষ Price-এর দিক পুরোপুরি বদলে দিলে সেটি বেশি শক্তিশালী পরিবর্তনের ইঙ্গিত দেয়। Continuation Pattern-এ আগের শক্তিশালী পক্ষই লড়াইয়ের পরও নিয়ন্ত্রণ ধরে রাখে।
+
+## মূল DOCX পৃষ্ঠা ২৮
+
+**1:07:52 — Reversal বনাম Continuation-এর শক্তি**
+
+বক্তা উদাহরণ দিয়ে বলেন, আগে Buyers শক্তিশালী ছিল; কিছু Seller এলেও তারা Price নিচে নামাতে পারেনি এবং Price আবার ওপরে গেছে। এখানে Buyers আগেও শক্তিশালী ছিল, পরেও শক্তিশালী—তাই এটি Continuation-এর উদাহরণ। বিপরীতে, আগে Sellers শক্তিশালী থাকা অবস্থায় Buyers এসে Price-এর দিক সম্পূর্ণ বদলে দিলে সেটি Reversal-এর উদাহরণ; বক্তার মতে, এ ধরনের Reversal তুলনামূলক বেশি শক্তিশালী হতে পারে।
+
+তবে এর অর্থ এই নয় যে সবসময় Continuation Pattern বাদ দিতে হবে। কোন Pattern-কে গুরুত্ব দেওয়া হবে, তা সম্পূর্ণ Chart Structure-এর ওপর নির্ভর করবে। বক্তা বলেন, আগের ক্লাসগুলোতে তৈরি হওয়া বিভ্রান্তিগুলো Revision-এর মাধ্যমে পরিষ্কার করা হচ্ছে।
+
+**1:08:34 — Current Market Price ধরে Zone Marking-এর প্রথম ধাপ**
+
+বক্তা Zone Marking-এর নিয়মে ফিরে যান। প্রথমে Current Market Price বা Closing Price-এ একটি Horizontal Line আঁকতে হবে। এই Reference Line ধরে Zone খুঁজতে হবে:
+- Demand Zone সাধারণত Current Market Price-এর নিচের দিকে থাকে।
+- Supply Zone সাধারণত Current Market Price-এর ওপরের দিকে থাকে।
+
+Demand Zone খুঁজতে Current Market Price থেকে Chart-এর বাম দিকে এবং নিচের দিকে দেখতে হবে। Supply Zone খুঁজতে এর বিপরীত দিক বিবেচনা করতে হবে।
+
+**1:09:15 — Demand Zone খোঁজার সময় ভালো Leg-out Candle নির্বাচন**
+
+Demand Zone খোঁজার সময় Current Market Price থেকে বাম ও নিচের দিকে গিয়ে Green Exciting Candle খুঁজতে হবে। প্রাথমিক Practice-এ কোনো Candle নামমাত্র Exciting হলেও Zone Mark করার কথা বলা হয়েছিল; কিন্তু বক্তা বলেন, বাস্তবে ভালো মানের Candle প্রয়োজন।
+
+তিনি একটি উদাহরণ দিয়ে বোঝান, কোনো Candle সূত্র অনুযায়ী Exciting হলেও Price Movement-এ উল্লেখযোগ্য কিছু অর্জন না করলে সেটিকে ভালো Leg-out Candle ধরা উচিত নয়। অর্থাৎ কেবল গাণিতিক সংজ্ঞা পূরণ করলেই হবে না; Candle-এর বাস্তব Price Movement-ও বিচার করতে হবে।
+
+তিনি Reference হিসেবে একটি Horizontal Line আঁকার কথা বলেন এবং সেটির সমান্তরালে বাম দিকে অনুসন্ধান করতে বলেন। Line-এর ওপরের অংশকে সম্ভাব্য Zone ধরে না নিয়ে নির্দিষ্ট অনুসন্ধান-সীমার নিচে Price Action পর্যবেক্ষণ করতে হবে। পরবর্তী Price Action যদি Green Explosive Candle থেকে শুরু হয়, তাহলে Zone-এর তিনটি Component—Leg-in, Base ও Leg-out—খুঁজতে হবে।
+
+## মূল DOCX পৃষ্ঠা ২৯
+
+**1:10:36 — Demand Zone Marking: Proximal ও Distal Line**
+
+বক্তা বলেন, Leg-in, Base ও Leg-out—এই তিনটি Component থাকতে হবে; প্রতিটি Component-এ একাধিক Candle থাকতে পারে, তবে অন্তত একটি Base, একটি Leg-in এবং একটি Leg-out প্রয়োজন। তিনটি Component পাওয়া গেলে Marking Base Candle-এর ভিত্তিতে করতে হবে।
+
+Demand Zone Mark করার জন্য দুটি Line প্রয়োজন:
+- **Proximal Line:** Base-এর সর্বোচ্চ Body Level (Highest Body)।
+- **Distal Line:** Base-এর সর্বনিম্ন Wick Level (Lowest Wick)।
+
+এভাবে Demand Zone Mark করার পর Freshness পরীক্ষা করতে হবে। প্রথম Leg-out Candle-এর পর Price কখনো Proximal Line স্পর্শ করেছে কি না, তা দেখতে হবে। Proximal Line স্পর্শ করলেই Zone বাতিল নয়; কিন্তু স্পর্শ করার পর Price যদি Zone-এর ভেতর দিয়ে ওপরে উঠে যায়, তাহলে বক্তার ব্যাখ্যায় Pending Order ইতিমধ্যে Pick-up বা Execute হয়ে থাকতে পারে। সে ক্ষেত্রে Zone-টিকে আর Fresh হিসেবে বিবেচনা করা উচিত নয়।
+
+এই উদাহরণে Price Proximal Line স্পর্শ করেনি এবং Zone-এর ভেতরে ফিরে যায়নি; তাই বক্তা এটিকে Fresh ও Valid Level হিসেবে বিবেচনা করেন।
+
+**1:11:17 — Supply Zone-এর অবস্থান ও Marking**
+
+Supply Zone সবসময় Current Market Price-এর ওপরে থাকে। Demand Zone নিচে থাকে, কারণ সেখানে তুলনামূলক কম দামে Buy করার পরিকল্পনা করা হয়; Supply Zone-এ Sell করার জন্য তুলনামূলক বেশি Price পছন্দ করা হয়।
+
+Supply Zone খুঁজতে Red Candle বা Drop শনাক্ত করতে হবে। বক্তার দেখানো প্রথম উদাহরণে Base Candle অনুপস্থিত থাকায় সেটিকে সম্পূর্ণ Zone হিসেবে Mark করা হয়নি। তিনি বলেন, Green ও Red Candle-এর মাঝখানে ছোট Time Frame-এ কোনো Base Structure থাকতে পারে; কিন্তু বর্তমান Time Frame-এ পরিষ্কার ও সম্পূর্ণ Structure না থাকলে সেটি জোর করে Mark করা উচিত নয়।
+
+**1:11:57 — Supply Zone-এর তিন Component ও Freshness**
+
+বর্তমান Time Frame-এ বক্তা একটি পরিষ্কার Rally-Base-Drop Structure চিহ্নিত করেন। একাধিক Leg-in বা Leg-out Candle থাকতে পারে; তবে অন্তত একটি করে Component থাকতে হবে।
+
+Supply Zone-এর Line নির্ধারণ:
+- **Proximal Line:** Base-এর সর্বনিম্ন Body Level (Lowest Body)।
+- **Distal Line:** Base-এর সর্বোচ্চ Wick Level (Highest Wick)।
+
+এরপর Freshness পরীক্ষা করতে হবে। Leg-out-এর পর Price Proximal Line স্পর্শ না করে থাকলে বক্তার নিয়ম অনুযায়ী Zone-টি Fresh। এভাবেই Demand ও Supply Zone Marking এবং Freshness যাচাই করতে হয়।
+
+## মূল DOCX পৃষ্ঠা ৩০
+
+**1:12:39 — ভালো Zone-এর বৈশিষ্ট্য: কম Base, শক্তিশালী Leg-out**
+
+বক্তা বলেন, আগের ক্লাসগুলোতে শেখা ভালো Zone-এর একটি বৈশিষ্ট্য হলো—Leg-out Candle যত বেশি শক্তিশালী ও Explosive হবে, Zone তত ভালো হওয়ার সম্ভাবনা থাকে। Base Candle-এর ধারণাটি পরে বিস্তারিত শেখানো হয়েছে; Revision-এর সময় তিনি মনে করিয়ে দেন, Base Candle যত কম হবে, Zone তত ভালো বলে বিবেচিত হতে পারে।
+
+তিনি দুইজন খেলোয়াড়ের দীর্ঘ লড়াইয়ের উদাহরণ দেন। যদি তারা চার ঘণ্টা ধরে লড়াই করেও কোনো ফল না পায়, তাহলে দুজনের শক্তি কাছাকাছি ছিল বলে বোঝা যায়। চার ঘণ্টা পর ফল এলেও পরেরবার একই খেলোয়াড় জিতবে—এ নিশ্চয়তা নেই। কিন্তু ফল যদি খুব দ্রুত আসে, তাহলে একজনের শক্তি তুলনামূলক বেশি ছিল বলে ধারণা করা যায়।
+
+এই উপমা দিয়ে বক্তা বোঝান, Base যত দীর্ঘ বা বেশি হবে, Buyer ও Seller-এর লড়াই তত দীর্ঘ হয়েছে; আর কম Base-এর পর দ্রুত ও শক্তিশালী Leg-out হলে একটি পক্ষের শক্তিশালী অবস্থানের ইঙ্গিত পাওয়া যেতে পারে। তাঁর মতে, ভালো Zone-এ Base কম এবং Leg-out বেশি শক্তিশালী—বিশেষ করে Explosive—হওয়া কাম্য। তিনি বলেন, পরবর্তী ক্লাসগুলোতে ভালো Zone-এর সংজ্ঞা আরও উন্নত করা হয়েছিল।
+
+**1:13:20 — Entry ও Stop Loss-এর আলোচনা শুরু**
+
+Demand ও Supply Zone Marking-এর পাশাপাশি Exceptional Marking-ও শেখানো হয়েছিল বলে বক্তা স্মরণ করিয়ে দেন। Exceptional Marking ব্যাখ্যা করার আগে তিনি Entry ও Stop Loss-এর নিয়মে আসেন।
+
+কোনো Demand Zone-এ Entry রাখার ক্ষেত্রে Proximal Line-এর সামান্য ওপরে Entry রাখার উদাহরণ দেন। তাঁর ব্যাখ্যা, এতে একসঙ্গে অনেক Pending Order Trigger হয়ে Entry Miss হওয়ার ঝুঁকি কমতে পারে। তবে Proximal Line থেকে অতিরিক্ত দূরে Entry রাখলে সেটআপের অর্থ নষ্ট হতে পারে।
+
+Stop Loss Zone-এর নিচে কিছুটা Distance রেখে তুলনামূলক Wide রাখার কথা বলেন। তিনি বাস ও Divider-এর উদাহরণ দেন: দ্রুত চলা বাস U-turn নিতে সময় নিতে পারে এবং তার ঘোরার জায়গা Wide হতে পারে। খুব কাছে দাঁড়িয়ে থাকলে সেই গতির মধ্যে পড়ে যাওয়ার ঝুঁকি থাকে; তাই কিছুটা Distance রাখা দরকার।
+
+**1:14:02 — Stop Loss-এ অতিরিক্ত Distance রাখার যুক্তি**
+
+বক্তা বলেন, Selling Pressure শক্তিশালী হলে Price-এর U-turn নিতে সময় লাগতে পারে। Price সামান্য নিচে নেমে আবার ঘুরে দাঁড়ানোর আগেই খুব কাছাকাছি Stop Loss Hit হয়ে যেতে পারে—এই ঝুঁকি বোঝাতেই তিনি বাসের উদাহরণটি ব্যবহার করেন।
+
+**1:14:42 — Stop Loss ব্যাখ্যার অসম্পূর্ণ অংশ**
+
+বক্তা বাসের U-turn এবং Selling Pressure-এর উদাহরণ চালিয়ে গিয়ে বলেন, এ কারণে Stop Loss-কে শুধু Distal Line-এ রাখার বিষয়টি যথেষ্ট নয়—এমন ব্যাখ্যা শুরু করেন। মূল DOCX পৃষ্ঠা ৩০-এর শেষাংশে বাক্যটি অসম্পূর্ণভাবে কেটে গেছে; পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
