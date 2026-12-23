@@ -45,14 +45,19 @@
 - Exceptional Zone সবসময় Normal Zone-এর চেয়ে বেশি Powerful নয়; দুই ধরনের Zone-ই সমান Powerful হতে পারে।
 - Exceptional Marking-এর উদ্দেশ্য Zone-এর Range সম্পূর্ণভাবে বিবেচনা করা, নিশ্চিতভাবে Stoploss এড়ানো নয়।
 
-## 6. Target বিষয়ে Episode-এর সীমা
+## 6. Target Rule — 2:1 Reward-to-Risk
 
-Episode-এর শিরোনামে Target থাকলেও আলোচ্য অনুবাদে Target নির্ধারণের একটি সম্পূর্ণ, পুনরাবৃত্তিযোগ্য Formula—যেমন Fixed R:R, নির্দিষ্ট Multiple, পরবর্তী Opposite Zone বা নির্দিষ্ট Price Projection—স্পষ্টভাবে প্রতিষ্ঠিত হয়নি। তাই এই Research Document-এ কোনো Target Rule উদ্ভাবন করা হয়নি।
+Episode-এর Target আলোচনায় বক্তা একটি প্রাথমিক Target Rule দিয়েছেন:
 
-এই Episode থেকে নিশ্চিতভাবে বলা যায়:
-- Demand ও Supply Zone একে অপরের স্বয়ংক্রিয় Target নয়।
-- Trend ও Multi-Timeframe Support বিবেচনা করতে হবে; বিস্তারিত পরবর্তী ক্লাসে।
-- Target selection-এর নির্দিষ্ট নিয়ম পরবর্তী Transcript-এ শেখানো হলে সেটি আলাদা করে Research-এ যুক্ত করতে হবে।
+- প্রথমে Entry ও Stoploss নির্ধারণ করতে হবে।
+- **Risk Distance = Entry Price ও Stoploss Price-এর পার্থক্য।**
+- **Target Distance = Risk Distance-এর দ্বিগুণ (2R)।**
+- অর্থাৎ Reward-to-Risk লক্ষ্য **2:1**।
+- উদাহরণে Entry থেকে Stoploss-এর দূরত্ব ₹221 হলে Target-এর দূরত্ব হবে ₹442। ₹442 হলো Entry থেকে Target পর্যন্ত দূরত্ব; Target Price নয়—Long/Short দিক অনুযায়ী Entry Price থেকে এই দূরত্ব যোগ/বিয়োগ করে Target Price নির্ধারণ করতে হবে।
+- যে Trade Setup-এ 2R Target পাওয়া সম্ভব নয়, বক্তার বক্তব্য অনুযায়ী সেই Setup বাদ দিতে হবে।
+- 2R কেন বেছে নেওয়া হয়েছে, এই Target সবসময় পাওয়া যাবে কি না, এবং কত শতাংশ Trade সফল হলে লাভজনক হবে—এসব Risk Management-এর পরবর্তী ক্লাসে বিস্তারিত ব্যাখ্যা করার কথা বলা হয়েছে।
+
+**গুরুত্বপূর্ণ সীমা:** 2R হলো Episode 4-এ দেওয়া প্রাথমিক Target Rule। Market Structure, Trend, Multi-Timeframe confirmation ও বাস্তব Execution-এর অতিরিক্ত শর্তগুলো এই Episode-এ সম্পূর্ণ নির্ধারিত হয়নি।
 
 ## 7. Pre-trade Checklist (Episode 4-derived)
 
