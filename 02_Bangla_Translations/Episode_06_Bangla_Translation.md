@@ -3,7 +3,7 @@
 
 **মূল Transcript:** Hindi Price Action Behind the Candles _ Trading in the Zone _ Episode_ 6.docx  
 **মোট পৃষ্ঠা:** ৫৯  
-**এই ফাইলের অবস্থা:** Checkpoint — পৃষ্ঠা ১–৫ / ৫৯ সম্পন্ন। পরবর্তী অংশ পৃষ্ঠা ৬ থেকে যোগ হবে।  
+**এই ফাইলের অবস্থা:** Checkpoint — পৃষ্ঠা ১–৩০ / ৫৯ সম্পন্ন। পরবর্তী অংশ পৃষ্ঠা ৩১–৩৫ যোগ হবে।  
 **নিয়ম:** মূল Hindi Transcript অপরিবর্তিত থাকবে। এই ফাইলটি কেবল বাংলা অনুবাদের জন্য।
 
 ---
@@ -746,14 +746,147 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 
 - Episode: 6 — Price Action Behind the Candles
 - Raw Transcript: 59 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২৫ / ৫৯
-- এই Checkpoint: পৃষ্ঠা ২১–২৫
+- অনূদিত পৃষ্ঠা: ১–৩০ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ২৬–৩০
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
 - Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
 - Pages 16–20 translation commit: `6b9de6557631caf3a07d2d8e12afc16986afc0d2` (read-back verified).
 - Pages 21–25 translation commit: `4ece5956701b86ec20697c3542cb4979ac23f83e` (read-back verified).
+- Pages 26–30 translation commit: pending read-back verification.
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
+
+
+## পৃষ্ঠা ২৬
+
+**1:14:29 — Selling-এর Distribution: একই ধারণার বিপরীত চিত্র**
+
+আগের Buying Distribution-এর ধারণাটিকে এবার উল্টোভাবে দেখানো হচ্ছে—অর্থাৎ Selling-এর মধ্যে Distribution কীভাবে তৈরি হতে পারে। Chart-এ দুইটি Green Candle, একটি বা একাধিক Leg-in Candle—বিভিন্নভাবে Structure তৈরি হতে পারে। বক্তা ইচ্ছাকৃতভাবে প্রতিবার আলাদা Candle ও আলাদা ছবি ব্যবহার করছেন, কারণ বাস্তব Chart-এ সবসময় একই ধরনের Leg-in দেখা যাবে না। বিভিন্ন ধরনের ছবি চিনতে পারলে কোনটি গ্রহণযোগ্য আর কোনটি গ্রহণযোগ্য নয়, তা বোঝা সহজ হবে।
+
+**1:15:09 — বিভিন্ন Timeframe-এ Selling Distribution**
+
+এবারও একই ধরনের ছবি, তবে Buying-এর পরিবর্তে Selling-এর মধ্যে Distribution রয়েছে। এই ধরনের Structure যেকোনো Timeframe-এ দেখা যেতে পারে। Gap হওয়ার সম্ভাবনা কোন কোন জায়গায় থাকে, সেটিও Timeframe অনুযায়ী বুঝতে হবে।
+
+Daily Chart-এ Gap-up বা Gap-down Opening নিয়মিত দেখা যেতে পারে, কারণ প্রতিদিনের Close-এর পর পরবর্তী দিনের Opening আগের Close-এর ঠিক একই Price-এ নাও হতে পারে। Weekly Chart-এ শুক্রবারের Close-এর পর পরবর্তী সপ্তাহের সোমবার Gap-down Opening হতে পারে। এরপর পুরো সপ্তাহে Buyer ও Seller-এর লড়াই চলতে পারে এবং Base তৈরি হতে পারে। পরের সপ্তাহেও একই ধরনের Gap ও Base দেখা যেতে পারে। Monthly Timeframe-এও অনুরূপ ধারণা প্রযোজ্য হতে পারে। এখানে মূল বিষয় Timeframe নয়; Buying বা Selling-এর Distribution বোঝা।
+
+**1:16:33 — অস্বাভাবিক Structure: Garbage Area**
+
+এবার আগের উদাহরণগুলোর বাইরে একটি অস্বাভাবিক Structure দেখানো হচ্ছে। বক্তা এর নাম দিয়েছেন “Garbage Area”। ছবিতে একটি Red Drop Candle, একাধিক Base Candle, একটি Red Setting Candle, আবার Base এবং শেষে Green Exciting Candle ও শক্তিশালী Green Exciting Candle দেখানো হয়েছে। প্রশ্ন হলো—এই পুরো Drop-Base-Base-and-Drop অংশকে Demand/Supply Zone হিসেবে বিবেচনা করা যায় কি না।
+
+## পৃষ্ঠা ২৭
+
+**1:17:30 — একাধিক Base থাকলেই RBR বা DBR Valid হয় না**
+
+বক্তা প্রশ্ন করছেন, এই Structure-কে Drop-Base-Drop (DBD), Drop-Base-Rally (DBR) অথবা Rally-Base-Rally (RBR) হিসেবে Mark করা যাবে কি না। উত্তরে বোঝানো হচ্ছে—শুধু Pattern-এর নাম বা Candle-এর বাহ্যিক গঠন দেখে এগুলোকে Valid Zone বলা যাবে না।
+
+**1:18:16 — Pattern Label নয়, প্রকৃত Imbalance গুরুত্বপূর্ণ**
+
+একটি Base Candle-এর পরে Leg-out হয়েছে—এই সাধারণ নিয়ম ধরে RBR বা DBR নাম দিলেই Zone Valid হয়ে যায় না। এখানে যে Drop বা Rally দেখা যাচ্ছে, সেটি Base Candle-এর Range থেকে যথেষ্ট বাইরে যায়নি। অর্থাৎ প্রকৃত Imbalance বা Price Displacement তৈরি হয়নি।
+
+**1:18:58 — DBD, DBR ও RBR—তিনটি Marking-ই কেন Invalid হতে পারে**
+
+প্রথম Drop-টি Base Candle-এর Range-এর কাছাকাছিই রয়েছে; Price কার্যত উল্লেখযোগ্যভাবে সরে যায়নি। Base Candle-এর Range বাড়িয়ে দেখলেও Drop যদি সেই Range-এর বাইরে না যায়, তাহলে কোনো কার্যকর Achievement বা Imbalance নেই। তাই শুধু DBD Pattern-এর মতো দেখাচ্ছে বলে Zone Mark করার যুক্তি নেই।
+
+একইভাবে দ্বিতীয় Drop-Base-Rally-তেও Rally পুরো Base Range অতিক্রম করতে পারছে না। এমনকি Rally Candle-এর Body বা Wick-এর তুলনামূলক অনুপাত Setting Candle-এর কোনো নিয়ম পূরণ করলেও সেটি যথেষ্ট নয়। বাস্তব Price Action যদি Imbalance দেখাতে না পারে, তাহলে শুধু Indicator বা Formula-র Pattern Label দিয়ে Zone Mark করার অর্থ হয় না।
+
+## পৃষ্ঠা ২৮
+
+**1:20:20 — অতিরিক্ত Base Candle Zone-কে Garbage করে তুলতে পারে**
+
+একটি Pattern-কে DBR বলতে হলে পুরো Structure-কে বিবেচনা করতে হবে; শুধু সুবিধামতো একটি Base Candle বেছে নেওয়া যাবে না। কিন্তু পুরো Structure-এ অনেকগুলো Base Candle থাকলে Area-টি অগোছালো বা Garbage হয়ে যেতে পারে।
+
+**1:21:02 — Base Candle বেশি হলে শক্তিশালী Leg-out দিয়ে Compensation প্রয়োজন**
+
+Base Candle যত বেশি হবে, Marking Area তত বেশি দুর্বল বা অগোছালো হওয়ার সম্ভাবনা থাকে। নিচের কয়েকটি Structure-এ কোনো Zone Mark করার ভিত্তি নেই, কারণ প্রকৃত Imbalance তৈরি হয়নি। উপরের একটি Area Mark করা গেলেও Trade নেওয়ার আগে সতর্ক হতে হবে—কারণ Base Candle অনেক বেশি।
+
+এমন ক্ষেত্রে Base-এর দুর্বলতা কিছুটা পুষিয়ে দিতে Leg-out Candle-কে সত্যিই Explosive হতে হবে; একাধিক শক্তিশালী Leg-out থাকলে তা সহায়ক হতে পারে। বক্তা আবারও বলছেন, Demand বা Supply Zone-এর অর্থ হলো সেখানে কিছু না কিছু Imbalance থাকা। Price যদি প্রায় একই জায়গায় থেকে যায়, তাহলে শুধু Pattern-এর নাম দিয়ে Zone তৈরি হয় না।
+
+**1:21:42 — নতুন Structure Garbage Area থেকে সম্পূর্ণ বের হতে হবে**
+
+যদি পরবর্তী Rally বা Drop আগের Garbage Area থেকে সম্পূর্ণ আলাদা হয়ে যায়, তাহলে সেটি নতুন ও পৃথক Zone হতে পারে। নতুন Zone-এর সঙ্গে আগের Garbage Area-র সম্পর্ক থাকা উচিত নয়।
+
+**1:22:26 — নতুন Leg-out-এর জন্য Leg-in-এর ভূমিকা**
+
+Garbage Area থেকে পরিষ্কারভাবে বের হতে হলে Leg-in-এর ভূমিকা থাকতে হবে এবং নতুন Demand Zone-এর Price Range আগের অগোছালো Range থেকে সম্পূর্ণ বাইরে যেতে হবে। নতুন Structure-কে “Out of the Box” হতে হবে। এরপর নতুন Zone-এর ক্ষেত্রে Closing, Leg-in ও অন্যান্য নিয়ম আলাদাভাবে যাচাই করতে হবে।
+
+**1:23:08 — Range-এর ভেতরে Close করলে নতুন Zone-এর অর্থ নেই**
+
+নতুন Rally বা Drop বাইরে গেলেও যদি তার Closing আবার আগের Garbage Range-এর ভেতরে থেকে যায়, তাহলে সেটিকে কার্যকর নতুন Zone বলা যাবে না। শুধু সাময়িকভাবে Range-এর বাইরে Wick তৈরি হওয়া যথেষ্ট নয়।
+
+**1:23:49 — Base স্পষ্ট নয়, কিন্তু শক্তিশালী Movement আছে—এমন Structure**
+
+আরেক ধরনের অস্বাভাবিক Chart Structure দেখা যায়: Drop-এর পরে যে Base তৈরি হয়েছে, সেটি দেখতে প্রায় Exciting Candle-এর মতো—যদিও খুব বড় নয়। এরপর একটি শক্তিশালী Rally তৈরি হয়েছে। এমন পরিস্থিতিতে শুধু Base Candle ছোট বা অস্পষ্ট বলে Structure বাতিল করা উচিত নয়; পরবর্তী Movement কতটা শক্তিশালী, সেটিও বিবেচনা করতে হবে।
+
+## পৃষ্ঠা ২৯
+
+**1:24:31 — শক্তিশালী Movement থাকলে Base-এর প্রচলিত চেহারা না হলেও Marking সম্ভব**
+
+এ ধরনের Structure-এ ভালো Movement তৈরি হলে Zone Mark করা যেতে পারে। শুধু Daily Timeframe-এ Base Candle স্পষ্ট নয় বলে ধরে নেওয়া যাবে না যে ছোট Timeframe-এ গেলেই অবশ্যই একটি ভালো Zone পাওয়া যাবে। Daily Chart-এই যদি শক্তিশালী Movement দেখা যায়, সেটিই গুরুত্বপূর্ণ।
+
+বক্তা এখানে Body-to-Wick Marking ব্যবহার করেছেন। কারণ ছোট Timeframe-এ গেলে অনেক ক্ষেত্রে Zone-এর কার্যকর অংশ এই Range-এর মধ্যেই পাওয়া যায়; এর চেয়ে অনেক ওপরে নয়।
+
+**1:25:12 — অস্বাভাবিক Structure চিনে রাখা জরুরি**
+
+এ ধরনের Red Candle-এর Structure-এ ছোট Timeframe-এ Zone তুলনামূলক নিচের দিকে পাওয়ার সম্ভাবনা থাকে। Chart-এ বিভিন্ন অস্বাভাবিক Structure দেখা যায়। এগুলো আলোচনা করার উদ্দেশ্য হলো, বাস্তব Chart-এ এমন কিছু দেখলে যেন বিভ্রান্তি না হয় এবং প্রতিটি Candle কী বোঝাচ্ছে তা বিশ্লেষণ করা যায়।
+
+**1:25:54 — Demand/Supply Zone থেকে Price-এর প্রতিক্রিয়া**
+
+সাধারণত Price Demand ও Supply Zone-এর মধ্যে চলাচল করে। শক্তিশালী Demand Zone হলে Price Proximal Line স্পর্শ করে সামান্য উপরে উঠেই শক্তিশালীভাবে চলে যেতে পারে এবং সহজে আর ফিরে নাও আসতে পারে।
+
+Zone খুব শক্তিশালী না হলেও Price অনেক ক্ষেত্রে Proximal Line থেকে সামান্য Reaction দেখায়, এরপর নিচে এসে Origin পর্যন্ত যেতে পারে এবং সেখান থেকে আবার Reaction দিতে পারে। এভাবে একটি Zone দুই বা তিনবারও কাজ করতে পারে, যদিও প্রতিবার বড় Movement নাও আসতে পারে।
+
+**1:26:35 — Origin-এ Pending Order থাকলে বারবার Reaction হতে পারে**
+
+ছোট ছোট Movement হওয়ার একটি কারণ হলো Buying বা Selling-এর Pending Order-এর Origin বিভিন্ন জায়গায় থাকতে পারে। Price যখনই সেই Pending Origin-এ ফিরে আসে, তখন সেখানকার Pending Order সক্রিয় হয়ে Price-এ একটি Reaction বা Spike তৈরি করতে পারে।
+
+## পৃষ্ঠা ৩০
+
+**1:27:17 — Previous Area-র শক্তি বিচার করুন**
+
+এবার উদাহরণে যাওয়ার আগে আগের বিষয়গুলো আবার ব্যাখ্যা করা হচ্ছে। কোনো Previous Area-তে একাধিক Leg-in বা Leg-out থাকতে পারে—এটি একমাত্র বিবেচ্য বিষয় নয়। গুরুত্বপূর্ণ হলো, Price কোন Previous Supply বা Demand Area থেকে এসেছে এবং সেই Area কতটা কার্যকর হয়েছে।
+
+যদি Price সরাসরি কোনো Supply Zone থেকে নিচে নেমে আসে, তাহলে ওই Supply Zone কাজ করছে। ফলে পরবর্তী Supply বা Demand Area বিচার করার সময় Conservative হওয়া উচিত। নতুন Area কাজ করতেও পারে, নাও করতে পারে; কিন্তু আগের Supply Zone-এর তুলনায় এটি দুর্বল—এমন ইঙ্গিত পাওয়া যায়, কারণ Price সেখান থেকেই নিচে নেমেছে।
+
+অন্যদিকে, নতুন Area-র ওপরে Price Close করতে পারলে বলা যেত, নতুন Buying Pressure আগের Supply-এর সম্পূর্ণ Selling Pressure শেষ করে দিয়েছে। তাই শুধু Zone-এর Pattern নয়, আগের Area-র তুলনায় তার শক্তিও বিচার করতে হবে।
+
+**1:27:58 — চারটি মূল Concept একসঙ্গে প্রয়োগ করুন**
+
+এখানে আবার চারটি বিষয় মনে করিয়ে দেওয়া হচ্ছে:
+1. Significant Gap + Base Candle = Exciting Candle হিসেবে বিবেচনা।
+2. Origin of Buying and Selling।
+3. Pending Order-এর Origin-এ Price এলে Reaction তৈরি হতে পারে।
+4. আগের Supply বা Demand Area কতটা শক্তিশালী ছিল, তা যাচাই করা।
+
+Demand Zone বা Supply Zone-এর অর্থ হলো—যেখানে Pending Order-এর Origin রয়েছে, Price সেখানে ফিরে এলে Reaction আসতে পারে। Reaction কত বড় হবে, তা নির্ভর করবে Zone কতটা ভালো এবং তার পক্ষে কতগুলো বিষয় রয়েছে তার ওপর।
+
+**1:28:41 — Sector ও Market Support অনুযায়ী Entry-র ধরন**
+
+Zone ভালো হলে এবং Sector ও Market—দুটির Support থাকলে Aggressive Entry বিবেচনা করা যেতে পারে। বিপরীতে, সবকিছু বিপক্ষে থাকলে Price Zone-এর আরও গভীরে বা Bottom পর্যন্ত আসার পর Reaction দেখাতে পারে। তখনও Risk-to-Reward অনুযায়ী ভালো ফল পাওয়া সম্ভব হতে পারে, তবে তা নিশ্চিত নয়।
+
+একইভাবে Supply Zone-এ অনেক Base Candle থাকলে পুরো Area-কে নির্বিচারে Mark করা উচিত নয়। Selling Pressure কোথা থেকে শুরু হয়েছে, প্রকৃত Imbalance কোথায় তৈরি হয়েছে এবং কোন অংশটি কার্যকর—সেটি চিহ্নিত করতে হবে।
+
+**1:29:23 — Garbage Area এড়িয়ে চলুন; Confusion হলে Marking জোর করে করবেন না**
+
+বক্তা সংক্ষেপে Revision করিয়ে বলছেন, Chart-এ কোনো Area Garbage মনে হলে সেখানে অপ্রয়োজনীয়ভাবে Marking করার চেষ্টা করা উচিত নয়। যেখানে Confusion রয়েছে, যেখানে প্রকৃত Imbalance নেই বা Zone-এর সীমানা পরিষ্কার নয়, সেখানে জোর করে Demand/Supply Zone তৈরি না করে Area-টি এড়িয়ে চলাই ভালো।
+
+---
+
+## Checkpoint Status
+
+- Episode: 6 — Price Action Behind the Candles
+- Raw Transcript: 59 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–৩০ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ২৬–৩০
+- Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
+- Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
+- Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
+- Pages 16–20 translation commit: `6b9de6557631caf3a07d2d8e12afc16986afc0d2` (read-back verified).
+- Pages 21–25 translation commit: `4ece5956701b86ec20697c3542cb4979ac23f83e` (read-back verified).
+- Pages 26–30 translation commit: pending read-back verification.
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
