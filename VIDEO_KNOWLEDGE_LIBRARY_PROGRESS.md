@@ -541,7 +541,8 @@ Episode 6 checkpoint update:
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
-| 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete; next Episode 14 |
+| 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
+| 14 — Trading Against the Trend | Yes, 51 pages | 5/51 pages | In progress | Pending until translation complete | Next pages 6–10 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -1032,3 +1033,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Episode 13 is fully processed: 64/64 translation pages plus both research documents committed and read-back verified.
 - Original Hindi DOCX `file_000000003cd892119039739a692d9afd` remains unchanged.
 - Next episode: verify Library inventory and repository tracker before selecting the next lowest incomplete Episode.
+
+
+## Episode 14 translation checkpoint — pages 1–5 — 2026-12-23
+- Original Hindi DOCX pages 1–5 read directly from Library file `file_0000000072dc9211af46a3d6c68aa3d6` (51 pages); raw source remains unchanged.
+- Created `02_Bangla_Translations/Episode_14_Bangla_Translation.md` with Bangla translation of pages 1–5.
+- Initial translation commit: `c4f6b31160456a68d77269bfff591427e0604fd1`; page-boundary correction commit: `b2bbc9d2dea5654f237d9a87c1e9920b2a0d2ca0`; timestamp correction commit: `251728e00d3deced41b3ba5f8f39aa2765ff4d6d`; current blob SHA: `60fa53134a212dc0dfd2ad063ea2e0ed42c3131d`.
+- Read-back audit: page headings 1–5 present in order; all 20 source timestamps from 0:02 through 12:29 present. Pages 4 and 5 aligned to the original DOCX page boundaries.
+- Topics: Confirmation Entry to trade against the trend; why not to enter directly across a wide Monthly/Quarterly Demand Zone; wait for price to enter the higher-timeframe Demand Zone, then require the nearest Daily Supply Zone to break and close above its Distal before considering the new Daily Demand Zone; smaller execution range and target selection.
+- OCR-damaged Rupee values are explicitly not guessed. Speaker's 90%+ accuracy statement is attributed as a claim, not a verified result.
+- Raw Hindi DOCX remains unchanged.
+- Episode 14 translation progress: 5/51 pages. Next batch: pages 6–10.
