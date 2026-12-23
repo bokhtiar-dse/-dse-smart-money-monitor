@@ -539,7 +539,7 @@ Episode 6 checkpoint update:
 - Technical research preserves the agreed 13-point score; new concepts are candidates only pending formal definitions and DSE backtesting.
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
-| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 50/61 pages | Pending | Pending | Resume pages 51–55 |
+| 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 55/61 pages | Pending | Pending | Resume pages 56–60 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -661,4 +661,17 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Raw Hindi DOCX remains unchanged.
 - Episode 11 translation progress: 50/61 pages.
 - Next batch: pages 51–55.
+- Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
+
+
+## Episode 11 translation checkpoint — pages 51–55 — 2026-12-23
+- Original Hindi DOCX pages 51–55 read directly from Library file `file_0000000081f4921181282a36bd842732`; raw source remains unchanged.
+- Bangla translation pages 51–55 appended to the existing translation; earlier pages 1–50 retained.
+- Translation commit: `f9ef7efbcae66802daeaa818e0ac293f57592d23`.
+- Translation read-back blob SHA: `e2477fc1b37b0ee10ae3b03ccba8c18343ea279e`.
+- Read-back check: pages 51–55 content and timestamps are present; page 55 incomplete source ending is explicitly preserved. Earlier content was retained.
+- Topics: Monthly Demand support versus Quarterly/Monthly Supply; repeated Supply testing and weakening; avoid entries without a clear 2:1 target; Monthly/Quarterly context for DIT/WIT/MIT; waiting for clean price action; Weekly Demand inside Monthly location; tested zones, Fresh Supply and Federal Bank breakout discussion; Trendline breakout alone is not a Buy signal.
+- Raw Hindi DOCX remains unchanged. OCR-incomplete ending on page 55 was not reconstructed.
+- Episode 11 translation progress: 55/61 pages.
+- Next batch: pages 56–60.
 - Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
