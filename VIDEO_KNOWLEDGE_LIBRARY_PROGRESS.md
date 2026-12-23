@@ -25,7 +25,7 @@ Last verified: 2026-12-23
 | 7 — Multiple Time Frame Analysis | Yes, 52 pages | 52/52 pages | Complete | Complete | Episode 7 fully processed; translation and both research documents verified |
 | 8 — Trade Score: How to Find Best Trade Setup | Yes, 58 pages | 58/58 pages | Complete | Complete | Episode 8 complete |
 | 9 — Trading Style: How to Deal with Emotions | Yes, 62 pages | 62/62 pages | Complete | Complete | Complete |
-| 10 — Risk Management in Stock Market | Yes, 59 pages | 55/59 pages | Pending | Pending | Resume pages 56–59 |
+| 10 — Risk Management in Stock Market | Yes, 59 pages | 59/59 pages | Pending | Pending | Complete source-boundary review; prepare research documents |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -517,3 +517,13 @@ Episode 6 checkpoint update:
 - OCR unclear figures and incomplete page ending were not guessed. Speaker's accuracy/market claims remain attributed; raw Hindi DOCX unchanged.
 - Translation progress: 55/59 pages; next batch pages 56–59.
 - Technical Points Research and Trading Strategy Research remain pending until full translation and source-boundary review.
+
+## Episode 10 translation completion — pages 56–59 — 2026-12-23
+- Original Hindi DOCX pages 56–59 read from Library file `file_00000000ab9092118d6f55de01489598`; raw source unchanged.
+- Bangla translation pages 56–59 appended; prior content preserved.
+- Final translation commit: `a6cce609f6dc107fdb3c82b40b5342e6d42f3af3`.
+- Translation read-back blob SHA: `307c40dfeba7139c627e89752b441bb02b2fc832`.
+- Read-back page headings: 59; pages 1–59 confirmed sequentially.
+- Topics: accuracy and risk/reward examples (unclear OCR values not reconstructed); trading as a skill/business; quality trades and capital allocation; avoiding margin; error review; MIT location/WIT trend/DIT execution workflow; rechecking trend on arrival; risk-level progression; capital usage; closing Q&A and episode summary.
+- Unclear OCR terminology/numbers (including "GTF") were retained or marked rather than guessed. Source page 59 closes the episode; raw Hindi DOCX unchanged.
+- Translation status: 59/59 pages. Technical Points Research and Trading Strategy Research remain pending.
