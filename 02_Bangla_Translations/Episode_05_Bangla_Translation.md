@@ -927,7 +927,7 @@ Retail Investor-দের মধ্যে Panic তৈরি হয় এবং In
 - Raw Transcript: 51 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৩০ / ৫১
 - এই Checkpoint: পৃষ্ঠা ২৬–৩০
-- Translation commit: pending verification
+- Translation commit: `2a783c2c12133f3d8193cb86cff8e43a6d9cd7bf` — commit ও read-back verified
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
