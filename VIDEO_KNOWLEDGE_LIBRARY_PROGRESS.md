@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 45/70 pages | In progress; pages 1–45 committed and verified | Pending until translation complete | Next pages 46–50 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 50/70 pages | In progress; pages 1–50 committed and verified | Pending until translation complete | Next pages 51–55 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1390,3 +1390,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Multi-timeframe Demand Zone confluence; Nifty Realty, DLF and Godrej Properties; speaker's DLF price targets; Nifty FMCG and HDFC Bank; Nifty Bank structure and MIT trade; Nifty/Nifty Financial Services/Bank index confluence.
 - Historical price targets, positions and market forecasts are attributed to the speaker, not presented as current recommendations or guaranteed outcomes. Approved DSE Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
 - Episode 16 progress: 45/70 pages. Next batch: pages 46–50.
+
+
+## Episode 16 translation checkpoint — pages 46–50 — 2026-12-23
+- Original Hindi DOCX pages 46–50 read directly from Library; raw source unchanged.
+- Bangla translation pages 46–50 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation checkpoint commit: `6bf6ae9f2b3c86b34f1bb3ac62345a7aac197175`; fetched back and verified. A follow-up timestamp correction commit `fc8a4269b6b408849aa766cc1489f5dc01dd059d` restored all source timestamps; final translation blob SHA: `af9cbc131f6da6682a9ac9299d5cfb9d1148cd6e`.
+- Translation contains 50 sequential page headings. All 19 source timestamps from pages 46–50 are present (2:05:23 through 2:17:42).
+- Page 50 source text ends mid-sentence in the extracted DOCX. This is explicitly marked incomplete; no ending was invented.
+- Topics: Nifty Private Bank/PSU Bank confluence gaps, Market Psychology, MIT Trade, Follow-up Demand Zone quality, Weekly/Monthly/Quarterly Demand confluence, Bank Nifty constituent structure.
+- Speaker's forecasts and historical levels are attributed to the speaker, not treated as verified predictions or recommendations. Approved Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
+- Episode 16 progress: 50/70 pages. Next batch: pages 51–55.
