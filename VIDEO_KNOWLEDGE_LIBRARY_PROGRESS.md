@@ -988,3 +988,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 50 ends mid-sentence; continuation not invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 50/64 pages. Next batch: pages 51–55.
+
+## Episode 13 translation checkpoint — pages 51–55 — 2026-12-23
+- Original Hindi DOCX pages 51–55 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 51–55 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–50 preserved.
+- Translation commit: `03741a21711e7e6b44566b3e80306d7ba293d64b3`; fetched back and verified; current translation blob SHA: `04a2558dc905ece26e7126f1a881a624d9c78318`.
+- Read-back audit: 55 page headings found; sequential 1–55: PASS.
+- Source timestamps for pages 51–55: all 20 timestamps present.
+- Topics: continuation patterns and new supply zones; comparing reversal and continuation patterns; deriving weekly leg-in/base/leg-out from daily candles; earlier trend confirmation using supply-zone breaks; conventional higher-high/lower-low comparison; weekly demand-zone examples and relative setup strength.
+- Page 55 ends mid-sentence; continuation not invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 55/64 pages. Next batch: pages 56–60.
