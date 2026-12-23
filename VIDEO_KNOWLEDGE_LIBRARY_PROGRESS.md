@@ -18,7 +18,7 @@ Last verified: 2026-12-23
 | Episode | Raw transcript in Library | Bangla translation in GitHub | Technical Points | Trading Strategy | Next action |
 |---|---|---:|---|---|---|
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Episode 3 complete; resume Episode 4 pages 26–30 |
-| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 40/47 pages | Pending until translation complete | Pending until translation complete | Resume pages 41–45 |
+| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 45/47 pages | Pending until translation complete | Pending until translation complete | Resume pages 46–47 |
 
 ## Important recovery note
 Episode 3 had previously been translated in an earlier Chat, reportedly pages 1–45, and research notes were drafted there. However, the complete translated text and research documents were not present in GitHub or the Library when checked on 2026-12-23. The complete prior text could not be recovered from available prior-chat context. To avoid fabricating or claiming that unsaved work is preserved, Episode 3 is being reconstructed from the original Hindi DOCX and committed in verified 5-page checkpoints. The raw source remains unchanged.
@@ -34,10 +34,10 @@ Episode 3 had previously been translated in an earlier Chat, reportedly pages 1�
 
 ## Episode 4 latest checkpoint
 - File: `02_Bangla_Translations/Episode_04_Bangla_Translation.md`
-- Completed: pages 1–40 of 47
-- Latest checkpoint commit: `ebe7c75d65040f3ae52424200302b1af3d93a2fd` (pages 36–40 committed; read-back verified)
+- Completed: pages 1–45 of 47
+- Latest checkpoint commit: `865ac0c447ff0250f151e22a099893bc25aab2ad` (pages 41–45 committed; read-back verified)
 - File read-back verified: yes
-- Next: pages 41–45.
+- Next: pages 46–47.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
