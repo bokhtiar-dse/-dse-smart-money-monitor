@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 55/70 pages | In progress; pages 1–55 committed and verified | Pending until translation complete | Next pages 56–60 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 60/70 pages | In progress; pages 1–60 committed and verified | Pending until translation complete | Next pages 61–65 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1411,3 +1411,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: long-term multi-timeframe Demand Zone confluence; HDFC Bank, ICICI Bank and Axis Bank; Bank Nifty; Follow-up Demand Zone quality; Retail Investor panic and Market Psychology.
 - Historical levels and forecasts are attributed to the speaker, not presented as current recommendations or guaranteed outcomes. Approved Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
 - Episode 16 progress: 55/70 pages. Next batch: pages 56–60.
+
+
+## Episode 16 translation checkpoint — pages 56–60 — 2026-12-23
+- Original Hindi DOCX pages 56–60 read directly from Library; raw source unchanged.
+- Bangla translation pages 56–60 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation commit: `0b754167ff2d63e1ade1aadff386b737c9f042a8`; fetched back and verified (blob SHA: `8f7445d061f5dff9b0a07b4e059b5639dc7a9c27`).
+- Translation contains 60 sequential page headings; all 20 source timestamps from pages 56–60 are present (2:31:51 through 2:44:59).
+- Topics: future Market scenarios; AU Bank and IDFC First Bank multi-timeframe analysis; Bank Nifty confluence; Demand/Supply zones; strong vs temporary Demand Zones; strong and multiple Leg-out characteristics.
+- Historical prices, positions, forecasts and speaker's Buy-on-Dip comments are attributed to the speaker, not presented as current recommendations or guaranteed outcomes. Page 60 ends mid-explanation in source; incomplete ending is explicitly marked without invention.
+- Episode 16 progress: 60/70 pages. Next batch: pages 61–65.
