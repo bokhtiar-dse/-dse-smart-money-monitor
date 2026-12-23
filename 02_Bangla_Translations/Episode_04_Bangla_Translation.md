@@ -783,7 +783,7 @@ Current Market Price-কে Reference ধরে Demand ও Supply Zone খোঁ
 - Episode: 4 — Best Way to Mark Entry, Stoploss and Target
 - অনূদিত পৃষ্ঠা: ১–৪০ / ৪৭
 - এই Checkpoint: পৃষ্ঠা ৩৬–৪০
-- Translation commit: যাচাই অপেক্ষমাণ
+- Translation commit: `968df80ca4880068d678cdad819659356d09a01f` — commit ও read-back verified
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
