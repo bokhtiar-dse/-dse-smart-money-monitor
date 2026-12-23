@@ -635,6 +635,10 @@ Exciting Candle-এর পর বক্তা Base Candle ব্যাখ্য�
 
 আরেকটি সম্ভাব্য চিত্রে Price শুরু থেকেই ওপরে উঠছিল; এরপর Buyer ও Seller-এর মধ্যে লড়াই হলেও Price আবার ওপরে যায়। অর্থাৎ লড়াইয়ের আগেও Buyers শক্তিশালী ছিল এবং লড়াইয়ের পরও তাদের অবস্থান বজায় থাকে। বক্তার মতে, Demand Zone-এর এই দুই ধরনের Pattern-এর যেকোনোটি দেখা যেতে পারে। সাধারণ বৈশিষ্ট্য হলো Base-এর পর Green Candle তৈরি হয়ে Price ওপরে যায়; সেটি Normal, Explosive বা একাধিক Green Candle হতে পারে।
 
+**1:04:22 — Demand Zone-এর দ্বিতীয় Pattern-এর ধারাবাহিকতা**
+
+বক্তা পুনরায় বলেন, Buyer-Seller-এর লড়াইয়ের পরও Buyers শক্তিশালী থাকলে Price আবার ওপরে যেতে পারে। Demand Zone-এর ক্ষেত্রে Base-এর পর Green Candle তৈরি হওয়া—সেটি একটি বা একাধিক, Normal বা Explosive যাই হোক—এই দুই সম্ভাব্য Pattern-এর সাধারণ বৈশিষ্ট্য।
+
 **1:05:06 — Supply Zone-এর Pattern**
 
 Supply Zone-এর একটি Pattern আগের ক্লাসে আলোচনা করা হয়েছিল: Price ওপরে যাওয়ার পর Base তৈরি হয় এবং Seller-রা Buyer-দের তুলনায় শক্তিশালী হয়ে Price-কে নিচে নামায়। বক্তা এটিকে Supply Zone-এর একটি Structure হিসেবে ব্যাখ্যা করেন।
@@ -687,6 +691,10 @@ Demand Zone খোঁজার সময় Current Market Price থেকে ব�
 তিনি একটি উদাহরণ দিয়ে বোঝান, কোনো Candle সূত্র অনুযায়ী Exciting হলেও Price Movement-এ উল্লেখযোগ্য কিছু অর্জন না করলে সেটিকে ভালো Leg-out Candle ধরা উচিত নয়। অর্থাৎ কেবল গাণিতিক সংজ্ঞা পূরণ করলেই হবে না; Candle-এর বাস্তব Price Movement-ও বিচার করতে হবে।
 
 তিনি Reference হিসেবে একটি Horizontal Line আঁকার কথা বলেন এবং সেটির সমান্তরালে বাম দিকে অনুসন্ধান করতে বলেন। Line-এর ওপরের অংশকে সম্ভাব্য Zone ধরে না নিয়ে নির্দিষ্ট অনুসন্ধান-সীমার নিচে Price Action পর্যবেক্ষণ করতে হবে। পরবর্তী Price Action যদি Green Explosive Candle থেকে শুরু হয়, তাহলে Zone-এর তিনটি Component—Leg-in, Base ও Leg-out—খুঁজতে হবে।
+
+**1:09:55 — Demand Zone-এর জন্য Reference Line ধরে অনুসন্ধান**
+
+বক্তা যেখানে পর্যন্ত Chart পরীক্ষা করেছেন, সেখানে একটি Reference Line টেনে সেটির সমান্তরালে বাম দিকে অনুসন্ধান চালানোর কথা বলেন। Line-এর ওপরের দিকে Zone খোঁজার পরিবর্তে নির্ধারিত সীমার নিচে থেকে পরবর্তী Price Action কোথা থেকে শুরু হচ্ছে, তা দেখতে হবে। এভাবে Leg-in, Base ও Leg-out—তিনটি Component শনাক্ত করা যায়।
 
 ## মূল DOCX পৃষ্ঠা ২৯
 
