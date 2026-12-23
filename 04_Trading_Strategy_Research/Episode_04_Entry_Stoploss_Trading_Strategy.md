@@ -14,7 +14,8 @@
 
 ## 2. Entry Placement
 
-- Zone-এর **Proximal Line-এর সামান্য বাইরে/উপরে** Entry রাখার কথা বলা হয়েছে।
+- Demand Zone: **Proximal Line-এর সামান্য উপরে** Entry।
+- Supply Zone: **Proximal Line-এর সামান্য নিচে** Entry।
 - উদ্দেশ্য: Proximal Line-এ দ্রুত Price Movement হলে Order আংশিক Execute হয়ে বাকি অংশ Pending থাকা বা Entry Miss হওয়ার সম্ভাবনা কমানো।
 - Demand-এ Entry Line-এর উপরে, Supply-এ Entry Line-এর নিচে হবে—দুই Zone-এর দিক আলাদা।
 - Demand Zone-এ Entry নেওয়ার আগে Price Zone-এ আসা প্রয়োজন; শুধু Entry-এর জন্য Price Zone-এ আসাকে Zone Tested হওয়ার প্রমাণ বলা যাবে না।
