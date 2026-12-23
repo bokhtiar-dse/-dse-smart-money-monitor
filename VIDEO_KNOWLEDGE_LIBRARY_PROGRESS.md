@@ -1380,3 +1380,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: News vs independent research and missed-trade patience; multi-stock Demand Zone confluence; Nifty Pharma and Nifty Auto; Ashok Leyland/Tata Motors; systematic staged allocation discussed by speaker; Nifty Realty/DLF multi-timeframe Supply/Demand testing; DLF speaker-projected price targets; Yearly/Half-yearly/Quarterly/Monthly/Weekly structure.
 - Speaker's opinions and historic projections are attributed and not treated as current facts or guarantees. Approved DSE Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
 - Episode 16 progress: 40/70 pages. Next batch: pages 41–45.
+
+
+## Episode 16 translation checkpoint — pages 41–45 — 2026-12-23
+- Original Hindi DOCX pages 41–45 read directly from Library; raw source unchanged.
+- Bangla translation pages 41–45 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation commit: `6e4677249475798f8a33d99ae35194b3d46b94fa`; fetched back and verified (blob SHA: `1222b6cd60a7e1db956fa226a279f6c8f383467b`).
+- Translation contains 45 page headings in sequential order; all 21 timestamps from pages 41–45 are present (1:50:56 through 2:04:42).
+- Topics: Multi-timeframe Demand Zone confluence; Nifty Realty, DLF and Godrej Properties; speaker's DLF price targets; Nifty FMCG and HDFC Bank; Nifty Bank structure and MIT trade; Nifty/Nifty Financial Services/Bank index confluence.
+- Historical price targets, positions and market forecasts are attributed to the speaker, not presented as current recommendations or guaranteed outcomes. Approved DSE Technical Points maximum remains 13; excluded Holdings & Watchlist Management module remains excluded.
+- Episode 16 progress: 45/70 pages. Next batch: pages 46–50.
