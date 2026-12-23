@@ -30,7 +30,7 @@ Last verified: 2026-12-23
 | 12 — Moving Average and their Correlation | Yes, 53 pages | 53/53 pages | Committed & verified | Committed & verified | Complete |
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
-| 15 — Revision Class | Yes, 56 pages | 20/56 pages | In progress; checkpoint committed | Pending until translation complete | Next pages 21–25 |
+| 15 — Revision Class | Yes, 56 pages | 25/56 pages | In progress; checkpoint committed | Pending until translation complete | Next pages 26–30 |
 | 16 — Sectoral Analysis | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
@@ -1213,3 +1213,12 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source timestamps preserved: 38:12, 38:53, 39:34, 40:15, 40:55, 41:36, 42:17, 42:59, 43:40, 44:22, 45:05, 45:46, 46:27, 47:08, 47:50, 48:31, 49:12, 49:54.
 - Claims about artificial demand, Adani, and short-selling are presented as speaker's hypotheses/examples, not verified facts or accusations. Unclear OCR wording was not completed by guesswork. Raw Hindi DOCX unchanged.
 - Episode 15 progress: 20/56 pages. Next batch: pages 21–25.
+
+
+## Episode 15 translation checkpoint — pages 21–25 — 2026-12-23
+- Bangla translation pages 21–25 appended to `02_Bangla_Translations/Episode_15_Bangla_Translation.md`.
+- Translation commit: `f9954b61ae07e80237d255859a05b8adb5287273`.
+- Topics: Adani/Hindenburg discussion and competing financial interests (clearly attributed as speaker hypotheses, not verified findings); avoiding controversial trades as a beginner; complete revision begins; technical chart rationale; own-language note-taking; candlestick body/wicks; Green/Red, Exciting/Explosive and Base Candles; buyer-seller balance, imbalance and pending-order explanation; data-led zone-strength interpretation.
+- Source timestamps retained: 50:37, 51:20, 52:02, 52:43, 53:26, 54:06, 54:49, 55:30, 56:11, 56:52, 57:33, 58:13, 58:55, 59:35, 1:00:16, 1:00:57, 1:01:39, 1:02:19.
+- Speaker's allegations/hypotheses are not presented as verified facts. Unclear OCR figures/wording are not reconstructed. Page 25 ends mid-sentence; continuation not invented. Raw Hindi DOCX unchanged.
+- Episode 15 progress: 25/56 pages. Next batch: pages 26–30.
