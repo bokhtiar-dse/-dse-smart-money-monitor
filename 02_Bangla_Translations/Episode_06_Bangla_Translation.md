@@ -1605,7 +1605,7 @@ Distribution of Buying and Selling ছাড়াও আগে আমরা Garbag
 
 আমাদের সাধারণত একটি Base Candle দরকার হয়—এমন একটি ধারণা আগে আলোচনা করা হয়েছে। তবে Base Candle সবসময় প্রচলিত একই রকম Form-এ থাকতে হবে, এমন নয়। অন্য ধরনের Formation-ও হতে পারে। এমন Formation থাকলে সেখানে একটি Up Move হয়েছে—সেটিকে উপেক্ষা করা যাবে না।
 
-এখানে Candle-এর Closing যদি অন্য রকমও হয়, কিন্তু Opening, High, Low এবং Close—এই তিনটি বিষয় (বক্তার বক্তব্য অনুযায়ী সংশ্লিষ্ট Price Movement-এর OHLC) অপরিবর্তিত থাকে, তাহলে ওই Move-এর ওপর তার কোনো প্রভাব পড়ে না। অর্থাৎ Price Movement একই থাকলে Structure-টিকে Proper Zone হিসেবেই বিবেচনা করা যেতে পারে। এই ধরনের Zone-ও আমরা Consider করব।
+এখানে Opening যদি অন্য রকমও হয়, কিন্তু High, Low এবং Close একই থাকে, তাহলে ওই Move-এর ওপর তার কোনো প্রভাব পড়ে না। অর্থাৎ Price Movement একই থাকলে Structure-টিকে Proper Zone হিসেবেই বিবেচনা করা যেতে পারে। এই ধরনের Zone-ও আমরা Consider করব।
 
 **2:41:31 — Foundation মেনে Practical Chart অনুযায়ী বিচার করুন**
 
