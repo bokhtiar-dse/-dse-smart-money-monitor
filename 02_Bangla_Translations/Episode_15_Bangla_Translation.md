@@ -944,7 +944,11 @@ Demand Area-কে **Very Low on the Curve** এবং Supply Area-কে **Very
 
 **পূর্ববর্তী আলোচনার ধারাবাহিকতা — Curve ও Trend-এর সমন্বয়**
 
-বক্তা বলেন, Low on the Curve-এ Buy Trade বিবেচনার সময় Trend Up থাকা ভালো; Trend Down অবস্থায় সেখানে Trade নেওয়া ঝুঁকিপূর্ণ। Very Low on the Curve-এ Location-এর সমর্থন বেশি থাকায় কিছু Exceptional Trade বিবেচনা করা যেতে পারে, তবে সাধারণ সুপারিশ হলো Intermediate Time Frame-এর Trend অনুসরণ করা।
+**1:34:36 — Curve অনুযায়ী Buy ও Sell-এর অবস্থান; Trend-এর গুরুত্ব**
+
+Low on the Curve ও Very Low on the Curve-এ Buy এবং High on the Curve ও Very High on the Curve-এ Sell—এই নিয়মটি বক্তা আবার স্মরণ করিয়ে দেন। Intermediate Time Frame-এ Trend পরীক্ষা করতে হবে; ভালো Trader প্রতিটি Time Frame-এই Trend দেখবেন এবং Trend-এর বিপরীতে Trade এড়িয়ে চলবেন।
+
+Low on the Curve-এ Buy Trade বিবেচনার সময় Trend Up থাকা ভালো; Trend Down অবস্থায় সেখানে Trade নেওয়া ঝুঁকিপূর্ণ। Very Low on the Curve-এ Location-এর সমর্থন বেশি থাকায় কিছু Exceptional Trade বিবেচনা করা যেতে পারে, তবে সাধারণ সুপারিশ হলো Intermediate Time Frame-এর Trend অনুসরণ করা।
 
 **1:35:17 — Weekly Trend ও Daily Execution খোঁজা**
 
