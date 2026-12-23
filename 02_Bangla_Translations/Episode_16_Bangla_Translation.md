@@ -1658,7 +1658,7 @@ Quarterly Chart-এ তিনি নিচের দিকে একটি Deman
 
 ## মূল DOCX পৃষ্ঠা ৬৩
 
-**2:51:54 — দীর্ঘমেয়াদি অনুশীলনে Trading Skill উন্নত হওয়ার ধারণা**
+**2:51:54 — Rule-based Trading-এ দীর্ঘমেয়াদি দক্ষতা গড়ে ওঠা**
 
 বক্তা বলেন, এক–দুই বছর ধরে নিয়মিত Candle ও Multi-timeframe Structure পর্যবেক্ষণ করলে Investment ও Trading-এর মধ্যে দক্ষতার পার্থক্য তৈরি হতে পারে। তাঁর মতে, Rule-based Trading-এর অভিজ্ঞতা বাড়লে আরও ভালো Trade Setup শনাক্ত করা সম্ভব হয়।
 
@@ -1670,13 +1670,15 @@ Quarterly Chart-এ তিনি নিচের দিকে একটি Deman
 
 নিজের অভিজ্ঞতার কথা উল্লেখ করে তিনি শিক্ষার্থীদের ধৈর্য ধরে শেখা চালিয়ে যেতে বলেন। তাঁর বক্তব্য, শুরুতে লাভ না হলেও শেখার প্রক্রিয়া থেকে সরে যাওয়া উচিত নয়। তিনি এমনকি ক্ষতির উদাহরণ দিয়েও বলেন, দীর্ঘমেয়াদি Skill Development-এর গুরুত্ব সময়ের সঙ্গে বোঝা যায়। তবে বাস্তব Trading-এ ক্ষতি মেনে নেওয়ার আগে Risk সীমা ও মূলধন সুরক্ষার নিয়ম থাকা জরুরি।
 
-**2:53:17 — Market Tracking, Skill Development ও Mutual Fund প্রসঙ্গ**
+---
+
+## মূল DOCX পৃষ্ঠা ৬৪
+
+**2:53:17 — Market Tracking ও Trading Skill Development**
 
 বক্তা বলেন, নিয়মিত Daily Candle ও Price Movement পর্যবেক্ষণ করতে করতে কোন Stock বা Index তুলনামূলক Aggressive, কোনটি দুর্বল—এসব বোঝার দক্ষতা তৈরি হয়। তিনি Trading-কে একটি শেখার মতো Business হিসেবে বর্ণনা করেন।
 
-এরপর Mutual Fund-এর প্রসঙ্গ তুলে তিনি বলেন, Nifty-র Monthly Demand Zone, Supply Zone এবং Zone Marking সম্পর্কে ধারণা থাকলে কেউ Index-এর অবস্থান বিবেচনা করে Mutual Fund-এ বিনিয়োগ বা কিছু অর্থ তুলে নেওয়ার পরিকল্পনা করতে পারেন। তিনি আরও বেশি Return-এর সম্ভাবনা দেখিয়ে Sector অনুযায়ী সরাসরি Stock-এ Investment করার পক্ষে মত দেন।
-
-এগুলো বক্তার ব্যক্তিগত মতামত। Mutual Fund বা সরাসরি Stock Investment-এর Return নিশ্চিত নয়; ঝুঁকি, Diversification, খরচ ও বিনিয়োগকারীর উপযোগিতা বিবেচনা করা প্রয়োজন।
+Mutual Fund-এর প্রসঙ্গ তুলে তিনি বলেন, Nifty-র Monthly Demand Zone, Supply Zone এবং Zone Marking সম্পর্কে ধারণা থাকলে কেউ Index-এর অবস্থান বিবেচনা করে Mutual Fund-এ বিনিয়োগ বা কিছু অর্থ তুলে নেওয়ার পরিকল্পনা করতে পারেন। তিনি আরও বেশি Return-এর সম্ভাবনা দেখিয়ে Sector অনুযায়ী সরাসরি Stock-এ Investment করার পক্ষে মত দেন।
 
 **2:53:58 — Sector-based Investment বনাম Mutual Fund**
 
@@ -1690,15 +1692,15 @@ Quarterly Chart-এ তিনি নিচের দিকে একটি Deman
 
 তাঁর মূল বক্তব্য, Bank Nifty-র Weekly Demand Zone-এ অবস্থান এবং সংশ্লিষ্ট Stock-এর নিজস্ব Execution Time Frame-এর Setup একসঙ্গে বিবেচনা করতে হবে। তবে প্রতিটি Stock-এ একই ধরনের Setup খুঁজতে হবে না; যে Stock-এ যে Execution Setup তৈরি হচ্ছে, সেটিই আলাদাভাবে বিশ্লেষণ করতে হবে।
 
----
-
-## মূল DOCX পৃষ্ঠা ৬৪
-
 **2:55:20 — Stock-এর নিজস্ব Execution Time Frame ও Index-এর Support**
 
 বক্তা বলেন, কোনো Stock-এ যে Execution Time Frame-এ Trade নেওয়া হচ্ছে, সেই Stock-এর নিজস্ব Structure-ই বিশ্লেষণ করতে হবে। অন্য Stock-এ একই ধরনের DDIT বা অন্য Setup আছে কি না, তা হুবহু মিলিয়ে দেখার প্রয়োজন নেই।
 
 তাঁর বক্তব্য, Bank Nifty Weekly Demand Zone-এ থাকলে সংশ্লিষ্ট Bank Stock-এর নিজস্ব Trade Setup-কে অতিরিক্ত Support দিতে পারে। অর্থাৎ Index-এর Location এবং Stock-এর Execution Structure—দুটো একসঙ্গে বিবেচনা করা প্রয়োজন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৫
 
 **2:56:02 — 75-minute ও 125-minute Time Frame-এ Supply Break-এর উদাহরণ**
 
@@ -1720,38 +1722,8 @@ Quarterly Chart-এ তিনি নিচের দিকে একটি Deman
 
 **2:58:04 — Aggressive বনাম Conservative সিদ্ধান্তে Index Confluence**
 
-বক্তা বলেন, আজ থেকে Aggressive ও Conservative সিদ্ধান্ত নেওয়ার সময় আরেকটি বিষয় যোগ করতে হবে: উপরের দিকের Stock যদি Demand Zone-এ আসে এবং Bank Nifty-ও একই সময়ে Demand Zone-এ থাকে, তাহলে Stock-এর Movement-এর সম্ভাবনা তুলনামূলকভাবে ভালো হতে পারে।
+বক্তা বলেন, Aggressive ও Conservative সিদ্ধান্ত নেওয়ার সময় আরেকটি বিষয় যোগ করতে হবে: উপরের দিকের Stock যদি Demand Zone-এ আসে এবং Bank Nifty-ও একই সময়ে Demand Zone-এ থাকে, তাহলে Stock-এর Movement-এর সম্ভাবনা তুলনামূলকভাবে ভালো হতে পারে।
 
 কিন্তু Stock Demand Zone-এ এলেও Bank Nifty যদি এখনও দূরে থাকে, তাহলে সেই Setup এড়িয়ে Bank Nifty-র সঙ্গে সামঞ্জস্যপূর্ণ অন্য Stock বা পরবর্তী সুযোগের দিকে মনোযোগ দেওয়া যেতে পারে। তিনি নিচের দিকের Stock ও Index-এর Zone একসঙ্গে এলে কীভাবে সিদ্ধান্ত নিতে হবে, তা ব্যাখ্যা করতে শুরু করেন।
 
----
-
-## মূল DOCX পৃষ্ঠা ৬৫
-
-**2:58:04-এর ধারাবাহিকতা — Stock ও Bank Nifty-র একই সময়ে Demand Zone-এ আসা**
-
-বক্তা আগের নিয়মটি আরও পরিষ্কার করেন। কোনো Stock-এর Demand Zone এবং Bank Nifty-র Demand Zone একই সময়ে সক্রিয় হলে, Stock-এর Trade Setup-কে Index-এর Support সমর্থন করতে পারে। এ অবস্থায় Trade নেওয়ার সম্ভাবনা তুলনামূলকভাবে ভালো বলে তিনি মনে করেন।
-
-অন্যদিকে Stock Demand Zone-এ এলেও Bank Nifty যদি এখনও অনেক দূরে থাকে, তাহলে বক্তার মতে সেই Stock-এর Setup-এ তাড়াহুড়া না করে অপেক্ষা করা বা অন্য Stock-এর দিকে মনোযোগ দেওয়া ভালো।
-
-**2:56:02 — 125-minute Chart-এ Tested Level ও সম্ভাব্য Entry-এর ব্যাখ্যা**
-
-বক্তা 75-minute ও 125-minute Time Frame-এর Chart-এ আগে Tested হওয়া Level-এর প্রতিক্রিয়া দেখান। তাঁর বিশ্লেষণে, Weekly Demand Zone-এর কাছাকাছি Price এলে এবং ছোট Time Frame-এ প্রয়োজনীয় Breakout তৈরি হলে Entry, Stop-loss ও Target নির্ধারণের সুযোগ তৈরি হতে পারে।
-
-তিনি বলেন, Weekly Level যথাযথভাবে Test হলে তাঁর Trade-এর প্রতি Confidence বাড়ত। কিন্তু শুধু সম্ভাব্য Level স্পর্শ করলেই Entry নেওয়া উচিত—এমন নয়; Price Action ও সংশ্লিষ্ট Index-এর অবস্থাও দেখতে হবে।
-
-**2:56:43 — একাধিক Bank Stock-এর Setup-এ Bank Nifty-র প্রভাব**
-
-বক্তা HDFC Bank, ICICI Bank ও Axis Bank-এর উদাহরণ দিয়ে বলেন, সংশ্লিষ্ট Stock-এ DDIT বা AIT ধরনের Setup থাকলে Bank Nifty-র Demand Zone সেই Setup-কে Support করতে পারে। একাধিক Stock ও Index একই সময়ে Demand Zone-এ থাকলে তাদের Movement পরস্পরকে সহায়তা করতে পারে।
-
-তিনি আবারও বলেন, Stock ও Index-এর Confluence থাকলে সম্ভাব্য Risk–Reward ভালো হতে পারে; তবে এটি কোনো নিশ্চিত ফল নয়।
-
-**2:57:24 — Index Support ছাড়া Stock Trade-এর ঝুঁকি**
-
-বক্তা বলেন, কোনো Stock Demand Zone-এ এলেও Bank Nifty যদি সেখানে না আসে, তাহলে Stock-এর Trade ব্যর্থ হয়ে Stop-loss Hit হতে পারে। পরবর্তী সময়ে Bank Nifty Demand Zone-এ পৌঁছালে Stock আবার উপরে উঠতে পারে। এই কারণেই তিনি Index-এর অবস্থানকে Stock-এর Trade Setup-এর সঙ্গে মিলিয়ে দেখতে বলেন।
-
-**2:58:04 — Transcript-এর দৃশ্যমান অংশের সীমা**
-
-মূল DOCX পৃষ্ঠা ৬৫-এর দৃশ্যমান অংশে বক্তা Stock ও Bank Nifty-র Demand Zone-এর Confluence অনুযায়ী Aggressive বা Conservative সিদ্ধান্ত নেওয়ার নিয়ম ব্যাখ্যা করতে থাকেন। পৃষ্ঠার শেষ বাক্যটি অসম্পূর্ণ—নিচের দিকের Stock-এর Target পাওয়ার প্রসঙ্গ শুরু হয়েছে, কিন্তু বাক্যটি শেষ হয়নি। পরবর্তী পৃষ্ঠা ছাড়া অনুপস্থিত অংশ অনুমান করে যোগ করা হয়নি।
-
-**সম্পাদনা-নোট:** মূল DOCX-এর পৃষ্ঠা ৬৫-এ কয়েকটি Timestamp ও বক্তব্যের অংশ পৃষ্ঠা ৬৪-এর সঙ্গে পুনরাবৃত্ত/স্থানান্তরিত বলে মনে হয়েছে। অনুবাদে পৃষ্ঠা-সীমানা অক্ষুণ্ণ রাখা হয়েছে এবং অস্পষ্ট Acronym-এর পূর্ণরূপ অনুমান করা হয়নি।
+মূল DOCX পৃষ্ঠা ৬৫-এর শেষ বাক্যটি অসম্পূর্ণ—নিচের দিকের Stock-এর Target পাওয়ার প্রসঙ্গ শুরু হয়েছে, কিন্তু বাক্যটি শেষ হয়নি। পরবর্তী পৃষ্ঠা ছাড়া অনুপস্থিত অংশ অনুমান করে যোগ করা হয়নি।
