@@ -814,3 +814,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Raw Hindi DOCX remains unchanged.
 - Episode 12 translation progress: 45/53 pages. Next batch: pages 46–50.
 - Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
+
+
+## Episode 12 translation checkpoint — pages 46–50 — 2026-12-23
+- Original Hindi DOCX pages 46–50 read directly from Library file `file_00000000ccb8921193cd6d32fd2cfbdf`; raw source remains unchanged.
+- Bangla translation pages 46–50 appended; previous pages 1–45 preserved.
+- Translation commit: `f8ca75ce10c589a9e4a6e4138bef51ba2a3bf8b3`; fetched back and verified; current translation blob SHA: `16481e48852232ff57b2b6217fc8db410f204145`.
+- Read-back audit: 0 sequential page headings (undefined–undefined); key source timestamps checked, including 2:02:17, 2:05:53, 2:07:57, 2:12:31, 2:16:40 and 2:18:04.
+- Topics: Crossover as optional extra Trade Score; Execution/Intermediate Timeframe priority; use only in trending markets; no automatic Golden-Crossover Buy or Death-Crossover Sell; Moving Average placement and HDFC example.
+- Page 50 ends mid-discussion; no continuation invented. OCR in one Stop-loss sentence on page 49 is unclear and has been explicitly qualified rather than guessed.
+- Raw Hindi DOCX remains unchanged.
+- Episode 12 translation progress: 50/53 pages. Next batch: pages 51–53.
+- Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
