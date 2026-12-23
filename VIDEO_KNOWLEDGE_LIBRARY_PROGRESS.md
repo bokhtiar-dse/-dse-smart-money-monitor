@@ -1089,3 +1089,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Unclear OCR-derived prices, option premiums and returns are not presented as verified figures. Historical speaker forecasts are attributed as his views, not facts or investment recommendations. Page 25 ends mid-explanation and continuation is not invented.
 - Episode 14 translation progress: 25/51 pages. Next batch: pages 26–30.
 - Raw Hindi DOCX remains unchanged.
+
+
+## Episode 14 translation checkpoint — pages 26–30 — 2026-12-23
+- Original Hindi DOCX pages 26–30 read from ChatGPT Library; raw source remains unchanged.
+- Bangla translation pages 26–30 appended to `02_Bangla_Translations/Episode_14_Bangla_Translation.md`.
+- Translation commit: `0aefdf92f0a927ad23ef800e5d320079b4b15f0e`; final blob SHA: `d05b85c87bdccd6ed467f9c9862ffdb49d8bb1cc`.
+- Fetched back and verified exactly 30 sequential page headings (1–30); all 22 timestamps from pages 26–30 are present.
+- Topics: Federal Bank Confirmation setup and risk/reward illustration; TATA MOTORS case study; Monthly/Weekly/Daily Demand and Supply zone quality; single opposite-colour Base Candle in a strong rally/fall; aggressive vs conservative execution; stop/target placement; avoid forcing trades when structure/confirmation is unclear; distinction between investment thesis and trading setup.
+- Historical speaker views and examples are attributed; uncertain OCR price figures and returns are not reconstructed as facts.
+- Episode 14 translation progress: 30/51 pages. Next batch: pages 31–35.
+- Raw Hindi DOCX remains unchanged.
