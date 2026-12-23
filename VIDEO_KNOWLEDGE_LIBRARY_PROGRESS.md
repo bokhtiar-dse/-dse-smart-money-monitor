@@ -578,3 +578,9 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Episode 11 translation progress: 20/61 pages.
 - Next batch: pages 21–25.
 - Technical Points Research and Trading Strategy Research pending until full translation and source-boundary review.
+
+
+### Verification correction — Episode 11 pages 16–20
+- The current translation file was fetched again after the checkpoint. Its verified blob SHA is `f22eeb052f66f1756188104ed9a47f9288dd2f96`.
+- The latest confirmed translation commit in repository history is `2a021030c768ca2bdf5f82867c8992cd541a1634`; pages 16–20 are present in the fetched file.
+- The earlier checkpoint note lists a different commit/blob pair (`c25a63159d642116f7450dd5b1182f744dcf6d5e` / `0bc08b155525263ad569a7a42e0ef00e06018707`); retain that historical note, but use the latest fetched blob and commit above as the verified current state.
