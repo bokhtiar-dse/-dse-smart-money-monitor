@@ -540,7 +540,7 @@ Episode 6 checkpoint update:
 - Strategy research records position sizing, stop discipline, quality selection, journal, multi-timeframe workflow and DSE validation cautions.
 - Episode 10 status: translation 59/59 pages; Technical Points Research complete; Trading Strategy Research complete. Raw Hindi source unchanged.
 | 11 — When to be Aggressive and When to be Conservative | Yes, 61 pages | 61/61 pages | Committed & verified | Committed & verified | Complete; inspect Episode 12 next |
-| 12 — Moving Average and their Correlation | Yes, 53 pages | 5/53 pages | Pending | Pending | Resume pages 6–10 |
+| 12 — Moving Average and their Correlation | Yes, 53 pages | 10/53 pages | Pending | Pending | Resume pages 11–15 |
 
 ## Hindi Episode transcript inventory checked — 2026-12-23
 Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 DOCX appeared in this complete DOCX listing. A separate non-episode file, `Training Schedule (1).docx`, was excluded. The next lowest incomplete available source after Episode 10 is Episode 11 (61 pages).
@@ -723,3 +723,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Episode introduction; Budget/news discipline; PNB Housing Finance and Kotak Bank top-down examples; WIT/MIT and 2:1 target context; HINDPETRO example beginning with Weekly downtrend, Monthly Supply and Daily Execution.
 - Episode 12 translation progress: 5/53 pages. Next batch: pages 6–10.
 - Technical Points Research and Trading Strategy Research remain pending until all 53 pages are translated and checked.
+
+
+## Episode 12 translation checkpoint — pages 6–10 — 2026-12-23
+- Original Hindi DOCX pages 6–10 read directly from Library file `file_00000000ccb8921193cd6d32fd2cfbdf`; raw source unchanged.
+- Pages 6–10 appended to `02_Bangla_Translations/Episode_12_Bangla_Translation.md`, preserving pages 1–5.
+- Translation commit: `b7ab3346e5d9cf3a0cfbfeb63cbe4c8f89332cf7`; fetched back and verified. Blob SHA: `8d1c53ac4f67b3c7f4ba367f1621febb1d6deac0`.
+- Read-back checks: page headings 1–10 present in sequence; timestamps 13:34, 14:15, 14:56, 15:37, 16:18, 17:08, 17:50, 18:32, 19:14, 19:55, 20:35, 21:15, 21:56, 22:36, 23:17, 23:59, 24:39, 25:20 and 26:02 present.
+- Topics: Monthly Supply context overriding attractive Daily Demand; Monthly/Quarterly zone marking; Location/Execution closing and confluence; DIT/AIT conservatism; sector support; WIT/MIT practice and 100-trade learning; HINDPETRO Daily/Weekly/Monthly examples; Intermediate/Weekly execution when Daily execution is weak.
+- Page 10 ends mid-sentence in source; no continuation inferred.
+- Episode 12 translation progress: 10/53 pages. Next batch: pages 11–15.
