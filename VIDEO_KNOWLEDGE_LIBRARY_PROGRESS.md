@@ -18,7 +18,7 @@ Last verified: 2026-12-23
 | Episode | Raw transcript in Library | Bangla translation in GitHub | Technical Points | Trading Strategy | Next action |
 |---|---|---:|---|---|---|
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Episode 3 complete |
-| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Pending — create now | Pending — create now | Create both research documents |
+| 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Complete — verified | Complete — verified | Episode complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Pending — create now | Pending — create now | Create both research documents |
 
 ## Important recovery note
@@ -39,7 +39,7 @@ Episode 3 had previously been translated in an earlier Chat, reportedly pages 1�
 - Final translation commit: `96d53369a61b6f27a5dd48123b2d22112cc55cec` (pages 46–47 committed; read-back verified)
 - File read-back verified: yes
 - Technical Points Research: `03_Technical_Points_Research/Episode_04_Zone_Marking_Technical_Points.md` — commit `55ac938e661057a80a5a4b8be99a0786f6159b18`, read-back verified.
-- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_04_Entry_Stoploss_Trading_Strategy.md` — commit `fccabf2af0291c9cd13365d55ebec17e4e38d926`, read-back verified.
+- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_04_Entry_Stoploss_Trading_Strategy.md` — commit `dcebcbd6cf412efbdb9cb1c2af6250c60a680c23` (updated with 2:1 target rule), read-back verified.
 - Episode 4 complete: translation 47/47 and both research documents committed.
 - Next: Episode 5.
 
