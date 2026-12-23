@@ -355,13 +355,144 @@ Normal Marking অনুযায়ী Stoploss Hit হয়েছে। কার�
 
 বক্তা বোঝাচ্ছেন, এই উদাহরণে Exceptional Marking কাজে লেগেছে কারণ Selling Pressure স্বাভাবিকের চেয়ে বেশি শক্তিশালী হয়েছিল। পরবর্তী অংশে এই ব্যাখ্যা চলবে।
 
+
+## পৃষ্ঠা ২৬
+
+**1:15:13 — Normal ও Exceptional Marking কখন ব্যবহার করতে হবে**
+
+যে শক্তিশালী Buyer-এর কারণে Price-এর দিক পরিবর্তন হয়েছিল, Selling Pressure বেড়ে গেলে সেই Buyer-ই দলকে রক্ষা করেছে। Normal Marking অনুযায়ী Stoploss (SL) নির্ধারণ করলে সেটি ইতিমধ্যে Hit হয়ে যেত।
+
+এখন প্রশ্ন—কখন Normal Marking এবং কখন Exceptional Marking ব্যবহার করতে হবে? সবসময় কি Exceptional Marking করতে হবে? সহজ উত্তর হলো, Chart-এ Normal Marking থাকলে Normal Marking এবং Exceptional Marking থাকলে Exceptional Marking-ই বিবেচনা করতে হবে।
+
+প্রতিটি Zone-কে জোর করে Exceptional Marking হিসেবে খুঁজতে হবে না। Normal Zone থেকেই Exceptional Zone তৈরি হয়। তাই যে ক্ষেত্রে অতিরিক্ত পরিবর্তন ঘটেছে, শুধু সেই পরিবর্তনটুকু বিবেচনা করতে হবে। যদি Normal Marking-এর ক্ষেত্রে Leg-in Candle-এর Lowest Wick Base-এর নিচে না থাকত, তাহলে Pending Order-এর অবস্থানও আগের জায়গাতেই থাকত। নিজের ইচ্ছামতো Zone-কে Exceptional করা যাবে না।
+
+**1:15:54 — DBR-এ Leg-out Candle-এর Exceptional Marking**
+
+এবার DBR Pattern-এর আরেকটি Exceptional পরিস্থিতি দেখানো হচ্ছে। Leg-in এবং Base আগের মতোই থাকবে, কিন্তু Leg-out Candle-এর অবস্থান এমন হতে পারে যে সেটিও Exceptional Marking তৈরি করবে।
+
+এই ক্ষেত্রে Proximal Line (PL) আগের জায়গাতেই থাকবে। আগে যে Distal Line (DL) ছিল, সেটি আর সেখানে থাকবে না; নতুন নিয়ম অনুযায়ী নিচে সরবে। কারণ Leg-in, Base এবং Leg-out—এই তিনটির মধ্যে যার Lowest Wick সবচেয়ে নিচে, সেটিই হবে Demand Zone-এর Distal Line।
+
+**1:16:34 — Proximal Line অপরিবর্তিত, Distal Line পরিবর্তিত**
+
+বক্তা পরিষ্কার করছেন, DBR ছাড়াও RBR-সহ অন্যান্য Pattern-এ আলোচনা করা হবে; তবে আগে Demand Zone-এর DBR এবং পরে Supply Zone-এর Pattern-গুলো দেখানো হবে।
+
+এখানে Proximal Line একই থাকবে। আগের Distal Line-এর বদলে নতুন Distal Line বসবে। কেন এমন হবে, তা Buyer ও Seller-এর Price Action দিয়ে ব্যাখ্যা করা হচ্ছে।
+
+**1:17:15 — শক্তিশালী Buyer চেনার যুক্তি**
+
+Price নিচের দিকে যাচ্ছিল, অর্থাৎ Selling Pressure ছিল। কিছু Buyer এসে প্রতিযোগিতা করে Price-কে ধরে রাখে এবং আর নিচে যেতে দেয় না। এরপরের Candle Green হওয়া বোঝায় Buyer শক্তিশালী হয়েছে এবং শেষ পর্যন্ত জিতেছে।
+
+কিন্তু Green Candle তৈরি হওয়ার আগে কী ঘটেছিল, সেটিও দেখতে হবে। Candle Open হওয়ার পর Price কিছুটা নিচে নেমেছিল। পরে উপরে উঠে Green হয়েছে। অর্থাৎ Candle বন্ধ হওয়ার আগে Price নিচের দিকেও গিয়েছিল—এ কারণেই এর Low তৈরি হয়েছে।
+
+## পৃষ্ঠা ২৭
+
+**1:17:56 — Candle-এর ভেতরে Buyer-Seller-এর লড়াই**
+
+একটি Green Candle তৈরি হওয়ার আগে সেটি সাময়িকভাবে Red Candle-ও ছিল। Live Market-এ যেকোনো Timeframe-এর Candle দেখলে বোঝা যাবে, Open হওয়ার পর Price নিচে নামলে Candle Red থাকে; পরে Price Opening Price-এর ওপরে উঠলে সেটি Green-এ রূপান্তরিত হয়।
+
+অর্থাৎ এই উদাহরণে প্রথমে কিছু Buyer এসেছিল এবং Price-কে উপরে তুলেছিল। কিন্তু সেই লড়াইয়ের পরও Seller একবার আবার শক্তিশালী হয়েছিল; Price কিছুটা নিচে নেমেছিল। যদি Seller আবার শক্তিশালী না হতো, তাহলে Candle Open হওয়ার পর Price সরাসরি উপরে চলে যেত।
+
+**1:19:17 — সবচেয়ে শক্তিশালী Buyer-এর এলাকা**
+
+এই লড়াইয়ের পর Price একবার আবার নিচে গিয়েছিল। অর্থাৎ Buyer-দের হাত থেকে পরিস্থিতি সাময়িকভাবে বেরিয়ে Seller আবার শক্তি দেখিয়েছিল। এরপর একটি নির্দিষ্ট এলাকায় অনেক শক্তিশালী Buyer এসে পুরো পরিস্থিতি বদলে দেয়। তারা শুধু Seller-দের প্রতিযোগিতা করেনি, Price-কে উপরে নিয়ে গিয়ে Green Candle তৈরি করেছে।
+
+বক্তা ক্রিকেটের উদাহরণ দিয়ে বোঝান: কয়েকটি উইকেট পড়ে যাওয়ার পর দল যখন আবার ম্যাচে ফেরার চেষ্টা করছে, তখন আরও উইকেট পড়ে গেলে পরিস্থিতি কঠিন হয়ে যায়। শেষের দিকের একটি শক্তিশালী Partnership যেমন পুরো ম্যাচের মোড় ঘুরিয়ে দিতে পারে, তেমনই এই Buyer-রা Price-এর গতিপথ বদলে দিয়েছে।
+
+**1:20:38 — Exceptional Buyer-কে বিবেচনায় নেওয়া**
+
+এখানে Selling Pressure আবার ফিরে এসেছিল, কিন্তু এই শক্তিশালী Buyer-রা সেটিকে প্রতিহত করেছে। শেষ পর্যন্ত Green Candle তৈরি হয়েছে, যা দেখায় Buyer-রা Seller-দের তুলনায় শক্তিশালী হয়েছে এবং Price-কে উপরে তুলেছে। তাই এই বিশেষ Buyer-দের অবস্থান Marking-এ অবশ্যই বিবেচনা করতে হবে।
+
+সব ক্ষেত্রে এমন Buyer-এর প্রয়োজন হবে না। সাধারণ Selling Pressure হলে Price হয়তো Proximal Line Touch করেই ফিরে যেতে পারে। কিন্তু Selling Pressure হঠাৎ বেড়ে গেলে এই অতিরিক্ত শক্তিশালী Buyer-এর ভূমিকা গুরুত্বপূর্ণ হতে পারে।
+
+**1:21:18 — Exceptional Marking-এর নিয়ম পুনরায় বলা**
+
+Exceptional Marking পাওয়া গেলে সেটিকে Exceptional হিসেবেই Mark করতে হবে; Normal Marking হলে Normal হিসেবেই রাখতে হবে। Normal Zone-কে অকারণে Exceptional বানানো যাবে না। Normal Marking-এর মধ্যে যে পরিবর্তনটি Exceptional পরিস্থিতি তৈরি করেছে, শুধু সেটিই বিবেচনা করতে হবে।
+
+বক্তা আবারও বলছেন, Proximal Line-এ কোনো পরিবর্তন হবে না। পরিবর্তন হবে Distal Line-এ।
+
+**1:21:58 — Demand Zone-এর Distal Line-এর চূড়ান্ত সূত্র**
+
+Leg-in, Base এবং Leg-out—এই তিনটি অংশের মধ্যে যার Lowest Wick সবচেয়ে নিচে থাকবে, সেটিই হবে Demand Zone-এর Distal Line। Normal এবং Exceptional—দুই ধরনের Marking-এর ক্ষেত্রেই এই নিয়ম প্রযোজ্য। Proximal Line আগের নিয়মেই থাকবে।
+
+এখানে Pattern হলো DBR—Drop, Base, Rally। Normal DBR Marking এবং Leg-in বা Leg-out-এর কারণে তৈরি হওয়া Exceptional DBR Marking—দুটি উদাহরণ দেখানো হয়েছে।
+
+**1:22:44 — DBR-এর Normal ও Exceptional উদাহরণ**
+
+একই DBR Pattern-এ তিনটি পরিস্থিতি দেখানো হচ্ছে: Normal Marking, Leg-in-এর কারণে Exceptional Marking এবং Leg-out-এর কারণে Exceptional Marking। Pattern একই DBR থাকে; পরিবর্তনটি হয় Distal Line-এর অবস্থানে।
+
+বক্তা পরামর্শ দেন, Recording দেখে ছবিগুলো আবার হাতে এঁকে অনুশীলন করতে। চাইলে Normal Marking থেকে শুরু করে ধাপে ধাপে Wick-এর অবস্থান পরিবর্তন করে কয়েকটি ছবি তৈরি করা যায়। এতে বিষয়টি সহজে বোঝা যাবে।
+
+## পৃষ্ঠা ২৮
+
+**1:23:26 — Supply Zone-এর Reversal Pattern-এ যাওয়া**
+
+DBR-এর আলোচনা শেষ করে এবার Supply Zone-এর Reversal Pattern আলোচনা করা হবে। Demand Zone-এর Reversal Pattern-এর পর Supply Zone-এর Reversal Pattern, তারপর Demand ও Supply—দুই Zone-এর Continuation Pattern দেখানো হবে।
+
+**1:24:08 — RBD Pattern পরিচিতি**
+
+Supply Zone-এর Reversal Pattern হলো RBD—Rally, Base, Drop। অর্থাৎ Price উপরে ওঠে, Base তৈরি করে এবং পরে নিচে নামে।
+
+**1:24:48 — Supply Zone-এর Normal ও Exceptional Marking**
+
+Normal Supply Zone Marking-এর নিয়ম হলো Base Candle-গুলোর Lowest Body এবং Highest Wick বিবেচনা করা। Proximal Line (PL) ও Distal Line (DL) এই নিয়মে নির্ধারিত হয়।
+
+কিন্তু Leg-in Candle-এর Upper Wick যদি Base Candle-এর Upper Wick-এর চেয়েও ওপরে থাকে, অথবা Leg-out Candle-এর Upper Wick যদি আরও ওপরে থাকে, তাহলে Exceptional Marking করতে হবে। Leg-in, Base ও Leg-out—এই তিনটির মধ্যে যার Upper Wick সবচেয়ে ওপরে, Supply Zone-এর Distal Line সেখানে বসবে।
+
+**1:25:29 — Supply Zone-এর Distal Line-এর পরিবর্তন**
+
+Supply Zone-এর ক্ষেত্রেও Proximal Line-এর অবস্থান পরিবর্তন হবে না। পরিবর্তন হবে Distal Line-এর। কোনো উদাহরণে Base Candle-এর Upper Wick সবচেয়ে ওপরে থাকলে DL সেখানে থাকবে; অন্য উদাহরণে Leg-in বা Leg-out Candle-এর Upper Wick সবচেয়ে ওপরে থাকলে DL সেই Wick পর্যন্ত সরবে।
+
+অর্থাৎ Demand Zone-এর নিয়মে Lowest Wick এবং Supply Zone-এর নিয়মে Highest Wick—এই দুই নিয়ম আলাদা করে মনে রাখতে হবে।
+
+**1:26:10 — Supply Zone-এ শক্তিশালী Seller চেনার যুক্তি**
+
+Demand Zone-এর উদাহরণে Buyer-এর লড়াই ব্যাখ্যা করা হয়েছিল। Supply Zone-এ একই যুক্তি Seller-এর ক্ষেত্রে প্রযোজ্য।
+
+Price উপরের দিকে যাচ্ছিল এবং Green Candle তৈরি হচ্ছিল, অর্থাৎ Buyer শক্তিশালী ছিল। এরপর Buyer ও Seller-এর মধ্যে লড়াই হয় এবং Seller শক্তিশালী হয়ে Price-কে নিচে নামিয়ে আনে।
+
+কিন্তু এই লড়াইয়ের সূচনা কোথা থেকে হয়েছে, সেটি বুঝতে হবে। Green Candle যদি আরও ওপরে Close করতে পারত, তাহলে সেটি সেখানেই Close করত। কিন্তু Candle কিছুটা নিচে Close করেছে, যা দেখায় Seller-রা আগেই প্রতিযোগিতায় যোগ দিয়েছিল এবং Buyer-দের অগ্রগতি ঠেকিয়েছিল।
+
+## পৃষ্ঠা ২৯
+
+**1:26:51 — Seller-এর সবচেয়ে শক্তিশালী অবস্থান**
+
+Seller-রা যে এলাকায় এসে Buyer-দের অগ্রগতি থামিয়েছে, সেটিই গুরুত্বপূর্ণ। Price ওই এলাকায় পৌঁছানোর পর Seller-রা প্রতিযোগিতা শুরু করে এবং Buyer-দের উপরে নিয়ে যাওয়া Price-কে কিছুটা নিচে ঠেলে দেয়। পরবর্তী Price Movement-এ Seller-দের শক্তি আরও স্পষ্ট হয়।
+
+তাই এই শক্তিশালী Seller-দের অবস্থান Marking-এ বিবেচনা করতে হবে। Demand Zone-এ যেমন সবচেয়ে শক্তিশালী Buyer-দের অবস্থান Distal Line নির্ধারণে গুরুত্বপূর্ণ ছিল, Supply Zone-এ তেমনই সবচেয়ে শক্তিশালী Seller-দের অবস্থান গুরুত্বপূর্ণ।
+
+**1:27:32 — RBD-এর আরেকটি Exceptional উদাহরণ**
+
+আরেকটি উদাহরণে প্রথমে Buyer শক্তিশালী ছিল এবং Price-কে উপরে নিয়ে যাচ্ছিল। এরপর Seller-রা এসে প্রতিযোগিতা শুরু করে। লড়াইয়ের পরও Buyer-রা কিছু সময়ের জন্য শক্তিশালী ছিল; Red Candle-এর High দেখে বোঝা যায়, Candle Open হওয়ার পর Price উপরের দিকে গিয়েছিল।
+
+অর্থাৎ Seller-রা শেষ পর্যন্ত Price-কে নিচে নামানোর আগে Buyer-রা একবার Price-কে উপরে তুলেছিল। পরে Seller-রাই পুরো পরিস্থিতি বদলে দেয় এবং Price-কে নিচের দিকে ঠেলে দেয়। তাই এই শক্তিশালী Seller-দের অবস্থানও বিবেচনায় নিতে হবে।
+
+**1:28:15 — Wick না থাকলেও Exceptional Marking**
+
+যদি ওই Candle-এ Upper Wick না-ও থাকে, তবুও সমস্যা নেই। Candle যদি ওপরে Open হয়ে থাকে, তাহলে Opening Price-টিও গুরুত্বপূর্ণ। Gap-up Opening কেন হয়েছে? কারণ আগের Buying Pressure-এর প্রভাব ছিল। পরের দিন Market Open হওয়ার সময়ও Buyer-দের উপস্থিতি ছিল; পরে Selling Pressure এসে Price-কে নিচে নামায়।
+
+তাই Upper Wick তৈরি না হলেও Candle-এর উপরের Opening অবস্থানকে বিবেচনা করতে হবে। এটাই RBD-এর Exceptional Marking-এর আরেকটি উদাহরণ। Chart-এ আরও অনুশীলনের মাধ্যমে বিষয়টি পরিষ্কার করতে হবে।
+
+**1:29:35 — RBD-এর Normal ও Exceptional Marking-এর সারাংশ**
+
+- Normal Marking: RBD — Rally, Base, Drop।
+- Exceptional Marking: Leg-in-এর কারণে Distal Line পরিবর্তন।
+- Exceptional Marking: Leg-out-এর কারণে Distal Line পরিবর্তন।
+
+উপরের উদাহরণটি Demand Zone-এর Reversal Pattern এবং পরের উদাহরণটি Supply Zone-এর Reversal Pattern।
+
+**1:30:16 — Continuation Pattern-এ যাওয়া**
+
+এবার Continuation Pattern আলোচনা শুরু হচ্ছে। Demand Zone-এর Continuation Pattern হলো RBR—Rally, Base, Rally। অর্থাৎ Price উপরে ওঠে, Base তৈরি করে এবং এরপর আবার উপরে যায়। বক্তা এই Pattern-এর একটি অনুলিপি তৈরি করে পরবর্তী Marking ব্যাখ্যা শুরু করছেন।
+
 ---
 
 ## Checkpoint Status
 
-- সম্পন্ন: পৃষ্ঠা ১–২৫
-- মোট: ৪৭ পৃষ্ঠা
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬ থেকে
+- Episode: 4 — Best Way to Mark Entry, Stoploss and Target
+- অনূদিত পৃষ্ঠা: ১–৩০ / ৪৭
+- এই Checkpoint: পৃষ্ঠা ২৬–৩০
+- Translation commit: যাচাই অপেক্ষমাণ
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
