@@ -266,3 +266,98 @@ WIT Trade-এর মধ্যে যখন বড় Move দেখা যায়, �
 এ ধরনের Area বিবেচনা করা যেতে পারে। এখানে Wick-to-Wick Marking-ও নেওয়া যায়। Entry পাওয়ার পর Price নিচের দিকে নেমেছে, অর্থাৎ এই Area কাজ করেছে। এর ওপরে আরেকটি Area-ও রয়েছে।
 
 আগের Monthly Supply Zone-এর উদাহরণে MIT Short-এর জন্য Daily Chart-এ দুটি Execution দেখা গিয়েছিল। কিন্তু বর্তমান উদাহরণে Daily Chart-এর Execution দুর্বল বা Garbage; Weekly Chart-এ দুটি ভালো Execution রয়েছে। উপরের Area-তে Entry পাওয়া যায়নি, কিন্তু নিচের Area-তে Entry পাওয়া গেছে এবং সেটিই কাজ করেছে। মূল DOCX-এর পৃষ্ঠা ১০-এর শেষ বাক্য এখানেই অসম্পূর্ণ; পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ১১
+
+**26:43 — Weekly Trend Down হলে MIT Short-এর সম্ভাবনা বেশি**
+
+Daily Time Frame-এ Execution না পাওয়া গেলে Weekly Time Frame-এও দেখা যেতে পারে। MIT Short চলার কারণ হলো Weekly Trend এখনও Down; Daily Trend-ও Down। তাই MIT Short-এর সম্ভাবনা বেশি, MIT Long-এর সম্ভাবনা তুলনামূলকভাবে কম।
+
+**27:25 — Monthly Demand Location ও Daily Execution: Trade কি নেওয়া উচিত?**
+
+একটি Monthly Demand Location Mark করা হয়েছে। Weekly Trend Down এবং Daily Time Frame-এ Execution রয়েছে। Location ও Execution যথাযথভাবে মিলে গেলেও প্রশ্ন হলো—এটি কি সেরা Trade? অধিকাংশ শিক্ষার্থী Trade-টি না নেওয়ার পক্ষে মত দেয়; কয়েকজন নেওয়ার পক্ষেও মত দেয়।
+
+**28:08 — ভালো Trade আর Best Trade এক নয়**
+
+Trade-টি খারাপ নয়, কিন্তু একে Best Trade বলা যাচ্ছে না। কারণ Weekly Trend আমাদের পক্ষে নয় এবং Execution-ও সবচেয়ে শক্তিশালী নয়। Rally হয়েছে ঠিকই, কিন্তু আরও শক্তিশালী ও ধারাবাহিক Explosive Candle থাকলে চিত্রটি আলাদা হতো। আগের শেখানো নিয়ম অনুযায়ী Trade-এ কোথাও না কোথাও ঘাটতি অনুভব করা উচিত।
+
+**28:48 — শক্তিশালী Execution না থাকলে সন্দেহ বজায় রাখুন**
+
+একটি MIT Long-এর Location থাকলেও Trend Down এবং Execution যথেষ্ট ভালো নয়। নিচের দিকের বিকল্প Execution-গুলোও দুর্বল। বক্তা বলেন, আগের দুটি Trade-এ তিনি Entry নিয়েছিলেন, কিন্তু এই Trade-টি Tracking করার সময় তাঁর মনে হয়েছে এটি নেওয়া উচিত নয়। অর্থাৎ শুধু Trade তৈরি হচ্ছে বলেই Entry নেওয়া যাবে না; গুণগত মান যাচাই করতে হবে।
+
+## পৃষ্ঠা ১২
+
+**29:40 — একাধিক Monthly Demand Zone Mark করা**
+
+একটি Monthly Location Mark করা হয়েছে, যা পরে Break হয়েছে। Price নিচে নামার আগে একাধিক Demand Zone অতিক্রম করেছে। নিচের দিকের Demand Zone-টিও Mark করে রাখা হচ্ছে। বক্তা বলেন, উদাহরণটি মনোযোগ দিয়ে দেখলে আগের শেখানো বিষয়গুলো Revision হয়ে যাবে।
+
+**30:23 — Monthly Demand ও Supply-এর পূর্ণ চিত্র**
+
+Chart-এ Monthly Demand Zone এবং Monthly Supply Zone দুটিই রয়েছে। বক্তা জানান, এটি তাঁর নিয়মিত Tracking করা Favourite Stock-গুলোর একটি। নিয়মিত Tracking করার ফলে কোন Zone-এ Aggressive Trade নেওয়া যায়, কোনটি এড়িয়ে চলা উচিত এবং কোন Time Frame-এর Trade বিবেচনা করা উচিত—তা তাঁর কাছে পরিষ্কার থাকে।
+
+**31:03 — নিয়মিত Tracking-এর ফলে Stock সম্পর্কে পরিচিতি তৈরি হয়**
+
+কোনো Stock নিয়মিত পর্যবেক্ষণ করলে তার বিভিন্ন Zone ও সম্ভাব্য Setup সম্পর্কে ধারণা তৈরি হয়। বক্তা বলেন, তাঁর Tracking করা Stock-গুলোর ক্ষেত্রে কোন Trade Aggressive হতে পারে এবং কোনটি এড়িয়ে চলা দরকার, সে বিষয়ে পূর্বপরিচিতি থাকে। এর ফলে নিজের Approach আরও নির্ভুলভাবে প্রয়োগ করা যায়।
+
+**31:43 — Monthly Supply না ভাঙা পর্যন্ত Higher High চলতে পারে**
+
+আগের একটি ক্লাসে এই Chart-এর অংশ আলোচনা করা হয়েছিল। তখন বলা হয়েছিল, Price-এর Higher High গঠন চলতে পারে যতক্ষণ না উপরের Monthly Supply Zone-এ আঘাত করে। একই সঙ্গে একটি প্রশ্ন উঠেছিল—একবার Mark করা Entry কতদিন Valid থাকে? সেটি কি স্থায়ীভাবে Valid, নাকি কয়েক দিন বা কয়েক মাস পর আর Valid থাকে না?
+
+## পৃষ্ঠা ১৩
+
+**32:24 — Entry-এর Validity নির্ভর করে Time Frame-এর ওপর**
+
+Entry কতদিন Valid থাকবে, তা নির্ভর করে Trade-এর Time Frame-এর ওপর। MIT Trade-এর মতো উচ্চতর Time Frame-এর Trade অনেক দীর্ঘ সময় Valid থাকতে পারে; কিছু ক্ষেত্রে দীর্ঘমেয়াদেও তা প্রাসঙ্গিক থাকতে পারে। কিন্তু WIT Trade-এর ক্ষেত্রে আজ Trend Up থাকলেও Price আরও ওপরে গিয়ে ফিরে এলে Trend Down হওয়ার সম্ভাবনা তৈরি হতে পারে। Moving Average-এর আলোচনা থেকে বিষয়টি আরও পরিষ্কার হবে।
+
+**33:04 — MIT Trade-এর Location, Base Candle ও Origin**
+
+আগের MIT Trade-টির Rally-তে চারটি Base Candle ছিল। এ কারণে Base Candle-এর স্কোর এক ধাপ কমিয়ে ৬/৭ হিসেবে বিবেচনা করা যায়। তবে Location ও Execution যথাযথভাবে মিলেছে। সবচেয়ে গুরুত্বপূর্ণ বিষয় হলো, পুরো Move-এর Origin Monthly Demand Zone-এর মধ্যে। ওই Monthly Demand Zone-এ সবচেয়ে বেশি Imbalance যে জায়গা থেকে শুরু হয়েছিল, সেটিও এই অঞ্চল।
+
+**33:44 — Weekly Execution-ও বিবেচনায় নেওয়া যায়**
+
+একটি নির্দিষ্ট সময় পর্যন্ত Trend Up ছিল। Daily Execution হয়তো আগের Supply Zone-এর উদাহরণের মতো শক্তিশালী মনে হয়নি; কিন্তু Weekly Time Frame-এ ভালো Execution দেখা যাচ্ছে। আগে MIT Short-এর ক্ষেত্রে Weekly Execution বিবেচনা করা হয়েছে; তাই এখানে উপযুক্ত হলে Weekly Execution-ও বিবেচনা করা যায়।
+
+**34:27 — Price অনেক ওপরে গিয়ে ফিরলে Weekly Trend বদলাতে পারে**
+
+Price যত ওপরে উঠবে এবং সেখান থেকে তত বেশি নিচে ফিরবে, Weekly Trend Down হওয়ার সম্ভাবনাও তত বাড়বে। খুব সামান্য ফিরে এলেই Trend Down হয়ে যাবে—এমন নয়। Moving Average নিয়ে আলোচনা করলে এই বিষয়টি বোঝা সহজ হবে।
+
+## পৃষ্ঠা ১৪
+
+**Moving Average দিয়ে Trend পরিবর্তনের ধারণা বোঝা**
+
+এখন প্রশ্ন—এই Trade কতদিন Valid থাকতে পারে? Location ও Execution যথাযথভাবে মিলে গেলে এবং Weekly Execution-ও ভালো হলে, Trend পরিবর্তিত হলেও Trade বিবেচনার যুক্তি থাকতে পারে। তবে এটি নির্ভর করবে Trader-এর নিজস্ব Rule Book-এর ওপর।
+
+**35:09 — Trend অনুসরণ বনাম Curve-এর একেবারে নিচে ব্যতিক্রম**
+
+বক্তা আগে দুটি নিয়ম শিখিয়েছেন: সবসময় Trend-এর সঙ্গে Trade করার চেষ্টা করতে হবে; তবে Curve-এর একেবারে নিচের দিকে Trend উপেক্ষা করার কথা ভাবলে Level-টি যেন সর্বোত্তম মানের হয়। কিছু Trader সিদ্ধান্ত নিতে পারেন যে Curve-এর একেবারে নিচে থাকলেও Trend-এর বিপরীতে Trade করবেন না। আবার কেউ কেউ মনে করতে পারেন, সবসময় Trend অনুসরণ করলে কিছু Opportunity বাদ পড়ে যেতে পারে। কোন নিয়ম অনুসরণ করবেন, তা নিজের Trading Category ও Rule Book অনুযায়ী নির্ধারণ করতে হবে।
+
+**35:49 — Monthly Supply Zone-এ Price পৌঁছালে আগের Setup-এর সীমা**
+
+এখানে Higher High গঠন চলছিল যতক্ষণ না Price Monthly Supply Zone-এ পৌঁছায়। Price ওই Supply Zone-এ আঘাত করার পর নিচে নেমেছে। এরপর DIT Long-সহ বিভিন্ন Long Setup-এর Stop Loss (SL) Hit হয়েছে। অর্থাৎ আগের Trend ও Setup-এর ওপর নির্ভর করে Entry নেওয়া হলেও শক্তিশালী Higher Time Frame Supply Zone-কে উপেক্ষা করা যাবে না।
+
+**36:32 — শক্তিশালী Monthly Supply-এর বিপরীতে Long ঝুঁকিপূর্ণ**
+
+Weekly Time Frame-এ দেখা যায়, Price Monthly Supply Zone-এ আঘাত করার পরই নিচে নামতে শুরু করেছে। Monthly Supply Zone এত শক্তিশালী যে সেটিকে থামাতে সমমানের Monthly Demand Zone প্রয়োজন হতে পারে। শুধু ভালো Location ও ভালো Execution পেলেই হবে না; Monthly Supply-এর প্রভাবও বিবেচনা করতে হবে।
+
+## পৃষ্ঠা ১৫
+
+**Monthly Time Frame-এ সব গুরুত্বপূর্ণ Demand ও Supply Zone Mark করুন**
+
+যে Stock নিয়মিত Research বা Market Watch-এ রাখবেন, তার Monthly Time Frame-এর গুরুত্বপূর্ণ Demand ও Supply Zone-গুলো Mark করে রাখুন। শুধু বর্তমান Price-এর কাছাকাছি Zone নয়, দূরের Zone-ও Mark করুন। এতে ভুলের সম্ভাবনা কমবে এবং Price কোথায় গিয়ে প্রতিক্রিয়া দেখাতে পারে, তা আগে থেকে বোঝা সহজ হবে।
+
+**37:13 — Monthly Zone আগে থেকে Mark করে রাখার উপকারিতা**
+
+Stock-টি Market Watch-এ যোগ করার সময় Current Price থেকে শুরু করে সব গুরুত্বপূর্ণ Monthly Demand ও Supply Zone Mark করে রাখা উচিত। এরপর Price উপরে উঠলে কোথা থেকে উঠছে, সেটিও বিশ্লেষণ করা হবে। প্রথমে দেখে মনে হতে পারে, Price আগের Zone Break করে দিয়েছে; তখন Aggressive হওয়া সম্ভব মনে হতে পারে।
+
+**37:55 — একটি Supply Break করলেই Aggressive হওয়া যাবে না**
+
+আগের ক্লাসে বলা হয়েছিল, কোনো Supply Zone Break হলে Aggressive হওয়া যেতে পারে। তবে তার আগে অন্য কোনো Supply Zone Hit হয়েছে কি না, সেটিও যাচাই করতে হবে। এখানে Price উপরে উঠে আরেকটি Monthly Supply Zone-এ আঘাত করেছে। Proximal Line-এর অবস্থান দেখে Zone-টি খুব শক্তিশালী মনে না হলেও Weekly Time Frame-এ এর একটি গুরুত্বপূর্ণ Origin রয়েছে।
+
+**38:36 — Weekly Supply-এর Origin এবং একাধিক Demand Zone Break**
+
+এই Weekly Supply Zone-ই আগের একাধিক Weekly Demand Zone Break করেছে। All-Time High-এর কাছাকাছি Consolidation শেষ হওয়ার পেছনেও এই Zone-এর ভূমিকা রয়েছে। Monthly এবং Quarterly Time Frame-এ Demand Zone থাকলেও Price-এর পতন ঘটিয়েছে এই Supply অঞ্চল। তাই Monthly/Weekly Supply-এর শক্তি বিবেচনা না করে Aggressive হওয়া উচিত নয়। আরও ভালো কোনো নিচের Level পাওয়া গেলে সেটি দেখা যেতে পারে; অন্যথায় Conservative থাকা প্রয়োজন।
+
+**39:17 — পরবর্তী Chart উদাহরণের সূচনা**
+
+বক্তা বলেন, Monthly Time Frame-এ Mark করা Zone-গুলোর পাশাপাশি Demand Zone-এর আরও একটি আকর্ষণীয় Chart-চিত্র দেখাবেন। এখানে পৃষ্ঠা শেষ হয়েছে; পরবর্তী আলোচনা মূল উৎসের পরের পৃষ্ঠায় চলবে।
