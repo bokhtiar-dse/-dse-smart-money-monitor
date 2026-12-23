@@ -1111,3 +1111,10 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - OCR-damaged option prices/returns are not reconstructed. Speaker's historical opinions and trades are attributed, not treated as guaranteed outcomes. Page 35 ends mid-sentence; continuation not invented.
 - Episode 14 translation progress: 35/51 pages. Next batch: pages 36–40.
 - Raw Hindi DOCX remains unchanged.
+
+
+### Episode 14 pages 31–35 audit correction
+- Duplicate appended copy of pages 31–35 was detected during read-back and removed.
+- Corrected translation commit: `b414c70c6861e72633a5472b1acd931aaea8fcd6`; final blob SHA: `f62d9114c5cb56070a60540c141be262c5be2f6b`.
+- Final audit confirms exactly 35 sequential page headings (1–35), with no duplicate headings; page 31–35 timestamps are present.
+- Current progress remains 35/51; next batch pages 36–40.
