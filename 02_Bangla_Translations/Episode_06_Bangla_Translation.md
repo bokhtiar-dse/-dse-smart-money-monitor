@@ -748,6 +748,7 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 - Raw Transcript: 59 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৪০ / ৫৯
 - এই Checkpoint: পৃষ্ঠা ৩৬–৪০
+- Pages 36–40 translation commit: `abf7de3d2fd6472e16d0ff22402d5f5299eaac37` (read-back verified).
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
 - Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
@@ -1173,7 +1174,7 @@ Triangle বা Consolidation Pattern-এর উদ্দেশ্য হলো 
 - Raw Transcript: 59 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–৪০ / ৫৯
 - এই Checkpoint: পৃষ্ঠা ৩৬–৪০
-- Pages 31–35 translation commit: pending read-back verification.
+- Pages 31–35 translation commit: `477c390f30974ad1ba8eb0b5ac87472a1a992c6d` (read-back verified).
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
