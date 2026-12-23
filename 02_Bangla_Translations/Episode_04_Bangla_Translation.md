@@ -778,13 +778,156 @@ Current Market Price-কে Reference ধরে Demand ও Supply Zone খোঁ
 
 ---
 
+
+## পৃষ্ঠা ৪১
+
+**2:05:10 — একাধিক Base Candle থাকলে Zone Marking**
+
+একই Pattern অনুযায়ী Marking করলেও কিছু পরিস্থিতিতে Zone-এর Marking একই থাকতে পারে। এমন পরিস্থিতিতে কী করতে হবে, তা ধীরে ধীরে পরবর্তী আলোচনায় পরিষ্কার হবে। যখন একাধিক Base Candle থাকে, তখন কোন Level-গুলো বিবেচনা করতে হবে এবং কোনগুলো বাদ দিতে হবে, সেটিও পরে শেখানো হবে। আপাতত যাঁরা দুইভাবে Marking করেছেন, বক্তার মতে উভয় পক্ষের Marking-ই গ্রহণযোগ্য।
+
+এরপর আগের দিনের Supply Zone-এর উদাহরণ দেখানো হচ্ছে। আগের দিনের Leg-out Candle Zone-এর বাইরে বের হতে পারেনি। তাই ওই Zone Mark করলেও তখন বিশেষ কোনো শক্তির প্রমাণ পাওয়া যাচ্ছিল না। কিন্তু আজকের Leg-out Candle-কে বিবেচনা করলে কিছুটা Strength এসেছে বলা যায়। এখানে দুটি Leg-out Candle, দুটি Base Candle এবং একটি Leg-in Candle রয়েছে।
+
+**2:05:50 — Demand ও Supply Zone-এর Freshness পরীক্ষা**
+
+Base Candle-এর Lowest Body এবং Highest Wick বিবেচনা করে Proximal ও Distal Line বসানো হবে। এরপর Zone Fresh কি না পরীক্ষা করতে হবে। দেখা যাচ্ছে, Leg-out Candle-এর পর Price আর Zone-এ ফিরে আসেনি; তাই Zone Fresh।
+
+একইভাবে নিচের দিকের Demand Zone-এও এখনো Price আসেনি। Proximal Line Price Touch করেনি, তাই নিচের Demand Zone-টিও Fresh।
+
+ধরা যাক, Price আজ Proximal Line Touch করে ঠিক সেখানেই থাকত। তবুও শুধু Zone-এর ভেতরে Price প্রবেশ করেছে বলে Zone-কে Tested বলা হতো না; Price তখনো Zone-এর ভেতরেই থাকত এবং Entry নেওয়ার সুযোগ থাকতে পারত। কিন্তু Price Zone থেকে বেরিয়ে উপরে চলে গেলে Entry নেওয়া হতো না।
+
+এরপর উপরের দিকে আরও একটি Supply Zone Mark করা হয়েছে। সামগ্রিকভাবে এখান থেকে ভালো Downfall দেখা যাচ্ছে বলে Zone-টি Mark করা হয়েছে। Base Candle হিসেবে সংশ্লিষ্ট Candle-গুলো বিবেচনা করে Lowest Body ও Highest Wick অনুযায়ী Zone নির্ধারণ করা হয়েছে।
+
+**2:06:31 — D-Mart উদাহরণ থেকে Kotak Bank-এ যাওয়া**
+
+কিছু Beginner হয়তো নিচের Area-টি বিবেচনা না করে উপরের Area Mark করেছেন। উপরের Pattern-এ Leg-in, দুটি Base Candle এবং দুটি Explosive Leg-out Candle রয়েছে। দ্বিতীয় Base Candle-এর Lowest Wick-এ Proximal Line এবং প্রথম Base Candle-এর Highest Wick-এ অন্য Line নির্ধারণ করা হয়েছে।
+
+D-Mart-এর পর Kotak Bank নিয়ে আলোচনা করা হচ্ছে। Kotak Bank-এর ক্ষেত্রে 60-minute Timeframe-এ গিয়ে আগের দিনের এবং আজকের—দুই দিনের Chart-ই দেখা হচ্ছে। আগের দিনের Chart-এ একটি Demand Zone এবং একটি Supply Zone চিহ্নিত করা হয়েছিল।
+
+**2:07:11 — Kotak Bank-এর নতুন Zone এবং Freshness**
+
+আজকের Chart অনুযায়ী আরও কয়েকটি Supply Zone তৈরি হয়েছে। আগের Demand Zone-টি ইতিমধ্যে Touch হয়েছে। নতুন কয়েকটি Supply Zone-ও চিহ্নিত করা হচ্ছে। এই চারটি Supply Zone-এর মধ্যে কোনটি সবচেয়ে ভালো—এ মুহূর্তে সেটি আলোচনার বিষয় নয়।
+
+এর ঠিক নিচে একটি Demand Zone-ও রয়েছে। Demand Zone-এর Proximal Line Price Touch করেনি, তাই সেটিও Fresh। একইভাবে সব Supply Zone-এর Proximal Line Price Touch করেনি; তাই সেগুলোও Fresh।
+
+## পৃষ্ঠা ৪২
+
+Kotak Bank-এর Supply Zone-গুলোর মধ্যে প্রথম Supply Zone-এর Leg-in Candle, দ্বিতীয় Supply Zone-এর একটি RBD Pattern-এর Leg-out Candle হতে পারে। অর্থাৎ একটি Zone-এর Leg-out Candle অন্য একটি Zone-এর Leg-in Candle হিসেবে কাজ করতে পারে—এটি সম্পূর্ণ সম্ভব।
+
+**2:07:54 — একটি Zone-এর Leg-out অন্য Zone-এর Leg-in হতে পারে**
+
+উপরের দুটি Supply Zone দেখলেও একই বিষয় দেখা যায়। শেষের Supply Zone-এর Leg-out Candle-টিই তার পাশের Supply Zone-এর Leg-in Candle। তাই একটি Zone-এর Leg-out অন্য Zone-এর Leg-in হলে কোনো সমস্যা নেই। এভাবেই Zone-গুলো Mark করা হয়েছে।
+
+এরপর আবার Entry ও Stoploss শেখানো হচ্ছে। DBR উদাহরণে Entry সবসময় Proximal Line-এর সামান্য উপরে রাখা হবে এবং Stoploss Distal Line-এর একটু নিচে, কিছুটা অতিরিক্ত জায়গা রেখে বসানো হবে।
+
+**2:08:35 — Entry Proximal Line-এর সামান্য উপরে রাখার কারণ**
+
+Entry Proximal Line-এর একটু উপরে রাখার কারণ হলো—যেখানে সবচেয়ে বেশি সম্ভাব্য Pending Order রয়েছে, সেখানে সামান্য Price Rush বা দ্রুত ওঠানামার কারণে যেন Entry Miss না হয়। Price দ্রুত ওই Level-এ এলে আমাদের Order-এর কিছু অংশ Execute হতে পারে, আর বাকি অংশ Pending থেকে যেতে পারে। Entry সামান্য উপরে রাখলে Entry Miss হওয়ার সম্ভাবনা কমে।
+
+Stoploss আরও কিছুটা Wide রাখা হয়। বিষয়টি বোঝাতে একটি রাস্তার Divider এবং Bus-এর উদাহরণ দেওয়া হচ্ছে। একটি Bus-কে Divider-এর ভেতর দিয়ে ঘুরে যেতে হলে স্বাভাবিক গতিতে সহজে U-turn নেওয়া সম্ভব। কিন্তু Bus যত বেশি গতিতে চলবে, U-turn নেওয়া তত কঠিন হবে।
+
+বাস্তবে নিরাপদ থাকার জন্য আমরা Bus-এর দৈর্ঘ্য, উচ্চতা, প্রস্থ ও গভীরতার সমান জায়গা রেখে একেবারে পাশে দাঁড়াই না; বরং নিরাপদ দূরত্বে দাঁড়াই। কারণ Bus-এর গতি বেশি হলে তার ঘুরে যাওয়ার জন্য আরও জায়গা লাগতে পারে।
+
+**2:09:16 — Stoploss-এ অতিরিক্ত নিরাপদ জায়গা রাখা**
+
+একইভাবে Market-এ Selling Pressure কতটা শক্তিশালী বা Price কত গতিতে নামবে, তা আগে থেকে জানা যায় না। তাই সম্ভাব্য Selling Pressure বিবেচনা করে Stoploss একটু Wide রাখা হয়, যাতে অপ্রয়োজনীয় Price Movement-এ Stoploss Hit না হয়।
+
+বাসের উদাহরণে যেমন চালক নিয়ন্ত্রণ হারিয়ে আমাদের দিকে চলে আসতে পারে, তেমনি Stock Market-এও Selling Pressure এত শক্তিশালী হতে পারে যে নিরাপদ দূরত্বেও Stoploss Hit হয়ে যেতে পারে। তবে এর অর্থ এই নয় যে নিয়ম বাদ দিয়ে Stoploss অনেক দূরে সরিয়ে দিতে হবে। নির্ধারিত নিয়ম মেনেই নিরাপদ জায়গা রাখতে হবে।
+
+## পৃষ্ঠা ৪৩
+
+**2:09:56 — Demand ও Supply Zone-এ Stoploss-এর অবস্থান**
+
+Demand Zone-এর ক্ষেত্রে Stoploss Distal Line-এর নিচে রাখতে হবে। Supply Zone-এর ক্ষেত্রে Stoploss সবসময় Distal Line-এর উপরে থাকবে।
+
+Entry Proximal Line-এর সামান্য বাইরে রাখা হয়। Demand Zone-এর Entry Proximal Line-এর উপরে এবং Supply Zone-এর Entry Proximal Line-এর নিচে থাকবে—যাতে Proximal Line-এ থাকা Pending Order-এর কারণে Entry Miss হওয়ার ঝুঁকি কমে।
+
+Stoploss Distal Line-এর বাইরে রাখা হয়, কারণ Distal Line-এর ভেতরে রাখলে অবশিষ্ট Pending Order-এর কারণে Stoploss Hit হওয়ার সম্ভাবনা বেড়ে যায়।
+
+Demand Zone-এ আমাদের Action হলো Buy এবং Supply Zone-এ Action হলো Sell। তবে একই Chart-এ Demand ও Supply Zone দুটোই থাকলেই Demand Zone-এ Buy করে Supply Zone-কে Target ধরতে হবে, কিংবা Supply Zone-এ Sell করে Demand Zone-কে Target ধরতে হবে—এমন কোনো বাধ্যতামূলক নিয়ম নেই।
+
+পরবর্তী সময়ে কোন Timeframe কোন Timeframe-কে Support করছে এবং Trend কেমন—এসব বিবেচনা করে সিদ্ধান্ত নেওয়া হবে যে Demand Zone-এ Long করতে হবে, নাকি Supply Zone-এ Short করতে হবে।
+
+**2:11:18 — Supply Zone-এ Sell করার সীমাবদ্ধতা**
+
+কেউ প্রশ্ন করতে পারেন, যে Share আমাদের কাছে নেই সেটি Supply Zone-এ কীভাবে Sell করব? বক্তা ব্যাখ্যা করছেন, Supply Zone-এ শুধু Intraday Sell করা সম্ভব, তাও কেবল সেই Stock-এ যেখানে Exchange এ ধরনের Sell অনুমোদন করে। এর বাইরে অন্য কোনো বিকল্প নেই; পরে Futures Market-এ যেতে হতে পারে। Futures-এ Risk Management কীভাবে হবে, তা Risk Management-এর ক্লাসে আলোচনা করা হবে।
+
+এখন Buy বা Sell করার সিদ্ধান্ত নেওয়া হচ্ছে না। আপাতত শুধু Zone Marking, Entry এবং Stoploss সঠিকভাবে নির্ধারণ করা হচ্ছে কি না—সেদিকেই মনোযোগ দিতে হবে।
+
+এরপর Exceptional Marking সংক্ষেপে পুনরালোচনা করা হচ্ছে। Normal Marking-এ Proximal ও Distal Line স্বাভাবিক নিয়মে বসে।
+
+**2:11:59 — Exceptional Marking-এ Leg-in-এর ভূমিকা**
+
+যদি Leg-in Candle-এর Wick Base Candle-এর চেয়েও নিচে থাকে, তাহলে ওই Area-টিকেও বিবেচনা করতে হবে। কারণ Selling Pressure এবং Buyer-Seller-এর Fight ওই Area থেকেই শুরু হয়েছিল। Fight-এর পরের ফলাফল Price Chart-এ পরিষ্কার দেখা গেলেও Fight-এর সূচনা হয়েছিল এই জায়গায়। তাই এই Area-টি বাদ দেওয়া যাবে না।
+
+## পৃষ্ঠা ৪৪
+
+**2:12:40 — Exceptional Marking বোঝাতে Wall ও Baahubali-র উদাহরণ**
+
+বিষয়টি বোঝাতে একটি Wall-এর উদাহরণ দেওয়া হচ্ছে। দুইজন Player Wall-কে একদিকে ঠেলছে, আর অন্য একজন বিপরীত দিক থেকে ঠেলছে। Wall প্রায় পড়ে যাওয়ার অবস্থায় ছিল, কিন্তু হঠাৎ যে দলটি হারছিল তারা জিতে যায়। কারণ তাদের দলে হয়তো একজন শক্তিশালী Player যোগ হয়েছে। Cricket-এ যেমন হেরে যাওয়া Match জিতে যাওয়ার উদাহরণ দেখা যায়।
+
+আরেকটি উদাহরণ দেওয়া হচ্ছে Baahubali চলচ্চিত্রের Bhallaladeva-র মূর্তির দৃশ্য থেকে। মূর্তিটি পড়ে যাওয়ার উপক্রম হয়েছিল, কিন্তু Baahubali Action নেওয়ার পর মূর্তিটি আবার স্থির হয়ে যায়।
+
+একইভাবে, পড়ে যেতে থাকা Wall-কে শুধু থামানো নয়, উল্টো দিকে ঠেলে দেওয়াই সবচেয়ে শক্তিশালী কাজ। যে Player এই কাজ করেছে, সে-ই দলের সবচেয়ে শক্তিশালী Player বা One-Man Army। তাই ওই Player-এর অবস্থানকে বিবেচনা করতেই হবে।
+
+এখানে Price ওই Level পর্যন্ত আসবেই—এমন নিশ্চয়তা নেই। কিন্তু Selling Pressure বেশি হলে Price যদি ওই জায়গা পর্যন্ত আসে, তাহলে সবচেয়ে শক্তিশালী Buyer ওই Area-তেই রয়েছে; Price সেখান থেকেই ফিরে যেতে পারে।
+
+Vedanta-র উদাহরণেও বিষয়টি বোঝানো হয়েছিল। Normal Marking অনুসরণ করলে Stoploss Hit হতে পারত, কিন্তু Exceptional Marking সেই পরিস্থিতিতে রক্ষা করেছিল এবং পরে Target Hit হয়েছিল।
+
+**2:13:21 — Demand ও Supply উভয় Zone-এ Exceptional Marking**
+
+একই নিয়ম Leg-out-এর ক্ষেত্রেও প্রযোজ্য হতে পারে। Base Candle-এর নিচে যদি Leg-out Candle থাকে, তাহলে Fight-এর পর Price উপরে উঠলেও একসময় Seller-রা শক্তিশালী অবস্থানে ছিল। Green Candle-টি আগে Red Candle ছিল; Buyer-রা এসে সেটিকে Green করেছে। সবচেয়ে সম্ভাবনাময় Buyer ওই জায়গায় এসেছে, তাই তাদের Area-টি বিবেচনা করতে হবে।
+
+Demand Zone-এর পর Supply Zone-এর ক্ষেত্রেও একই বিষয় ঘটে। Rally-Base-Drop Pattern-এর Normal Marking করলে দেখা যেতে পারে Price অনেক উপরে উঠেছে। কিন্তু প্রকৃত Fight-এর Origin হয়তো পরের Candle-এ নয়, তার আগের Area-তে ছিল। Green Candle সেখানে Close না করে আরও উপরে Close করেছে, কিন্তু প্রকৃত Selling Pressure ওই আগের জায়গা থেকেই শুরু হয়েছিল। তাই Seller-দের ওই Area-টি বিবেচনা করতে হবে।
+
+আরেকটি উদাহরণে Price উপরে উঠছিল, Buyer ও Seller-এর মধ্যে Fight হয়েছিল, কিন্তু Fight-এর পরও Price থামেনি; পরের দিন আবার উপরে উঠেছে। পরে Selling Pressure এসেছে। অর্থাৎ Selling Pressure ওই প্রথম জায়গা থেকে শুরু হয়নি, বরং পরের Area থেকে শুরু হয়েছে।
+
+Initiative Sell Pattern-এর ক্ষেত্রে সহজ নিয়ম হলো—Exceptional Marking-এ যে পরিবর্তন হবে, তা শুধু Distal Line-এর ক্ষেত্রে হবে।
+
+## পৃষ্ঠা ৪৫
+
+**2:14:42 — Exceptional Marking-এর Distal ও Proximal Line-এর নিয়ম**
+
+Exceptional Marking-এ Proximal Line-এর কোনো পরিবর্তন হবে না। পরিবর্তন হবে শুধু Distal Line-এ।
+
+Reversal Pattern-এর ক্ষেত্রে Distal Line Leg-in, Base অথবা Leg-out—এই তিনটির যেকোনো এক জায়গায় হতে পারে:
+- Supply Zone-এর ক্ষেত্রে এই তিনটি অংশের মধ্যে যার Wick সবচেয়ে উঁচু, Distal Line সেখানে বসবে।
+- Demand Zone-এর ক্ষেত্রে এই তিনটি অংশের মধ্যে যার Wick সবচেয়ে নিচে, Distal Line সেখানে বসবে।
+- Proximal Line-এর অবস্থান অপরিবর্তিত থাকবে।
+
+Continuation Pattern-এর ক্ষেত্রে পরিবর্তন শুধু Leg-out-এর সঙ্গে সম্পর্কিত হবে। Leg-in-এর সঙ্গে পরিবর্তন হবে না, কারণ আগের Rally ইতিমধ্যে সম্পন্ন হয়েছে এবং সেটি বর্তমান Fight-এর অংশ নয়।
+
+এরপর আরেকটি Fight হয়। Fight-এর পর Price নিচে নামে, অর্থাৎ Seller-রা শক্তিশালী ছিল। কিন্তু পরে Buyer-রা আসে এবং পুরো পরিস্থিতি বদলে দেয়। সেই Buyer-রাই সবচেয়ে সম্ভাবনাময় Buyer।
+
+এটি বোঝাতে আগের একই ছবি আবার দেখানো হচ্ছে। সেখানে পরিবর্তনটি Leg-in-এর সঙ্গে সম্পর্কিত; Base ও Leg-out একই রয়েছে।
+
+**2:15:23 — Supply Zone-এর DBD Continuation Pattern-এ Exceptional Marking**
+
+Supply Zone-এর Continuation Pattern হলো DBD—Drop, Base, Drop। এখানে Exceptional Marking-এর নিয়ম RBD Pattern-এর মতোই। অর্থাৎ Leg-out Candle-এর ক্ষেত্রে একই ধরনের পরিবর্তন হতে পারে।
+
+একটি উদাহরণে Price উপরে উঠছিল, উপরে গিয়ে থামেনি; আরও উপরে উঠেছে, তারপর নিচে এসেছে। অন্য উদাহরণে Price নিচে নামছিল, মাঝখানে একবার উপরে উঠেছে এবং পরে আবার নিচে নামা শুরু করেছে। অর্থাৎ প্রকৃত Drop ওই পরবর্তী জায়গা থেকে শুরু হয়েছে।
+
+বিভিন্ন Chart-এর উদাহরণ দেখার মাধ্যমে Exceptional Marking-এর বিষয়গুলো আরও পরিষ্কার করা হয়েছে।
+
+**2:16:04 — Fresh ও Tested Zone-এর নিয়ম পুনরালোচনা**
+
+Exceptional Marking অনুযায়ী Entry ও Stoploss নির্ধারণের পর Fresh এবং Tested Zone-এর বিষয়টি আবার ব্যাখ্যা করা হচ্ছে।
+
+একটি DBR Structure তৈরি করে Proximal ও Distal Line বসানো হয়েছিল। এরপর Entry-এর অপেক্ষা করা হচ্ছিল। যে অংশ পর্যন্ত Price এসেছিল, সেটি Fresh ছিল। কিছু শিক্ষার্থী বিভ্রান্ত হয়েছিল; কিন্তু Entry-এর জন্য অপেক্ষা করলে Price Zone-এ আসবেই। শুধু Entry পাওয়ার জন্য Price Zone-এ এসেছে বলে Zone-কে Tested বলা যাবে না।
+
+Entry পাওয়ার সময় নিশ্চিত করতে হবে যে Price নির্ধারিত Level-এর বাইরে চলে যায়নি এবং Stoploss Hit হয়নি। Price Stoploss পর্যন্ত পৌঁছে গেলে Zone Invalid। Price উপরের দিকে চলে গিয়ে Pending Order কার্যকর করে Target Hit করলেও Zone আর আগের Fresh Zone থাকবে না।
+
+**2:16:46 — Homework: নিজের পছন্দের Stock ও Timeframe-এ অনুশীলন**
+
+Homework হিসেবে নিজের পছন্দমতো কয়েকটি Chart Pattern খুঁজে নিতে বলা হচ্ছে। যেকোনো Stock এবং যেকোনো Timeframe নির্বাচন করে অনুশীলন করা যাবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 4 — Best Way to Mark Entry, Stoploss and Target
-- অনূদিত পৃষ্ঠা: ১–৪০ / ৪৭
-- এই Checkpoint: পৃষ্ঠা ৩৬–৪০
-- Translation commit: `968df80ca4880068d678cdad819659356d09a01f` — commit ও read-back verified
-- Technical Points Research: এখনো তৈরি হয়নি
-- Trading Strategy Research: এখনো তৈরি হয়নি
+- অনূদিত পৃষ্ঠা: ১–৪৫ / ৪৭
+- এই Checkpoint: পৃষ্ঠা ৪১–৪৫
+- Technical Points Research: অনুবাদ সম্পূর্ণ হওয়ার পর তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হওয়ার পর তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৪১–৪৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৪৬–৪৭
