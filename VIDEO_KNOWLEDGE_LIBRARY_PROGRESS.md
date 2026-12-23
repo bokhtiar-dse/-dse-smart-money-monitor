@@ -21,7 +21,7 @@ Last verified: 2026-12-23
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
-| 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Pending | Pending | Create both research documents |
+| 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Committed & verified | Committed & verified | Complete; resume Episode 7 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -74,8 +74,8 @@ Last verified: 2026-12-23
 - Translation: `02_Bangla_Translations/Episode_06_Bangla_Translation.md`
 - Completed: pages 1–59 of 59; final translation checkpoint committed and read-back verified.
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified; page headings and timestamps checked).
-- Technical Points Research: pending until translation complete.
-- Trading Strategy Research: pending until translation complete.
+- Technical Points Research: `03_Technical_Points_Research/Episode_06_Price_Action_Technical_Points.md` — commit `32a03705cf0f1cefa931cb1a3c8a4bbf895f23ea`; read-back verified.
+- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_06_Price_Action_Trading_Strategy.md` — commit `f845de911c4852ff466bd01ad7ceba964d315299`; read-back verified.
 - Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified); checkpoint metadata commit: `c9169c7160fb9f73bc78740643c07e1a1bba7f39`.
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified); metadata commit: `709603fdab38b182d7fda9f55f564d0efb40947c`.
 - Pages 16–20 translation commit: `6b9de6557631caf3a07d2d8e12afc16986afc0d2` (read-back verified); metadata commit: `238c69c9a09b1127ffc53a4a69ba1faf730da381`.
@@ -132,3 +132,8 @@ Episode 6 checkpoint update:
 - Raw Hindi DOCX remains unchanged.
 - Episode 6 translation: 59/59 pages complete.
 - Remaining Episode 6 work: verify the full translation against the source boundaries, then create and verify separate Technical Points Research and Trading Strategy Research documents.
+
+- Episode 6 Technical Points Research commit: `32a03705cf0f1cefa931cb1a3c8a4bbf895f23ea` — fetched back; 12 sections verified.
+- Episode 6 Trading Strategy Research commit: `f845de911c4852ff466bd01ad7ceba964d315299` — fetched back; 12 sections verified.
+- Episode 6 complete: translation 59/59, Technical Points Research and Trading Strategy Research all committed and read-back verified.
+- Next incomplete episode: Episode 7 — Multiple Time Frame Analysis.
