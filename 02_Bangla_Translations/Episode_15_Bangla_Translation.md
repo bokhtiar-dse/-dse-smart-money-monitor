@@ -872,3 +872,127 @@ News সাধারণ মানুষের কাছে পরে প্র�
 পরবর্তী Price Action উপযুক্ত হলে বক্তা দুইটি পৃথক Zone হিসেবে Structure পড়ার উদাহরণ দেন। একটি Candle-এর Leg-out পরবর্তী Candle-এর Leg-in হিসেবে কাজ করতে পারে। Price-এর Closing ভালো হলে, শক্তিশালী Movement থাকলে এবং সামনে কোনো Supply Zone Hit না করলে সংশ্লিষ্ট Zone বিবেচনা করা যায়।
 
 কিন্তু Price যদি সাময়িকভাবেও কোনো Supply Zone-এ পৌঁছে যায়, তাহলে বক্তার পরামর্শ হলো আরও নিচের Level-এর Zone বিবেচনা করা। মূল DOCX পৃষ্ঠা ৩৫-এর শেষ বাক্যটি অসম্পূর্ণভাবে কেটে গেছে; পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
+
+
+## মূল DOCX পৃষ্ঠা ৩৬
+
+**পূর্ববর্তী আলোচনার ধারাবাহিকতা — Lower Level-এর Zone কেন গুরুত্বপূর্ণ**
+
+বক্তা আগের পৃষ্ঠার Zone বাছাইয়ের আলোচনা চালিয়ে বলেন, নিচের Level-এর Demand Zone অনেক সময় বেশি কার্যকর হতে পারে, কারণ সেটি পুরো Price Move-এর প্রকৃত Origin হতে পারে। Price যখন ওই Demand Zone-এ ফিরে আসে, তখন ওপরের Demand Zone ইতিমধ্যে Supply Pressure-এর একটি বড় অংশ সামাল দিয়ে থাকতে পারে। ফলে নিচের Level-এর Zone কার্যকর হওয়ার সম্ভাবনা তুলনামূলক বেশি—এমন ব্যাখ্যা তিনি দেন।
+
+Demand Zone-এর Structure-এ যে ধরনের বৈচিত্র্য আছে, Supply Zone-এও একই ধরনের Structure থাকে। বক্তা Distribution of Buying-এর ধারণা ব্যাখ্যা করে বলেন, Price সবসময় Explosive বা Exciting Candle দিয়ে ওপরে যায় না; কখনো ধারাবাহিক Base Candle তৈরি করেও ওপরে উঠতে পারে। কয়েকটি Daily Candle মিলে একটি Weekly Candle-এর সমতুল্য Price Action তৈরি করতে পারে। তবে Daily Chart-এ একই Price Movement যদি শুধু Base Candle-এর পর Base Candle হয়, তাহলে সেখানে চিহ্নিত Zone দুর্বল হতে পারে; কারণ Pending Order এক জায়গায় কেন্দ্রীভূত না থেকে বিভিন্ন Level-এ ছড়িয়ে থাকতে পারে।
+
+**1:28:27 — দুর্বল Zone ও Practical Logic**
+
+বক্তা বলেন, ষষ্ঠ ক্লাস পর্যন্ত যে Foundation তৈরি হয়েছে, সেটি বিভিন্ন উদাহরণে প্রয়োগ করতে হবে। কোনো Zone-এর Leg-in Candle পুরোপুরি আদর্শ না হলেই Zone-এর Strength একেবারে নেই—এমন নয়। প্রধান বিষয় হলো একটি যথাযথ, ভালো ও Explosive Leg-out Candle আছে কি না।
+
+কোনো Zone-এ Base Candle স্পষ্ট না থাকলেও ছোট Time Frame-এ Base Structure দেখা যেতে পারে; তখন ছোট Time Frame-এ Zone Mark করা যায়। আবার Base-এর পর Leg-out কিছুটা দুর্বল মনে হলেও, অথবা Leg-in Candle পুরোপুরি আদর্শ Base-এর মতো না হলেও, Zone Marking-এর সময় বাস্তব Price Action ও Logic বিবেচনা করতে হবে। নিয়মের ছককে যান্ত্রিকভাবে প্রয়োগ না করে Practical পরিস্থিতিও বুঝতে হবে।
+
+**1:29:08 — Pattern-এর নিয়মের পাশাপাশি যুক্তি প্রয়োগ**
+
+বক্তা বলেন, কোনো RBR Pattern-এ দ্বিতীয় Rally-কে সবসময় প্রথম Leg-in Candle-এর ওপরে যেতেই হবে—এমন কঠোর ধারণা ধরে রাখা ঠিক নয়। কোনো Pattern-এর নাম বা সংজ্ঞা শেখা সহায়ক, কিন্তু Chart-এর বাস্তব পরিস্থিতি ও Price Action-এর যুক্তি প্রয়োগ করাও জরুরি। এই নিয়মগুলো কোনো পরীক্ষার মুখস্থ উত্তর নয়; Trading-এ বাস্তব বিচারবোধের সঙ্গে ব্যবহার করতে হবে।
+
+## মূল DOCX পৃষ্ঠা ৩৭
+
+**1:29:48 — সপ্তম ক্লাস থেকে Trade Setup ও Multiple Time Frame Analysis**
+
+বক্তা বলেন, ষষ্ঠ ক্লাস পর্যন্ত ছিল Foundation তৈরির কাজ। সপ্তম ক্লাস থেকে একটি Trade Setup খোঁজার নতুন ধাপ শুরু হয়; এর জন্য Multiple Time Frame Analysis Theory শেখানো হয়।
+
+Professional Trader-রা সাধারণত একটি মাত্র Time Frame দেখে Trade Mark করেন না। কী ধরনের Trade নেওয়া হবে—Swing Trade, Intraday Trade নাকি Investment—তার ওপর ভিত্তি করে তিনটি Time Frame-এর আলাদা Set তৈরি হয়। এই তিন Time Frame-এর একটিতে Trend দেখা হয়, অন্যটিতে Entry ও Stop Loss-এর জন্য Execution খোঁজা হয়। তার আগে বৃহত্তর Market Picture দেখে বোঝা দরকার, সংশ্লিষ্ট Stock-এ Long Trade-এর সুযোগ আছে, নাকি Short Trade-এর।
+
+**1:30:30 — তিন Time Frame-এর ভূমিকা**
+
+বক্তা ব্যাখ্যা করেন, তিনটি Time Frame-এর কাজ এক নয়। কোন Time Frame-এ Trend দেখা হবে, কোনটিতে Entry ও Stop Loss নির্ধারণ হবে—তা Trade-এর ধরন অনুযায়ী ঠিক করতে হবে। তবে Entry খোঁজার আগে Stock-এর সামগ্রিক অবস্থান বা Location বোঝা জরুরি।
+
+**1:31:10 — Simple Trend Analysis: SMA 50**
+
+বক্তা আগের Simple Trend Analysis পদ্ধতিটি স্মরণ করিয়ে দেন। Chart-এ Simple Moving Average 50 (SMA 50) যোগ করতে হবে। সপ্তম Candle-এর ওপর একটি Vertical Line টেনে যেখানে Moving Average-কে ছেদ করে, সেখানে একটি Intersecting Point চিহ্নিত করতে হবে। তাঁর শেখানো সরল নিয়ম অনুযায়ী, 1–2–3 হলে Trend Up, 4–5–6 হলে Trend Down এবং 3-এর সমান্তরাল হলে Trend Sideways। তিনি বলেন, এটি Trend বোঝার সবচেয়ে সহজ প্রাথমিক পদ্ধতি; পরে আরও Advanced পদ্ধতি শেখানো হবে।
+
+**1:31:52 — Higher, Intermediate ও Execution Time Frame**
+
+বক্তা আগের Table-এর নিয়মটি আবার বোঝান:
+- **Higher Time Frame / Location Time Frame:** প্রথমে Stock-এর Location দেখে সিদ্ধান্ত নিতে হবে, সেখানে Buyer হওয়া উচিত নাকি Seller।
+- **Intermediate Time Frame:** Location-এর পরের এক ধাপ ছোট Time Frame-এ Trend যাচাই করতে হবে।
+- **Execution Time Frame:** Location ও Trend একই দিক সমর্থন করলে আরও ছোট Time Frame-এ Entry এবং Stop Loss নির্ধারণ করতে হবে।
+
+অর্থাৎ Location ও Trend—দুটির সমর্থন পাওয়ার পরেই Execution Time Frame-এ Entry খোঁজা হবে।
+
+## মূল DOCX পৃষ্ঠা ৩৮
+
+**1:32:33 — Location Marking: নিকটবর্তী Fresh Demand ও Supply Zone**
+
+বক্তা বলেন, Execution Time Frame-এ Entry ও Stop Loss চিহ্নিত করার আগে Trend এবং Location—দুটিই Trade-কে সমর্থন করছে কি না, তা যাচাই করতে হবে। Location Marking-এর জন্য প্রথমে Chart-এ Demand ও Supply Zone চিহ্নিত করতে হবে; তারপর নিকটবর্তী একটি Fresh Demand Zone এবং নিকটবর্তী একটি Fresh Supply Zone খুঁজতে হবে।
+
+Location-এর Zone চিহ্নিত করার সময় ভালো Zone-এর সব শর্ত খুব কঠোরভাবে প্রয়োগ করার প্রয়োজন নেই। Base Candle বেশি হলেও, Closing আদর্শ না হলেও, এমনকি Leg-out সাধারণ মানের হলেও Location বোঝার জন্য Zone বিবেচনা করা যেতে পারে। কিন্তু Execution-এর ক্ষেত্রে মানদণ্ড অনেক কঠোর হবে।
+
+**1:33:15 — Location বনাম Execution-এর মানদণ্ড**
+
+বক্তা স্পষ্ট করেন, Execution-এর জন্য যতটা সম্ভব ভালো Setup দরকার: একাধিক Leg-out, Explosive Leg-out, কম Base Candle এবং ভালো Closing। Location নির্ধারণের জন্য এই সব শর্তের প্রতিটিই পূরণ হওয়া বাধ্যতামূলক নয়।
+
+Location Marking-এর পর Retracement বা Curve Analysis করতে হবে। তিনি আগের একটি উদাহরণে MIT Trade-এর সম্ভাবনার কথা বলেন এবং Exceptional Zone Marking-এর অনুশীলনও স্মরণ করিয়ে দেন।
+
+**1:33:56 — Retracement ও Curve-এর তিন ভাগ**
+
+বক্তা Proximal Line of Demand Zone এবং Proximal Line of Supply Zone-কে যুক্ত করে একটি Retracement আঁকার নিয়ম ব্যাখ্যা করেন। এই অংশকে সমান তিন ভাগে ভাগ করা হয়:
+- মাঝের অংশ: **Equilibrium**
+- নিচের অংশ: **Low on the Curve**
+- ওপরের অংশ: **High on the Curve**
+
+Demand Area-কে **Very Low on the Curve** এবং Supply Area-কে **Very High on the Curve** বলা হয়। তাঁর নিয়ম অনুযায়ী, Low on the Curve ও Very Low on the Curve-এ Buy-এর সুযোগ খোঁজা হয়; High on the Curve ও Very High on the Curve-এ Sell-এর সুযোগ খোঁজা হয়।
+
+## মূল DOCX পৃষ্ঠা ৩৯
+
+**পূর্ববর্তী আলোচনার ধারাবাহিকতা — Curve ও Trend-এর সমন্বয়**
+
+বক্তা বলেন, Low on the Curve-এ Buy Trade বিবেচনার সময় Trend Up থাকা ভালো; Trend Down অবস্থায় সেখানে Trade নেওয়া ঝুঁকিপূর্ণ। Very Low on the Curve-এ Location-এর সমর্থন বেশি থাকায় কিছু Exceptional Trade বিবেচনা করা যেতে পারে, তবে সাধারণ সুপারিশ হলো Intermediate Time Frame-এর Trend অনুসরণ করা।
+
+**1:35:17 — Weekly Trend ও Daily Execution খোঁজা**
+
+বক্তা একটি উদাহরণে Weekly Time Frame-এ Uptrend দেখান। Trend Up হলে Long Trade খোঁজা যায়; তবে Entry কোথায় পাওয়া যাচ্ছে, সেটিই গুরুত্বপূর্ণ। Current Market Price কোথায় আছে, তা একমাত্র বিবেচ্য নয়—কারণ Price ওঠানামা করবে। Daily Time Frame-এ ভালো Execution না থাকলে আরও ছোট Time Frame-এ খুঁজে দেখা যেতে পারে।
+
+তিনি দেখান, দুটি সম্ভাব্য Execution Level পাওয়া যাচ্ছে এবং দুটিই Very Low on the Curve-এ অবস্থিত।
+
+**1:35:57 — Arrival-এর সময় Trend ও Curve-এর অবস্থান**
+
+বক্তা বলেন, সম্ভাব্য Execution Level-এর মধ্যে কোনোটি যদি Curve-এর একটু ওপরে, অর্থাৎ Low on the Curve-এ থাকে, তাহলে Price ওই Level-এ পৌঁছানোর সময় Trend Down হয়ে গেলে সেটি বিবেচনা করা হবে না। কিন্তু Level যদি Very Low on the Curve-এ থাকে, তাহলে Exceptional Trade হিসেবে বিবেচনা করা যেতে পারে—তবে Setup খুব ভালো হতে হবে।
+
+এখানেই Trade Score-এর প্রয়োজনীয়তা আসে। Exciting Candle-এর সংখ্যা, Base Candle-এর সংখ্যা এবং Zone Fresh কি না—এসবের ভিত্তিতে Trade-কে Score দেওয়া হবে।
+
+**1:36:39 — Trading Style অনুযায়ী Higher Time Frame নির্বাচন**
+
+বক্তা বলেন, Higher Time Frame হবে Trading Style-এর সঙ্গে সামঞ্জস্যপূর্ণ:
+- Monthly Trading Style হলে Monthly Higher Time Frame।
+- Weekly হলে Weekly।
+- Daily হলে Daily।
+- Hourly হলে 75 বা 60 মিনিট।
+
+তিনি সংক্ষেপে Trade Type-এর নাম বলেন: Monthly Income Trade (MIT), Weekly Income Trade (WIT), Daily Income Trade (DIT) এবং Hourly Income Trade (AIT)। শুরুতে MIT ও WIT-এর ওপর বেশি মনোযোগ দেওয়ার পরামর্শ দেন।
+
+MIT-এর ক্ষেত্রে Intermediate Time Frame হবে এক ধাপ নিচে Weekly এবং Execution Time Frame হবে আরও এক ধাপ নিচে Daily। একইভাবে অন্যান্য Trade Type-এর ক্ষেত্রেও প্রতিটি ধাপে এক Time Frame করে নিচে নামতে হবে। Daily Trade-এর পরবর্তী ছোট Time Frame হিসেবে 75 বা 60 মিনিটের কথা বলেন; ইচ্ছেমতো 120 মিনিট বেছে নেওয়া নয়, বরং নির্দিষ্ট Set অনুসরণ করার কথা বলেন।
+
+## মূল DOCX পৃষ্ঠা ৪০
+
+**1:37:20 — Execution Time Frame-এ বিকল্প মিনিট নির্বাচন**
+
+বক্তা বলেন, 15 মিনিটের Chart-এ ভালো Structure বা Execution না পাওয়া গেলে 10 অথবা 25 মিনিটের Chart-এ দেখা যেতে পারে। তবে Zone-কে জোর করে মানানসই করার জন্য 20, 21, 19, 18—এভাবে ইচ্ছেমতো অসংখ্য Minute Time Frame পরীক্ষা করা উচিত নয়। তাঁর শেখানো পদ্ধতিতে 15, 10 ও 25 মিনিটের মতো নির্দিষ্ট বিকল্প ব্যবহার করতে হবে।
+
+**1:38:02 — ছোট Time Frame-এ Conservative থাকার প্রয়োজন**
+
+বক্তা বলেন, Trade-এর Higher Time Frame-এর সমর্থন এবং Sector Support আছে কি না, তা খুব গুরুত্বপূর্ণ। ছোট Time Frame-এর Trade সামান্য Market Imbalance-এর কারণেও Stop Loss-এ পৌঁছে যেতে পারে। কোনো ব্যক্তি ভুলবশত কোনো Share বা Call Recommend করলেও Price-এ তাৎক্ষণিক প্রতিক্রিয়া হতে পারে—এমন উদাহরণ দিয়ে তিনি সতর্ক করেন।
+
+তাই ছোট Time Frame-এর Trade-এ বেশি Conservative হতে হবে। এ কারণেই প্রথমে Monthly ও Weekly Trade-এ মনোযোগ দেওয়ার সিদ্ধান্তের কথা তিনি স্মরণ করিয়ে দেন।
+
+**1:38:44 — Trade Score: Freshness, Strength ও Base Candle**
+
+বক্তা Trade Score-এর নিয়ম পুনরায় বলেন:
+- **Freshness:** Level সম্পূর্ণ Fresh হলে 3 নম্বর; পুরোনো বা Tested Level বিবেচনা না করার কথা বলেন।
+- **Strength:** দুটি Leg-out Candle থাকলে 2 নম্বর; Gap-সহ একটি Leg-out থাকলেও 2 নম্বর; Single Leg-out Candle হলে 1 নম্বর।
+- **Base Candle:** 1–3টি Base Candle হলে 2 নম্বর; 4–5টি হলে 1 নম্বর; 5টির বেশি হলে 0 নম্বর।
+
+এই Parameter-গুলো বিবেচনা করে Trade Score নির্ধারণ করতে হবে। বক্তার উদাহরণে Score 7 হলে Entry Type 1, অর্থাৎ Set and Forget Entry নেওয়া যায়; Score 5–6 হলে Entry Type 2 বা 3 বিবেচনা করা যায়। Score 5-এর নিচে Entry নেওয়ার অনুমতি নেই—এমন নিয়ম তিনি বলেন।
+
+**1:39:26 — Entry Type-এর সীমা ও Trade Score-এর উদাহরণ শুরু**
+
+বক্তা বলেন, Entry Type 2 ও 3-এর প্রয়োজন আদৌ আছে কি না, সে বিষয়ে আগের আলোচনায় প্রশ্ন উঠেছিল। তবু তিনি সেগুলো কীভাবে কাজ করে তা সংক্ষেপে আবার ব্যাখ্যা করবেন বলে জানান। এরপর Trade Score-এর প্রতিটি Level কীভাবে দেওয়া হবে, তা নিয়ে আলোচনা শুরু করেন।
+
+উদাহরণে Level সম্পূর্ণ Fresh হলে Freshness-এর জন্য 3 নম্বর এবং একটি Base Candle থাকলে Base Candle-এর জন্য 2 নম্বর দেওয়া যায়। মূল DOCX পৃষ্ঠা ৪০-এর শেষ বাক্যটি পরবর্তী Leg-out Candle-এর Score ব্যাখ্যা করার আগেই কেটে গেছে; অসম্পূর্ণ অংশ অনুমান করে পূরণ করা হয়নি।
