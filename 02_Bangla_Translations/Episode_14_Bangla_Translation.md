@@ -688,3 +688,126 @@ Price নির্ধারিত Distal-এর ওপরে Close করেছ�
 **1:09:39 — Entry না পাওয়া গেলে Supply Zone Break-এর অপেক্ষা**
 
 বক্তা বলেন, Monthly Demand Zone-এর মধ্যে উপযুক্ত Entry বা Execution Setup পাওয়া যাচ্ছিল না—Aggressive বা Conservative কোনো পদ্ধতিতেই নয়। তাই Entry না পেলে অপেক্ষা করতে হবে। Price যদি নির্ধারিত Supply Zone-এর ওপরে Close করে, তাহলে সেই Confirmation-এর ভিত্তিতে নতুন Entry বিবেচনা করা যাবে। পৃষ্ঠা ২৫-এর শেষ বাক্যটি Supply Zone-এর ওপর Close-এর ব্যাখ্যার মধ্যে অসম্পূর্ণ; পরের পৃষ্ঠার বক্তব্য এখানে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ২৬
+
+**1:09:39-এর ধারাবাহিকতা — Federal Bank-এ Confirmation Entry**
+
+বক্তা দেখান, Price Demand Zone-এর ভেতরে নেমে নতুন Supply Zone তৈরি করেছিল। এটি ছিল Rally-Base-Drop ধরনের একটি Structure। পরে নতুন Demand Zone-এর Candle ওই Supply Zone-এর ওপরে Close দেয়। এই Close-এর ভিত্তিতে Entry নেওয়ার সুযোগ তৈরি হয়।
+
+**1:10:20 — Stop Loss ও সম্ভাব্য Risk–Reward**
+
+বক্তা Entry-এর Stop Loss নির্ধারণের জন্য সংশ্লিষ্ট ছোট Base/Zone-এর নিচের Level দেখান। তাঁর হিসাব অনুযায়ী, কাছের Target-টিও ইতোমধ্যে Tested Area পর্যন্ত ছিল এবং উপরের Supply Zone-কে Target না ধরলেও সম্ভাব্য Risk–Reward প্রায় 1:20 হতে পারত। তিনি উদাহরণ হিসেবে বলেন, ১,০০০ টাকা Risk নিলে ২০,০০০ টাকা লাভের সম্ভাবনা তৈরি হতে পারে। এটি বক্তার ঐতিহাসিক উদাহরণ; নিশ্চিত ফল বা প্রত্যাশিত Return নয়।
+
+**1:11:00 — ধারাবাহিক Class-এ Stock Study-এর সংযোগ**
+
+বক্তা বলেন, TVS MOTOR-সহ বিভিন্ন Stock নিয়ে বিভিন্ন Batch-এ ধারাবাহিকভাবে আলোচনা করা হয়েছে। পরবর্তী Class-এও আগের বিশ্লেষণের সঙ্গে নতুন Price Action মিলিয়ে দেখা হবে। তাঁর উদ্দেশ্য শুধু Call-এর দাম কত বেড়েছে তা দেখানো নয়; বরং কোন Market Structure ও যুক্তির ভিত্তিতে Stock Idea তৈরি হয়েছিল, সেটি বোঝানো।
+
+**1:11:40 — Federal Bank থেকে TATA MOTORS-এ যাওয়া**
+
+বক্তা Federal Bank-এর উদাহরণে আরও একটি বিষয় দেখানোর কথা বলে TATA MOTORS-এর Case Study শুরু করেন।
+
+**1:11:54 — TATA MOTORS Example**
+
+বক্তা বলেন, এই Case Study-তে তিনি নিজের চিন্তাপদ্ধতি ব্যাখ্যা করবেন—একজন অভিজ্ঞ Trader কী কী বিষয় বিবেচনা করতে পারেন এবং একই পরিস্থিতিতে দশজন Trader-এর দশ রকম চিন্তা কীভাবে হতে পারে। উদ্দেশ্য হলো, শিক্ষার্থী যেন শুধু শিক্ষকের মত অনুসরণ না করে নিজের Market View গঠন করতে শেখে।
+
+---
+
+## পৃষ্ঠা ২৭
+
+**1:12:34 — TATA MOTORS-এর Monthly Demand Zone**
+
+বক্তা Confirmation Trade-এর আলোচনার পর আগের দিন থেকে বর্তমান পর্যন্ত Price Action পর্যালোচনা করেন। তিনি Golden Crossover-সহ একটি Monthly Demand Zone দেখান এবং বলেন, এটি নিচের দিকের একটি গুরুত্বপূর্ণ Zone।
+
+**1:13:25 — ভবিষ্যতে Price Zone-এ এলে Blind Entry নয়**
+
+বক্তা ব্যাখ্যা করেন, ভবিষ্যতে Price এই Demand Zone-এ সরাসরি নেমে আসুক বা মাঝখানে অন্য Demand Zone ভেঙে Zigzag করে আসুক—শুধু Zone-এ পৌঁছেছে বলে Blind Trade করা উচিত নয়। Confirmation-এর অপেক্ষা করতে হবে। তিনি বলেন, চার্টে যেসব Zone ভালো Quality-এর, সেগুলো Price-কে ধরে রাখতে পারছে কি না, সেটিও পর্যবেক্ষণ করা জরুরি।
+
+**1:14:08 — Daily Chart-এ নিকটবর্তী Supply Zone পরীক্ষা**
+
+বক্তা নির্দিষ্ট Vertical Line-এর পরের Price Action দেখতে Daily Chart-এ যান। Entry-এর সম্ভাবনা তৈরি হলেও আশপাশের Structure-কে তিনি দুর্বল বা অস্পষ্ট মনে করেন। কয়েকটি Base Candle-কে একসঙ্গে Supply Zone হিসেবে বিবেচনা করা যেতে পারে, কিন্তু সে ক্ষেত্রে একটি নির্দিষ্ট Level-এর ওপরে Price যাওয়ার অপেক্ষা করতে হবে।
+
+**1:14:50 — Supply Zone Break ও Aggressive/Conservative Entry Area**
+
+Price প্রথমে নিচে নেমে নতুন Supply Zone তৈরি করে। পরে Price ওই Supply Zone অতিক্রম করার চেষ্টা করলেও EMA-তে বাধা পায়; পরবর্তী চেষ্টাতেও EMA-র কাছে থেমে যায়। শেষ পর্যন্ত Price Supply Zone-এর ওপরে চলে যায়। বক্তা উপরের Area-টিকে Aggressive এবং নিচের Area-টিকে Conservative Execution Area হিসেবে ব্যাখ্যা করেন।
+
+**1:15:33 — ছোট Base Candle-ভিত্তিক Stop Loss**
+
+বক্তা বলেন, একাধিক Base Candle থাকলেও Origin-সংক্রান্ত আগের নিয়ম অনুযায়ী নির্দিষ্ট ছোট Base Candle-এর Wick-to-Wick Range ধরে Entry ও Stop Loss নির্ধারণ করা যেতে পারে। Stop Loss পুরো বড় Zone-এর নিচে রাখতেই হবে—এমন নয়; যদি একটি সংকীর্ণ ও যুক্তিসংগত Range পাওয়া যায়, তাহলে অপ্রয়োজনীয়ভাবে Stop Loss দূরে নেওয়ার দরকার নেই। এরপর তিনি Target Area দেখাতে শুরু করেন।
+
+---
+
+## পৃষ্ঠা ২৮
+
+**1:15:33-এর ধারাবাহিকতা — Target নির্বাচন**
+
+বক্তা Daily Timeframe-এর নিকটবর্তী Supply Zone-কে একটি দ্রুত বা Conservative Target হিসেবে দেখান। যাঁরা দ্রুত Profit বুক করতে চান, তাঁরা সেখানে Exit বিবেচনা করতে পারেন। আরও উপরের Target-এর সম্ভাবনা যাচাই করতে হলে মাঝের Price Structure ও Supply Zone-এর Quality পরীক্ষা করতে হবে।
+
+**1:16:13 — Rally-এর মধ্যে একক Red Base Candle-এর তাৎপর্য**
+
+বক্তা একটি গুরুত্বপূর্ণ Zone-চিহ্নিতকরণের ধারণা ব্যাখ্যা করেন। কোনো শক্তিশালী Rally-তে অধিকাংশ Candle Green হলে এবং তার মধ্যে একটি Red Base Candle পাওয়া গেলে, সেই Base থেকে তৈরি Demand Zone শক্তিশালী হতে পারে। একইভাবে, একটি Downfall-এর মধ্যে Green Base Candle-সহ Supply Zone তৈরি হলে সেটিও শক্তিশালী হতে পারে।
+
+**1:16:55 — ব্যতিক্রমী Candle-এর পেছনের যুক্তি**
+
+বক্তার ব্যাখ্যায়, Price ধারাবাহিকভাবে নিচে নামার সময় মাঝখানে Green Candle তৈরি হওয়া মানে সাময়িক Buying Pressure এসেছিল। এরপর সেই Buying Pressure অতিক্রম করে Price আবার নিচে নেমে গেলে বোঝা যেতে পারে যে Sellers ওই জায়গায় শক্তিশালী ছিল। তিনি এটিকে আগে শেখানো Exceptional Marking ধারণার সঙ্গে যুক্ত করেন।
+
+**1:17:51 — Weekly Supply Zone-এ Target ও পরবর্তী Price Action**
+
+বক্তা বলেন, Entry-এর পর Price প্রায় Weekly Timeframe-এর প্রথম Supply Zone পর্যন্ত উঠেছিল—এটি একটি সম্ভাব্য Target ছিল। ওই Area-তে পৌঁছানোর পর TATA MOTORS-এর Price নিচে নামতে শুরু করে। এরপর প্রথমবারের মতো Weekly Chart-এর একটি Demand Zone ভেঙে যায়।
+
+**1:18:32 — পরবর্তী Demand Zone-এ অনিশ্চয়তা**
+
+প্রথম Weekly Demand Zone ভাঙার পর Price আবার উপরে উঠে এবং পরে নিচে নেমে আরেকটি Demand Zone-এ আসে। Daily Chart-এ নতুন Origin কিছুটা ভালো মনে হলেও Weekly Supply Zone থেকে Selling Pressure আসছিল। তাই Daily Zone-টি Trade করা উচিত কি না, তা নিয়ে সন্দেহ তৈরি হয়। বক্তা বলেন, এ ধরনের অবস্থায় Trade করা বা না করার সিদ্ধান্ত সহজ নয়।
+
+---
+
+## পৃষ্ঠা ২৯
+
+**1:19:13 — একাধিক Demand Zone ভাঙা ও Supply Zone-এর ধারাবাহিকতা**
+
+বক্তা দেখান, নতুন একটি Structure-এর Close ভালো হলেও সেটি Wick-to-Wick Tested হয়ে গিয়েছিল। তিনি ওই Trade-ও নেননি; বরং Price Action পর্যবেক্ষণ করেন। তাঁর পর্যবেক্ষণে, একাধিক Demand Zone ভাঙার পর Price উপরে উঠেছে, নতুন Supply Zone তৈরি হয়েছে এবং সেই Supply Zone-গুলোও Wick-to-Wick Tested হয়েছে।
+
+**1:19:54 — অস্পষ্ট Daily Structure-এ জোর করে Entry নয়**
+
+বক্তা বলেন, Daily Chart-এ যেকোনো নতুন Structure তৈরি হলেই Entry নেওয়া যায় না। যখন Demand Zone কার্যকর হচ্ছে না এবং Entry Identification অস্পষ্ট, তখন জোর করে Trade নেওয়া উচিত নয়। তিনি উল্লেখ করেন, Covid-পরবর্তী Selling Pressure দীর্ঘ সময় চলেছিল।
+
+**1:20:34 — Half-Yearly Demand Zone-এ Selling Pressure থামা**
+
+বক্তার ব্যাখ্যায়, দীর্ঘ Selling Pressure শেষ পর্যন্ত Half-Yearly Demand Zone-এর কাছে এসে থেমেছিল। এরপর প্রশ্ন ওঠে—এই Zone-এ সরাসরি Trade করা হবে, নাকি Confirmation-এর অপেক্ষা করা হবে। তিনি বলেন, সম্ভাব্য Price Path থাকতে পারে, কিন্তু সেটি নিশ্চিত নয়।
+
+**1:21:16 — সব Setup-এ Entry পাওয়া বাধ্যতামূলক নয়**
+
+বক্তা স্পষ্ট করেন, প্রতিবার Confirmation Entry পাওয়া নিশ্চিত নয়। কখনও Price কিছুটা নিচে নেমে আবার উপরে চলে যেতে পারে, ফলে নির্ধারিত Entry Level পর্যন্ত আর নাও আসতে পারে। অধিকাংশ ক্ষেত্রে Entry পাওয়া যেতে পারে—এমন তাঁর অভিজ্ঞতা থাকলেও এটি নিশ্চয়তা নয়।
+
+তিনি আরও বলেন, কখনও Price এমনভাবে ওঠানামা করতে পারে যে কোনো পরিষ্কার Zone বা Entry Structure-ই তৈরি হয় না। Weekly বা Daily Chart—কোনোটিতেই Setup না পাওয়া সম্ভব। এমন হলে Trade বাদ দিতে হবে; জোর করে Confirmation তৈরি করার চেষ্টা করা যাবে না।
+
+**1:21:56 — Setup না থাকলে Stock ছেড়ে দেওয়া**
+
+বক্তা বলেন, কোনো Stock-এ বোঝার মতো Confirmation না পাওয়া গেলে সেটি বাদ দেওয়াই ভালো। কোনো Trade মিস হওয়া বা Entry না পাওয়া নিয়ে দুঃখ করার প্রয়োজন নেই। তিনি আগের উদাহরণগুলোর পাশাপাশি এমন অনেক উদাহরণের কথাও বলেন, যেখানে Entry পাওয়া যায়নি।
+
+---
+
+## পৃষ্ঠা ৩০
+
+**1:21:56-এর ধারাবাহিকতা — Entry না এলে অপেক্ষা বা বাদ**
+
+কখনও Price এমনভাবে চলতে পারে যে কোনো কার্যকর Zone তৈরি হয় না; আবার কখনও Entry Structure তৈরি হলেও Price নির্ধারিত Level পর্যন্ত ফিরে আসে না। দুই ক্ষেত্রেই Trade না নেওয়া গ্রহণযোগ্য।
+
+**1:22:38 — Confirmation পদ্ধতিতে নিরাপদে অংশ নেওয়ার ধারণা**
+
+বক্তা বলেন, কোনো Area-তে নিরাপদভাবে Trade করার জন্য তাঁর শেখানো Confirmation পদ্ধতি একটি ভালো উপায়। তাঁর অভিজ্ঞতায় অধিকাংশ ক্ষেত্রে Entry-এর সুযোগ পাওয়া যায়, যদিও সব ক্ষেত্রে নয়। তিনি Uptrend-এর TVS MOTOR ও MARUTI এবং Downtrend-এর TATA MOTORS—এই উদাহরণগুলোর মাধ্যমে দুই ধরনের Market Condition ব্যাখ্যা করার কথা বলেন।
+
+**1:23:21 — TATA MOTORS-এর Price কমে যাওয়ার পর Investment বনাম Trading**
+
+বক্তা TATA MOTORS-এর Price অনেক নিচে নেমে আসার প্রসঙ্গে Trading ও Investment-এর পার্থক্য তোলেন। তিনি উদাহরণ দিয়ে বলেন, বড় কোম্পানির Share Price অনেক কমে গেলে কেউ Investment-এর সম্ভাবনা বিবেচনা করতে পারেন; কিন্তু সেটি Trading Setup-এর বিকল্প নয়। Panic Market-এ কম দামে কেনার সাহস সবার থাকে না—এ কথাও তিনি উল্লেখ করেন।
+
+তিনি অতীতের TATA STEEL-এর Price Movement-এর উদাহরণ দেন। তবে OCR-এ TATA MOTORS ও TATA STEEL-এর কিছু Price Figure বিকৃত; তাই নির্দিষ্ট সংখ্যা নিশ্চিত করে লেখা হয়নি।
+
+**1:24:02 — Trading Setup না থাকলে Investment ধারণা দিয়ে Entry বৈধ করা যায় না**
+
+বক্তা বলেন, Investment-এর যুক্তি আলাদা হতে পারে, কিন্তু Trading-এর জন্য আলাদা Setup প্রয়োজন। শুধু Stock-এর দাম অনেক কমেছে বলে চার্টের অস্পষ্ট Rally-কে Demand Zone ধরে নেওয়া ঠিক নয়। যদি পরিষ্কার Confirmation না পাওয়া যায়, তাহলে Trade বাদ দিতে হবে।
+
+**1:24:44 — অস্পষ্ট Structure জোর করে Demand Zone বানাবেন না**
+
+বক্তা বলেন, কোনো Chart Structure খুবই অস্পষ্ট বা দুর্বল হলে সেটিকে জোর করে Drop-Base-Rally কিংবা Demand Zone হিসেবে চিহ্নিত করার চেষ্টা করা উচিত নয়। TATA MOTORS-এ পরিষ্কার Confirmation না পেলে Stock-টিকে শুধু পর্যবেক্ষণে রাখা যায়; Entry নেওয়ার জন্য জোরাজুরি করার প্রয়োজন নেই।
