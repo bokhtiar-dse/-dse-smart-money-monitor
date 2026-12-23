@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 40/70 pages | In progress; pages 1–40 committed and verified | Pending until translation complete | Next pages 41–45 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 45/70 pages | In progress; pages 1–45 committed and verified | Pending until translation complete | Next pages 46–50 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
