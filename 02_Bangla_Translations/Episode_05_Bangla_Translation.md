@@ -617,14 +617,170 @@ Monthly Candle-এর পুরো Range Daily Chart-এ খুলে দেখ�
 
 ---
 
+
+## পৃষ্ঠা ২১
+
+**1:00:51 — August ও September-এর Monthly Candle বিশ্লেষণ**
+
+আগের আলোচনায় দেখা গেল, August ও September—দুই মাসের Candle-ই Base Candle-এর মতো হয়েছে। এবার Smaller Timeframe-এ গিয়ে প্রথমে September মাস পরীক্ষা করা হচ্ছে।
+
+September-এর প্রথম Trading Day-তে Price যেখানে Open হয়েছিল, 30 September-এ প্রায় সেই জায়গাতেই Close হয়েছে। অর্থাৎ মাসের শুরু ও শেষের Price প্রায় একই। মাঝখানে Price উপরে উঠেছে, আবার নিচেও নেমেছে। এ কারণেই Candle-এর Upper Wick ও Lower Wick তৈরি হয়েছে। কিন্তু পুরো মাসের শেষে Price-এর উল্লেখযোগ্য অগ্রগতি হয়নি।
+
+এরপর August মাস দেখা হচ্ছে। 1 August-এ Price একটি নির্দিষ্ট Range-এ Open হয়েছিল। মাসের মধ্যে Price High ও Low—দুটিই তৈরি করেছে, কিন্তু মাস শেষে প্রায় Opening Level-এর কাছাকাছি Close হয়েছে। Opening-এর তুলনায় Closing সামান্য নিচে ছিল।
+
+**1:02:15 — August-এর Red Base Candle কীভাবে তৈরি হলো**
+
+August-এর Candle-এ High-এর কারণে Upper Wick, Low-এর কারণে Lower Wick এবং Opening ও Closing-এর পার্থক্যের কারণে Body তৈরি হয়েছে। এই সম্মিলিত চিত্রটি একটি Red Base Candle-এর মতো হয়েছে।
+
+এবার একই ধারণা ব্যবহার করে তার আগের মাস July বিশ্লেষণ করা হচ্ছে।
+
+**1:02:57 — July Monthly Candle-এর Range**
+
+July মাসের প্রথম Trading Day থেকে মাসের শেষ Trading Day পর্যন্ত Opening ও Closing Range নির্ধারণ করা হচ্ছে। মাসের শেষের দিকে ছুটির দিন থাকায় Chart-এ 29 July-এর Candle-কে শেষ Trading Day হিসেবে দেখানো হয়েছে; এরপর সরাসরি August-এর প্রথম Trading Day এসেছে।
+
+**1:03:37 — July মাসে Buyer-এর নিয়ন্ত্রণ**
+
+July মাসের নির্ধারিত Box-এর ভেতরে প্রায় ২০ বা ২২টি Trading Day-এর Candle রয়েছে। এর অধিকাংশই Green Candle। কিছু Red Candle থাকলেও সেটি মূল সিদ্ধান্ত বদলায় না; কারণ সামগ্রিকভাবে Buying Pressure বেশি শক্তিশালী ছিল।
+
+মাসের মধ্যে Seller Price নিচে নামানোর চেষ্টা করেছে, কিন্তু Buyer আবার Price উপরে তুলেছে। এই লড়াইয়ের পরও পুরো মাসে Buyer-ই Market-এর নিয়ন্ত্রণ ধরে রেখেছে। তাই July-তে একটি শক্তিশালী Green Monthly Candle তৈরি হয়েছে।
+
+## পৃষ্ঠা ২২
+
+**1:04:20 — July-এর Rally Base Rally Structure**
+
+বক্তা July-এর Green ও শক্তিশালী Monthly Candle দেখাচ্ছেন। এই Candlestick Breakdown গুরুত্বপূর্ণ বলে তিনি বিস্তারিত ব্যাখ্যা করছেন, যাতে ভিত্তিগত ধারণাটি পরিষ্কার হয়।
+
+আগের উদাহরণগুলো থেকে:
+- July-তে অধিকাংশ সময় Buying Pressure ছিল, তাই শক্তিশালী Green Candle তৈরি হয়েছে।
+- August ও September-এ Buyer ও Seller-এর মধ্যে লড়াই চলেছে, কিন্তু মাস শেষে Price খুব বেশি এগোয়নি; তাই Base Candle তৈরি হয়েছে।
+
+এখন বক্তা আবার ব্যাখ্যা করছেন কেন বড় Timeframe-এর Zone ছোট Timeframe-এর Zone-এর তুলনায় বেশি Powerful। একইভাবে Daily Zone, 15-minute-এর মতো আরও ছোট Timeframe-এর Zone-এর তুলনায় শক্তিশালী হতে পারে।
+
+**1:05:02 — একটি Supply Zone-এর Strength পরীক্ষা**
+
+এবার একটি সাম্প্রতিক Supply Zone-এর Marking দেখানো হচ্ছে। বক্তা জানতে চাইছেন Marking-এ কোনো সমস্যা আছে কি না; উত্তর—Marking সঠিক।
+
+এরপর Rally-Base-ড্রপ Structure-এর Base Range এবং Leg-out Candle-এর শক্তি পরীক্ষা করা হচ্ছে। উদাহরণে Stock-এর Price প্রায় ১,৪০০ টাকার আশপাশে। Leg-out Candle-এর Opening ও Closing-এর পার্থক্য আনুমানিক ২৭–২৮ টাকা।
+
+**1:06:26 — শুধু টাকার অঙ্ক নয়, Stock Price-এর তুলনায় Movement দেখতে হবে**
+
+প্রায় ১,৪০০ টাকার Stock-এ ২৭–২৮ টাকার Movement কতটা বড়, তা বিবেচনা করতে হবে। অন্যদিকে কম দামের Stock-এ ২–৩ টাকার Movement-ও তুলনামূলকভাবে উল্লেখযোগ্য হতে পারে।
+
+তাই শুধু টাকার অঙ্ক দেখে কোনো Candle-এর Movement-কে শক্তিশালী বলা যাবে না। Stock-এর Price-এর তুলনায় কতটা দূরত্ব অতিক্রম করেছে, সেটিও দেখতে হবে।
+
+**1:07:07 — Daily Timeframe-এর Movement কতটা বড়**
+
+বক্তা প্রশ্ন করছেন, Daily Chart-এ এই Movement কি সত্যিই বড়? Percentage-এর হিসাবে এটি খুব বেশি নয়। সামান্য Buying Pressure-ও এই Level ভেঙে দিতে পারে।
+
+যদি একই Movement Monthly Timeframe-এ তৈরি হতো, তাহলে সেটির তাৎপর্য ভিন্ন হতে পারত। কারণ Monthly Candle-এর Range এবং তার ভেতরের Price Movement বড় সময়ের Buying-Selling-এর ফল।
+
+## পৃষ্ঠা ২৩
+
+**1:07:49 — Daily Zone বনাম 15-minute Zone**
+
+Monthly Timeframe-এর উদাহরণে দেখা গেছে, Chart-এ ছোট মনে হওয়া Candle-ও Opening থেকে Closing পর্যন্ত বড় Price Distance অতিক্রম করতে পারে। কিন্তু Daily Timeframe-এর Zone-এর Movement ছোট Timeframe-এর তুলনায় শক্তিশালী হলেও Monthly-এর তুলনায় কম হতে পারে।
+
+বক্তা Daily Chart-এর প্রায় ১,৪৮৭ থেকে ১,৪৫৯-এর Supply Area-টি 15-minute Chart-এর সঙ্গে তুলনা করছেন। 15-minute Candle দেখতে বড় মনে হতে পারে, কিন্তু Opening ও Closing-এর Price Distance হিসাব করলে Daily-এর Zone তুলনামূলক বেশি শক্তিশালী।
+
+**1:08:30 — Candle দেখতে বড় হলেই বেশি Powerful নয়**
+
+Chart Refresh করে প্রকৃত Price Data দেখানো হচ্ছে। 15-minute Timeframe-এ গেলে Candle দেখতে বড় মনে হতে পারে। কিন্তু গাণিতিকভাবে Opening ও Closing-এর পার্থক্য হিসাব করলে দেখা যায়, ওই Candle-এর Movement প্রায় ২৩ টাকার মতো।
+
+অতএব, শুধু দৃশ্যমান Candle-এর উচ্চতা বা আকার দেখে Strength নির্ধারণ করা যাবে না। Opening ও Closing-এর প্রকৃত Price Distance পরীক্ষা করতে হবে।
+
+**1:09:11 — আরও ছোট Timeframe-এ Range কমে যায়**
+
+Timeframe যত ছোট হবে, সাধারণত Candle-এর Price Range তত ছোট হবে। পাঁচ মিনিটের Chart-এও Candle দেখতে ভালো বা বড় মনে হতে পারে, কিন্তু তার Opening-Closing Range আরও কম হতে পারে।
+
+**1:09:53 — খুব ছোট Zone সহজে ভেঙে যেতে পারে**
+
+এবার পাঁচ মিনিটের Chart-এ Zone Mark করা হচ্ছে। Proximal ও Distal Line নির্ধারণের পর দেখা যাচ্ছে, Zone-এর Range খুবই ছোট—প্রায় কয়েক টাকার মধ্যে।
+
+বক্তা বোঝাচ্ছেন, এত ছোট Range-এ অল্প Buying বা Selling Order-এর ভারসাম্য বদলালেই Zone ভেঙে যেতে পারে। অর্থাৎ ছোট Zone-এর ওপর অতিরিক্ত নির্ভর করা ঝুঁকিপূর্ণ।
+
+**1:10:37 — ছোট Zone-এর Order Imbalance**
+
+বক্তা উদাহরণ দিয়ে বলছেন, কোনো Stock-এর নির্দিষ্ট Level-এ অনেক Buyer একসঙ্গে Order দিলে, ছোট Range-এর Zone সহজেই অতিক্রম হতে পারে। একইভাবে Selling Pressure এলেও Zone ভেঙে যেতে পারে।
+
+এই পুরো ক্লাসের মূল ধারণা হলো—ছোট Timeframe-এর Zone তুলনামূলক দুর্বল হতে পারে। তাই আপাতত বড় Timeframe-এর Zone-কে বেশি গুরুত্ব দিতে হবে।
+
+## পৃষ্ঠা ২৪
+
+**1:11:19 — শক্তিশালী Zone সহজে ভাঙে না**
+
+যদি Zone-এর Range এবং তার Leg-out Movement—দুটিই শক্তিশালী হয়, তাহলে সেটি সহজে ভাঙা কঠিন হতে পারে। তখন Zone ভাঙতে আরও শক্তিশালী Buying বা Selling Pressure প্রয়োজন হতে পারে।
+
+তবে কোনো Zone-ই শতভাগ নিশ্চিত নয়। শক্তিশালী Zone-ও ভাঙতে পারে; পার্থক্য হলো, তুলনামূলকভাবে ভাঙার সম্ভাবনা কম হতে পারে। এ কারণেই Trading-কে Probability-এর খেলা বলা হয়।
+
+বক্তা ছোট Timeframe-এর Zone এবং Daily Timeframe-এর Zone-এর Range তুলনা করছেন। Daily Zone-এর Range ছোট পাঁচ মিনিটের Zone-এর তুলনায় অনেক বড়; তাই সেটি তুলনামূলক বেশি শক্তিশালী।
+
+**1:12:01 — Daily Zone বনাম Five-minute Zone**
+
+একজন শিক্ষার্থী জানতে চান, Chart-এর ছবি দেখে কি Stock কেনা যায়? বক্তা বিষয়টি ব্যাখ্যা করে বলেন, Daily Timeframe-এর Zone পাঁচ মিনিটের Zone-এর তুলনায় শক্তিশালী। তাই Daily Zone সহজে ভাঙার কথা নয়।
+
+তবে এর অর্থ এই নয় যে Price ওই Level অতিক্রম করতে পারবে না। আরও বেশি Buyer একসঙ্গে যুক্ত হলে বা শক্তিশালী Buying Pressure এলে Price বড় Movement করতে পারে এবং Zone ভেঙেও যেতে পারে।
+
+**1:12:42 — ছোট Zone কীভাবে Imbalance হয়**
+
+একটি ছোট Zone-এর Range অতিক্রম করতে অনেক সময় সামান্য Buying বা Selling Pressure-ই যথেষ্ট। কতজন একসঙ্গে Buy করছে এবং কতজন Sell করছে—তার ওপর ছোট Zone-এর ভারসাম্য বদলে যেতে পারে।
+
+সুতরাং ছোট Timeframe-এর Zone তুলনামূলক দুর্বল এবং আপাতত সেগুলোকে কম গুরুত্ব দেওয়া উচিত।
+
+**1:13:25 — দুর্বল Zone-ও Support পেলে শক্তিশালী হতে পারে**
+
+শিক্ষার্থীদের মনে প্রশ্ন আসতে পারে—তাহলে Daily, 75-minute, 15-minute বা 5-minute Timeframe-এ কি Trade করা যাবে না? বক্তা বলছেন, অবশ্যই Trade করা যাবে।
+
+কোনো Zone একা দুর্বল হলেও অন্য কোনো শক্তিশালী বিষয় থেকে Support পেলে সেটি কার্যকর হতে পারে। যেমন:
+- 15-minute Zone-এর সঙ্গে Daily Timeframe-এর Support থাকতে পারে।
+- 15-minute Zone Monthly Timeframe-এর Support পেতে পারে।
+- Long Trade-এর ক্ষেত্রে Uptrend-এর Support থাকতে পারে।
+- Short Trade-এর ক্ষেত্রে Downtrend-এর Support থাকতে পারে।
+- Sector থেকেও Support পাওয়া যেতে পারে।
+
+অর্থাৎ যে Timeframe-এ Trade নেওয়া হবে, সেটিকে শক্তিশালী করার জন্য অন্য Timeframe বা Market Context-এর Support খুঁজতে হবে।
+
+## পৃষ্ঠা ২৫
+
+**1:14:06 — প্রথমে বড় Timeframe-এর Zone-এ বেশি গুরুত্ব**
+
+বক্তা বলছেন, শুরুতে সবচেয়ে বেশি মনোযোগ দিতে হবে বড় Timeframe-এর Zone-এ। বড় Timeframe-এর Zone সাধারণত সহজে ভাঙে না।
+
+একই Zone যদি Monthly Timeframe-এর হতো, তাহলে ছোট দেখালেও সেটি কার্যকর হতে পারত। Monthly Chart-এ একটি ছোট Candle-ও পুরো মাসের Buying-Selling-এর ফলাফল বহন করে।
+
+**1:14:49 — Timeframe অনুযায়ী Zone-এর শক্তির ক্রম**
+
+বক্তা আবার জোর দিয়ে বলছেন:
+- Smaller Timeframe-এর Zone তুলনামূলক সহজে Breach হতে পারে।
+- Daily Zone, Minute Timeframe-এর Zone-এর তুলনায় বেশি শক্তিশালী।
+- Weekly Zone Daily-এর তুলনায় বেশি শক্তিশালী।
+- Monthly Zone সবচেয়ে শক্তিশালী—যদি Daily, Weekly ও Monthly এই তিনটি Timeframe তুলনা করা হয়।
+
+এরপর একটি Supply Zone-এর উদাহরণ দিয়ে বিষয়টি আরও পরিষ্কার করা হবে।
+
+**1:15:35 — PNB-এর Monthly Supply Zone**
+
+বক্তা PNB-এর একটি Supply Zone দেখাচ্ছেন। Zone-টি একটি Single Base Candle এবং পরপর তিনটি Leg-out Candle দিয়ে তৈরি। তিনটি Leg-out Candle-ই Monthly Timeframe-এর।
+
+আগের ব্যাখ্যা অনুযায়ী, এই ধরনের Structure Monthly Chart-এ তৈরি হলে সেটি অত্যন্ত শক্তিশালী Zone হতে পারে। একই Movement Daily Chart-এ হলে হয়তো বলা যেত যে Price খুব বেশি দূরত্ব অতিক্রম করেনি; কিন্তু Monthly Chart-এ Origin থেকে Price-এর Movement অনেক বেশি তাৎপর্যপূর্ণ।
+
+**1:16:15 — শক্তিশালী Zone-ও ভাঙতে পারে**
+
+যখন পরপর তিনটি শক্তিশালী Leg-out Candle এবং একটি Single Base Candle থাকে, তখন বক্তার নিয়ম অনুযায়ী Wick-to-Wick Marking-ও বিবেচনা করা যায়।
+
+তবে শক্তিশালী Monthly Zone-এর বিপরীতেও কখনো শক্তিশালী Buying Pressure আসতে পারে। উদাহরণে দেখা যাচ্ছে, পরবর্তী তিনটি Monthly Candle মিলেও যে দূরত্ব অতিক্রম করেছে, তার চেয়ে বড় Movement একটি Monthly Candle তৈরি করেছে। তারপরও Supply Zone তখনও ভাঙেনি।
+
+বক্তা এর কারণ ব্যাখ্যা করতে শুরু করছেন—এই Zone-এর পুরো Monthly Structure এবং তার শক্তির বিষয়টি বুঝতে হবে। আলোচনা পরের পৃষ্ঠায় চলবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 5 — Trading Psychology: Your Mind vs News
 - Raw Transcript: 51 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২০ / ৫১
-- এই Checkpoint: পৃষ্ঠা ১৬–২০
-- Translation commit: `aefe4a8cd23ef4bd417fd7c26a313714651e11f8` — commit ও read-back verified
+- অনূদিত পৃষ্ঠা: ১–২৫ / ৫১
+- এই Checkpoint: পৃষ্ঠা ২১–২৫
+- Translation commit: pending verification
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
