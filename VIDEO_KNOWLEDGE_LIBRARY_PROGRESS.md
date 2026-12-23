@@ -31,7 +31,7 @@ Last verified: 2026-12-23
 | 13 — Advanced Trend Analysis | Yes, 64 pages | 64/64 pages | Committed & verified | Committed & verified | Complete |
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
-| 16 — Sectoral Analysis | Yes, 70 pages | 5/70 pages | In progress; pages 1–5 committed and verified | Pending until translation complete | Next pages 6–10 |
+| 16 — Sectoral Analysis | Yes, 70 pages | 10/70 pages | In progress; pages 1–10 committed and verified | Pending until translation complete | Next pages 11–15 |
 | 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
@@ -1310,3 +1310,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Sector Analysis introduction; speaker's claims and examples attributed to the speaker; Sector Analysis for investment versus trading; Nifty 50 composition; sector and constituent-stock weightage; Nifty Financial Services comparison; high-weightage stocks and possible index impact; Fact Sheet recency check; Index/individual-stock Demand Zone interaction.
 - The speaker's course-specific statement that Sector Analysis receives two Trade Score marks is not a change to the DSE Smart Money Monitor's approved 13-point Technical Points Engine (Sector Support remains its existing 1 point). No Fundamental Analysis rules have been added.
 - Episode 16 progress: 5/70 pages. Next batch: pages 6–10.
+
+
+## Episode 16 translation checkpoint — pages 6–10 — 2026-12-23
+- Original Hindi DOCX pages 6–10 read directly from Library; raw source unchanged.
+- Bangla translation pages 6–10 appended to `02_Bangla_Translations/Episode_16_Bangla_Translation.md`.
+- Translation commit: `4c4800bf7add8575f91e9b6a403079c8c3132544`; fetched back and verified (blob SHA: `38cc7c3113c037a0a5c2b330c485d1f4d9517a5f`).
+- Translation file now contains exactly ten page headings, pages 1–10 in order. All 18 source timestamps from pages 6–10 are present: 16:12 through 27:59.
+- Topics: interaction of Nifty and constituent-stock Demand Zones; Nifty/SBI/Axis Bank examples; relative weightage of Nifty, Bank Nifty and PSU Bank indices; independent stock behaviour; market-direction alignment; multi-stock and multi-sector Demand Zone confluence; speaker's News-event and recovery hypotheses.
+- Speaker's historical price examples and claimed trade success ratios are attributed to the speaker and not treated as verified performance data or guaranteed outcomes.
+- Episode 16 progress: 10/70 pages. Next batch: pages 11–15.
