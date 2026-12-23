@@ -874,3 +874,134 @@ Sideways বা সামান্য Uptrend-এর মধ্যে উপর�
 উপরের Level-এ Entry নিলে Price সেখানে পৌঁছানোর আগেই সামান্য Downtrend তৈরি করতে পারে—এমন আশঙ্কা রয়েছে। Confirmation-এর মাধ্যমে এই অনিশ্চয়তা সামলানো যেতে পারে।
 
 তবে এই মুহূর্তে Execution-এ বড় কোনো সমস্যা দেখা যাচ্ছে না বলে বক্তা মনে করছেন। Monthly Area-এর সঙ্গে Execution যথাযথভাবে মিলে যাচ্ছে কি না, সেটি পরীক্ষা করা হচ্ছে। পৃষ্ঠা ৩০-এর শেষ বাক্যটি অসম্পূর্ণ; পরবর্তী পৃষ্ঠার আলোচনা অনুমান করে যোগ করা হয়নি।
+
+
+---
+
+## পৃষ্ঠা ৩১
+
+**1:18:15 — Weekly Execution-কে Quarterly Location-এর সঙ্গে মিলিয়ে দেখা**
+
+আগের Setup-টিকে আরেকভাবে কাজে লাগানো যায় কি না, বক্তা তা পরীক্ষা করছেন। Weekly Timeframe-এ একটি Intermediate Execution পাওয়া যাচ্ছে। এখানে Wick-to-Wick Range ধরে Execution Mark করা হচ্ছে।
+
+Monthly-এর সঙ্গে Weekly Timeframe ব্যবহার করা যায়—এটি জানা আছে। কিন্তু এই উদাহরণে Weekly Trend নিয়ে কিছুটা সমস্যা ছিল। Weekly Chart-এ ভালো ছবি দেখা গেলেও Trend-এর সঙ্গে Setup পুরোপুরি মিলে যাচ্ছিল না। তাই যদি কেউ এই Trade নিতেই চান, তাহলে Wick-to-Wick-এর বদলে Body-to-Wick Execution বিবেচনা করতে পারেন এবং Stop-loss আগের জায়গার বদলে একটু বেশি নিরাপদ অবস্থানে রাখতে পারেন। বক্তা এটিকে নিশ্চিত নিয়ম নয়, বরং Trade খোঁজার একটি সম্ভাব্য পদ্ধতি হিসেবে দেখাচ্ছেন।
+
+Weekly Execution-কে যথাযথ Location-এর সঙ্গে মিলিয়ে নিতে Quarterly ও Monthly Timeframe পরীক্ষা করা হচ্ছে। Monthly Trend Up বলে মনে হচ্ছে। Quarterly Chart-এ একটি Location পাওয়া যাচ্ছে। সেটি খুব শক্তিশালী না হলেও Base ও যথাযথ Leg-out-এর সংজ্ঞার সঙ্গে মিলে যাচ্ছে; তাই এটিকে Quarterly Demand Zone হিসেবে Mark করা হচ্ছে।
+
+**1:18:57 — Monthly Trend ও Quarterly Demand Zone-এর Confluence**
+
+Monthly ও Quarterly—দুটি Timeframe-এর অবস্থান প্রায় একই জায়গায় মিলছে। Weekly-এর সংশ্লিষ্ট Area-ও Quarterly Area-এর সঙ্গে মিলে যাচ্ছে। ফলে আগে যে Daily MIT Trade নেওয়া উচিত কি না, তা নিয়ে দ্বিধা ছিল, সেখানে এখন একটি যুক্তিসংগত QIT (Quarterly Income Trade) Setup-ও তৈরি হচ্ছে।
+
+QIT Trade-এর ক্ষেত্রে Location, Trend ও Execution-এর সমন্বয় ভালোভাবে মিলে যাচ্ছে বলে বক্তা মনে করছেন। তবে দুটি Trade আলাদা করে নেওয়া হবে, নাকি একই Entry ও Stop-loss ব্যবহার করে একত্রে বিবেচনা করা হবে—সেটিও Trader-এর নিজস্ব পরিকল্পনার বিষয়।
+
+---
+
+## পৃষ্ঠা ৩২
+
+**1:19:39 — QIT ও MIT Trade আলাদাভাবে অথবা একত্রে নেওয়ার পরিকল্পনা**
+
+একটি পদ্ধতি হতে পারে Quarterly Income Trade-এর জন্য Weekly Execution ব্যবহার করা—এখানে Entry এবং তার নিচে Stop-loss। এটি হবে QIT Trade, যেখানে Quarterly Location ও Weekly Execution-এর সমন্বয় রয়েছে।
+
+অন্যদিকে Monthly Income Trade-এর জন্য নিচের Daily Execution Level বিবেচনা করা যেতে পারে। বক্তা বলছেন, চাইলে দুটি Trade-ই নেওয়া যায়। একটি Trade-এ Stop-loss Hit হলেও অন্য Trade-এ Target পাওয়া সম্ভব।
+
+উদাহরণ হিসেবে, একটি Stop-loss এবং অন্যটি Target Hit হলে 2:1 Risk-Reward-এর ক্ষেত্রেও মোট ফল লাভজনক হতে পারে। Target 3:1 হলে সম্ভাব্য লাভ আরও বাড়তে পারে। তবে এটি নির্দিষ্ট উদাহরণের হিসাব; ফল নিশ্চিত নয়।
+
+**1:21:01 — Higher Timeframe Support-এ দুর্বল Daily Setup উন্নত হতে পারে**
+
+Daily Chart-এ যে Setup প্রথমে দুর্বল বা অগোছালো মনে হচ্ছিল, Weekly Timeframe-এ গেলে সেটি তুলনামূলকভাবে পরিষ্কার হচ্ছে। আবার Weekly Setup Quarterly Support-ও পাচ্ছে। ফলে আগের সন্দেহ কিছুটা কমছে।
+
+বক্তা প্রথমে Quarterly Timeframe Mark করছেন। Yearly-তে উল্লেখযোগ্য কিছু নেই বলে সেটি বাদ দেওয়া হচ্ছে। Half-Yearly Timeframe-এ একটি চলমান Trend দেখা যাচ্ছে, তাই সেটিও Mark করা হচ্ছে। Quarterly EMA এবং অন্যান্য Timeframe-এর EMA-ও পরীক্ষা করা হচ্ছে। Monthly ও Weekly Sideways হওয়ায় সেগুলো বাদ দেওয়া হচ্ছে। Daily Trend ওপরে, কিন্তু Long Trade-এর জন্য উপরের অপ্রাসঙ্গিক Area বাদ রাখা হচ্ছে।
+
+**1:21:42 — Quarterly EMA 20-এর Support QIT Trade-কে আরও শক্তিশালী করতে পারে**
+
+উপরের QIT Trade-এ Quarterly Location, Monthly Uptrend এবং Weekly Execution-এর সমন্বয় রয়েছে। এখন দেখা যাচ্ছে, Quarterly EMA 20-ও ওই Trade-কে Support করছে। ফলে এটি অতিরিক্ত একটি সহায়ক Factor।
+
+EMA 20-এর Support ঠিক Proximal Line-এর কাছাকাছি পাওয়া যাচ্ছে। যারা Entry নিয়ে কিছুটা দ্বিধায় আছেন, তারা ভালো Risk-Reward নিশ্চিত করার জন্য Entry আরও নিচে রাখার কথা বিবেচনা করতে পারেন। এতে Entry Miss হওয়ার সম্ভাবনা থাকবে, কিন্তু Stop-loss-এর ঝুঁকি নিলে তুলনামূলক ভালো Risk-Reward পাওয়া যেতে পারে।
+
+---
+
+## পৃষ্ঠা ৩৩
+
+**1:22:23 — Entry ও Stop-loss নিজের Trade Plan অনুযায়ী নির্ধারণ**
+
+একটি Trade-এ একাধিক Execution Level আলাদা করে নেওয়া যায়, অথবা সেগুলোকে একত্রে একটি Trade হিসেবে বিবেচনা করা যায়। Entry, Stop-loss এবং Target—সবকিছু Trader-এর নিজের বোঝাপড়া ও Risk Management অনুযায়ী ঠিক করতে হবে।
+
+বক্তা জানান, তিনি নিজে উদাহরণে দুই ধরনের Trade-ই নিয়েছেন। কিন্তু সবাইকে হুবহু একই Pattern বা Chart Picture অনুসরণ করতে হবে না। কেউ একটি Trade করতে পারেন, কেউ দুটি Trade-এ ভাগ করতে পারেন; কেউ Wick-to-Wick Execution-ও নিতে পারেন। Market Gap বা অন্য পরিস্থিতি অনুযায়ী Entry পরিবর্তনও হতে পারে।
+
+Group-এ কেউ একটি Setup শেয়ার করেছেন বলেই সেটি সবার জন্য একেবারে নিখুঁত হবে—এমন ধরে নেওয়া যাবে না। প্রত্যেকের বিশ্লেষণ ও বোঝাপড়া আলাদা হতে পারে। তাই Entry, Stop-loss এবং Target নিজের পরিকল্পনা অনুযায়ী পরিবর্তন করা যেতে পারে।
+
+**1:23:05 — ১০০টি Trade-এর মাধ্যমে নিজের নিয়ম ও সিদ্ধান্ত উন্নত করা**
+
+বক্তা একটি উদাহরণে সম্ভাব্য Target ও Risk-Reward দেখাচ্ছেন—একটি ক্ষেত্রে প্রায় ৩১ এবং অন্য ক্ষেত্রে প্রায় ৭১-এর সম্ভাব্য ফল উল্লেখ করছেন। তাঁর বক্তব্য হলো, নিজের মতো করে Modification করার আগে Risk-Reward যথেষ্ট আকর্ষণীয় কি না, তা পরীক্ষা করা উচিত।
+
+এভাবে ১০০টি Trade-এ নিয়ম মেনে অনুশীলন ও নিজের সিদ্ধান্তের উন্নতি করতে থাকলে Trader বুঝতে পারবেন কোথায় ভুল হচ্ছে এবং কীভাবে সংশোধন করতে হবে। এই ১০০টি Trade-এর অভিজ্ঞতা থেকে নিজের Trading Process উন্নত করা সম্ভব।
+
+**1:23:48 — নিয়মকে পাশ কাটিয়ে Trade নেওয়া যাবে না**
+
+নিজের সুবিধামতো Entry বা Stop-loss পরিবর্তন করা যায়, কিন্তু মূল Trading Rules পাশ কাটানো যাবে না। যেমন, Trend উপেক্ষা করে শুধু Daily Chart-এ ভালো Execution দেখে Short বা Long নেওয়া ঠিক নয়।
+
+বক্তা আগের উদাহরণে Hindustan Petroleum-এ Daily Chart-ভিত্তিক কয়েকটি Stop-loss-এর কথা উল্লেখ করছেন। আবার কেউ EMA 20-এর আলোচনা শুনে Options-এ Breakout Trade পরিকল্পনা করতে পারেন—কিন্তু সেটিও সামগ্রিক নিয়মের বাইরে গিয়ে করা উচিত নয়।
+
+EMA 20 নিয়ে আলোচনা শেষ করে বক্তা একটি অনুশীলন দিতে যাচ্ছেন: EMA 20-এর Horizontal Line-গুলোর রং পরিবর্তন করে বিভিন্ন Timeframe-এ সেগুলো Mark করতে হবে।
+
+---
+
+## পৃষ্ঠা ৩৪
+
+**1:24:31 — বিভিন্ন Trending Timeframe-এর EMA 20 Mark করার অনুশীলন**
+
+একদিনের জন্য EMA 20-এর Horizontal Line-এর রং পরিবর্তন করতে হবে। এরপর Yearly, Half-Yearly, Quarterly এবং Monthly Timeframe-এ যেখানে Trend রয়েছে, সেখানে EMA 20-এর অবস্থান Horizontal Line দিয়ে Mark করতে হবে।
+
+Daily Timeframe-এ EMA 20-এর অবস্থান প্রতিদিন পরিবর্তিত হতে পারে। আজ কোনো Level-এ থাকলেও পরের দিন Price পরিবর্তনের কারণে EMA Line অন্য জায়গায় চলে যেতে পারে। তাই Daily Line নিয়মিত আপডেট হতে পারে।
+
+**1:25:13 — Daily EMA ও Higher Timeframe EMA-এর পরিবর্তনের পার্থক্য**
+
+কোনো Stock পর্যবেক্ষণ করার সময় EMA Line কোথায় রয়েছে, সেটি দেখা যাবে। Daily EMA 20 আজ যেখানে আছে, পরের দিন Price পরিবর্তনের কারণে সেটি অন্য জায়গায় যেতে পারে। তাই Daily EMA-র Line-এ পরিবর্তন হতে পারে।
+
+অন্যদিকে Weekly EMA সাধারণত সপ্তাহ শেষ হওয়ার আগে বড় পরিবর্তন দেখায় না। Monthly EMA পুরো মাসের Candle গঠনের সঙ্গে পরিবর্তিত হয়; Quarterly EMA-তেও পুরো Quarter-এর সময় লাগে। Yearly, Half-Yearly, Quarterly ও Monthly EMA প্রতিদিন বা প্রতি মিনিটে বারবার পরিবর্তন হয় না।
+
+সুতরাং Trade খোঁজার সময় এই Higher Timeframe EMA-গুলোও Mark করার অভ্যাস করতে হবে।
+
+**1:25:55 — EMA 20 Mark করা যেন মূল Trade Research-এর বিকল্প না হয়**
+
+বক্তা দুটি ভিন্ন Approach-এর কথা বলছেন।
+
+প্রথম Approach: আগে পূর্ণাঙ্গ Research ও Top-down Analysis করে ভালো Trade খুঁজতে হবে। এরপর দেখা হবে, সেই Trade-এ EMA 20-এর Support আছে কি না। থাকলে সেটি অতিরিক্ত একটি Trade Score বা সহায়ক Factor।
+
+দ্বিতীয় Approach: আগে EMA 20-এর অবস্থান দেখে শুধু সেই জায়গাতেই Trade খোঁজার চেষ্টা করা। এতে জোর করে Average মানের Trade-ও ভালো মনে হতে পারে। বক্তার মতে, এটি সম্পূর্ণ ভুল পদ্ধতি।
+
+---
+
+## পৃষ্ঠা ৩৫
+
+**1:26:35 — EMA 20-এর জন্য জোর করে Trade খোঁজা যাবে না**
+
+প্রথমে সম্পূর্ণ Research, Top-down Analysis এবং নিজের Trading Rules অনুযায়ী Trade খুঁজতে হবে। EMA 20-এর Support না থাকলেও যদি Trade-এর সব গুরুত্বপূর্ণ শর্ত পূরণ হয়, তাহলে শুধু EMA Support নেই বলে Trade নিয়ে অতিরিক্ত দুশ্চিন্তা করার দরকার নেই।
+
+Trade খোঁজার পরে যদি EMA 20-এর Support পাওয়া যায়, তাহলে সেটি অতিরিক্ত সুবিধা। এতে Confidence বাড়তে পারে এবং Setup অনুযায়ী 2:1-এর পরিবর্তে 3:1 বা 4:1 Risk-Reward Target বিবেচনা করা যেতে পারে। তবে Target বাড়ানোর সিদ্ধান্তও সম্পূর্ণ Setup ও Risk Management-এর ভিত্তিতে নিতে হবে।
+
+EMA 20 দেখে আগে Trade খোঁজা এবং পরে কোনোভাবে সেটিকে গ্রহণযোগ্য প্রমাণ করার চেষ্টা করা যাবে না।
+
+**1:27:56 — Higher Timeframe-এর Supply ও Demand একসঙ্গে পরীক্ষা**
+
+EMA 20-এর বিষয়টি বোঝার পাশাপাশি Higher Timeframe-এ কোনো গুরুত্বপূর্ণ তথ্য বাদ পড়ছে কি না, সেটিও পরীক্ষা করতে হবে।
+
+Quarterly Demand Zone থেকে Price উপরে উঠছে, কিন্তু উপরের দিকে কিছু বাধাও রয়েছে। Half-Yearly Chart-এ Price Demand ও Supply—দুই Zone-এর মাঝামাঝি অবস্থান করছে। Half-Yearly-তে একটি Temporary Supply Zone রয়েছে। Monthly Timeframe-এও Temporary Supply Zone দেখা যাচ্ছে।
+
+Quarterly Timeframe-এ উল্লেখযোগ্য Supply Zone তেমন দেখা যাচ্ছে না। Monthly-তে অনেকগুলো Candle-সহ একটি বড় Supply Area রয়েছে, যেখান থেকে Price প্রতিক্রিয়া দেখাচ্ছে।
+
+**1:28:38 — Buyer ও Seller-এর শক্তি কাছাকাছি হলে অতিরিক্ত Aggressive হওয়া উচিত নয়**
+
+Downside-এর দিকে কিছু ইতিবাচক বিষয়ও রয়েছে: Quarterly এবং Half-Yearly Demand Zone থেকে Price Support পাচ্ছে। অর্থাৎ Price বর্তমানে Demand ও Supply-এর মাঝামাঝি অবস্থায় রয়েছে।
+
+এ অবস্থায় Higher Timeframe-এর সব Support Seller-এর পক্ষে, অথবা সব Support Buyer-এর পক্ষে—এমন একপাক্ষিক সিদ্ধান্ত নেওয়া যাবে না। দুই পক্ষের শক্তি বিবেচনায় রেখে Trade Plan করতে হবে।
+
+**1:29:19 — সাম্প্রতিক Supply Zone থেকে Reaction-এর কারণে Conservative Approach**
+
+Price সম্প্রতি Half-Yearly ও Quarterly Supply Zone-এর কাছাকাছি থেকে প্রতিক্রিয়া দেখিয়েছে। তাই Entry নেওয়ার ক্ষেত্রে অতিরিক্ত Aggressive হওয়া ঠিক হবে না। বক্তা বলেন, আগের কিছু Aggressive Setup-ও তিনি Conservative Approach-এ পরিবর্তন করেছেন।
+
+এরপর প্রায় দেড় ঘণ্টার Class শেষে তিনি শিক্ষার্থীদের কাছে Break নেওয়া প্রয়োজন কি না জানতে চান।
+
+**1:30:00 — Advanced Trend Analysis-এর পরবর্তী অংশে প্রবেশ**
+
+বেশিরভাগ শিক্ষার্থী Class চালিয়ে যাওয়ার পক্ষে মত দেয়। তাই আপাতত Break না নিয়ে Session চালিয়ে যাওয়ার সিদ্ধান্ত হয়। বক্তা বলেন, Class-এর প্রথম অংশ শেষ হয়েছে; এবার Advanced Trend Analysis-এর পরবর্তী অংশে আরও গভীরভাবে Chart নিয়ে আলোচনা করা হবে।
