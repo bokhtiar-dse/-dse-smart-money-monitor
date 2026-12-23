@@ -1197,7 +1197,11 @@ Price দীর্ঘ সময় ধরে বাড়ার পর Selling Pressur
 
 তিনি বিষয়গুলো পাশাপাশি লিখে Support করছে এমন এবং Support করছে না এমন উপাদানের একটি তালিকা তৈরি করার কথা বলেন। তাঁর মতে, Monthly Demand Zone-সংক্রান্ত কিছু গুরুত্বপূর্ণ Confluence এখনো অনুপস্থিত। তাই Nifty Bank আবার Low তৈরি করতে পারে—এমন সম্ভাবনাকে উপেক্ষা করা উচিত নয়।
 
-বক্তা বলেন, News বা Panic তৈরি হলেও তিনি সেগুলোর প্রতি নির্ভর না করে আগে থেকে Chart Structure পর্যবেক্ষণ করবেন। Ukraine–Russia পরিস্থিতির উদাহরণ টেনে তিনি জানান, পূর্ববর্তী Structure দেখে তিনি আগেই একটি সম্ভাব্য Market Reaction কল্পনা করেছিলেন।
+**2:06:46 — অনুপস্থিত Monthly Demand Zone ও নতুন Low-এর সম্ভাবনা**
+
+বক্তা বলেন, Nifty Private Bank এখনো Monthly Demand Zone-এ আসেনি এবং Nifty Bank-ও Monthly Demand Zone-এ পৌঁছায়নি। তিনি Support করছে এবং করছে না—এমন বিষয়গুলো পাশাপাশি বিবেচনা করছেন। তাঁর মতে, Monthly Demand Zone-এর কিছু গুরুত্বপূর্ণ Confluence অনুপস্থিত; তাই Nifty Bank আবার Low তৈরি করতে পারে—এমন সম্ভাবনা উপেক্ষা করা উচিত নয়।
+
+News বা Panic তৈরি হলেও তিনি সেগুলোর ওপর নির্ভর না করে আগে থেকে Chart Structure পর্যবেক্ষণ করবেন। Ukraine–Russia পরিস্থিতির উদাহরণ টেনে তিনি জানান, পূর্ববর্তী Structure দেখে তিনি আগেই একটি সম্ভাব্য Market Reaction কল্পনা করেছিলেন।
 
 ---
 
@@ -1209,7 +1213,11 @@ Price দীর্ঘ সময় ধরে বাড়ার পর Selling Pressur
 
 তিনি বলেন, যদি সবগুলো Index ও Stock একই সময়ে Demand Zone-এ আসত, তাহলে Current Market Price-এ তাঁর Confidence আরও বেশি হতো। কিন্তু যেহেতু কিছু উপাদান এখনো অনুপস্থিত, তাই বর্তমান অবস্থান থেকেই Nifty Bank নিশ্চিতভাবে Rally করবে—এমন সিদ্ধান্ত নেওয়া যায় না।
 
+**2:08:08 — নতুন Low, সংবাদ-শিরোনাম ও বিনিয়োগকারীর আচরণ**
+
 বক্তা বলেন, HDFC Bank-এর Chart ভালো দেখালেও Nifty Bank আরও একবার নতুন Low তৈরি করে নিচের Demand Zone-এ যেতে পারে। তাঁর ধারণা, ওই নিচের Zone-এ পৌঁছালে বিভিন্ন Index-এর Monthly Demand Zone আবার একসঙ্গে মিলতে পারে।
+
+**2:08:48 — Panic থেকে Recovery: Market Psychology**
 
 তিনি Market News ও Headline-এর মনস্তাত্ত্বিক প্রভাব ব্যাখ্যা করেন। Nifty নতুন Low করলে সংবাদমাধ্যমে সাম্প্রতিক কয়েক মাসের সর্বনিম্ন অবস্থান নিয়ে Headline হতে পারে; বিনিয়োগকারীদের ক্ষতির খবর এবং কোনো বড় Corporate নাম যুক্ত হলে আতঙ্ক আরও বাড়তে পারে। এতে অনেকে Portfolio বিক্রি করতে পারেন। পরে Price কয়েকটি Green Candle দিয়ে Recovery করলে আবার Confidence ফিরে আসে। বক্তা অতীতের US–China উত্তেজনা, Russia–Ukraine যুদ্ধ এবং Covid-পরবর্তী Market Recovery-র উদাহরণ দিয়ে এই Panic–Recovery Cycle ব্যাখ্যা করেন।
 
