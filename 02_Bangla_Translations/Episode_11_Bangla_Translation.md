@@ -833,3 +833,118 @@ Stock-এর তালিকা যত ছোট হবে, প্রতিট�
 বক্তা বলেন, বিভিন্ন Stock-এ নিয়মিত Supply ও Demand Zone তৈরি হতে থাকে। Monthly Candle Close হলে Monthly Marking আবার পর্যালোচনা করতে হবে; Weekly Candle Close হলেও Weekly Marking নতুন করে করতে হবে। এই কাজ করতে হয়, কারণ নতুন Candle Close হওয়ার সঙ্গে Chart-এর Structure ও Zone-এর অবস্থান বদলাতে পারে।
 
 পৃষ্ঠা ৩০-এর শেষ বক্তব্যটি পরবর্তী পৃষ্ঠায় চলমান; এখানে অসম্পূর্ণ অংশ অনুমান করে যোগ করা হয়নি।
+
+
+## পৃষ্ঠা ৩১
+
+**1:19:26-এর ধারাবাহিকতা — সামর্থ্য অনুযায়ী Stock পর্যবেক্ষণ**
+
+বক্তা বলেন, যতটুকু Stock নিয়মিত পর্যবেক্ষণ করার সামর্থ্য আছে, ততটুকুই নিতে হবে। শুধু Marking করার শখে একসঙ্গে ৫০০টি Stock Mark করার দরকার নেই। বরং ৫০টি Stock—অথবা নিজের সামর্থ্য অনুযায়ী ১০০ বা ২০০টি—বেছে নিয়ে সেগুলোর Chart-এ সময় দেওয়া ভালো, যাতে প্রতিটি Candle ও Price Action সম্পর্কে ধীরে ধীরে ধারণা তৈরি হয়।
+
+**1:20:07 — সীমিত Stock-এর Price Action মনে রাখা সহজ**
+
+বক্তা বলেন, দুই-তিন মাসের মধ্যে কয়েকটি Stock-এর Demand ও Supply Zone কোথায় রয়েছে, তা মনে রাখা সম্ভব হতে পারে। উদাহরণ হিসেবে Shriram Finance ও Canara Bank-এর কথা বলেন। কোনো Stock-এর Structure নিজে বিস্তারিত আলোচনা করলে সেটি আরও ভালোভাবে মনে থাকে।
+
+Intraday Trader-দের Stock List আরও ছোট হওয়া উচিত, কারণ তাঁরা ১৫ মিনিটের মতো ছোট Execution Time Frame-এ Trade খোঁজেন। Scalping বা Quick Trading করলেও সীমিত Stock-এ মনোযোগ দেওয়া দরকার।
+
+তিনি বলেন, কেউ কেউ Monthly বা Weekly-এর শক্তিশালী Supply/Demand Zone-এ Price পৌঁছালে Bounce-এর সুযোগ নিয়ে Scalping করেন। এমন Bounce সম্ভব, কিন্তু Price Zone স্পর্শ করেই যে সঙ্গে সঙ্গে Bounce করবে, তার নিশ্চয়তা নেই। Price আরও নিচে যেতে পারে। Scalping-এ Quantity বেশি হলে সামান্য বিপরীত Movement-ও Panic তৈরি করতে পারে এবং Risk Management নষ্ট হতে পারে। ফলে বড় Loss হতে পারে।
+
+**1:21:28 — Beginner-দের নির্ধারিত Trading Style-এ স্থির থাকা**
+
+বক্তা Beginner-দের এসব Advanced Scalping বা Quick Trading চেষ্টা না করার পরামর্শ দেন। আগে শেখানো Trading Style ও নিয়ম কয়েক মাস অনুসরণ করতে বলেন; নতুন নতুন পদ্ধতি নিয়ে পরীক্ষা করার দরকার নেই। এসব উদাহরণ মূলত শেখা বিষয়গুলো প্রয়োগের সময় ভুল Trade এড়াতে সাহায্য করবে।
+
+তিনি একটি Chart-এর উদাহরণ দেন: Price Monthly Supply Zone-এ আঘাত করেছে, একই সঙ্গে Daily Execution-ও বেশ ভালো দেখাচ্ছে। আগের দিকে MIT Long ছিল; এখন একই Stock-এ MIT Short-এর মতো Setup-ও তৈরি হয়েছে।
+
+## পৃষ্ঠা ৩২
+
+**1:21:28-এর ধারাবাহিকতা — একই Stock-এ MIT Long ও MIT Short**
+
+বক্তা বলেন, Trend Sideways হলে এবং সেই অবস্থার সঙ্গে সামঞ্জস্য রেখে পরিষ্কার Trade পাওয়া গেলে সমস্যা নেই। আগের Setup-টি Coincidence বা অতিরিক্ত Confirmation ছাড়াই Trade হিসেবে সাজানো হয়েছিল; এতে Trader নিরাপদ ছিলেন এবং Trade-টি কাজও করেছে। পরের Setup-এ Coincidence আরও স্পষ্ট—ভালো Rally ও Downfall এবং একটি শক্তিশালী Origin দেখা যাচ্ছে।
+
+**1:22:08 — Monthly Location, Weekly Context ও Daily Execution**
+
+বক্তা Chart-এ Weekly Time Frame-এর Candle দেখান এবং Daily Chart-এ আরও বিস্তারিত Structure দেখার কথা বলেন। Price যে জায়গা থেকে নিচে নেমেছে, সেখানে একটি শক্তিশালী Origin রয়েছে। Monthly Location-এর পাশাপাশি Weekly Context-ও পাওয়া যাচ্ছে এবং Daily-তে MIT Short-এর Execution দেখা যাচ্ছে। তাই এটি একটি যুক্তিসংগত MIT Short Setup হতে পারে।
+
+তবে Aggressive হতে গিয়ে একই জায়গায় Long Trade নেওয়া যাবে না। আগের Long Setup-এর Stop Loss Hit হয়েছে—যদিও সেটি দেখতে ভালো এবং Candle Structure পরিষ্কার ছিল। Price Monthly Supply Zone থেকে এবং Monthly Origin-সদৃশ Pending Order Area থেকে নিচে আসছে।
+
+**1:22:50 — Monthly Demand Tested হলে পরবর্তী Target নিয়ে দ্বিধা**
+
+বক্তা প্রশ্ন করেন, Price নিচে নামলে কোথায় Support পেতে পারে? Monthly Demand Zone ইতিমধ্যে Tested এবং Price Monthly Supply থেকে নিচে আসছে। তাহলে কি Weekly Demand Zone পর্যন্ত অপেক্ষা করতে হবে, নাকি কাছের Daily Demand Zone বিবেচনা করা যায়?
+
+**1:23:31 — নতুন Monthly Demand Zone থাকলেও Execution প্রয়োজন**
+
+বক্তা বলেন, এখানে দ্বিধা তৈরি হওয়া স্বাভাবিক—Price কোন Demand Zone পর্যন্ত নামবে, তা নিশ্চিত নয়। যদি Price আরও নিচের নির্দিষ্ট Area পর্যন্ত যায়, তাহলে তিনি Trade না নিয়ে অপেক্ষা করবেন। কিন্তু Rally তৈরি হওয়ার পর নতুন একটি Monthly Demand Zone গঠিত হয়েছে।
+
+তবে শুধু নতুন Demand Zone তৈরি হলেই Trade নেওয়া যাবে না। ওই Zone-এর সঙ্গে মিল রেখে ভালো Execution-ও প্রয়োজন। এখানে তেমন ভালো Execution পাওয়া যাচ্ছে না। কাছের Daily Setup-টিও খুব Aggressive। Price কিছুক্ষণ থেমে সামান্য উপরে উঠলেও 2:1 দিতে পারত—এমন সম্ভাবনা ছিল, কিন্তু তার কোনো নিশ্চয়তা ছিল না।
+
+## পৃষ্ঠা ৩৩
+
+**1:24:12 — সন্দেহজনক Trade বাদ দেওয়া এবং Trade Count সীমিত রাখা**
+
+বক্তা বলেন, কোনো Trade ৭০–৮০ শতাংশ সম্ভাবনাময় মনে হলেও সেটি নিশ্চিত নয়। নিজের মনে পূর্ণ আস্থা না থাকলে Trade নেওয়া উচিত নয়। এ কারণেই তিনি মাসে সীমিত সংখ্যক Trade-এর কথা বলেছেন; না হলে অপ্রয়োজনীয়ভাবে শত শত Trade নেওয়া হয়ে যাবে।
+
+যখন Daily Chart-এ সবকিছু অস্পষ্ট বা দুর্বল মনে হয়, তখন অপেক্ষা করা ভালো।
+
+**1:24:53 — Intermediate Time Frame-এ Execution বিবেচনা**
+
+একজন শিক্ষার্থীর প্রশ্নের প্রসঙ্গে বক্তা বলেন, Intermediate Time Frame অনেক সময় Daily-এর চেয়েও কার্যকর হতে পারে। MIT-এর ক্ষেত্রে সাধারণভাবে Daily Execution নেওয়ার পরামর্শ দেওয়া হয়, কারণ সেখানে Monthly, Weekly ও Daily Context-এর মধ্যে ছোট Area পাওয়া যায়।
+
+তবে কোনো WIT Trade-এ 125-minute Time Frame-এ খুব ভালো ও সংকীর্ণ Execution পাওয়া গেলে এবং Daily Chart-এও প্রায় একই রকম পরিষ্কার Execution থাকলে, কখনো কখনো সেটিও বিবেচনা করা যায়। একইভাবে MIT-এর ক্ষেত্রে Daily-তে Execution না থাকলেও Weekly Chart-এ খুব সংকীর্ণ ও পরিষ্কার Execution পাওয়া গেলে তা বিবেচনা করা সম্ভব।
+
+**1:25:33 — Price Movement-এর পর ক্লান্তি ও Weekly Zone**
+
+বক্তা বলেন, Price দীর্ঘ সময় ধরে নিচে নামলে কোনো একটি Weekly Zone Break করার সময় সেটি কিছুটা ক্লান্ত বা Exhausted হতে পারে। এরপর তিনি একটি উদাহরণ দেন: Chart-এর সব Marking সরিয়ে শুধু বর্তমান Price Action দেখলে Weekly Candle Close হওয়ার পর একটি আকর্ষণীয় DIT Long Setup মনে হতে পারে।
+
+**1:26:18 — পরিষ্কার Weekly Setup-ও কেন ব্যর্থ হতে পারে**
+
+বক্তা বলেন, Chart-এ Leg-in পরিষ্কার, Base Candle-ও সুন্দর এবং Gap-ও রয়েছে—দেখতে খুব ভালো Weekly Setup মনে হতে পারে। তাই Trader ভাবতে পারেন, এখানে Trade নিলে ভালো ফল পাওয়া উচিত। কিন্তু Setup কাজ না করলে তার কারণ হতে পারে, Price আসলে শক্তিশালী Monthly ও Weekly Supply Zone থেকে নিচে আসছে।
+
+এ কারণে Weekly Setup কাজ করেনি। Price-এর যে ছোট ঊর্ধ্বমুখী Movement দেখা গেছে, সেটি হয়তো Weekly Zone-এর কারণেই হয়েছে; Daily Zone একা হলে সম্ভবত সেই Movement ধরে রাখতে পারত না।
+
+**1:26:59 — ছোট Time Frame-এর Trend ভালো দেখালেও সতর্ক থাকা**
+
+বক্তা বলেন, Daily বা 125-minute Chart-এ Trend Up মনে হতে পারে এবং সেখানে Execution-ও থাকতে পারে। কিন্তু Price যদি Monthly ও Weekly Supply Zone থেকে নিচে আসে, তাহলে শুধু ছোট Time Frame-এর ভালো Setup দেখে Risk নেওয়া উচিত নয়। পরবর্তী পৃষ্ঠায় তিনি এই ঝুঁকির বিষয়ে আরও ব্যাখ্যা করেন।
+
+## পৃষ্ঠা ৩৪
+
+**1:26:59-এর ধারাবাহিকতা — Monthly ও Weekly Supply-এর বিপরীতে Trade নয়**
+
+বক্তা বলেন, 125-minute Execution-এ 2:1 পাওয়া গেলেও তিনি এমন Trade-এর Risk নেবেন না, কারণ Price Monthly ও Weekly Supply Zone থেকে নিচে আসছে। Trade সফল হতে পারে, এমনকি পরপর কয়েকটি Trade-ও সফল হতে পারে; তবু তিনি এই ধরনের ঝুঁকি এড়িয়ে চলবেন।
+
+**1:27:41 — Sector Support থাকলে Advanced বিবেচনা**
+
+বক্তা বলেন, বিশেষ Advanced Learning-এর ভিত্তিতে কখনো Trade বিবেচনা করতে হলে দেখতে হবে Nifty Financial Services-এর মতো সংশ্লিষ্ট Index বা Sector থেকে Support আছে কি না। Sector Support থাকলে Trade নিয়ে আরও চিন্তা করা যেতে পারে; অন্যথায় নয়। Sector Support-সহ এসব বিষয় পরবর্তী সময়ে শেখানো হবে বলে তিনি উল্লেখ করেন।
+
+Chart-এর Daily অংশ অস্পষ্ট হলেও Weekly Chart-এ একটি তুলনামূলক সংকীর্ণ Range ও Structure দেখা যাচ্ছে। কেউ চাইলে Weekly Setup বিবেচনা করতে পারেন।
+
+**1:28:33 — নিজের Confidence না থাকলে Trade বাদ দিন**
+
+বক্তা বলেন, Weekly Chart-এ Base Candle থাকলেও Daily Chart যদি অস্পষ্ট মনে হয় এবং নিজের Confidence না আসে, তাহলে Trade সম্পূর্ণ বাদ দেওয়া উচিত। নিজের Confidence বক্তার Confidence-এর সঙ্গে মিলতেই হবে—এমন কোনো কথা নেই।
+
+যে Trade-এ নিজের শেখা নিয়ম অনুযায়ী আস্থা তৈরি হয় না, সেটি বাদ দিলে কোনো ক্ষতি নেই। বরং এতে Trader আরও Selective হন এবং শুধু সেই Trade নেন, যেগুলোতে নিজের পূর্ণ Confidence রয়েছে।
+
+**1:29:14 — অন্যের Trade Copy না করে নিজের Analysis-কে অগ্রাধিকার**
+
+বক্তা বলেন, অন্য কারও View নিজের শেখা ধারণার সঙ্গে না মিললে সেই Trade এড়িয়ে চলতে হবে। অন্য Trader-এর অভিজ্ঞতা, Risk Management, Capital, ভবিষ্যৎ পরিকল্পনা এবং Options-সংক্রান্ত চিন্তা আপনার জানা নাও থাকতে পারে। কেউ হয়তো Consolidation-এর জন্য অপেক্ষা করছেন, Cash-এ থাকতে চাইছেন, অথবা পরবর্তী Expiry নিয়ে আলাদা পরিকল্পনা করেছেন।
+
+তাই অন্যের Trade Setup দেখে নিজের Confidence না থাকা সত্ত্বেও Trade নেওয়া উচিত নয়। নিজের Analysis ও Risk Management-কে অগ্রাধিকার দিতে হবে।
+
+**1:30:43 — TVS MOTORS Example**
+
+বক্তা TVS Motors-এর উদাহরণ শুরু করেন। তিনি Stock-টিকে নিজের পছন্দের Stock হিসেবে উল্লেখ করেন এবং বলেন, Price অনেক উপরে উঠে গেছে। এরপর তিনি Yearly Demand Zone থেকে Price-এর Rally–Base–Rally Movement দেখাতে শুরু করেন।
+
+## পৃষ্ঠা ৩৫
+
+**1:30:43-এর ধারাবাহিকতা — TVS Motors: Yearly Demand থেকে Rally**
+
+বক্তা বলেন, Price একটি Yearly Demand Zone থেকে উপরে উঠেছে। Rally–Base–Rally ধরনের Demand Zone থেকে Price শক্তিশালীভাবে উপরে গেছে এবং পরে All-Time High-এ পৌঁছেছে। All-Time High-এ যাওয়ার পর নতুন একটি Yearly Demand Zone তৈরি হয়েছে, যা আগের বছরের Candle Close-এর পর গঠিত হয়েছে।
+
+**1:31:24 — Half-Yearly Supply Zone ও নতুন Monthly Demand**
+
+Price যখন Yearly Demand Zone থেকে উপরে উঠছিল, তখন Half-Yearly Time Frame-এ একটি Supply Zone ছিল। বক্তা সেটি Chart-এ Mark করেন। Price ওই Supply Zone-এ পৌঁছানোর সময় একটি নতুন Monthly Demand Zone তৈরি করেছে।
+
+**1:32:06 — Supply Zone Break হওয়ার আগে কী ঘটেছিল**
+
+বক্তা বলেন, পুরো বিষয়টি সহজ করে ব্যাখ্যা করবেন। Price Yearly Demand Zone থেকে উপরে আসছিল এবং Half-Yearly Supply Zone-এর দিকে যাচ্ছিল। প্রথমে মনে হতে পারে Supply Zone-টি Break হয়ে গেছে। কিন্তু Break হওয়ার ঠিক আগে কী ঘটেছিল, সেটি লক্ষ্য করতে হবে।
+
+তিনি Reference-এর জন্য একটি Vertical Line আঁকেন, যাতে Daily Chart-এ কোন সময়ের Price Action দেখতে হবে তা পরিষ্কার থাকে। এই ব্যাখ্যা পৃষ্ঠা ৩৫-এর শেষে অসম্পূর্ণ অবস্থায় রয়েছে; পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
