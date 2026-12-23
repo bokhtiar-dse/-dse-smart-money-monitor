@@ -758,13 +758,112 @@ Proximal Line-এর সংজ্ঞা হলো—সব Base Candle-এর �
 
 এবার Distal Line-এর সংজ্ঞা হলো—সব Base Candle-এর মধ্যে সর্বনিম্ন Wick। এই উদাহরণে সেই অবস্থান নির্ধারণ করতে হবে।
 
+
+## পৃষ্ঠা ১৬–২০ (মূল DOCX পৃষ্ঠা ১৬–২০)
+
+**50:02 — Demand Zone-এর Proximal ও Distal Line নির্ধারণ**
+
+সব Base Candle-এর মধ্যে যে Candle-এর Wick সবচেয়ে নিচে নেমেছে, সেটিই Distal Line নির্ধারণ করবে। উদাহরণে তৃতীয় Candle-এর সর্বনিম্ন Wick এখানে, দ্বিতীয় Candle-এরটি এখানে এবং প্রথম Candle-এরটি এখানে। সব Base Candle-এর সর্বোচ্চ Body অনুযায়ী Proximal Line এবং সর্বনিম্ন Wick অনুযায়ী Distal Line বসালে Demand Zone-এর Marking সম্পন্ন হবে।
+
+Proximal ও Distal Line সঠিকভাবে বসাতে পারলে Zone প্রস্তুত। Entry কোথায় নিতে হবে, Stop Loss কোথায় দিতে হবে এবং Target কোথায় রাখতে হবে—এসব এখনো আলোচনা করা হয়নি; পরবর্তী ক্লাসে আলোচনা হবে। আজকের কাজ শুধু Zone Marking। Daily timeframe-এ ধাপে ধাপে এগোনোর পাশাপাশি Zone বৈধ কি না, সেটিও পরীক্ষা করতে হবে।
+
+**50:45 — তিনটি Base Candle বনাম একটি Base Candle**
+
+আগের উদাহরণে তিনটি Base Candle ধরে Marking দেখানো হয়েছিল। কিন্তু বাস্তব পরিস্থিতিতে যদি এখানে একটি মাত্র Base Candle থাকে, তাহলে Leg-in, Base এবং Leg-out—এই তিনটি অংশ চিহ্নিত করতে হবে। একটিমাত্র Base Candle হলে সেই Candle-এর সর্বোচ্চ Body হবে Proximal Line এবং সর্বনিম্ন Wick হবে Distal Line। Horizontal Line বসাতে Ctrl+H ব্যবহার করা হচ্ছে।
+
+যাঁরা আগের Recording দেখেছেন, তাঁরা Distal Line-এর ব্যতিক্রমী Marking বা অন্য Advanced বিষয় নিয়ে এখনই বিভ্রান্ত হবেন না। পরবর্তী সময়ে সেগুলো আলোচনা করা হবে। নতুন শিক্ষার্থীদের সঙ্গে নিয়েই ধাপে ধাপে এগোনো হবে, যাতে সবার ভিত্তি শক্ত হয়।
+
+**52:06 — Demand Zone Mark করার পর পরবর্তী Zone খোঁজা**
+
+এভাবে প্রথম Demand Zone তৈরি হলো। একটি Demand Zone Mark করার পর আরেকটি Demand Zone Mark করতেই হবে—এমন কোনো নিয়ম নেই। তবে অনুশীলনের জন্য চার্টে আরও Zone খুঁজে Mark করা যেতে পারে। যত বেশি Chart Practice হবে, ভিত্তি তত শক্ত হবে।
+
+কোনো Zone Mark করার পর প্রথমে যাচাই করতে হবে সেটি Valid কি না। এজন্য Freshness পরীক্ষা করতে হবে।
+
+**52:47 — Freshness যাচাইয়ের মূল নিয়ম**
+
+Leg-out Candle-এর পর ভবিষ্যতে কোনো Candle Proximal Line স্পর্শ করে আবার উপরের দিকে চলে গেছে কি না, সেটি দেখতে হবে। Leg-out-এর পর থেকে যদি Price কখনো Proximal Line স্পর্শ না করে, তাহলে Zone Fresh।
+
+**53:30 — কখন Zone Tested হবে**
+
+ধরা যাক, Leg-out-এর পর Price নিচে নেমে Proximal Line পর্যন্ত এলো, সেটি Touch করল এবং তারপর আবার উপরে উঠে গেল। তাহলে বোঝা হবে Pending Order Pick হয়ে গেছে এবং Zone ইতিমধ্যে Play Out বা Tested হয়েছে। এ ধরনের Zone আর বিবেচনা করা হবে না।
+
+অর্থাৎ, Leg-out Candle-এর পর Price যদি Proximal Line Touch করে সেখান থেকে আবার উপরে চলে যায়, তাহলে Zone-টি Tested। সেই Zone-এ আর Trade নেওয়া উচিত নয়।
+
+**54:10 — Zone একবার Tested হলে কেন বাদ দিতে হবে**
+
+প্রশ্ন হতে পারে—একবার Price Zone-এর শুধু Proximal Line পর্যন্ত এসেছে; কিন্তু পুরো Zone জুড়ে তো Pending Order থাকতে পারে। অবশ্যই থাকতে পারে। তারপরও এখানে নিয়ম হলো, আমরা সেই জায়গাটিই নিতে চাই যেখানে প্রথমবার সবচেয়ে বেশি Pending Order থাকার সম্ভাবনা রয়েছে। দ্বিতীয়বার বা তৃতীয়বার Price ফিরে এলে অবশিষ্ট Order আছে কি না, তা নিয়ে বারবার হিসাব করা হবে না। একবার Zone Tested হয়ে গেলে সেটি বাদ দিতে হবে।
+
+**54:52 — Body-to-Wick Marking**
+
+আগের ক্লাসে পুরো Candle Range ধরে Zone Mark করা হয়েছিল। পুরো Range বিবেচনা করাও সম্ভব। কিন্তু এখন যে পদ্ধতি শেখানো হচ্ছে, সেটি হলো Body-to-Wick Marking।
+
+এই পদ্ধতিতে:
+- Proximal Line বসবে Base Candle-এর Body-এর ভিত্তিতে।
+- Distal Line বসবে Base Candle-এর Wick-এর ভিত্তিতে।
+
+কারণ, শক্তিশালী Bounce Back যেখানে হয়েছে, সেখানে Pending Order-এর ঘনত্ব বেশি থাকার ধারণা করা হয়। Candle-এর High তৈরি হওয়ার পর Price নিচে নেমে এসে নিচে Close করলে বোঝা যায় High থেকে Selling Pressure এসেছে। তাই সব সময় Wick-এর একেবারে উপরে Line বসানো হবে—এমন নয়। Body থেকে Wick পর্যন্ত অংশে Pending Order থাকতে পারে।
+
+পরবর্তী সময়ে কিছু ক্ষেত্রে Wick-to-Wick Marking-ও করা হবে। সেটি সহজ: Candle-এর High-এ একটি Line এবং Low-তে আরেকটি Line বসাতে হয়।
+
+**56:15 — এই পর্যায়ে Body-to-Wick নিয়মই অনুসরণ করতে হবে**
+
+আজকের বিশ্লেষণ, Theory এবং Homework—সবই Body-to-Wick Marking অনুসারে করতে হবে। Zone Fresh না Tested, সেটিও এই পদ্ধতিতে পরীক্ষা করতে হবে।
+
+একটি প্রশ্ন হতে পারে—Price Zone-এ এলেই কি Zone Tested হয়ে যাবে? না। শুধু Zone-এ প্রবেশ করলেই Tested বলা হচ্ছে না। Price Proximal Line Touch করে সেখান থেকে আবার উপরে চলে গেলে Tested হবে। Price যদি কেবল Zone-এ প্রবেশ করে এবং এখনো সেখান থেকে বেরিয়ে না যায়, তাহলে সেটি আমাদের প্রত্যাশিত পরিস্থিতি হতে পারে; তখনই Zone বাদ দেওয়া হবে না।
+
+**57:36 — Fresh Zone চেনার সহজ উদাহরণ**
+
+Leg-out Candle চিহ্নিত করুন। এরপর দেখুন, Leg-out-এর পর Price Proximal Line Touch করেছে কি না। Touch না করলে Zone Fresh হিসেবে বিবেচনা করুন। আপাতত এই সহজ নিয়মটিই মনে রাখতে হবে। পরবর্তী ক্লাসে এই জায়গা থেকেই উদাহরণ দিয়ে প্রশ্ন করা হবে।
+
+**58:21 — দ্বিতীয় Demand Zone খোঁজা**
+
+আরেকটি Demand Zone খুঁজতে হলে আগের মতোই নিচের দিকে যেতে হবে। যে জায়গা পর্যন্ত পরীক্ষা করা হয়েছে, সেখানে কিছু না পেলে Reference হিসেবে একটি Horizontal Line নেওয়া যায়। তারপর সেই Line বরাবর বাম দিকে গিয়ে পরবর্তী Price Section খুঁজতে হবে।
+
+এখানে একটি Green Exciting Candle পাওয়া যাচ্ছে। Candle-টি Reference Line-এর ওপরে Close করলেও এখনই সেটিকে বাদ দেওয়া যাবে না; Opening Price কোথায় আছে, সেটিও দেখতে হবে। Gap-এর ক্ষেত্রে পরে আলাদা আলোচনা হবে।
+
+**59:02 — DBR Pattern শনাক্ত করা**
+
+এখানে Opening Price নিচের দিকে রয়েছে, তাই উদাহরণটি বিবেচনা করা যায়। Explosive বা Green Exciting Candle পাওয়ার পর পরবর্তী ধাপ হলো Zone-এর তিনটি Component Mark করা।
+
+এখানে তিনটি Component আছে কি না দেখুন। Pattern-টি হলো DBR—Drop, Base, Rally। এখানে একটি Base Candle রয়েছে। তাই সেই Base Candle-এর ভিত্তিতেই Proximal ও Distal Line বসাতে হবে।
+
+**1:00:26 — Demand Zone 2 Marking**
+
+একটি Base Candle থাকায় সেটির সর্বোচ্চ Body হবে Proximal Line এবং সর্বনিম্ন Wick হবে Distal Line। এভাবে Demand Zone 2 তৈরি হলো।
+
+তবে Zone-টি বিবেচনা করা যাবে কেবল তখনই, যখন এটি Fresh থাকবে। Leg-out Candle-এর পর Price Proximal Line Touch করেছে কি না পরীক্ষা করতে হবে। এখানে Proximal Line কখনো Touch হয়নি, তাই Zone-টি Fresh। এটিকে Demand Zone 2 হিসেবে রাখা যায়।
+
+**1:01:07 — Demand Zone 1 ও 2-এর Line-এর নাম দেওয়া**
+
+Reference হিসেবে আঁকা Horizontal Line মুছে ফেলতে হবে, যাতে Chart-এ বিভ্রান্তি না থাকে। Demand Zone 1-এর Proximal ও Distal Line-কে P1 এবং D1 নামে চিহ্নিত করা হয়েছে। Demand Zone 2-এর জন্যও আলাদা নাম দিতে হবে।
+
+Chart-এ একই নামের একাধিক Line রাখা যায় না। তাই সংক্ষিপ্তভাবে P2 ও D2 ব্যবহার করা হচ্ছে। চাইলে সম্পূর্ণ Proximal Line 2 এবং Distal Line 2 নামও লেখা যায়।
+
+**1:02:34 — Horizontal Line-এর Properties পরিবর্তন**
+
+Line-এর ওপর Double Click করলে Properties খুলবে। সেখানে Line-এর নাম পরিবর্তন করা যায়। একই জায়গা থেকে Color এবং Thickness-ও নিজের প্রয়োজন অনুযায়ী পরিবর্তন করা যায়। উদাহরণে Line-এর Thickness 2 করা হয়েছে এবং Color Green রাখা হয়েছে। Distal Line 2-এর নাম D2 দেওয়া হয়েছে।
+
+এভাবে Demand Zone 1 এবং Demand Zone 2 আলাদা করে চিহ্নিত করা হলো।
+
+**1:03:16 — আরও Demand Zone খোঁজার পদ্ধতি**
+
+দুটি Zone-এর মাঝখানে Formula রেখে দিলে Marking পরিষ্কার থাকবে। ভবিষ্যতে আরও Demand Zone খুঁজতে হলে আগের মতোই Reference Line বরাবর বাম দিকে যেতে হবে। যে অংশ পর্যন্ত পরীক্ষা করা হয়েছে, তার আগের Price Action ভুলে গিয়ে পরবর্তী Candle বা Price Section থেকে নতুন করে অনুসন্ধান শুরু করতে হবে।
+
+সেখানে কিছু না পেলে আরও নিচে যেতে হবে। এভাবে একাধিক Zone পাওয়া যেতে পারে, আবার কোনো Zone নাও পাওয়া যেতে পারে। Chart ধীরে ধীরে Scroll করে পরবর্তী Price Action খুঁজতে হবে।
+
+**1:04:39 — কতটুকু Historical Data পরীক্ষা করতে হবে**
+
+প্রশ্ন হতে পারে, কত দূর পর্যন্ত Chart-এর History পরীক্ষা করতে হবে? দুটি Demand Zone পাওয়া গেলে কি থেমে যেতে হবে, নাকি আরও খুঁজতে হবে?
+
+এখন মূল উদ্দেশ্য হলো Practice। কোনো Stock-এর Chart-এ যতগুলো Demand Zone আছে, সেগুলো Mark করার অনুশীলন করতে হবে। Chart-কে Left-Right করা, Zoom In এবং Zoom Out করে প্রতিটি Candle ও Price Action গভীরভাবে পর্যবেক্ষণ করতে হবে। এভাবেই Zone চেনার দক্ষতা তৈরি হবে।
+
 ---
 
 ## Checkpoint Status
 
 - Episode: 3 — Demand & Supply Zone Marking
-- অনূদিত পৃষ্ঠা: ১–১৫ / ৪৫
-- পরবর্তী পৃষ্ঠা: ১৬
+- অনূদিত পৃষ্ঠা: ১–২০ / ৪৫
+- পরবর্তী পৃষ্ঠা: ২১–২৫
 - Technical Points Research: এখনো তৈরি হয়নি
 - Trading Strategy Research: এখনো তৈরি হয়নি
 - Raw Hindi Transcript: অপরিবর্তিত
