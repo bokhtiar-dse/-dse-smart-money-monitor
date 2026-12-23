@@ -190,7 +190,181 @@ MA যদি 3 থেকে 6-এর মধ্যে থাকে এবং র�
 
 ---
 
+## পৃষ্ঠা ৬
 
+**15:38 — অন্য Chart-এও সপ্তম Candle ও Moving Average-এর অবস্থান চিহ্নিত করুন**
+
+বর্তমান Candle-টিকেও গণনায় অন্তর্ভুক্ত করতে হবে। এভাবে সপ্তম Candle নির্ধারণ করে সেটির ওপর Vertical Line বসাতে হবে। Vertical Line যেখানে Moving Average-কে Intersect করছে, সেই Intersection Point-এ একটি Horizontal Line দিতে হবে।
+
+আবারও Clock-এর ধারণাটি মনে রাখতে হবে—12, 3 এবং 6। বক্তা এখন 6 থেকে 9 বা 9 থেকে 12-এর অবস্থান নিয়ে আলাদা করে কিছু লিখছেন না। কারণ Price Action সবসময় সামনে এগোয়; পেছনের দিকে ফিরে যায় না। তাই Moving Average-এর অবস্থান বিচার করার সময় আমাদের Focus থাকবে 12 থেকে 6-এর মধ্যবর্তী অংশে।
+
+**16:19 — Clock-এর পেছনের অংশ নিয়ে চিন্তা করার প্রয়োজন নেই**
+
+Moving Average ঘুরে গিয়ে 6 থেকে 9-এর মধ্যে বা 9 থেকে 12-এর মধ্যে চলে যাবে—এ ধরনের পরিস্থিতি নিয়ে এখানে Focus করতে হবে না। আমাদের বিশ্লেষণের জন্য Clock-এর সামনের অংশ, অর্থাৎ 12 থেকে 6-এর মধ্যবর্তী অংশই গুরুত্বপূর্ণ।
+
+এখন Chart-এর Trend কী, তা শিক্ষার্থীদের জিজ্ঞাসা করা হচ্ছে। পদ্ধতিটি খুব সহজ। ভবিষ্যতে হয়তো বারবার Vertical Line আঁকারও প্রয়োজন হবে না; সরাসরি Candle গুনে Moving Average-এর অবস্থান দেখা যাবে।
+
+**16:59 — Current Moving Average-এর রং ও অবস্থান দেখে Trend বোঝা**
+
+সপ্তম Candle ধরে Moving Average-এর অবস্থান দেখুন। Moving Average যদি Green দেখা যায়, তাহলে Uptrend; সাম্প্রতিক অবস্থায় Red দেখা গেলে Downtrend; আর রং Mixed হলে Sideways Trend।
+
+Practice করতে করতে এই কাজ দ্রুত করা যাবে। দুই দিনের মধ্যেই অনুশীলনের মাধ্যমে অনেক বেশি দ্রুত Trend শনাক্ত করা সম্ভব হবে এবং বারবার Vertical Line আঁকার প্রয়োজন কমে যাবে।
+
+একটি গুরুত্বপূর্ণ বিষয় হলো—Weekly Timeframe-এ Uptrend থাকলেই সব Timeframe-এ Uptrend থাকবে, এমন নয়। প্রতিটি Timeframe-এর Trend আলাদা হতে পারে এবং পরিবর্তিতও হতে পারে।
+
+**17:40 — Weekly ও Daily Timeframe-এ Trend আলাদা হতে পারে**
+
+উদাহরণ হিসেবে Weekly Chart-এ Uptrend দেখা গেলেও একই Chart Daily Timeframe-এ পরিবর্তন করলে সেখানে Downtrend দেখা যেতে পারে।
+
+Daily Chart-এ আবার সপ্তম Candle চিহ্নিত করতে হবে। Vertical Line যেখানে Moving Average-কে Intersect করছে, সেটি Clock-এর 3 থেকে 6-এর মধ্যবর্তী অবস্থানে থাকলে Trend Downtrend হবে।
+
+অর্থাৎ Weekly Timeframe-এর Uptrend দেখে Daily Timeframe-এও Uptrend ধরে নেওয়া যাবে না।
+
+## পৃষ্ঠা ৭
+
+**18:21 — Monthly Chart-এও Trend আলাদাভাবে পরীক্ষা করুন**
+
+এবার Monthly Timeframe-এ দেখা হচ্ছে। এখানে Moving Average-এর অবস্থান অনুযায়ী Trend এখনো Uptrend। এটি Sideways হয়নি।
+
+Sideways Trend তখনই হবে, যখন Moving Average নির্ধারিত Reference Line-এর প্রায় Parallelভাবে চলবে। উদাহরণ হিসেবে যদি Line এভাবে Parallelভাবে চলে, তাহলে সপ্তম Candle-এর অবস্থান ও Intersection দেখে বোঝা যাবে Moving Average ওই Reference Line-এর প্রায় সমান্তরাল। তখন Trend Sideways হিসেবে বিবেচিত হবে।
+
+**19:03 — কোন Timeframe-এ Trend দেখতে হবে, সেটি পরে নির্ধারণ হবে**
+
+একজন শিক্ষার্থী জানতে চাইছেন, কোন Timeframe-এ Trend দেখতে হবে বা কোনটি উপযুক্ত Timeframe হবে। বক্তা বলছেন, এখনো Timeframe নির্বাচন নিয়ে আলোচনা শুরু হয়নি। আপাতত শুধু Trend কীভাবে Identify করতে হয়, সেটি বোঝা হচ্ছে। কোন Timeframe-এ Trade Setup নেওয়া হবে, সেটি Trading Purpose-এর ওপর নির্ভর করবে।
+
+**19:44 — কেন সপ্তম Candle ব্যবহার করা হচ্ছে**
+
+সব Step লিখে সময় নষ্ট করতে হবে কি না, সে বিষয়ে বক্তা বলছেন, Class শেষে তিনি নিজে সবকিছু লিখে Screenshot Group-এ দিয়ে দেবেন।
+
+একটি প্রশ্ন এসেছে—সপ্তম Candle কেন নেওয়া হচ্ছে? বক্তার বক্তব্য অনুযায়ী, সপ্তম Candle Trend সম্পর্কে সবচেয়ে ভালো ধারণা দেয়। ২০ বা ৫০ Candle-ও নেওয়া যেত, কিন্তু তাঁর মতে সপ্তম Candle-এর ভিত্তিতে Simple Moving Average Trend সম্পর্কে ভালো ধারণা দেয়।
+
+এভাবেই Trend Analysis সম্পন্ন হলো। বিষয়টি আগের দিনের Class-এ শেখানোর কথা থাকলেও আগের Class অনেক দীর্ঘ হয়ে গিয়েছিল, তাই আজ আলোচনা করা হচ্ছে।
+
+**20:25 — আজকের নতুন Topic শুরু**
+
+আজকের Topic শুরু করা হচ্ছে। এটি আজকের Class-এরই অংশ। মূল বিষয় হলো Different Timeframe-এ Trading করা।
+
+**20:34 — Multiple Time Frame Analysis**
+
+আজকের Topic-এর নাম Multiple Time Frame Analysis।
+
+## পৃষ্ঠা ৮
+
+**20:34 — Multiple Time Frame Analysis কেন প্রয়োজন**
+
+এখন পর্যন্ত আমরা একটি Single Timeframe-এ Chart দেখেছি এবং সেই Timeframe-এই Trade Setup Plan করেছি। Entry ও Stop-loss-ও একই Timeframe-এ নির্ধারণ করেছি। সেই Timeframe Daily, Weekly অথবা Monthly—যেকোনোটি হতে পারত।
+
+একই Timeframe-এ Demand Zone ও Supply Zone Mark করেছি এবং সেগুলোর ভিত্তিতে Entry, Stop-loss ও Target Plan করতে শিখেছি।
+
+**21:15 — Professional Trader একাধিক Timeframe ব্যবহার করেন**
+
+Professional Trader-রা সাধারণত সবকিছু একটি Single Timeframe-এ Plan করেন না। তাঁরা একাধিক Timeframe ব্যবহার করেন এবং সেগুলোর তথ্য একত্র করে ভালো Trade Plan তৈরি করেন।
+
+প্রথমে একটি Timeframe ব্যবহার করা হয় Overall বা Bigger Picture দেখার জন্য—আমাদের Buyer হওয়া উচিত, নাকি Seller। এই Timeframe আমাদের Trading Purpose অনুযায়ী Stock-এর সামগ্রিক দিক সম্পর্কে ধারণা দেয়। যেমন, পরবর্তী চার-পাঁচ দিনের জন্য Stock-টি দেখলে আমাদের Buyer হওয়া উচিত, নাকি Seller—সেটি বোঝা।
+
+**21:55 — Trend দিয়ে Overall View যাচাই করা**
+
+এরপর অন্য একটি Timeframe নির্বাচন করে Trend দেখা হয়। আমরা যদি Buying Plan করি, তাহলে সেই Plan-কে Uptrend Support করছে কি না, তা যাচাই করতে হবে। Selling Plan করলে Downtrend সেটিকে Support করছে কি না, সেটিও দেখতে হবে।
+
+এই Trend-এর ধারণা অন্য একটি Timeframe থেকে নেওয়া হয়। এরপর তৃতীয় Timeframe-এ Entry, Stop-loss এবং Target Plan করা হয়।
+
+এখন পর্যন্ত আমরা একটি Timeframe-এই সবকিছু করছিলাম। Marking-এর পদ্ধতি একই থাকবে, Entry ও Stop-loss নির্ধারণের ধারণাও একই থাকবে; শুধু Timeframe-গুলো আলাদা হবে।
+
+**22:36 — তিনটি Timeframe-এর Set Trading Style অনুযায়ী তৈরি হবে**
+
+Multiple Timeframe Analysis-এর সুবিধা Class চলার সঙ্গে সঙ্গে পরিষ্কার হবে। Professional Trader-রা বিভিন্ন Timeframe-এর Approach ব্যবহার করেন। প্রথমে ভালো Trade Identify করেন এবং Trend Analysis করেন; এরপর উপযুক্ত Timeframe-এ Entry, Stop-loss ও Target Plan করেন।
+
+এই Timeframe-এর Set নির্ভর করে Trader-এর ধরন ও Trading Purpose-এর ওপর—তিনি Intraday Trader, Swing Trader, নাকি দীর্ঘ সময়ের জন্য Trade করেন।
+
+**23:17 — Trading Purpose অনুযায়ী Timeframe নির্বাচন**
+
+কেউ এক-দুই মাসের জন্য Trade করতে পারেন, আবার কেউ Investment-এর উদ্দেশ্যে Trade করতে পারেন। Trading Purpose অনুযায়ী Timeframe-এর Set আলাদা হবে।
+
+বক্তা একটি Excel Sheet খুলছেন। সেখানে প্রথমে Trading Purpose লেখা হচ্ছে। এরপর আরও কয়েকটি বিষয় যোগ করা হচ্ছে—Location Timeframe, Trending Timeframe এবং Execution Timeframe।
+
+অর্থাৎ মোট তিনটি Timeframe:
+1. Location Timeframe
+2. Trending Timeframe
+3. Execution Timeframe
+
+**23:59 — Location, Trending ও Execution Timeframe**
+
+Location Timeframe-কে Higher Timeframe-ও বলা হয়। Trending Timeframe হলো মাঝের Timeframe এবং Execution Timeframe হলো Lower Timeframe। পরবর্তী অংশে এগুলোর কাজ আরও বিস্তারিতভাবে ব্যাখ্যা করা হবে।
+
+## পৃষ্ঠা ৯
+
+**24:42 — HTF, ITF ও LTF-এর নাম**
+
+Execution Timeframe-কে Lower Timeframe বলা হয়। মাঝের Timeframe-টি হলো Intermediate Timeframe। এভাবে তিন ধরনের Timeframe পাওয়া যায়:
+- Higher Timeframe (HTF)
+- Intermediate Timeframe (ITF)
+- Lower Timeframe (LTF)
+
+এগুলো সংক্ষেপে HTF, ITF এবং LTF নামে পরিচিত। এই নামগুলো প্রতিটি শব্দের প্রথম অক্ষর থেকে নেওয়া হয়েছে।
+
+**25:22 — Timeframe-গুলোর বিকল্প নাম**
+
+Higher Timeframe-কে Location Timeframe বা Curve Timeframe-ও বলা হয়। Intermediate Timeframe-কে Trending Timeframe বলা হয় এবং Lower Timeframe-কে Execution Timeframe বলা হয়।
+
+নামগুলো আলাদা হলেও এগুলো একই তিনটি Timeframe-এর ভিন্ন পরিচয়। তাই মনে রাখতে হবে—একটি Higher, একটি Lower এবং এ দুটির মাঝখানে একটি Intermediate Timeframe থাকবে।
+
+এখন দেখা যাক, এই তিনটি Timeframe-এর কাজ কী।
+
+**26:02 — Higher Timeframe-এর কাজ: Long নাকি Short View**
+
+Higher Timeframe-এ আমরা Overall Picture দেখব—এই Stock-এ আমাদের Buyer হওয়া উচিত, নাকি Seller।
+
+এই কারণেই একে Location বা Curve Timeframe বলা হয়। Location/Curve Timeframe আমাদের ধারণা দেয়, Stock সম্পর্কে আমাদের View Long হবে, নাকি Short।
+
+Trending Timeframe-এ Trend পরীক্ষা করতে হবে। আর Execution বা Lower Timeframe-এ Entry, Stop-loss এবং Target Plan করতে হবে।
+
+**26:45 — Trading Purpose অনুযায়ী তিনটি Timeframe সাজানো**
+
+এই তিনটি Timeframe কীভাবে কাজ করবে, তা নির্ভর করবে Trading Purpose-এর ওপর।
+
+বক্তা উদাহরণ হিসেবে কয়েক ধরনের Trading Purpose-এর তালিকা তৈরি করছেন। প্রথমে Hourly Income Trade, তারপর Daily Income Trade এবং Weekly Income Trade রাখা হচ্ছে। Table-টি সহজ করে সাজানো হবে, যাতে কোনো Confusion না থাকে।
+
+**27:28 — আরও বড় Trading Purpose যোগ করা যেতে পারে**
+
+পরবর্তী সময়ে এই Table আরও বড় করা যেতে পারে। Weekly-এর পর Monthly, তারপর Quarterly, Half-yearly এবং Yearly Timeframe-ও যোগ করা সম্ভব। আপাতত Table-টি ছোট রাখা হচ্ছে।
+
+## পৃষ্ঠা ১০
+
+**28:09 — চার ধরনের Trading Purpose-এর সংক্ষিপ্ত নাম**
+
+এখন আপাতত চার ধরনের Trading Purpose নিয়ে আলোচনা করা হবে:
+1. Hourly Income Trade
+2. Daily Income Trade
+3. Weekly Income Trade
+4. Monthly Income Trade
+
+ভবিষ্যতে প্রয়োজন হলে এই তালিকা আরও বাড়ানো যাবে।
+
+Higher বা Location Timeframe-এ Trading Purpose অনুযায়ী একই ধরনের Timeframe নেওয়া হবে। যেমন, Trading Purpose যদি Hourly হয়, তাহলে এখানে 60 Minutes লেখা হবে। Trading Purpose Daily হলে Daily, Weekly হলে Weekly এবং Monthly হলে Monthly লেখা হবে।
+
+একইভাবে Quarterly, Half-yearly বা Yearly Income Trade হলে Location Timeframe-এ যথাক্রমে Quarterly, Half-yearly বা Yearly লেখা হবে।
+
+**28:49 — Intermediate Timeframe এক ধাপ ছোট হবে**
+
+Timeframe-গুলো বড় থেকে ছোট—Descending Order-এ সাজানো। প্রথমে Higher, এরপর Intermediate, এরপর Lower Timeframe।
+
+তাই Intermediate Timeframe নির্ধারণের সময় Higher Timeframe থেকে এক ধাপ নিচে নামতে হবে।
+
+Monthly-এর এক ধাপ নিচে Weekly—এটি সহজ। কিন্তু 60 Minutes-এর এক ধাপ নিচে 59 বা 55 Minutes নেওয়া হবে না। এর জন্য উপযুক্ত Lower Timeframe হলো 15 Minutes।
+
+**29:29 — Lower Timeframe নির্বাচন**
+
+এরপর আরও এক ধাপ নিচে গেলে পরবর্তী উপযুক্ত Lower Timeframe হবে 5 Minutes।
+
+Daily Income Trade-এর ক্ষেত্রে Intermediate Timeframe কী হবে? আগের Table-এ যে 60 Minutes ছিল, সেটি Intermediate Timeframe-এ বসবে। এরপর আরও এক ধাপ নিচে গিয়ে Lower Timeframe নির্ধারণ করতে হবে।
+
+**30:10 — Daily ও Weekly Trade-এর Timeframe সাজানো**
+
+এখন Table-এ Daily Timeframe-টি Intermediate/পরবর্তী ধাপে বসানো হচ্ছে এবং 60 Minutes-কে তার নিচের Timeframe হিসেবে রাখা হচ্ছে।
+
+এরপর Weekly Income Trade-এর ক্ষেত্রে কোন Timeframe কোথায় বসবে, তা একই Descending Order-এর Logic অনুযায়ী সাজাতে হবে। বক্তা শিক্ষার্থীদের পরবর্তী ঘরে কোন Timeframe বসবে, তা বলতে বলছেন। আলোচনা পরবর্তী পৃষ্ঠায় চলবে।
+
+---
 
 ## পৃষ্ঠা ১১
 
@@ -354,8 +528,6 @@ Ctrl + R চাপলে Mouse Cursor-এর সঙ্গে Retracement Tool �
 Demand Zone-এর দৈর্ঘ্য ছোট এবং Supply Zone-এর দৈর্ঘ্য তুলনামূলক বড় হলেও এতে তিনটি সমান অংশ ভাগ করার নিয়ম বদলাবে না। Zone-এর নিজস্ব Marking Base Candle-এর নিয়ম অনুযায়ীই থাকবে। বক্তা এখান থেকে পরবর্তী ব্যাখ্যায় এগোচ্ছেন; আলোচনা পরবর্তী পৃষ্ঠায় চলবে।
 
 ---
-
-
 
 ## পৃষ্ঠা ১৬
 
@@ -551,8 +723,6 @@ Location Timeframe-এ Normal Demand ও Supply Zone গ্রহণযোগ্
 
 ---
 
-
-
 ## পৃষ্ঠা ২১
 
 **তিনটি Demand Zone-ই কখনো কখনো কাজ করতে পারে**
@@ -704,230 +874,8 @@ Location Timeframe এবং Trending Timeframe—এই দুইটি মি�
 - Episode: 7 — Multiple Time Frame Analysis
 - Raw Transcript: 52 পৃষ্ঠা
 - অনূদিত পৃষ্ঠা: ১–২৫ / ৫২
-- এই Checkpoint: পৃষ্ঠা ২১–২৫
+- সর্বশেষ Checkpoint: পৃষ্ঠা ২১–২৫
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
-
-## Checkpoint Status
-
-- Episode: 7 — Multiple Time Frame Analysis
-- Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২৫ / ৫২
-- এই Checkpoint: পৃষ্ঠা ২১–২৫
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
-
-## Checkpoint Status
-
-- Episode: 7 — Multiple Time Frame Analysis
-- Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২০ / ৫২
-- এই Checkpoint: পৃষ্ঠা ১৬–২০
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
-
-## Checkpoint Status
-
-- Episode: 7 — Multiple Time Frame Analysis
-- Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–১৫ / ৫২
-- এই Checkpoint: পৃষ্ঠা ১১–১৫
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ১৬–২০
-
-
-## পৃষ্ঠা ৬
-
-**15:38 — অন্য Chart-এও সপ্তম Candle ও Moving Average-এর অবস্থান চিহ্নিত করুন**
-
-বর্তমান Candle-টিকেও গণনায় অন্তর্ভুক্ত করতে হবে। এভাবে সপ্তম Candle নির্ধারণ করে সেটির ওপর Vertical Line বসাতে হবে। Vertical Line যেখানে Moving Average-কে Intersect করছে, সেই Intersection Point-এ একটি Horizontal Line দিতে হবে।
-
-আবারও Clock-এর ধারণাটি মনে রাখতে হবে—12, 3 এবং 6। বক্তা এখন 6 থেকে 9 বা 9 থেকে 12-এর অবস্থান নিয়ে আলাদা করে কিছু লিখছেন না। কারণ Price Action সবসময় সামনে এগোয়; পেছনের দিকে ফিরে যায় না। তাই Moving Average-এর অবস্থান বিচার করার সময় আমাদের Focus থাকবে 12 থেকে 6-এর মধ্যবর্তী অংশে।
-
-**16:19 — Clock-এর পেছনের অংশ নিয়ে চিন্তা করার প্রয়োজন নেই**
-
-Moving Average ঘুরে গিয়ে 6 থেকে 9-এর মধ্যে বা 9 থেকে 12-এর মধ্যে চলে যাবে—এ ধরনের পরিস্থিতি নিয়ে এখানে Focus করতে হবে না। আমাদের বিশ্লেষণের জন্য Clock-এর সামনের অংশ, অর্থাৎ 12 থেকে 6-এর মধ্যবর্তী অংশই গুরুত্বপূর্ণ।
-
-এখন Chart-এর Trend কী, তা শিক্ষার্থীদের জিজ্ঞাসা করা হচ্ছে। পদ্ধতিটি খুব সহজ। ভবিষ্যতে হয়তো বারবার Vertical Line আঁকারও প্রয়োজন হবে না; সরাসরি Candle গুনে Moving Average-এর অবস্থান দেখা যাবে।
-
-**16:59 — Current Moving Average-এর রং ও অবস্থান দেখে Trend বোঝা**
-
-সপ্তম Candle ধরে Moving Average-এর অবস্থান দেখুন। Moving Average যদি Green দেখা যায়, তাহলে Uptrend; সাম্প্রতিক অবস্থায় Red দেখা গেলে Downtrend; আর রং Mixed হলে Sideways Trend।
-
-Practice করতে করতে এই কাজ দ্রুত করা যাবে। দুই দিনের মধ্যেই অনুশীলনের মাধ্যমে অনেক বেশি দ্রুত Trend শনাক্ত করা সম্ভব হবে এবং বারবার Vertical Line আঁকার প্রয়োজন কমে যাবে।
-
-একটি গুরুত্বপূর্ণ বিষয় হলো—Weekly Timeframe-এ Uptrend থাকলেই সব Timeframe-এ Uptrend থাকবে, এমন নয়। প্রতিটি Timeframe-এর Trend আলাদা হতে পারে এবং পরিবর্তিতও হতে পারে।
-
-**17:40 — Weekly ও Daily Timeframe-এ Trend আলাদা হতে পারে**
-
-উদাহরণ হিসেবে Weekly Chart-এ Uptrend দেখা গেলেও একই Chart Daily Timeframe-এ পরিবর্তন করলে সেখানে Downtrend দেখা যেতে পারে।
-
-Daily Chart-এ আবার সপ্তম Candle চিহ্নিত করতে হবে। Vertical Line যেখানে Moving Average-কে Intersect করছে, সেটি Clock-এর 3 থেকে 6-এর মধ্যবর্তী অবস্থানে থাকলে Trend Downtrend হবে।
-
-অর্থাৎ Weekly Timeframe-এর Uptrend দেখে Daily Timeframe-এও Uptrend ধরে নেওয়া যাবে না।
-
-## পৃষ্ঠা ৭
-
-**18:21 — Monthly Chart-এও Trend আলাদাভাবে পরীক্ষা করুন**
-
-এবার Monthly Timeframe-এ দেখা হচ্ছে। এখানে Moving Average-এর অবস্থান অনুযায়ী Trend এখনো Uptrend। এটি Sideways হয়নি।
-
-Sideways Trend তখনই হবে, যখন Moving Average নির্ধারিত Reference Line-এর প্রায় Parallelভাবে চলবে। উদাহরণ হিসেবে যদি Line এভাবে Parallelভাবে চলে, তাহলে সপ্তম Candle-এর অবস্থান ও Intersection দেখে বোঝা যাবে Moving Average ওই Reference Line-এর প্রায় সমান্তরাল। তখন Trend Sideways হিসেবে বিবেচিত হবে।
-
-**19:03 — কোন Timeframe-এ Trend দেখতে হবে, সেটি পরে নির্ধারণ হবে**
-
-একজন শিক্ষার্থী জানতে চাইছেন, কোন Timeframe-এ Trend দেখতে হবে বা কোনটি উপযুক্ত Timeframe হবে। বক্তা বলছেন, এখনো Timeframe নির্বাচন নিয়ে আলোচনা শুরু হয়নি। আপাতত শুধু Trend কীভাবে Identify করতে হয়, সেটি বোঝা হচ্ছে। কোন Timeframe-এ Trade Setup নেওয়া হবে, সেটি Trading Purpose-এর ওপর নির্ভর করবে।
-
-**19:44 — কেন সপ্তম Candle ব্যবহার করা হচ্ছে**
-
-সব Step লিখে সময় নষ্ট করতে হবে কি না, সে বিষয়ে বক্তা বলছেন, Class শেষে তিনি নিজে সবকিছু লিখে Screenshot Group-এ দিয়ে দেবেন।
-
-একটি প্রশ্ন এসেছে—সপ্তম Candle কেন নেওয়া হচ্ছে? বক্তার বক্তব্য অনুযায়ী, সপ্তম Candle Trend সম্পর্কে সবচেয়ে ভালো ধারণা দেয়। ২০ বা ৫০ Candle-ও নেওয়া যেত, কিন্তু তাঁর মতে সপ্তম Candle-এর ভিত্তিতে Simple Moving Average Trend সম্পর্কে ভালো ধারণা দেয়।
-
-এভাবেই Trend Analysis সম্পন্ন হলো। বিষয়টি আগের দিনের Class-এ শেখানোর কথা থাকলেও আগের Class অনেক দীর্ঘ হয়ে গিয়েছিল, তাই আজ আলোচনা করা হচ্ছে।
-
-**20:25 — আজকের নতুন Topic শুরু**
-
-আজকের Topic শুরু করা হচ্ছে। এটি আজকের Class-এরই অংশ। মূল বিষয় হলো Different Timeframe-এ Trading করা।
-
-**20:34 — Multiple Time Frame Analysis**
-
-আজকের Topic-এর নাম Multiple Time Frame Analysis।
-
-## পৃষ্ঠা ৮
-
-**20:34 — Multiple Time Frame Analysis কেন প্রয়োজন**
-
-এখন পর্যন্ত আমরা একটি Single Timeframe-এ Chart দেখেছি এবং সেই Timeframe-এই Trade Setup Plan করেছি। Entry ও Stop-loss-ও একই Timeframe-এ নির্ধারণ করেছি। সেই Timeframe Daily, Weekly অথবা Monthly—যেকোনোটি হতে পারত।
-
-একই Timeframe-এ Demand Zone ও Supply Zone Mark করেছি এবং সেগুলোর ভিত্তিতে Entry, Stop-loss ও Target Plan করতে শিখেছি।
-
-**21:15 — Professional Trader একাধিক Timeframe ব্যবহার করেন**
-
-Professional Trader-রা সাধারণত সবকিছু একটি Single Timeframe-এ Plan করেন না। তাঁরা একাধিক Timeframe ব্যবহার করেন এবং সেগুলোর তথ্য একত্র করে ভালো Trade Plan তৈরি করেন।
-
-প্রথমে একটি Timeframe ব্যবহার করা হয় Overall বা Bigger Picture দেখার জন্য—আমাদের Buyer হওয়া উচিত, নাকি Seller। এই Timeframe আমাদের Trading Purpose অনুযায়ী Stock-এর সামগ্রিক দিক সম্পর্কে ধারণা দেয়। যেমন, পরবর্তী চার-পাঁচ দিনের জন্য Stock-টি দেখলে আমাদের Buyer হওয়া উচিত, নাকি Seller—সেটি বোঝা।
-
-**21:55 — Trend দিয়ে Overall View যাচাই করা**
-
-এরপর অন্য একটি Timeframe নির্বাচন করে Trend দেখা হয়। আমরা যদি Buying Plan করি, তাহলে সেই Plan-কে Uptrend Support করছে কি না, তা যাচাই করতে হবে। Selling Plan করলে Downtrend সেটিকে Support করছে কি না, সেটিও দেখতে হবে।
-
-এই Trend-এর ধারণা অন্য একটি Timeframe থেকে নেওয়া হয়। এরপর তৃতীয় Timeframe-এ Entry, Stop-loss এবং Target Plan করা হয়।
-
-এখন পর্যন্ত আমরা একটি Timeframe-এই সবকিছু করছিলাম। Marking-এর পদ্ধতি একই থাকবে, Entry ও Stop-loss নির্ধারণের ধারণাও একই থাকবে; শুধু Timeframe-গুলো আলাদা হবে।
-
-**22:36 — তিনটি Timeframe-এর Set Trading Style অনুযায়ী তৈরি হবে**
-
-Multiple Timeframe Analysis-এর সুবিধা Class চলার সঙ্গে সঙ্গে পরিষ্কার হবে। Professional Trader-রা বিভিন্ন Timeframe-এর Approach ব্যবহার করেন। প্রথমে ভালো Trade Identify করেন এবং Trend Analysis করেন; এরপর উপযুক্ত Timeframe-এ Entry, Stop-loss ও Target Plan করেন।
-
-এই Timeframe-এর Set নির্ভর করে Trader-এর ধরন ও Trading Purpose-এর ওপর—তিনি Intraday Trader, Swing Trader, নাকি দীর্ঘ সময়ের জন্য Trade করেন।
-
-**23:17 — Trading Purpose অনুযায়ী Timeframe নির্বাচন**
-
-কেউ এক-দুই মাসের জন্য Trade করতে পারেন, আবার কেউ Investment-এর উদ্দেশ্যে Trade করতে পারেন। Trading Purpose অনুযায়ী Timeframe-এর Set আলাদা হবে।
-
-বক্তা একটি Excel Sheet খুলছেন। সেখানে প্রথমে Trading Purpose লেখা হচ্ছে। এরপর আরও কয়েকটি বিষয় যোগ করা হচ্ছে—Location Timeframe, Trending Timeframe এবং Execution Timeframe।
-
-অর্থাৎ মোট তিনটি Timeframe:
-1. Location Timeframe
-2. Trending Timeframe
-3. Execution Timeframe
-
-**23:59 — Location, Trending ও Execution Timeframe**
-
-Location Timeframe-কে Higher Timeframe-ও বলা হয়। Trending Timeframe হলো মাঝের Timeframe এবং Execution Timeframe হলো Lower Timeframe। পরবর্তী অংশে এগুলোর কাজ আরও বিস্তারিতভাবে ব্যাখ্যা করা হবে।
-
-## পৃষ্ঠা ৯
-
-**24:42 — HTF, ITF ও LTF-এর নাম**
-
-Execution Timeframe-কে Lower Timeframe বলা হয়। মাঝের Timeframe-টি হলো Intermediate Timeframe। এভাবে তিন ধরনের Timeframe পাওয়া যায়:
-- Higher Timeframe (HTF)
-- Intermediate Timeframe (ITF)
-- Lower Timeframe (LTF)
-
-এগুলো সংক্ষেপে HTF, ITF এবং LTF নামে পরিচিত। এই নামগুলো প্রতিটি শব্দের প্রথম অক্ষর থেকে নেওয়া হয়েছে।
-
-**25:22 — Timeframe-গুলোর বিকল্প নাম**
-
-Higher Timeframe-কে Location Timeframe বা Curve Timeframe-ও বলা হয়। Intermediate Timeframe-কে Trending Timeframe বলা হয় এবং Lower Timeframe-কে Execution Timeframe বলা হয়।
-
-নামগুলো আলাদা হলেও এগুলো একই তিনটি Timeframe-এর ভিন্ন পরিচয়। তাই মনে রাখতে হবে—একটি Higher, একটি Lower এবং এ দুটির মাঝখানে একটি Intermediate Timeframe থাকবে।
-
-এখন দেখা যাক, এই তিনটি Timeframe-এর কাজ কী।
-
-**26:02 — Higher Timeframe-এর কাজ: Long নাকি Short View**
-
-Higher Timeframe-এ আমরা Overall Picture দেখব—এই Stock-এ আমাদের Buyer হওয়া উচিত, নাকি Seller।
-
-এই কারণেই একে Location বা Curve Timeframe বলা হয়। Location/Curve Timeframe আমাদের ধারণা দেয়, Stock সম্পর্কে আমাদের View Long হবে, নাকি Short।
-
-Trending Timeframe-এ Trend পরীক্ষা করতে হবে। আর Execution বা Lower Timeframe-এ Entry, Stop-loss এবং Target Plan করতে হবে।
-
-**26:45 — Trading Purpose অনুযায়ী তিনটি Timeframe সাজানো**
-
-এই তিনটি Timeframe কীভাবে কাজ করবে, তা নির্ভর করবে Trading Purpose-এর ওপর।
-
-বক্তা উদাহরণ হিসেবে কয়েক ধরনের Trading Purpose-এর তালিকা তৈরি করছেন। প্রথমে Hourly Income Trade, তারপর Daily Income Trade এবং Weekly Income Trade রাখা হচ্ছে। Table-টি সহজ করে সাজানো হবে, যাতে কোনো Confusion না থাকে।
-
-**27:28 — আরও বড় Trading Purpose যোগ করা যেতে পারে**
-
-পরবর্তী সময়ে এই Table আরও বড় করা যেতে পারে। Weekly-এর পর Monthly, তারপর Quarterly, Half-yearly এবং Yearly Timeframe-ও যোগ করা সম্ভব। আপাতত Table-টি ছোট রাখা হচ্ছে।
-
-## পৃষ্ঠা ১০
-
-**28:09 — চার ধরনের Trading Purpose-এর সংক্ষিপ্ত নাম**
-
-এখন আপাতত চার ধরনের Trading Purpose নিয়ে আলোচনা করা হবে:
-1. Hourly Income Trade
-2. Daily Income Trade
-3. Weekly Income Trade
-4. Monthly Income Trade
-
-ভবিষ্যতে প্রয়োজন হলে এই তালিকা আরও বাড়ানো যাবে।
-
-Higher বা Location Timeframe-এ Trading Purpose অনুযায়ী একই ধরনের Timeframe নেওয়া হবে। যেমন, Trading Purpose যদি Hourly হয়, তাহলে এখানে 60 Minutes লেখা হবে। Trading Purpose Daily হলে Daily, Weekly হলে Weekly এবং Monthly হলে Monthly লেখা হবে।
-
-একইভাবে Quarterly, Half-yearly বা Yearly Income Trade হলে Location Timeframe-এ যথাক্রমে Quarterly, Half-yearly বা Yearly লেখা হবে।
-
-**28:49 — Intermediate Timeframe এক ধাপ ছোট হবে**
-
-Timeframe-গুলো বড় থেকে ছোট—Descending Order-এ সাজানো। প্রথমে Higher, এরপর Intermediate, এরপর Lower Timeframe।
-
-তাই Intermediate Timeframe নির্ধারণের সময় Higher Timeframe থেকে এক ধাপ নিচে নামতে হবে।
-
-Monthly-এর এক ধাপ নিচে Weekly—এটি সহজ। কিন্তু 60 Minutes-এর এক ধাপ নিচে 59 বা 55 Minutes নেওয়া হবে না। এর জন্য উপযুক্ত Lower Timeframe হলো 15 Minutes।
-
-**29:29 — Lower Timeframe নির্বাচন**
-
-এরপর আরও এক ধাপ নিচে গেলে পরবর্তী উপযুক্ত Lower Timeframe হবে 5 Minutes।
-
-Daily Income Trade-এর ক্ষেত্রে Intermediate Timeframe কী হবে? আগের Table-এ যে 60 Minutes ছিল, সেটি Intermediate Timeframe-এ বসবে। এরপর আরও এক ধাপ নিচে গিয়ে Lower Timeframe নির্ধারণ করতে হবে।
-
-**30:10 — Daily ও Weekly Trade-এর Timeframe সাজানো**
-
-এখন Table-এ Daily Timeframe-টি Intermediate/পরবর্তী ধাপে বসানো হচ্ছে এবং 60 Minutes-কে তার নিচের Timeframe হিসেবে রাখা হচ্ছে।
-
-এরপর Weekly Income Trade-এর ক্ষেত্রে কোন Timeframe কোথায় বসবে, তা একই Descending Order-এর Logic অনুযায়ী সাজাতে হবে। বক্তা শিক্ষার্থীদের পরবর্তী ঘরে কোন Timeframe বসবে, তা বলতে বলছেন। আলোচনা পরবর্তী পৃষ্ঠায় চলবে।
-
----
-
-## Checkpoint Status
-
-- Episode: 7 — Multiple Time Frame Analysis
-- Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–১০ / ৫২
-- এই Checkpoint: পৃষ্ঠা ৬–১০
-- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
-- Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ১১–১৫
-
