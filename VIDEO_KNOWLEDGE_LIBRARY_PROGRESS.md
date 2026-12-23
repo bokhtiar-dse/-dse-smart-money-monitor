@@ -869,3 +869,10 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 10 ends mid-discussion about the narrowing Price/EMA gap; no continuation invented.
 - Raw Hindi DOCX remains unchanged.
 - Episode 13 translation progress: 10/64 pages. Next batch: pages 11–15.
+
+
+## Episode 13 checkpoint audit correction — pages 1–10 — 2026-12-23
+- Re-fetched the translation after the pages 6–10 commit and checked the page-heading format using Bengali numerals.
+- Exactly 10 headings were found: ১, ২, ৩, ৪, ৫, ৬, ৭, ৮, ৯, ১০; sequential 1–10: PASS.
+- Source timestamps for pages 6–10 checked: all 18 timestamps present.
+- Translation commit remains `4b19d7ab5c4c0c7749fc1944067bd10bc7f7200c`; fetched blob SHA `3e260f0bb0df8c9c679c1a8c1094f55922d4536f`.
