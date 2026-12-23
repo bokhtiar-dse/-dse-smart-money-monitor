@@ -882,6 +882,10 @@ News সাধারণ মানুষের কাছে পরে প্র�
 
 Demand Zone-এর Structure-এ যে ধরনের বৈচিত্র্য আছে, Supply Zone-এও একই ধরনের Structure থাকে। বক্তা Distribution of Buying-এর ধারণা ব্যাখ্যা করে বলেন, Price সবসময় Explosive বা Exciting Candle দিয়ে ওপরে যায় না; কখনো ধারাবাহিক Base Candle তৈরি করেও ওপরে উঠতে পারে। কয়েকটি Daily Candle মিলে একটি Weekly Candle-এর সমতুল্য Price Action তৈরি করতে পারে। তবে Daily Chart-এ একই Price Movement যদি শুধু Base Candle-এর পর Base Candle হয়, তাহলে সেখানে চিহ্নিত Zone দুর্বল হতে পারে; কারণ Pending Order এক জায়গায় কেন্দ্রীভূত না থেকে বিভিন্ন Level-এ ছড়িয়ে থাকতে পারে।
 
+**1:27:47 — ওপরের Demand Zone Break হওয়ার পর Lower Level-এর সম্ভাবনা**
+
+বক্তা ব্যাখ্যা করেন, Price যখন নিচের Demand Zone-এ ফিরে আসে, তার আগে ওপরের Demand Zone Break হওয়া মানে ওপরের Zone-টি Selling Pressure-এর একটি অংশ শোষণ করেছে। তাই নিচের Level-এর Demand Zone-এর কার্যকর হওয়ার সম্ভাবনা তুলনামূলক বেশি হতে পারে।
+
 **1:28:27 — দুর্বল Zone ও Practical Logic**
 
 বক্তা বলেন, ষষ্ঠ ক্লাস পর্যন্ত যে Foundation তৈরি হয়েছে, সেটি বিভিন্ন উদাহরণে প্রয়োগ করতে হবে। কোনো Zone-এর Leg-in Candle পুরোপুরি আদর্শ না হলেই Zone-এর Strength একেবারে নেই—এমন নয়। প্রধান বিষয় হলো একটি যথাযথ, ভালো ও Explosive Leg-out Candle আছে কি না।
