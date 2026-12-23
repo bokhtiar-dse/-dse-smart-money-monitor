@@ -551,16 +551,175 @@ Location Timeframe-এ Normal Demand ও Supply Zone গ্রহণযোগ্
 
 ---
 
+
+
+## পৃষ্ঠা ২১
+
+**তিনটি Demand Zone-ই কখনো কখনো কাজ করতে পারে**
+
+আগের তিনটি Zone-এর মধ্যে Trend ইত্যাদি সব শর্ত ঠিক থাকলে ভবিষ্যতে একাধিকবার Entry নেওয়ার সুযোগও তৈরি হতে পারে। আবার তিনটি Zone-এর মধ্যে একটি Zone-ই ভালো হতে পারে। এমনও হতে পারে, তিনটিই দুর্বল; তখন তিনটিই বাদ দিতে হবে।
+
+**1:05:02 — Current Price-এর অবস্থান বদলালেও Trend প্রতিবার Check করতে হবে**
+
+Trend প্রতিবার Check করার কারণটি বোঝা জরুরি। ধরা যাক, Monthly Chart-এ Price Equilibrium-এ থাকায় Trend Check করা হয়েছিল। কিন্তু Price যদি Low on the Curve-এর কাছাকাছি থাকত, তাহলেও কি Trend Check করা হতো না? বাস্তবে Price একটি Section-এর Boundary-র একেবারে কাছে থাকতে পারে। উদাহরণে 5079-এর আশেপাশের Line-এ Price কখনো Equilibrium-এ, কখনো Low on the Curve-এ ঢুকছে।
+
+Price এক মুহূর্তে Equilibrium-এ, পরের মুহূর্তে Low on the Curve-এ চলে যেতে পারে। তাই শুধু Section বদলেছে বলে একবার Trend Check করব, আর অন্য Section-এ গেলেই আর Check করব না—এমন করা যাবে না।
+
+**1:05:44 — Current Market Price নয়, Execution Zone-এর Location গুরুত্বপূর্ণ**
+
+Trend সবসময় Check করতে হবে—Price Low on the Curve-এ থাকুক বা Very Low on the Curve-এ থাকুক।
+
+আরও একটি Practical বিষয় হলো, Daily Timeframe-এ যে Trade Setup Plan করছি, সেই Execution Zone কোন Section-এ রয়েছে, সেটিও দেখতে হবে। উদাহরণে Demand Zone 1 এবং Demand Zone 2 Low on the Curve-এ, আর Demand Zone 3 Very Low on the Curve-এ রয়েছে।
+
+Equilibrium-এর সীমানা 33.33 থেকে 66.66-এর মধ্যবর্তী Area। তাই Zone-গুলোর অবস্থান বুঝতে হবে। Entry যখন পাওয়া যাবে, তখন Price কোন Section-এ থাকবে—এটি Current Market Price-এর অবস্থানের চেয়ে বেশি গুরুত্বপূর্ণ হতে পারে।
+
+**1:06:26 — Execution-এর সময় Price কোন Section-এ থাকবে**
+
+Demand Zone 1 ও Demand Zone 2 Low on the Curve-এ; Demand Zone 3 Very Low on the Curve-এ। যদি কোনো Zone Equilibrium-এ থাকত, তাহলে সেই অনুযায়ী বিবেচনা করা হতো।
+
+ধরা যাক, কেউ আজ Trade Plan করলেন—Entry এবং Stop-loss নির্ধারণ করলেন। Monthly Chart-এ Price Equilibrium-এ ছিল, Trend Check করে Uptrend পাওয়া গেছে। কিন্তু পরের দিন Price কিছুটা নিচে নেমে 5078-এর কাছাকাছি চলে এলো।
+
+**1:07:08 — Price Low on the Curve-এ গেলেও Trend Check বাদ দেওয়া যাবে না**
+
+কেউ যদি পরের দিন প্রথমবার Stock-টি Open করেন এবং দেখেন Price Low on the Curve-এ রয়েছে, তাহলে শুধু এই কারণে Random Buy করা যাবে না যে Low on the Curve-এর Action Buy লেখা আছে। তখনও Trend Check করতে হবে।
+
+অর্থাৎ Execution কোন Section-এ হচ্ছে—Low on the Curve নাকি Very Low on the Curve—সেটি গুরুত্বপূর্ণ; শুধু Current Market Price-এর অবস্থান দেখে সিদ্ধান্ত নেওয়া যথেষ্ট নয়।
+
+## পৃষ্ঠা ২২
+
+**1:07:48 — Trend-এর সঙ্গে থাকা সবচেয়ে যুক্তিসংগত**
+
+মূল বিষয়টি হলো, Current Market Price কোথায় আছে, তার চেয়ে Execution Zone কোথায় রয়েছে সেটি বেশি গুরুত্বপূর্ণ হতে পারে। তাই প্রতিবার Trend Check করা উচিত এবং সাধারণভাবে Trend-এর সঙ্গে Trade করাই ভালো।
+
+একটি প্রচলিত কথা আছে—“Trend is your friend until it bends।” অর্থাৎ Trend পরিবর্তিত না হওয়া পর্যন্ত Trend-এর সঙ্গে থাকা উচিত। Trend-এর বিপরীতে Trade করা সাধারণত বুদ্ধিমানের কাজ নয়। ভবিষ্যতে Trend-এর বিপরীতে কখনো Trade করা যায় কি না, সেটিও শেখানো হবে; তবে স্বাভাবিকভাবে Trend-এর দিকেই Trade করা উচিত।
+
+**1:08:29 — খুব শক্তিশালী Setup হলে ব্যতিক্রম হতে পারে, তবে বিরল**
+
+কখনো কোনো Trade Setup এতটাই ভালো হতে পারে এবং Very Low on the Curve-এ থাকতে পারে যে Trader মনে করতে পারেন, Downtrend থাকলেও Setup কাজ করতে পারে। এমন ক্ষেত্রে বিশেষ Confidence থেকে কেউ কখনো Trend উপেক্ষা করার কথা ভাবতে পারেন।
+
+তবে বক্তার সুপারিশ হলো, অধিকাংশ সময়—প্রায় ৯৫% ক্ষেত্রে—Trend-কে Favor করতে হবে। Trend-এর বিপরীতে Trade নেওয়া উচিত নয়।
+
+**1:09:13 — Location Marking-এর ধাপ আবার বোঝানো হচ্ছে**
+
+বক্তা Table আবার ব্যাখ্যা করছেন। প্রথমে Monthly Timeframe-এ যাওয়া হচ্ছে, কারণ Trading Purpose হলো Monthly Income Trade। এই Trading Purpose আগে থেকেই নির্ধারণ করা হয়েছে।
+
+**1:09:55 — Current Price ও নিকটতম Fresh Zone Mark করা**
+
+Monthly Chart-এ Current Market Price-এর ওপর Horizontal Line আঁকা হয়েছে। এরপর নিকটতম Fresh Demand Zone এবং নিকটতম Fresh Supply Zone Mark করা হয়েছে।
+
+Location Timeframe-এ Zone-এর Quality নিয়ে অতিরিক্ত কঠোর হওয়ার প্রয়োজন নেই। সাধারণ মানের Zone হলেও বিবেচনা করা হয়েছে।
+
+এখানে চারটি Base Candle-সহ Drop-Base-Base-Base-Drop Structure কীভাবে Mark করতে হবে, তা নিয়ে কারও Confusion থাকলে বক্তা বলছেন—চারটি Base Candle ধরলে Lowest Body ও Highest Wick অনুযায়ী Distal/Proximal Marking-এর নিয়ম প্রয়োগ হবে।
+
+## পৃষ্ঠা ২৩
+
+**1:10:37 — Leg-out ও Tested Zone নিয়ে Marking-এর ব্যাখ্যা**
+
+কেউ যদি চারটির বদলে তিনটি Base Candle ধরেন এবং পরবর্তী Candle-কে Leg-out মনে করেন, তাহলে সেটি সত্যিকারের Leg-out কি না, তা নিয়ে প্রশ্ন উঠতে পারে। আবার কেউ মনে করতে পারেন, পরবর্তী Leg-out Candle Proximal Line-কে Touch করায় Zone Tested হয়ে গেছে।
+
+নিয়ম অনুযায়ী, কোনো Exciting/Leg-out Candle-এর পরের Candle Proximal Line-কে Test করলে Zone Tested হিসেবে বিবেচিত হতে পারে। কিন্তু আগের Class-এর বিভিন্ন Scenario থেকে বোঝা গেছে, প্রতিটি পরিস্থিতিতে Marking জোর করে এমনভাবে করতে হবে না যাতে Zone অকারণে Tested দেখায়।
+
+Location Timeframe-এ সামান্য Tested Zone-ও বিবেচনা করা যায়। Proximal Line কোথায় বসানো হলো, তাতে সামান্য পার্থক্য হলে এবং Zone অল্প Tested হলেও Location-এর উদ্দেশ্যে সেটি গ্রহণযোগ্য হতে পারে।
+
+**1:11:18 — Location Timeframe-এ ২৫% পর্যন্ত Tested Zone বিবেচনা**
+
+বক্তা আবার বলছেন, Location Timeframe-এ কিছুটা Tested Zone চলতে পারে—প্রায় ২৫% পর্যন্ত Tested হলেও তা বিবেচনা করা যেতে পারে। তাই Marking নিয়ে অযথা দ্বিধা করার দরকার নেই।
+
+যদি কেউ মনে করেন, বর্তমান Supply Zone-টি Tested এবং সেটি বাদ দিতে চান, তাহলে সেটিও করা যায়। সেক্ষেত্রে পরবর্তী Supply Zone খুঁজতে হবে।
+
+**1:12:01 — পরবর্তী Supply Zone দিয়ে Location Marking**
+
+আগের Supply Zone বাদ দিলে তার পরের Supply Zone কোথায় আছে, তা খুঁজতে হবে। Chart-এ পরবর্তী উপযুক্ত Supply Zone পাওয়া গেলে সেটিকে Mark করা যায়।
+
+এবার নতুন Supply Zone Mark করার পর Retracement Tool আবার Adjust করতে হবে—প্রয়োজনে আগের Tool Delete করে নতুন Proximal Line থেকে অন্য Proximal Line পর্যন্ত টেনে বসাতে হবে।
+
+**1:12:44 — Retracement-এর পাঁচটি Section পুনর্বিন্যাস**
+
+Retracement Tool নতুন Demand ও Supply Proximal Line অনুযায়ী Adjust করলে পাঁচটি Section-এর অবস্থানও বদলাবে। Very High on the Curve, High on the Curve, Equilibrium এবং Low on the Curve—সব Section নতুন Range অনুযায়ী বসবে। Demand Zone-এর অংশ তার নিজের অবস্থানে থাকবে।
+
+এভাবে নতুন Marking-ও সঠিকভাবে সম্পন্ন করা যায়।
+
+**1:13:26 — Location Marking-এর পর Price-এর Section দেখা**
+
+যারা আগের Marking-কে Tested মনে করে Confused ছিলেন, তারা চাইলে সেটি বাদ দিয়ে পরবর্তী Supply Zone বিবেচনা করতে পারেন। এখন Chart-এ Price Low on the Curve-এ রয়েছে।
+
+এখানে Low on the Curve-এ Action কী হবে? Buy-এর Bias। তবে বক্তা আগেই বলেছেন, Low on the Curve বা Equilibrium—যেখানেই Price থাকুক, Trend Check করতে হবে। শুধু Word File বা Table-এ Low on the Curve-এর Action Buy লেখা আছে বলে Trend উপেক্ষা করা যাবে না।
+
+## পৃষ্ঠা ২৪
+
+**1:14:06 — Weekly Trend অপরিবর্তিত আছে**
+
+Trend কোথায় Check করা হয়েছিল? Weekly Timeframe-এ। Location Marking-এ কিছু পরিবর্তন হলেও Weekly Chart-এর Trend-এ কোনো পরিবর্তন হয়নি। Weekly Candle এবং Weekly Moving Average আগের মতোই রয়েছে।
+
+Monthly Location Marking-এর পরিবর্তন Intermediate/Trending Timeframe-এর Trend-কে প্রভাবিত করে না; Execution Timeframe-এর Chart-ও আলাদা থাকে। তাই Location Marking-এ পরিবর্তন হলেও Trend আবার Check করার প্রয়োজনীয়তা দূর হয় না।
+
+**1:14:46 — Execution Timeframe-এ Demand Zone একই থাকে**
+
+Execution Timeframe-এ ফিরে গেলেও আগের Demand Zone-গুলো একই থাকবে। Marking-এর মূল বিষয় পরিবর্তিত হয়নি। শুধু Monthly Curve-এর নতুন Division অনুযায়ী Zone-গুলো এখন Low on the Curve-এর মধ্যে পড়ছে।
+
+আগে কিছু Zone সামান্য High on the Curve-এর দিকে থাকলেও নতুন Marking-এ Low on the Curve-এ আসতে পারে। কিন্তু এতে মূল সিদ্ধান্ত বদলায় না—Trend Check করতেই হবে।
+
+**1:15:28 — Supply Zone না থাকলে কী করবেন?**
+
+এখানে একটি প্রশ্ন আসতে পারে—যদি কোনো Supply Zone না থাকে, তাহলে কী করতে হবে? বক্তা বলছেন, সে ক্ষেত্রে কাজ আরও সহজ হবে। Supply Zone না থাকলে এই অতিরিক্ত Marking বা বিকল্প Supply খোঁজার ধাপগুলো করতে হবে না।
+
+এখন আরেকটি Quick Example নেওয়া হবে। এর আগে সবাইকে আগের ধাপগুলো পরিষ্কারভাবে বুঝে নিতে বলা হচ্ছে।
+
+**1:16:09 — Location Marking-এর ধাপগুলোর Revision**
+
+Monthly Chart-এ গিয়ে Location Marking করতে হবে। Demand Zone এবং Supply Zone Mark করার পর Retracement Tool ব্যবহার করে Supply-এর Proximal Line ও Demand-এর Proximal Line যুক্ত করতে হবে।
+
+এরপর তিনটি সমান অংশকে Equilibrium, High on the Curve এবং Low on the Curve নামে চিহ্নিত করতে হবে। Demand Zone-এর অংশ হবে Very Low on the Curve এবং Supply Zone-এর অংশ হবে Very High on the Curve।
+
+Table-এ Low on the Curve ও Very Low on the Curve-এর Action লেখা হয়েছে, যাতে প্রাথমিক ধারণা পরিষ্কার থাকে। কিন্তু সিদ্ধান্তকে আরও শক্তিশালী করার জন্য প্রতিবার Trend Check করতে হবে।
+
+## পৃষ্ঠা ২৫
+
+**1:16:49 — Retracement Tool কেন ব্যবহার করা হচ্ছে**
+
+Retracement Line ব্যবহার করা হচ্ছে Demand Zone ও Supply Zone-এর মধ্যবর্তী Area-কে সমান তিনটি ভাগে ভাগ করার জন্য। এতে বোঝা যায় Price বর্তমানে Demand Zone-এর কাছাকাছি, নাকি Supply Zone-এর কাছাকাছি; অর্থাৎ Curve-এর কোন অংশে অবস্থান করছে।
+
+বক্তা বলছেন, পরবর্তী Class-এ আরও একটি Example দিয়ে বিষয়টি পরিষ্কার করবেন। আজকের Class হলো Part One; Part Two পরের দিনের Class-এ হবে। আগামী দিনের Class সহজ ও Interesting হবে বলে তিনি উল্লেখ করছেন।
+
+**1:17:32 — Trend পরিবর্তন হলে Arrival-এর সময় বিচার**
+
+একজন শিক্ষার্থী জানতে চাইছেন, Trend কি Arrival-এর সময় পরিবর্তিত হলে তবেই পরিবর্তন করা হবে? বক্তা বলছেন, এমন হতে পারে, কিন্তু এখনই আগাম সিদ্ধান্ত নেওয়া যাবে না।
+
+Price Zone-এ Arrival করলে তখন দেখা হবে Trend-এ কোনো পরিবর্তন হয়েছে কি না। পরিবর্তন হলে আগের পরিকল্পনা বাদ দেওয়া হতে পারে; পরিবর্তন না হলে Trade Setup চালিয়ে যাওয়া যেতে পারে।
+
+Monthly Chart-এ Location/Curve Marking করে Price কোন Section-এ আছে—Low on the Curve, Very Low on the Curve নাকি Equilibrium—তা বোঝা যায়। এতে Buyer না Seller হওয়া উচিত, সে সম্পর্কে একটি প্রাথমিক ধারণা পাওয়া যায়।
+
+**1:18:14 — Location ও Trending Timeframe মিলিয়ে Overall View**
+
+এরপর Weekly Chart-এ Trending Timeframe হিসেবে Trend Check করা হয়েছে। Weekly Trend Uptrend হওয়ায় একটি Overall View তৈরি হয়েছে।
+
+Location Timeframe এবং Trending Timeframe—এই দুইটি মিলিয়ে বোঝা যায় Stock-এ Buyer হওয়া উচিত, নাকি Seller। এই View-এর ভিত্তিতে Lower/Execution Timeframe-এ গিয়ে Entry ও Stop-loss Plan করা হয়।
+
+উদাহরণে Monthly ও Weekly Timeframe থেকে Buy View পাওয়া গেছে। এরপর Daily Chart-এ গিয়ে সব Demand Zone Mark করা হয়েছে। আপাতত সবগুলো Zone বিবেচনা করতে বলা হয়েছে। পরবর্তী Class-এ Trade Score দিয়ে কোন Zone সবচেয়ে ভালো, তা নির্ধারণ করা শেখানো হবে।
+
+---
+
 ## Checkpoint Status
 
 - Episode: 7 — Multiple Time Frame Analysis
 - Raw Transcript: 52 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–২০ / ৫২
-- এই Checkpoint: পৃষ্ঠা ১৬–২০
+- অনূদিত পৃষ্ঠা: ১–২৫ / ৫২
+- এই Checkpoint: পৃষ্ঠা ২১–২৫
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ২১–২৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
+
+## Checkpoint Status
+
+- Episode: 7 — Multiple Time Frame Analysis
+- Raw Transcript: 52 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–২৫ / ৫২
+- এই Checkpoint: পৃষ্ঠা ২১–২৫
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ২৬–৩০
 
 ## Checkpoint Status
 
