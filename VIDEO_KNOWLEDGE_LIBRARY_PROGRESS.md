@@ -21,7 +21,7 @@ Last verified: 2026-12-23
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
 | 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete; resume Episode 6 |
-| 6 — Price Action Behind the Candles | Yes, 59 pages | 55/59 pages | Pending | Pending | Resume pages 56–59 |
+| 6 — Price Action Behind the Candles | Yes, 59 pages | 59/59 pages | Pending | Pending | Create both research documents |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -72,7 +72,7 @@ Last verified: 2026-12-23
 ## Episode 6 — Price Action Behind the Candles
 - Raw source: ChatGPT Library DOCX, 59 pages; raw file unchanged.
 - Translation: `02_Bangla_Translations/Episode_06_Bangla_Translation.md`
-- Completed: pages 1–40 of 59.
+- Completed: pages 1–59 of 59; final translation checkpoint committed and read-back verified.
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified; page headings and timestamps checked).
 - Technical Points Research: pending until translation complete.
 - Trading Strategy Research: pending until translation complete.
@@ -83,7 +83,7 @@ Last verified: 2026-12-23
 - Pages 26–30 translation commit: `43704650ba2975b39c4be100d37b3c450c96343b` (read-back verified); checkpoint metadata commit: `829eb6282480c34961900bae03b80ba029b71c52`.
 - Pages 31–35 translation commit: `477c390f30974ad1ba8eb0b5ac87472a1a992c6d` (read-back verified); checkpoint metadata commit: `6a5f7ac6853f41222837ffc12e805dc06f896af0`.
 - Pages 36–40 translation commit: `abf7de3d2fd6472e16d0ff22402d5f5299eaac37` (read-back verified); checkpoint metadata commit: `2185b7753a2418f81f4573be0e8e2ed570890bd8`.
-- Next: pages 41–45.
+- Next: create Technical Points Research and Trading Strategy Research after source-page verification.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
@@ -121,3 +121,14 @@ Episode 6 checkpoint update:
 - Translation commit: `94bcc65420b35d604fb14705f1c94d902a0454b2`.
 - Translation checkpoint metadata commit: `7696d0f586cd3825aa03e44144fbb30afcf4bd19`.
 - Next pages: 56–59.
+
+
+## Episode 6 final translation checkpoint — 2026-12-23
+- Pages 56–59 translated from the original Hindi DOCX and appended without altering pages 1–55.
+- Translation commit: `a8c29086b09d26b5bda10bb78bea664a8bee34d8`.
+- Translation file read-back verified: all 59 page headings are present in order; pages 56, 57, 58 and 59 are present.
+- Final translation file blob SHA: `e9a232dc60698aa6bee37a0b49c76de51ffd82a4`.
+- Source page 59 ends with an incomplete sentence; the translation preserves that incomplete ending and does not invent missing words.
+- Raw Hindi DOCX remains unchanged.
+- Episode 6 translation: 59/59 pages complete.
+- Remaining Episode 6 work: verify the full translation against the source boundaries, then create and verify separate Technical Points Research and Trading Strategy Research documents.
