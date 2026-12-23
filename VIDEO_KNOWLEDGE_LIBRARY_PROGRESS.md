@@ -20,7 +20,7 @@ Last verified: 2026-12-23
 |---|---|---:|---|---|---|
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
-| 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 40/51 pages | Pending | Pending | Resume pages 41–45 |
+| 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 45/51 pages | Pending | Pending | Resume pages 46–50 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -59,7 +59,8 @@ Last verified: 2026-12-23
 - Pages 26–30 translation commit: `2a783c2c12133f3d8193cb86cff8e43a6d9cd7bf` (read-back verified).
 - Pages 31–35 translation commit: `8f917da18bd62bab836286f03b528be3e626b076` (read-back verified).
 - Pages 36–40 translation commit: `070b5772f4c7631cee48c44875cbc54544adedfd` (read-back verified).
-- Next: pages 41–45.
+- Pages 41–45 translation commit: `5b1022f8cf7b152071d41cc9b9edc478695013be` (read-back verified).
+- Next: pages 46–50.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
