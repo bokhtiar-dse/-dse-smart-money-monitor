@@ -746,8 +746,8 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 
 - Episode: 6 — Price Action Behind the Candles
 - Raw Transcript: 59 পৃষ্ঠা
-- অনূদিত পৃষ্ঠা: ১–৩০ / ৫৯
-- এই Checkpoint: পৃষ্ঠা ২৬–৩০
+- অনূদিত পৃষ্ঠা: ১–৩৫ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
 - Pages 1–5 translation commit: `4009c5f7b6135f2ad9fc0b23b51808f07a816112` (read-back verified).
 - Pages 6–10 translation commit: `a60378f74c98cdd8e6548d52b17406f99cb8d2d2` (read-back verified).
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
@@ -757,7 +757,7 @@ Weekly Timeframe-এ ভালো Zone তৈরি হতে পারে। �
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
-- পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
 
 
 ## পৃষ্ঠা ২৬
@@ -885,8 +885,157 @@ Zone ভালো হলে এবং Sector ও Market—দুটির Suppor
 - Pages 11–15 translation commit: `752613785fe12351888b6c45c9ffefe009b6eb37` (read-back verified).
 - Pages 16–20 translation commit: `6b9de6557631caf3a07d2d8e12afc16986afc0d2` (read-back verified).
 - Pages 21–25 translation commit: `4ece5956701b86ec20697c3542cb4979ac23f83e` (read-back verified).
-- Pages 26–30 translation commit: pending read-back verification.
+- Pages 26–30 translation commit: `43704650ba2975b39c4be100d37b3c450c96343b` (read-back verified).
 - Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
 - Raw Hindi Transcript: অপরিবর্তিত
 - পরবর্তী অনুবাদ: পৃষ্ঠা ৩১–৩৫
+
+
+## পৃষ্ঠা ৩১
+
+**1:29:23 — বিভ্রান্তিকর Base Candle নিয়ে জোর করবেন না**
+
+যে জায়গায় Base Candle স্পষ্টভাবে তৈরি হয়নি, সেখানে জোর করে কোনো Pattern বসানোর প্রয়োজন নেই। আবার Base Candle-এর প্রচলিত চেহারা ঠিকমতো না মিললেও যদি OHLC—Open, High, Low ও Close—এর মূল তথ্য একই থাকে, তাহলে শুধু Opening Price-এর অবস্থান সামান্য আলাদা হওয়ার কারণে Price Action-এর ব্যাখ্যা বদলে যায় না। উদাহরণে Red Candle-এর Open অন্য জায়গায় সরালেও High, Low ও Close একই থাকলে পরবর্তী Price Action-এ বাস্তব কোনো পার্থক্য তৈরি হয় না।
+
+**1:30:07 — Basic Rule প্রয়োজনে যুক্তি দিয়ে প্রয়োগ করুন**
+
+এ ধরনের Level Mark করা যেতে পারে। Basic Concept-এর কিছু নিয়ম Practical Understanding অনুযায়ী Modify করা যায়—তবে তা যুক্তি বুঝে করতে হবে। বক্তা দুই ধরনের Rule-এর পার্থক্য করছেন:
+
+- Basic Rule: Market Structure ও Price Action বুঝে Practicalভাবে প্রয়োগ বা প্রয়োজনমতো সামান্য Adjust করা যায়।
+- Advanced ও Risk Management Rule: কিছু নিয়ম সব Trader-এর জন্য অপরিবর্তনীয় হওয়া উচিত। এগুলোতে নিজের সুবিধামতো Modification করা উচিত নয়।
+
+**1:30:49 — Discipline ও Stop Loss-এর নিয়ম পরিবর্তন করবেন না**
+
+একজন Trader-এর মনে রাখার মতো কিছু স্থায়ী নিয়ম রয়েছে—ভালো Demand Zone ও Supply Zone কেমন, Discipline-এর শক্তি কী, এবং যেখানে Stop Loss নেওয়া প্রয়োজন সেখানে Stop Loss নেওয়ার গুরুত্ব কতটা। এসব Risk Management ও Discipline-এর নিয়ম নিজের ইচ্ছামতো পরিবর্তন করা উচিত নয়।
+
+**1:31:33 — Gap-এর পর Base: একই Movement থেকে দুটি Zone**
+
+এবার Chart Example-এ আগের পাঁচটি Picture মনে রেখে বিশ্লেষণ করা হচ্ছে। এখানে একটি Supply Zone-এর Reversal Structure-এর বদলে Continuation Structure দেখা যাচ্ছে: Rally-Base-Base এবং Gap-সহ আরেকটি Base।
+
+Gap-এর পর নতুন Base Candle তৈরি হলে Significant Gap + Base Candle-এর নিয়ম অনুযায়ী সেটিকে Exciting Candle হিসেবে বিবেচনা করা যায়। এরপর পরবর্তী Candle Gap-up Opening দিয়ে শুরু করে Buying Pressure অব্যাহত রাখলে আরেকটি Zone তৈরি হতে পারে।
+
+Gap-up Opening-এর পর Price সারাদিন প্রায় একই জায়গায় থাকলে বোঝা যায়, দিনের শুরুতে Buying Pressure ছিল, কিন্তু দিনের মধ্যে Buyer ও Seller-এর লড়াই চলেছে এবং নতুন কোনো বড় ফল আসেনি। তাই Gap-সহ Base-টিও আলাদা Zone হিসেবে বিবেচিত হতে পারে।
+
+## পৃষ্ঠা ৩২
+
+**1:32:15 — একই Exciting Candle দুই Zone-এ ভিন্ন ভূমিকা নিতে পারে**
+
+Gap-সহ Base Candle প্রথম Zone-এর জন্য Exciting/Leg-out Candle-এর ভূমিকা পালন করতে পারে। কিন্তু পরবর্তী Zone-এর ক্ষেত্রে একই Candle Leg-in হিসেবেও কাজ করতে পারে। ফলে এখানে দুটি Zone তৈরি হয়েছে।
+
+দুটি Zone খুব কাছাকাছি থাকলে একসঙ্গে Mark করা যায়; আবার চাইলে আলাদাভাবেও রাখা যায়। কোন পদ্ধতিতে Mark করা হবে, তা Chart-এর Structure ও পরবর্তী বিশ্লেষণের ওপর নির্ভর করবে।
+
+**1:32:57 — একই ধরনের Logic, কিন্তু আলাদা নাম দিয়ে বোঝানো**
+
+বিভিন্ন Picture-কে আলাদা নাম দেওয়া হয়েছে, কারণ সবকিছুকে একটি নাম দিয়ে বোঝাতে গেলে বিভ্রান্তি তৈরি হবে। তবে কয়েকটি Structure-এর মধ্যে মিল রয়েছে। একাধিক Base Candle থাকলে সেগুলোর Origin of Buying and Selling কোথায়—সেটি বুঝতে হবে। Pattern-এর নাম আলাদা হলেও মূল Logic একই হতে পারে।
+
+**1:33:37 — Aggressive Entry ও Origin-based Entry**
+
+উপরের Zone-এ Buying করা তুলনামূলক Aggressive Entry হতে পারে। আবার নিচের Origin-এ Price ফিরে এলে সেখানে Buying করার সুযোগও থাকতে পারে। কোনো Major Supply Zone Price-কে বাধা না দিলে এবং Closing ও অন্যান্য বিষয় অনুকূলে থাকলে উপরের Zone থেকেও Entry নেওয়া অযৌক্তিক নয়।
+
+এই মুহূর্তের উদাহরণে Price নিচে এলে উপরের Area-তেই Entry বিবেচনা করার কথা বলা হচ্ছে। তবে যদি Higher Timeframe-এর শক্তিশালী Supply Zone ঠিক ওই জায়গায় থাকে এবং Price সদ্য সেটিকে Touch করে থাকে, তাহলে দুটি Zone-এই Entry না নিয়ে আরও নিচে ভালো সুযোগের অপেক্ষা করা যেতে পারে।
+
+**1:34:18 — Aggressive ও Conservative সিদ্ধান্তে Higher Timeframe জরুরি**
+
+কোন Entry Aggressive আর কোনটি Conservative হবে, তা বোঝার জন্য Higher Timeframe-এর গুরুত্ব আগে পরিষ্কারভাবে বুঝতে হবে। পরবর্তী Class-গুলোতে Higher Timeframe নিয়ে বিস্তারিত আলোচনা করা হবে।
+
+**1:34:59 — Significant Gap + Base Candle এবং RBR/DBR-এর Zone**
+
+এখানে Significant Gap + Base Candle-কে Exciting Candle হিসেবে ধরলে একটি আলাদা Zone পাওয়া যায়; পাশাপাশি আরেকটি Zone-ও তৈরি হয়েছে। Structure-টি RBR Pattern হিসেবেও বিবেচনা করা যায় এবং Origin খুঁজে Marking করা যায়। যদি একই Picture-তে Candle-এর অবস্থান অন্যভাবে হতো, তাহলে সেটিকে DBR হিসেবে পড়ার নিয়মও আলাদা হতে পারত।
+
+## পৃষ্ঠা ৩৩
+
+**1:35:42 — একাধিক Base Candle থাকলে প্রকৃত Origin খুঁজুন**
+
+এবার এমন একটি অস্বাভাবিক Picture দেখানো হচ্ছে, যেখানে পরিষ্কার Leg-in সহজে বোঝা যাচ্ছে না। যদি একটি Candle-কে Rally এবং পরের অনেকগুলো Candle-কে Base হিসেবে ধরা হয়, তাহলে অনেকগুলো Base Candle একসঙ্গে Mark করতে হবে—যা অপ্রয়োজনীয়ভাবে বড় Area তৈরি করবে।
+
+অন্যভাবে, যদি জানা থাকে যে প্রকৃত Imbalance বা Buying-এর Origin একটি নির্দিষ্ট জায়গা থেকে শুরু হয়েছে, তাহলে সেই Origin-কে কেন্দ্র করে Marking করা যেতে পারে। এতে অনেকগুলো Base Candle অযথা অন্তর্ভুক্ত করতে হয় না।
+
+**1:36:22 — পুরো Imbalance কোথা থেকে তৈরি হয়েছে সেটি গুরুত্বপূর্ণ**
+
+অতিরিক্ত Base Candle বিবেচনা করার চেয়ে Imbalance-এর প্রকৃত Origin খুঁজে বের করা বেশি যুক্তিযুক্ত হতে পারে। পরবর্তী সময়ে আরও বিস্তারিতভাবে আলোচনা করা হবে কেন এমন Structure তৈরি হয়—কোনো Supply Zone-এর কারণে Rally এসেছে কি না, অথবা কোনো Demand Zone-এর কারণে Price উপরে উঠেছে কি না।
+
+Price যদি আগের Marking-এর তুলনায় আরও ওপর থেকে ফিরে আসে, সেটি Sector Support বা অন্য কোনো Timeframe-এর Demand Zone-এর কারণে হতে পারে। Weekly বা Monthly Demand Zone অনেক সময় Daily Zone-এর চেয়ে বেশি শক্তিশালী হতে পারে। তাই সব Movement-কে শুধু Daily Chart দিয়ে ব্যাখ্যা করা যাবে না।
+
+**1:37:04 — Stop Loss-এর অবস্থান নিয়ে আরও Advanced আলোচনা বাকি**
+
+কোন Stop Loss কোথায় হবে—শিক্ষকের শেখানো পদ্ধতি অনুযায়ী একটি অবস্থান হতে পারে, আবার আরও Advanced Level-এ অন্য অবস্থানও বিবেচিত হতে পারে। এ বিষয়ে পরবর্তী “LTL Level on the Top of the Level” বিষয়টি আলোচনা না করা পর্যন্ত চূড়ান্ত সিদ্ধান্তে যাওয়া উচিত নয়।
+
+**1:37:46 — D-Mart Chart-এ একাধিক Zone ও Origin**
+
+এবার D-Mart-এর আগের Marking দেখানো হচ্ছে। এই Chart Area-তে আজকের Class-এর একাধিক Concept একসঙ্গে দেখা যাচ্ছে। Base Candle-এর পর আরেকটি Base Candle, তারপর একাধিক Zone—প্রতিটি Structure আলাদাভাবে পড়া যায়। চাইলে পুরো Area-টিকে একসঙ্গে দেখা যায়, কিন্তু সব Base Candle-কে একসঙ্গে ধরলে প্রকৃত Origin কোনটি তা অস্পষ্ট হয়ে যায়।
+
+## পৃষ্ঠা ৩৪
+
+**1:38:29 — Price কোথা থেকে ফিরেছে, সেটি দেখে Origin-এর গুরুত্ব বুঝুন**
+
+D-Mart-এর উদাহরণে Price উপরের Area থেকে প্রত্যাশিতভাবে নেমে আসেনি; বরং নিচের Area-র কাছাকাছি চলে এসেছে। ভবিষ্যতে সেখান থেকে Entry পাওয়া যেতে পারে। এই উদাহরণের উদ্দেশ্য হলো, পরপর একাধিক Base Candle তৈরি হলে প্রতিটি Candle-কে সমান গুরুত্ব না দিয়ে প্রকৃত Origin-এর মূল্য বুঝতে শেখা।
+
+**1:39:10 — একই Chart-এ Origin, Multiple Base ও Garbage Area**
+
+একটি Chart-এ একসঙ্গে কয়েক ধরনের Structure থাকতে পারে:
+- Base Candle-এর পর আরেকটি Base Candle;
+- Buying-এর প্রকৃত Origin;
+- একাধিক Base Candle-সহ Garbage Area।
+
+চারটি Base Candle-সহ Rally-কে দেখলেই Leg-out শক্তিশালী হয়েছে ধরে নেওয়া যাবে না। Leg-out সত্যিই Price-কে Base Range-এর বাইরে নিয়ে গেছে কি না, সেটি যাচাই করতে হবে।
+
+**1:39:52 — DBD/DBR/RBR নাম দিলেই Zone কার্যকর হয় না**
+
+চারটি Base Candle-এর পরে Drop হলে সেটিকে DBD বলা যেতে পারে, কিন্তু Pattern-এর নাম থাকলেই সেটি কার্যকর Zone নয়। একইভাবে Exciting Candle-এর মতো একটি Candle থাকলে DBR বা RBR-এর মতো নাম দেওয়া গেলেও পুরো Structure-এ কতটা Garbage রয়েছে তা দেখতে হবে।
+
+**1:40:35 — দুর্বল Structure থেকে বড় Target অনুমান করা যায় না**
+
+অনেক অপ্রয়োজনীয় Base Candle ও দুর্বল Structure থাকা সত্ত্বেও শুধু Entry পাওয়া যাচ্ছে বলে Trade নেওয়ার চেষ্টা করা উচিত নয়। Price কোনো একটি Level থেকে Movement দিতে পারে, কিন্তু সেই Movement কত বড় Target দেবে তা শুধু এই Picture দেখে নির্ধারণ করা যায় না। এমন Zone Trade করতে গেলে Sector, Market এবং অন্যান্য Supportive Factor প্রয়োজন হতে পারে।
+
+**1:41:20 — Candle-এর ক্রম বদলালেও Movement-এর কারণ বদলায় না**
+
+বক্তা শেষের একটি Picture দেখাচ্ছেন। Red Candle-টি অন্য পাশে থাকলে হয়তো একটি পরিষ্কার Drop-Base-Rally Pattern দেখা যেত—যেখানে Leg-in, Base ও Leg-out-এর ক্রম আরও প্রচলিত হতো। বর্তমান Picture-এ Base, Leg-in ও Leg-out-এর অবস্থান কিছুটা আলাদা।
+
+কিন্তু Candle-এর Formation-এর ক্রম বদলালেই Price Movement-এর বাস্তব কারণ বদলে যায় না। এখান থেকে যে Movement এসেছে, তার মূল কারণ আগের Demand Zone-ও হতে পারে। তাই শুধু Pattern Label-এর ওপর নির্ভর করা যাবে না।
+
+## পৃষ্ঠা ৩৫
+
+**1:42:03 — Movement হয়েছে, তবুও Zone কেন কাজ করেনি?**
+
+একই ধরনের আরেকটি Picture দেখানো হচ্ছে। Candle-গুলোর অবস্থান অন্যভাবে হলে হয়তো একটি Proper Zone তৈরি হতো। বর্তমান Structure-এও কিছু Imbalance রয়েছে, তাই একে সম্পূর্ণ উপেক্ষা করা যাবে না। কিন্তু Zone কাজ না করার কারণ হিসেবে বক্তা কয়েকটি বিষয় উল্লেখ করছেন:
+- Closing ভালো হয়নি।
+- কাছাকাছি একটি শক্তিশালী Supply Zone থেকে Price Reaction পেয়েছে।
+- ওই Supply Zone আগেই একটি বড় Downward Movement তৈরি করেছিল।
+
+এরপর আরও Example দেখানো হবে।
+
+**1:42:59 — Garbage Area-এর সঙ্গে Buying Distribution-ও রয়েছে**
+
+এখানে Mark করা Area-টি Garbage, পাশাপাশি Buying-এর Distribution-ও রয়েছে। পুরো Movement-জুড়ে পরিষ্কার ও শক্তিশালী Leg-out পাওয়া যাচ্ছে না। সব Candle একসঙ্গে ধরলে Price প্রায় ২০০০ থেকে ২৭০০ পর্যন্ত—প্রায় ৭০০ Point—উঠেছে; কিন্তু Buying ধারাবাহিকভাবে সংগ্রাম করছে এবং বিভিন্ন জায়গায় ছড়িয়ে আছে।
+
+এ ধরনের Structure-এ Perfect Marking সম্ভব নয়। Price চলতে পারে, কিন্তু শুধু Price চলেছে বলে Zone-টি নিখুঁতভাবে Mark করা হয়েছে—এমন দাবি করা যায় না।
+
+**1:43:40 — Confusing Area হলে অন্য Timeframe দেখুন, নইলে বাদ দিন**
+
+Price একটি Area থেকে উপরে উঠেছে, আবার নিচে এসে একই বা কাছাকাছি Area থেকে দ্বিতীয়বার উঠেছে। প্রতিটি Origin-এ Pending Order থাকতে পারে, তাই Price বারবার সেখানে Reaction দিতে পারে।
+
+কিন্তু এমন Distribution ও Garbage Area-তে Proximal ও Distal Line কোথায় হবে তা জোর করে নির্ধারণ করা উচিত নয়। অন্য Timeframe-এ পরিষ্কার Zone পাওয়া গেলে সেটি ব্যবহার করুন; সেখানেও না পাওয়া গেলে Area-টি বাদ দিন।
+
+**1:44:23 — Significant Gap + Base Candle এবং Supply থেকে Selling Pressure**
+
+এখানে Significant Gap-এর সঙ্গে Base Candle এবং Gap-down-এর Structure দেখানো হচ্ছে, যেটিকে Exciting Candle হিসেবে বিবেচনা করা যেতে পারে। তবে এই Area থেকে বড় Movement আসেনি; Price সামান্য নিচে এসেছে। উপরের Area-তে Price পৌঁছালে সেখানে Selling Pressure তৈরি হয়েছে।
+
+**1:45:05 — Closing Concept: শুধু Leg-in-এর ওপরে Close করলেই যথেষ্ট নয়**
+
+এখানে DBR Pattern ব্যর্থ হওয়ার একটি কারণ হিসেবে Closing-এর দুর্বলতা দেখানো হচ্ছে। Closing-এর অর্থ শুধু Leg-out Candle Leg-in Candle-এর সামান্য ওপরে Close করেছে কি না, তা নয়। Leg-in-এর যে গুরুত্বপূর্ণ Range বা সীমানা বোঝানো হয়েছে, তার যথাযথ ওপরে Close করতে হবে। শুধু Leg-in-এর ঠিক ওপরের দিকে সামান্য Close হলেই Closing Concept পূরণ হয়েছে বলা যাবে না।
+
+---
+
+## Checkpoint Status
+
+- Episode: 6 — Price Action Behind the Candles
+- Raw Transcript: 59 পৃষ্ঠা
+- অনূদিত পৃষ্ঠা: ১–৩৫ / ৫৯
+- এই Checkpoint: পৃষ্ঠা ৩১–৩৫
+- Pages 26–30 translation commit: `43704650ba2975b39c4be100d37b3c450c96343b` (read-back verified).
+- Pages 31–35 translation commit: pending read-back verification.
+- Technical Points Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Trading Strategy Research: অনুবাদ সম্পূর্ণ হলে তৈরি হবে
+- Raw Hindi Transcript: অপরিবর্তিত
+- পরবর্তী অনুবাদ: পৃষ্ঠা ৩৬–৪০
