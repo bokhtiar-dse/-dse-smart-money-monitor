@@ -20,6 +20,7 @@ from trade_setup_engine import evaluate_trade_setup
 from adaptive_smc_rules import get_lookbacks, filter_events_by_candles
 from dse_backtest import run_dse_backtest
 from smc_backtest import run_smc_backtest, audit_ohlcv_integrity
+from smc_scoring import score_smc_trades
 from indicator_engines import run_indicator_engine_suite
 from market_universe import extract_symbols, quote_lookup
 from news_intelligence import get_symbol_news
@@ -5728,6 +5729,8 @@ if _db_ready:
                     _cmp_smc = run_smc_backtest(_cmp_data)
                     _cmp_smc_summary = _cmp_smc.get("summary", {})
                     _cmp_smc_trades = _cmp_smc.get("trades", pd.DataFrame())
+                    if not _cmp_smc_trades.empty:
+                        _cmp_smc_trades = score_smc_trades(_cmp_data, _cmp_smc_trades)
                     _cmp_rows.append({
                         "Symbol": _cmp_symbol, "Engine": "SMC",
                         "Candles": len(_cmp_data),
@@ -5737,6 +5740,8 @@ if _db_ready:
                         "Net Return %": _cmp_smc_summary.get("net_equity_return_pct"),
                         "Max Drawdown %": _cmp_smc_summary.get("max_drawdown_pct"),
                         "Average R": _cmp_smc_summary.get("average_r"),
+                        "Avg SMC Quality": round(pd.to_numeric(_cmp_smc_trades.get("SMC Quality Score", pd.Series(dtype=float)), errors="coerce").mean(), 1) if not _cmp_smc_trades.empty else None,
+                        "Avg Technical Points /13": round(pd.to_numeric(_cmp_smc_trades.get("Technical Points", pd.Series(dtype=float)), errors="coerce").mean(), 2) if not _cmp_smc_trades.empty else None,
                         "Status": "Completed" if not _cmp_smc_trades.empty else "No qualifying signals"
                     })
                     if not _cmp_smc_trades.empty:
