@@ -20,6 +20,7 @@ Last verified: 2026-12-23
 |---|---|---:|---|---|---|
 | 3 — Demand & Supply Zone Marking | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete |
 | 4 — Best Way to Mark Entry, Stoploss and Target | Yes, 47 pages | 47/47 pages | Committed & verified | Committed & verified | Complete; resume Episode 5 |
+| 5 — Trading Psychology: Your Mind vs News | Yes, 51 pages | 10/51 pages | Pending | Pending | Resume pages 11–15 |
 
 ## Episode 3
 - Translation: `02_Bangla_Translations/Episode_03_Bangla_Translation.md`
@@ -42,6 +43,17 @@ Last verified: 2026-12-23
 - Technical Points Research: `03_Technical_Points_Research/Episode_04_Entry_Stoploss_Target_Technical_Points.md` — commit `fbdee2b5c77bcfadeae29f19ce3f7960c6337458`, read-back verified.
 - Trading Strategy Research: `04_Trading_Strategy_Research/Episode_04_Entry_Stoploss_Target_Trading_Strategy.md` — commit `92398e65b102ad16a0ba94672bf6c50d6cd68042`, read-back verified.
 - Episode 4 complete: translation and both separate research documents committed and verified.
+
+## Episode 5 — Trading Psychology: Your Mind vs News
+- Raw source: ChatGPT Library DOCX, 51 pages; raw file unchanged.
+- Translation: `02_Bangla_Translations/Episode_05_Bangla_Translation.md`
+- Completed: pages 1–10 of 51.
+- Pages 1–5 were already present in GitHub and were preserved; no retranslation.
+- Pages 3–5 page boundaries aligned with the original DOCX: commit `7b3ea0511cc271b5f527bd1f44808fc5375d153f`, read-back verified.
+- Pages 6–10 translation checkpoint: commit `f3f4f29c3fef5e79ada2f0b7e353aa43ed0b51a5`, read-back verified.
+- Technical Points Research: pending until translation complete.
+- Trading Strategy Research: pending until translation complete.
+- Next: pages 11–15.
 
 ## Episode inventory found in ChatGPT Library
 Episodes found in the previous inventory: 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 18, 19.
