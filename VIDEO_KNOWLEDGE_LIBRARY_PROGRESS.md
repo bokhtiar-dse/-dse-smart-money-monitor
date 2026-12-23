@@ -952,3 +952,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Correction commit: `82d457ad761fc32f34fa1fe7dbf5ee62d8acad9b`; fetched back and verified.
 - Final timestamp audit for pages 31–35: PASS — all 18 timestamps present.
 - Page headings remain 35 sequential pages (1–35); raw Hindi DOCX unchanged.
+
+
+## Episode 13 translation checkpoint — pages 36–40 — 2026-12-23
+- Original Hindi DOCX pages 36–40 read directly from Library file `file_000000003cd892119039739a692d9afd` (64 pages); raw source remains unchanged.
+- Bangla translation pages 36–40 appended to `02_Bangla_Translations/Episode_13_Bangla_Translation.md`; previous pages 1–35 preserved.
+- Translation commit: `4d8bfb55150b436a6de9997a80bbf35f273ce540`; fetched back; current translation blob SHA: `d1fc6c2193eee501b8ceb1b6b0175120fda85daa`.
+- Read-back audit: 40 page headings found; sequential 1–40: PASS.
+- Source timestamps for pages 36–40: all 22 timestamps present.
+- Topics: price-action based Advanced Trend Analysis; trend-state transition rules using successive Supply/Demand breaks; closing beyond zone distal boundary; correction areas treated as supply/demand; newly formed correction zones; 10-day practice guidance.
+- Page 40 ends mid-course explanation about learning/practice; continuation not invented.
+- Raw Hindi DOCX remains unchanged.
+- Episode 13 translation progress: 40/64 pages. Next batch: pages 41–45.
