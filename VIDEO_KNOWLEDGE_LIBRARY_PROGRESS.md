@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 10/78 pages | In progress; pages 1–10 committed and verified | Pending | Continue translation pages 11–15 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 15/78 pages | In progress; pages 1–15 committed and verified | Pending | Continue translation pages 16–20 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1602,4 +1602,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: LOTL Origin and merged levels; Entry alternatives (upper, lower, middle); structural Stop Loss below lower level; split-position risk management; three-level cases; zone achievement/strength; trend and Monthly Location context.
 - Page 10 source ends mid-sentence at 22:29; no continuation was invented.
 - Current completion: 10/78 pages. Next batch: pages 11–15.
+- Technical Points and Trading Strategy research remain pending until all 78 pages are translated and checked.
+
+
+## Episode 19 translation checkpoint — pages 11–15 — 2026-12-24
+
+- Original Hindi DOCX pages 11–15 read from Library file `file_00000000f5f49211a9e887e742b274f6`; raw source remains unchanged.
+- Bangla translation pages 11–15 appended; pages 1–10 preserved.
+- Translation commit: `b76f91fb7257e808a23c46f82651983e7cb6c0f7`.
+- Read-back verification: 15 sequential page headings; all 17 visible timestamps from source pages 11–15 checked, including continuation timestamp 22:29 from the prior page.
+- Topics: LOTL entry selection under Downtrend; Golden Crossover context; Monthly/Weekly Location; lower-level Origin and merged zones; D-Mart example; trend/location filters; LOTL in Supply Zones; split buying/selling pressure and conflicting evidence.
+- Source page 15 ends during the discussion of mixed positive/negative evidence; no continuation was invented.
+- Current completion: 15/78 pages. Next batch: pages 16–20.
 - Technical Points and Trading Strategy research remain pending until all 78 pages are translated and checked.
