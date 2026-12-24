@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Rule Draft & Review Register
 
 **Document ID:** DSE-SMC-RDR-001  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** ACTIVE DISCOVERY REGISTER — ALL ITEMS BELOW ARE NOT APPROVED / NOT ACTIVE  
 **Purpose:** Applied Rule Book থেকে Pending, Draft, Discussion ও User Review Status-এ থাকা বিষয়গুলো আলাদা করে সংরক্ষণ। এই নথি কোনো Rule-কে অনুমোদন বা Engine-এ প্রয়োগের অনুমতি দেয় না।
 
@@ -157,11 +157,32 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 
 ## 7. Current Status Summary
 
-- Approved Rule: FR-DZ-001 only; it remains in Applied Rule Book.
+- Approved Rules: FR-DZ-001, BC-C01, BC-C04, BC-C05 and BC-C08; see Applied Rule Book.
 - Core 7/7, Optional 6, Core components, Gap Theory scoring and Technical Points 13-point relationship remain subject to review; no new Active Rule is created here.
 - DRAFT-FR-DZ-002, BC-01 onward, and EC-06 are not approved.
 - Episode-specific source research and unresolved questions remain in Research Questions & Findings.
 - OR-DZ-001–OR-DZ-012 are research proposals, not operational Rules; see Research Document.
 - Rejected / not selected items remain in Rejected Rule Book.
 
-**End of Rule Draft & Review Register — Version 1.0**
+## 8. Base Candle Character — User Decision Record (2026-12-24)
+
+**Scope:** Individual Base Candle Character only. Zone Identification, number of Base Candles, Zone Strength and Zone Boundary criteria are outside this review.
+
+| ID | Rule / Proposal | User Decision | Current Status |
+|---|---|---|---|
+| BC-C01 | Base Candle-এর Body তুলনামূলক ছোট হবে। | Approve | APPROVED — recorded in Applied Rule Book |
+| BC-C02 | Body-এর আকার Total Candle Range (High–Low)-এর তুলনায় ছোট হবে। | Not selected | UNDECIDED — no Rule created |
+| BC-C03 | Wick-এর মোট দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। | Modify | NOT APPROVED — revised proposal is equivalent in wording to BC-C05; retain for overlap review |
+| BC-C04 | Wick-এর দৈর্ঘ্য Body-এর তুলনায় বেশি হবে। | Approve | APPROVED — recorded in Applied Rule Book |
+| BC-C05 | Upper Wick ও Lower Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। | Approve | APPROVED — recorded in Applied Rule Book |
+| BC-C06 | Body ছোট হবে এবং দুই Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর চেয়ে বেশি হবে। | Modify | NOT APPROVED — combines BC-C01 and BC-C05; revised proposal not approved |
+| BC-C07 | Base Candle-এর Total High-Low Range নির্দিষ্ট সীমার মধ্যে থাকবে। | Not selected | UNDECIDED — no Rule created |
+| BC-C08 | Base Candle Green অথবা Red—যেকোনো Colour-এর হতে পারবে। | Approve | APPROVED — recorded in Applied Rule Book |
+
+**Important overlap notes**
+- BC-C03-এর revised wording BC-C05-এর সঙ্গে একই অর্থ বহন করে; BC-C03 আলাদা Approved Rule নয়।
+- BC-C06-এর wording BC-C01 ও BC-C05-এর সমন্বয়; এটি আলাদা Approved Rule নয়।
+- BC-C04 ও BC-C05-এর মধ্যে সম্ভাব্য measurement overlap আছে। Approved wording অপরিবর্তিত রাখা হয়েছে; Engine implementation-এর আগে consistency review প্রয়োজন।
+- BC-C02 ও BC-C07-এর বিষয়ে কোনো সিদ্ধান্ত দেওয়া হয়নি; এগুলোকে Approved বা Rejected ধরা যাবে না।
+
+**End of Rule Draft & Review Register — Version 1.1**
