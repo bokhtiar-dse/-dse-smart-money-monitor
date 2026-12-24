@@ -189,4 +189,4 @@
 
 | 2.3 | BC-C03 and BC-C06 excluded from the active character review list at the user's instruction because they duplicate BC-C05 or combine already approved rules; dispositions recorded as EXCLUDED. |
 
-**End of Rejected Rule Book — Version 2.4**
+**End of Rejected Rule Book — Version 2.5**
