@@ -22,7 +22,7 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 14 | Trading Against the Trend | 51 | Complete | Complete | Complete |
 | 15 | Revision Class | 56 | Complete | Complete | Complete |
 | 16 | Sectoral Analysis | 70 | Complete | Complete | Complete |
-| 18 | Gap Theory | 45 | Complete (45/45) | Pending | Pending |
+| 18 | Gap Theory | 45 | Complete (45/45) | Complete | Complete |
 
 *Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is complete (45/45); Episode 19 remains to be processed.*
 
@@ -93,11 +93,25 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 - Speaker examples and performance claims are not verified returns or guarantees. Candidate features require DSE-specific data validation and backtesting.
 
 
-## Episode 18 — Gap Theory (in progress)
+## Episode 18 — Gap Theory (complete)
 
-- [Bangla Translation — pages 1–5](02_Bangla_Translations/Episode_18_Bangla_Translation.md)
+- [Complete Bangla Translation — 45/45 pages](02_Bangla_Translations/Episode_18_Bangla_Translation.md)
+- [Technical Points Research](03_Technical_Points_Research/Episode_18_Gap_Theory_Technical_Points_Research.md)
+- [Trading Strategy Research](04_Trading_Strategy_Research/Episode_18_Gap_Theory_Trading_Strategy_Research.md)
 - Source: `Hindi Gap Theory _ Trading in the Zone _ Episode_ 18.docx` — 45 pages.
 - Raw source Library ID: `file_000000004404921193cd5a4eda7b2799`; immutable and unchanged.
 - All 45 pages translated and committed; 45 sequential page headings and source timestamps verified.
-- Technical Points Research and Trading Strategy Research will be created only after all 45 pages are translated.
-- Translation complete (45/45). Next step: create separate Technical Points Research and Trading Strategy Research documents.
+- Translation complete: 45/45 pages; sequential page headings and source timestamps verified.
+- Both research documents are committed and verified.
+- Gap/Window Gap are candidate context features only; no additional score is approved. The Technical Points maximum remains 13.
+- Raw Hindi DOCX remains unchanged.
+
+
+## Episode 18 research boundaries
+
+- The lecture examples are primarily from Indian markets and are not DSE backtest evidence.
+- Gap applications and Window Gap are research/context features only until validated on DSE data.
+- The course's separate 7/7 score and illustrative extra points do not change the project's approved 13-point Technical Points maximum.
+- G3 is a post-entry confirmation; G4 must not be backfilled into the entry-time signal (avoid look-ahead bias).
+- Do not chase a missed entry, widen risk without justification or tighten structural Stop Loss because of Sector Support.
+- Gap-fill timing is not deterministic; news, zone strength and buyer/seller behaviour can change the outcome.
