@@ -1799,3 +1799,121 @@ Price-এর ঊর্ধ্বমুখী Move আসতে কিছুটা
 
 **অনুবাদ অগ্রগতি:** ৭০/৭৮ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৭১–৭৫।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৭১
+
+**2:44:26 — RSI Divergence চিহ্নিত করার সময় অতিরিক্ত জটিলতা এড়িয়ে চলা**
+
+বক্তা আগের Nifty উদাহরণের প্রসঙ্গ টেনে বলেন, বড় Up Move প্রতিবারই সম্ভব নয়। বিভিন্ন ধরনের Confirmation এবং Index-সহ Price-এর Demand Zone-এ অবস্থান—এসব বিষয় একসঙ্গে মিলে পরিস্থিতিকে সমর্থন করে। এরপর তিনি RSI Divergence-এর Marking কীভাবে করতে হবে, তা দেখান।
+
+তিনি বলেন, দ্বিতীয় High তৈরি হয়েছে কি না, সেটি নিয়ে অতিরিক্ত চিন্তা করা যাবে না। উদাহরণে Price-এর Lower Low এবং RSI-এর রেখার Swing পাশাপাশি Mark করতে হবে।
+
+**2:45:15 — RSI-এর Swing Bottom মিলিয়ে Higher High শনাক্ত করা**
+
+বক্তা RSI-এর 30 Level-এর আশপাশে Green Line ও Red Line-এর আচরণ দেখান। Green Line Red Line-কে উপরের দিকে Cross করার পর আবার নিচে আসে এবং পরে পুনরায় উপরে ওঠে। Green Line-এর দুটি Bottom মিলিয়ে যে রেখা পাওয়া যায়, সেটি Higher High নির্দেশ করছে কি না, তা দেখতে হবে।
+
+তিনি বোঝান, Green Line-এর Top নয়, সংশ্লিষ্ট Bottom-গুলো মিলিয়ে রেখা আঁকতে হবে। Price-এর রেখায় Lower Low দেখা গেলেও RSI-এর রেখায় Higher High দেখা গেলে Positive Divergence-এর ধারণা পাওয়া যায়।
+
+বক্তা বলেন, প্রচলিত RSI ব্যাখ্যায় Green Line-কে Red Line-এর নিচের দিকে Cross করে আবার উপরে Cross করতে দেখা প্রয়োজন হতে পারে। কিন্তু তাঁর মতে, এই পুরো প্রক্রিয়াটি সবসময় বাধ্যতামূলক নয়; এর পেছনের যুক্তি পরের অংশে ব্যাখ্যা করবেন।
+
+**2:45:56 — Crossover-এর প্রতিটি ধাপ বাধ্যতামূলক নয়—বক্তার ব্যাখ্যা**
+
+বক্তা বলেন, RSI-এর Green Line যদি Red Line-কে নিচের দিকে Cross না-ও করে, তবুও তাঁর ব্যবহারের পদ্ধতিতে Divergence-এর ধারণাটি বিবেচনা করা যেতে পারে। প্রচলিত RSI Theory অনুযায়ী হয়তো সেটিকে গ্রহণ করা হবে না, কিন্তু তিনি Price ও Indicator-এর Swing-এর পারস্পরিক সম্পর্ককে গুরুত্ব দেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৭২
+
+**2:46:37 — Red Candle-এর প্রভাবে RSI Crossover হতে পারে**
+
+বক্তা Chart-এর Red Line ও Green Line দেখিয়ে বলেন, Red Candle বা Price-এর সামান্য পতনের কারণে RSI-এর Green Line Red Line-কে নিচের দিকে Cross করতে পারে। আবার Price ঊর্ধ্বমুখী হলে Green Line উপরের দিকে Cross করতে পারে।
+
+তাঁর বক্তব্য, নির্দিষ্ট Red Candle তৈরি না হলে Green Line হয়তো নিচের দিকে না গিয়ে সেখান থেকেই ঘুরে দাঁড়াত। তাতে Divergence-এর মূল পর্যবেক্ষণ—Price ও RSI-এর বিপরীতমুখী Swing—অকার্যকর হয়ে যায় না।
+
+**2:47:19 — Bharat Forge-এর Monthly Demand Zone-এর উদাহরণ**
+
+বক্তা বলেন, এই উদাহরণে তাঁর আগ্রহের মূল কারণ হলো Price একটি ভালো Monthly Demand Zone-এ এসেছিল। পুরো ঊর্ধ্বমুখী Green Move-এর মধ্যে মাত্র একটি Red Base Candle ছিল। তাঁর মতে, সেই Demand Zone থেকেই Bharat Forge পরবর্তী সময়ে All-Time High-এ পৌঁছায়।
+
+তিনি Axis Bank-এর Structure এবং অন্য কয়েকটি Stock-এর Demand Zone-এর সঙ্গে তুলনা করেন। Price একই ধরনের Zone-এ ফিরে এলে Entry নেওয়ার ক্ষেত্রে দ্বিধা তৈরি হতে পারে। সে ক্ষেত্রে RSI-ও একটি অতিরিক্ত Confirmation দিতে পারে।
+
+বক্তা বলেন, Entry যদি আগে থেকেই পাওয়া যায়, তাহলে RSI-এর Confirmation পাওয়ার জন্য অপ্রয়োজনীয়ভাবে Price-এর নির্দিষ্ট Candle তৈরি হওয়ার অপেক্ষা করার দরকার নেই।
+
+**2:48:40 — Stochastic ও RSI একই সঙ্গে Confirmation দিতে পারে**
+
+বক্তা বলেন, কখনো Stochastic ও RSI—দুটি Indicator-ই একই সময়ে Confirmation দিতে পারে। Stochastic আগেও Oversold অবস্থায় গিয়েছিল, কিন্তু তখন Price কোনো Demand Zone-এ পৌঁছায়নি। তাই আগের Signal-গুলোকে তিনি কার্যকর Confirmation হিসেবে ধরেননি।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৭৩
+
+**2:49:21 — Demand Zone-এ Price পৌঁছানোর পর পাওয়া Confirmation-ই গুরুত্বপূর্ণ**
+
+বক্তা বলেন, Stochastic আগে কয়েকবার Oversold Confirmation দিয়েছিল, কিন্তু Price তখন Demand Zone-এ আসেনি। Demand Zone-এ পৌঁছানোর পর যে Confirmation পাওয়া গেছে, সেটিই কার্যকর হয়েছে। অর্থাৎ প্রচলিত নিয়মে আগের কয়েকটি Signal ব্যর্থ হলেও Zone-এর প্রেক্ষাপটে পাওয়া Signal কাজ করেছে।
+
+RSI-এর ক্ষেত্রে তাঁর সহজ ব্যাখ্যা হলো, Green Line উপরের দিকে যেতে শুরু করছে কি না এবং সংশ্লিষ্ট Swing-গুলো Higher High-এর ইঙ্গিত দিচ্ছে কি না, সেটি দেখা। দ্বিতীয় Bottom তৈরি করার আগে Green Line-কে বাধ্যতামূলকভাবে নিচে গিয়ে আবার উপরে উঠতে হবে—এমন নয়।
+
+**2:50:01 — Nifty Bank-এর Demand Zone-এ RSI-এর আচরণ**
+
+বক্তা Nifty Bank-এর উদাহরণে বলেন, Price যখন Demand Zone-এ আসে, তখন RSI-তে Oversold অবস্থার কাছাকাছি আচরণ দেখা যায়। কোনো ক্ষেত্রে দুটি Bottom স্পষ্টভাবে পাওয়া যায়, আবার কোনো ক্ষেত্রে দ্বিতীয় Bottom প্রচলিত নিয়মে পুরোপুরি তৈরি নাও হতে পারে।
+
+তাঁর মতে, Price Demand Zone-এ এসে উপরে উঠতে শুরু করলে অপ্রয়োজনীয়ভাবে RSI-কে নির্দিষ্ট দুটি Bottom তৈরি করানোর অপেক্ষা করার দরকার নেই। Zone-এর অবস্থান ও Price-এর প্রতিক্রিয়াই মূল বিষয়।
+
+**2:50:43 — COVID সময়ের Price Low ও RSI Confirmation**
+
+বক্তা COVID সময়ের উদাহরণ দেখান। Price-এর Low তৈরি হলেও RSI তখনও শক্তিশালী Downtrend-এর মধ্যে ছিল এবং আগের মতোই Low তৈরি করেছিল। কিন্তু পরবর্তী পর্যায়ে এমন একটি Confirmation পাওয়া যায়, যার মাধ্যমে Price-এর Lower Low এবং Indicator-এর Higher High তুলনা করে Positive Divergence Mark করা সম্ভব হয়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৭৪
+
+**2:51:25 — RSI Crossover-এর প্রতিটি শর্ত পূরণ না হলেও Divergence সহায়ক হতে পারে**
+
+বক্তা বলেন, এখানে RSI-এর Green Line হয়তো প্রচলিত নিয়মে Red Line-কে নিচের দিকে পুরোপুরি Cross করেনি। যদি সংশ্লিষ্ট Red Candle আরও কিছুক্ষণ থাকত, তাহলে হয়তো Crossover হতো। কিন্তু সেটি না হওয়ায় Price ও RSI-এর বিপরীতমুখী Swing-এর Confirmation বাতিল হয়ে যায় না।
+
+তাঁর মতে, এই আচরণ Bank Nifty-এর সম্ভাব্য Bottom তৈরির একটি ইঙ্গিত দিচ্ছিল। Bank Nifty-তে বড় পতনের সময় বিভিন্ন ক্ষেত্রেই এ ধরনের Confirmation দেখা গেছে।
+
+**2:52:06 — Indicator-কে অপ্রয়োজনীয়ভাবে জটিল না করা**
+
+বক্তা বলেন, RSI-এর Green Line-কে প্রতিবার প্রথমে নিচের দিকে এবং পরে উপরের দিকে Cross করতেই হবে—এমন জটিল শর্ত তৈরি করা উচিত নয়। Trading যত সহজ রাখা যায়, তত ভালো। Indicator-এর প্রতিটি প্রচলিত ধাপকে বাধ্যতামূলক করলে বিশ্লেষণ অযথা জটিল হয়ে যায়।
+
+**2:52:46 — সম্পূর্ণ Trade Setup পাওয়ার পরই Indicator বিবেচনা করতে হবে**
+
+বক্তা স্পষ্ট করেন, প্রথমে সম্পূর্ণ Trade Setup খুঁজে বের করতে হবে। তার আগে Stochastic বা RSI-এর কোনো ভূমিকা নেই। Demand Zone বা Supply Zone-এর সঙ্গে মিলিয়েই Indicator ব্যবহার করতে হবে।
+
+RSI-এর ক্ষেত্রে Price ও Indicator-এর Swing তুলনা করে Divergence দেখা হবে। Price-এর Higher High এবং RSI-এর Lower Low থাকলে সেটি Negative Divergence-এর ইঙ্গিত দেয়। তবে Higher High বা Lower Low Mark করার সময় নির্দিষ্ট Swing-গুলো সঠিকভাবে চিহ্নিত করতে হবে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৭৫
+
+**2:53:33 — Negative Divergence চিহ্নিত করার পদ্ধতি**
+
+বক্তা এমন একটি উদাহরণ দেখান যেখানে স্পষ্ট Confirmation পাওয়া যাচ্ছে না; সেটি বাদ দিয়ে সহজ উদাহরণে মনোযোগ দিতে বলেন। Price ধারাবাহিকভাবে Higher High তৈরি করছে। অন্যদিকে RSI-এর Green Line উপরে উঠে, Red Line-কে Cross করে, আবার নিচে নামে এবং পরবর্তী Swing তৈরি করে।
+
+RSI-এর সংশ্লিষ্ট দুটি Top মিলিয়ে যে রেখা পাওয়া যায়, সেটি নিচের দিকে ঢালু হওয়া উচিত; অর্থাৎ Indicator-এ Lower High/Lower Low-এর মতো দুর্বলতা দেখা যায়, অথচ Price Higher High তৈরি করছে। Price ও Indicator-এর এই বিপরীতমুখী আচরণকে Negative Divergence বলা হয়।
+
+**2:54:14 — Negative Divergence Supply Zone-এ অতিরিক্ত সহায়ক; Random Sell নয়**
+
+বক্তা বলেন, Negative Divergence Supply Zone-এ Sell-এর ক্ষেত্রে সহায়ক হতে পারে। কিন্তু শুধু Negative Divergence তৈরি হয়েছে বলে Random Sell করা যাবে না। Price নিচে নামবে—এমন নিশ্চয়তা নেই। Supply Zone-এর সঙ্গে মিলিয়ে তবেই এটি ব্যবহার করতে হবে।
+
+তিনি আবারও বলেন, Demand/Supply ছাড়া Indicator ব্যবহার করার পদ্ধতি তাঁর নয়। RSI আলাদাভাবেও কিছু ক্ষেত্রে কাজ করতে পারে, কিন্তু এই পদ্ধতিতে সেটিকে Zone-এর সঙ্গে যুক্ত করতে হবে।
+
+**2:54:54 — Stochastic ও RSI-এর জন্য একই এক পয়েন্ট**
+
+বক্তা বলেন, Stochastic ও RSI—দুটিই অতিরিক্ত Confirmation হিসেবে একটি করে Point-এর যোগ্য। তবে একই Trade Setup-এ দুটি Indicator-ই Confirmation দিলেও মোট দুই Point দেওয়া হবে না; Point থাকবে একটিই। দুটি Indicator একসঙ্গে সমর্থন করলে সেটিকে আরও শক্তিশালী Additional Confirmation হিসেবে বিবেচনা করা যাবে।
+
+**2:55:35 — Overbought/Oversold শুধু Demand-Supply-এর প্রেক্ষাপটে বিবেচনা**
+
+বক্তা বলেন, Stochastic Overbought ও Oversold অবস্থা বোঝাতে ব্যবহৃত হয়। কিন্তু এই Signal কেবল Demand/Supply Zone-এর সঙ্গে মিলিয়ে গ্রহণ করতে হবে। কোনো Zone ছাড়া Indicator যতবারই Confirmation দিক, তা গ্রহণযোগ্য হবে না।
+
+তিনি আগের উদাহরণ স্মরণ করিয়ে দেন—একই ধরনের Confirmation কয়েকবার ব্যর্থ হওয়ার পর Price Demand Zone-এ পৌঁছালে পরের Signal কার্যকর হয়েছিল। এরপর Tested Area নিয়ে সামান্য সন্দেহ থাকলে Indicator অতিরিক্ত সহায়তা দিতে পারে বলে আলোচনা শুরু করেন।
+
+**মূল DOCX পৃষ্ঠা ৭৫-এর দৃশ্যমান শেষাংশ:** Tested Area নিয়ে Trade নেওয়া উচিত কি না—এ বিষয়ে বক্তার বাক্যটি পৃষ্ঠার শেষে অসম্পূর্ণ। পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
+
+---
+
+**অনুবাদ অগ্রগতি:** ৭৫/৭৮ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৭৬–৭৮।
