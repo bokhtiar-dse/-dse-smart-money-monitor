@@ -25,7 +25,7 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 18 | Gap Theory | 45 | Complete (45/45) | Complete | Complete |
 | 19 | Market Traps and Truth Behind Conventional Patterns | 78 | Complete | Complete | Complete |
 
-*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is complete (45/45); Episode 19 is in progress (65/78).*
+*Library inventory checked 2026-12-24: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2, 17 or 20 file appeared in the DOCX inventory. Episodes 3–16, 18 and 19 are complete; Episode 19 translation and both research documents are verified.*
 
 ## Episode 10 artifact links
 
