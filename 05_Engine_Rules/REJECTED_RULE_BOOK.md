@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Rejected Rule Book
 
 **Document ID:** DSE-SMC-RRB-001  
-**Version:** 2.0  
+**Version:** 2.1  
 **Status:** EMPTY REGISTER — awaiting newly discussed decisions  
 **Purpose:** ব্যবহারকারী স্পষ্টভাবে প্রত্যাখ্যান, বাদ বা স্থগিত করার সিদ্ধান্ত দিলে কেবল সেই সিদ্ধান্তগুলো কারণ ও review condition-সহ এখানে রাখা হবে।
 
@@ -21,9 +21,23 @@
 
 ## 2. Rejected / Excluded / Deferred Register
 
-**বর্তমান অবস্থা: কোনো Rule/Entry নেই।**
+**বর্তমান অবস্থা: ১টি rejected entry নথিভুক্ত।**
 
-ব্যবহারকারীর স্পষ্ট সিদ্ধান্তের পরেই এখানে entry যুক্ত হবে।
+
+### BC-PA-001 — Standalone Price-Action Base Criteria
+
+| Field | Details |
+|---|---|
+| Entry ID | BC-PA-001 |
+| Title | Standalone Price-Action Base Identification Criteria |
+| Exact Decision | REJECTED for use as standalone Base Candle criteria |
+| Proposal / Rule | Earlier review-sheet criteria A1–A3 and A5–A8, which attempted to identify Base using standalone price-action descriptions such as buyer/seller struggle, pause, slowdown or movement context. |
+| Reason | User marked these criteria “bad” and chose a combined Price Action + Candle Structure approach instead. |
+| Evidence / Source | User's Base Candle Criteria Review Sheet and subsequent clarification. |
+| Current Handling | Do not use these rejected items as independent Base Candle identification criteria. This does not reject all Price Action context; it only rejects those standalone criteria in the reviewed form. |
+| Reconsideration Conditions | Reconsider only if the user explicitly requests a revised formulation supported by specific source evidence. |
+| User Decision & Date | Explicit rejection in the user's review response; recorded 2026-12-24. |
+| Related Applied Rule | Base Candle Discovery Status Register, BC-01–BC-19 (Discussion only; not Approved). |
 
 ## 3. New Entry Template
 
@@ -69,6 +83,7 @@
 | Version | Change |
 |---|---|
 | 2.0 | আগের সব Rejected Rule/Entry সরিয়ে register নতুন করে শুরু করা হয়েছে। |
+| 2.1 | User-এর Base Candle review-এ প্রত্যাখ্যাত standalone Price-Action criteria A1–A3 ও A5–A8, BC-PA-001 হিসেবে কারণ ও পুনর্বিবেচনার শর্তসহ নথিভুক্ত। |
 
 ## 7. Related Documents
 
