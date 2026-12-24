@@ -24,7 +24,7 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 16 | Sectoral Analysis | 70 | Complete | Complete | Complete |
 | 18 | Gap Theory | 45 | In progress (30/45) | Pending | Pending |
 
-*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is in progress (5/45); Episode 19 remains to be processed.*
+*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is in progress (30/45); Episode 19 remains to be processed.*
 
 ## Episode 10 artifact links
 
