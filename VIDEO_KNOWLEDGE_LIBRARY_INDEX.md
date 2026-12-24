@@ -120,10 +120,10 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 
 ## Episode 19 — Market Traps and Truth Behind Conventional Patterns (in progress)
 
-- [Bangla Translation — pages 1–55](02_Bangla_Translations/Episode_19_Bangla_Translation.md)
+- [Bangla Translation — pages 1–60](02_Bangla_Translations/Episode_19_Bangla_Translation.md)
 - Source: `Hindi Market Traps and Truth Behind Conventional Patterns _ Trading in the Zone _ Episode_ 19.docx` — 78 pages.
 - Raw source Library ID: `file_00000000f5f49211a9e887e742b274f6`; immutable and unchanged.
-- Pages 1–55 translated, committed and read-back verified; visible timestamps checked through page 55.
-- Latest translation checkpoint commit: `da8c85c3bf1053a722232dd006f956dea3067b94`.
-- Next batch: original DOCX pages 56–60.
+- Pages 1–60 translated, committed and read-back verified; visible timestamps checked through page 60.
+- Latest translation checkpoint commit: `42969985944a8c2529120ee13e022170234adaf9`.
+- Next batch: original DOCX pages 61–65.
 - Technical Points Research and Trading Strategy Research will be created only after all 78 pages are translated and checked.
