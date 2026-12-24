@@ -309,4 +309,95 @@
 |---|---|---|---|
 | 2026-12-24 | Episode 7 — Multiple Time Frame Analysis | Reviewed the 52-page raw Hindi transcript; catalogued SMA-50 trend reading, three-timeframe architecture, timeframe sets, Curve marking, five Curve sections, Location-vs-Execution quality, candle-close cautions, directional alignment and unresolved exceptions. | Source research only; no Rule added or activated. |
 
-**End of Research Questions & Findings — Version 1.2**
+## 5. Episode 9 — “Trading Style | How to Deal with Emotions” Source Research Inventory
+
+**Source document:** `Trading Style _ How to Deal with Emotions _ Trading in the Zone _ Episode 9.docx`  
+**Library file ID:** `file_000000007fdc9211869d2dcabaddb331`  
+**Source length:** 62 pages; raw Hindi transcript.  
+**Review date:** 2026-12-24  
+**Research status:** SOURCE TEACHING INVENTORY — NOT AN APPROVED RULE SET.  
+**Scope:** Entry Types, Zone Authenticity / Credibility, Trading Styles, and Trading Psychology. This is a research record only; it does not change the Technical Points score, Trade Qualification, or any Applied Rule.
+
+### 5.1 Entry Types
+
+| ID | Source timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E9-SR-01 | 3:03–4:25 | Entry Type 1 is the previously taught Set-and-Forget method: predefine Entry slightly above Demand PL and Stop-loss with room below DL. The example uses a very high-quality 7/7 Zone: Fresh, two Leg-out candles and one Base Candle (less than three Base Candles). | Example describes a high-quality setup; it is not a new approval of Entry Type 1 or a change to current Core Score. |
+| E9-SR-02 | 4:25–7:10 | Entry Type 2 is presented for a weaker / less ideal Zone such as 6/7 or 5/7. Wait for a candle to enter and close inside the Demand Zone; if the next candle opens inside the Zone, enter at that next candle's opening. | Entry can be missed if price reacts and leaves without the required next-candle open inside the Zone. |
+| E9-SR-03 | 7:10–9:xx | The Entry Type 2 condition is explained across timeframes: for a Daily candle, wait for its close and check the next day's open; the same close-then-next-open sequence applies to other timeframes. | Exact intraday operational timing, gaps and order handling require DSE validation. |
+| E9-SR-04 | 19:37–23:06 | Entry Type 3 adds a further confirmation: after the first candle closes inside the Zone, wait for the subsequent candle to move out above the Demand Zone / above PL; enter as it exits upward. | Stronger confirmation but later entry; price may still reverse. Exact candle trigger and order price are not fully formalized. |
+| E9-SR-05 | 20:19–23:06; 23:48–26:35 | The instructor says Type 2 and Type 3 require monitoring the market for much of the session / across candle completion and next-candle opening. He argues that time may be better spent finding a higher-quality Zone and using Type 1 Set-and-Forget. | This is the instructor's preference, not a universal prohibition on confirmation entries. |
+| E9-SR-06 | 21:01–22:24 | Type 2 can narrow the Entry-to-Stop-loss distance and potentially improve the nominal Risk:Reward; disadvantages include missed entries and added monitoring/complexity. | No quantified improvement in fill probability or realized R:R is supplied. |
+| E9-SR-07 | 22:24–23:06 | Type 3 seeks additional evidence that buying pressure can move price out of the Zone; it may still be a weak Zone and does not guarantee continuation. | Confirmation is not equivalent to certainty. |
+
+### 5.2 Zone Authenticity / Credibility
+
+| ID | Source timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E9-SR-08 | 36:xx–42:43 | A Zone may be considered non-authentic when its formation / subsequent price action is caused by a reaction from an earlier Zone, rather than representing independent new buying or selling pressure. | The transcript uses chart examples; exact causal distance / lookback rule is not mathematically defined. |
+| E9-SR-09 | 39:15–42:43 | Even a Wick-to-Wick touch of a prior Zone can mean the later reaction and resulting Zone are connected to the earlier Zone; changing the marking to Body-to-Wick does not automatically make the later Zone independent/authentic. | This is a source example, not a general approved rule for all zone marking methods. |
+| E9-SR-10 | 44:04–47:32 | To assess whether a Zone is a reaction-derived / non-authentic Zone, inspect nearby prior price action and ask whether a prior Demand/Supply Zone caused the move that formed the candidate Zone. If no relevant prior Zone / reaction is found in the examined area, it may be treated as independent/authentic. | “Nearby”, parallel inspection and the stopping point of the lookback are qualitative; no fixed candle count or distance is supplied. |
+| E9-SR-11 | 47:32–50:57 | A non-authentic Zone is not automatically unusable. The quality of its subsequent Closing / price response matters; a poor close or failure to hold may make it unsuitable, while a good close can make it potentially tradable under the broader setup. | Tradable does not mean equal in quality to an independent/authentic Zone. |
+| E9-SR-12 | 51:39–55:44 | When broader Market, Sector and Trend conditions are favourable, some non-authentic Zones—even with weaker closing characteristics or moderate Zone scores—may still work. When those conditions are against the trade, the instructor says stronger Zone quality and better closing are needed; seek the best setups or consider the opposite direction. | Conditional source teaching. No formula defines how many contextual factors must align or how much extra strength is required. |
+| E9-SR-13 | 56:xx–1:00:29 | The instructor gives examples where a new Zone is reaction-derived even if it forms after a short delay / after one or more candles; similar-range nearby Base structure may still connect it to the prior Zone. He reiterates that a good close may make a non-authentic Zone tradable, but not necessarily a preferred setup. | Similar-range / adjacency tests are qualitative and need objective definitions before automation. |
+| E9-SR-14 | 1:00:29–1:04:38 | Authenticity / Closing assessment is to be considered on the Execution Timeframe in the described MTF workflow; Location and overall setup context remain important. The instructor says the Entry rules themselves are not changed by this discussion. | Keep Entry Type, Authenticity and MTF role distinct. Do not transfer this teaching to Location TF without separate evidence. |
+
+### 5.3 Trading Styles: AIT, DIT, WIT and MIT
+
+| ID | Source timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E9-SR-15 | 1:05:22–1:10:58 | AIT (Early Income Trade) and DIT (Daily Income Trade) are short-horizon / intraday styles. The instructor warns that weak or crowded execution zones can have narrow ranges and may be vulnerable to quick price spikes / Stop-loss hits. | Exact AIT vs DIT distinction and minimum holding period are not fully formalized in the transcript sections reviewed. |
+| E9-SR-16 | 1:10:58–1:19:14 | AIT / DIT require highly selective, limited-stock monitoring, awareness of the stock's behaviour, and especially Market / Sector support. A large watch universe can reduce the trader's ability to understand each stock's behaviour and monitor lower timeframes. | The instructor mentions limited lists such as 10–20 or 10–30 stocks as examples, not a universal fixed cap. |
+| E9-SR-17 | 1:13:02–1:17:52 | In AIT / DIT, a small move in the broad Market or Sector can affect a stock's narrow execution Zone and may trigger its Stop-loss or Target even when the Zone itself is not especially strong. Market/Sector support is emphasized; order flow from a single trader or a group can also affect very narrow setups. | This is a qualitative explanation; no market-beta, sector correlation or order-flow metric is supplied. |
+| E9-SR-18 | 1:19:55–1:21:57 | AIT / DIT disadvantages include immediate Stop-loss risk, slippage, execution-speed demands and potential additional losses when orders are not executed promptly. The instructor discourages relying on margin to make small intraday moves worthwhile. | This is source guidance, not individualized financial advice or a quantified slippage model. |
+| E9-SR-19 | 1:21:57–1:22:38 | The instructor recommends that learners initially focus on WIT (Weekly Income Trade) and MIT (Monthly Income Trade), while observing AIT / DIT without prioritizing live execution at the beginning. He suggests gradually reviewing AIT / DIT after gaining experience (mentions after roughly ten classes). | Instructor's learning-path recommendation; not a proven universal schedule. |
+| E9-SR-20 | 1:22:38–1:26:47 | WIT may benefit from Weekly Location support, Daily Trend support and a higher execution timeframe than very short intraday setups. MIT may combine Monthly Location, Weekly Trend and Daily Execution; it can capture a larger move / broader trend but generally produces fewer opportunities. | Timeframe combinations and trade duration must be validated against DSE trading sessions and available data. |
+| E9-SR-21 | 1:23:20–1:26:47 | WIT / MIT may involve overnight or gap-up / gap-down risk; the instructor argues that when Location, Trend and Execution are aligned, the gap may also favour the trade, and a high-quality setup may sometimes reach its target within the same day. | Neither favourable gaps nor same-day targets are guaranteed. Overnight risk remains real. |
+| E9-SR-22 | 1:26:47–1:28:49 | The instructor frames patience and fewer trades as advantages rather than disadvantages. He recommends at least 100 practice trades in WIT and MIT to understand the broader stock view and compare which setups work. | “100 trades” is a practice recommendation, not a performance guarantee or an approved qualification threshold. |
+| E9-SR-23 | 1:28:49–1:33:35 | The instructor says he may take different styles, but AIT / DIT need additional Market or Sector support; WIT / MIT help develop a higher-timeframe / top-down view. A stock need not provide all four styles simultaneously. | Do not assume four styles must be available for each stock. |
+| E9-SR-24 | 1:41:04–1:45:55 | A broad stock universe may contain many possible style/timeframe combinations, but only a small fraction will meet strict quality conditions. The instructor prefers rejecting weak candidates and waiting for the best Location, Execution, Confluence, Trend and Closing rather than maximizing trade count. | Example counts are illustrative; no fixed monthly trade quota is established. |
+
+### 5.4 Trading Psychology / Dealing with Emotions
+
+| ID | Source timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E9-SR-25 | 1:36:17–1:37:39 | The instructor's primary advice is to focus on setup quality. He describes quality using high Zone score (example 7/7), Confluence, good Closing, suitable Location and Execution, and favourable Trend. If no quality setup appears, wait rather than force a trade. | The “50% balanced psychology” statement is the instructor's analogy/claim, not a measured psychological effect. |
+| E9-SR-26 | 1:37:39–1:40:23 | Adopt a rejection-first mindset: actively look for reasons to reject a candidate trade. Check Location, Execution, Confluence, Closing and Trend; only consider it if it survives the rejection checks. | This is a discretionary screening mindset; exact rejection checklist needs formalization before Engine use. |
+| E9-SR-27 | 1:39:02–1:45:15 | Excessive focus on finding a trade can lead to accepting mediocre setups (quantity); strict rejection is intended to preserve quality. Extra / advanced Trade Scores are described as optional support when Market or other conditions are unfavourable, not compulsory points for every trade. | Episode's optional-score framework must be reconciled with the current project's Core 7/7 compulsory gate and optional-point architecture; do not merge automatically. |
+| E9-SR-28 | 1:49:19–1:50:40; 2:09:14–2:10:37 | Review personal notes / concise self-written reminders and revisit them when decision-making drifts. The instructor suggests recording one's own summary or voice reminder as a way to reinforce learning. | Learning and discipline guidance, not a software score. |
+| E9-SR-29 | 1:55:27–1:58:55 | Avoid repeatedly changing strategies after a small run of losses. The instructor emphasizes consistent execution of a defined method over a long enough period to learn which setups should and should not be taken. He places greater emphasis on execution and emotional/psychological management than on academic intelligence or collecting more strategies. | This does not mean continuing a demonstrably defective strategy indefinitely; backtesting, risk controls and review remain necessary. |
+| E9-SR-30 | 1:58:55–2:03:45 | The instructor rejects luck, intelligence, academic background or age as sole explanations for trading outcomes; he emphasizes individual study, effort, learning and a strong mindset. | These are broad instructor opinions, not independently validated causal findings. |
+| E9-SR-31 | 2:03:45–2:07:51 | Emotional reactions may be influenced by daily-life experiences, repeated stressful events and childhood/upbringing. The instructor says permanent victory over emotions is unrealistic; emotional resilience can instead be strengthened over time. | Psychological explanation is the instructor's teaching, not a clinical assessment or diagnosis. |
+| E9-SR-32 | 2:07:51–2:09:14 | Two traders may react very differently to the same monetary loss, even with similar age, experience, capital or background. Individual loss tolerance and behaviour differ. | Supports individualized risk tolerance; does not provide a method for measuring it. |
+| E9-SR-33 | 2:09:14–2:10:37 | Rule-based trading, repeated reminders and revisiting one's own notes may help maintain discipline. Group activity, surrounding atmosphere and excitement/boredom can influence psychology; seeking excitement when a process feels boring may lead to mistakes. | Practical discipline guidance; no automated detection method is provided. |
+
+### 5.5 Cross-episode / project consistency questions
+
+1. **Entry Type vs Core Qualification:** Episode 9 illustrates Type 1 on a 7/7 Zone and Types 2/3 on weaker 6/7 or 5/7 examples. The current project rule requires Core 7/7 for Trade Qualification. Do not use Type 2/3 as a way to bypass that gate unless the user explicitly reviews and changes the gate.
+2. **Entry Type vs Freshness:** Type 2/3 describe confirmation after price enters a Zone. Reconcile carefully with approved FR-DZ-001 and Episodes 3/4/8 before defining whether a Zone remains eligible after such price action. Confirmation-entry logic must not silently redefine Freshness.
+3. **Authenticity vs Zone Quality:** Episode 9 suggests a non-authentic Zone may still be tradable with favourable Closing, Trend, Sector and Market context. It does not supply a deterministic scoring formula or say that non-authentic Zones should receive the same status as authentic Zones.
+4. **Authenticity measurement:** No fixed lookback candles, maximum distance, price-action interruption rule, or causal-link test is defined for determining whether a new Zone is a reaction of an earlier Zone.
+5. **Trading Styles vs DSE:** AIT/DIT/WIT/MIT labels and the instructor's example timeframe combinations need mapping to Bangladesh market hours, DSE session structure, holidays, gaps and available OHLCV intervals.
+6. **Market/Sector support:** The episode strongly emphasizes Market and Sector support for AIT/DIT and as context for non-authentic Zones, but does not define the index/sector proxy, calculation window, alignment threshold or neutral-market treatment.
+7. **Risk and execution:** AIT/DIT concerns about narrow ranges, spikes, slippage and fast execution need DSE-specific backtesting and realistic transaction-cost / liquidity assumptions. No margin-based strategy should be inferred as approved.
+8. **WIT/MIT sample size:** The suggested 100 practice trades is a source recommendation. Determine whether it means 100 per style, combined, per stock or across the universe before using it in any validation protocol.
+9. **Psychology vs Engine:** Emotion-management concepts are primarily trader education / manual discipline. They should not be added as Technical Points or machine-scored rules without a separate explicit decision.
+10. **Optional Trade Scores:** Episode 9 describes extra scores as non-compulsory support in unfavourable conditions. Reconcile this with the project's established Core 7/7 compulsory rule and Optional Points only after a separate review; no score architecture is changed here.
+
+### 5.6 Research governance and exclusions
+
+- E9-SR-01 through E9-SR-33 are source inventory entries only. None is an Approved Rule.
+- No Entry Type, Authenticity, Trading Style or Psychology rule is added to Applied Rule Book by this research update.
+- No changes are made to Core Score 7, the Core 7/7 gate, Optional Points, Freshness, Strength, Time at Base or approved FR-DZ-001.
+- No application code is written or modified.
+- Instructor statements about performance, accuracy, wealth creation, psychology percentages, or expected outcomes are recorded as source claims, not independently validated facts.
+- Keep discretionary psychology guidance separate from software-scored Technical Points unless the user explicitly directs otherwise.
+
+### 5.7 Research log
+
+| Date | Topic | Update | Rule status |
+|---|---|---|---|
+| 2026-12-24 | Episode 9 — Trading Style / Emotions | Reviewed the 62-page raw Hindi transcript; catalogued Entry Types 1–3, Zone Authenticity and reaction-derived Zones, AIT/DIT/WIT/MIT trade styles, Market/Sector support, quality-first rejection mindset, and emotional resilience / review practices. Added cross-episode consistency questions. | Source research only; no Rule added or activated. |
+
+**End of Research Questions & Findings — Version 1.3**
+
