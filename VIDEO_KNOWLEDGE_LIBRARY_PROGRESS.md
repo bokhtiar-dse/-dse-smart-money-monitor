@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, 45 pages | 30/45 pages | In progress; pages 1–30 committed and verified | Pending until translation complete | Pending until translation complete |
+| 18 — Gap Theory | Yes, 45 pages | 35/45 pages | In progress; pages 1–35 committed and verified | Pending until translation complete | Pending until translation complete |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1526,3 +1526,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 30 source ends mid-sentence after “Stop…”; no continuation was invented.
 - Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
 - Next batch: pages 31–35.
+
+
+## Episode 18 translation checkpoint — pages 31–35 — 2026-12-24
+
+- Original Hindi DOCX pages 31–35 read directly from Library file `file_000000004404921193cd5a4eda7b2799`; raw source remains unchanged.
+- Bangla translation pages 31–35 appended to `02_Bangla_Translations/Episode_18_Bangla_Translation.md`; previous pages 1–30 preserved.
+- Translation commit: `5595e54b47ee726c1705de654b71421f128d47ef`.
+- Read-back verification: PASS — exactly 35 sequential page headings (1–35); pages 31–35 present.
+- Source timestamps on pages 31–35 preserved: 1:34:24, 1:35:05, 1:35:45, 1:36:26, 1:37:09, 1:37:50, 1:38:32, 1:39:13, 1:39:53, 1:40:34, 1:41:14, 1:41:56, 1:42:39, 1:43:20, 1:44:04, 1:44:46, 1:45:30, 1:46:25, 1:47:06, 1:47:48, 1:48:30, 1:49:11.
+- Main topics: Window Gap entry modification, avoiding oversized Stop Loss/Risk–Reward deterioration, allowing missed entries, Window Gap vs Pro Gap, Reversal/Continuation examples, Window Gap as a possible secondary Origin, Real Gap and Rollover Gap.
+- Source page 35 ends during the explanation of Rollover Gap; no continuation was invented.
+- Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
+- Next batch: pages 36–40.
