@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, 45 pages | 40/45 pages | In progress; pages 1–40 committed and verified | Pending until translation complete | Pending until translation complete |
+| 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Complete; all 45 pages translated and verified | Pending until translation complete | Pending until translation complete |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1552,3 +1552,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source page 40 ends mid-sentence after “बहुत सारे लोगों ने यह…”; no continuation was invented.
 - Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
 - Next batch: pages 41–45.
+
+
+## Episode 18 translation checkpoint — pages 41–45 — 2026-12-24
+
+- Original Hindi DOCX pages 41–45 read directly from Library file `file_000000004404921193cd5a4eda7b2799`; raw source remains unchanged.
+- Bangla translation pages 41–45 appended to `02_Bangla_Translations/Episode_18_Bangla_Translation.md`; pages 1–40 preserved.
+- Translation commit: `7a57334f7eaed6fd47df7a3c82d8aa417f057b43`.
+- Timestamp audit correction commit: `ba6b7c38e2e07a4bb86a02795ada1542b39bdc24`.
+- Read-back verification: 45 sequential page headings; all 18 source timestamps from pages 41–45 present after correction.
+- Topics: Beginner Top-down Approach, missed Entry discipline, Bullish context, Gap applications Q&A, Trade Score, Demand/Supply reasoning, circuit limits, and Episode 19 preview.
+- Episode 18 complete Bangla translation: 45/45 pages. Research documents are now ready to be prepared separately.
