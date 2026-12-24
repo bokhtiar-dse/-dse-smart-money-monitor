@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Rejected Rule Book
 
 **Document ID:** DSE-SMC-RRB-001  
-**Version:** 2.2  
+**Version:** 2.3  
 **Status:** EMPTY REGISTER — awaiting newly discussed decisions  
 **Purpose:** ব্যবহারকারী স্পষ্টভাবে প্রত্যাখ্যান, বাদ বা স্থগিত করার সিদ্ধান্ত দিলে কেবল সেই সিদ্ধান্তগুলো কারণ ও review condition-সহ এখানে রাখা হবে।
 
@@ -21,7 +21,7 @@
 
 ## 2. Rejected / Excluded / Deferred Register
 
-**বর্তমান অবস্থা: ৩টি entry নথিভুক্ত (১টি REJECTED; ২টি DEFERRED / NOT SELECTED)।**
+**বর্তমান অবস্থা: ৫টি entry নথিভুক্ত (১টি REJECTED; ২টি DEFERRED / NOT SELECTED; ২টি EXCLUDED)।**
 
 
 ### BC-PA-001 — Standalone Price-Action Base Criteria
@@ -124,3 +124,36 @@
 | Reconsideration Conditions | Revisit only if the user requests it or if the distinction is needed to resolve a direct conflict in the proposed rule. |
 | User Decision & Date | Not selected in EC-06 response; recorded 2026-12-24. |
 | Related Applied Rule | EC-06 Progress Update — selected criteria A and C only. |
+
+
+### BC-CHAR-EX-001 — BC-C03 Duplicate of BC-C05 (Excluded)
+
+| Field | Details |
+|---|---|
+| Entry ID | BC-CHAR-EX-001 |
+| Title | Duplicate Wick-Length Character Proposal |
+| Exact Decision | EXCLUDED — user instructed “bad daw” on 2026-12-24 |
+| Proposal / Rule | BC-C03 revised wording: “Wick-এর মোট দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে।” |
+| Reason | This wording duplicates the already approved BC-C05: “Upper Wick ও Lower Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে।” |
+| Current Handling | Remove BC-C03 from the active character review list. Retain this disposition record for audit history. BC-C05 remains the approved rule. |
+| Reconsideration Conditions | Only if the user explicitly requests a distinct, non-duplicative Wick character. |
+| User Decision & Date | Explicit instruction to remove; recorded 2026-12-24 |
+| Related Applied Rule | BC-C05 |
+
+### BC-CHAR-EX-002 — BC-C06 Combined Character Proposal (Excluded)
+
+| Field | Details |
+|---|---|
+| Entry ID | BC-CHAR-EX-002 |
+| Title | Combined Small Body and Total Wick Character Proposal |
+| Exact Decision | EXCLUDED — user instructed “bad daw” on 2026-12-24 |
+| Proposal / Rule | BC-C06 revised wording: “Body ছোট হবে এবং দুই Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর চেয়ে বেশি হবে।” |
+| Reason | This is a combined restatement of the already approved BC-C01 (Small Body) and BC-C05 (Combined Upper and Lower Wick length). It is not retained as a separate character rule. |
+| Current Handling | Remove BC-C06 from the active character review list. Retain this disposition record for audit history. BC-C01 and BC-C05 remain independently approved. |
+| Reconsideration Conditions | Only if the user explicitly requests a distinct combined rule with a separate purpose and effect. |
+| User Decision & Date | Explicit instruction to remove; recorded 2026-12-24 |
+| Related Applied Rules | BC-C01, BC-C05 |
+
+| 2.3 | BC-C03 and BC-C06 excluded from the active character review list at the user's instruction because they duplicate BC-C05 or combine already approved rules; dispositions recorded as EXCLUDED. |
+
+**End of Rejected Rule Book — Version 2.3**
