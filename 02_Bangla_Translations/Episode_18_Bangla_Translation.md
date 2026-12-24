@@ -355,3 +355,184 @@ Gap Down Opening নিজেই Selling Pressure-এর ইঙ্গিত দ�
 
 **অনুবাদ অগ্রগতি:** ১০/৪৫ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ১১–১৫।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ১১
+
+**33:19 — Demand Zone-এ Gap Down Entry এবং Pending Buy Orders**
+
+বক্তা আগের ব্যাখ্যা চালিয়ে বলেন, Live Market-এ Price নিচের দিকে এলে বিভিন্ন Price Level-এ Buyer পাওয়া যেতে পারে, যারা Price-কে আরও নিচে নামা থেকে ঠেকাতে পারে। কিন্তু Pre-market-এ উল্লেখযোগ্য Selling Pressure তৈরি হলে এবং Market সরাসরি Gap Down Open হলে মাঝের Price Level-গুলোতে স্বাভাবিকভাবে Buyer-দের অংশ নেওয়ার সুযোগ নাও থাকতে পারে।
+
+তিনি একটি উদাহরণ দেন: কোনো Stock আগের দিন একটি নির্দিষ্ট দামে Close করেছে। একজন পরের দিন সেই দামে Buy করার Order দিলেন। কিন্তু পরের দিন Price যদি তার চেয়ে অনেক নিচে Open হয়, তাহলে Order-টি আগের নির্ধারিত দামে নয়, Opening Price-এর কাছাকাছি Execute হতে পারে।
+
+বক্তার যুক্তি হলো, শক্তিশালী Demand Zone-এ অনেক Pending Buy Order থাকলে Gap Down-এর পর Price Zone-এ প্রবেশ করে Gap দ্রুত Fill হওয়ার সম্ভাবনা তৈরি হতে পারে। এই পরিস্থিতিকে তিনি High Probability Trade Setup হিসেবে বিবেচনা করেন—যদি Zone ও Setup-এর অন্যান্য শর্তও শক্তিশালী হয়।
+
+**34:03 — Application 1: Novice Gap into the Zone**
+
+বক্তা প্রথম Application-টির নাম দেন **“A Novice Gap into the Zone”**। এখানে Zone বলতে Demand Zone অথবা Supply Zone—দুটিই বোঝানো হয়েছে।
+
+**34:44 — Supply Zone-এ Novice Gap-এর উদাহরণ**
+
+বক্তা এবার Supply Zone-এর উদাহরণ দেখান। Price উপরের দিকে উঠতে উঠতে হঠাৎ Gap Up Open হয়ে Supply Zone-এর মধ্যে প্রবেশ করলে Gap-এর Direction এবং চলমান Price Direction একই থাকে। তাই এটি Novice Gap।
+
+অর্থাৎ Demand Zone-এ Gap Down দিয়ে Entry হোক বা Supply Zone-এ Gap Up দিয়ে Entry হোক, একই ধারণা প্রযোজ্য। বক্তার প্রথম Application হলো—Demand বা Supply, যেকোনো Zone-এ Novice Gap-এর মাধ্যমে Price Entry দেওয়া।
+
+**35:24 — মূল Trade Setup-এর নিয়ম আগে যাচাই করতে হবে**
+
+বক্তা সতর্ক করেন, শুধু Gap দেখে Trade নেওয়া যাবে না। তাঁর আগে শেখানো Setup-এর নিয়ম—যেমন 7 out of 7, Trend এবং Multiple Time Frame-সংক্রান্ত শর্ত—অনুসারে Trade Setup তৈরি হতে হবে। সাধারণ বা দুর্বল Setup-এ শুধু Gap তৈরি হয়েছে বলে সেটিকে High Probability বলা যাবে না।
+
+এরপর তিনি দ্বিতীয় Application-এ যাওয়ার কথা বলেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ১২
+
+**36:05 — Application 2: Novice Gap into a Pro Gap**
+
+বক্তা দ্বিতীয় Application-এর নাম দেন **“A Novice Gap into a Pro Gap”**। তাঁর মতে, এই পরিস্থিতি প্রথম Application-এর চেয়েও বেশি High Probability হতে পারে। তিনি “More” শব্দটি ব্যবহার করে বোঝান যে দ্বিতীয় Application-এ অতিরিক্ত কিছু বৈশিষ্ট্য যুক্ত হচ্ছে।
+
+**36:47 — Pro Gap-এর মধ্যে Novice Gap Entry**
+
+বক্তা আগের উদাহরণটি ব্যবহার করে দেখান, Price Down Direction-এ চলছিল এবং পরে Gap Up Open হওয়ায় Trend-এর বিপরীত Direction-এ একটি Pro Gap তৈরি হয়েছে।
+
+এবার Application-এর শর্ত হলো, Price যেন সেই Pro Gap-এর মধ্যে Novice Gap-এর মাধ্যমে Entry দেয়। প্রথম Application-এ Novice Gap দিয়ে সাধারণ Demand/Supply Zone-এ Entry ছিল; দ্বিতীয় Application-এ Zone-এর বদলে Pro Gap-এর মধ্যে Entry-র বিষয়টি গুরুত্ব পাচ্ছে।
+
+**37:28 — প্রথম ও দ্বিতীয় Application-এর পার্থক্য**
+
+বক্তা বলেন, Entry পাওয়ার মূল পদ্ধতি একই—Novice Gap-এর মাধ্যমে Entry। তবে প্রথম ক্ষেত্রে Entry একটি সাধারণ Zone-এর মধ্যে পাওয়া যায়, আর দ্বিতীয় ক্ষেত্রে একই ধরনের Entry একটি Pro Gap-এর মধ্যে পাওয়া যায়।
+
+তিনি Chart-এ Pro Gap Mark করেন এবং উদাহরণটি আরও ভালোভাবে বোঝাতে Wick-to-Wick Marking ব্যবহার করেন।
+
+**38:10 — Pro Gap-এর মধ্যে Novice Gap কীভাবে চিহ্নিত হবে**
+
+বক্তা ব্যাখ্যা করেন, এখানে Price ধীরে ধীরে নিচের দিকে আসছে—তিনি এই উদাহরণে Candle-এর Downward Movement বোঝাচ্ছেন; পূর্ণ Trend Analysis-এর সব নিয়ম প্রয়োগ করে Trend নির্ধারণ করছেন না।
+
+Price একই Direction-এ আসতে আসতে হঠাৎ Gap-এর মাধ্যমে Entry দেয়। সংশ্লিষ্ট Candle Base Candle, Explosive Candle, Green বা Red—যেকোনোটি হতে পারে; শুধু Candle-এর রং দিয়ে সিদ্ধান্ত নেওয়া যাবে না।
+
+এখানে একটি Novice Gap রয়েছে, কারণ Price একই Direction-এ চলছিল। কিন্তু এই Novice Gap-এর Entry একটি Pro Gap-এর মধ্যে হয়েছে। তাই বক্তার মতে এটি প্রথম Application-এর তুলনায় আরও শক্তিশালী Setup হতে পারে।
+
+**38:51 — Pro Gap-এর Reversal বৈশিষ্ট্য অতিরিক্ত গুরুত্ব যোগ করে**
+
+বক্তা বলেন, Pro Gap যেহেতু চলমান Direction-এর বিপরীতে তৈরি হয়েছে, তাই এতে Reversal-এর বৈশিষ্ট্য রয়েছে। এর মধ্যে আবার Novice Gap-এর মাধ্যমে Entry পাওয়া গেলে Setup-এ একাধিক Confluence যুক্ত হয়।
+
+তিনি আগের 7 out of 7 উদাহরণের সঙ্গে তুলনা করেন। তাঁর ব্যাখ্যায়, Gap-সহ একটি শক্তিশালী Candle-ও Strength-এর জন্য স্কোর পেতে পারে; আর Pro Gap-এর মধ্যে Novice Gap Entry পাওয়া গেলে অতিরিক্ত শক্তির যুক্তি তৈরি হয়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ১৩
+
+**39:32 — একাধিক Confluence মিলে Setup আরও শক্তিশালী হতে পারে**
+
+বক্তা বলেন, আগে একটি ভালো Zone-এর মধ্যে Base Candle ও Explosive Candle-সহ শক্তিশালী Setup-এর ওপর নির্ভর করা হতো। এখন সেই একই ধরনের শক্তিশালী Zone-এ Pro Gap-এর মধ্যে Novice Gap দিয়ে Entry পাওয়ার বিষয়টি যুক্ত হচ্ছে।
+
+তাঁর যুক্তি অনুযায়ী, শক্তিশালী Zone-এ আগে থেকেই অনেক Pending Order থাকতে পারে। সেই Zone-এর মধ্যে Novice Gap-এর মাধ্যমে Entry পাওয়া গেলে Setup আরও শক্তিশালী হতে পারে।
+
+**40:12 — Application 3: A Pro Gap from the Zone**
+
+বক্তা তৃতীয় Application-এর নাম দেন **“A Pro Gap from the Zone”**। এর অর্থ, Price একটি Zone থেকে বেরিয়ে যাওয়ার সময় Pro Gap তৈরি করে। বক্তার মতে, এই পরিস্থিতিও সংশ্লিষ্ট Trade-কে High Probability করতে পারে।
+
+**40:53 — Zone থেকে Pro Gap তৈরি হওয়ার শর্ত**
+
+বক্তা বলেন, Pro Gap তৈরি হওয়ার আগে Zone নিজেই Pro Gap হতে হবে—এমন কোনো শর্ত নেই। যেকোনো উপযুক্ত Demand বা Supply Zone হতে পারে।
+
+উদাহরণে Price নিচের দিকে এসে Zone-এ প্রবেশ করে বা সেখানে Close করে। পরবর্তী সময়ে Gap Up Open হলে, সেটি চলমান Downward Direction-এর বিপরীত হওয়ায় Pro Gap হিসেবে চিহ্নিত হবে।
+
+**41:44 — Application 3-এর কার্যপ্রণালি**
+
+বক্তা ব্যাখ্যা করেন, প্রথমে Price Zone-এ Entry দেয়। এরপর Zone থেকে বের হওয়ার সময় বিপরীত Direction-এ Gap তৈরি হয়—যেমন Downward Movement-এর পর Gap Up। এটাই “A Pro Gap from the Zone”।
+
+তিনি জানান, প্রথম দুই Application-এ Entry পাওয়ার সময়ই Gap-এর বৈশিষ্ট্য বোঝা যায়। কিন্তু তৃতীয় Application-এ Pro Gap তৈরি হয় Zone থেকে বের হওয়ার পরে; অর্থাৎ এটি Entry-র পর পাওয়া Confirmation।
+
+**42:25 — Entry Confirmation ও পরবর্তী Confirmation-এর পার্থক্য**
+
+বক্তা প্রথম দুই Application-এর সঙ্গে তৃতীয়টির পার্থক্য স্পষ্ট করেন:
+- প্রথম Application: Zone-এর মধ্যে Novice Gap দিয়ে Entry।
+- দ্বিতীয় Application: Pro Gap-এর মধ্যে Novice Gap দিয়ে Entry।
+- তৃতীয় Application: Zone থেকে বের হওয়ার সময় Pro Gap তৈরি হওয়া।
+
+প্রথম দুই ক্ষেত্রে Entry-র আগেই Gap-সংক্রান্ত বৈশিষ্ট্য দেখা যায়। তৃতীয় ক্ষেত্রে Zone থেকে বের হওয়ার পর Pro Gap তৈরি হওয়ায় Confirmation পরে পাওয়া যায়।
+
+তিনি আরও বলেন, Zone থেকে শক্তিশালী Gap তৈরি হয়ে Price বেরিয়ে গেলে সেটি ওই Zone-এ থাকা উল্লেখযোগ্য Pending Order বা শক্তির ইঙ্গিত দিতে পারে। এমন পরিস্থিতিতে কোনো Trade-এর সম্ভাব্য Risk–Reward বিবেচনায় আরও ভালো Confirmation-এর জন্য অপেক্ষা করার কথা তিনি উদাহরণ হিসেবে উল্লেখ করেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ১৪
+
+**43:07 — তিনটি Application পুনরায় সাজানো**
+
+বক্তা তৃতীয় Application-এর পর আরও একটি Application যোগ করার কথা বলেন। শিক্ষার্থীদের বিভ্রান্তি এড়াতে তিনি প্রথম, দ্বিতীয় ও তৃতীয় উদাহরণ আলাদা করে পুনরায় ব্যাখ্যা করেন।
+
+**43:49 — Application 1, 2 ও 3-এর সারাংশ**
+
+বক্তা তিনটি Application এভাবে ব্যাখ্যা করেন:
+
+1. **Novice Gap into the Zone:** Demand বা Supply—যেকোনো Zone-এর মধ্যে Novice Gap-এর মাধ্যমে Entry পাওয়া।
+2. **Novice Gap into a Pro Gap:** Novice Gap-এর মাধ্যমে Entry পাওয়া, তবে এবার Entry-টি Pro Gap-এর মধ্যে ঘটে।
+3. **A Pro Gap from the Zone:** Price Zone থেকে বের হওয়ার সময় Pro Gap তৈরি হয়।
+
+প্রথম Application-এ Zone Pro Gap কি না, সেটি গুরুত্বপূর্ণ নয়; মূল শর্ত হলো Zone-এর মধ্যে Novice Gap দিয়ে Entry পাওয়া। দ্বিতীয় Application-এ একই Entry Pro Gap-এর মধ্যে ঘটে। তৃতীয় Application-এ Zone থেকে বের হওয়ার সময় Pro Gap তৈরি হয়।
+
+**44:30 — Application 4-এর প্রস্তুতি**
+
+বক্তা তৃতীয় Application-এর একটি পরিবর্তিত রূপ দেখিয়ে শিক্ষার্থীদের বুঝতে বলেন, নতুন Application-টি কী হতে পারে।
+
+**45:17 — Novice Gap Entry এবং Pro Gap Exit একসঙ্গে**
+
+বক্তা উদাহরণটি পরিবর্তন করে দেখান, Price প্রথমে Pro Gap-এর মধ্যে Novice Gap দিয়ে Entry দিয়েছে এবং পরে Pro Gap-এর মাধ্যমে Zone থেকে Exit করেছে।
+
+তিনি বলেন, এই পরিস্থিতিতে আগের তিনটি Application-এর ধারণা একত্রিত হয়েছে।
+
+**45:58 — Application 4: Novice Gap into a Pro Gap and Pro Gap from the Zone**
+
+বক্তা চতুর্থ Application-এর নাম দেন **“A Novice Gap into a Pro Gap and Pro Gap from the Zone”**।
+
+এখানে:
+- Price Pro Gap-এর মধ্যে Novice Gap দিয়ে Entry দেয়।
+- পরে Price Zone থেকে Pro Gap-এর মাধ্যমে Exit করে।
+
+বক্তার মতে, চারটি Application-এর মধ্যে এটি সবচেয়ে শক্তিশালী হতে পারে। কারণ এখানে Entry-র সময় Novice Gap ও Pro Gap-এর সম্পর্ক রয়েছে এবং Exit-এর সময়ও Pro Gap তৈরি হয়েছে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ১৫
+
+**46:39 — চারটি Application-এর মধ্যে যেকোনোটি পাওয়া গেলেই বিবেচ্য**
+
+বক্তা বলেন, Zone-এর মধ্যে Novice Gap দিয়ে Entry পাওয়া, Pro Gap-এর মধ্যে Novice Gap দিয়ে Entry পাওয়া, Zone থেকে Pro Gap তৈরি হওয়া—এবং Entry ও Exit উভয় জায়গায় এই বৈশিষ্ট্য পাওয়া—সবগুলোই কার্যকর Application।
+
+তবে শুধু চতুর্থ Application-টিই খুঁজতে হবে, এমন নয়। চারটির যেকোনো একটি পাওয়া গেলেও সেটি বিবেচনা করা যেতে পারে। সবগুলো একসঙ্গে না পেলেও Trade Setup বাতিল করার প্রয়োজন নেই।
+
+এরপর তিনি Chart Practice করার কথা বলেন এবং আরও একটি বিষয় ব্যাখ্যা করার প্রস্তুতি নেন।
+
+**47:23 — পুরোনো উদাহরণ দিয়ে Gap Fill-এর প্রশ্ন**
+
+বক্তা একটি পুরোনো Chart Example দেখান এবং শিক্ষার্থীদের জিজ্ঞাসা করেন, সেখানে কোনো Application আছে কি না। তিনি একটি Demand Zone Mark করতে বলেন।
+
+**48:05 — Gap Fill হয়ে গেলেও Entry-র সময় Gap ছিল**
+
+বক্তা বলেন, শিক্ষার্থীরা এখানে দ্রুত “না” বলছে, কিন্তু উদাহরণটিতে Application রয়েছে। এটি **“Novice Gap into the Zone”**-এর উদাহরণ।
+
+এখন Chart-এ Gap দেখা যাচ্ছে না, কারণ Gap ইতিমধ্যে Fill হয়ে গেছে। তিনি Green Candle-এর Opening Price দেখিয়ে বোঝান, Candle-টি সরাসরি Demand Zone-এর মধ্যে Gap Up Open হয়েছিল এবং পরে Price Recover করেছে।
+
+অর্থাৎ Gap Fill হওয়ার পরে Chart-এ আগের Gap আর দৃশ্যমান নাও থাকতে পারে। কিন্তু Entry নেওয়ার সময় Gap ছিল কি না, সেটিই Application যাচাইয়ের জন্য গুরুত্বপূর্ণ।
+
+**48:47 — Entry-র মুহূর্তের অবস্থা বিবেচনা করতে হবে**
+
+বক্তা বলেন, পুরোনো Chart Example দেখলে Gap অনেক সময় আর দেখা যাবে না, কারণ Price পরে সেটি Fill করেছে। কিন্তু Entry নেওয়ার সময় যদি Price Gap Down Open হয়ে Zone-এ প্রবেশ করে থাকে, তাহলে সেটি Novice Gap into the Zone হিসেবেই বিবেচিত হবে।
+
+তিনি 12 June 2020-এর একটি উদাহরণ উল্লেখ করেন এবং বলেন, একই ধরনের উদাহরণ অনেক Stock-এ পাওয়া যেতে পারে; Nifty ও Bank Nifty-তেও থাকতে পারে।
+
+**49:28 — একাধিক Market Instrument-এ একই সঙ্গে Gap Down ও Demand Zone Entry**
+
+বক্তা উদাহরণটির শক্তি ব্যাখ্যা করতে গিয়ে বলেন, ভালো Closing-এর পেছনে শুধু একটি ভালো Demand Zone-ই কারণ নয়। একাধিক বিষয় একসঙ্গে মিললে Setup আরও শক্তিশালী হতে পারে।
+
+তিনি উদাহরণ দেন—Nifty উল্লেখযোগ্য Gap Down Open হয়ে সরাসরি Demand Zone-এ প্রবেশ করল; একই সময়ে Bank Nifty এবং তার একাধিক Stock-ও Gap Down Open হয়ে Demand Zone-এ প্রবেশ করল। অর্থাৎ একাধিক Instrument-এ একই ধরনের ঘটনা একসঙ্গে ঘটেছে।
+
+মূল DOCX পৃষ্ঠা ১৫-এর দৃশ্যমান অংশ এখানে শেষ হয়েছে; বক্তার পরবর্তী ব্যাখ্যা পরের পৃষ্ঠায় চলবে।
+
+---
+
+**অনুবাদ অগ্রগতি:** ১৫/৪৫ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ১৬–২০।
