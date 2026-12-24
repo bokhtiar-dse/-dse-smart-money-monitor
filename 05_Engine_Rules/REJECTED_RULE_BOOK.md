@@ -1,8 +1,8 @@
 # DSE Smart Money Monitor — Rejected Rule Book
 
 **Document ID:** DSE-SMC-RRB-001  
-**Version:** 2.4  
-**Status:** EMPTY REGISTER — awaiting newly discussed decisions  
+**Version:** 2.5  
+**Status:** ACTIVE DISPOSITION REGISTER — rejected, excluded, deferred and retired items are recorded below  
 **Purpose:** ব্যবহারকারী স্পষ্টভাবে প্রত্যাখ্যান, বাদ বা স্থগিত করার সিদ্ধান্ত দিলে কেবল সেই সিদ্ধান্তগুলো কারণ ও review condition-সহ এখানে রাখা হবে।
 
 > **নতুন Rule Governance:** প্রতিটি বিষয় একবারে একটি করে আলোচনা হবে। ব্যবহারকারীর স্পষ্ট সিদ্ধান্ত ছাড়া কোনো প্রস্তাব Rejected Rule Book-এ যোগ করা যাবে না। আগের সব Rejected Rule/Entry এই সংস্করণে বহাল নেই।
@@ -21,7 +21,7 @@
 
 ## 2. Rejected / Excluded / Deferred Register
 
-**বর্তমান অবস্থা: ৬টি entry নথিভুক্ত; এর মধ্যে ১টি RETIRED entry (BC-CHAR-RET-001) যুক্ত হয়েছে।**
+**বর্তমান অবস্থা: ৭টি disposition entry নথিভুক্ত; এর মধ্যে ১টি RETIRED entry (BC-CHAR-RET-001)।**
 
 
 ### BC-PA-001 — Standalone Price-Action Base Criteria
@@ -53,6 +53,22 @@
 | Reconsideration Conditions | Only if the user explicitly requests reconsideration and approves a new exact wording. |
 | User Decision & Date | Explicit deletion instruction; recorded 2026-12-24 |
 | Related Applied Rule | BC-C05 (separate rule; unchanged) |
+
+
+
+### BC-CHAR-EX-003 — BC-C02 Duplicate of BC-C05 (Excluded)
+
+| Field | Details |
+|---|---|
+| Entry ID | BC-CHAR-EX-003 |
+| Title | Revised Wick-Part Range Character Proposal |
+| Exact Decision | EXCLUDED — user confirmed the duplicate relationship on 2026-12-24 |
+| Proposal / Rule | BC-C02 revised wording: “Base Candle-এর Wick Part-এর মোট Range (High–Low), Body-এর তুলনায় বড় হবে।” Wick Part means Upper Wick + Lower Wick. |
+| Reason | The condition is equivalent in meaning to approved BC-C05: “Upper Wick ও Lower Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে।” Keeping both would duplicate the same condition. |
+| Current Handling | Exclude BC-C02 as a separate criterion. BC-C05 remains the sole approved Wick-total character rule; no change is made to its wording or status. |
+| Reconsideration Conditions | Only if the user later identifies a materially different measurement or condition and explicitly requests a new review. |
+| User Decision & Date | User answered “yes” to excluding BC-C02 as a duplicate of BC-C05; recorded 2026-12-24. |
+| Related Applied Rule | BC-C05 |
 
 ## 3. New Entry Template
 
@@ -101,6 +117,7 @@
 | 2.1 | User-এর Base Candle review-এ প্রত্যাখ্যাত standalone Price-Action criteria A1–A3 ও A5–A8, BC-PA-001 হিসেবে কারণ ও পুনর্বিবেচনার শর্তসহ নথিভুক্ত। |
 | 2.2 | EC-06 Option B ও D ব্যবহারকারীর A ও C নির্বাচনে নির্বাচিত হয়নি; ভুলভাবে REJECTED দাবি না করে DEFERRED / NOT SELECTED হিসেবে কারণ ও reconsideration condition-সহ নথিভুক্ত। |
 | 2.4 | ব্যবহারকারীর নির্দেশে পূর্বে Approved BC-C04 Applied Rule Book থেকে RETIRED; audit record BC-CHAR-RET-001 হিসেবে যোগ করা হয়েছে। |
+| 2.5 | ব্যবহারকারী BC-C02-কে BC-C05-এর duplicate হিসেবে EXCLUDED করেছেন; BC-CHAR-EX-003 যোগ করা হয়েছে।
 
 ## 7. Related Documents
 
@@ -108,7 +125,7 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Rejected Rule Book — Version 2.2**
+
 
 
 ### EC06-UNSEL-001 — Leg-out Larger Than Leg-in Criterion (Not Selected)
