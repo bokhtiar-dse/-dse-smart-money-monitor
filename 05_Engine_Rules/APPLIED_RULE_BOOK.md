@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 2.2  
+**Version:** 2.3  
 **Status:** ACTIVE REGISTER — one explicitly approved Freshness rule; remaining rules under discovery  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর নিয়ম রাখা হবে।
 
@@ -193,6 +193,57 @@ Episode 6-এর Gap Theory থেকে সংরক্ষিত Source Guidanc
 - Episode 3/4-এর fresh-zone-only / one-time-use guidance এবং Core 7/7 mandatory gate-এর সামঞ্জস্য পর্যালোচনা করতে হবে।
 - Supply Zone-এর বিপরীতমুখী Completed Test rule আলাদা করে প্রস্তাব ও অনুমোদন নিতে হবে; Demand approval স্বয়ংক্রিয়ভাবে Supply approval নয়।
 
+
+### Base Candle Definition — Discovery Status Register (DRAFT / NOT APPROVED)
+
+**Discovery scope:** Technical Points — Base Candle Definition only.  
+**Current phase:** Discussion and source validation. No Base Candle criterion below is an Approved/Active Rule. This register is a progress record, not an Engine instruction.
+
+| ID | বিষয় / সম্ভাব্য Criteria | বর্তমান অবস্থা | পরবর্তী যাচাই / মন্তব্য |
+|---|---|---|---|
+| BC-01 | Base একটি Candle হতে পারে। | USER PREFERENCE — KEEP; NOT APPROVED | Source examples-এর সঙ্গে মিলিয়ে দেখা হবে। |
+| BC-02 | Base একাধিক Candle-এর Group হতে পারে। | USER PREFERENCE — KEEP; NOT APPROVED | Source examples-এর সঙ্গে মিলিয়ে দেখা হবে। |
+| BC-03 | একাধিক Base Candle থাকলে পুরো Group একসঙ্গে বিবেচনা করতে হবে। | USER PREFERENCE — KEEP; NOT APPROVED | Group boundary ও membership criteria নির্ধারণ বাকি। |
+| BC-04 | Base Candle-এর Colour নির্ধারক নয়। | USER CLARIFICATION; DRAFT | Candle colour-কে Base শনাক্তকরণের বাধ্যতামূলক শর্ত করা হবে না—চূড়ান্ত Rule Approval বাকি। |
+| BC-05 | Base Candle-এর Body তার Wick-এর তুলনায় ছোট হবে। | USER-PROPOSED CRITERION; SOURCE VERIFICATION PENDING | Body ও Wick কোন মাপে তুলনা হবে তা নির্ধারণ বাকি। |
+| BC-06 | Base Candle-এর Wick তুলনামূলক বড় হবে। | USER PREFERENCE — KEEP; SOURCE VERIFICATION PENDING | “বড়” বলতে কোন reference/threshold বোঝাবে তা নির্ধারণ বাকি। |
+| BC-07 | Base Candle-এর High-Low Range নির্দিষ্ট সীমার মধ্যে থাকবে। | USER PREFERENCE — KEEP; THRESHOLD PENDING | Absolute range, percentage, ATR বা অন্য মাপকাঠি—কোনোটিই অনুমোদিত নয়। |
+| BC-08 | Small Body ও Large Wick একসঙ্গে যাচাই করতে হবে। | USER PREFERENCE — KEEP; DRAFT | BC-05/06-এর সঙ্গে যৌথ শর্ত ও পরিমাপ যাচাই বাকি। |
+| BC-09 | পাশাপাশি থাকা Base Candle-গুলোর আকারের সম্পর্ক। | CLARIFICATION PENDING | User Option D নির্বাচন করেছেন; নির্দিষ্ট ব্যাখ্যা এখনো পাওয়া যায়নি। অনুমান করা যাবে না। |
+| BC-10 | Base Candle-এর বৈশিষ্ট্য Exciting Candle-এর বৈশিষ্ট্য থেকে আলাদা করে যাচাই করতে হবে। | USER-PROPOSED; DRAFT | Exciting Candle Definition সম্পন্ন হলে পাশাপাশি তুলনা ও conflict check হবে। |
+| BC-11 | Base-এর আগে একটি অথবা একাধিক Leg-in থাকতে পারে। | USER CLARIFICATION; DRAFT | Source context ও zone grouping-এর সঙ্গে যাচাই বাকি। |
+| BC-12 | সাধারণ Zone Formation-এ Leg-in + Base + Leg-out থাকে। | SOURCE-VERIFIED TEACHING; USER APPROVAL PENDING | Episode 3, 15:54–16:34; Episode 5, 25:12–25:53। |
+| BC-13 | Base দৃশ্যমান না হলে Lower Timeframe-এ Base খুঁজতে হবে। | SOURCE-VERIFIED TEACHING; USER APPROVAL PENDING | Episode 3 ও Episode 5; special case হিসেবে যাচাই হবে। |
+| BC-14 | Lower Timeframe-এও Base না পেলে Episode 5-এর বিকল্প Zone Marking বিবেচনা করা যায়। | SOURCE-VERIFIED CONDITIONAL TEACHING; USER APPROVAL PENDING | এটি Base Candle সংজ্ঞা নয়; Demand Zone-এ Leg-in/Leg-out-এর মাঝের area দিয়ে বিকল্প marking। Episode 5, 25:12–30:06। |
+| BC-15 | Gap-এর পরে Base তৈরি হলে Gap-কে Invisible Leg-out / Exciting Candle হিসেবে পড়া যেতে পারে। | SOURCE-VERIFIED CONDITIONAL TEACHING; USER APPROVAL PENDING | Episode 6, 26:07–26:47; exact gap/close conditions ও প্রয়োগ যাচাই বাকি। |
+| BC-16 | Body-to-Wick Zone Marking যাচাই করতে হবে। | USER REQUEST — VERIFY | Marking definition ও source example যাচাই বাকি। |
+| BC-17 | Wick-to-Wick Zone Marking যাচাই করতে হবে। | USER REQUEST — VERIFY | Marking definition ও source example যাচাই বাকি। |
+| BC-18 | একাধিক Base Candle হলে highest Body ও lowest Wick দিয়ে boundary নির্ধারণের Source Rule যাচাই করতে হবে। | SOURCE EVIDENCE IDENTIFIED; USER APPROVAL PENDING | Episode 3, 45:55–50:02; এটি boundary rule, Base identification criterion নয়। |
+| BC-19 | Base identification criteria এবং Zone Boundary marking আলাদা করে নথিভুক্ত করতে হবে। | DRAFT INTERPRETATION | সংজ্ঞা ও marking এক নিয়মে মিশে না যায়—পরবর্তী consistency review। |
+
+#### Source findings and boundaries
+
+- **Episode 3, 4:29–12:00:** Base-কে Buyer/Seller struggle বা pause-এর context-এ ব্যাখ্যা করা হয়েছে; candle colour একা Base নির্ধারণ করে না। User standalone Price-Action criteria A1–A3 ও A5–A8 প্রত্যাখ্যান করেছেন; সেগুলো Base criteria হিসেবে ব্যবহার করা হবে না।
+- **Episode 3, 15:54–16:34:** সাধারণ Zone-এর Leg-in, Base ও Leg-out structure।
+- **Episode 3, 45:55–50:02:** একাধিক Base Candle থাকলে group-এর highest Body ও lowest Wick দিয়ে proximal/distal boundary নির্ধারণের teaching।
+- **Episode 5, 25:12–30:06:** Base অনুপস্থিত হলে lower timeframe-এ Base খোঁজা; same-timeframe alternative marking; নির্ভুল Entry Point-এর জন্য lower timeframe-এ Base শনাক্ত করার কথা। কোনো নির্দিষ্ট missing candle-কে Base ঘোষণা করা হয়নি।
+- **Episode 6, 26:07–26:47:** Significant Gap-এর পরে Base হলে Gap-কে invisible Leg-out/Exciting Candle হিসেবে ব্যাখ্যার conditional teaching; আরও closing/colour conditions পরে ব্যাখ্যা করার কথা বলা হয়েছে।
+
+#### Measurement gaps — do not invent
+
+Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent Base Candle size tolerance, overlap requirement, and maximum Base Candle count are not yet established as quantified source rules. No percentage, ratio, ATR multiplier, range cap, or candle-count limit may be inserted without source evidence and user review.
+
+#### Current decision boundary
+
+- BC-01–BC-19 are discovery records only; none is Approved or Active.
+- “Keep” means retain for drafting/review, not final approval.
+- Source-verified teaching is not automatically an Engine rule.
+- BC-09 remains blocked until the user explains Option D.
+- Exciting Candle definition and Base-vs-Exciting comparison remain pending.
+- Fresh Demand Zone Entry draft DRAFT-FR-DZ-002 remains paused until Base Candle and Exciting Candle definition work is complete.
+- No application code or Engine implementation is authorized.
+
+
 ## 2. Applied Rule Register
 
 ### FR-DZ-001 — Demand Zone Completed Test Definition
@@ -249,6 +300,7 @@ Episode 6-এর Gap Theory থেকে সংরক্ষিত Source Guidanc
 | 2.0 | আগের সব Applied Rule/Entry সরিয়ে register নতুন করে শুরু করা হয়েছে। |
 | 2.1 | FR-DZ-001 Demand Zone Completed Test Definition ব্যবহারকারীর স্পষ্ট অনুমোদনে ACTIVE Register-এ যোগ; Lightly Tested Pending Zone আলাদা NOT ACTIVE Conditional Research হিসেবে সংরক্ষণ। |
 | 2.2 | User-approved documentation authorization অনুযায়ী OR-DZ-001–OR-DZ-012 source-mapped Research Proposal হিসেবে যুক্ত; Fresh Demand Zone Entry-এর DRAFT-FR-DZ-002 খসড়া আলাদা করে নথিভুক্ত। কোনো নতুন Active Rule অনুমোদিত/সক্রিয় হয়নি। |
+| 2.3 | Base Candle Definition-এর BC-01–BC-19 Discovery Status Register Discussion / Progress Update-এ যোগ; সবগুলো DRAFT / NOT APPROVED, BC-09 clarification pending।
 
 ## 6. Related Documents
 
