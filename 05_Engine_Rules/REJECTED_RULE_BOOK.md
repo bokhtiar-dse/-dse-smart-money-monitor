@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Rejected Rule Book
 
 **Document ID:** DSE-SMC-RRB-001  
-**Version:** 2.3  
+**Version:** 2.4  
 **Status:** EMPTY REGISTER — awaiting newly discussed decisions  
 **Purpose:** ব্যবহারকারী স্পষ্টভাবে প্রত্যাখ্যান, বাদ বা স্থগিত করার সিদ্ধান্ত দিলে কেবল সেই সিদ্ধান্তগুলো কারণ ও review condition-সহ এখানে রাখা হবে।
 
@@ -21,7 +21,7 @@
 
 ## 2. Rejected / Excluded / Deferred Register
 
-**বর্তমান অবস্থা: ৫টি entry নথিভুক্ত (১টি REJECTED; ২টি DEFERRED / NOT SELECTED; ২টি EXCLUDED)।**
+**বর্তমান অবস্থা: ৬টি entry নথিভুক্ত; এর মধ্যে ১টি RETIRED entry (BC-CHAR-RET-001) যুক্ত হয়েছে।**
 
 
 ### BC-PA-001 — Standalone Price-Action Base Criteria
@@ -38,6 +38,21 @@
 | Reconsideration Conditions | Reconsider only if the user explicitly requests a revised formulation supported by specific source evidence. |
 | User Decision & Date | Explicit rejection in the user's review response; recorded 2026-12-24. |
 | Related Applied Rule | Base Candle Discovery Status Register, BC-01–BC-19 (Discussion only; not Approved). |
+
+
+### BC-CHAR-RET-001 — BC-C04 Wick-to-Body Character (Retired)
+
+| Field | Details |
+|---|---|
+| Entry ID | BC-CHAR-RET-001 |
+| Title | Wick-to-Body Character Rule |
+| Exact Decision | RETIRED — user instructed deletion from Applied Rule Book on 2026-12-24 |
+| Proposal / Rule | “Wick-এর দৈর্ঘ্য Body-এর তুলনায় বেশি হবে।” (Former Approved Rule BC-C04) |
+| Reason | User explicitly instructed: “delete”. No additional reason was supplied; no reason is inferred. |
+| Current Handling | Removed from the Active Applied Rule Register. Preserve this entry only as an audit record; do not apply it in the Engine. BC-C05 remains separately Approved and Active. |
+| Reconsideration Conditions | Only if the user explicitly requests reconsideration and approves a new exact wording. |
+| User Decision & Date | Explicit deletion instruction; recorded 2026-12-24 |
+| Related Applied Rule | BC-C05 (separate rule; unchanged) |
 
 ## 3. New Entry Template
 
@@ -85,6 +100,7 @@
 | 2.0 | আগের সব Rejected Rule/Entry সরিয়ে register নতুন করে শুরু করা হয়েছে। |
 | 2.1 | User-এর Base Candle review-এ প্রত্যাখ্যাত standalone Price-Action criteria A1–A3 ও A5–A8, BC-PA-001 হিসেবে কারণ ও পুনর্বিবেচনার শর্তসহ নথিভুক্ত। |
 | 2.2 | EC-06 Option B ও D ব্যবহারকারীর A ও C নির্বাচনে নির্বাচিত হয়নি; ভুলভাবে REJECTED দাবি না করে DEFERRED / NOT SELECTED হিসেবে কারণ ও reconsideration condition-সহ নথিভুক্ত। |
+| 2.4 | ব্যবহারকারীর নির্দেশে পূর্বে Approved BC-C04 Applied Rule Book থেকে RETIRED; audit record BC-CHAR-RET-001 হিসেবে যোগ করা হয়েছে। |
 
 ## 7. Related Documents
 
@@ -156,4 +172,4 @@
 
 | 2.3 | BC-C03 and BC-C06 excluded from the active character review list at the user's instruction because they duplicate BC-C05 or combine already approved rules; dispositions recorded as EXCLUDED. |
 
-**End of Rejected Rule Book — Version 2.3**
+**End of Rejected Rule Book — Version 2.4**
