@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 15/78 pages | In progress; pages 1–15 committed and verified | Pending | Continue translation pages 16–20 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 20/78 pages | In progress; pages 1–20 committed and verified | Pending | Continue translation pages 21–25 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1614,4 +1614,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: LOTL entry selection under Downtrend; Golden Crossover context; Monthly/Weekly Location; lower-level Origin and merged zones; D-Mart example; trend/location filters; LOTL in Supply Zones; split buying/selling pressure and conflicting evidence.
 - Source page 15 ends during the discussion of mixed positive/negative evidence; no continuation was invented.
 - Current completion: 15/78 pages. Next batch: pages 16–20.
+- Technical Points and Trading Strategy research remain pending until all 78 pages are translated and checked.
+
+
+## Episode 19 translation checkpoint — pages 16–20 — 2026-12-24
+
+- Original Hindi DOCX pages 16–20 read directly from Library file `file_00000000f5f49211a9e887e742b274f6`; raw source remains unchanged.
+- Bangla translation pages 16–20 appended; pages 1–15 preserved.
+- Translation commit: `0d393c5e718705cbdd34b5ae655d56f2c03acd8b`.
+- Read-back verification: 20 sequential page headings; all 16 visible timestamps from source pages 16–20 checked.
+- Topics: Higher Time Frame supply pressure; quarterly supply and short setups; evaluating long risk under mixed signals; entry confirmation, stop loss and target selection; SBI Card multi-timeframe supply/demand analysis; top-down approach and long-term stock vision; risk/reward discipline.
+- Source page 20 ends mid-discussion at 44:39; no continuation or trade result was invented.
+- Current completion: 20/78 pages. Next batch: pages 21–25.
 - Technical Points and Trading Strategy research remain pending until all 78 pages are translated and checked.
