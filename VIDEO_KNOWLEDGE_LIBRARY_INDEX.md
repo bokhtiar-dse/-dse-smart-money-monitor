@@ -98,6 +98,6 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 - [Bangla Translation — pages 1–5](02_Bangla_Translations/Episode_18_Bangla_Translation.md)
 - Source: `Hindi Gap Theory _ Trading in the Zone _ Episode_ 18.docx` — 45 pages.
 - Raw source Library ID: `file_000000004404921193cd5a4eda7b2799`; immutable and unchanged.
-- Pages 1–30 translated and committed; page headings and source timestamps verified.
+- Pages 1–35 translated and committed; 35 sequential page headings and all page 31–35 source timestamps verified.
 - Technical Points Research and Trading Strategy Research will be created only after all 45 pages are translated.
-- Next batch: pages 31–35.
+- Next batch: pages 36–40.
