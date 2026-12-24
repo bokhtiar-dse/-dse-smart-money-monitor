@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 2.0  
+**Version:** 2.2  
 **Status:** ACTIVE REGISTER — one explicitly approved Freshness rule; remaining rules under discovery  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর নিয়ম রাখা হবে।
 
@@ -141,6 +141,52 @@ Episode 6-এর Gap Theory থেকে সংরক্ষিত Source Guidanc
 
 **Current handling:** Research only — NOT ACTIVE. Keep FR-DZ-001 unchanged. Any Location-Timeframe exception, 25% measurement method, or Pending-Zone reuse policy requires a separate proposed rule and explicit user approval, plus DSE OHLCV validation.
 
+### Optional Rule Proposal Register — Source-Mapped Research (NOT ACTIVE)
+
+**Documentation authorization:** User approved option A on 2026-12-24 to record the following 12 episode-derived items as Research Proposals.
+
+**Governance status:** All entries below are RESEARCH_ONLY / CONDITIONAL. This approval authorizes documentation for later review and backtesting only. It does not approve any proposal as an operational rule, does not activate any exception, and does not amend FR-DZ-001, Freshness scoring, the Core 7/7 gate, or Trade Eligibility. All items require separate source verification where noted, DSE backtesting, and explicit rule-by-rule approval before activation.
+
+| Proposal ID | Episode / Timestamp | Research proposal / source teaching to investigate | Current boundary |
+|---|---|---|---|
+| OR-DZ-001 | Episode 3 — 2:12:57–2:15:00 | Future possibility of considering a Lightly Tested / Pending Zone. | Instructor says ignore this possibility for the current method; definition absent. Research only. |
+| OR-DZ-002 | Episode 7 — 58:09–58:50 | A Location Timeframe Zone may be considered when tested up to approximately 25%. | Measurement method is undefined; no general reuse permission. |
+| OR-DZ-003 | Episode 8 — 1:17:01–1:17:42 | A Location Zone tested approximately 25% may be considered in a conditional example when the Execution setup is very strong and has good closing. | Context-specific Location + Execution example; not a blanket exception. |
+| OR-DZ-004 | Episode 7 — 58:09–58:50 | Execution Timeframe Zone should be Fresh / not tested and of high quality. | Keep distinct from the Location-Timeframe allowance; operational definition to validate. |
+| OR-DZ-005 | Episode 8 — 1:17:01–1:17:42 | Execution setup should be strong and fresh when relying on a partially tested Location Zone. | “Strong” and “fresh” criteria need separate approved definitions; no score changes authorized. |
+| OR-DZ-006 | Episode 5 — 19:23–20:47 | A Wick-to-Wick Zone already played out should not automatically be reused as a Body-to-Wick entry. | Zone-marking/re-entry research; no automatic conversion or second entry. |
+| OR-DZ-007 | Episode 11 — 1:45:26–1:46:07 | Some Pending Orders may remain near the distal-side portion of a Tested Demand Zone and cause temporary reaction/consolidation. | Residual orders do not establish that the zone is Fresh or reusable. |
+| OR-DZ-008 | Episode 13 — 24:56–25:38 | Remaining Pending Orders / new buyers may be overwhelmed by opposing selling pressure. | Pending-order balance is uncertain; no OHLCV measurement rule established. |
+| OR-DZ-009 | Episode 16 — 1:32:45–1:33:26 | A small residual area near the Distal side of a Tested Zone may temporarily hold price. | Temporary pause does not restore whole-zone Freshness. |
+| OR-DZ-010 | Episode 15 — 15:18–15:58 | Repeatedly Tested Supply may eventually break under pressure from stronger / repeatedly respected Demand. | Broader multi-zone context; not a Lightly Tested definition. |
+| OR-DZ-011 | Episode 19 — 1:45:45–1:47:09 | Repeated tests consume Pending Orders and weaken Demand/Supply Zones. | General depletion principle; does not define a numeric test threshold. |
+| OR-DZ-012 | Episode 10 — 28:24–31:50 | Stop-loss hit / Pending Orders exhaustion may reduce the remaining trade probability; avoid recycling the same failed trade. | **SOURCE RECHECK REQUIRED** before relying on this timestamp or converting it into a rule. |
+
+**Research controls and unresolved questions**
+1. “25% tested” has no confirmed measurement formula in the reviewed transcript: zone-height penetration, wick/body, close/intrabar touch, and measurement origin remain unresolved.
+2. The Location-Timeframe allowance must not be transferred to Execution-Timeframe Zones without separate evidence and approval.
+3. Remaining Pending Orders / residual distal area cannot be inferred reliably from price reaction alone; a measurable DSE data method has not been established.
+4. Episode 8 Freshness scoring (Fresh = 3, Tested once = 1.5, Tested 2+ = 0) and the mandatory Core 7/7 gate remain unchanged. A Tested Once score of 1.5 does not qualify a setup through the Core gate.
+5. Each proposal must be reviewed individually; approval to document this register is not approval to activate any proposal.
+
+**Current handling:** Keep all OR-DZ-001–OR-DZ-012 inactive and outside the Approved/Active Rule Register. Use them only as source-mapped research questions for later review and DSE backtesting.
+
+### Primary Rule Draft — Fresh Demand Zone Entry (PENDING USER APPROVAL; NOT ACTIVE)
+
+**Draft ID:** DRAFT-FR-DZ-002  
+**Status:** Discussion draft only. Not approved and not part of the Active Rule Register.
+
+**Proposed wording for review**
+1. A Demand Zone may be considered for a Fresh-Zone entry only if its First Leg-out has been identified.
+2. Before a proposed entry, no Completed Test as defined by FR-DZ-001 may have occurred after that First Leg-out.
+3. Price returning into the Demand Zone, or remaining inside it after entry, does not by itself constitute a Completed Test.
+4. If price touches the Proximal Line and subsequently exits the Demand Zone upward, that event is a Completed Test under FR-DZ-001.
+5. Whether a zone becomes permanently ineligible for another entry after a Completed Test, and how stop-loss invalidation affects eligibility, remain separate lifecycle decisions and are not settled by this draft.
+
+**Source basis:** Episode 3 — 53:30–56:56, 1:42:10–1:42:51; Episode 4 — 2:00:30–2:06:31.  
+**Impact if later approved:** Defines Fresh Demand Zone entry eligibility; must be reconciled with Episode 8 scoring and Core 7/7 before any Engine implementation.  
+**Approval required:** Explicit user approval of the exact wording and boundaries above.
+
 ### Remaining Freshness Work
 
 - Episode 8-এর Tested Once = 1.5 এবং Tested 2+ = 0 scoring-এর সঙ্গে Approved Completed Test definition reconcile করতে হবে।
@@ -202,6 +248,7 @@ Episode 6-এর Gap Theory থেকে সংরক্ষিত Source Guidanc
 |---|---|
 | 2.0 | আগের সব Applied Rule/Entry সরিয়ে register নতুন করে শুরু করা হয়েছে। |
 | 2.1 | FR-DZ-001 Demand Zone Completed Test Definition ব্যবহারকারীর স্পষ্ট অনুমোদনে ACTIVE Register-এ যোগ; Lightly Tested Pending Zone আলাদা NOT ACTIVE Conditional Research হিসেবে সংরক্ষণ। |
+| 2.2 | User-approved documentation authorization অনুযায়ী OR-DZ-001–OR-DZ-012 source-mapped Research Proposal হিসেবে যুক্ত; Fresh Demand Zone Entry-এর DRAFT-FR-DZ-002 খসড়া আলাদা করে নথিভুক্ত। কোনো নতুন Active Rule অনুমোদিত/সক্রিয় হয়নি। |
 
 ## 6. Related Documents
 
@@ -209,4 +256,4 @@ Episode 6-এর Gap Theory থেকে সংরক্ষিত Source Guidanc
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 2.1**
+**End of Applied Rule Book — Version 2.2**
