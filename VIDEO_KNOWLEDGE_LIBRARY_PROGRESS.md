@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, 45 pages | 25/45 pages | In progress; pages 1–25 committed and verified | Pending until translation complete | Pending until translation complete |
+| 18 — Gap Theory | Yes, 45 pages | 30/45 pages | In progress; pages 1–30 committed and verified | Pending until translation complete | Pending until translation complete |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1504,3 +1504,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 25 source excerpt continues beyond the visible page; continuation is not invented.
 - Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
 - Next batch: pages 26–30.
+
+
+## Episode 18 translation checkpoint — pages 26–30 — 2026-12-24
+- Original Hindi DOCX pages 26–30 read directly from ChatGPT Library; raw source remains unchanged.
+- The existing Bangla translation checkpoint was found in GitHub at `02_Bangla_Translations/Episode_18_Bangla_Translation.md`.
+- Translation commit: `75a6df41fe1409daab13a9171c2bdb2dfea2cfc5`; current file fetched back and verified (blob SHA: `e86ceaa5f35fec03eb6db1b1e91cb6ecb44c3f66`).
+- Exactly 30 sequential page headings are present; all 22 visible source timestamps from pages 26–30 are present (1:19:06 through 1:33:42).
+- Topics: Monday Gap Up into Supply Zone and possible selling pressure; Novice Gap into Zone; setup quality versus Pro Gap naming; multi-timeframe Demand Zone context; Window Gap; Lower Wick and Buyer–Seller fight; Pending Orders; Entry placement and Stop Loss logic.
+- Page 30 source excerpt ends mid-explanation; continuation is not invented.
+- Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
+- Next batch: pages 31–35.
