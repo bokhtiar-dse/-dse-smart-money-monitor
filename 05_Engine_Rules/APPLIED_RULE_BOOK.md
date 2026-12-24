@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 2.3  
+**Version:** 2.4  
 **Status:** ACTIVE REGISTER — one explicitly approved Freshness rule; remaining rules under discovery  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর নিয়ম রাখা হবে।
 
@@ -244,6 +244,22 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 - No application code or Engine implementation is authorized.
 
 
+### Exciting Candle Definition — EC-06 Progress Update (DISCUSSION / NOT APPROVED)
+
+**User selection received:** 2026-12-24  
+**Selected criteria:** A and C  
+**Comment:** No comment.
+
+- **EC-06-A — Explosive Leg-out:** The more Explosive the Leg-out, the stronger/better the Zone may be considered.
+- **EC-06-C — Meaningful Price Expansion:** The Leg-out must create meaningful Price Expansion beyond the Base.
+- **Status:** USER-SELECTED DISCUSSION CRITERIA — NOT A FINAL RULE; NOT APPROVED; NOT ACTIVE.
+- **Source basis reviewed:** Episode 3, 19:27–20:09 (more explosive Leg-out indicates a better Zone); Episode 3, 2:08:06 onward (a small Leg-out may still be exciting but can produce a Poor Zone); Episode 6, 50:42–51:22 (mere recovery from a gap is not necessarily a meaningful rally; expansion beyond Base matters).
+- **Source limitation:** No exact percentage, ATR, ratio, or formula for measuring Leg-out Strength was identified. Do not invent a numeric formula.
+- **Interpretation boundary:** EC-06-A concerns relative Zone quality/strength; EC-06-C concerns whether meaningful expansion beyond Base occurred. They are distinct concepts and need precise operational wording before final proposal.
+- **Not selected:** Option B (Leg-out should be larger than Leg-in) and Option D (small Leg-out may qualify as Exciting but Zone may be Poor) were not selected as EC-06 criteria. Their disposition is recorded separately in the Rejected Rule Book as DEFERRED / NOT SELECTED, not as proof that the source teaching itself is false.
+- **Next action:** Clarify the operational meaning and observable evidence for “more Explosive” and “meaningful Price Expansion”; then prepare a complete Proposed Rule and request explicit Final Approval.
+
+
 ## 2. Applied Rule Register
 
 ### FR-DZ-001 — Demand Zone Completed Test Definition
@@ -300,7 +316,8 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 | 2.0 | আগের সব Applied Rule/Entry সরিয়ে register নতুন করে শুরু করা হয়েছে। |
 | 2.1 | FR-DZ-001 Demand Zone Completed Test Definition ব্যবহারকারীর স্পষ্ট অনুমোদনে ACTIVE Register-এ যোগ; Lightly Tested Pending Zone আলাদা NOT ACTIVE Conditional Research হিসেবে সংরক্ষণ। |
 | 2.2 | User-approved documentation authorization অনুযায়ী OR-DZ-001–OR-DZ-012 source-mapped Research Proposal হিসেবে যুক্ত; Fresh Demand Zone Entry-এর DRAFT-FR-DZ-002 খসড়া আলাদা করে নথিভুক্ত। কোনো নতুন Active Rule অনুমোদিত/সক্রিয় হয়নি। |
-| 2.3 | Base Candle Definition-এর BC-01–BC-19 Discovery Status Register Discussion / Progress Update-এ যোগ; সবগুলো DRAFT / NOT APPROVED, BC-09 clarification pending।
+| 2.3 | Base Candle Definition-এর BC-01–BC-19 Discovery Status Register Discussion / Progress Update-এ যোগ; সবগুলো DRAFT / NOT APPROVED, BC-09 clarification pending। |
+| 2.4 | EC-06-এর user selection A ও C Discussion / Progress Update-এ নথিভুক্ত; B ও D নির্বাচিত হয়নি—Rejected Rule Book-এ DEFERRED / NOT SELECTED হিসেবে cross-reference। কোনো Exciting Candle Rule Approved বা Active হয়নি।
 
 ## 6. Related Documents
 
@@ -308,4 +325,4 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 2.2**
+**End of Applied Rule Book — Version 2.4**
