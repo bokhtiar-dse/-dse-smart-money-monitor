@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 30/78 pages | In progress; pages 1–30 committed and verified | Pending | Continue translation pages 31–35 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 35/78 pages | In progress; pages 1–35 committed and verified | Pending | Continue translation pages 36–40 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1651,3 +1651,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source pages 29–30 end mid-discussion at 1:08:41; no continuation was invented.
 - Current completion: 30/78 pages. Next batch: pages 31–35.
 - Technical Points and Trading Strategy research remain pending until all 78 pages are translated and checked.
+
+
+### Episode 19 checkpoint — original pages 31–35
+
+- Read original DOCX pages 31–35 directly from the ChatGPT Library source; raw Hindi DOCX was not modified.
+- Appended Bangla translation pages 31–35 to `02_Bangla_Translations/Episode_19_Bangla_Translation.md`.
+- Translation commit: `868005b4ba1dde357158640146aeb00a5ddacb23`.
+- Read-back confirmed 35 sequential page headings (pages 1–35) and the newly added page content.
+- Visible timestamps checked for this batch: 1:09:22, 1:10:03, 1:10:45, 1:11:26, 1:12:06, 1:12:47, 1:13:28, 1:14:08, 1:14:49, 1:15:30, 1:16:12, 1:16:52, 1:17:40, 1:18:23, 1:19:06, 1:19:47, 1:20:27.
+- Topics: Monthly Candle alignment and hidden Buying Origin; DLF/Nifty Realty structure; top-down analysis and conservative risk control; Canara Bank/BOB/PSU Bank and sector support; IOC multi-timeframe analysis and tracking.
+- Original page 35 ends mid-discussion at 1:20:27; no continuation was invented.
+- Current translation completion: 35/78 pages. Next batch: original DOCX pages 36–40.
+- Technical Points Research and Trading Strategy Research remain pending until all 78 pages are translated and checked.
