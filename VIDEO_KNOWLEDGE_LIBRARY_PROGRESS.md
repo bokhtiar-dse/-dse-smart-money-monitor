@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, 45 pages | 15/45 pages | In progress; pages 1–15 committed and verified | Pending until translation complete | Pending until translation complete |
+| 18 — Gap Theory | Yes, 45 pages | 20/45 pages | In progress; pages 1–20 committed and verified | Pending until translation complete | Pending until translation complete |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1482,3 +1482,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 15 source excerpt ends mid-discussion; continuation is not invented.
 - Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
 - Next batch: pages 16–20.
+
+
+## Episode 18 translation checkpoint — pages 16–20 — 2026-12-24
+- Original Hindi DOCX pages 16–20 read directly from Library; raw source unchanged.
+- Bangla translation appended to `02_Bangla_Translations/Episode_18_Bangla_Translation.md`.
+- Translation commit: `960be00189e4e2968e08810faf46e33320cda8c7`; fetched back and verified (blob SHA: `7837866ec8feea14733136c0de12808c02049324`).
+- Exactly 20 sequential page headings are present; all 21 source timestamps from pages 16–20 are present (50:08 through 1:04:29).
+- Topics: multi-instrument Gap Down and recovery; historical Gap Fill interpretation; Weekly examples; practical significance threshold for Pro Gaps; Novice Gap into Pro Gap; multi-timeframe context and Monthly/Quarterly demand/supply zones.
+- Page 20 source excerpt continues beyond the visible page; continuation is not invented.
+- Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
+- Next batch: pages 21–25.
