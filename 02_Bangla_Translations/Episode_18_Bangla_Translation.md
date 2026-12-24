@@ -177,3 +177,181 @@ Price যদি ধারাবাহিকভাবে উপরে উঠত�
 
 **অনুবাদ অগ্রগতি:** ৫/৪৫ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৬–১০।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬
+
+**16:37 — Novice Gap-এ Inside ও Outside Gap-এর চেয়ে বাস্তব Price Difference গুরুত্বপূর্ণ**
+
+বক্তা আগের উদাহরণের ধারাবাহিকতায় বলেন, Price যে Direction-এ চলছিল, Gap-ও সেই একই Direction-এ Open হয়েছে—এটিই Novice Gap-এর মূল বৈশিষ্ট্য।
+
+এখানে শিক্ষার্থীদের মনে প্রশ্ন আসতে পারে, Novice Gap কি অবশ্যই Inside Gap অথবা Outside Gap হতে হবে? বক্তা বলেন, Chart-এ কয়েকটি জায়গায় ছোটখাটো Gap দেখা গেলেও শুধু Inside বা Outside নাম দিয়ে সেগুলোর গুরুত্ব নির্ধারণ করা উচিত নয়।
+
+তিনি ব্যাখ্যা করেন, Outside Gap-এর সংজ্ঞা হলো পরবর্তী Candle আগের Candle-এর Range-এর বাইরে Open হওয়া। কিন্তু যদি দুই Candle-এর মধ্যে ব্যবধান খুবই সামান্য হয়, যেমন প্রায় Point-to-Point, তাহলে সেটিকে বড় বা গুরুত্বপূর্ণ Gap বলা যায় না। শুধু সংজ্ঞা মিলে গেলেই সেটি কার্যকর Trading Gap হয়ে যায় না।
+
+**17:18 — Gap-এর Significance বা ব্যবধানের পরিমাণ বিবেচনা**
+
+বক্তা বলেন, দুই Candle-এর মধ্যে যত বেশি বাস্তব Price Difference থাকবে, Gap তত বেশি অর্থবহ হতে পারে। মাত্র কয়েক পয়সার ব্যবধানকে শুধু Gap Up বা Outside Gap নাম দেওয়া হয়েছে বলে গুরুত্বপূর্ণ ধরে নেওয়া উচিত নয়।
+
+তিনি Base Candle-এর উদাহরণ দিয়ে বোঝান—শুধু নাম বা সংজ্ঞা নয়, এর পেছনে বাস্তব Imbalance আছে কি না, সেটিও দেখতে হবে। একইভাবে Inside ও Outside Gap শেখার উদ্দেশ্য হলো Price-এর অবস্থান বোঝা; কিন্তু Trading-এর সময় Gap-এর প্রকৃত ব্যবধান এবং তার তাৎপর্য বিবেচনা করা দরকার।
+
+**17:59 — Inside Gap-ও কার্যকর হতে পারে**
+
+বক্তা দেখান, একটি Gap Outside হিসেবে চিহ্নিত হলেও সেটির ব্যবধান খুব ছোট হতে পারে। আবার কোনো Inside Gap আগের Candle-এর Range-এর ভেতরে Open হলেও Previous Close এবং Next Open-এর মধ্যে ভালো ব্যবধান থাকতে পারে।
+
+তাই কোনো Gap Inside না Outside—শুধু এই নামের ভিত্তিতে সেটির মান বিচার করা ঠিক নয়। যে Gap-এ বাস্তব Price Difference ও অর্থপূর্ণ পরিবর্তন রয়েছে, সেটিকে বেশি গুরুত্ব দিতে হবে। কিছু ক্ষেত্রে একটি Inside Gap-ও কোনো Outside Gap-এর তুলনায় বেশি কার্যকর হতে পারে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৭
+
+**19:20 — Novice Gap-এর Direction-ভিত্তিক সংজ্ঞা পুনরাবৃত্তি**
+
+বক্তা বলেন, Inside ও Outside—দুই ধরনের Gap-এর ক্ষেত্রেই যদি Gap-এর Direction চলমান Trend-এর Direction-এর সঙ্গে একই হয়, তাহলে সেটি Novice Gap হিসেবে বিবেচিত হবে।
+
+**20:03 — Novice Gap-এর সংজ্ঞা এবং Pro Gap-এর সূচনা**
+
+বক্তা সংজ্ঞাটি লিখে দেন: Trend-এর একই Direction-এ যে Gap তৈরি হয়, তাকে Novice Gap বলা হয়।
+
+এরপর তিনি Pro Gap ব্যাখ্যা করতে শুরু করেন। একটি Downtrend-এর উদাহরণে Price নিচের দিকে চলতে চলতে হঠাৎ Gap Up Open হলে Gap-এর Direction চলমান Trend-এর বিপরীত হয়ে যায়।
+
+**20:49 — Trend-এর বিপরীত Direction-এ Gap তৈরি হওয়া**
+
+বক্তা দুটি পরিস্থিতি দেখান:
+- Price Downtrend-এ থাকা অবস্থায় Gap Up Open হলে Gap Trend-এর বিপরীত দিকে হয়েছে।
+- Price Uptrend-এ থাকা অবস্থায় Gap Down Open হলে Gap-ও Trend-এর বিপরীত দিকে হয়েছে।
+
+অর্থাৎ Gap-এর Direction চলমান Trend-এর বিপরীত হলে সেটি Pro Gap-এর উদাহরণ।
+
+**21:31 — Pro Gap-এর সংজ্ঞা**
+
+বক্তা এই ধরনের Gap-কে Pro Gap বলেন। উভয় উদাহরণেই Gap-এর Direction চলমান Trend-এর বিপরীত।
+
+একজন শিক্ষার্থী জানতে চান, Gap Up Open হওয়ার পর Price আবার নিচে আসতে পারে কি না। বক্তা বলেন, অবশ্যই পারে; তবে তিনি জানান, আজকের ক্লাসে Gap-সংক্রান্ত প্রশ্নগুলোর উত্তর ধাপে ধাপে আলোচনা করবেন। আগে বিষয়টি সম্পূর্ণ ব্যাখ্যা করতে দিতে বলেন।
+
+**22:12 — Pro Gap-এর সংজ্ঞা লিখে দেওয়া**
+
+বক্তা সংজ্ঞাটি লিখে দেন: Trend-এর বিপরীত Direction-এ যে Gap তৈরি হয়, তাকে Pro Gap বলা হয়।
+
+এরপর তিনি Chart-এর একটি উদাহরণ দেখিয়ে শিক্ষার্থীদের জিজ্ঞাসা করেন, সেটি Novice Gap নাকি Pro Gap।
+
+**22:56 — Candle-এর রং নয়, Trend-এর Direction দিয়ে Gap নির্ধারণ**
+
+বক্তা বলেন, Inside ও Outside Gap নির্ধারণ করা তুলনামূলক সহজ—Opening Price আগের Candle-এর Range-এর ভেতরে না বাইরে, সেটি দেখলেই হয়। তবে Novice ও Pro Gap নির্ধারণে Candle-এর রং দেখে সিদ্ধান্ত নেওয়া যাবে না; চলমান Trend-এর Direction দেখতে হবে।
+
+তিনি শিক্ষার্থীদের বলেন, Gap-এর মধ্যে বাস্তব Price Difference আছে কি না, সেটিও বিবেচনা করতে হবে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৮
+
+**23:36 — একই Trend-এর Direction-এ Gap হলে Novice Gap**
+
+বক্তা Chart-এর উদাহরণে দেখান, Price যখন উপরের দিকে যাচ্ছিল এবং সেই চলমান Direction-এই Gap Up Open হয়েছে, তখন সেটি Novice Gap।
+
+তিনি আরও কয়েকটি Gap দেখিয়ে শিক্ষার্থীদের শ্রেণিবিভাগ করতে বলেন।
+
+**24:18 — Green Candle দেখেই Uptrend ধরে নেওয়া যাবে না**
+
+একটি উদাহরণে অনেক শিক্ষার্থী Pro Gap উত্তর দিলেও বক্তা ব্যাখ্যা করেন, শুধু Green Candle-এর উপস্থিতি দিয়ে Trend-এর Direction নির্ধারণ করা যায় না।
+
+তিনি বলেন, কোনো Downtrend-এর মধ্যে কয়েকটি Green Base Candle তৈরি হলেও সামগ্রিক Trend তখনও Down থাকতে পারে। তাই Green Candle-এর পর Green Candle হয়েছে বলে সেটিকে স্বয়ংক্রিয়ভাবে Uptrend বলা যাবে না।
+
+যতক্ষণ না Price Structure-এ প্রকৃত Direction Change স্পষ্ট হচ্ছে, ততক্ষণ আগের Trend-এর প্রেক্ষাপট বিবেচনা করতে হবে। Trend-এর বিপরীত Direction-এ Gap তৈরি হলেই সেটি Pro Gap হবে।
+
+**25:02 — Base Candle-এর রং ও Trend Change এক বিষয় নয়**
+
+বক্তা আরও বলেন, Downtrend-এর মধ্যে একটি বা একাধিক Green Base Candle থাকলেও সেগুলো নিজে থেকেই Trend Change নিশ্চিত করে না। যদি পরবর্তী Candle Red হয়, তবুও আগের সামগ্রিক Trend-এর Direction একই থাকতে পারে।
+
+Pro Gap বলার জন্য Price-এর Direction পরিবর্তনের বাস্তব ইঙ্গিত থাকতে হবে; শুধু Candle-এর রং পরিবর্তন যথেষ্ট নয়।
+
+**25:43 — Pro Gap ও Novice Gap-এর Chart উদাহরণ**
+
+বক্তা একটি উদাহরণে দেখান, Price আগে Uptrend-এ ছিল এবং সেই অবস্থায় হঠাৎ Gap Down Open হয়েছে। যেহেতু Gap-এর Direction Uptrend-এর বিপরীত, তাই সেটি Pro Gap।
+
+অন্যদিকে Price Downtrend-এ চলতে চলতে Gap Down Open হলে সেটি Novice Gap, কারণ Gap ও Trend একই Direction-এ রয়েছে।
+
+**26:25 — ছোট ও গুরুত্বহীন Gap নিয়ে অযথা বিশ্লেষণ নয়**
+
+বক্তা বলেন, Chart-এ অনেক ছোট Gap দেখা গেলেও প্রতিটি Gap-কে Novice, Pro, Inside বা Outside হিসেবে বিস্তারিত শ্রেণিবিভাগ করতে গিয়ে অপ্রয়োজনীয় সময় ব্যয় করার দরকার নেই। যেসব Gap-এ উল্লেখযোগ্য Price Difference নেই, সেগুলোকে বেশি গুরুত্ব দেওয়ার প্রয়োজন নেই।
+
+তিনি Nifty-র কয়েকটি উদাহরণ দেখিয়ে বলেন, সেখানে Price যে Downtrend-এ ছিল, Gap-গুলোও একই Direction-এ তৈরি হয়েছিল; তাই সেগুলো Novice Gap।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৯
+
+**27:08 — Gap-এর নাম মুখস্থ নয়, Trading Application গুরুত্বপূর্ণ**
+
+বক্তা বলেন, যে Gap চলমান Trend-এর Direction সম্পূর্ণ বদলে দেয়, সেটি Pro Gap; আর একই Direction-এ তৈরি হলে Novice Gap। তবে শুধু Novice ও Pro Gap-এর সংজ্ঞা চিহ্নিত করতে পারলেই Trading-এ লাভ হবে না।
+
+তাঁর মূল প্রশ্ন হলো—এই ধারণাগুলো Trading-এ কীভাবে কাজে লাগবে? তাই এখন থেকে Gap-এর Application শেখানো হবে, কারণ একটি ভালো Trade Setup খুঁজে পেতে সেগুলোর ব্যবহারিক প্রয়োগ বেশি গুরুত্বপূর্ণ।
+
+**27:49 — Application 1: Demand/Supply Zone-এর মধ্যে Novice Gap**
+
+বক্তা প্রথম Application ব্যাখ্যা করেন। কোনো Demand Zone বা Supply Zone-এর মধ্যে যদি Novice Gap-এর মাধ্যমে Entry পাওয়া যায়, তাহলে তাঁর মতে সেটি একটি High Probability Trade Setup হতে পারে।
+
+তিনি বলেন, এটি Candlestick Pattern-এর মতো Entry পাওয়ার পরের Confirmation নয়; Entry নেওয়ার সময়ই বোঝা যায় যে Price Gap-এর মাধ্যমে Zone-এ প্রবেশ করেছে কি না।
+
+**28:31 — Zone-এর মধ্যে Novice Gap Entry কেন অতিরিক্ত Confluence**
+
+বক্তা ব্যাখ্যা করেন, Demand Zone বা Supply Zone-এর মধ্যে Novice Gap-এর মাধ্যমে Entry পাওয়া গেলে সেটি Setup-কে অতিরিক্ত শক্তিশালী করতে পারে।
+
+তাঁর বক্তব্য অনুযায়ী, Entry-র সময়ই Gap-এর উপস্থিতি জানা যায়। অর্থাৎ Trade-এর পরে কোনো Candlestick Confirmation-এর জন্য অপেক্ষা করতে হয় না; Zone-এ Price কীভাবে প্রবেশ করেছে, সেটিই তাৎক্ষণিকভাবে দেখা যায়।
+
+**29:11 — Demand Zone-এর DBR উদাহরণ**
+
+বক্তা একটি Demand Zone-এর উদাহরণ তৈরি করেন। প্রথমে Red Candle, এরপর আরেকটি Red Candle, তারপর Base Candle এবং তার পর Green Candle দিয়ে DBR (Drop–Base–Rally) Pattern দেখান।
+
+তিনি এই Pattern-এর ভিত্তিতে Demand Zone চিহ্নিত করেন। Zone Marking-এর ক্ষেত্রে সাধারণভাবে Highest Body ও Lowest Body ব্যবহার করার উদাহরণ দেখান।
+
+তবে তিনি বলেন, Candle শক্তিশালী বা Explosive হলে, Higher Time Frame-এর Support এবং ভালো Closing থাকলে কিছু ক্ষেত্রে Wick-to-Wick Marking-ও বিবেচনা করা যেতে পারে। এখানে তিনি একটি সাধারণ Zone Marking দেখাচ্ছেন; নির্দিষ্ট পরিস্থিতিতে Marking-এর পদ্ধতি আলাদা হতে পারে।
+
+**29:52 — Demand Zone-এ Price ফিরে এলে Novice Gap-এর উদাহরণ**
+
+বক্তা দেখান, Price Demand Zone থেকে উপরে যাওয়ার পর আবার নিচে নেমে Zone-এর দিকে আসতে পারে। এই ফিরে আসার সময় Price কীভাবে এসেছে, সেটি গুরুত্বপূর্ণ।
+
+ধরা যাক, Price Downtrend-এ Zone-এর দিকে নামতে নামতে হঠাৎ Gap Down Open হলো এবং সরাসরি Demand Zone-এর মধ্যে অথবা Zone-এর কাছাকাছি Entry দিল। যেহেতু চলমান Direction ছিল Down এবং Gap Down-ও হয়েছে, তাই এটি Novice Gap-এর উদাহরণ।
+
+---
+
+## মূল DOCX পৃষ্ঠা ১০
+
+**30:33 — Demand Zone-এ Novice Gap-এর মাধ্যমে Entry**
+
+বক্তা বলেন, Price যদি Downtrend-এর মধ্যে Gap Down Open হয়ে Demand Zone-এ Entry দেয়, তাহলে এটি তাঁর আলোচিত Application-এর উদাহরণ।
+
+Gap-সহ Candle-এর Opening একেবারে Zone-এর ভেতরে হতে হবে এমন নয়; Zone থেকে সামান্য বাইরে বা আশপাশে Open হলেও পরিস্থিতি অনুযায়ী সেটি বিবেচনা করা যেতে পারে। মূল বিষয় হলো, সংশ্লিষ্ট Candle Zone-এ প্রবেশ করেছে এবং চলমান Trend-এর একই Direction-এ Novice Gap তৈরি হয়েছে।
+
+এমন পরিস্থিতিতে বক্তার মতে একটি High Probability Trade Setup তৈরি হতে পারে। তবে এটি তখনই প্রাসঙ্গিক, যখন মূল Demand Zone ও Trade Setup নিজেই ভালো মানের।
+
+**31:14 — Gap একা দুর্বল Zone-কে শক্তিশালী করে না**
+
+বক্তা সতর্ক করেন, একটি সাধারণ বা দুর্বল Zone-এ যদি Strength কম থাকে, Candle শক্তিশালী না হয় এবং Trend-ও ভালো না হয়, তাহলে শুধু Gap-এর মাধ্যমে Entry হয়েছে বলে সেটিকে শক্তিশালী Setup মনে করা যাবে না।
+
+Gap Down Opening নিজেই Selling Pressure-এর ইঙ্গিত দিতে পারে। Zone দুর্বল হলে Price সহজেই সেটি ভেঙে ফেলতে পারে। কিন্তু Zone ও মূল Trade Setup ভালো হলে বক্তার ধারণা অনুযায়ী Gap দ্রুত Fill হওয়ার সম্ভাবনা তুলনামূলক বেশি হতে পারে।
+
+তিনি আবারও জোর দেন—প্রথম Priority হলো একটি ভালো Trade Setup। Gap হলো সেই Setup-এর অতিরিক্ত Confluence; মূল Setup-এর বিকল্প নয়।
+
+**31:56 — Trade Setup আগে, Gap পরে অতিরিক্ত Score**
+
+বক্তা বলেন, Gap Down Opening-এর আচরণ দেখে একা Trade Setup বিচার করা উচিত নয়। Gap বিবেচনা করার আগেই আমাদের পূর্ববর্তী শেখা নিয়ম অনুযায়ী Setup ভালো কি না, তা যাচাই করতে হবে।
+
+যদি একটি ভালো Setup পাওয়া যায় এবং Entry-র অপেক্ষার সময় Price Novice Gap-এর মাধ্যমে Zone-এ প্রবেশ করে, তাহলে বক্তার মতে Setup-টি আরও High Probability হতে পারে। তিনি এই অতিরিক্ত Confluence-এর জন্য একটি Extra Number বা Trade Score-এর কথা উল্লেখ করেন।
+
+তাঁর ব্যাখ্যায়, ভালো Demand Zone-এ Gap Down Opening-এর পর Gap দ্রুত Fill হওয়ার সম্ভাবনা থাকতে পারে। তবে এটি বক্তার Trading Hypothesis; নিশ্চিত ফলাফল নয়।
+
+**32:37 — Gap Down Opening-এর পর Buyer ও Seller-এর অবস্থান**
+
+বক্তা একটি সম্ভাব্য প্রশ্ন তোলেন: Gap Down Opening কি অতিরিক্ত Selling Pressure বোঝায় না? তাহলে Price Demand Zone ভেঙে দিতে পারে কি না?
+
+তিনি ব্যাখ্যা করেন, Gap Down হওয়ার আগে Pre-market-এ Selling Pressure তৈরি হয়ে থাকতে পারে। যারা আগের দিনের Closing Price বা অন্য কোনো দামে Buy করতে চেয়েছিলেন, পরের দিন Price সরাসরি নিচে Open হওয়ায় তাঁদের সম্ভাব্য Buying Interest নতুন Opening Price-এর আশপাশে থাকতে পারে।
+
+মূল বক্তব্যটি এখানেই অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী পৃষ্ঠায় বক্তার ব্যাখ্যা চলবে।
+
+---
+
+**অনুবাদ অগ্রগতি:** ১০/৪৫ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ১১–১৫।
