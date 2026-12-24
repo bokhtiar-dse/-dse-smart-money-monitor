@@ -23,7 +23,7 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 15 | Revision Class | 56 | Complete | Complete | Complete |
 | 16 | Sectoral Analysis | 70 | Complete | Complete | Complete |
 | 18 | Gap Theory | 45 | Complete (45/45) | Complete | Complete |
-| 19 | Market Traps and Truth Behind Conventional Patterns | 78 | Translation complete (78/78) | Pending | Pending |
+| 19 | Market Traps and Truth Behind Conventional Patterns | 78 | Complete | Complete | Complete |
 
 *Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is complete (45/45); Episode 19 is in progress (65/78).*
 
@@ -118,12 +118,16 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 - Gap-fill timing is not deterministic; news, zone strength and buyer/seller behaviour can change the outcome.
 
 
-## Episode 19 — Market Traps and Truth Behind Conventional Patterns (translation complete)
+## Episode 19 — Market Traps and Truth Behind Conventional Patterns (complete)
 
 - [Bangla Translation — all 78 pages](02_Bangla_Translations/Episode_19_Bangla_Translation.md)
+- [Technical Points Research](03_Technical_Points_Research/Episode_19_Market_Traps_Technical_Points_Research.md)
+- [Trading Strategy Research](04_Trading_Strategy_Research/Episode_19_Market_Traps_Trading_Strategy_Research.md)
 - Source: `Hindi Market Traps and Truth Behind Conventional Patterns _ Trading in the Zone _ Episode_ 19.docx` — 78 pages.
 - Raw source Library ID: `file_00000000f5f49211a9e887e742b274f6`; immutable and unchanged.
-- All 78 original pages translated; final batch pages 76–78 appended and committed.
+- All 78 original pages translated; page headings 1–78 verified sequentially by GitHub read-back; final source pages and timestamps checked.
 - Translation completion commit: `739f2cc5ff726d1a6d0b026409bb4812958250f1`.
-- Final full-document verification is the next step.
-- Technical Points Research and Trading Strategy Research remain pending until verification is complete; then create them as separate documents.
+- Technical Points Research created, committed and fetched back: `4aab2091ff0145e14e77a18f2dc7e39b5e53a1d4`.
+- Trading Strategy Research created, committed and fetched back: `f09fc11fa6bab1f93b82dd1c611552982a8495f8`.
+- Research boundaries: approved Technical Points maximum remains 13; Stochastic adds no separate point; RSI/Stochastic are supplementary only at valid Demand/Supply setups; no trailing algorithm is inferred from this episode; DSE backtesting is required before implementation.
+- Raw Hindi DOCX remains unchanged.
