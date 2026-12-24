@@ -430,3 +430,28 @@ Engine coding শুরু করার আগে user-এর approval প্র
 **End of Rulebook — Version 0.1 (Draft for user approval)**
 
 **Related document:** [ENGINE_RULES_AND_BYPASS_POLICY.md](ENGINE_RULES_AND_BYPASS_POLICY.md) — detailed rule and bypass policy reference.
+
+---
+
+# PART L — TWO-BOOK RULE GOVERNANCE
+
+The project maintains two living rule registers. These are the operational source of truth for rule status:
+
+1. **Applied Rule Book** — [APPLIED_RULE_BOOK.md](APPLIED_RULE_BOOK.md): only currently approved/applied rules and confirmed project decisions.
+2. **Rejected Rule Book** — [REJECTED_RULE_BOOK.md](REJECTED_RULE_BOOK.md): rejected, excluded, deferred, retired or not-authorized items, with reasons and conditions for reconsideration.
+
+## Rule lifecycle and authority
+
+- A research idea or draft proposal is not an Applied Rule.
+- A rule becomes ACTIVE only after explicit user approval and an Applied Rule Book entry.
+- A rule removed from active use must retain its history and be recorded in the Rejected Rule Book with the correct disposition; it must not simply be erased.
+- Reconsidering an item in the Rejected Rule Book does not reactivate it. Approval and an Applied Rule Book update are required.
+- Each rule must have a unique ID, exact wording, rationale/source, status, effective date/version, approval record and change history.
+- When documents conflict, the latest explicitly approved Applied Rule Book entry governs current implementation. Pending or draft sections in this Master Rulebook do not silently override it.
+- Code/configuration changes must reference the applicable Rule ID and ruleset version.
+
+## Change control
+
+For every ADD / AMEND / SUSPEND / RETIRE request, preserve the previous wording, record the reason and evidence, assess score/risk/bypass/data impact, obtain user approval, update both relevant registers, and commit the change with a clear Git message.
+
+**The two books are living registers.** New rules and revisions should be added transparently; do not silently rewrite or delete rule history.
