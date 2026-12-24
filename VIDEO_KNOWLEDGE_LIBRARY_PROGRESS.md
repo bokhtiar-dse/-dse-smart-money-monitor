@@ -33,6 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 5/78 pages | In progress; pages 1–5 committed and verified | Pending | Continue translation pages 6–10 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1577,3 +1578,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Both research files fetched back from GitHub and verified. They cover Gap definitions, Inside/Outside, Novice/Pro, four applications, Window Gap, Top-down/Multi-Timeframe context, entry/stop discipline, limitations and DSE validation/backtesting.
 - Project score remains 13 maximum with the existing components unchanged. Gap Theory is documented as candidate context/confluence only; no additional point is approved.
 - Raw Hindi source remains immutable.
+
+
+## Episode 19 translation checkpoint — pages 1–5 — 2026-12-24
+
+- Raw Hindi DOCX: `Hindi Market Traps and Truth Behind Conventional Patterns _ Trading in the Zone _ Episode_ 19.docx`.
+- Library file ID: `file_00000000f5f49211a9e887e742b274f6`; source has 78 pages and remains unchanged.
+- Bangla translation created at `02_Bangla_Translations/Episode_19_Bangla_Translation.md`.
+- Translation commit: `8f8b0ddfb1e637d921af5b72e8482adce29397e4`.
+- Read-back verification: five sequential page headings and all 16 visible timestamps from source pages 1–5 are present.
+- Topics: Episode outline; LOTL definition; two nearby Demand/Supply levels; buyer order distribution; Execution Time Frame marking; relationship between Daily and 125-minute structures; variable DBR/RBR formations.
+- Source page 5 ends mid-sentence after the explanation of possible selling pressure; no continuation was invented.
+- Next batch: original DOCX pages 6–10. Research documents must wait until the complete 78-page translation is finished and checked.
