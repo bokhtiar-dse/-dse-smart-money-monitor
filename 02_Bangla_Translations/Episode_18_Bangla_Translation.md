@@ -873,6 +873,8 @@ Price সেই এলাকা থেকে Reaction দেখিয়েছে �
 
 তাঁর উদাহরণে, Weekend-এ SGX Nifty ভালো Positive থাকলে সোমবার Bank Nifty ও Nifty Gap Up Open করতে পারে এবং সরাসরি Supply Zone-এ পৌঁছাতে পারে। তখন ওই Zone থেকে Selling Pressure তৈরি হওয়ার সম্ভাবনা থাকে।
 
+**1:20:29 — Recovery-এর পর Gap Down ও ধারাবাহিক Selling Pressure**
+
 তিনি Covid-সময়ের Market Recovery-এর একটি উদাহরণ দেন। অনেক Stock-এ একই দিনে Recovery হয়েছিল। কিন্তু পরের Candle Green হওয়ার পর Gap Down Open হয় এবং Price-এ ধারাবাহিক Red Candle তৈরি হতে থাকে। এতে Selling Pressure স্পষ্ট হয়।
 
 বক্তা Green Candle-টির Buying Origin চিহ্নিত করেন। তাঁর ব্যাখ্যায়, ওই Green Candle-এর উপরের Origin এলাকায় Buyer ও Seller-এর লড়াই হয়েছিল; পরে সেখান থেকেই Selling Pressure শক্তিশালী হয়। ফলে ওই Origin Area-টি গুরুত্বপূর্ণ হয়ে ওঠে।
@@ -929,6 +931,10 @@ Price সেই এলাকা থেকে Reaction দেখিয়েছে �
 
 বক্তা বলেন, আগের Application-গুলো আলাদা করে বারবার লেখার প্রয়োজন নেই; সেগুলো বোঝা উচিত। এরপর তিনি Window Gap নামে আরেকটি গুরুত্বপূর্ণ বিষয় আলোচনা শুরু করেন।
 
+**1:26:45 — Entry-এর ঠিক আগে Price চলে যাওয়ার কারণ**
+
+তিনি বলেন, অনেক Trade-এ Entry নেওয়ার ঠিক আগেই Price চলে যাওয়ায় Trader বিভ্রান্ত হতে পারেন। বিষয়টি বোঝাতে তিনি Red Candle, Base Candle এবং পরবর্তী Green Candle-এর একটি চিত্র আঁকেন।
+
 তিনি এমন একটি Trade Situation-এর কথা বলেন যেখানে অনেক সময় Entry নেওয়ার ঠিক আগেই Price চলে যায়। ফলে Trader বিভ্রান্ত হন—কেন Entry-এর আগে Price দ্রুত সরে যাচ্ছে। বিষয়টি বোঝাতে তিনি একটি Red Candle, একটি Base Candle এবং তার পরের Green Candle-গুলোর উদাহরণ আঁকেন।
 
 **1:27:27 — Gap-সহ শক্তিশালী Candle Structure**
@@ -956,6 +962,8 @@ Price সেই এলাকা থেকে Reaction দেখিয়েছে �
 বক্তা ব্যাখ্যা করেন, Base Candle হলো Buyer ও Seller-এর লড়াইয়ের Origin। ওই লড়াইয়ের পর Pending Order থেকে যেতে পারে।
 
 পরবর্তী Candle Gap Up Open হওয়ার আগে যদি তার Lower Wick তৈরি হয়ে থাকে, তাহলে Live Market-এ Candle-টি এক পর্যায়ে Red ছিল—অর্থাৎ Price প্রথমে নিচে নেমেছিল। পরে Buyer এসে Price-কে উপরে নিয়ে গিয়ে Candle-টিকে Green করেছে।
+
+**1:30:12 — Candle-এর ভিতরের Buyer–Seller Fight ও Pending Order**
 
 এই সময়ের মধ্যে Buyer ও Seller-এর লড়াই হয়েছে—সেটি এক মিনিট, পাঁচ মিনিট, ১৫ মিনিট, আধা ঘণ্টা বা এক ঘণ্টা স্থায়ী হতে পারে। সেই লড়াইয়ের কারণে Window Gap-এর আশপাশেও Pending Order থাকতে পারে।
 
