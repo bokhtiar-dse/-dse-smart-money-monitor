@@ -23,8 +23,9 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 15 | Revision Class | 56 | Complete | Complete | Complete |
 | 16 | Sectoral Analysis | 70 | Complete | Complete | Complete |
 | 18 | Gap Theory | 45 | Complete (45/45) | Complete | Complete |
+| 19 | Market Traps and Truth Behind Conventional Patterns | 78 | In progress (5/78) | Pending | Pending |
 
-*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is complete (45/45); Episode 19 remains to be processed.*
+*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is complete (45/45); Episode 19 is in progress (5/78).*
 
 ## Episode 10 artifact links
 
@@ -115,3 +116,13 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 - G3 is a post-entry confirmation; G4 must not be backfilled into the entry-time signal (avoid look-ahead bias).
 - Do not chase a missed entry, widen risk without justification or tighten structural Stop Loss because of Sector Support.
 - Gap-fill timing is not deterministic; news, zone strength and buyer/seller behaviour can change the outcome.
+
+
+## Episode 19 — Market Traps and Truth Behind Conventional Patterns (in progress)
+
+- [Bangla Translation — pages 1–5](02_Bangla_Translations/Episode_19_Bangla_Translation.md)
+- Source: `Hindi Market Traps and Truth Behind Conventional Patterns _ Trading in the Zone _ Episode_ 19.docx` — 78 pages.
+- Raw source Library ID: `file_00000000f5f49211a9e887e742b274f6`; immutable and unchanged.
+- Pages 1–5 translated, committed and read-back verified; all 16 visible timestamps checked.
+- Next batch: original DOCX pages 6–10.
+- Technical Points Research and Trading Strategy Research will be created only after all 78 pages are translated and checked.
