@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 35/78 pages | In progress; pages 1–35 committed and verified | Pending | Continue translation pages 36–40 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 40/78 pages | In progress; pages 1–40 committed and verified | Pending | Continue translation pages 41–45 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1663,4 +1663,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Monthly Candle alignment and hidden Buying Origin; DLF/Nifty Realty structure; top-down analysis and conservative risk control; Canara Bank/BOB/PSU Bank and sector support; IOC multi-timeframe analysis and tracking.
 - Original page 35 ends mid-discussion at 1:20:27; no continuation was invented.
 - Current translation completion: 35/78 pages. Next batch: original DOCX pages 36–40.
+- Technical Points Research and Trading Strategy Research remain pending until all 78 pages are translated and checked.
+
+
+### Episode 19 checkpoint — original pages 36–40
+
+- Read original DOCX pages 36–40 directly from the ChatGPT Library; raw source unchanged.
+- Appended Bangla translation pages 36–40 to the existing translation file.
+- Translation commit: `1513a349610e0b8938a6a98f876034d22c70b955`.
+- Read-back verification: 40 sequential page headings; all 16 visible timestamps from pages 36–40 present.
+- Topics: IOC Monthly/Weekly/Daily demand and supply zones; Gap Up trap; sector-wide confirmation through BPCL and IOC; MIT Long evaluation; tested Supply Zones and profit booking; Weekly trend versus Daily short setup; Monthly Box, Origin and LTL with Trap.
+- Original page 40 ends mid-discussion at 1:31:29; no continuation invented.
+- Current translation completion: 40/78 pages. Next batch: original DOCX pages 41–45.
 - Technical Points Research and Trading Strategy Research remain pending until all 78 pages are translated and checked.
