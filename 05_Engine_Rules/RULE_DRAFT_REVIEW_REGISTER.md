@@ -1,8 +1,8 @@
 # DSE Smart Money Monitor — Rule Draft & Review Register
 
 **Document ID:** DSE-SMC-RDR-001  
-**Version:** 1.4  
-**Status:** ACTIVE DISCOVERY REGISTER — ALL ITEMS BELOW ARE NOT APPROVED / NOT ACTIVE  
+**Version:** 1.5  
+**Status:** ACTIVE DISCOVERY REGISTER — pending items only; approved decisions are cross-referenced to Applied Rule Book  
 **Purpose:** Applied Rule Book থেকে Pending, Draft, Discussion ও User Review Status-এ থাকা বিষয়গুলো আলাদা করে সংরক্ষণ। এই নথি কোনো Rule-কে অনুমোদন বা Engine-এ প্রয়োগের অনুমতি দেয় না।
 
 ## 1. Governance
@@ -97,8 +97,8 @@ Episode 6-এর Gap Theory থেকে সংরক্ষিত Source Guidanc
 
 | ID | বিষয় / সম্ভাব্য Criteria | বর্তমান অবস্থা | পরবর্তী যাচাই / মন্তব্য |
 |---|---|---|---|
-| BC-01 | Base একটি Candle হতে পারে। | USER PREFERENCE — KEEP; NOT APPROVED | Source examples-এর সঙ্গে মিলিয়ে দেখা হবে। |
-| BC-02 | Base একাধিক Candle-এর Group হতে পারে। | USER PREFERENCE — KEEP; NOT APPROVED | Source examples-এর সঙ্গে মিলিয়ে দেখা হবে। |
+| BC-01 | Base একটি Candle হতে পারে। | APPROVED VIA BC-ZS-001 | একটি Zone-এ একটি Base Candle গ্রহণযোগ্য। Applied Rule Book দেখুন। |
+| BC-02 | Base একাধিক Candle-এর Group হতে পারে। | APPROVED VIA BC-ZS-001 | একাধিক Base Candle-ও গ্রহণযোগ্য; কম Base Candle-কে comparative strength factor হিসেবে বিবেচনা করা হবে। Applied Rule Book দেখুন। |
 | BC-03 | একাধিক Base Candle থাকলে পুরো Group একসঙ্গে বিবেচনা করতে হবে। | USER PREFERENCE — KEEP; NOT APPROVED | Group boundary ও membership criteria নির্ধারণ বাকি। |
 | BC-04 | Base Candle-এর Colour নির্ধারক নয়। | USER CLARIFICATION; DRAFT | Candle colour-কে Base শনাক্তকরণের বাধ্যতামূলক শর্ত করা হবে না—চূড়ান্ত Rule Approval বাকি। |
 | BC-05 | Base Candle-এর Body তার Wick-এর তুলনায় ছোট হবে। | USER-PROPOSED CRITERION; SOURCE VERIFICATION PENDING | Body ও Wick কোন মাপে তুলনা হবে তা নির্ধারণ বাকি। |
@@ -131,10 +131,10 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 
 #### Current decision boundary
 
-- BC-01–BC-19 are discovery records only; none is Approved or Active.
+- BC-01 ও BC-02-এর single/multiple Base acceptance BC-ZS-001-এর মাধ্যমে অনুমোদিত; BC-03–BC-19-এর অন্যান্য বিষয় discovery/review status-এ থাকবে।
 - “Keep” means retain for drafting/review, not final approval.
 - Source-verified teaching is not automatically an Engine rule.
-- BC-09 remains blocked until the user explains Option D.
+- BC-09-এর adjacent Base Candle size relationship এখনো আলাদা clarification/research item; BC-Q01-এর single-vs-multiple decision দিয়ে এটি নিষ্পত্তি হয়নি।
 - Exciting Candle definition and Base-vs-Exciting comparison remain pending.
 - Fresh Demand Zone Entry draft DRAFT-FR-DZ-002 remains paused until Base Candle and Exciting Candle definition work is complete.
 - No application code or Engine implementation is authorized.
@@ -157,9 +157,9 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 
 ## 7. Current Status Summary
 
-- Approved / Active Rules: FR-DZ-001, BC-C01, BC-C05 and BC-C08; see Applied Rule Book. BC-C04 was retired at the user's instruction.
+- Approved / Active Rules: FR-DZ-001, BC-C01, BC-C05, BC-C08 and BC-ZS-001; see Applied Rule Book. BC-C04 was retired at the user's instruction.
 - Core 7/7, Optional 6, Core components, Gap Theory scoring and Technical Points 13-point relationship remain subject to review; no new Active Rule is created here.
-- DRAFT-FR-DZ-002, BC-01 onward, and EC-06 are not approved.
+- DRAFT-FR-DZ-002, BC-03–BC-19 (except any separately approved item cross-referenced above), and EC-06 are not approved.
 - Episode-specific source research and unresolved questions remain in Research Questions & Findings.
 - OR-DZ-001–OR-DZ-012 are research proposals, not operational Rules; see Research Document.
 - Rejected / not selected items remain in Rejected Rule Book.
@@ -185,4 +185,19 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 - BC-C02 was excluded on 2026-12-24 after the user confirmed that its revised Wick Part condition duplicates BC-C05; see BC-CHAR-EX-003 in Rejected Rule Book.
 - BC-C07 was explicitly REJECTED by the user; it is not an Approved or pending criterion.
 
-**End of Rule Draft & Review Register — Version 1.4**
+## 9. Base Candle Count & Zone Strength — BC-Q01 Decision (2026-12-24)
+
+**Question:** একটি Zone তৈরি হওয়ার সময় Base কি একটি Candle হতে পারে, নাকি একাধিক পাশাপাশি Candle মিলেও একটি Base তৈরি হতে পারে?
+
+**User decision:** Option 4 — Modify / own explanation. The user stated that a Zone may contain one or multiple Base Candles, but fewer Base Candles make the Zone stronger.
+
+**Exact wording approved by user:**
+
+> একটি Zone তৈরি হওয়ার সময় একটি Base Candle থাকতে পারে, একাধিক Base Candle-ও থাকতে পারে। অন্যান্য বিষয় সমান থাকলে, Base Candle-এর সংখ্যা যত কম হবে, Zone তত বেশি শক্তিশালী হিসেবে বিবেচিত হবে।
+
+**Rule ID:** BC-ZS-001  
+**Status:** APPROVED / ACTIVE — recorded in Applied Rule Book Version 3.1.  
+**Boundary:** Comparative strength factor only when other relevant conditions are equal; no numeric score or override of Leg-out quality is implied. Source consistency review and DSE validation remain pending.
+
+
+**End of Rule Draft & Review Register — Version 1.5**
