@@ -1551,3 +1551,125 @@ Breakout মিস হয়ে গেলে সেটি Chase না করে �
 
 **অনুবাদ অগ্রগতি:** ৬০/৭৮ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৬১–৬৫।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬১
+
+**2:19:45 — অপ্রয়োজনীয় Pattern আঁকার বদলে Candle ও Price Action শেখায় মনোযোগ**
+
+বক্তা বলেন, Chart-এ নানা রকম Pattern আঁকতে অনেকের মজা লাগে। কেউ কেউ মজা করে ডাইনোসরের মতো অদ্ভুত আকৃতিও এঁকে পাঠান। আবার কেউ প্রতিটি Chart-এ Double Bottom, Triple Bottom, W Pattern বা M Pattern খুঁজে বের করেন; কখনো M-কে উল্টো করেন, কখনো Head and Shoulders-কে উল্টো করে দেখান। কিন্তু এসব আঁকার বাস্তব অর্থ অনেক সময় থাকে না।
+
+বক্তার পরামর্শ, এই সৃজনশীলতা ও সময় যদি Pattern বানানোর বদলে Candle এবং Price Action গভীরভাবে বোঝার কাজে দেওয়া হয়, তাহলে শেখার অগ্রগতি বেশি হবে।
+
+**2:20:25 — Demand-Supply-এর ওপরই মূল ফোকাস রাখার অনুরোধ**
+
+বক্তা বলেন, ক্লাসের সময় শিক্ষার্থীদের Chart-এ এসব Pattern দেখেন, কিন্তু অন্য সময় এগুলো নিয়ে তাঁর বিশেষ আগ্রহ নেই। তাঁর অনুরোধ, Conventional Pattern-এর পেছনে না ছুটে Demand ও Supply-এর ওপর মনোযোগ দিতে হবে।
+
+তিনি জানান, প্রায় আড়াই ঘণ্টা হয়ে গেছে এবং এখনো দুটি Indicator নিয়ে আলোচনা বাকি। শিক্ষার্থীদের মতামত জানতে চান—এগুলো আজ আলোচনা করবেন, নাকি পরদিন।
+
+**2:21:06 — RSI ও Stochastic নিয়ে আলোচনা আজই শুরু করার সিদ্ধান্ত**
+
+শিক্ষার্থীদের মতামত নেওয়ার পর বক্তা আজই Indicator নিয়ে আলোচনা করার সিদ্ধান্ত নেন। পরদিন Trailing Stop Loss নিয়ে সময় দিতে চান, কারণ সেটিই শেষ আলোচ্য বিষয়। এরপর তিনি শিক্ষার্থীদের দুই মিনিটের বিরতি দেন।
+
+**2:21:47 — Stochastic Indicator: কাজে লাগে, তবে সঠিকভাবে ব্যবহার করতে হবে**
+
+বিরতির পর বক্তা বলেন, RSI ও Stochastic একেবারেই অকার্যকর নয়; এগুলো কাজে লাগে। তবে কীভাবে ব্যবহার করতে হবে, সেটিই গুরুত্বপূর্ণ। শুধু Chart-এ Indicator বসিয়ে রাখলেই হবে না।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬২
+
+**2:22:28 — Stochastic Indicator-এর সেটিং ও Overbought/Oversold Level**
+
+বক্তা HDFC Chart খুলে Stochastic Indicator যোগ করেন। তিনি বলেন, সেটিং পরিবর্তন করার প্রয়োজন নেই; ডিফল্ট অবস্থাতেই রাখতে হবে। Indicator-এ 80 এবং 20 Level দেখানো আছে।
+
+**2:23:09 — Stochastic-এর 80 ও 20 Level-এর প্রচলিত অর্থ**
+
+Chart-এ Stochastic-এর দুটি Line—সবুজ ও লাল—এবং 80 ও 20-এর দুটি Dotted Level দেখা যায়। Indicator 20-এর কাছাকাছি বা নিচে গেলে সেটিকে Oversold বলা হয়; অর্থাৎ Stock-এ Selling Pressure বেশি হয়েছে বলে প্রচলিত ব্যাখ্যা। 80-এর কাছাকাছি বা ওপরে গেলে সেটিকে Overbought বলা হয়; অর্থাৎ Buying বেশি হয়েছে।
+
+প্রচলিতভাবে অনেকে মনে করেন, Overbought অবস্থার পর Selling এবং Oversold অবস্থার পর Buying আসতে পারে।
+
+**2:23:49 — আলাদা Time Frame-এ Stochastic-এর অবস্থা আলাদা হতে পারে**
+
+বক্তা বলেন, প্রতিটি Time Frame-এ Indicator-এর অবস্থা আলাদা হতে পারে। কোনো Stock Daily Chart-এ Overbought-এর দিকে এগোলেও Weekly Chart-এ প্রায় একই অবস্থা থাকতে পারে, আর Monthly Chart-এ সেটি ইতিমধ্যে Overbought হতে পারে।
+
+আবার কোনো Stock Daily Chart-এ Overbought হলেও Weekly Chart-এ Oversold থাকতে পারে। যেমন Daily-তে Uptrend থাকলেও Weekly-তে Downtrend থাকতে পারে। তাই একটি Time Frame-এর Indicator দেখে সব Time Frame-এর অবস্থা একই ধরে নেওয়া যাবে না।
+
+**2:24:29 — Line Crossover-কে অনেকে Confirmation হিসেবে ব্যবহার করেন**
+
+বক্তা বলেন, কিছু Trader Overbought Area-তে যাওয়ার পর সবুজ Line লাল Line-কে নিচের দিকে Cross করলে সেটিকে Downside Confirmation হিসেবে ধরেন। তাদের মতে, এরপর Price নিচে যেতে পারে এবং আবার Oversold Area-তে না পৌঁছানো পর্যন্ত নিম্নমুখী চলতে পারে।
+
+তিনি এই প্রচলিত ধারণাটি ব্যাখ্যা করেন, তবে এটিকে নিশ্চিত নিয়ম হিসেবে প্রতিষ্ঠা করেন না।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৩
+
+**2:25:10 — Stochastic Crossover সবসময় প্রত্যাশিত Price Movement নিশ্চিত করে না**
+
+বক্তা Chart-এর উদাহরণ দেখিয়ে বলেন, Oversold অবস্থায় Crossover হওয়ার পর Price উপরে যাওয়ার কথা বলা হলেও প্রতিবার তা ঘটে না। কখনো Crossover হওয়ার পর Price নিচে নেমেছে; আবার পরবর্তী Crossover-এর পর Price উপরে উঠেছে।
+
+অর্থাৎ Indicator-এর Crossover-এর পর Price উপরে বা নিচে যাবে—এমন ধারণা অনেক সময় কাকতালীয়ভাবে কাজ করতে পারে, আবার ব্যর্থও হতে পারে। তাঁর মতে, এই Indicator-কে Demand ও Supply-এর সঙ্গে যুক্ত করে দেখতে হবে। Demand/Supply Zone-এর প্রেক্ষাপট ছাড়া শুধু Crossover-এর ওপর নির্ভর করা উচিত নয়।
+
+**2:25:51 — Demand Zone-এর সঙ্গে মিললে Stochastic অতিরিক্ত Confirmation হতে পারে**
+
+বক্তা বলেন, Stock Overbought না Oversold—তা এলোমেলোভাবে দেখার দরকার নেই। প্রথমে নিজের Entry নেওয়ার Execution Time Frame-এ Demand Zone কোথায় আছে, সেটি দেখতে হবে। সেই Demand Zone-এ Price এলে Stochastic যদি Oversold-এর দিকে থাকে, তাহলে সেটি Trade-এর জন্য একটি অতিরিক্ত পয়েন্ট বা Confirmation হতে পারে।
+
+তবে Green Line ও Red Line-এর Crossover হওয়ার জন্য অপেক্ষা করা জরুরি নয়। Stochastic একটি Lagging Indicator; অনেক সময় Green Candle তৈরি হওয়ার পরেই Crossover Confirmation আসে। ততক্ষণে Entry-এর ভালো অংশ মিস হয়ে যেতে পারে।
+
+**2:26:33 — Ajanta Pharma Trade-এর উদাহরণে Indicator-এর ভূমিকা**
+
+বক্তা আগের ক্লাসে আলোচনা করা Ajanta Pharma Trade-এর কথা স্মরণ করান। Daily Time Frame-এ নেওয়া সেই Trade Body-to-Wick অনুপাতের ভিত্তিতে ভালোভাবে চলেছিল, এমনকি প্রত্যাশার চেয়েও বেশি শক্তিশালী হয়েছিল। তিনি আগের আলোচনার প্রশ্নটি মনে করিয়ে দেন—ভবিষ্যতে আবার Body-to-Wick Setup এলে Trade নেওয়া উচিত কি না।
+
+তিনি বলেন, সেদিন Closing ভালো ছিল এবং Trade শক্তিশালীভাবে চলেছিল। Golden Crossover-ও ছিল। তবে শুধু ওই Confirmation-এর কারণে Trade নেওয়া হয়েছিল—এমন নয়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৪
+
+**2:27:15 — Stochastic-এর Confirmation তখনই অর্থবহ, যখন Price Demand Zone-এ থাকে**
+
+বক্তা বলেন, Ajanta Pharma-এর উদাহরণে Stochastic Confirmation-কে অতিরিক্ত সহায়ক হিসেবে বিবেচনা করা যেতে পারে। কিন্তু Indicator প্রথমবার Confirmation দেওয়ার সময় Price কোনো Demand Zone-এ ছিল না। তাই সেই Confirmation তাঁর কাছে কার্যকর ছিল না।
+
+পরে Price যখন Demand Zone-এ আসে, তখন আবার Indicator Confirmation দেয়। এর আগে একটি Crossover ব্যর্থ হয়েছিল—Green Line Red Line-কে উপরের দিকে Cross করার পর আবার নিচের দিকে Cross করেছিল। শেষ পর্যন্ত Demand Zone-এ আসার পর পাওয়া Confirmation-কে তিনি প্রাসঙ্গিক বলে বিবেচনা করেন।
+
+**2:27:57 — Lagging Indicator-এর Confirmation দেরিতে আসতে পারে**
+
+বক্তা বলেন, Price Demand Zone-এ আসার পর পাওয়া Confirmation-ই এখানে গুরুত্বপূর্ণ। তবে একটি বিষয় খেয়াল করতে হবে: Green Line Red Line-কে Cross করার Confirmation দ্বিতীয় Green Candle তৈরি হওয়ার পর এসেছে। অর্থাৎ Indicator-এর Confirmation আসার আগেই Entry-এর সুযোগের একটি অংশ চলে যেতে পারে।
+
+তাই Stochastic-কে সাধারণ Overbought/Oversold Signal হিসেবে ব্যবহার না করে Demand Zone-এর সঙ্গে অতিরিক্ত Confirmation হিসেবে দেখতে হবে।
+
+**2:28:39 — Crossover-এর জন্য অপেক্ষা না করে Oversold অবস্থাকে অতিরিক্ত পয়েন্ট হিসেবে বিবেচনা**
+
+বক্তা তাঁর পদ্ধতিটি স্পষ্ট করেন। প্রথমত, Stochastic-কে প্রচলিত Overbought/Oversold নিয়মে সরাসরি Buy/Sell Signal হিসেবে ব্যবহার করা হবে না। Demand Zone-এ Entry-এর সুযোগ তৈরি হলে Indicator Oversold-এর দিকে থাকলে অতিরিক্ত একটি পয়েন্ট দেওয়া যেতে পারে।
+
+দ্বিতীয়ত, Green Line Red Line-কে Cross করার জন্য অপেক্ষা করা উচিত নয়। কারণ এটি Lagging Indicator; অনেক সময় Price-এর Entry সুযোগ তৈরি হওয়ার পরেই Crossover দেখা যায়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৫
+
+**2:29:20 — Oversold অবস্থাই অতিরিক্ত Confirmation; Crossover-এর অপেক্ষা নয়**
+
+বক্তা আগের কথাটি পুনরায় বলেন: Price যখন নির্দিষ্ট Green Candle তৈরি করে উপরে যেতে শুরু করে, তখন Stochastic-এর Green Line Red Line-কে Cross করার জন্য অপেক্ষা করলে Entry মিস হতে পারে। তাই Indicator Oversold-এর দিকে থাকাকেই অতিরিক্ত Confirmation হিসেবে বিবেচনা করতে হবে; Crossover হওয়া পর্যন্ত অপেক্ষা করা যাবে না।
+
+তিনি বলেন, প্রচলিতভাবে Indicator যেভাবে ব্যবহার করা হয়, তাঁর পদ্ধতি সেটি নয়। Indicator-কে Demand ও Supply-এর সঙ্গে মিলিয়ে ব্যবহার করতে হবে।
+
+**2:30:00 — Indicator একা Buy/Sell সিদ্ধান্ত দিতে পারে না**
+
+বক্তা সতর্ক করেন, কোনো Demand Zone বা Supply Zone দুর্বল হলেও সেখানে Stochastic Confirmation দেখা যেতে পারে। তাই শুধু Demand Zone-এ Oversold হলেই Buy করা যাবে, কিংবা Supply Zone-এ Overbought হলেই Sell করা যাবে—এমন নয়।
+
+যদি Supply Zone মানসম্মত হয় এবং Price সেখানে Overbought অবস্থায় থাকে, তাহলে সেটি Trade-এর জন্য অতিরিক্ত সহায়ক তথ্য হতে পারে। কিন্তু Sell করার সিদ্ধান্ত নির্ভর করবে Top-down Approach এবং Supply Zone-এর Quality-এর ওপর। একইভাবে Buy-এর সিদ্ধান্তও Demand Zone-এর গুণমান ও সামগ্রিক প্রেক্ষাপটের ভিত্তিতে নিতে হবে।
+
+**2:30:42 — Stochastic-কে চার্টে স্থায়ীভাবে রেখে অতিরিক্ত Indicator-ভিড় তৈরি না করা**
+
+বক্তা বলেন, Stochastic-কে অতিরিক্ত Confirmation হিসেবে ব্যবহার করা যায়, কিন্তু তিনি সাধারণত এটি Chart-এ লাগিয়ে রাখেন না। কারণ আরও একটি Indicator যোগ করলে Chart-এর জায়গা কমে যায়। একই ধরনের আরেকটি Indicator যোগ করলে স্ক্রিনে একাধিক Indicator-এর কারণে বিশ্লেষণ জটিল হয়ে যেতে পারে।
+
+**মূল DOCX পৃষ্ঠা ৬৫-এর দৃশ্যমান শেষাংশ:** বক্তা আরও একটি Indicator Chart-এ যোগ করলে স্ক্রিনের জায়গা কমে যাওয়ার কথা বলছেন। বাক্যটি পৃষ্ঠার শেষে অসম্পূর্ণ; পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
+
+---
+
+**অনুবাদ অগ্রগতি:** ৬৫/৭৮ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৬৬–৭০।
