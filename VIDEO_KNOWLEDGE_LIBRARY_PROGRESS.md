@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 70/78 pages | In progress; pages 1–70 committed and verified | Pending | Continue translation pages 71–75 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 75/78 pages | In progress; pages 1–75 committed and verified | Pending | Continue translation pages 76–78 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1753,4 +1753,17 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Stochastic as additional support at quality Demand/Supply Zones; Execution Time Frame priority; RSI settings and divergence; Positive Divergence (Price Lower Low, RSI Higher High); Nifty Bank and Nifty examples; Demand Zone remains the main basis, not the indicator alone.
 - Original page 70 ends mid-discussion; no continuation was invented.
 - Current translation completion: 70/78 pages. Next batch: original DOCX pages 71–75.
+- Research documents remain pending until all 78 pages are translated and checked.
+
+
+
+
+### Episode 19 checkpoint — original pages 71–75
+
+- Read original Hindi DOCX pages 71–75 directly from ChatGPT Library; raw source remains unchanged.
+- Appended Bangla translation pages 71–75; pages 1–70 preserved.
+- Translation commit: `4add74ae006dd349950094dae5641b3cabeb8655`.
+- Topics: RSI Positive/Negative Divergence marking; Price and RSI swing comparison; Bharat Forge, Axis Bank and Bank Nifty examples; Demand/Supply Zones remain the primary trade basis; Stochastic and RSI together still count as one additional point.
+- Original page 75 ends mid-discussion on evaluating a tested area; no continuation was invented.
+- Current translation completion: 75/78 pages. Next batch: original DOCX pages 76–78.
 - Research documents remain pending until all 78 pages are translated and checked.
