@@ -1262,3 +1262,112 @@ Closing Price ও পরবর্তী Opening Price-এর মধ্যে প
 বক্তা ব্যাখ্যা করেন, দুইটি Candle-এর Lower Body তুলনা করতে হবে—কোন Candle-এর Body তুলনামূলকভাবে উপরে রয়েছে। সেই অনুযায়ী Zone Mark করা এবং Entry ও Stop Loss নির্ধারণ করা যায়। কিছু Trader এই ধরনের Setup Scalping-এর জন্য ব্যবহার করেন।
 
 তবে তিনি বলেন, Beginner-দের জন্য এত দ্রুত এই ধরনের Setup অনুসরণ করার পরামর্শ তিনি দেন না। কারণ এতে অনেকে শুধু দুইটি Candle দেখেই Zone শনাক্ত করার চেষ্টা করতে পারেন। দৃশ্যমান মূল DOCX পৃষ্ঠা ৪০-এর অংশ এখানে “অনেক মানুষ এই…” বক্তব্যের মাঝখানে শেষ হয়েছে; বাকিটুকু অনুমান করে যোগ করা হয়নি।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪১
+
+**2:02:47 — Beginner-দের জন্য Top-down Approach বাদ দেওয়া যাবে না**
+
+বক্তা বলেন, কেউ কেউ শুধু দুইটি Candle-এর Closing দেখে Daily, Weekly বা Monthly Chart-এ Zone খুঁজে Entry নেন। এতে Stop Loss ছোট এবং 3:1 বা 4:1 Risk–Reward পাওয়া সম্ভব হতে পারে; এমনকি 2:1 নিয়ে দ্রুত Exit করেও কেউ লাভ করেছেন। কিন্তু তিনি Beginner-দের জন্য এই পদ্ধতি শুরুতেই সুপারিশ করেন না। কারণ এতে পুরো Top-down Approach বাদ পড়ে যেতে পারে।
+
+তাঁর পরামর্শ, শুরুতে অন্তত ৩–৬ মাস ভালোভাবে Hard Work করে Top-down Approach শেখা উচিত। শুধু দুইটি Candle দেখে Zone চিহ্নিত করে Trade করা তাঁর মতে উপযুক্ত প্রাথমিক পদ্ধতি নয়।
+
+**2:03:30 — Pro Gap from the Zone-এ Entry Miss হলে পরে তাড়া করবেন না**
+
+একজন শিক্ষার্থী জানতে চান, Pro Gap from the Zone Setup-এ Entry Miss হলে Gap Up Open হওয়ার পরে Entry নেওয়া যাবে কি না এবং Stop Loss একটু Wide করা যাবে কি না।
+
+বক্তা বলেন, Entry Miss হয়ে গেলে পরে উপরে গিয়ে Entry নেওয়া উচিত নয়; Stop Loss-ও ইচ্ছেমতো Wide করা যাবে না। পরের দিন Price আরও নিচে নেমে Base Candle-এর নিচে চলে যেতে পারে। Price-এর জন্য Base Candle-এর Support এবং অবশিষ্ট Pending Order—দুটিরই প্রয়োজন হতে পারে। তাই Entry Miss হলে সেটি মেনে নিতে হবে; অপ্রয়োজনীয় Aggressive Entry নেওয়া যাবে না।
+
+**2:04:10 — তৃতীয় Application Entry-এর পরে শনাক্ত হয়**
+
+একজন শিক্ষার্থী জানতে চান, তৃতীয় Application কি Entry নেওয়ার পরেই বোঝা যায়? বক্তা বলেন, হ্যাঁ। তৃতীয় Application-এ Entry নেওয়ার পরেই বোঝা যায়; প্রথম দুই Application-এর ক্ষেত্রে Setup-এর বৈশিষ্ট্য আগে থেকেই দেখা যায়।
+
+এরপর Stock Bullish হওয়ার লক্ষণ সম্পর্কে প্রশ্নের উত্তরে বক্তা বলেন, সবচেয়ে গুরুত্বপূর্ণ হলো Higher Time Frame-এর Support—যেমন Monthly বা Quarterly Demand Zone। এর সঙ্গে Trend ও Sector-এর অবস্থা বিবেচনা করতে হবে। এই তিনটি বিষয় একত্রে অনুকূলে থাকলে Stock-এর Bullish হওয়ার Confidence বাড়ে।
+
+**2:04:51 — Bullish Context-এর প্রধান তিনটি বিষয়**
+
+বক্তা বলেন, Stock যদি বড় Downtrend থেকে উঠে আসে, তাহলে Confirmation নিয়ে এগোনো উচিত। কিন্তু স্বাভাবিক Downtrend বা Correction-এর পর যদি Uptrend বা Sideways Structure বজায় থাকে, তাহলে Higher Time Frame Demand Zone-এর Support বেশি আত্মবিশ্বাস দিতে পারে। Higher Time Frame Support, Trend এবং Sector—এই তিনটি বিষয় Top-down Approach-এর গুরুত্বপূর্ণ ভিত্তি।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪২
+
+**2:05:33 — পরের Candle-এ Entry পেলেও Novice Gap into Zone হতে পারে**
+
+একজন শিক্ষার্থী জানতে চান, Novice Gap তৈরি হওয়ার পর পরের দিন Price Zone-এর ভিতরে গেলে এবং দ্বিতীয় Candle-এর মাধ্যমে Entry পাওয়া গেলে সেটি Novice Gap into Zone হিসেবে বিবেচিত হবে কি না।
+
+বক্তা বলেন, অবশ্যই বিবেচনা করা যায়। Gap স্পষ্টভাবে তৈরি হয়েছে; প্রথম Candle আরও কিছুক্ষণ চললে হয়তো সেই Candle থেকেই Entry পাওয়া যেত। কিন্তু Market Timing-এর কারণে Candle Close হয়ে পরের দিন Entry পাওয়া গেছে। তাই দ্বিতীয় Candle থেকে Entry পেলেও মূল Gap-এর বৈশিষ্ট্য বদলে যায় না।
+
+**2:06:13 — দ্বিতীয় Candle-এ Entry পাওয়া Application বাতিল করে না**
+
+বক্তা বলেন, একই Direction-এ Gap Down তৈরি হয়েছে এবং Entry প্রথম Candle-এ না হয়ে দ্বিতীয় Candle-এ পাওয়া গেছে—এতে সমস্যা নেই। তবে তৃতীয় Application-এর ক্ষেত্রে Entry-এর সময় নয়, Entry-এর পরে Pro Gap তৈরি হওয়া গুরুত্বপূর্ণ। সেটি Trade Setup-এর শক্তি বোঝাতে সাহায্য করতে পারে; ফলে কেউ 2R-এ Exit করার বদলে 3R-এর জন্য অপেক্ষা করার কথা বিবেচনা করতে পারেন। এটি নিশ্চিত ফলের প্রতিশ্রুতি নয়।
+
+**2:06:54 — Trade Score-এ Gap-এর ভূমিকা**
+
+একজন শিক্ষার্থী Trade Score নিয়ে জানতে চান। তিনি বলেন, Golden Cross বা Death Cross-এর Support-এ ১ নম্বর, 20 MA Support-এ ১ নম্বর, Sector Support-এ ২ নম্বর এবং Novice Gap/Pro Gap-এ ১ নম্বর—এভাবে Score করা ঠিক কি না।
+
+বক্তা সম্মতি জানান। তিনি বলেন, পরবর্তী ক্লাসে প্রথম থেকে উনিশ পর্যন্ত আলোচিত বিষয়গুলো একত্র করে কোনগুলোর Priority বেশি এবং কোনগুলো কম, তা সাজিয়ে দেবেন। সাতটি বিষয় পাওয়া গেলে অষ্টমটির ভূমিকা কী হবে, বা সাতটি পাওয়া গেলেই কীভাবে সিদ্ধান্ত নিতে হবে—এসবও আলোচনা করবেন। Stock Screening ও Shortlisting-এর পদ্ধতিও ব্যাখ্যা করবেন।
+
+**2:07:35 — ক্লাসের সমাপ্তি ও পরবর্তী ভিডিওর কথা**
+
+বক্তা শিক্ষার্থীদের ধন্যবাদ জানান এবং Gap Theory-এর গুরুত্ব পুনরায় উল্লেখ করেন। তিনি বলেন, Window Gap গুরুত্বপূর্ণ কারণ এর জন্য Entry অনেক সময় Miss হতে পারে। এরপর পরবর্তী ভিডিওগুলোর Access ও Community-তে যুক্ত করার বিষয়েও জানান। ক্লাস শেষ হলে কোন ভিডিও আগে দেখা উচিত, সে বিষয়ে একটি নির্দেশনা দেবেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪৩
+
+**2:08:16 — অপ্রয়োজনীয় Stock নিয়ে অতিরিক্ত আগ্রহ নয়**
+
+বক্তা Adani Stock কেনার বিষয়ে এক শিক্ষার্থীর প্রশ্নের জবাবে বলেন, এত কিছু শেখার পরও কেন একটি নির্দিষ্ট Stock-এর পেছনে লেগে থাকতে হবে? তাঁর মতে, Market-এ আরও অনেক ভালো Stock রয়েছে; সেগুলো বিবেচনা করা উচিত। তিনি বলেন, বড় ব্যক্তিদের দ্বন্দ্বের মধ্যে অকারণে নিজেদের জড়ানোর প্রয়োজন নেই।
+
+তিনি Trading in the Zone 2.0-এর ভিডিওগুলো ওয়েবসাইটে এবং 2.2 Extended-এর ভিডিওগুলো Community-তে পাওয়া যাবে বলে জানান। ক্লাস শেষ হলে প্রথমে কোন ভিডিওগুলো দেখা উচিত, সে বিষয়ে নির্দেশনা দেবেন।
+
+**2:09:38 — Demand/Supply Zone তৈরির সময় Buyer ও Seller—দুই পক্ষই থাকে**
+
+একজন শিক্ষার্থী জানতে চান, কোনো Zone Panic Situation-এ তৈরি হয়েছে কি না, সেটি কতটা গুরুত্বপূর্ণ। বক্তা বলেন, Demand Zone তৈরি হওয়ার সময় Buying ছিল—কিন্তু সেই Panic Situation-এ Selling-ও ছিল। Selling-কে অতিক্রম করেই Demand Zone তৈরি হয়েছে। একইভাবে Panic Situation-এ Supply Zone তৈরি হলে সেখানে Buyer-ও থাকতে পারে; তাদের Buying Order-কে অতিক্রম করে Supply তৈরি হয়েছে।
+
+এরপর Pro Gap-এর মাধ্যমে Zone-এ Entry পাওয়া নিয়ে প্রশ্নের উত্তরে বক্তা একটি উদাহরণ ব্যাখ্যা করেন। প্রথমে Novice Gap থাকলেও Entry না-ও পাওয়া যেতে পারে; পরে ছোট Base Candle তৈরি হয়ে Red Candle-এর মাধ্যমে Entry পাওয়া যেতে পারে। Gap-টিকে সামান্য পরিবর্তন করে Pro Gap বলা গেলেও Price-এর মূল Direction প্রায় একই থাকতে পারে। তাই শুধু নাম বদলে Pro Gap তৈরি হয়েছে বলে অতিরিক্ত শক্তিশালী Setup ধরে নেওয়া ঠিক নয়।
+
+**2:10:59 — Gap-এর নাম নয়, প্রকৃত Price Structure গুরুত্বপূর্ণ**
+
+বক্তা বলেন, মাঝখানে ছোট Green Candle তৈরি হলেও Price যদি মূলত একই Area থেকে উপরে ঘুরে যায়, তাহলে সেটিকে বাস্তব Price Movement-এর ধারাবাহিকতা হিসেবে পড়তে হবে। শুধু একটি ছোট Candle-এর কারণে Gap-এর নাম বদলে গেল বলে Setup-এর অর্থ সম্পূর্ণ বদলে যায় না।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪৪
+
+**2:11:40 — একই Demand Zone থেকে বিভিন্নভাবে Entry পাওয়া যেতে পারে**
+
+বক্তা বলেন, Demand Zone-এ Price ফিরে এলে Entry-এর আগে বা পরে বিভিন্ন Candle তৈরি হতে পারে। কোনো ক্ষেত্রে Window Gap দেখা যায়, কোনো ক্ষেত্রে Price সরাসরি Gap Down Open করে। দুই ক্ষেত্রেই মূল বিষয় হলো Demand Zone এবং Gap দ্রুত Fill হওয়ার সম্ভাবনা। তবে Gap-এর মধ্যে সরাসরি Open হওয়া তুলনামূলকভাবে কম দেখা যেতে পারে।
+
+কিছু উদাহরণে একই Candle প্রথমে Red ছিল, পরে Base বা Green Candle-এ রূপান্তরিত হয়েছে—এমনও হতে পারে। অর্থাৎ Candle-এর ভিতরে Price Movement এবং Buyer–Seller-এর প্রতিক্রিয়া বুঝতে হবে।
+
+**2:12:21 — Upper Circuit ও Lower Circuit-এর ক্ষেত্রে Demand/Supply Approach**
+
+একজন শিক্ষার্থী Continuous Upper Circuit সম্পর্কে জানতে চান। বক্তা বলেন, ধারাবাহিক Upper Circuit শক্তিশালী Buying-এর ইঙ্গিত দিতে পারে। কিন্তু সেখানে যদি ভালো Quality-এর Supply Zone পাওয়া যায়, তাহলে Demand–Supply Approach অনুযায়ী Supply Zone বিবেচনা করতে হবে। Lower Circuit-এর ক্ষেত্রে ভালো Demand Zone থাকলে সেটি বিবেচনা করা যায়।
+
+Stock Upper Circuit-এ Lock হয়ে গেলে Buying করা সম্ভব নাও হতে পারে; একইভাবে Lower Circuit-এ Lock হলে Selling করা যায় না। কিন্তু Circuit Limit নিজে Demand/Supply বিশ্লেষণের নিয়ম বদলে দেয় না।
+
+**2:13:02 — Trading Course ও Trade Score প্রসঙ্গ**
+
+বক্তা Option Class-এর সময়সূচি উল্লেখ করেন এবং বলেন, সেটি সবার জন্য বাধ্যতামূলক নয়। এরপর একজন শিক্ষার্থী Daily Chart-এ 15-এর মধ্যে 15 Trade Score এবং Higher Time Frame থেকে Price আসার বিষয়টি জানতে চান।
+
+বক্তা বলেন, Multi-Timeframe Analysis-এর নিয়ম অনুযায়ী Score হিসাব করতে হবে। শুধু Execution Time Frame-এর ভিত্তিতে 15-এর মধ্যে 15 ধরে নেওয়া যাবে না।
+
+**2:13:44 — Gap Theory-এর দিনের ক্লাস শেষ**
+
+বক্তা বলেন, আজকের ক্লাস এখানেই শেষ। তিনি আশা প্রকাশ করেন যে Gap Theory, Gap-এর বিভিন্ন ধরন, তাদের Application এবং Window Gap অনুযায়ী Entry Level-এ কী পরিবর্তন করতে হয়—এসব শিক্ষার্থীরা বুঝতে পেরেছেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪৫
+
+**2:14:25 — Episode 18-এর সমাপ্তি ও পরবর্তী Episode-এর বিষয়**
+
+বক্তা Gap Theory-এর সারসংক্ষেপ দেন। আজকের Episode-এ Gap কী, Gap-এর বিভিন্ন ধরন, কোন Application Trading-এর জন্য কার্যকর, Window Gap কী এবং Window Gap অনুযায়ী Entry Level-এ কী ধরনের পরিবর্তন বিবেচনা করতে হয়—এসব আলোচনা করা হয়েছে।
+
+পরবর্তী Episode-এ Market Traps-এর বিভিন্ন ধরন, LOTL (Level Over the Level)—অর্থাৎ দুটি Level একসঙ্গে থাকলে কীভাবে Trade করা যায়—এবং “Truth Behind Conventional Pattern” নামে একটি গুরুত্বপূর্ণ বিষয় আলোচনা করা হবে বলে জানান।
+
+এভাবেই Episode 18 শেষ হয়।
