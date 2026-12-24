@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Rejected Rule Book
 
 **Document ID:** DSE-SMC-RRB-001  
-**Version:** 2.1  
+**Version:** 2.2  
 **Status:** EMPTY REGISTER — awaiting newly discussed decisions  
 **Purpose:** ব্যবহারকারী স্পষ্টভাবে প্রত্যাখ্যান, বাদ বা স্থগিত করার সিদ্ধান্ত দিলে কেবল সেই সিদ্ধান্তগুলো কারণ ও review condition-সহ এখানে রাখা হবে।
 
@@ -21,7 +21,7 @@
 
 ## 2. Rejected / Excluded / Deferred Register
 
-**বর্তমান অবস্থা: ১টি rejected entry নথিভুক্ত।**
+**বর্তমান অবস্থা: ৩টি entry নথিভুক্ত (১টি REJECTED; ২টি DEFERRED / NOT SELECTED)।**
 
 
 ### BC-PA-001 — Standalone Price-Action Base Criteria
@@ -84,6 +84,7 @@
 |---|---|
 | 2.0 | আগের সব Rejected Rule/Entry সরিয়ে register নতুন করে শুরু করা হয়েছে। |
 | 2.1 | User-এর Base Candle review-এ প্রত্যাখ্যাত standalone Price-Action criteria A1–A3 ও A5–A8, BC-PA-001 হিসেবে কারণ ও পুনর্বিবেচনার শর্তসহ নথিভুক্ত। |
+| 2.2 | EC-06 Option B ও D ব্যবহারকারীর A ও C নির্বাচনে নির্বাচিত হয়নি; ভুলভাবে REJECTED দাবি না করে DEFERRED / NOT SELECTED হিসেবে কারণ ও reconsideration condition-সহ নথিভুক্ত। |
 
 ## 7. Related Documents
 
@@ -91,4 +92,35 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Rejected Rule Book — Version 2.1**
+**End of Rejected Rule Book — Version 2.2**
+
+
+### EC06-UNSEL-001 — Leg-out Larger Than Leg-in Criterion (Not Selected)
+
+| Field | Details |
+|---|---|
+| Entry ID | EC06-UNSEL-001 |
+| Title | Leg-out Must Be Larger Than Leg-in |
+| Exact Decision | DEFERRED — NOT SELECTED in the user's EC-06 selection on 2026-12-24 |
+| Proposal / Rule | EC-06 Option B: Leg-out should be larger than Leg-in. |
+| Reason | User selected only A and C for EC-06. Option B was not selected and must not be treated as an accepted criterion. |
+| Evidence / Source | Episode 3, 45:13–45:55 gives a comparative teaching/example but no defined measurement method. |
+| Current Handling | Do not include as a selected EC-06 criterion or operational rule. This disposition does not assert that the source teaching is false. |
+| Reconsideration Conditions | Revisit only if the user requests it or later source review establishes a clear, measurable comparison. |
+| User Decision & Date | Not selected in EC-06 response; recorded 2026-12-24. |
+| Related Applied Rule | EC-06 Progress Update — selected criteria A and C only. |
+
+### EC06-UNSEL-002 — Small Leg-out / Poor Zone Distinction (Not Selected)
+
+| Field | Details |
+|---|---|
+| Entry ID | EC06-UNSEL-002 |
+| Title | Small Leg-out May Be Exciting but Produce a Poor Zone |
+| Exact Decision | DEFERRED — NOT SELECTED in the user's EC-06 selection on 2026-12-24 |
+| Proposal / Rule | EC-06 Option D: A small Leg-out may still qualify as an Exciting Candle, while the resulting Zone may be Poor. |
+| Reason | User selected only A and C for EC-06. Option D was not selected and must not be treated as an accepted criterion. |
+| Evidence / Source | Episode 3, 2:08:06 onward contains this source teaching. |
+| Current Handling | Do not include as a selected EC-06 criterion or operational rule. The source observation may remain available as evidence when distinguishing Exciting Candle qualification from Zone quality, if the user later asks to revisit it. |
+| Reconsideration Conditions | Revisit only if the user requests it or if the distinction is needed to resolve a direct conflict in the proposed rule. |
+| User Decision & Date | Not selected in EC-06 response; recorded 2026-12-24. |
+| Related Applied Rule | EC-06 Progress Update — selected criteria A and C only. |
