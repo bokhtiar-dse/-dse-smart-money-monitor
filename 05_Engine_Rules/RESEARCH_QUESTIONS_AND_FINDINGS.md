@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -141,4 +141,84 @@
 |---|---|---|---|
 | 2026-12-24 | EC-06 Leg-out Strength | Consolidated available Episode findings, Episode 8 score teaching, multiple/consecutive Leg-out distinction, Price Achievement, and open measurement questions. | No new Rule approved or activated. |
 
-**End of Research Questions & Findings — Version 1.0**
+
+## 3. Episode 4 — “Best Way to Mark Entry, Stoploss and Target” Source Rule Inventory
+
+**Source document:** `Hindi Best way to mark Entry, Stoploss and Target _ Trading in the Zone _ Episode_ 4.docx`  
+**Library file ID:** `file_0000000018fc9211bda9bd68b057b3ae`  
+**Source length:** 47 pages; raw Hindi transcript.  
+**Review date:** 2026-12-24  
+**Research status:** SOURCE TEACHING INVENTORY — NOT AN APPROVED RULE SET.  
+**Governance:** This section records the episode's teachings and conditions for user review. It does not add or activate rules in the Applied Rule Book.
+
+### 3.1 Zone discovery and standard marking
+
+| ID | Source timestamp | Source teaching / rule described | Notes / boundary |
+|---|---|---|---|
+| E4-SR-01 | 3:01–3:42; 21:05–22:29 | Draw a horizontal line at Current Market Price (CMP). For Demand Zone discovery, look left and down; for Supply Zone discovery, look left and up. Identify the relevant Green Exciting / Red Explosive price action and inspect its structure. | Chart-discovery workflow; timeframe selection and trade eligibility are not settled here. |
+| E4-SR-02 | 3:42–5:07; 21:05 onward | A standard Zone is identified through three components: Leg-in, Base and Leg-out. | The episode discusses single- and multiple-Base examples. |
+| E4-SR-03 | 4:24–7:11 | Body >50% of total candle range is used as the Exciting Candle classification rule in the examples. A nearby candle with a similar total range but no meaningful price achievement may be included as Base instead of being treated as a separate Leg-in/Leg-out. | The instructor acknowledges that practical grouping can differ while the final boundary marking may remain the same. Context matters; do not classify by the ratio mechanically without the episode's grouping explanation. |
+| E4-SR-04 | 5:07–6:31 | For Demand Zone standard marking: Proximal Line (PL) = highest Body among Base Candles; Distal Line (DL) = lowest Wick among Base Candles. | Multiple Base Candles are considered as a group for these boundaries. |
+| E4-SR-05 | 22:29–27:29 | For Supply Zone standard marking: Proximal Line = lowest Body among Base Candles; Distal Line = highest Wick among Base Candles. If a candle has no visible wick at the relevant extreme, its Open may form that extreme. | Supply marking must not use the Demand formula in reverse incorrectly; this episode explicitly corrects that mistake. |
+| E4-SR-06 | 18:16–19:37; 28:13–29:37 | The line nearer to CMP is Proximal; the line farther from CMP is Distal. Multiple candidate Demand/Supply Zones may all be marked during discovery rather than prematurely selecting one. | Marking all candidates is not permission to trade all of them. |
+| E4-SR-07 | 14:06–15:28 | A Leg-out that does not move outside the relevant Proximal boundary has not shown the price expansion / imbalance expected in the example. Broader context may still be reviewed, but the isolated structure may lack clear achievement. | Qualitative source teaching; no numeric expansion threshold is given. |
+| E4-SR-08 | 25:58–26:40 | A candle that is the Leg-in of one Zone may also be the Leg-out of another Zone (and vice versa) in a valid overlapping/nested structure. | Do not automatically reject a Zone because its component candle participates in another Zone. |
+
+### 3.2 Entry, Stop-loss and Target
+
+| ID | Source timestamp | Source teaching / rule described | Notes / boundary |
+|---|---|---|---|
+| E4-SR-09 | 31:19–33:26 | Demand Zone: place Entry slightly above the Proximal Line; place Stop-loss just below the Distal Line. | “Slightly” is not a fixed percentage or fixed currency amount. |
+| E4-SR-10 | 33:26–38:19 | Do not place Entry exactly on the PL by default; a small offset above PL is intended to reduce missed/partial fills as pending orders begin around the PL. No universal numerical offset is prescribed. | Instructor says choose a small practical margin; do not keep moving Entry upward to chase other traders. |
+| E4-SR-11 | 33:26–42:32 | Stop-loss should have additional room beyond the Distal Line rather than being placed tightly against it. The required room may vary with price action / selling pressure; a fast or forceful move may need more room. | No fixed percentage, ATR, ADR, or point-distance formula is provided. |
+| E4-SR-12 | 35:34–38:19 | Demand Zone rationale: pending orders are described as distributed through the zone from PL toward DL; the Entry offset is intended to improve the chance of participating in the move while avoiding an unnecessarily expensive chase entry. | This is the instructor's pending-order model; OHLCV does not directly reveal actual resting orders. |
+| E4-SR-13 | 39:05–42:32 | The bus/turning analogy explains why Stop-loss needs a safety margin: stronger/faster opposing pressure can travel farther than the narrow boundary, so a tight Stop-loss may be hit before price reverses. | Qualitative risk-margin explanation, not a measurable stop formula. |
+| E4-SR-14 | 46:42–50:09 | Supply Zone: place Entry slightly below the Proximal Line; place Stop-loss above the Distal Line with some room. | Supply is the reverse-side execution arrangement. |
+| E4-SR-15 | 48:07–50:09 | Supply Entry is placed below PL to reduce missed fills; Stop-loss remains beyond DL so the full zone / pending-order range is allowed to play out. | Again, no fixed offset formula. |
+| E4-SR-16 | 50:09 | The instructor says the Entry and Stop-loss examples in this lesson use Body-to-Wick marking. | Wick-to-Wick treatment is not fully taught in this segment; do not infer that both methods are interchangeable for this Entry/SL rule. |
+| E4-SR-17 | 43:13–45:20; 50:09–50:51 | Introductory Target guidance: set Target at approximately twice the Entry-to-Stop-loss distance (2:1 reward-to-risk). If a setup cannot offer the required double distance under the later target conditions, the instructor says to ignore that setup. | The instructor explicitly says the complete Target rules and why 2:1 is used will be explained in later lessons. Treat this as provisional source teaching, not a complete Target-selection method. |
+| E4-SR-18 | 53:35–54:15 | A stronger Zone is described as having strong, Explosive and Multiple Leg-out candles; such a Zone is said to have a better chance of reaching Target. | Qualitative Zone-strength guidance; this episode does not supply a numerical strength formula here. |
+| E4-SR-19 | 51:32–55:38 | Demand Zone is the buy area; Supply Zone is the sell area. The instructor explains the general idea as buying at a cheaper/downside area and selling at a higher/upside area. | Does not mean every touched Zone should be traded. |
+| E4-SR-20 | 56:19–57:01 | When both Demand and Supply Zones exist, do not automatically prioritize whichever is touched first. Compare supporting Timeframes and trend / other conditions before choosing. | The instructor defers the full decision framework to later lessons; no final selection formula is given. |
+
+### 3.3 Exceptional Zone Marking
+
+| ID | Source timestamp | Source teaching / rule described | Notes / boundary |
+|---|---|---|---|
+| E4-SR-21 | 57:52–59:16 onward | The ordinary marking method is called Normal Marking; an additional adjustment is called Exceptional Marking. | Exceptional marking refines the zone range; it is not automatically a stronger Zone category. |
+| E4-SR-22 | 1:29:35–1:30:16 | Reversal patterns include Demand DBR (Drop–Base–Rally) and Supply RBD (Rally–Base–Drop). | Pattern classification determines which candles are examined for exceptional boundaries. |
+| E4-SR-23 | 1:31:00–1:34:24 | Continuation patterns include Demand RBR (Rally–Base–Rally) and Supply DBD (Drop–Base–Drop). | Continuation pattern has a different exceptional-marking scope from reversal pattern. |
+| E4-SR-24 | 1:32:20–1:33:44; 1:38:36–1:39:21 | Proximal Line remains unchanged in Exceptional Marking. The possible adjustment is to the Distal Line. | This is repeatedly emphasized by the instructor. |
+| E4-SR-25 | 1:34:24–1:36:30; 2:15:23 onward | In a Continuation pattern (RBR / DBD), exceptional review applies to the Leg-out side only; do not extend the zone boundary to the unrelated earlier Leg-in rally/drop. | The earlier Leg-in move is treated as a separate prior move, not part of the current Base/Leg-out fight. |
+| E4-SR-26 | 1:42:15–1:45:57; 2:14:02–2:15:23 | In a Reversal pattern (DBR / RBD), inspect Leg-in, Base and Leg-out for the exceptional Distal extreme. Demand: use the lowest relevant Wick among the three; Supply: use the highest relevant Wick among the three. | The PL formula remains unchanged. |
+| E4-SR-27 | 1:47:19–1:48:42 | If the Leg-in / earliest origin candle has the more extreme relevant Wick, moving DL to that candle may prevent a Stop-loss that would otherwise be too tight and hit before the actual reversal. | Illustrates why the earliest/strongest initiating player (“origin”) may need inclusion. |
+| E4-SR-28 | 1:44:34–1:46:39; 2:11:xx–2:14:42 | The exceptional boundary is intended to capture where the initiating buying/selling pressure or fight actually began, not merely where the final result became visible. | “Strongest player / origin” is qualitative; no independent numerical metric is supplied. |
+| E4-SR-29 | 2:20:43–end | Normal and Exceptional Zones are not automatically ranked as stronger vs weaker. Exceptional marking may simply capture a range omitted by Normal Marking and help avoid unnecessary Stop-loss hits. | Do not award a strength bonus solely because a Zone is exceptionally marked. |
+
+### 3.4 Candle completion, Freshness, testing and invalidation
+
+| ID | Source timestamp | Source teaching / rule described | Notes / boundary |
+|---|---|---|---|
+| E4-SR-30 | 1:52:06 onward; 2:11:xx | Wait for the candle to close before finalizing its role as Leg-in / Base / Leg-out; an unfinished live candle can change shape and reverse the apparent structure. | Do not confirm a structure from an incomplete candle. |
+| E4-SR-31 | 12:41; 18:16–18:57; 23:11–23:52 | A Zone remains Fresh when price has not touched its Proximal Line after the relevant Leg-out. | Freshness reference is PL; the episode discusses both Demand and Supply examples. |
+| E4-SR-32 | 18:16–18:57; 2:00:30–2:06:31 | Merely entering the Zone and remaining inside, or touching PL without leaving the Zone, is not treated as a completed Test in the teaching. A touch followed by exit from the Zone is treated as Tested / Played Out. | This should be reconciled with the separately approved FR-DZ-001 Demand wording; this episode's Supply treatment is not automatically an approved Supply Rule. |
+| E4-SR-33 | 2:16:04–2:16:46 | When an Entry is filled, the act of entering the Zone is not itself a new Test. If Stop-loss is hit, the Zone is treated as invalid; after a successful reaction / pending-order pickup, the same Zone should not be assumed reusable. | Exact lifecycle boundary and Supply reverse logic require separate user review. |
+| E4-SR-34 | 2:19:51–2:20:43 | For Demand exceptional extremes, compare the relevant Bodies/Wicks among Leg-in, Base and Leg-out and use the lowest relevant point; for Supply use the highest relevant point. A missing Wick does not prevent use of the candle's Open as the extreme. | Q&A clarification; supports the exceptional Distal extreme logic. |
+
+### 3.5 Scope limits and open questions
+
+1. The episode provides no universal numeric Entry offset or Stop-loss buffer. Do not invent a fixed percentage, ATR, ADR, or absolute-price formula.
+2. The episode's 2:1 Target is introductory and explicitly deferred for fuller treatment in later lessons. It is not a complete target-location / obstacle / market-structure rule.
+3. The episode does not provide a complete method for choosing between competing Demand and Supply Zones; it says Timeframe support and trend must be considered later.
+4. Exceptional Marking changes the Distal boundary, not Proximal; continuation and reversal patterns use different candle scopes.
+5. Body-to-Wick is the method explicitly used for the Entry/Stop-loss demonstration; Wick-to-Wick requires separate source treatment.
+6. Freshness teaching here should be cross-checked with Episode 3, Episode 8 scoring, and approved FR-DZ-001 before any new operational rule is proposed.
+7. All E4-SR-01 through E4-SR-34 are source inventory entries, not Approved Rules. The user must decide which, if any, should be converted into Rule Proposals.
+
+### 3.6 Research log
+
+| Date | Topic | Update | Rule status |
+|---|---|---|---|
+| 2026-12-24 | Episode 4 — Entry, Stoploss, Target and Exceptional Marking | Reviewed the 47-page raw Hindi transcript; catalogued standard zone marking, Demand/Supply Entry and Stop-loss placement, provisional 2:1 Target, exceptional Distal marking, candle-close caution, Freshness/Tested examples, and invalidation guidance. | Source research only; no Rule added or activated. |
+
+**End of Research Questions & Findings — Version 1.1**
