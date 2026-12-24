@@ -1000,3 +1000,136 @@ Price কতটা Selling Pressure-এর মুখোমুখি হবে, �
 বক্তা প্রশ্ন তোলেন, পরবর্তী Green Candle যদি আগের Base Candle থেকে অনেক দূরে তৈরি হয়, তাহলে Entry কি Window Gap-এর জায়গাতেই রাখতে হবে? তিনি বলেন, Entry দূরে হলেও Stop Loss আগের নির্ধারিত Structure-এর নিচেই থাকবে। Candle একটি হোক বা অন্যটি—Stop Loss-এর অবস্থান সেই Structure-এর নিচে থাকবে।
 
 মূল DOCX পৃষ্ঠা ৩০-এর দৃশ্যমান অংশ এখানে “Stop…” শব্দের মাঝখানে শেষ হয়েছে; বাক্যের পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩১
+
+**1:34:24 — Entry অনেক দূরে সরিয়ে Stop Loss বড় করবেন না**
+
+বক্তা বলেন, Entry যদি অনেক দূরে সরিয়ে দেওয়া হয় এবং Stop Loss আগের জায়গাতেই থাকে, তাহলে Risk অনেক বেড়ে যেতে পারে। Target দ্বিগুণ দূরে চলে যেতে পারে এবং সেখানে পৌঁছাতে অনেক সময় লাগতে পারে। তাই Entry ও Stop Loss-এর দূরত্ব অযৌক্তিকভাবে বড় হলে এমন Trade এড়িয়ে চলতে হবে। Entry Miss হলে হতে দিন; শুধু Entry মিস হওয়ার ভয় থেকে অনেক দূরে Entry বসানো ঠিক নয়।
+
+তবে Entry Level দুটির মধ্যে দূরত্ব যথেষ্ট বেশি হলে একটি সুবিধা থাকতে পারে। প্রথম Window Gap থেকে Price চলে গেলেও পরে মূল Entry Area-তে ফিরে এলে দ্বিতীয়বার Entry নেওয়ার সুযোগ থাকতে পারে। কিন্তু দুটি Entry Area যদি খুব কাছাকাছি হয়, তাহলে প্রথমটি থেকে Price চলে যাওয়ার পর আবার দ্বিতীয় জায়গায় Entry নেওয়ার যুক্তি কম।
+
+**1:35:05 — Entry Miss হলেও Setup-এর মান ও দূরত্ব বিবেচনা করুন**
+
+বক্তা বলেন, Live Trading-এর উদাহরণ দেখলে এই পার্থক্য আরও পরিষ্কার হবে। কখনো খুব শক্তিশালী ও Exciting Candle না হলেও Window Gap থেকে Price চলতে পারে। যদি Trade Setup ভালো হয়, দুই-তিনটি ভালো Leg-এর সম্ভাবনা থাকে এবং Entry সামান্য পরিবর্তন করলে Stop Loss একই থাকে, তাহলে পরিস্থিতি বিবেচনা করে Entry সামান্য Modify করা যেতে পারে।
+
+**1:35:45 — Risk–Reward কমে গেলে আগের Entry বজায় রাখুন**
+
+বক্তা উদাহরণ দেন, আগের Entry-তে কঠিন Supply Zone পর্যন্ত Risk–Reward ছিল 2:1। কিন্তু Entry উপরে সরিয়ে দিলে সেটি কমে 1.71:1 হয়ে যায়। এ অবস্থায় Entry পরিবর্তন না করে আগের জায়গাতেই রাখা ভালো। Entry Miss হলে হতে দিন। শুধু Trade-এ ঢোকার জন্য Risk–Reward নষ্ট করা উচিত নয়।
+
+তিনি আরও বলেন, ছোট বা খুব আকর্ষণীয় নয় এমন Candle Structure থেকেও অনেক সময় Price ঘুরে যেতে পারে। Daily Chart-সহ বিভিন্ন Time Frame-এ এমন উদাহরণ পাওয়া যায়, যেখানে Price Wick পর্যন্ত না এসে Window Gap থেকেই ফিরে যায়।
+
+**1:36:26 — Window Gap থেকে Price চলে যেতে পারে; সবসময় Entry সরাবেন না**
+
+বক্তা দেখান, Price কখনো Wick-to-Wick Level পর্যন্তও আসে না; Body-to-Wick Level-এও পৌঁছায় না। Window Gap থেকেই Price ঘুরে যেতে পারে। তবে এর অর্থ এই নয় যে প্রতিবার Entry Window Gap-এর জায়গায় সরিয়ে নিতে হবে।
+
+তিনি একটি Top-down Approach-এর উদাহরণ দেন: Stockটি Monthly Demand Zone থেকে React করেছে এবং উপরের Supply Zone-গুলো অনেক দূরে বা ইতিমধ্যে Test করা। এমন পরিস্থিতিতে সামগ্রিক Context ভালো হলে Window Gap-এর Entry বিবেচনা করা যেতে পারে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩২
+
+**1:37:09 — পরিষ্কার Higher Time Frame Context থাকলে Aggressive Entry বিবেচনা**
+
+বক্তা ব্যাখ্যা করেন, Monthly Demand Zone থেকে Price শক্তভাবে নিচে নেমে পরে উপরে উঠেছে এবং Daily ও Weekly-এর ছোট ছোট Supply Zone-গুলো Test করে অতিক্রম করেছে। উপরে কাছাকাছি কোনো কার্যকর Supply Zone না থাকলে Price একটি Consolidation তৈরি করতে পারে। Monthly ও Weekly Demand Zone অনুসরণ করে Price ভালো Move-এর জন্য প্রস্তুত—এমন পরিষ্কার ইঙ্গিত থাকলে Consolidation-এর ভিতরে তুলনামূলক Aggressive Entry বিবেচনা করা যায়।
+
+তবে এটি সাধারণ নিয়ম নয়। Zone, Trend এবং সম্পূর্ণ Top-down Approach পরিষ্কার ও অনুকূলে থাকলেই Aggressive হওয়ার যুক্তি তৈরি হয়। শুধু Entry Miss হওয়ার ভয় থেকে কখনো Aggressive Entry নেওয়া উচিত নয়।
+
+**1:37:50 — Window Gap সবসময় Pro Gap নয়**
+
+বক্তা প্রশ্নের উত্তর দেন: Window Gap কি Pro Gap-ই? তাঁর বক্তব্য, Window Gap Pro Gap হতে পারে, কিন্তু প্রতিটি Window Gap যে Pro Gap হবে, তা নয়। একটি উদাহরণে একই Gap একই সঙ্গে Pro Gap এবং Window Gap—দুটিই ছিল। সেটি Reversal Pattern-এর উদাহরণ।
+
+কিন্তু Continuation Pattern-এও Window Gap হতে পারে। অর্থাৎ Window Gap-এর অস্তিত্ব নির্ভর করে না যে তার আগের Candle অবশ্যই Red হতে হবে। আগের Red Candle সরিয়ে Green Candle বসালেও Window Gap থাকতে পারে, যদিও তখন সেটি Pro Gap না হয়ে Novice Gap হতে পারে।
+
+**1:38:32 — Reversal ও Continuation—দুই ক্ষেত্রেই Window Gap হতে পারে**
+
+বক্তা বলেন, আগের Candle Red হোক বা Green—Window Gap-এর মূল Definition একই থাকবে। আগে আলোচনা করা তিন ধরনের Gap-এর ক্ষেত্রেও Window Gap-এর এই ধারণা অপরিবর্তিত। RBR Pattern-এও Window Gap দেখা যায়। তিনি ICICI Bank-এর উদাহরণ দেখানোর কথা বলেন।
+
+**1:39:13 — শক্তিশালী Rally ও Narrow Base-এর Window Gap**
+
+বক্তা একটি উদাহরণ দেখান: Drop–Base–Rally–Rally Structure-এ খুব শক্তিশালী Rally হয়েছে, সঙ্গে Gap এবং একটি শক্তিশালী Exciting Candle রয়েছে। এর পরে একটি Narrow Base Candle তৈরি হয়েছে। সাধারণভাবে কেউ Wick-to-Wick পর্যন্ত Entry Mark করতে পারেন; কিন্তু Window Gap-এর কারণে Price সেই Level-এ না এসেও চলতে পারে। পরের অংশে তিনি এই উদাহরণে Entry কোথায় রাখা উচিত তা ব্যাখ্যা করেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৩
+
+**1:39:53 — শক্তিশালী Window Gap হলে Entry সামান্য উপরে রাখা যেতে পারে**
+
+বক্তা বলেন, উদাহরণে Price Window Gap থেকেই চলে গেছে এবং একই Candle আবার Recover করেছে। এমন ক্ষেত্রে Entry Window Gap-এর জায়গায় রাখা যুক্তিযুক্ত হতে পারে। Stop Loss আগের Structure অনুযায়ী একই জায়গায় থাকবে। তবে Entry এতটা দূরে সরানো যাবে না, যাতে Risk অযৌক্তিকভাবে বেড়ে যায়।
+
+**1:40:34 — Confidence না থাকলে Entry Miss হতে দিন**
+
+আরেকটি Window Gap-এর উদাহরণে Price আগেই উপরে চলে গেছে। কিন্তু Setup নিয়ে যথেষ্ট Confidence না থাকলে অকারণে Entry অনেক উপরে সরিয়ে নেওয়ার দরকার নেই। Entry Miss হলে হতে দিন। শুধু Entry Miss না হওয়ার ভয় থেকে সবসময় Aggressive Entry নেওয়া যাবে না।
+
+**1:41:14 — Price চলে গেছে বলে Entry ও Stop Loss-এর নিয়ম বদলাবেন না**
+
+বক্তা বলেন, Price Window Gap থেকে চলে গেলেও পরে আবার ফিরে এসে একই জায়গা থেকে React করতে পারে। কিন্তু Price ইতিমধ্যে চলে গেছে বলে Entry ও Stop Loss অনেক দূরে সরিয়ে নেওয়া উচিত নয়। প্রকৃত Origin Point-এর কাছাকাছি Entry রাখার নিয়ম বজায় রাখতে হবে। Trend ও অন্যান্য Parameter অনুকূলে থাকলে Price পরে আবার কাঙ্ক্ষিত Area-তে আসতে পারে।
+
+**1:41:56 — Wick-to-Wick Entry ও Gap-এর Direction বুঝুন**
+
+বক্তা বলেন, Entry Miss হওয়ার ভয়ে অযথা উপরে Entry না রেখে আগের নির্ধারিত জায়গায় রাখা ভালো। প্রয়োজনে Wick-to-Wick Marking বিবেচনা করা যায়। এরপর তিনি Gap-এর ধরন চিহ্নিত করতে বলেন। Trend Down হলে মাঝখানে দুই-তিনটি Green Base Candle থাকলেও সামগ্রিক Direction Down-ই থাকে; শুধু Green Candle দেখে বিভ্রান্ত হওয়া যাবে না।
+
+**1:42:39 — Downtrend-এ Novice Gap into Pro Gap-এর উদাহরণ**
+
+বক্তা দেখান, এখানে একটি Pro Gap রয়েছে এবং Entry পাওয়া গেছে Novice Gap-এর মাধ্যমে। অর্থাৎ এটি Novice Gap into Pro Gap-এর উদাহরণ। কোনো Level-এ Entry Miss হলে তার মানে এই নয় যে পরবর্তী সব Trade-এ Entry সবসময় উপরে সরিয়ে নিতে হবে। কিছু Entry Miss হওয়া স্বাভাবিক; প্রতিটি Miss এড়ানোর চেষ্টা করলে Risk–Reward ক্ষতিগ্রস্ত হতে পারে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৪
+
+**1:43:20 — Entry Miss হওয়ার ভয় থেকে 4:1 বা 5:1 Risk–Reward নষ্ট করবেন না**
+
+বক্তা বলেন, কোনো Trade-এ 4:1 বা 5:1 Risk–Reward পাওয়া সম্ভব হলে Entry Miss হওয়ার ভয় থেকে সবসময় Entry উপরে সরিয়ে সেই সুযোগ নষ্ট করা ঠিক নয়। Daily Market-এ এমন অনেক উদাহরণ পাওয়া যায়, যেখানে Price প্রথমে Window Gap থেকে React করে, পরে মূল Origin Area-তেও ফিরে আসে।
+
+**1:44:04 — প্রথমে Window Gap, পরে Original Area-তে Entry-এর সুযোগ**
+
+Bharat Forge-এর উদাহরণে বক্তা বলেন, Price নিচে নামার সময় মাঝখানে থাকা ছোট ছোট Demand Zone থেকে সাময়িকভাবে React করতে পারে। Window Gap-এ Entry পাওয়া গেলে Price সামান্য উপরে গিয়ে আবার নিচে আসতে পারে এবং পরে Original Area-তেও Entry-এর সুযোগ দিতে পারে। অনেক ক্ষেত্রে প্রকৃত বড় Move মূল Origin Area থেকেই শুরু হয়।
+
+তিনি আরও বলেন, যদি Price কাছাকাছি Window Gap থেকে সরাসরি চলে যায় এবং পরে খুব বড় Move হয়ে যায়, তাহলে ভবিষ্যতে আবার Entry পেলেও সম্ভাবনা তুলনামূলক কম হতে পারে। কাছাকাছি জায়গা থেকে Price ফিরে এলে Entry বিবেচনা করা যায়; কিন্তু বড় Move হয়ে যাওয়ার পরে অনেক দিন পর ফিরে এলে আগের মতো সম্ভাবনা ধরে নেওয়া ঠিক নয়।
+
+**1:44:46 — কাছাকাছি Entry Miss ও বড় Move-এর পর পুনরায় Entry এক নয়**
+
+বক্তা ব্যাখ্যা করেন, Window Gap ও Original Entry Area যদি খুব কাছাকাছি হয়, তাহলে একটি Entry Miss হওয়ার পর অন্য Level-এ Entry পাওয়া যেতে পারে। কিন্তু Price যদি ইতিমধ্যে বড় Move করে ফেলে এবং অনেক পরে ফিরে আসে, তাহলে পুনরায় Entry-এর সম্ভাবনা কমে যেতে পারে। অর্থাৎ দুই পরিস্থিতিকে একইভাবে দেখা যাবে না।
+
+**1:45:30 — Window Gap-ও একটি Origin হিসেবে কাজ করতে পারে**
+
+Amara Raja Battery-এর উদাহরণে বক্তা দেখান, Price Window Gap থেকে চলে গেছে। Gap Up Open হওয়ার পর Candle একবার নিচে নেমে Red হয়েছিল, পরে Buyer-দের Buying-এর কারণে Green হয়েছে। অর্থাৎ পুরো Rally-এর Origin অন্য জায়গায় থাকলেও ওই Candle-এর ভিতরের Buying Area-টিও একটি Origin হিসেবে কাজ করতে পারে।
+
+বক্তা আগের দিনের TVS Motor-এর আলোচনার কথাও উল্লেখ করেন। তাঁর বক্তব্য, এই Window Gap-সংলগ্ন Origin থেকেই Supply Zone ভেঙে যেতে পারে; তাই ওই জায়গা থেকে Price React করাও সম্ভব। তবে সেই কারণে একসঙ্গে অযৌক্তিকভাবে দূরে Entry ও Stop Loss বসানোর প্রয়োজন নেই।
+
+**1:46:25 — খুব কাছের Window Gap হলে সামান্য Entry Modification**
+
+বক্তা আগের একটি Trade-এর উদাহরণে বলেন, Proximal Line অনুযায়ী Entry রাখলে হয়তো পাঁচ বা দশ পয়সার জন্য Entry Miss হতে পারত। কিন্তু সেখানে একটি স্পষ্ট Window Gap ছিল এবং সেটি Proximal Line-এর খুব কাছেই ছিল। তাই Entry সামান্য উপরে রাখলে ওই সামান্য ব্যবধানের কারণে Entry Miss হওয়ার সম্ভাবনা কমতে পারে।
+
+এটি কেবল তখনই যুক্তিযুক্ত, যখন Window Gap সত্যিই কাছাকাছি। Entry-কে অনেক দূরে সরিয়ে নেওয়ার অনুমতি এটি দেয় না।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৫
+
+**1:47:06 — Window Gap কাছাকাছি থাকলেই সামান্য Modification**
+
+বক্তা বলেন, যদি সরাসরি Candle তৈরি হতো এবং মাঝখানে Window Gap না থাকত, তাহলে Entry ও Stop Loss এতটা Wide করা হতো না। একটি Candle বাদ দিলেও Window Gap থাকতে পারে, কিন্তু Entry অযথা Aggressive করা যাবে না। আগের উদাহরণে Window Gap খুব কাছাকাছি ছিল বলেই সামান্য উপরে Entry নেওয়া হয়েছিল।
+
+তিনি সতর্ক করেন, Entry পাওয়া গেছে বলে সেটিকে শুধু Proximal Line-এর কারণে পাওয়া হয়েছে—এমন ভাবা ঠিক নয়। আসলে Window Gap থেকে Price React করেছে। Demand Zone-এর ক্ষেত্রে Base Candle-এর Higher Wick না থাকলে Marking সীমিত হতে পারে; তবুও Zone-এর Bottom-এর কাছাকাছি Window Gap থাকলে সেখানে Entry বিবেচনা করা যায়, যদি Gap খুব কাছে থাকে।
+
+**1:47:48 — Window Gap ও Wick-to-Wick Marking-এর সম্পর্ক**
+
+বক্তা বলেন, Higher Wick থাকলে অনেক সময় Wick-to-Wick Marking করলেই Entry স্বাভাবিকভাবে Window Gap-এর কাছাকাছি চলে আসে। কিন্তু Higher Wick না থাকলে Entry স্বয়ংক্রিয়ভাবে Window Gap-এর কাছে নাও আসতে পারে। তখন উদাহরণ দেখে সামান্য Modification করা যায়।
+
+তিনি বলেন, Daily Chart-এ বিভিন্ন Stock-এর Execution দেখলে অনেক সময় Price Proximal Line পর্যন্ত না এসেই React করে চলে যেতে দেখা যায়। এর কারণ হতে পারে Window Gap থেকে Reaction। Wick ছাড়া এমন উদাহরণও খুঁজে দেখতে বলেন। Tata Motors-এর সাম্প্রতিক একটি উদাহরণও তিনি উল্লেখ করেন।
+
+**1:48:30 — দূরের Entry নেবেন না; Gap Theory-এর সংক্ষিপ্ত Revision**
+
+বক্তা Tata Motors-এর উদাহরণ দেখিয়ে বলেন, Price Daily Time Frame-এ অনেক দূর থেকে চলে গেছে এবং ওই Level-এর উপরে Candle Close-ও হয়নি। তাই শুধু Price চলে গেছে বলে এত উপরে Entry নেওয়ার যুক্তি নেই।
+
+এরপর তিনি পরবর্তী প্রায় ১০ মিনিটে Gap Theory-এর বিষয়গুলো সংক্ষেপে Review করার কথা বলেন। প্রথমে Real Gap সম্পর্কে বলেন: তাঁর ব্যাখ্যা অনুযায়ী, Indian Market-এ সাধারণভাবে যে Gap দেখা যায়, সেগুলো Real Gap; Fake Gap দেখা যায় না।
+
+**1:49:11 — Rollover-এর কারণে তৈরি Gap**
+
+বক্তা আরও একটি Gap-এর কথা বলেন, যা Commodity Market-এ Contract Rollover-এর কারণে তৈরি হতে পারে। তাঁর বক্তব্য, Rollover-এর কারণেও Gap তৈরি হয় এবং সেটিকেও Gap হিসেবে বিবেচনা করা হয়। তবে এর Trading Application কী হবে, তা পরবর্তী আলোচনায় ব্যাখ্যা করবেন বলে জানান।
+
+মূল DOCX পৃষ্ঠা ৩৫-এর দৃশ্যমান অংশ এখানে “পরবর্তী…” বলার পর অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী পৃষ্ঠার বক্তব্য অনুমান করে যোগ করা হয়নি।
