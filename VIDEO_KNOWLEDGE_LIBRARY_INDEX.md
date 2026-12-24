@@ -22,8 +22,9 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 14 | Trading Against the Trend | 51 | Complete | Complete | Complete |
 | 15 | Revision Class | 56 | Complete | Complete | Complete |
 | 16 | Sectoral Analysis | 70 | Complete | Complete | Complete |
+| 18 | Gap Theory | 45 | In progress (5/45) | Pending | Pending |
 
-*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episodes 18 and 19 remain to be processed.*
+*Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is in progress (5/45); Episode 19 remains to be processed.*
 
 ## Episode 10 artifact links
 
@@ -90,3 +91,13 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 - The sector support timeframe does not need to match the stock execution timeframe, but the sector/index must actually be in a relevant Demand Zone at the setup time.
 - No extra score for weightage, Heat Map, relative strength, Sector Rotation, or multi-index confluence.
 - Speaker examples and performance claims are not verified returns or guarantees. Candidate features require DSE-specific data validation and backtesting.
+
+
+## Episode 18 — Gap Theory (in progress)
+
+- [Bangla Translation — pages 1–5](02_Bangla_Translations/Episode_18_Bangla_Translation.md)
+- Source: `Hindi Gap Theory _ Trading in the Zone _ Episode_ 18.docx` — 45 pages.
+- Raw source Library ID: `file_000000004404921193cd5a4eda7b2799`; immutable and unchanged.
+- Pages 1–5 translated and committed; source timestamps verified after correction.
+- Technical Points Research and Trading Strategy Research will be created only after all 45 pages are translated.
+- Next batch: pages 6–10.
