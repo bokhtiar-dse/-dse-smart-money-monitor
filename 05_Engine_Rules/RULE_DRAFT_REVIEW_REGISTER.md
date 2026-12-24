@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Rule Draft & Review Register
 
 **Document ID:** DSE-SMC-RDR-001  
-**Version:** 1.1  
+**Version:** 1.2  
 **Status:** ACTIVE DISCOVERY REGISTER — ALL ITEMS BELOW ARE NOT APPROVED / NOT ACTIVE  
 **Purpose:** Applied Rule Book থেকে Pending, Draft, Discussion ও User Review Status-এ থাকা বিষয়গুলো আলাদা করে সংরক্ষণ। এই নথি কোনো Rule-কে অনুমোদন বা Engine-এ প্রয়োগের অনুমতি দেয় না।
 
@@ -172,17 +172,16 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 |---|---|---|---|
 | BC-C01 | Base Candle-এর Body তুলনামূলক ছোট হবে। | Approve | APPROVED — recorded in Applied Rule Book |
 | BC-C02 | Body-এর আকার Total Candle Range (High–Low)-এর তুলনায় ছোট হবে। | Not selected | UNDECIDED — no Rule created |
-| BC-C03 | Wick-এর মোট দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। | Modify | NOT APPROVED — revised proposal is equivalent in wording to BC-C05; retain for overlap review |
+| BC-C03 | Wick-এর মোট দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। | EXCLUDED — user instructed removal | Duplicate of approved BC-C05; see BC-CHAR-EX-001 in Rejected Rule Book |
 | BC-C04 | Wick-এর দৈর্ঘ্য Body-এর তুলনায় বেশি হবে। | Approve | APPROVED — recorded in Applied Rule Book |
 | BC-C05 | Upper Wick ও Lower Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। | Approve | APPROVED — recorded in Applied Rule Book |
-| BC-C06 | Body ছোট হবে এবং দুই Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর চেয়ে বেশি হবে। | Modify | NOT APPROVED — combines BC-C01 and BC-C05; revised proposal not approved |
+| BC-C06 | Body ছোট হবে এবং দুই Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর চেয়ে বেশি হবে। | EXCLUDED — user instructed removal | Combined restatement of approved BC-C01 and BC-C05; see BC-CHAR-EX-002 in Rejected Rule Book |
 | BC-C07 | Base Candle-এর Total High-Low Range নির্দিষ্ট সীমার মধ্যে থাকবে। | Not selected | UNDECIDED — no Rule created |
 | BC-C08 | Base Candle Green অথবা Red—যেকোনো Colour-এর হতে পারবে। | Approve | APPROVED — recorded in Applied Rule Book |
 
 **Important overlap notes**
-- BC-C03-এর revised wording BC-C05-এর সঙ্গে একই অর্থ বহন করে; BC-C03 আলাদা Approved Rule নয়।
-- BC-C06-এর wording BC-C01 ও BC-C05-এর সমন্বয়; এটি আলাদা Approved Rule নয়।
+- BC-C03 ও BC-C06 active review list থেকে বাদ দেওয়া হয়েছে; কারণ ও disposition Rejected Rule Book-এ সংরক্ষিত।
 - BC-C04 ও BC-C05-এর মধ্যে সম্ভাব্য measurement overlap আছে। Approved wording অপরিবর্তিত রাখা হয়েছে; Engine implementation-এর আগে consistency review প্রয়োজন।
 - BC-C02 ও BC-C07-এর বিষয়ে কোনো সিদ্ধান্ত দেওয়া হয়নি; এগুলোকে Approved বা Rejected ধরা যাবে না।
 
-**End of Rule Draft & Review Register — Version 1.1**
+**End of Rule Draft & Review Register — Version 1.2**
