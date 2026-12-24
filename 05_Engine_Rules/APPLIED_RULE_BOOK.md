@@ -1,8 +1,8 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 2.8  
-**Status:** ACTIVE REGISTER — one explicitly approved Rule  
+**Version:** 2.9  
+**Status:** ACTIVE REGISTER — five explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
 ## 1. Rule Governance
@@ -46,6 +46,52 @@
 3. Freshness scoring thresholds এবং Core 7/7 Trade Qualification Gate-এ এই Rule নিজে কোনো পরিবর্তন আনে না।
 4. Engine implementation-এর আগে DSE OHLCV backtesting ও edge-case validation প্রয়োজন।
 
+### BC-C01 — Small Body Character
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-C01 |
+| Exact Rule | Base Candle-এর Body তুলনামূলক ছোট হবে। |
+| Scope | Base Candle Character |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-24 |
+| Status | ACTIVE — validation and measurement definition pending |
+
+### BC-C04 — Wick-to-Body Character
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-C04 |
+| Exact Rule | Wick-এর দৈর্ঘ্য Body-এর তুলনায় বেশি হবে। |
+| Scope | Base Candle Character |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-24 |
+| Status | ACTIVE — exact wick measurement interpretation requires consistency review |
+
+### BC-C05 — Combined Upper and Lower Wick Character
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-C05 |
+| Exact Rule | Upper Wick ও Lower Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। |
+| Scope | Base Candle Character |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-24 |
+| Status | ACTIVE — validation and overlap review pending |
+
+### BC-C08 — Candle Colour Independence
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-C08 |
+| Exact Rule | Base Candle Green অথবা Red—যেকোনো Colour-এর হতে পারবে। |
+| Scope | Base Candle Character |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-24 |
+| Status | ACTIVE |
+
+**Base Candle Character consistency note:** BC-C04 and BC-C05 may overlap depending on how “Wick length” in BC-C04 is interpreted. Their approved wording has been preserved without silently merging or changing either rule. Resolve the interpretation in a later consistency review before Engine implementation.
+
 ## 3. Change History
 
 | Version | Change |
@@ -59,6 +105,7 @@
 | 2.6 | EC-06-এর expanded transcript review, source findings, Price Achievement distinction এবং consecutive Explosive Candle research proposal নথিভুক্ত; সবই NOT APPROVED / NOT ACTIVE। |
 | 2.7 | EC-06-এর বিস্তারিত source research, open questions ও measurement gaps আলাদা Research Document-এ স্থানান্তর; Applied Rule Book-এ সংক্ষিপ্ত status রাখা হয়েছিল। |
 | 2.8 | Applied Rule Book পরিষ্কার করা হয়েছে: শুধু Approved/Active FR-DZ-001 রাখা হয়েছে। Pending Draft ও Review Notes নতুন Rule Draft & Review Register-এ এবং OR-DZ-001–OR-DZ-012 Research Document-এ স্থানান্তর করা হয়েছে। কোনো Rule-এর approval status পরিবর্তন করা হয়নি। |
+| 2.9 | ব্যবহারকারীর স্পষ্ট অনুমোদনে BC-C01, BC-C04, BC-C05 ও BC-C08 Base Candle Character Rule হিসেবে যোগ করা হয়েছে। BC-C04/BC-C05-এর সম্ভাব্য overlap consistency review-এর জন্য চিহ্নিত। |
 
 ## 4. Related Documents
 
@@ -68,4 +115,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 2.8**
+**End of Applied Rule Book — Version 2.9**
