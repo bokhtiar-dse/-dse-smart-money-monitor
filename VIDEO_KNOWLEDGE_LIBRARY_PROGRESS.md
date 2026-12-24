@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 25/78 pages | In progress; pages 1–25 committed and verified | Pending | Continue translation pages 26–30 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 30/78 pages | In progress; pages 1–30 committed and verified | Pending | Continue translation pages 31–35 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1638,4 +1638,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: 100-trade learning journal; merging nearby supply levels; introduction to Market Traps; Bull Trap and Bear Trap concepts; Support–Resistance versus Demand–Supply; Higher Time Frame supply/demand context; consolidation before/after Monthly Demand; confirmation-entry waiting.
 - Source page 25 ends mid-discussion at 56:07; no continuation was invented.
 - Current completion: 25/78 pages. Next batch: pages 26–30.
+- Technical Points and Trading Strategy research remain pending until all 78 pages are translated and checked.
+
+
+## Episode 19 translation checkpoint — pages 26–30 — 2026-12-24
+
+- Original Hindi DOCX pages 26–30 read directly from Library file `file_00000000f5f49211a9e887e742b274f6`; raw source remains unchanged.
+- Bangla translation pages 26–30 appended; pages 1–25 preserved.
+- Translation commit: `8c805017c92cc0eddfabe351bd230fb1e8eeba59`.
+- Read-back verification: 30 sequential page headings; all 18 visible timestamps from source pages 26–30 checked.
+- Topics: Bear Trap; backside/origin structures; LOTL with Trap; same-Time-Frame and higher/lower-Time-Frame trap patterns; merging separate rally/drop levels; top-down identification; DLF chart example; single opposing base candle and monthly candle-boundary effects.
+- Source pages 29–30 end mid-discussion at 1:08:41; no continuation was invented.
+- Current completion: 30/78 pages. Next batch: pages 31–35.
 - Technical Points and Trading Strategy research remain pending until all 78 pages are translated and checked.
