@@ -107,6 +107,40 @@ Episode 6-এর Gap Theory থেকে সংরক্ষিত Source Guidanc
 - তাই এটি Primary Freshness Score বা Core 7/7 Gate পরিবর্তন করবে না এবং কোনো Engine-এ প্রয়োগ হবে না।
 - পরবর্তী সময়ে আলাদা source review, precise definition, scoring/eligibility impact, DSE backtesting এবং user's explicit approval প্রয়োজন।
 
+### Research Update — Lightly Tested / Partially Tested Zone (NOT ACTIVE)
+
+**Research status:** Multi-document source review completed for the available Trading in the Zone raw transcript set. This section records source teachings and unresolved interpretation only; it does not amend FR-DZ-001 or activate a Lightly Tested exception.
+
+**Direct source findings:**
+
+- **Episode 3 — 2:12:57–2:15:00:** Instructor says a Lightly Tested / Pending Zone might be considered in future, but explicitly says to ignore that possibility for the current method and identify only Fresh Zones. The same passage rejects reusing a Tested Zone merely because some Pending Orders may remain.
+- **Episode 7 — 58:09–58:50:** A Location Timeframe zone may be considered even if slightly tested, with “up to 25% tested” mentioned. The Instructor contrasts this with the Execution Timeframe, where the best-quality zone is required and even a little testing is not acceptable.
+- **Episode 7 — 1:10:37–1:12:01:** A zone that appears slightly tested because of how its proximal boundary is marked may still be acceptable as a Location zone; the Instructor reiterates the “up to 25%” allowance for Location, not Execution.
+- **Episode 8 — 1:17:01–1:17:42:** In the example, the Location is treated as tested on a second use; approximately 25% Location testing may still be considered if the Execution setup is very powerful and has good closing. This is a conditional Location + strong Execution context, not a general permission to reuse every Tested Execution Zone.
+- **Episode 5 — 19:23–20:47:** If a Wick-to-Wick zone was selected and an entry was taken and the zone played out, the instructor says to treat it as Tested and not automatically take the same zone again as Body-to-Wick. He acknowledges the Body-to-Wick version may still work in roughly 50–60% of cases, but says not to trade those possibilities as the default approach. Zone marking choice (Wick-to-Wick vs Body-to-Wick) therefore matters to the reuse question.
+- **Episode 10 — 28:24–31:50:** After the stop-loss is hit and the relevant Pending Orders are exhausted, the instructor treats the remaining trade probability as roughly 50/50 and advises against staying in/recycling that trade instead of moving to a new setup.
+- **Episode 11 — 1:45:26–1:46:07:** A Tested Demand Zone may still have some untested area / Pending Orders near the top, which can temporarily slow price or create consolidation; however, price may ultimately break through. Remaining orders do not by themselves prove the zone is safely reusable.
+- **Episode 13 — 24:56–25:38:** The reaction depends on the relative strength of existing Pending Orders / new buyers versus opposing sellers; limited pending orders can be overwhelmed. This supports treating remaining orders as uncertain, not as a measurable Lightly Tested status.
+- **Episode 16 — 1:32:45–1:33:26:** Even when a zone is generally Tested, a small amount of area near the Distal side may remain and briefly hold price. This is a residual-area observation, not a quantified rule for Lightly Tested.
+- **Episode 19 — 1:45:45–1:47:09:** Repeated tests pick up Pending Orders and weaken Demand/Supply zones, opposite to conventional Support/Resistance assumptions. This supports the general depletion principle, not a specific 25% exception.
+- **Episode 15 — 15:18–15:58:** Repeatedly Tested Supply Zones may eventually be breached when broader Demand is repeatedly respected; this is broader multi-zone context, not a Lightly Tested definition.
+
+**Important distinction for future rule drafting:**
+1. **Location Timeframe:** source-backed conditional allowance up to approximately 25% testing, subject to contextual review.
+2. **Execution Timeframe:** source says the Execution Zone should be Fresh / not Tested and high quality; the Location allowance must not be copied to Execution automatically.
+3. **Previously executed Wick-to-Wick zone:** do not automatically re-enter the same zone later as Body-to-Wick; Episode 5 warns against treating the remaining probability as a routine second chance.
+4. **Residual Pending Orders / Distal-side untested area:** possible price reaction does not by itself establish a reusable Pending Zone.
+5. **Episode 3 future Lightly Tested Pending Zone idea:** remains separate research, not a currently approved exception.
+
+**Unresolved source-definition gaps (must not be guessed):**
+- The transcript does not clearly define how to calculate the 25% (zone-height penetration from Proximal toward Distal, candle body vs wick, close vs intrabar touch, or another method).
+- It does not provide a formal numeric definition of “slightly/lightly tested” beyond the approximate 25% Location example.
+- It does not specify how much Pending Order must remain or how to measure remaining orders from OHLCV.
+- It does not state that a lightly tested Execution Zone can be traded.
+- It does not override Episode 8 Freshness scoring (Fresh 3 / Tested once 1.5 / Tested 2+ 0) or the user's mandatory Core 7/7 gate.
+
+**Current handling:** Research only — NOT ACTIVE. Keep FR-DZ-001 unchanged. Any Location-Timeframe exception, 25% measurement method, or Pending-Zone reuse policy requires a separate proposed rule and explicit user approval, plus DSE OHLCV validation.
+
 ### Remaining Freshness Work
 
 - Episode 8-এর Tested Once = 1.5 এবং Tested 2+ = 0 scoring-এর সঙ্গে Approved Completed Test definition reconcile করতে হবে।
