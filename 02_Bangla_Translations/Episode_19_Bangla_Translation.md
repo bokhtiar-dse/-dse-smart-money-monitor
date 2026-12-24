@@ -951,3 +951,113 @@ Monthly Chart-এ বক্তা দুটি গুরুত্বপূর্
 
 **অনুবাদ অগ্রগতি:** ৩৫/৭৮ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৩৬–৪০।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৬
+
+**Monthly Demand Zone ও নতুন Demand Zone-এর Entry**
+
+বক্তা বলেন, আগের Monthly Demand Zone-এ Entry পাওয়া যায়নি, কিন্তু নতুন একটি Demand Zone তৈরি হয়েছিল এবং সেখানে Entry পাওয়া গিয়েছিল। সেই Zone থেকে দাম উপরে উঠেছে। Monthly Chart-এ আপাতত উল্লেখযোগ্য আর কিছু নেই। একটি দীর্ঘ Wick-সহ Structure দেখা যাচ্ছে, যেখান থেকে Recovery-ও হয়েছে। তবে এখানে কোনো MIT তৈরি হচ্ছিল কি না, সেটি যাচাই করতে হবে। Location-এর তুলনায় Base Candle-এর Area অনেক বড়—অর্থাৎ Location থেকে প্রত্যাশিত Up Move-এর চেয়ে Base Candle-এর বিস্তার বেশি। বক্তা বলেন, এটি আবার পরীক্ষা করে দেখা হবে। এরপর আরেকটি ছোট Demand Zone-এর মতো Structure দেখা যায়, যেখানে একাধিক Base Candle রয়েছে।
+
+**1:21:09 — Monthly Demand-এর Quality এবং Weekly Chart-এ বিশ্লেষণ**
+
+বক্তা বলেন, প্রকৃত Origin হলো এই জায়গাটি; Monthly Chart-এর ভালো Quality-এর Demand Zone-টিও এটিই। এরপর তিনি Weekly Chart-এ গিয়ে বিশ্লেষণ শুরু করেন। ওই Area থেকে একটি Red Candle-কে দাম পরীক্ষা করেছে। যদি Monthly Box চিহ্নিত করা না থাকত এবং ক্লাসে শুধু এই Green Candle-গুলোর Formation দেখা হতো, তাহলে Gap Up Open হওয়ার পর IOC-তে প্রবল Buying Pressure চলবে—এমন ধারণা তৈরি হতে পারত। পরপর শক্তিশালী Green Candle তৈরি হওয়া এবং Gap Up Open হওয়া দেখে Confidence বাড়তে পারত।
+
+**1:21:50 — Gap Up-এর পর দ্রুত পতনও Trap হতে পারে**
+
+Pre-market-এ Gap Up Open হওয়ার পর বাজার স্থিতিশীল হলে অনেকের মনে হতে পারে যে Buying Pressure চলতেই থাকবে। কিন্তু এটিও এক ধরনের Trap হতে পারে। কারও Chart-এ Box Mark করা না থাকলে, দাম শুধু ওই Area-টি Touch করেই দ্রুত নিচে নেমে যাওয়াকে Trap হিসেবে দেখা যেতে পারে। দাম নিচে নামার পর Newly Found Monthly Demand Zone সেটিকে থামিয়েছে। সেখান থেকে দাম আবার উপরে উঠেছে।
+
+**1:22:33 — Weekly Supply ও Demand Zone-এর প্রতিক্রিয়া**
+
+দাম Weekly Supply Zone-এর কাছাকাছি গিয়েও সেটিকে কার্যকরভাবে অতিক্রম করতে পারেনি; পরে আবার উপরে উঠেছে এবং আবার নিচে এসেছে। Weekly Follow-up Demand Zone কাজ করেছে, কারণ Monthly Support ছিল। এরপর দাম আবার উপরে গেছে। উপরের Monthly Supply-এর সঙ্গে তৈরি হওয়া আরেকটি Supply Zone কার্যকর হয়নি; বরং উপরের দিকের Area দামকে নিচে নামিয়েছে। ছোট ছোট Demand ও Supply Zone-গুলোও দামকে থামানোর চেষ্টা করছিল। দাম একসময় নিচে নেমে একেবারে Bottom পর্যন্ত পৌঁছায় এবং সেখান থেকে সাময়িক Recovery করে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৭
+
+**Recovery, Consolidation এবং Weekly Supply Zone**
+
+আগের পৃষ্ঠার ধারাবাহিকতায় বক্তা বলেন, ওই Area থেকে Recovery হওয়ার পর কিছু Consolidation তৈরি হয় এবং শেষ পর্যন্ত দাম সংশ্লিষ্ট Level অতিক্রম করে। এটি Weekly Chart-এর চিত্র। কিন্তু Lower Monthly Demand Zone-এ তখনও Entry পাওয়া যায়নি। দাম আবার উপরে উঠে পরে একটি ভালো Quality-এর Weekly Supply Zone তৈরি করে। ওই Weekly Supply Zone-এ Entry পাওয়া যায় এবং সেখান থেকে দাম নিচেও আসে।
+
+**1:23:13 — Weekly Supply থেকে Selling Pressure এবং Daily Demand**
+
+দাম ওই জায়গা থেকেই কেন ফিরে এল, তা বোঝার জন্য বক্তা আবার Daily Chart-এ যান। তিনি দেখান, Selling Pressure এসেছে নির্দিষ্ট একটি Area থেকে। যে Structure তৈরি হচ্ছে, সেগুলোর অনেকগুলোই একে অপরের Reaction-এর ফলে তৈরি—অর্থাৎ সেগুলোকে পুরোপুরি Authentic Supply Zone বলা যায় না। একে অপরের Reaction থেকে Supply Zone তৈরি হলে তার একটি প্রেক্ষাপট বোঝা যায়। Weekly Trend-কে আপাতত Sideways-এর মতো মনে হচ্ছে।
+
+**1:23:53 — Daily Demand Zone কি Weekly Supply-এর Selling Pressure থামাতে পারবে?**
+
+Weekly Supply Zone থেকে আসা Selling Pressure Daily Demand Zone-এ এসে থেমেছিল। Daily Demand Zone থেকে দাম আবার উপরে উঠেছে এবং এখন একটি নির্দিষ্ট জায়গায় রয়েছে। চারপাশের Structure দেখে কী সিদ্ধান্ত নিতে হবে, তা নিয়ে বক্তা পরবর্তী বিশ্লেষণের কথা বলেন। প্রথম প্রশ্ন হলো, Daily Demand Zone-এর ওপর কতটা Confidence রাখা যায়—Weekly Supply থেকে নেমে আসা দাম এই Daily Demand Zone-এ থেমে যাবে, এমন নিশ্চয়তা কি আছে? বক্তার মতে, তেমন Confidence পাওয়া যাচ্ছে না।
+
+**1:24:33 — Long Entry নয়, প্রয়োজনে Target Booking বিবেচনা**
+
+Weekly Supply Zone থেকে দাম নিচে আসছে বলে শুধু Daily Demand Zone দেখে Long Trade নেওয়া যুক্তিযুক্ত নাও হতে পারে। তবে কেউ চাইলে Target Booking-এর জন্য Area-টি বিবেচনা করতে পারে। আবার সেটিও না করতে চাইলে BPCL-এর Chart দেখতে বলেন। BPCL-ও Nifty Energy-এর একটি High-weightage Stock। Nifty Energy-র অন্যান্য Stock-এও প্রায় একই ধরনের চিত্র দেখা যাচ্ছে। BPCL-এ বিষয়টি আরও পরিষ্কার।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৮
+
+**Sector-wide Entry এবং একসঙ্গে Support পাওয়ার গুরুত্ব**
+
+বক্তা বলেন, BPCL-এও একই দিনে একই ধরনের Entry পাওয়া গেছে। যখন একটি Sector-এর একাধিক Stock-এ একই সময়ে Entry পাওয়া যায়, তখন পুরো Sector-ই Bullish হতে পারে।
+
+**1:25:15 — BPCL ও IOC-এর Demand Zone**
+
+বক্তা BPCL-এর Demand Zone দেখান, যেখানে Entry পাওয়া গেছে। সম্ভবত BPCL-এ Entry আগে পাওয়া গিয়েছিল, কিন্তু দাম সঙ্গে সঙ্গে চলেনি; প্রায় চার-পাঁচ দিন একই জায়গায় ছিল। ২৯ ডিসেম্বর থেকে দাম চলতে শুরু করেছে। IOC-তেও একই Demand Zone-এর মধ্যে Entry পাওয়া গিয়েছিল। সেখানেও Entry পাওয়ার পর দাম কিছু সময় একই জায়গায় ছিল এবং ২৯ ডিসেম্বর থেকে চলতে শুরু করেছে। বক্তার বক্তব্য হলো, একটি Sector-এর Stock-গুলো যখন পরস্পরকে Support করে, তখন সংশ্লিষ্ট Area থেকে দাম চলার সম্ভাবনা বাড়ে।
+
+**1:25:55 — বর্তমান MIT Long Trade আছে কি না, তা যাচাই**
+
+তবু কারও যদি মনে হয় এখানে Long নেওয়া যাবে না, তাহলে Long না নেওয়াই ভালো। তবে Short Trade-এর Profit Booking-এর সুযোগ আছে কি না, তা বিবেচনা করা যায়। বক্তা বর্তমান MIT Trade তৈরি হচ্ছে কি না, সেটি পরীক্ষা করেন। তাঁর সর্বশেষ Mark করা Monthly Location খুব ভালো নয়। Weekly Trend Sideways; অর্থাৎ Trend-ও বিশেষভাবে অনুকূলে নয়, আবার পুরোপুরি বিপক্ষেও নয়। Daily Chart-এও খুব ভালো Execution দেখা যাচ্ছে না। সব মিলিয়ে এখানে MIT Long তৈরি হচ্ছে বলে মনে হচ্ছে না। তাই আরও কয়েকটি Candle তৈরি হওয়া পর্যন্ত অপেক্ষা করা উচিত—দাম হয়তো কোনো Level Break করবে অথবা নতুন Structure তৈরি করবে।
+
+**1:26:37 — দুটি Supply Zone দেখে সরাসরি Short করা যাবে না**
+
+বক্তা বলেন, আপাতত Chart-এ উল্লেখযোগ্য কিছু নেই; সবকিছুই অস্পষ্ট। আলোচনার মূল বিষয় হলো দুটি Supply Zone। Chart দেখে মনে হতে পারে, এই দুই Supply Zone-এর ওপরে দাম থাকলে Short করা উচিত। কিন্তু বক্তা সতর্ক করেন, বিষয়টি মনোযোগ দিয়ে বুঝতে হবে। দাম যদি নিচের Area-টি পরীক্ষা না করেই উপরের Monthly Area-তে পৌঁছে যায়, তাহলে বোঝা যাবে যে Monthly-র একটি শক্তিশালী Demand Zone Trigger হয়েছে। সে ক্ষেত্রে উপরের Supply Zone বা দুটি Supply Zone-ই কাজ করবে—এমন কোনো নিশ্চয়তা নেই।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৯
+
+**1:27:19 — Tested Supply Zone-কে Profit Booking Area হিসেবে দেখা**
+
+বক্তা বলেন, এই Supply Zone-গুলো Weekly Chart-এ একে অপরের Structure থেকে তৈরি হয়েছে এবং ইতিমধ্যে Tested Area। তাই এগুলোকে আপাতত Profit Booking-এর Area হিসেবে বিবেচনা করা যেতে পারে। এগুলো দামকে সাময়িকভাবে থামাতে পারে; এমনকি দুই-চার বা পাঁচ শতাংশের Move-ও দিতে পারে। কিন্তু কতটা নিচে নামবে, তা আগে থেকে বলা সম্ভব নয়। Green Candle-এর Formation, Sector Support এবং একই Sector-এর অন্যান্য Stock-এর Support কেমন—এসব দেখে সিদ্ধান্ত নিতে হবে।
+
+যদি দাম নিচের Area পরীক্ষা না করেই উপরের Area-তে Entry দেয়, তাহলে সেখানে Entry নিয়ে Stop Loss বসিয়ে 2:1 Risk-Reward প্রত্যাশা করা ঠিক হবে না। Area-টি ভালো হলেও এই শর্তে Trade-এর প্রত্যাশা সীমিত রাখা উচিত।
+
+**1:28:00 — Weekly Trend শক্তিশালী হলে Daily Supply-তে Short ঝুঁকিপূর্ণ**
+
+যদি দাম নিচের Area Touch না করেই উপরে যায়, তাহলে কিছু Selling-এর সম্ভাবনা বিবেচনা করা যেতে পারে। তবে বিষয়টি শুধু Daily Chart-এর ওপর নির্ভর করছে। দাম ওই Level-এ পৌঁছানোর সময় Weekly Trend কী অবস্থায় থাকবে, সেটি আগে দেখতে হবে। Weekly Trend এখন Sideways এবং প্রায় Bullish অবস্থায় রয়েছে। দাম আরও উপরে গেলে Weekly Uptrend নিশ্চিত হতে পারে। এমন Uptrend-এর মধ্যে Daily Supply Zone-এ Short নেওয়া ঝুঁকিপূর্ণ হতে পারে।
+
+এখানে একটি Daily Area রয়েছে, আরেকটি প্রায় উপরের দিকে। Weekly Trend শক্তিশালী Uptrend হয়ে গেলে ওই Area-তে Short নেওয়ার আগে মনে রাখতে হবে যে Monthly Supply Zone-এর Support বা অনুকূল Location নেই।
+
+**1:28:42 — Execution ভালো হলেও Higher Time Frame ও Trend Support জরুরি**
+
+বক্তা বলেন, এখানে ইতিবাচক দিক হলো Daily Chart-এর Strong Execution। তবু এমন পরিস্থিতিতে Long Trade-এর লাভ থেকে Profit Booking করা যেতে পারে; কিন্তু নতুন Short Opportunity নেওয়া উচিত নয়। উপরের Area-তে দাম Touch করে Red Candle তৈরি করে নিচে নেমে আসতে পারে—এমন সম্ভাবনা থাকলেও Higher Time Frame-এর Support নেই এবং Trend-এর Support-ও নেই। তাই শুধু Execution দেখে Short নেওয়া ঝুঁকিপূর্ণ।
+
+এই Area-গুলো একে অপরের Structure থেকে তৈরি হওয়ায় সেগুলোকে পুরোপুরি Authentic ধরে নেওয়া যাবে না। এমনকি Monthly থেকে সরাসরি তৈরি না হলেও একে অপরের Structure-এর কারণে Tested হিসেবে বিবেচনা করতে হবে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪০
+
+**1:29:24 — Tested Area, সম্ভাব্য Breakout এবং Monthly Box-এর গুরুত্ব**
+
+বক্তা বলেন, আগের Area-গুলোও Tested হিসেবে বিবেচনা করা উচিত। দাম কয়েকটি Area পরীক্ষা করতে করতে এমন পর্যায়ে যেতে পারে, যেখানে Breakout-এর দিকে অগ্রসর হচ্ছে। যদি দাম নির্দিষ্ট Area-টি Touch করত, তাহলে হয়তো এই ধারণা আরও নিশ্চিত হতো। নিচের Area-টি Touch করলে বিশ্লেষণও ভিন্ন হতে পারত—সম্ভবত Trend Line আঁকা হতো এবং কোন Area থেকে Breakout-এর জন্য Long নেওয়া যায়, তা বিবেচনা করা হতো।
+
+এ কারণেই Monthly Box Mark করা গুরুত্বপূর্ণ। বক্তা বলেন, Hind Petro-তেও আগে এমন একটি Study করা হয়েছিল। আপাতত Long Trade তৈরি না হলেও পরবর্তী Candle-গুলো হয়তো আরও পরিষ্কার ধারণা দেবে।
+
+**1:30:05 — অন্য MIT Trade-এর সম্ভাবনা ও Weekly Trend**
+
+বক্তা বলেন, Monthly Location-এর আগে আরেকটি Area রয়েছে। কেউ যদি মনে করেন, সেখানেও MIT Trade তৈরি হতে পারে, তাহলে আবারও Trend বিবেচনা করতে হবে। Weekly Trend Sideways থাকলে এবং দাম নিচে নামলে Weekly Chart-এ Downtrend নিশ্চিত হতে পারে। Downtrend-এর মধ্যে চেষ্টা করলেও বর্তমান Daily Chart-এর এই অস্পষ্ট Structure-এ উল্লেখযোগ্য কিছু নেই। তাই বক্তা ওই Area নিয়ে আলোচনা করছেন না; কারণ সেখানে Trade বিবেচনা করার মতো পরিষ্কার বিষয় দেখা যাচ্ছে না।
+
+**1:30:46 — নিচের Monthly Origin ও Strong Execution**
+
+বক্তা বলেন, নিচের Area-টি Monthly Chart-এ নিজস্ব একটি Origin হিসেবে রয়েছে। সেখানে তিনটি Base Candle-এর সঙ্গে ভালো Execution দেখা যাচ্ছে এবং Golden Crossover-ও রয়েছে। Downtrend-এর মধ্যে এমন পরিস্থিতিতে ঝুঁকি নিয়ে Trade বিবেচনা করা যেতে পারে। ঝুঁকি বেশি মনে হলে Sector Support দেখা যেতে পারে—যেমন BPCL, Hind Petro এবং সংশ্লিষ্ট অন্যান্য Stock-এর Support। কিন্তু উপরের দিকের অস্পষ্ট Monthly Area-তে Trade নেওয়া উচিত নয়। নিচের Area-তে চেষ্টা করার মতো Structure আছে; উপরের অস্পষ্ট Area-তে তেমন কিছু নেই।
+
+**1:31:29 — LTL with Trap: সরাসরি Random Sell নয়**
+
+বক্তা আবারও পরিষ্কার করেন, এই Area-টি নিয়ে আলোচনা করার কারণ হলো এটি এক ধরনের Trap Level—LTL with Trap। তবে শুধু এই কারণে এখানে Random Sell করা হচ্ছে না। মূল বক্তব্য এখানেই চলমান; মূল DOCX পৃষ্ঠা ৪০-এর দৃশ্যমান অংশ 1:31:29-এ অসম্পূর্ণ অবস্থায় শেষ হয়েছে। পরবর্তী বক্তব্য অনুমান করে যোগ করা হয়নি।
+
+---
+
+**অনুবাদ অগ্রগতি:** ৪০/৭৮ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৪১–৪৫।
