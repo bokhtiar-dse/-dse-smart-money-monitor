@@ -705,3 +705,151 @@ Price যখন উপরের Resistance অতিক্রম করে, ত�
 
 **অনুবাদ অগ্রগতি:** ২৫/৭৮ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ২৬–৩০।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৬
+
+**56:07 — Confirmation Entry-এর আগে অপেক্ষা এবং Bear Trap**
+
+আগের আলোচনার ধারাবাহিকতায় বক্তা বলেন, Confirmation Entry-এর আগে Price দীর্ঘ সময় Consolidation করতে পারে। এই সময় কেউ যদি শুধু প্রচলিত Support–Resistance-এর ভিত্তিতে Sell করেন, তাহলে পরে Price উল্টো দিকে ঘুরে গেলে তিনি Trap-এ পড়তে পারেন। বক্তা এই ধরনের পরিস্থিতিকে Bear Trap হিসেবে ব্যাখ্যা করেন।
+
+যখন Confirmation Entry সম্পর্কে কেউ জানেন না, তখন Support–Resistance ভেঙেছে মনে করে তিনি Sell করতে পারেন। কিন্তু Pro Trader-রা Demand Zone-এর প্রভাব বুঝে সেখানে Buy করতে পারেন এবং সেখান থেকে বড় Target পেতে পারেন। এই বিপরীতমুখী অবস্থাই Bear Trap-এর উদাহরণ।
+
+**56:49 — Bear Trap-এ Novice Selling এবং LOTL-এর সঙ্গে সম্পর্ক**
+
+বক্তা বলেন, সংজ্ঞা মুখস্থ করার দরকার নেই; উদাহরণ দেখলেই বিষয়টি বোঝা যাবে। এখানে Novice Trader-রা Sell করছেন—এটাই মূল কথা। এরপর তিনি Trap-এর আলোচনা আরও বিস্তৃত করে LOTL-এর দিকে ফিরে যান।
+
+তিনি জানান, LOTL Structure-এর মধ্যেও এক ধরনের Trap থাকতে পারে। আগের উদাহরণগুলোতে দুটি Level একই Rally-এর অংশ ছিল। অর্থাৎ একই Upward Movement-এর মধ্যে দুটি Origin বা Base-সংক্রান্ত Level দেখা যাচ্ছিল।
+
+**57:30 — একই Rally-এর অংশ না হলে LOTL শনাক্ত করা কঠিন**
+
+বক্তা Chart-এর উদাহরণ বদলে বোঝান, যদি দুটি Level একই Rally-এর অংশ না হয়ে দুটি আলাদা Movement-এর অংশ হয়, তাহলে বিষয়টি ভিন্ন হবে। একটি Red Candle-এর ওপরে আরেকটি Red Candle এবং তার আগে কয়েকটি Green Candle—এভাবে আলাদা Structure কল্পনা করতে বলেন।
+
+**58:11 — আলাদা Rally-এর Origin কাছাকাছি থাকলেও LOTL থাকতে পারে**
+
+বক্তা একটি Demand Zone-এর উদাহরণ দেখান। দুটি Level-কে এক করে দেখলে মনে হতে পারে, এখানে LOTL নেই। কিন্তু বাস্তবে দুটি Level দুটি আলাদা Rally-এর অংশ। এটাই মূল পার্থক্য।
+
+কখনো Trader Entry নেওয়ার সময় মনে করতে পারেন, এখানে কোনো LOTL নেই এবং তিনি সরাসরি Origin-এ Entry নিচ্ছেন। কিন্তু পরে তার Stop Loss Hit হওয়ার পর Price ঠিক সেই Origin Area থেকেই উপরে চলে যেতে পারে।
+
+**58:54 — অদৃশ্য Backside Origin-এর কারণে Stop Loss Hit হতে পারে**
+
+বক্তা বলেন, Price কেন নিচে গিয়ে Stop Loss Hit করল, তার পেছনে বিভিন্ন কারণ থাকতে পারে। কোনো Level-এর Closing ভালো হলেও Backside-এ যদি কোনো গুরুত্বপূর্ণ Structure বা Origin বাদ পড়ে যায়, তাহলে Price সেখানে ফিরে যাওয়ার সম্ভাবনা থাকে।
+
+অর্থাৎ শুধু বর্তমান দৃশ্যমান Level-এর ভালো Closing দেখে সিদ্ধান্ত নিলে হবে না; পেছনের Structure-এ কোনো গুরুত্বপূর্ণ Level বাদ পড়েছে কি না, সেটিও দেখতে হবে। এই বিষয়টি ১০টি Trade-এর মধ্যে একটি Trade-এ সম্ভাব্য Stop Loss এড়াতে সাহায্য করতে পারে। এ ধরনের ছোট ছোট বিষয়ই Accuracy উন্নত করতে পারে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৭
+
+**59:35 — Backside Structure-এ বাদ পড়া Origin খুঁজে দেখা**
+
+বক্তা আগের বক্তব্যের উদাহরণ চালিয়ে বলেন, কোনো Level-এর Closing যত ভালোই হোক, Backside-এ গুরুত্বপূর্ণ Origin বাদ পড়ে থাকলে Price সেখানে ফিরে যেতে পারে। তাই Chart বিশ্লেষণে পেছনের অংশও পরীক্ষা করা প্রয়োজন।
+
+**1:00:21 — Monthly Demand-এর পেছনে Daily Demand Zone থাকতে পারে**
+
+বক্তা আরেকটি Trap-এর উদাহরণ দেখান। এবার পুরো Movement-টি Monthly Chart-এর এবং সেখানে একটি Monthly Demand Zone রয়েছে। বোঝানোর সুবিধার্থে তিনি কাছাকাছি দুটি Level-কে আপাতত একটি Zone হিসেবে ধরতে বলেন।
+
+এই Monthly Demand Zone-এর ঠিক Backside-এ Daily Chart-এর একটি Demand Zone থাকতে পারে। অর্থাৎ Monthly Demand Zone-এর যে Pattern দেখা যাচ্ছে, তার প্রকৃত Buying Origin হয়তো আগের Daily Demand Zone-এ।
+
+**1:01:04 — Monthly Demand ভাঙলেও Backside-এর Daily Demand কাজ করতে পারে**
+
+বক্তা বলেন, অনেক সময় Monthly Demand Zone ভেঙে যায়, কিন্তু তার পেছনে থাকা Daily Demand Zone থেকে Price Movement শুরু হয়। বিশেষ করে যারা শুধু প্রচলিত Pattern—যেমন DBR বা RBR—দেখে Trade করেন, তারা Monthly Chart-এর সুন্দর Pattern দেখে সেটিকে শক্তিশালী মনে করতে পারেন।
+
+কিন্তু Monthly Candle-এর সময়সীমা ভাগ হওয়ার কারণে যে Rally-টি Monthly Demand Zone হিসেবে দেখা যাচ্ছে, সেটির প্রকৃত Buying Origin আগের Daily Demand Zone-এও থাকতে পারে। অর্থাৎ Monthly Chart-এর Candle বিভাজনের কারণে Origin-এর অবস্থান চোখে স্পষ্ট নাও হতে পারে।
+
+**1:01:45 — একই Time Frame-এর Backside LOTL এবং Higher Time Frame-এর Trap**
+
+বক্তা দুটি আলাদা বিষয় একসঙ্গে বোঝান।
+
+প্রথমত, একই Time Frame-এ Daily Chart-এর Demand Zone-এর প্রকৃত LOTL বা Origin অনেক দূরের Backside-এ থাকতে পারে; ফলে সাধারণভাবে Chart দেখলে সেটি চোখে পড়ে না। এই কারণেই তিনি “LOTL with Trap” ধরনের পরিস্থিতির কথা বলেন।
+
+দ্বিতীয়ত, Trap-এর আরেকটি ধরন হতে পারে যখন একটি বড় Time Frame-এর Demand Zone-এর Backside-এ আরও ছোট Time Frame-এর Demand Zone থাকে। যেমন Monthly Demand Zone-এর পেছনে Daily Demand Zone থাকতে পারে। Price ছোট Time Frame-এর Zone-এ আঘাত করে উপরে চলে যেতে পারে, যদিও বড় Time Frame-এর Zone ভেঙে গেছে বলে মনে হচ্ছে।
+
+**1:02:27 — BPCL/IOC উদাহরণে ভিন্ন Movement-এর LOTL**
+
+বক্তা BPCL নয়, IOC-এর Chart দেখান। এখানে LOTL Structure-এর দুটি Level একই Rally-এর অংশ নয়; বরং দুটি আলাদা Drop-এর অংশ। আগের উদাহরণগুলোতে একই Rally-এর মধ্যে Level ছিল, কিন্তু এখানে আলাদা Movement-এর মধ্যে Level তৈরি হয়েছে।
+
+Chart-এ বর্তমান Price Action থেকে Supply Zone খুঁজতে গেলে প্রথমে একটি Level চোখে পড়তে পারে। আরও Zoom Out বা Backside-এ গেলে আরেকটি Selling Pressure-এর Level দেখা যায়। দুটি Level কাছাকাছি হলে উভয়কে Merge করে বিবেচনা করাই যুক্তিযুক্ত।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৮
+
+**1:03:08 — আলাদা Drop-এর অংশ হলেও কাছাকাছি Supply Level Merge করা**
+
+বক্তা IOC-এর উদাহরণে বোঝান, দুটি Supply Level দুটি আলাদা Drop-এর অংশ। সাধারণ Chart View-তে হয়তো একটি Level-ই দেখা যায়; কিন্তু আরও পেছনে বা Zoom Out করলে দ্বিতীয় Selling Pressure-ও চোখে পড়ে।
+
+দুটি Level খুব দূরে হলে একসঙ্গে বিবেচনা করা যুক্তিযুক্ত নাও হতে পারে। কিন্তু কাছাকাছি থাকলে এবং উভয় জায়গায় Selling Pressure থাকলে দুটি Level Merge করাই ভালো।
+
+**1:03:50 — LOTL with Trap নাম দেওয়ার কারণ**
+
+বক্তা বলেন, আলাদা Rally বা Drop-এর অংশ হিসেবে তৈরি হওয়া কাছাকাছি Level-গুলোকে LOTL-এর সঙ্গে সম্পর্কিত Trap হিসেবে দেখা যেতে পারে। “Trap” নাম দেওয়ার কারণ হলো, অনেক সময় Chart-এর সাধারণ দৃশ্যমান অংশে এই Backside Structure চোখে পড়ে না।
+
+যত দূরের Backside-এ Level থাকে, তত বেশি সম্ভাবনা যে সাধারণভাবে Chart দেখার সময় সেটি নজর এড়িয়ে যাবে। তাই শুধু বর্তমান Price Action-এর কাছে থাকা Level দেখে সিদ্ধান্ত নেওয়া উচিত নয়।
+
+**1:04:34 — ছোট Time Frame-এর Origin বড় Time Frame-এর Stop Loss Hit করাতে পারে**
+
+বক্তা ব্যাখ্যা করেন, ছোট Time Frame-এর Structure কখনো বড় Time Frame-এর Level-এর Stop Loss Hit করিয়ে পরে নিজের দিক থেকে Price Movement তৈরি করতে পারে। উদাহরণে Daily Demand Zone-এর প্রকৃত Origin পেছনের কোনো Level-এ থাকতে পারে; উপরের Zone-টি হয়তো শুধু একটি Trap-এর মতো কাজ করেছে।
+
+**1:05:16 — Top-down Approach জানলে কিছু Trap আগেই শনাক্ত করা সম্ভব**
+
+বক্তা বলেন, কেউ যদি Top-down Approach ভালোভাবে জানেন এবং বুঝতে পারেন যে Price ইতিমধ্যে একটি Supply Zone-এ আঘাত করেছে, তাহলে তিনি হয়তো ওই Long Trade-ই নেবেন না। সে ক্ষেত্রে Trap-এর প্রভাব আগেই শনাক্ত করা সম্ভব।
+
+কিন্তু যারা Top-down Approach জানেন না, তারা অবাক হতে পারেন—উপরের Demand Zone কাজ করল না, অথচ তার নিচের সাধারণ Demand Zone থেকে Price উপরে চলে গেল। বক্তা বলেন, Supply Zone-এ আঘাতের বিষয়টি জানা থাকলে এই ঘটনা সহজে বোঝা যায়।
+
+তবে Backside-এ যদি Supply Zone-এ আঘাত করার ঘটনা না থাকে এবং একই ধরনের Structure তৈরি হয়, তখন বিশ্লেষণ কিছুটা কঠিন হতে পারে।
+
+**1:05:58 — DLF উদাহরণে আপাতভাবে সফল Demand Zone**
+
+বক্তা DLF-এর Chart-এর আগের অংশ পুনরায় আলোচনা করতে চান না, কারণ সেটি আগেই বিশ্লেষণ করা হয়েছে। তিনি অপ্রয়োজনীয় Chart Marking সরিয়ে বর্তমান Demand Area-তে মনোযোগ দেন।
+
+এই Demand Zone থেকে Price Movement এসেছে। তাই আপাতভাবে এখানে কোনো Trap দেখা যাচ্ছে না। যদি Zone-টি কাজ না করত, তাহলে কেন কাজ করল না এবং কেন Stop Loss Hit হওয়ার পর Price Movement তৈরি হলো—সেই কারণ খুঁজতে হতো।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৯
+
+**1:06:38 — Rally-এর মধ্যে একক বিপরীতমুখী Base Candle-এর গুরুত্ব**
+
+বক্তা বলেন, একটি Upward Movement-এর মধ্যে যদি মাত্র একটি Red Base Candle থাকে, অথবা পুরো Downward Movement-এর মধ্যে মাত্র একটি Green Base Candle থাকে, তাহলে সেটির বিশেষ গুরুত্ব থাকতে পারে।
+
+উদাহরণে Price উপরে যাচ্ছিল, মাঝখানে থেমেছিল, তারপর আবার Upward Movement তৈরি করে আগের Area অতিক্রম করেছে। পুরো Rally-এর মধ্যে অনেক অগোছালো Candle থাকলেও একটি গুরুত্বপূর্ণ Base Candle খুঁজে পাওয়া যেতে পারে।
+
+**1:07:18 — অগোছালো Movement-এর মধ্যে গুরুত্বপূর্ণ Base খুঁজে নেওয়া**
+
+বক্তা বলেন, পুরো Movement-কে অগোছালো মনে হলেও তার মধ্যে ভালো Structure খুঁজতে হবে। উদাহরণে Price নিচে যাওয়ার পর আবার উপরে উঠেছে এবং Daily Chart-এ একটি Supply Zone অতিক্রম করেছে।
+
+Weekly Chart-এ ফিরে গেলে Movement-এর ধারাবাহিকতা আরও পরিষ্কার হয়: Price উপরে যাচ্ছিল, কিছুটা নিচে নেমেছিল, তারপর আবার উপরে উঠেছে। অর্থাৎ কোনো একটি জায়গায় Selling Pressure Price-কে থামিয়েছিল, কিন্তু পরে Buying Pressure আবার Price-কে উপরে নিয়ে গেছে।
+
+**1:07:59 — Monthly Demand Zone-এর Stop Loss Hit হওয়ার সম্ভাব্য Trap**
+
+বক্তা বলেন, প্রকৃত Upward Movement এসেছে DLF-এর Daily Chart-এর একটি নির্দিষ্ট Area থেকে। Price Monthly Demand Zone-এর Distal Line-এর নিচে গিয়েছিল, কিন্তু Stop Loss Hit করেনি। তবে Stop Loss Hit হওয়ার যথেষ্ট সম্ভাবনা ছিল।
+
+এখানে সম্ভাব্য Trap হলো: Monthly Demand Zone-এর Stop Loss Hit হওয়ার কাছাকাছি গিয়ে Price Daily Demand Area থেকে উপরে চলে যেতে পারে। কারণ Monthly Chart-এ যে Rally-কে Demand Zone হিসেবে দেখা যাচ্ছে, তার আগের অংশও একই Movement-এর অন্তর্ভুক্ত হতে পারে।
+
+কিন্তু Monthly Candle-এর সময়সীমা ভাগ হওয়ার কারণে সেই Rally-এর একটি অংশ আগের Month-এ এবং পরের অংশ নতুন Month-এ পড়েছে। ফলে Monthly Chart-এ Demand Zone-এর Origin ভুলভাবে বা অসম্পূর্ণভাবে চিহ্নিত হতে পারে।
+
+**1:08:41 — Monthly Candle বিভাজনের কারণে Origin-এর অবস্থান বদলে দেখা যেতে পারে**
+
+বক্তা বোঝান, Time Frame-এর Candle বিভাজন কয়েক দিন এদিক-ওদিক হলে প্রকৃত Monthly Demand Zone কোথা থেকে শুরু হয়েছে, তা Chart-এ ভিন্নভাবে দেখা যেতে পারে। সম্ভবত Monthly Demand Zone-এর প্রকৃত শুরু বর্তমান Marking-এর চেয়ে কিছুটা পেছনে ছিল।
+
+মূল DOCX পৃষ্ঠা ২৯-এর দৃশ্যমান অংশে বক্তব্য 1:08:41-এর পরও চলমান; এই পৃষ্ঠার পাঠযোগ্য অংশে বাক্যটি অসম্পূর্ণ।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩০
+
+**1:08:41 — Monthly Demand-এর প্রকৃত Origin আরও পেছনে থাকতে পারে**
+
+আগের পৃষ্ঠার বক্তব্যের ধারাবাহিকতায় বক্তা বলেন, Monthly Chart-এ Demand Zone-এর শুরু যে জায়গায় দেখা যাচ্ছে, প্রকৃত Origin তার কিছুটা পেছনে থাকতে পারে। Time Frame-এর Candle বিভাজনের কারণে একই Rally দুইটি আলাদা Month-এ ভাগ হয়ে যেতে পারে। ফলে Monthly Chart-এ Zone-এর Origin সম্পূর্ণভাবে দৃশ্যমান নাও হতে পারে।
+
+এই উদাহরণের মূল শিক্ষা হলো, শুধু বর্তমান Monthly Demand Zone দেখে সিদ্ধান্ত না নিয়ে তার পেছনের Daily Structure এবং প্রকৃত Buying Origin খুঁজে দেখতে হবে।
+
+মূল DOCX পৃষ্ঠা ৩০-এর প্রদত্ত দৃশ্যমান অংশ 1:08:41-এর বক্তব্যের মাঝখানে শেষ হয়েছে; এর পরের কোনো বাক্য বা ব্যাখ্যা অনুমান করে যোগ করা হয়নি।
+
+---
+
+**অনুবাদ অগ্রগতি:** ৩০/৭৮ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৩১–৩৫।
