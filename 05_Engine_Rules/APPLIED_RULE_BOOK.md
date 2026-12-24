@@ -1,8 +1,8 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.0  
-**Status:** ACTIVE REGISTER — four explicitly approved Rules  
+**Version:** 3.1  
+**Status:** ACTIVE REGISTER — five explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
 ## 1. Rule Governance
@@ -69,6 +69,23 @@
 | Approval Date | 2026-12-24 |
 | Status | ACTIVE — validation and overlap review pending |
 
+
+### BC-ZS-001 — Base Candle Count and Zone Strength
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-ZS-001 |
+| Exact Rule | একটি Zone তৈরি হওয়ার সময় একটি Base Candle থাকতে পারে, একাধিক Base Candle-ও থাকতে পারে। অন্যান্য বিষয় সমান থাকলে, Base Candle-এর সংখ্যা যত কম হবে, Zone তত বেশি শক্তিশালী হিসেবে বিবেচিত হবে। |
+| Scope | Zone Formation / comparative Zone Strength |
+| Rationale / Source | Explicit user-defined rule; source consistency review and DSE validation remain pending |
+| Impact | Fewer Base Candles are a comparative strength factor only when other relevant conditions are equal; this rule does not define a numeric Strength score or override Leg-out quality. |
+| Validation | Source-example review and DSE OHLCV backtesting required before Engine implementation |
+| Approval | Exact wording explicitly approved by user after BC-Q01 review |
+| Approval Date | 2026-12-24 |
+| Effective Version | 3.1 |
+| Status | ACTIVE — approved rule; implementation pending overall rulebook completion |
+
+
 ### BC-C08 — Candle Colour Independence
 
 | Field | Details |
@@ -96,6 +113,7 @@
 | 2.8 | Applied Rule Book পরিষ্কার করা হয়েছে: শুধু Approved/Active FR-DZ-001 রাখা হয়েছে। Pending Draft ও Review Notes নতুন Rule Draft & Review Register-এ এবং OR-DZ-001–OR-DZ-012 Research Document-এ স্থানান্তর করা হয়েছে। কোনো Rule-এর approval status পরিবর্তন করা হয়নি। |
 | 2.9 | ব্যবহারকারীর স্পষ্ট অনুমোদনে BC-C01, BC-C04, BC-C05 ও BC-C08 Base Candle Character Rule হিসেবে যোগ করা হয়েছে। BC-C04/BC-C05-এর সম্ভাব্য overlap consistency review-এর জন্য চিহ্নিত। |
 | 3.0 | ব্যবহারকারীর নির্দেশে পূর্বে Approved BC-C04 Applied Rule Book থেকে RETIRED করা হয়েছে; সিদ্ধান্তের audit record Rejected Rule Book-এ রাখা হয়েছে। |
+| 3.1 | BC-Q01-এর স্পষ্ট অনুমোদনে BC-ZS-001 — Base Candle Count and Zone Strength যোগ করা হয়েছে; এটি comparative strength guidance, numeric score নয়। |
 
 ## 4. Related Documents
 
@@ -105,4 +123,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 3.0**
+**End of Applied Rule Book — Version 3.1**
