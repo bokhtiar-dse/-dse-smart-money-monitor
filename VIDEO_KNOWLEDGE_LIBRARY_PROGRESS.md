@@ -1,6 +1,6 @@
 # DSE Video Knowledge Library — Progress Tracker
 
-Last verified: 2026-12-23
+Last verified: 2026-12-24
 
 ## Source and preservation rules
 - Raw Hindi DOCX files in ChatGPT Library / Backblaze archive are source records.
@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Complete; all 45 pages translated and verified | Pending — next step | Pending — next step |
+| 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1550,8 +1550,10 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source timestamps: 1:49:51, 1:50:33, 1:51:14, 1:51:54, 1:52:35, 1:53:17, 1:53:57, 1:54:37, 1:55:18, 1:55:58, 1:56:44, 1:57:25, 1:58:06, 1:58:48, 1:59:29, 2:00:01, 2:00:42, 2:01:24, 2:02:06.
 - Topics: Real/Inside/Outside Gap, Novice vs Pro Gap, four Gap applications, Window Gap and multiple Origins, supply-zone reactions, and Q&A on entry/stop-loss and reversal-zone marking.
 - Source page 40 ends mid-sentence after “बहुत सारे लोगों ने यह…”; no continuation was invented.
-- Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
-- Next batch: pages 41–45.
+- Translation complete: 45/45 pages.
+- Technical Points Research: `03_Technical_Points_Research/Episode_18_Gap_Theory_Technical_Points_Research.md` — committed and read-back verified.
+- Trading Strategy Research: `04_Trading_Strategy_Research/Episode_18_Gap_Theory_Trading_Strategy_Research.md` — committed and read-back verified.
+- Both documents retain the approved 13-point Technical Points maximum; Gap/Window Gap remain candidate context features pending DSE backtesting and explicit approval.
 
 
 ## Episode 18 translation checkpoint — pages 41–45 — 2026-12-24
@@ -1563,3 +1565,15 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Read-back verification: 45 sequential page headings; all 18 source timestamps from pages 41–45 present after correction.
 - Topics: Beginner Top-down Approach, missed Entry discipline, Bullish context, Gap applications Q&A, Trade Score, Demand/Supply reasoning, circuit limits, and Episode 19 preview.
 - Episode 18 complete Bangla translation: 45/45 pages. Research documents are now ready to be prepared separately.
+
+
+## Episode 18 research checkpoint — 2026-12-24
+
+- Complete Bangla translation: `02_Bangla_Translations/Episode_18_Bangla_Translation.md` — 45/45 pages, sequential headings and source timestamps verified.
+- Technical Points Research created: `03_Technical_Points_Research/Episode_18_Gap_Theory_Technical_Points_Research.md`.
+- Trading Strategy Research created: `04_Trading_Strategy_Research/Episode_18_Gap_Theory_Trading_Strategy_Research.md`.
+- Technical Points Research commit: `4b6504e71c93944571f6d4d6d16c5b5064693dff`.
+- Trading Strategy Research commit: `44484f27eec5c5167e11f19c5ec44d283474cb7e`.
+- Both research files fetched back from GitHub and verified. They cover Gap definitions, Inside/Outside, Novice/Pro, four applications, Window Gap, Top-down/Multi-Timeframe context, entry/stop discipline, limitations and DSE validation/backtesting.
+- Project score remains 13 maximum with the existing components unchanged. Gap Theory is documented as candidate context/confluence only; no additional point is approved.
+- Raw Hindi source remains immutable.
