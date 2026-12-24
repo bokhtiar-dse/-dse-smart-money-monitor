@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 2.5  
+**Version:** 2.6  
 **Status:** ACTIVE REGISTER — one explicitly approved Freshness rule; remaining rules under discovery  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর নিয়ম রাখা হবে।
 
@@ -278,6 +278,47 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 **Next action:** Complete the broader source review; report any additional direct teachings, contradictions, examples, and unresolved measurement gaps before asking the user to define or approve a Proposed Rule.
 
 
+### EC-06 — Expanded Source Review: Explosive / Multiple Leg-out Strength (DISCUSSION / RESEARCH ONLY)
+
+**Research update date:** 2026-12-24  
+**Status:** Source findings and user-selected discussion criteria only — NOT APPROVED; NOT ACTIVE.
+
+**User-selected EC-06 discussion criteria retained:**
+- **EC-06-A — Explosive Strength:** The more Explosive the Leg-out, the stronger/better the Zone may be considered.
+- **EC-06-B — Meaningful Price Expansion:** Leg-out must create meaningful Price Expansion beyond the Base.
+- **New user-raised research point:** Consecutive multiple Explosive Candles may indicate a stronger/better Zone. This is recorded as a RESEARCH PROPOSAL only; the user has not yet approved its operational definition, scoring impact, or whether it is distinct from Multiple Leg-out.
+
+**Additional direct Source Teaching located in the available raw transcript set:**
+- **Episode 5 — 10:59–12:21:** Instructor explains that a Zone's strength is influenced by Explosive Leg-out and the maximum number of Leg-out candles. Where the Base Candle count is higher, Explosive and Multiple Leg-out may balance the structure. The instructor emphasizes that there must be a good movement/imbalance within the Leg-out, showing a meaningful move from the origin.
+- **Episode 8 — 14:58–15:42 and 17:47–18:29:** Explicit Strength scoring: two Exciting Leg-out Candles = 2 points; one Exciting Candle with a Gap = 2 points; one Exciting Candle without a Gap = 1 point. Three or four Exciting Candles still receive a maximum Strength score of 2. This is Source Teaching and must be reconciled with the project's Core Score before implementation; it is not independently approved as a new rule here.
+- **Episode 9 — 1:06:52–1:07:32:** Even two apparently very Explosive Leg-out candles may have little/no total achievement in price movement. Candle appearance/count alone is therefore insufficient; total Price Achievement matters.
+- **Episode 12 — 28:08–28:48:** An example contrasts a setup with only one remaining Exciting Candle against a hypothetical stronger sequence where that candle is very Explosive and another Explosive Candle follows. This is contextual qualitative comparison, not a standalone numeric formula.
+- **Episode 12 — 1:33:06–1:33:46:** Consecutive Green Exciting Candles over multiple days are discussed in the context of continued price advance and possible formation of a new higher-timeframe location/trend. This is not stated as a direct Leg-out Strength score.
+- **Episode 15 — 58:13–59:35:** Exciting Candle is defined by Body >50% of total High-Low Range. A visibly large difference between Opening and Closing prices, with a large-looking candle, may be described as Explosive. No additional numeric Explosive threshold is provided.
+- **Episode 16 — 2:44:59–2:45:42:** A good Demand Zone is described in terms of Multiple Leg-out and Strong Leg-out, with a substantial Rally; a corresponding meaningful correction/pullback is discussed in the broader context. This supports the qualitative importance of Multiple Strong Leg-out and overall price movement.
+- **Episode 4 — previously reviewed example:** A candle may meet the Exciting body-ratio definition but fail to produce meaningful movement beyond the Base; this can leave the Zone poor.
+- **Episode 6 — 50:42–51:22:** Merely recovering from a gap down is not necessarily a meaningful Rally if price does not rise above the Base; meaningful expansion matters.
+- **Episode 3 — 19:27–20:09 and 2:08:06 onward:** More Explosive Leg-out is associated with a better Zone, while a small Leg-out may technically complete a Zone but leave it Poor due to insufficient achievement.
+
+**Source-supported concepts to keep distinct:**
+1. **Exciting Candle identification:** Body >50% of Total High-Low Range (Episode 15); this is separate from the qualitative description of Explosive.
+2. **Explosive appearance:** large Opening-to-Closing difference / visibly large candle (Episode 15); no numeric threshold beyond the Exciting definition was found.
+3. **Multiple Leg-out:** several Leg-out candles may improve Zone strength, especially when Explosive and when the Base structure is larger (Episode 5 and Episode 16).
+4. **Strength scoring:** Episode 8 caps Strength at 2 even when there are three or four Exciting Candles; gap conditions also affect the example scoring.
+5. **Price Achievement:** total movement beyond Base is important; multiple visually Explosive candles can still have little total achievement (Episode 9).
+6. **Consecutive Exciting Candles:** Episode 12 provides a consecutive-candle price-advance example, but does not establish a direct rule that consecutive Explosive candles automatically increase Leg-out Strength.
+
+**Measurement gaps / controls:**
+- No confirmed numeric formula for Explosive beyond the >50% Body rule for Exciting Candle and the qualitative Opening–Closing / visual-size description.
+- No ATR multiplier, volume threshold, range ratio, minimum absolute movement, or consecutive-candle count threshold has been found.
+- “Multiple Leg-out” and “Consecutive Explosive Candles” must not be assumed synonymous until the source structure is clarified.
+- Episode 8's Strength score must be treated as source teaching for review; do not silently merge it with EC-06 or change the project's score architecture.
+- Do not add a Leg-out > Leg-in criterion; the user explicitly instructed that this wording be removed from the EC-06 criteria list. Any source mention of that comparison is excluded from the user's selected criteria.
+- No formula or Engine behavior may be invented. DSE OHLCV measurability and backtesting remain required.
+
+**Next action:** Continue source cross-check for remaining relevant transcript sections and locate missing Episode 2 / Episode 17 transcripts if available. Then prepare one consolidated EC-06 Proposed Rule, separating Explosive definition, Multiple Leg-out, Consecutive Explosive Candles, Price Achievement, and Episode 8 scoring. Seek explicit user approval before marking any of them Approved or Active.
+
+
 ## 2. Applied Rule Register
 
 ### FR-DZ-001 — Demand Zone Completed Test Definition
@@ -336,7 +377,8 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 | 2.2 | User-approved documentation authorization অনুযায়ী OR-DZ-001–OR-DZ-012 source-mapped Research Proposal হিসেবে যুক্ত; Fresh Demand Zone Entry-এর DRAFT-FR-DZ-002 খসড়া আলাদা করে নথিভুক্ত। কোনো নতুন Active Rule অনুমোদিত/সক্রিয় হয়নি। |
 | 2.3 | Base Candle Definition-এর BC-01–BC-19 Discovery Status Register Discussion / Progress Update-এ যোগ; সবগুলো DRAFT / NOT APPROVED, BC-09 clarification pending। |
 | 2.4 | EC-06-এর user selection A ও C Discussion / Progress Update-এ নথিভুক্ত; B ও D নির্বাচিত হয়নি—Rejected Rule Book-এ DEFERRED / NOT SELECTED হিসেবে cross-reference। কোনো Exciting Candle Rule Approved বা Active হয়নি। |
-| 2.5 | EC-06-A-তে user Option B নির্বাচন করেছেন: আরও Episode/Source Document যাচাই করতে হবে। অতিরিক্ত source findings ও research boundaries Discussion / Progress Update-এ নথিভুক্ত; কোনো নতুন Rule Approved/Active হয়নি।
+| 2.5 | EC-06-A-তে user Option B নির্বাচন করেছেন: আরও Episode/Source Document যাচাই করতে হবে। অতিরিক্ত source findings ও research boundaries Discussion / Progress Update-এ নথিভুক্ত; কোনো নতুন Rule Approved/Active হয়নি। |
+| 2.6 | EC-06-এর expanded transcript review, Episode 5/8/9/12/15/16 findings, Episode 8 Strength scoring, Price Achievement distinction, এবং consecutive Explosive Candle research proposal Discussion / Progress Update-এ যোগ; সবই NOT APPROVED / NOT ACTIVE। |
 
 ## 6. Related Documents
 
@@ -344,4 +386,4 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 2.5**
+**End of Applied Rule Book — Version 2.6**
