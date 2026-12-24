@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.1  
+**Version:** 1.2  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -221,4 +221,92 @@
 |---|---|---|---|
 | 2026-12-24 | Episode 4 — Entry, Stoploss, Target and Exceptional Marking | Reviewed the 47-page raw Hindi transcript; catalogued standard zone marking, Demand/Supply Entry and Stop-loss placement, provisional 2:1 Target, exceptional Distal marking, candle-close caution, Freshness/Tested examples, and invalidation guidance. | Source research only; no Rule added or activated. |
 
-**End of Research Questions & Findings — Version 1.1**
+
+## 4. Episode 7 — “Multiple Time Frame Analysis” Source Rule Inventory
+
+**Source document:** `Hindi Multiple Time Frame Analysis _ Trading in the Zone _ Episode_ 7.docx`  
+**Library file ID:** `file_00000000e3c49211baab712bf8a0716c`  
+**Source length:** 52 pages; raw Hindi transcript.  
+**Review date:** 2026-12-24  
+**Research status:** SOURCE TEACHING INVENTORY — NOT AN APPROVED RULE SET.  
+**Governance:** Source teachings and unresolved boundaries only. No Applied Rule is created or activated here.
+
+### 4.1 Trend identification
+
+| ID | Timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E7-SR-01 | 3:46–6:33 | Uptrend: prefer Demand buying; Downtrend: prefer Supply selling. Counter-trend zones should generally be treated cautiously / may be avoided. | Not an absolute prohibition; Curve Location adds nuance. |
+| E7-SR-02 | 7:14–10:01 | Use Simple Moving Average, period 50 (SMA-50); keep type Simple and increase line thickness for visibility. | “Best / proven” is instructor's claim; no independent evidence supplied. |
+| E7-SR-03 | 10:01–11:24 | Count six completed candles back, identify the 7th candle, draw a vertical line through it, then draw a horizontal line at its intersection with SMA-50. | Manual trend-reading method. |
+| E7-SR-04 | 12:05–14:14 | Clock reading: SMA between 12 and 3 with Green = Uptrend; between 3 and 6 with Red = Downtrend; approximately parallel to 3 / mixed Green-Red = Sideways. | Focus on forward-facing 12–6 half. |
+| E7-SR-05 | 15:38–18:21 | Trend differs by timeframe: Weekly may be Up while Daily is Down and Monthly remains Up. | Do not assume all timeframe trends match. |
+| E7-SR-06 | 16:19–19:03 | Practical shortcut: recent Green SMA colour suggests Uptrend; Red suggests Downtrend; mixed suggests Sideways. | Simplified aid; use full method if uncertain. |
+| E7-SR-07 | 52:38–55:21 | Check trend on Intermediate TF (one step below Location TF); Equilibrium follows this trend. Check trend even in Low / Very Low; Low against trend is risky, while Very Low may sometimes allow a cautious chance. | Not unconditional counter-trend permission. |
+
+### 4.2 Three-Timeframe architecture and timeframe sets
+
+| ID | Timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E7-SR-08 | 0:02–1:25; 20:34–22:36 | Minimum three TFs: Higher / Location (overall Buy-or-Sell view), Intermediate / Trend (trend support), Lower / Execution (Entry, SL, Target). | Exact intervals depend on trading purpose. |
+| E7-SR-09 | 23:17–26:45 | HTF = Location / Curve TF; ITF = Trending TF; LTF = Execution TF. | Alternate names for the three roles. |
+| E7-SR-10 | 26:45–32:12 | Monthly trade: Monthly / Weekly / Daily. Weekly trade: Weekly / Daily / 60m. Daily trade: Daily / 60m / 15m. Hourly trade: 60m / 15m / 5m. | Listed in Location / Trend / Execution order; can extend to Quarterly, Half-yearly, Yearly. |
+| E7-SR-11 | 32:12–34:20 | Execution alternatives include 60, 75, 125, 240 minutes; also mentions 3m if 5m has no setup and 10m/25m if 15m has no setup. | Alternatives, not fixed DSE configuration. |
+| E7-SR-12 | 1:43:53–1:45:14 | If setup appears on 60, 75, 125 and 240m, instructor prioritizes 125m in that example; it need not appear on every TF. | Example preference, not approved hard rule. |
+| E7-SR-13 | 1:50:04–1:50:47 | Different trade-purpose setups may coexist: e.g. Monthly Short and Weekly Long in the same stock. | Evaluate each with its own TF set. |
+| E7-SR-14 | 2:28:42–2:30:08 | Weekly trend is slower-changing than Daily and may give steadier confirmation; waiting for Monthly may be too slow. | Qualitative rationale. |
+
+### 4.3 Location / Curve marking
+
+| ID | Timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E7-SR-15 | 37:49–41:17 | On Location TF, mark CMP, nearest Fresh Demand Zone and nearest Fresh Supply Zone. | Directional context, not execution entry. |
+| E7-SR-16 | 42:06–45:33 | Divide the distance between Demand PL and Supply PL into three equal parts using Retracement levels 0, 33.33, 66.66, 100. Either drawing direction is acceptable. | Zone widths themselves are not made equal. |
+| E7-SR-17 | 46:18–48:25 | Three middle sections: Low on Curve, Equilibrium, High on Curve. Demand below Low = Very Low; Supply above High = Very High. | Five Curve sections total. |
+| E7-SR-18 | 48:25–51:53 | Very Low / Low → Buy consideration; Very High / High → Sell consideration; Equilibrium → follow Intermediate TF trend. | Actual Entry/SL/Target on Execution TF. |
+| E7-SR-19 | 54:39–55:21 | Low against trend is risky; check trend in all sections. Very Low may sometimes allow cautious counter-trend consideration. | “Possible” does not mean preferred or safe. |
+| E7-SR-20 | 1:41:08–1:43:53 | Repeat five-section Curve assessment on Location TF, then check Intermediate TF trend; do not force a direction if trend is unclear / Sideways. | Example deferred when unclear. |
+
+### 4.4 Location Zone versus Execution Zone
+
+| ID | Timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E7-SR-21 | 56:46–59:32 | Mark zones on both Location and Execution TFs but apply different quality standards. Location may use normal/temporary zone, multiple Base Candles, ordinary Leg-out, slightly Tested (about 25% in example); candle close not required for Location marking. | Approx. 25% has no measurement definition here. |
+| E7-SR-22 | 58:09–59:32 | Execution requires best-quality Zone: minimum Base Candles, good/strong Leg-out and completely Fresh (not Tested). | Minimum Base count and Leg-out quality not quantified. |
+| E7-SR-23 | 1:00:15–1:03:00 | Mark multiple Execution candidates and compare structure/quality and Entry/SL; lower Zone may be better than higher Zone. | Final ranking deferred to next lesson. |
+| E7-SR-24 | 1:31:17–1:32:46 | If higher-TF Location Zone has been broken/exhausted, a lower-TF Demand beyond it may no longer be a meaningful candidate in the same setup. | Example context; advanced Trap treatment deferred. |
+| E7-SR-25 | 1:34:54–1:38:19 | Do not treat an unfinished Weekly/Monthly candle as confirmed Leg-out; wait for candle close because it may become Base or reverse. | Applies when candle is used as a Zone component. |
+| E7-SR-26 | 1:42:29–1:43:53 | Current live candle may be considered in the Intermediate-TF trend example. | Trend reading differs from confirmed Zone formation. |
+| E7-SR-27 | 1:58:01–2:00:19 | Weekly candidate based on live, unclosed candle is not a confirmed Location Zone; completed Fresh Zone can be marked; Tested Supply is not Fresh. | Reiterates close / freshness distinction. |
+
+### 4.5 Directional alignment, filtering and other teachings
+
+| ID | Timestamp | Source teaching | Boundary / notes |
+|---|---|---|---|
+| E7-SR-28 | 2:00:19–2:04:31 | Downtrend with Demand/Long Location is counter-trend and risky; Very Low may permit cautious exception if Execution is strong; Sideways may be less adverse than clear opposition. | No risk-sizing formula. |
+| E7-SR-29 | 2:00:19–2:03:48 | Good Location alone is insufficient; Execution must also be high quality. Poor Location should not be rescued by attractive lower-TF Zone alone. | Distinct roles of Location, Trend, Execution. |
+| E7-SR-30 | 2:30:08–2:30:51 | If Lower-TF Demand breaks Higher-TF Supply, instructor says lower-TF Demand becomes more powerful. | Definition of “break” and quantitative impact deferred. |
+| E7-SR-31 | 2:34:17–2:34:57 | Do not short at All-Time High merely because price looks expensive when no Supply Zone / relevant supply data is marked. | No mapped Supply is not proof that supply cannot exist. |
+| E7-SR-32 | 2:32:14–2:33:35 | Focus on a limited familiar list of stocks (example 10–20) rather than analysing every listed stock. | Workflow recommendation, not qualification rule. |
+| E7-SR-33 | 2:28:02 | Instructor says MTF approach can apply to indices, commodities, Forex, currencies and other asset classes. | DSE implementation still requires data/session validation. |
+| E7-SR-34 | 2:36:19–2:37:00 | Learners are asked to practise complete MTF setups; Location-to-Execution selection and further questions are deferred to next episode. | Episode is Part 1; not all selection logic is resolved. |
+
+### 4.6 Open research questions / implementation boundaries
+
+1. SMA-50 + 7th-candle clock method needs reproducible algorithmic definitions: candle indexing, SMA colour / angle, tolerance for “parallel”, gaps and missing candles.
+2. “Best / mathematically proven” is the instructor's claim; no backtest, statistical comparison or proof appears in this transcript.
+3. Timeframe sets include non-standard 75, 125, 240m and alternatives 3, 10, 25m. DSE data availability, session length, candle construction and chart conventions need validation.
+4. Approx. 25% Tested Location Zone has no measurement definition (zone depth, wick/body penetration, price travel).
+5. “Minimum Base Candles”, “good Leg-out”, “best Execution Zone” and ranking multiple candidates remain qualitative / partly deferred.
+6. Exact conditions for trading Location Zone directly are not fully settled in this episode.
+7. Live candle may be used for trend reading, while live higher-TF candle cannot be confirmed as Leg-out. Keep these contexts separate.
+8. Very Low counter-trend, Sideways trend and conflicting Location/Execution signals need a separate decision framework.
+9. Episode 7 Freshness / 25%-tested Location guidance must be reconciled with Episode 3/4 one-time-use teaching, Episode 8 Tested Once score (1.5), and approved FR-DZ-001. Episode 7 does not settle this cross-episode conflict.
+10. Multiple Execution Zone ranking and advanced conflicts are deferred to next episode.
+
+### 4.7 Research log
+
+| Date | Topic | Update | Rule status |
+|---|---|---|---|
+| 2026-12-24 | Episode 7 — Multiple Time Frame Analysis | Reviewed the 52-page raw Hindi transcript; catalogued SMA-50 trend reading, three-timeframe architecture, timeframe sets, Curve marking, five Curve sections, Location-vs-Execution quality, candle-close cautions, directional alignment and unresolved exceptions. | Source research only; no Rule added or activated. |
+
+**End of Research Questions & Findings — Version 1.2**
