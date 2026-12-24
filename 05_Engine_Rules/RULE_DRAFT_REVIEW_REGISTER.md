@@ -182,6 +182,7 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 **Important overlap notes**
 - BC-C03 ও BC-C06 active review list থেকে বাদ দেওয়া হয়েছে; কারণ ও disposition Rejected Rule Book-এ সংরক্ষিত।
 - BC-C04 was retired at the user's instruction on 2026-12-24; see BC-CHAR-RET-001 in Rejected Rule Book.
-- BC-C02 ও BC-C07-এর বিষয়ে কোনো সিদ্ধান্ত দেওয়া হয়নি; এগুলোকে Approved বা Rejected ধরা যাবে না।
+- BC-C02 was excluded on 2026-12-24 after the user confirmed that its revised Wick Part condition duplicates BC-C05; see BC-CHAR-EX-003 in Rejected Rule Book.
+- BC-C07 was explicitly REJECTED by the user; it is not an Approved or pending criterion.
 
 **End of Rule Draft & Review Register — Version 1.4**
