@@ -1133,3 +1133,132 @@ Amara Raja Battery-এর উদাহরণে বক্তা দেখান,
 বক্তা আরও একটি Gap-এর কথা বলেন, যা Commodity Market-এ Contract Rollover-এর কারণে তৈরি হতে পারে। তাঁর বক্তব্য, Rollover-এর কারণেও Gap তৈরি হয় এবং সেটিকেও Gap হিসেবে বিবেচনা করা হয়। তবে এর Trading Application কী হবে, তা পরবর্তী আলোচনায় ব্যাখ্যা করবেন বলে জানান।
 
 মূল DOCX পৃষ্ঠা ৩৫-এর দৃশ্যমান অংশ এখানে “পরবর্তী…” বলার পর অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী পৃষ্ঠার বক্তব্য অনুমান করে যোগ করা হয়নি।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৬
+
+**1:49:51 — Real Gap, Inside Gap ও Outside Gap**
+
+বক্তা Real Gap-এর সংজ্ঞা ব্যাখ্যা করেন। Market একটি নির্দিষ্ট Closing Price-এ বন্ধ হওয়ার পর পরবর্তী Trading Day-তে Opening Price যদি আগের Closing Price থেকে আলাদা হয়, তাহলে সেই পার্থক্যই Gap। Opening Price বেশি হলে Gap Up এবং কম হলে Gap Down। উদাহরণ হিসেবে Closing Price 100 হলে পরের দিন 105-এ Open করা Gap Up, আর 95-এ Open করা Gap Down।
+
+বক্তা বলেন, Fake Gap-এর ধারণা কিছু বিদেশি Market-এ Calculation-এর কারণে দেখা যেতে পারে; তাঁর আলোচ্য Market-এ সেটি প্রাসঙ্গিক নয়। Real Gap ও Fake Gap শব্দ দুটি শুধু পরিচিতির জন্য ব্যবহার করেছেন, যাতে অন্য কোথাও এই শব্দ দেখলে বিভ্রান্তি না হয়। অন্য কোনো জায়গায় আরও পরিভাষা ব্যবহার হলেও সেগুলো সব আমাদের Trading Application-এর জন্য প্রয়োজনীয় নয়।
+
+এরপর Inside Gap ও Outside Gap-এর কথা বলেন। আগের Candle-এর সম্পূর্ণ Range-এর বাইরে Gap তৈরি হলে সেটি Outside Gap। পরে Price নিচে ফিরে এলেও Gap-টি Outside Gap হিসেবেই থাকবে। পরে সেটি Trading-এ ব্যবহার করা হবে কি না, সেটি আলাদা বিষয়।
+
+**1:50:33 — Inside Gap-এর সংজ্ঞা**
+
+Closing Price ও পরবর্তী Opening Price-এর মধ্যে পার্থক্য থাকবে, কিন্তু নতুন Opening আগের Candle-এর Range-এর ভিতরেই থাকবে—এমন Gap-কে Inside Gap বলা হয়। অর্থাৎ Gap Up বা Gap Down হতে পারে, তবে সেটি আগের Candle-এর Range-এর ভিতরে থাকে।
+
+এরপর বক্তা Novice Gap ও Pro Gap-এর সংজ্ঞা পুনরায় ব্যাখ্যা করেন। Price যে Direction-এ চলেছে, Gap-ও যদি সেই একই Direction-এ Open হয়, তাহলে সেটি Novice Gap। যেমন Uptrend-এ চলার সময় Gap Up Open হলে Novice Gap; Downtrend-এ চলার সময় Gap Down Open হলেও Novice Gap। বিপরীতে, চলমান Direction-এর বিপরীতে Gap তৈরি হলে সেটি Pro Gap। যেমন Downtrend-এর মধ্যে Gap Up অথবা Uptrend-এর মধ্যে Gap Down।
+
+**1:51:14 — Pro Gap-এর ক্ষেত্রে Outside Gap বাধ্যতামূলক নয়**
+
+বক্তা বলেন, Pro Gap-এ Gap-এর Direction চলমান Trend-এর বিপরীত হবে; Novice Gap-এ Gap-এর Direction Trend-এর একই হবে। Inside ও Outside Gap-এর পার্থক্য আলাদা বিষয়। Pro Gap মানেই Outside Gap হতে হবে—এমন নয়।
+
+তিনি ব্যাখ্যা করেন, Pro Gap-এর ক্ষেত্রে আগের Candle এক জায়গায় Close এবং পরের Candle অনেক দূরে Open করলে Outside Gap হতে পারে। কিন্তু প্রতিবার এত বড় ব্যবধান তৈরি হবে না। তাই শুধু Outside Gap-এর জন্য অপেক্ষা করলে অনেক Pro Gap বাদ পড়ে যাবে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৭
+
+**1:51:54 — Pro Gap-এ Inside Gap-ও গ্রহণযোগ্য**
+
+বক্তা বলেন, Pro Gap-এর মধ্যে Outside Gap তুলনামূলকভাবে কম পাওয়া যেতে পারে। তাই Pro Gap শনাক্ত করার সময় Inside Gap-ও বিবেচনা করা যায়। Inside বা Outside—দুই ক্ষেত্রেই খুব ছোটখাটো Gap নয়, বরং এমন একটি স্পষ্ট পার্থক্য থাকা দরকার, যেটি Chart-এ বোঝা যায় এবং বাস্তবে Application করা যায়।
+
+তিনি আবার জোর দেন, শুধু সংজ্ঞা মুখস্থ করাই উদ্দেশ্য নয়; এই Gap-গুলো Trading Setup-এ কীভাবে কাজে লাগবে, সেটিই মূল বিষয়।
+
+**1:52:35 — প্রথম Application: Novice Gap into Zone**
+
+প্রথম Application হলো, কোনো ভালো Demand Zone বা Supply Zone-এর ভিতরে যদি Novice Gap-এর মাধ্যমে Entry পাওয়া যায়, তাহলে সেটি একটি Probability-based Trade Setup হতে পারে। Gap দ্রুত Fill হওয়ার সম্ভাবনা থাকে। তবে Zone অবশ্যই ভালো মানের হতে হবে। Demand ও Supply—দুই ধরনের Zone-এর ক্ষেত্রেই একই শর্ত প্রযোজ্য।
+
+বক্তা Bank Nifty-এর উদাহরণ উল্লেখ করেন, যেখানে তিনি অনেক Supply Zone-এর উদাহরণ দেখিয়েছেন। সেখানে Supply Zone-এর ভিতরে Gap Up Open হয়ে Novice Gap তৈরি হলে Gap Fill হওয়ার এবং Supply Zone থেকে Price নিচে যাওয়ার সম্ভাবনা থাকতে পারে।
+
+**1:53:17 — দ্বিতীয় Application: Novice Gap into Pro Gap**
+
+দ্বিতীয় Application-এ প্রথম উদাহরণটিকে সামান্য পরিবর্তন করে এমন অবস্থা তৈরি করা হয়েছে, যেখানে Novice Gap-এর পর Entry Pro Gap-এর ভিতরে পাওয়া যায়। Pro Gap চলমান Direction-এর বিপরীতে তৈরি হওয়ায় সেখানে ভালো Pending Order থাকার সম্ভাবনা এবং সেই Order-এ Entry পেলে শক্তিশালী Bounce পাওয়ার সম্ভাবনা থাকতে পারে।
+
+বক্তার ব্যাখ্যায়, Novice Gap into Pro Gap একটি সাধারণ Novice Gap into Zone Setup-এর তুলনায় আরও উচ্চ সম্ভাবনাময় হতে পারে। তবে শুধু নামের জন্য জোর করে Pro Gap বা Novice Gap বানানো যাবে না। Chart-এ যথাযথ Structure থাকতে হবে।
+
+**1:53:57 — তৃতীয় Application: Zone থেকে Pro Gap-এর মাধ্যমে Exit**
+
+তৃতীয় Application-এ Entry কীভাবে পাওয়া গেল, সেটি মুখ্য নয়। Zone সাধারণ Zone হোক বা Pro Gap-এর সঙ্গে সম্পর্কিত হোক, Entry Novice Gap দিয়ে হোক বা না হোক—মূল বিষয় হলো Exit যদি Zone থেকে তৈরি Pro Gap-এর মাধ্যমে পাওয়া যায়, তাহলে সেটি শক্তিশালী Trade-এর ইঙ্গিত হতে পারে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৮
+
+**1:54:37 — চতুর্থ Application: চারটি শর্ত একত্রে**
+
+বক্তা আগের তিনটি Application একত্র করে চতুর্থ একটি পরিস্থিতি দেখান। এখানে Pro Gap থাকবে, Entry পাওয়া যাবে Novice Gap-এর মাধ্যমে এবং Entry-টিও Pro Gap-এর ভিতরে হবে। অর্থাৎ Novice Gap into Pro Gap এবং একই সঙ্গে Zone থেকে Pro Gap—দুই বিষয়ই থাকবে। তাঁর মতে, এটি চারটি Application-এর মধ্যে সবচেয়ে শক্তিশালী হতে পারে।
+
+তবে এই Setup জোর করে খুঁজে বের করার প্রয়োজন নেই। নিজের অভিজ্ঞতা ও অনুশীলনের জন্য এমন উদাহরণ খুঁজতে পারেন।
+
+**1:55:18 — Gap Theory-এর সব ধারণা মিলিয়ে নিজে উদাহরণ খুঁজুন**
+
+বক্তা Homework দেন: এমন একটি Chart Example খুঁজতে হবে, যেখানে ক্লাসে আলোচনা করা Gap Theory-এর একাধিক বিষয় একসঙ্গে বোঝা যায়। উদাহরণটি Trade করতে হবে কি না, সেটি গুরুত্বপূর্ণ নয়। বরং খুঁজতে গিয়ে Real Gap, Inside/Outside Gap, Novice/Pro Gap এবং তাদের Application—সবকিছুর ধারণা আবার পরিষ্কার হবে।
+
+যেকোনো Stock বা Time Frame ব্যবহার করা যেতে পারে—Nifty, Bank Nifty বা অন্য Stock; পুরোনো Chart বা ভবিষ্যতের Chart-ও দেখা যেতে পারে। ভবিষ্যতের ক্ষেত্রে Price-এর পরবর্তী Move-এর জন্য অপেক্ষা করতে হবে। শুধু Pro Gap দেখা গেলেই সম্পূর্ণ Setup Confirm হবে না; Entry ও Exit-এর শর্তও পরে যাচাই করতে হবে।
+
+সবগুলো Application একসঙ্গে না মিললেও সমস্যা নেই। দুইটি মিললেও ভালো; যত বেশি প্রাসঙ্গিক শর্ত পাওয়া যায়, উদাহরণটি তত ভালো অনুশীলন হবে। এমন উদাহরণ Mentor-কে পাঠানোর কথাও বলেন।
+
+**1:55:58 — Window Gap-এর মূল শিক্ষা পুনরায় স্মরণ**
+
+এরপর বক্তা Window Gap-এর আলোচনা সংক্ষেপে মনে করিয়ে দেন। Window Gap-এর কারণে অনেক সময় Entry Miss হতে পারে; এতে অযথা উদ্বিগ্ন হওয়ার প্রয়োজন নেই। আগের উদাহরণগুলোতে দেখানো হয়েছে, Gap Up Open হয়ে শক্তিশালী Rally তৈরি হলে Pending Order-এর Origin শুধু আগের জায়গায় নয়, নতুন Candle-এর কাছেও তৈরি হতে পারে। আগের Red Candle-কে Green Candle-এ রূপান্তরিত করার পেছনে শক্তিশালী Buying কাজ করে থাকতে পারে। ফলে নতুন জায়গাটিও একটি গুরুত্বপূর্ণ Origin হতে পারে।
+
+**1:56:44 — কাছাকাছি দুই Origin-এর মধ্যে Entry নির্বাচন**
+
+বক্তা ব্যাখ্যা করেন, Price আগের Origin এবং নতুন Window Gap-সংলগ্ন Origin—এই দুই জায়গার যেকোনো একটি থেকে React করতে পারে। যদি দুই Origin-এর Range কাছাকাছি হয় এবং Rally ভালো হয়, তাহলে Window Gap-এর কাছাকাছি Entry বিবেচনা করা যায়। তবে Stop Loss আগের মতোই Base Candle-এর নিচে, Distal Line-এর নিয়ম অনুযায়ী থাকবে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩৯
+
+**1:57:25 — প্রথম Entry Miss হলে দ্বিতীয় Origin থেকে Entry সম্ভব**
+
+বক্তা বলেন, Window Gap-এর কাছে Entry Miss হলে পরে দ্বিতীয় Origin থেকে আবার Entry নেওয়া সম্ভব হতে পারে। তবে সম্ভাবনা কিছুটা কমে যায়, কারণ উপরের Pending Order ইতিমধ্যে Execute হয়ে থাকতে পারে। পুরো Rally শুধু নতুন Origin-এর কারণে হয়েছে, নাকি আগের Origin-এর বড় Buying Order-এর কারণেও হয়েছে—তা নিশ্চিতভাবে জানা যায় না। Price একবার চলে গেলে উপরের Pending Order-এর অংশটি ইতিমধ্যে ব্যবহৃত হয়ে থাকতে পারে।
+
+**1:58:06 — দুই Origin দূরে হলে পুনরায় Entry বিবেচনা**
+
+দুই Origin-এর মধ্যে দূরত্ব বেশি হলে এবং Price প্রথমটি থেকে চলে যাওয়ার পর দ্বিতীয় Origin-এ ফিরে এলে পুনরায় Entry বিবেচনা করা যেতে পারে। কারণ দ্বিতীয় Origin তখনও আলাদা একটি সম্ভাব্য Entry Area হিসেবে থাকতে পারে।
+
+তবে নতুন Leg-out Candle যদি অনেক দূরে তৈরি হয়, তাহলে তার পেছনে Entry অনেক উপরে সরিয়ে Aggressive হওয়া উচিত নয়। মূল Entry Area-র জন্য অপেক্ষা করুন; Entry Miss হলে হতে দিন। পরে পুনরায় Entry-এর সুযোগ এলে সেটি বিবেচনা করা যেতে পারে।
+
+**1:58:48 — Window Gap Pro Gap হতে পারে, তবে সবসময় নয়**
+
+বক্তা আবার বলেন, Window Gap Pro Gap হতে পারে, কিন্তু সব Window Gap Pro Gap নয়। Pro Gap না হলেও Window Gap-এর ধারণা ও Application একইভাবে প্রযোজ্য হতে পারে। Rally–Base–Rally (RBR) Structure-এও Window Gap পাওয়া যায়। Supply Zone-এর ক্ষেত্রেও Window Gap-এর অনেক উদাহরণ দেখা যায়।
+
+**1:59:29 — Supply Zone-এ Wick-to-Wick Entry না পেলেও Window Gap থেকে Reaction**
+
+বক্তা দেখান, কোনো Supply Zone-এ Price উপরে গিয়ে আবার নিচে নেমে আসতে পারে, অথচ Wick-to-Wick Entry Level-এও নাও পৌঁছাতে পারে। কারণ Price Window Gap থেকেই React করতে পারে। এ ধরনের উদাহরণ বিভিন্ন Stock ও Index-এর Chart-এ পাওয়া যেতে পারে।
+
+যদি Trade Setup ভালো হয় এবং Window Gap Entry Level-এর খুব কাছাকাছি থাকে, তাহলে সেখানে Entry বিবেচনা করা যায়। এরপর বক্তা Gap Theory-এর আলোচনা শেষ করেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৪০
+
+**2:00:01 — Q&A Session শুরু**
+
+বক্তা Gap Theory শেষ করে প্রশ্নোত্তর পর্ব শুরু করেন।
+
+একজন শিক্ষার্থী প্রশ্ন করেন, Price Gap Up Open হয়ে সরাসরি উপরে চলে গেলে এবং Candle-এ Wick না থাকলে Entry কি ওই Candle-এর Lower Body-তে নিতে হবে? বক্তা সম্মতি জানান এবং বলেন, আগের আলোচিত নিয়মটি সঠিকভাবে প্রয়োগ করতে হবে।
+
+আরেকজন শিক্ষার্থী প্রশ্ন করেন, কোনো Stock-এ Window Gap অনেক উপরে তৈরি হয়েছে, কয়েক দিন পরে Price Gap-Up Candle-এর Lower Wick-এর কাছে ফিরে এসেছে। সেখানে Entry নিলে Stop Loss অনেক বড় হয়। একই সময়ে Stock-এর Sector যদি Demand Zone-এ থাকে, তাহলে Sector Support বিবেচনা করে Wick-এর Bottom-এ Stop Loss রেখে Trade নেওয়া যায় কি না।
+
+**2:00:42 — Sector Support থাকলেও Stop Loss ছোট করা যাবে না**
+
+বক্তা বলেন, এমন পরিস্থিতিতে Sector Support থাকলেও Wick-এর Bottom-এ Stop Loss ছোট করে নেওয়া তাঁর মতে Risky। Price Stop Loss সামান্য স্পর্শ করেই উপরে চলে যেতে পারে। Sector Support থাকলেও Stop Loss-এর নিয়ম পরিবর্তন হবে না; আগের Structure অনুযায়ী Stop Loss একই জায়গায় থাকবে।
+
+**2:01:24 — Reversal Pattern-এ Base Candle না থাকলে Zone Marking**
+
+আরেকজন শিক্ষার্থী জানতে চান, Reversal Pattern-এ Leg-out খুব Explosive হলেও Base Candle না থাকলে Zone Mark করা যায় কি না এবং কীভাবে Mark করতে হবে।
+
+বক্তা বলেন, এ ধরনের Zone কাজ করতে পারে এবং কেউ কেউ Scalp করার জন্যও ব্যবহার করেন। তবে Marking-এর নিয়ম আগের আলোচনার মতোই থাকবে। উদাহরণে একটি Red Candle-এর পরে একটি Green Candle রয়েছে। দুই Candle-এর Closing ও অন্যান্য বৈশিষ্ট্য যাচাই করতে হবে; Green Candle-এর Closing ভালো হওয়া জরুরি।
+
+**2:02:06 — দুই Candle-এর Lower Body দিয়ে Marking**
+
+বক্তা ব্যাখ্যা করেন, দুইটি Candle-এর Lower Body তুলনা করতে হবে—কোন Candle-এর Body তুলনামূলকভাবে উপরে রয়েছে। সেই অনুযায়ী Zone Mark করা এবং Entry ও Stop Loss নির্ধারণ করা যায়। কিছু Trader এই ধরনের Setup Scalping-এর জন্য ব্যবহার করেন।
+
+তবে তিনি বলেন, Beginner-দের জন্য এত দ্রুত এই ধরনের Setup অনুসরণ করার পরামর্শ তিনি দেন না। কারণ এতে অনেকে শুধু দুইটি Candle দেখেই Zone শনাক্ত করার চেষ্টা করতে পারেন। দৃশ্যমান মূল DOCX পৃষ্ঠা ৪০-এর অংশ এখানে “অনেক মানুষ এই…” বক্তব্যের মাঝখানে শেষ হয়েছে; বাকিটুকু অনুমান করে যোগ করা হয়নি।
