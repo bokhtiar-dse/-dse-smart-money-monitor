@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.2  
+**Version:** 1.3  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
