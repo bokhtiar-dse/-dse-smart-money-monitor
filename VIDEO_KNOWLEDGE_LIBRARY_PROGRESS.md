@@ -1762,7 +1762,7 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 
 - Read original Hindi DOCX pages 71–75 directly from ChatGPT Library; raw source remains unchanged.
 - Appended Bangla translation pages 71–75; pages 1–70 preserved.
-- Translation commit: `4add74ae006dd349950094dae5641b3cabeb8655`.
+- Translation commit: `4add74ae006dd349950094dae5641b3cabeb8655`; timestamp completion correction commit: `a5c0ce73caefa98e1d69cf599a84dbc3259c9a22`.
 - Topics: RSI Positive/Negative Divergence marking; Price and RSI swing comparison; Bharat Forge, Axis Bank and Bank Nifty examples; Demand/Supply Zones remain the primary trade basis; Stochastic and RSI together still count as one additional point.
 - Original page 75 ends mid-discussion on evaluating a tested area; no continuation was invented.
 - Current translation completion: 75/78 pages. Next batch: original DOCX pages 76–78.
