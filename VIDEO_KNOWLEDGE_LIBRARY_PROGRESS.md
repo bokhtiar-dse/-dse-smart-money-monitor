@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
+| 18 — Gap Theory | Yes, 45 pages | 5/45 pages | In progress; pages 1–5 committed and verified | Pending until translation complete | Pending until translation complete |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1450,3 +1450,13 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Trading Strategy Research created: `04_Trading_Strategy_Research/Episode_16_Trading_Strategy_Research.md`; commit `785b126cd4e50a935e210af263a3681ca4e7491e`; fetched back and verified.
 - Research preserves the approved 13-point maximum. Sector Support remains 1 point; no new score or automatic trading rule is approved.
 - Master Index and README links were updated, fetched back and verified.
+
+
+## Episode 18 translation checkpoint — pages 1–5 — 2026-12-24
+- Raw source: `Hindi Gap Theory _ Trading in the Zone _ Episode_ 18.docx` (45 pages), Library ID `file_000000004404921193cd5a4eda7b2799`; source remains unchanged.
+- Bangla translation created at `02_Bangla_Translations/Episode_18_Bangla_Translation.md`.
+- Pages 1–5 committed and fetched back for verification.
+- Source timestamps preserved: 0:27 through 15:57 (22 timestamps across pages 1–5).
+- Topics: Gap Up/Gap Down; Real/Fake Gap (speaker's claims attributed); Inside/Outside Gap; preliminary Novice Gap definition.
+- Technical Points Research and Trading Strategy Research pending until all 45 pages are translated.
+- Next batch: pages 6–10.
