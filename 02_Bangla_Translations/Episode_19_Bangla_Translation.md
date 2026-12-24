@@ -421,3 +421,145 @@ Entry কোথায় হবে, তা Candle-এর Closing Strength-এর �
 
 **অনুবাদ অগ্রগতি:** ১৫/৭৮ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ১৬–২০।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ১৬
+
+**33:45 — Selling Pressure দুর্বল এবং Higher Time Frame Supply Zone অক্ষত**
+
+আগের পৃষ্ঠার আলোচনা চালিয়ে বক্তা আরও দুটি ইতিবাচক দিক উল্লেখ করেন। প্রথমত, Selling Pressure খুব শক্তিশালী নয়। দ্বিতীয়ত, Price কোনো Higher Time Frame-এর Supply Zone-এ গিয়ে আঘাত করে ফিরে আসেনি।
+
+**34:26 — Higher Time Frame Supply Zone-এ আঘাত করলে সতর্কতা বাড়াতে হবে**
+
+বক্তা বলেন, Price যদি Monthly বা Quarterly Supply Zone-এ গিয়ে আঘাত করে ফিরে আসত, তাহলে Long Trade নিয়ে আরও বেশি Conservative হতে হতো। উদাহরণ হিসেবে তিনি একটি শক্তিশালী Quarterly Supply Zone দেখান। Monthly Chart-এ Trend প্রায় Sideways এবং Monthly Location-ও রয়েছে।
+
+Weekly Chart-এ দুটি Level দেখা যাচ্ছে। বক্তা প্রথমে উপরের Level নিয়ে আলোচনা করেন। MIT Trade খুঁজতে গিয়ে তিনি Quarterly Chart-এ একটি Proper Supply Zone দেখতে পান—Rally–Base–Drop (RBD) Pattern।
+
+**35:06 — Quarterly Supply ও Monthly Trend বিবেচনায় Short Setup**
+
+বক্তা বলেন, Quarterly Supply Zone-এর প্রেক্ষাপটে Short Trade বিবেচনা করতে হলে Monthly Chart-এ Downtrend থাকা দরকার। কিন্তু এখানে Monthly Trend Sideways ধরনের। Weekly Chart-এ ভালো Execution Structure রয়েছে; একটি Level পুরোপুরি বিবেচনায় না এলেও সেটি খুব দূরে নয়। তাই দুটি Level Merge করলে একটি ভালো Setup পাওয়া যেতে পারে।
+
+তিনি বোঝান, এই বিশ্লেষণের যুক্তি শুধু এই Stock-এর জন্য নয়; অন্য Stock-এও একইভাবে প্রয়োগ করা যায়। Price যদি Higher Time Frame Supply Zone-এ আঘাত করে নিচে নেমে আসত, তাহলে আগের Long Trade-এর জন্য পরিস্থিতি অবশ্যই বেশি সমস্যাজনক হতো।
+
+**35:47 — Higher Time Frame Supply থেকে Selling Pressure এলে Execution-only সিদ্ধান্ত যথেষ্ট নয়**
+
+বক্তা বলেন, Quarterly বা Monthly Supply Zone-এ Price আঘাত করে ফিরে এলে Price পুরো Range-এর যেকোনো জায়গা থেকে নিচে নামতে পারে। তখন শুধু ছোট Time Frame-এর Execution-এর ওপর নির্ভর করে Entry নেওয়া ঠিক হবে না।
+
+তিনি উদাহরণটি বোঝাতে মহাভারতের উপমা ব্যবহার করেন: শক্তিশালী Higher Time Frame Supply থেকে Price এলে পুরো Range-জুড়ে Selling Pressure কাজ করতে পারে; ফলে শুধু একটি নির্দিষ্ট ছোট Level-এর ওপর নির্ভর করা ঝুঁকিপূর্ণ। বর্তমান উদাহরণে Price ওই Supply Zone-এ আঘাত করেনি, তাই আগের মতো পরিস্থিতি তৈরি হয়নি। তবে Price Movement কিছুটা অস্পষ্ট ও অগোছালো।
+
+---
+
+## মূল DOCX পৃষ্ঠা ১৭
+
+**35:47 — অস্পষ্ট Price Action-এর মধ্যেও Entry Risk মূল্যায়ন**
+
+আগের পৃষ্ঠার বক্তব্যের ধারাবাহিকতায় বক্তা বলেন, Demand Zone-এ Golden Crossover-ও দেখা যাচ্ছে। এসব বিষয় বিবেচনা করে Entry-এর Risk নেওয়া যেতে পারে কি না, সেটি বিচার করতে হবে।
+
+**36:28 — Entry Confirmation, Stop Loss ও Target নির্বাচন**
+
+বক্তা বলেন, Entry-এর জন্য Body-to-Wick Confirmation ব্যবহার করা যেতে পারে; Wick-to-Wick বিবেচনা করলেও সমস্যা নেই। Body-to-Wick পদ্ধতিতে সংশ্লিষ্ট Candle-এর Body ইতিমধ্যে Level অতিক্রম করেছে—এমন পরিস্থিতি দেখা যাচ্ছে। Wick-to-Wick ধরলেও Entry ও Target কীভাবে নির্ধারণ করা হবে, তা বিবেচনা করতে হবে।
+
+তিনি আশপাশে কোনো Supply Zone আছে কি না দেখে Conservative Target নেওয়ার কথা বলেন। Downtrend-এর মধ্যে Trade করলে কেউ চাইতে পারেন, সামান্য লাভ হলেও দ্রুত Exit করতে। উদাহরণে কাছাকাছি একটি Target-এ প্রায় 2:1 Risk–Reward Ratio পাওয়া যেতে পারে। তবে Consolidation চলতে থাকলে Breakout হয়ে Price-এর মধ্যে ভালো Rally-ও আসতে পারে।
+
+**37:10 — Downtrend-এ Trade নিতে হলে সমর্থনকারী কারণগুলো একসঙ্গে দেখতে হবে**
+
+বক্তা বলেন, সব Parameter একসঙ্গে মিশে গেলে সিদ্ধান্ত নেওয়ার সময় কোন বিষয়গুলো Trade-এর পক্ষে এবং কোনগুলো বিপক্ষে—সেগুলো আলাদা করে দেখতে হবে।
+
+Downtrend-এর মধ্যেও Trade করা সম্ভব, কিন্তু কিছু শক্তিশালী Supporting Factor থাকা দরকার। এই উদাহরণে Location-এর Closing ভালো, Execution-এর Closing-ও ভালো। Price Monthly বা Quarterly Supply Zone-এ আঘাত করে ফিরে আসেনি। Selling Pressure-ও খুব অগোছালো বা শক্তিশালী নয়।
+
+Price বারবার EMA-তে বাধা পেয়েছে, কিন্তু শেষ পর্যন্ত EMA-এর ওপরে Close করার চেষ্টা করছে। ফলে Daily EMA-ও হয়তো বড় বাধা তৈরি করবে না। পাশাপাশি Golden Crossover-ও একটি ইতিবাচক দিক।
+
+**37:51 — Downtrend-এর Trade-কে আলাদা শ্রেণিতে রেখে ফলাফল যাচাই**
+
+বক্তা আগের পরামর্শটি পুনরায় বলেন: Downtrend-এ Trade না নেওয়াই যদি নিয়ম হয়, তাহলে সেটি পরিষ্কারভাবে এড়িয়ে চলুন। আর যদি কিছু Trade নিতে চান, তাহলে এ ধরনের Supporting Factor-যুক্ত Setup বিবেচনা করুন।
+
+তিনি উদাহরণ হিসেবে বলেন, ১০০টি Trade-এর মধ্যে এ ধরনের ১০টি Trade আলাদাভাবে বিবেচনা করে ফলাফল যাচাই করা যেতে পারে—কতগুলো সফল হয় এবং কতগুলো ব্যর্থ হয়। এরপর তিনি SBI Card-এর উদাহরণে যান, যেখানে আবার দুটি কাছাকাছি Demand Zone দেখা যাচ্ছে। আগের নিয়ম অনুযায়ী দুটি Zone Merge করতে হবে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ১৮
+
+**38:31 — SBI Card-এ দুটি Demand Zone কেন Merge করা প্রয়োজন**
+
+বক্তা SBI Card-এর Chart-এ দুটি কাছাকাছি Demand Zone দেখান। কেন Merge করা হচ্ছে, তা বোঝার জন্য তিনি Higher Time Frame থেকে বিশ্লেষণ শুরু করেন।
+
+Yearly Time Frame-এ বিষয়টি স্পষ্ট না হওয়ায় তিনি Half-Yearly Chart-এ যান। সেখানে Price একটি Half-Yearly Demand Zone থেকে এসেছে এবং সেই Zone-এর Support পেয়েছে। Half-Yearly Chart-এ একটি Supply Zone-ও আছে; সেটি Proper বা খুব শক্তিশালী Supply Zone নয়, তবে কিছুটা Supply উপস্থিত রয়েছে।
+
+এরপর আরও ছোট Time Frame-এ Quarterly Chart দেখা হয়। Price Quarterly Demand Zone-এর কাছাকাছি Area থেকে এসেছে। Quarterly Chart-এ শক্তিশালী Supply স্পষ্ট নয়।
+
+**39:12 — Half-Yearly ও Monthly Supply Pressure উপেক্ষা করা যাবে না**
+
+বক্তা বলেন, Yearly থেকে Monthly পর্যন্ত বিশ্লেষণ করলে বোঝা যায়, Half-Yearly Chart-এ কিছু Supply ছিল, যদিও সেটি খুব শক্তিশালী নয়। Monthly Chart-এ Supply Zone আরও স্পষ্ট; Price ওই Zone-এ আঘাত করেই নিচে এসেছে।
+
+এমন পরিস্থিতিতে দুর্বল Level-এ Short Trade নেওয়া উচিত নয়। কিন্তু Price যে Higher Time Frame-এর Selling Pressure—বিশেষ করে Monthly ও Half-Yearly Supply—থেকে ফিরে এসেছে, সেটিও উপেক্ষা করা যাবে না।
+
+তিনি আগের Consigner উদাহরণের সঙ্গে তুলনা করে বলেন, বর্তমান উদাহরণে Higher Time Frame Supply-এর প্রভাব রয়েছে। Monthly Location-এ MIT Trade নেওয়ার কথা ভাবলেও সেখানে কিছু দুর্বলতা আছে: Area-টি অগোছালো এবং Closing-ও ভালো নয়। তবু বিশ্লেষণের সুবিধার্থে সেটিকে Location হিসেবে Mark করা যায়।
+
+**39:53 — Weekly Downtrend-এ Demand Zone ব্যর্থ হওয়ার ঝুঁকি**
+
+Weekly Chart-এ Trend স্পষ্টভাবে Downtrend। তাই Weekly Demand Zone কাজ না করলে অবাক হওয়ার কিছু নেই। Price Higher Time Frame Supply Zone-এ আঘাত করে নিচে এসেছে এবং শক্তিশালী Downtrend-এর মধ্যে রয়েছে।
+
+বক্তা বলেন, এ অবস্থায় Double IT Trade Mark করলেও একই Aggressive বনাম Conservative সিদ্ধান্তের প্রশ্ন আসে। Yearly ও Quarterly Supply-তে Price আঘাত করার পর যে Movement হওয়ার কথা ছিল, তা ইতিমধ্যে এসেছে। সুতরাং ওই Supply থেকে Selling Pressure আসার পর নতুন করে Long Trade নেওয়ার যুক্তি দুর্বল।
+
+---
+
+## মূল DOCX পৃষ্ঠা ১৯
+
+**40:34 — শক্তিশালী Selling Pressure-এর পর Long Trade কেন ঝুঁকিপূর্ণ**
+
+বক্তা বলেন, Price শক্তিশালী Supply Zone-এ আঘাত করে সেখান থেকে নিচে এসেছে। এই Selling Pressure-এর পর একই Area থেকে Long Trade কীভাবে সফল হবে, তা প্রশ্নসাপেক্ষ।
+
+কোনো WIT Setup হয়তো কখনো 2:1 Risk–Reward Ratio দিয়েছে—এমন সম্ভাবনা উড়িয়ে দেওয়া হচ্ছে না। কারণ Price-ও একটি Green Candle তৈরি করে উপরে যাওয়ার চেষ্টা করেছে। ১২৫ মিনিটের Time Frame-এ কেউ হয়তো ছোট একটি Movement নিয়ে বের হয়ে যেতে পেরেছেন। কিন্তু একটি ছোট Movement মানেই পুরো Trend বা Direction পরিবর্তন হয়ে গেছে—এমন নয়।
+
+**41:15 — Top-down Approach এবং দীর্ঘমেয়াদি Vision-এর উপমা**
+
+বক্তা Top-down Approach বোঝাতে একটি Startup বা প্রতিষ্ঠানের Vision-এর উদাহরণ দেন। একটি প্রতিষ্ঠান শুধু Course বিক্রি করে অর্থ আয় করেই কার্যক্রম বন্ধ করে দিতে পারে। সে ক্ষেত্রে Support, Mentorship বা অতিরিক্ত সেবা দেওয়ার প্রয়োজনীয়তা হয়তো বিবেচনা করবে না।
+
+অন্যদিকে, যদি প্রতিষ্ঠানের বড় Vision থাকে—বাজারে এমন কিছু তৈরি করা, যা আগে কেউ করেনি—তাহলে শুধু দৈনন্দিন কাজ শেষ করলেই হবে না। দীর্ঘমেয়াদি লক্ষ্য কী, এক বছর বা দুই বছর পর কোথায় পৌঁছাতে হবে, সেটিও পরিষ্কার থাকা দরকার।
+
+বক্তা GTF-এর উদাহরণ দিয়ে বলেন, বড় Vision থাকলে Product Planning-ও সেই লক্ষ্য অনুযায়ী করতে হয়: কোন নতুন Feature চালু হবে, কীভাবে ব্যবহারকারীদের সেবা দেওয়া হবে, ইত্যাদি।
+
+**41:55 — Stock বিশ্লেষণেও Higher Time Frame-এর Vision বুঝতে হবে**
+
+একইভাবে কোনো Stock-এর ভবিষ্যৎ বুঝতে শুধু Daily বা Weekly Time Frame দেখলে চলবে না। প্রথমে Stock-এর বড় Picture বা Top-down Structure বুঝতে হবে।
+
+Yearly, Half-Yearly এবং Quarterly Chart দেখে Stock-এর সামগ্রিক অবস্থান ও সম্ভাব্য দিক বোঝার চেষ্টা করতে হবে। তা না হলে Weekly Chart-এ ভালো Demand Zone বা Rally–Base–Rally Pattern দেখা গেলেও সেটি ভেঙে যেতে পারে।
+
+বক্তা বলেন, নিচের Level থেকেও ভালো Movement এসেছে—এমন উদাহরণ রয়েছে। তবে শুধু ওই Movement দেখে বড় Trend সম্পর্কে সিদ্ধান্ত নেওয়া ঠিক নয়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২০
+
+**42:37 — Movement হয়েছে মানেই Trade-এর Risk–Reward যথেষ্ট নয়**
+
+বক্তা Chart-এর দুটি Price Range তুলনা করেন। একটি Range প্রায় 780 পর্যন্ত এবং অন্য জায়গা থেকে Price প্রায় 840 পর্যন্ত উঠেছে। অর্থাৎ কিছু Movement হয়েছে। কিন্তু পুরো Structure একসঙ্গে Trade করলে হয়তো 2:1 বা 3:1 Risk–Reward Ratio পাওয়া যাবে না।
+
+তিনি বলেন, এখানে মূল আলোচনা Monthly Location-কে Trade করা নিয়ে। Monthly Location নিজে খুব শক্তিশালী নয় এবং Weekly Trend-ও শক্তিশালী Downtrend। শুধু Location-এর Support পেয়েছে বলে সরাসরি Entry নেওয়া উচিত নয়। কোনো Trade হয়তো ঘটনাক্রমে 2:1 দিতে পারে, কিন্তু সেটি নিশ্চিত নয়।
+
+**43:17 — Target সামান্য ব্যবধানে Miss হলেও Trade-কে সফল বলা যাবে না**
+
+বক্তা বলেন, Entry ও Stop Loss নির্ধারণের পর 2:1 Target যদি সামান্য ব্যবধানে—যেমন কয়েক পয়সার জন্য—Miss করে এবং পরে Price নিচে নেমে Stop Loss Hit করে, তাহলে সেটিকে 2:1 সফল Trade বলা যাবে না। শেষ পর্যন্ত Stop Loss Hit হলে Trade-টি Loss হিসেবেই গণ্য হবে।
+
+তাই দুর্বল Level-এ অপ্রয়োজনীয় Risk নেওয়ার দরকার নেই। Golden Crossover, ভালো Closing এবং আরও কিছু Supporting Factor থাকলেও Price Higher Time Frame Supply Zone-এ আঘাত করে ফিরে এসেছে এবং Trend Down হয়ে গেছে। এই অবস্থায় Downtrend-এর মধ্যে ওই Area-তে Risk নেওয়া উচিত নয়।
+
+**43:59 — কোন Level-এ Movement এসেছে, আর কোনটিতে আসেনি**
+
+বক্তা দেখান, কিছু Level-এ Market Support-এর কারণে Movement হয়েছে। উপরের একটি Area-তে Entry পাওয়া গেছে এবং সেখান থেকে Price কিছুটা চলেছে। কিন্তু পাশের অন্য Level-গুলো থেকে উল্লেখযোগ্য Movement আসেনি।
+
+এর কারণ হিসেবে তিনি Monthly Supply Zone-এর Proximal Line-এর খুব কাছাকাছি অবস্থানকে দেখান। Price উপরে উঠলেও Supply Zone-এর প্রভাব সব Level-এ সমানভাবে কাজ করেনি।
+
+তাই Downtrend-এর মধ্যে Trade করতে চাইলে হয় একটি পরিষ্কার Setup-এর জন্য অপেক্ষা করতে হবে, নয়তো কাছাকাছি দুটি Level Merge করে তাদের মাঝামাঝি Entry বিবেচনা করতে হবে। দুটি Level Merge করলে Entry ও Stop Loss অপ্রয়োজনীয়ভাবে অনেক দূরে চলে যাবে বলে মনে হলে, মাঝামাঝি Entry রাখা যেতে পারে।
+
+**44:39 — দুটি Level-এর মাঝামাঝি Entry এবং Stop Loss**
+
+বক্তা বলেন, দুটি Level-এর মাঝামাঝি Entry-তেই Price এসে Hit করেছে এবং সেখান থেকে Movement শুরু হয়েছে। Stop Loss আগের নির্ধারিত অবস্থানেই থাকবে; সেটি পরিবর্তন করা হচ্ছে না। Target 2:1 নির্ধারণ করা হয়েছে।
+
+মূল DOCX পৃষ্ঠা ২০-এর দৃশ্যমান অংশে বক্তব্য 44:39-এ অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী বাক্য বা ফলাফল অনুমান করে যোগ করা হয়নি।
+
+---
+
+**অনুবাদ অগ্রগতি:** ২০/৭৮ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ২১–২৫।
