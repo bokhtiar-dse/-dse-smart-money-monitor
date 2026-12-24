@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, 45 pages | 35/45 pages | In progress; pages 1–35 committed and verified | Pending until translation complete | Pending until translation complete |
+| 18 — Gap Theory | Yes, 45 pages | 40/45 pages | In progress; pages 1–40 committed and verified | Pending until translation complete | Pending until translation complete |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1539,3 +1539,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Source page 35 ends during the explanation of Rollover Gap; no continuation was invented.
 - Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
 - Next batch: pages 36–40.
+
+
+## Episode 18 translation checkpoint — pages 36–40 — 2026-12-24
+
+- Original Hindi DOCX pages 36–40 read directly from Library file `file_000000004404921193cd5a4eda7b2799`; raw source remains unchanged.
+- Bangla translation pages 36–40 appended to `02_Bangla_Translations/Episode_18_Bangla_Translation.md`; previous pages 1–35 preserved.
+- Translation commit: `452e9b9f0b747cc23eb776d4b15f8876bd32dc8a`.
+- Read-back verification: PASS — exactly 40 sequential page headings (1–40); all 19 timestamps from pages 36–40 present.
+- Source timestamps: 1:49:51, 1:50:33, 1:51:14, 1:51:54, 1:52:35, 1:53:17, 1:53:57, 1:54:37, 1:55:18, 1:55:58, 1:56:44, 1:57:25, 1:58:06, 1:58:48, 1:59:29, 2:00:01, 2:00:42, 2:01:24, 2:02:06.
+- Topics: Real/Inside/Outside Gap, Novice vs Pro Gap, four Gap applications, Window Gap and multiple Origins, supply-zone reactions, and Q&A on entry/stop-loss and reversal-zone marking.
+- Source page 40 ends mid-sentence after “बहुत सारे लोगों ने यह…”; no continuation was invented.
+- Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
+- Next batch: pages 41–45.
