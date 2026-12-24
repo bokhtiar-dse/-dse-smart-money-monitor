@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.3  
+**Version:** 1.4  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -399,5 +399,106 @@
 |---|---|---|---|
 | 2026-12-24 | Episode 9 — Trading Style / Emotions | Reviewed the 62-page raw Hindi transcript; catalogued Entry Types 1–3, Zone Authenticity and reaction-derived Zones, AIT/DIT/WIT/MIT trade styles, Market/Sector support, quality-first rejection mindset, and emotional resilience / review practices. Added cross-episode consistency questions. | Source research only; no Rule added or activated. |
 
-**End of Research Questions & Findings — Version 1.3**
+
+## 6. Episode 10 — “Risk Management in Stock Market” Source Research Inventory
+
+**Source document:** `Hindi Risk Management in Stock Market _ Trading in the Zone _ Episode_ 10.docx`  
+**Library file ID:** `file_00000000ab9092118d6f55de01489598`  
+**Source length:** 59 pages; raw Hindi transcript; approximately 2 hours 41 minutes.  
+**Review date:** 2026-12-24  
+**Research status:** SOURCE TEACHING INVENTORY — NOT AN APPROVED RULE SET.  
+**Scope:** Position sizing, risk per trade, risk–reward, trade selection, capital management, practice-trade validation, trading discipline and MTF reassessment. This section does not change any Applied Rule.
+
+### 6.1 Source Teaching Inventory
+
+| ID | Source timestamp | Source teaching / finding | Boundary / notes |
+|---|---|---|---|
+| E10-SR-01 | Approx. 10:00–15:10 | Position size is determined using the monetary risk allowed and the distance between Entry and Stop-loss, rather than choosing an arbitrary share quantity. | The exact transcript timestamp should be rechecked against the raw source before quoting as a precise citation. |
+| E10-SR-02 | Approx. 15:10–16:36 | The instructor presents 1% of Capital as an initial risk-per-trade example for beginners, with gradual increases (including 1.5% and 2%) as experience develops. | This is instructor guidance, not an approved DSE risk limit or individualized recommendation. |
+| E10-SR-03 | Approx. 17:18–20:07 | Quantity is illustrated as Risk Amount divided by the absolute Entry-to-Stop-loss price difference. | Practical implementation must also account for whole-share constraints, fees, taxes, slippage, liquidity and available cash. |
+| E10-SR-04 | Approx. 20:07 onward | A 2:1 Risk:Reward relationship is used as a baseline example: potential reward is at least twice the Entry-to-Stop-loss risk. | This does not establish that every technically qualified DSE setup can realistically achieve 2:1 after costs. |
+| E10-SR-05 | Approx. 32:00–34:00 | Respect the predefined Stop-loss rather than allowing a losing trade to expand in the hope of recovery. | Exact stop execution, gap-through-stop and liquidity handling require DSE-specific research. |
+| E10-SR-06 | Approx. 40:53–42:17 | Evaluate a method over a meaningful sample of trades rather than judging it from a few outcomes; the episode uses a 100-trade exercise. | “100 trades” is source teaching, not a statistically sufficient sample in every context or an approved Engine validation standard. |
+| E10-SR-07 | Approx. 1:03–1:08 | The instructor discusses limiting the initial monthly activity to a small number of selected trades (example: up to 10) and prioritizing quality. | Illustrative learning guidance; not a universal monthly quota. |
+| E10-SR-08 | Approx. 1:07–1:08 | A minimum 2:1 Risk:Reward is presented as a trade-selection filter. | Target selection and probability of target achievement still need independent validation. |
+| E10-SR-09 | Approx. 1:08–1:38 | Spreadsheet examples compare outcomes at different assumed win rates, including 50%, 60% and 70%, under stated Risk:Reward assumptions. | Mathematical scenarios only; not evidence that those win rates or returns will occur. |
+| E10-SR-10 | Approx. 1:25–1:30 | Higher reward multiples (e.g. 3:1 or 4:1) may be considered when the setup and available price path support them. | No universal method for forecasting or selecting higher targets is established here. |
+| E10-SR-11 | 1:38:23–1:42:31 | The instructor rejects rigidly dividing Capital into fixed percentages for AIT/DIT, WIT and MIT (examples such as 20/30/50), arguing that opportunities vary by market condition and style. | Source opinion; does not itself define a safe portfolio allocation or exposure ceiling. |
+| E10-SR-12 | 1:41–1:45 onward | Capital should be available for the best qualifying opportunities across styles rather than remaining unused because of rigid style-specific buckets. | Must be reconciled with simultaneous-position risk and concentration limits. |
+| E10-SR-13 | Approx. 1:43 onward | Do not accumulate low-quality or unnecessary trades merely to keep capital deployed; poor selections can leave insufficient capital for better setups. | Quality-first principle; no quantitative trade-count threshold. |
+| E10-SR-14 | Approx. 1:45–1:52 onward | Selective trading may mean only one or a few positions are active at a time; the instructor argues that high-quality setups reduce unnecessary simultaneous trades. | Not a hard maximum number of open positions. |
+| E10-SR-15 | Approx. 1:57 onward | During learning, use a small amount of capital / lower risk so early mistakes have limited consequences. | No universally safe “learning capital” amount is specified. |
+| E10-SR-16 | Approx. 1:57–2:35 | The instructor recommends a structured 100-trade practice period, reviewing mistakes and gradually improving execution. | The episode's examples include assumed accuracy and return calculations; these are not guarantees. |
+| E10-SR-17 | Approx. 1:54–2:35 | Record trading mistakes and lessons, and make a commitment not to repeat the same mistake. | Manual journal / discipline guidance; no automated scoring rule is defined. |
+| E10-SR-18 | 2:33:58–2:34:42 | The instructor discourages Margin Trading, arguing that selective quality trades should not require borrowing / margin. | This is source guidance; DSE product, broker and regulatory constraints require separate verification. |
+| E10-SR-19 | 2:36:03–2:36:44 | Recheck the relevant higher-timeframe trend when price reaches the execution area; if the context has changed, reconsider or reject the setup. | MTF source teaching; exact refresh trigger and Engine behaviour remain undefined. |
+| E10-SR-20 | 2:38:50 onward | Avoid placing the entire Capital into one stock; a narrow Entry-to-Stop-loss distance can produce a large share quantity and use much of the available cash even when monetary risk is controlled. | Capital utilisation and loss exposure are different: position value may be large while planned stop risk is smaller, but gap/slippage can exceed planned risk. |
+
+### 6.2 Formulae shown by the source teaching
+
+**Risk Amount**
+[
+RiskAmount = AccountCapital 	imes RiskRate
+]
+
+**Pre-cost share quantity**
+[
+Quantity = rac{RiskAmount}{|EntryPrice-StopLossPrice|}
+]
+
+**Reward-to-Risk**
+[
+R:R = rac{|TargetPrice-EntryPrice|}{|EntryPrice-StopLossPrice|}
+]
+
+These are mathematical representations of the episode's examples, not approved production formulas. A DSE implementation would need to include transaction costs, whole-share rounding, available cash, liquidity, slippage, gap risk and any applicable market/broker restrictions.
+
+### 6.3 Research questions and DSE implementation gaps
+
+| Research ID | Question | Why it matters | Current status |
+|---|---|---|---|
+| E10-RQ-01 | Is 1% Risk per Trade suitable for DSE Equity Cash, and should risk rate vary by liquidity, volatility or trading style? | Prevents importing an unvalidated percentage from another market. | Open; no user-approved risk percentage. |
+| E10-RQ-02 | Should risk be calculated on account equity, deployable cash, or another defined capital base? | Defines the denominator for position sizing. | Open. |
+| E10-RQ-03 | How should fees, taxes, slippage, whole-share rounding and partial fills enter the quantity formula? | Required for realistic planned-loss estimates. | Open; DSE-specific cost schedule and execution assumptions required. |
+| E10-RQ-04 | Is 2:1 a hard minimum for all setups, or does target selection depend on Supply/Demand structure, Location, liquidity and timeframe? | Avoids rejecting or accepting trades on an unvalidated universal ratio. | Open; source teaching only. |
+| E10-RQ-05 | How should stop gaps, price limits, illiquidity and failure to execute at the planned Stop-loss be modelled? | Actual loss can exceed planned risk. | Open; DSE backtesting and stress tests required. |
+| E10-RQ-06 | Should there be a maximum combined open risk across simultaneous positions? | Per-trade risk alone does not control portfolio-level exposure. | Open; episode does not supply a formula. |
+| E10-RQ-07 | How should correlated stocks / same-sector positions be treated when calculating combined exposure? | Multiple positions may share the same underlying market risk. | Open. |
+| E10-RQ-08 | What is the correct Capital base and position-sizing treatment for AIT, DIT, WIT and MIT when opportunities are unevenly distributed? | Tests the instructor's rejection of fixed style buckets against portfolio constraints. | Open; no allocation rule approved. |
+| E10-RQ-09 | Does the 100-trade practice recommendation mean 100 per style, per stock, or across the full strategy and stock universe? | Defines a meaningful validation sample. | Open. |
+| E10-RQ-10 | What performance statistics should be reviewed after the practice sample (expectancy, average R, drawdown, losing streak, costs, slippage)? | Accuracy alone does not establish profitability or robustness. | Open; validation protocol not yet approved. |
+| E10-RQ-11 | Is the suggested monthly trade count (e.g. 10) an illustrative learning limit or a strategy-specific constraint? | Avoids turning an example into a rigid Engine filter. | Open; source guidance only. |
+| E10-RQ-12 | How should MTF trend be refreshed at the moment price reaches the Execution Zone, and which candle must be closed? | Prevents use of stale or unfinished higher-timeframe context. | Open; reconcile with Episode 7 and existing MTF research. |
+| E10-RQ-13 | How should single-stock concentration and high cash utilisation be limited independently of planned stop risk? | A position can consume most available cash even if planned stop risk appears modest. | Open. |
+| E10-RQ-14 | Does the project's Core 7/7 qualification gate remain independent of Risk/Reward and Position Sizing filters? | Prevents risk filters from being confused with technical setup qualification. | Consistency review required; no change to Core gate. |
+
+### 6.4 Important interpretation boundaries
+
+1. The instructor's spreadsheet projections are scenario calculations based on assumed trade count, win rate, risk rate and reward multiple. They are not verified performance data, a promise of return, or a reliable forecast.
+2. A high win rate is not sufficient by itself; costs, average win/loss, gaps, slippage and drawdown must also be evaluated.
+3. Position value / cash utilisation is not the same as planned stop risk. However, planned risk can be exceeded by gaps, illiquidity or execution failure.
+4. Rejecting fixed AIT/DIT/WIT/MIT capital buckets does not mean deploying all available capital or ignoring portfolio-level risk.
+5. A 100-trade exercise is a source recommendation, not a validated statistical sufficiency threshold.
+6. “Up to 10 trades per month” is an example of selective activity, not an approved software limit.
+7. The 1%, 1.5%, 2%, 2:1, 3:1 and 4:1 figures remain source examples / teaching until separately assessed for DSE conditions and explicitly decided by the user.
+8. No risk percentage, minimum RR, monthly trade cap, maximum concurrent positions, capital allocation, margin policy or position-sizing Engine Rule is approved by this entry.
+9. No change is made to Technical Points, Core 7/7 qualification, Optional Points, Freshness, Strength, Time at Base or approved FR-DZ-001.
+10. This research is educational source analysis, not personalized investment advice.
+
+### 6.5 Next research actions
+
+1. Verify exact timestamps and examples against the raw Episode 10 transcript before finalizing any candidate Rule wording.
+2. Research DSE-specific trading costs, liquidity, price-limit / gap behaviour, order execution and applicable product constraints.
+3. Design a risk-validation framework covering per-trade risk, combined open risk, concentration, drawdown, losing streaks and realistic execution costs.
+4. Compare Episode 10 risk teachings with Episodes 4, 7, 8 and 9, especially Target / RR, MTF refresh, Core 7/7 and Trading Styles.
+5. Present evidence and limitations to the user, then ask whether any finding should become a Proposed Rule. Do not add any Rule automatically.
+
+### 6.6 Research log
+
+| Date | Topic | Update | Rule status |
+|---|---|---|---|
+| 2026-12-24 | Episode 10 — Risk Management in Stock Market | Reviewed the 59-page raw Hindi transcript; catalogued position sizing, risk-per-trade examples, RR, stop-loss discipline, trade-count and 100-trade practice guidance, AIT/DIT/WIT/MIT capital management, margin avoidance, concentration and MTF reassessment. Added DSE-specific open research questions and interpretation boundaries. | Source research only; no Rule added or activated. |
+
+
+**End of Research Questions & Findings — Version 1.4**
 
