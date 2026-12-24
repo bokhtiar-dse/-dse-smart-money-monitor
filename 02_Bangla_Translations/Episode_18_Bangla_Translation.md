@@ -857,3 +857,138 @@ Price সেই এলাকা থেকে Reaction দেখিয়েছে �
 
 **অনুবাদ অগ্রগতি:** ২৫/৪৫ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ২৬–৩০।
+
+
+## মূল DOCX পৃষ্ঠা ২৬
+
+**1:19:06 — Top-down Approach অনুযায়ী দুর্বল জায়গায় Short Trade নয়**
+
+বক্তা আগের উদাহরণের ধারাবাহিকতায় বলেন, এখানে যে Application দেখা যাচ্ছে, সেটিকে সাময়িক বা দুর্বল বলে ধরে নিয়ে Sell করার প্রশ্নই আসে না। Top-down Approach পরিষ্কারভাবে বুঝতে হবে। Nifty Bank-এ MIT Trade চলছিল এবং Market-এ Selling Pressure থাকলেও Price-কে থামানোর মতো কাছাকাছি কোনো ভালো Supply Zone দেখা যাচ্ছিল না। তাই শুধু কয়েকটি Base Candle তৈরি হয়েছে বলে সেখানে Short Trade নেওয়া যুক্তিযুক্ত নয়।
+
+তিনি জানান, ওই দিন শুধু Nifty Bank নয়, HDFC Bank ও ICICI Bank-সহ একাধিক Instrument-এ MIT Trade ছিল। এরপর Nifty Bank-এর একটি পুনরাবৃত্ত Market Behaviour দেখানোর কথা বলেন।
+
+**1:19:48 — সোমবার Supply Zone-এ Gap Up Open হলে Selling Pressure আসতে পারে**
+
+বক্তা বিশেষভাবে সোমবারের Gap Up Opening-এর বিষয়ে সতর্ক করেন। কোনো Instrument সোমবার সরাসরি Supply Zone-এর মধ্যে Gap Up Open হলে সেখান থেকে বড় Selling Pressure আসতে পারে—এমন ঘটনা তিনি বহুবার লক্ষ্য করেছেন।
+
+তাঁর উদাহরণে, Weekend-এ SGX Nifty ভালো Positive থাকলে সোমবার Bank Nifty ও Nifty Gap Up Open করতে পারে এবং সরাসরি Supply Zone-এ পৌঁছাতে পারে। তখন ওই Zone থেকে Selling Pressure তৈরি হওয়ার সম্ভাবনা থাকে।
+
+তিনি Covid-সময়ের Market Recovery-এর একটি উদাহরণ দেন। অনেক Stock-এ একই দিনে Recovery হয়েছিল। কিন্তু পরের Candle Green হওয়ার পর Gap Down Open হয় এবং Price-এ ধারাবাহিক Red Candle তৈরি হতে থাকে। এতে Selling Pressure স্পষ্ট হয়।
+
+বক্তা Green Candle-টির Buying Origin চিহ্নিত করেন। তাঁর ব্যাখ্যায়, ওই Green Candle-এর উপরের Origin এলাকায় Buyer ও Seller-এর লড়াই হয়েছিল; পরে সেখান থেকেই Selling Pressure শক্তিশালী হয়। ফলে ওই Origin Area-টি গুরুত্বপূর্ণ হয়ে ওঠে।
+
+**1:21:09 — ৩১ আগস্টের Nifty Bank Gap Up ও Novice Gap Entry**
+
+বক্তা Daily Chart-এ ধারাবাহিক Gap Up Opening-এর উদাহরণ দেখান। ২৮ আগস্ট শুক্রবারের Candle ভালোভাবে Close হয়েছিল। এরপর ৩১ আগস্ট সোমবার Gap Up Opening-এর মাধ্যমে Novice Gap-এর মধ্যে Entry পাওয়া যায়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৭
+
+**1:21:51 — Gap Up Supply Zone-এ Bull Trap তৈরি করতে পারে**
+
+বক্তা বলেন, ৩১ আগস্টের Gap Up Opening-এর পর Price সামান্য ওপরে গিয়ে Supply Zone-এ পৌঁছালে সেখান থেকে উল্লেখযোগ্য Selling Pressure আসে। আগের সপ্তাহজুড়ে Nifty Bank-এ ধারাবাহিক Green Candle ও Gap Up Movement দেখা গিয়েছিল। কিন্তু শুক্রবারের Closing-এর পর সোমবারের Gap Up Opening অনেক Bullish Trader-কে Trap করে।
+
+তিনি জানান, ওই দিনই Nifty Bank-এ Sharp Selling আসতে পারে বলে তিনি সতর্কবার্তা দিয়েছিলেন। এটি একবারের ঘটনা নয়; Nifty Bank-এর ইতিহাসে Supply Zone-এ Gap Up Open হওয়ার পর Selling Pressure আসার অনেক উদাহরণ রয়েছে।
+
+**1:22:38 — Pro Gap না হলেও শক্তিশালী Novice Gap into the Zone হতে পারে**
+
+বক্তা এমন একটি উদাহরণ দেখান যেখানে ধারাবাহিক Green Candle-এর মাধ্যমে Uptrend চলছিল। এরপর একটি Red Candle তৈরি হয় এবং সেই Red Candle-এর Opening বা উপরের অংশ সরাসরি Supply Zone-এ গিয়ে পড়ে।
+
+এখানে Pro Gap আছে কি নেই, সেটি মুখ্য নয়। Supply Zone শক্তিশালী এবং Price ওই Zone-এর মধ্যে Entry দিয়েছে—এই বিষয়টি গুরুত্বপূর্ণ। তাই এটি শক্তিশালী Novice Gap into the Zone-এর উদাহরণ হতে পারে।
+
+তিনি বলেন, সামান্য কয়েক পয়সার পার্থক্যকে অকারণে Gap Up বা Gap Down হিসেবে শ্রেণিবদ্ধ করার প্রয়োজন নেই। বাস্তব ও অর্থপূর্ণ Structure থাকলে সেটিই বেশি গুরুত্বপূর্ণ।
+
+**1:23:19 — Application-এর নাম নয়, Zone ও Entry-এর গুণমান গুরুত্বপূর্ণ**
+
+বক্তা আবারও দেখান যে Gap-এর মাধ্যমে Price Supply Zone-এ প্রবেশ করে Trap তৈরি করতে পারে। কেউ চাইলে উদাহরণটিকে Novice Gap into a Pro Gap বলতে পারেন; আবার Direction Change-এর দিক থেকেও ব্যাখ্যা করতে পারেন। কিন্তু শুধু Application-এর নাম বা সংজ্ঞা নিয়ে অতিরিক্ত বিতর্কের প্রয়োজন নেই।
+
+**1:24:00 — Pro শব্দ যোগ করলেই Trading Calculation বদলায় না**
+
+বক্তা বলেন, সেটিকে Novice Gap into the Zone বলা হোক বা Novice Gap into Pro Gap বলা হোক, শুধু “Pro” শব্দ যোগ করার কারণে মূল Trading Calculation বদলে যায় না। তাঁর কাছে গুরুত্বপূর্ণ হলো Supply Zone কতটা শক্তিশালী এবং Price একটি যথাযথ Gap-এর মাধ্যমে সেখানে Entry দিয়েছে কি না।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৮
+
+**1:24:42 — Higher Time Frame Demand Zone ছাড়া Gap দেখে Buy নয়**
+
+বক্তা Nifty Bank-এর পুরোনো Price Level-এর উদাহরণ দেখান। Daily Chart-এ একটি Rally–Base–Base–Rally Structure থেকে Demand Zone তৈরি হয়েছিল এবং সেখান থেকে বড় Downfall-এর পর Recovery এসেছিল। তিনি বলেন, Weekly ও Monthly Time Frame-এও ওই এলাকার আশপাশে ভালো Demand Zone পাওয়া যেতে পারে।
+
+ওই Zone-এর মধ্যে Entry প্রায় Novice Gap-এর মাধ্যমে পাওয়া গেলেও শুধু Gap দেখে Buy করা ঠিক হবে না। Gap খুব বড় ছিল না—এটি সমস্যা নয়; কিন্তু Daily Origin Demand Zone-এর পাশাপাশি Weekly ও Monthly Time Frame-এ শক্তিশালী Demand Zone রয়েছে কি না, সেটিও দেখতে হবে।
+
+**1:25:23 — Trendline ও Nearest Supply Zone-সহ সম্পূর্ণ Context যাচাই**
+
+বক্তা বলেন, Price-এর চারপাশে দুর্বল বা অপ্রাসঙ্গিক Trendline থাকলে এবং Price কেবল উপরে যাওয়ার চেষ্টা করলে Nearest Supply Zone-গুলো কীভাবে কাজ করতে পারে, সেটিও বিবেচনা করতে হবে। আগে শেখানো One-to-be-Aggressive ও One-to-be-Conservative পদ্ধতির কথাও তিনি উল্লেখ করেন।
+
+শুধু Gap Up বা Novice Gap-এর মাধ্যমে Entry পাওয়া গেছে বলে Random Buy করা যাবে না। আগের Top-down Approach অপরিবর্তিত থাকবে; Gap Application সেই বিশ্লেষণের পরে বিবেচিত হবে।
+
+তিনি আরও বলেন, Nifty Bank ছাড়াও অন্যান্য Stock-এ Supply Zone-এ Gap Up Open হয়ে সেখান থেকে Price নিচে নেমে যাওয়ার অনেক উদাহরণ পাওয়া যায়।
+
+**1:26:04 — Window Gap-এর ধারণা**
+
+বক্তা বলেন, আগের Application-গুলো আলাদা করে বারবার লেখার প্রয়োজন নেই; সেগুলো বোঝা উচিত। এরপর তিনি Window Gap নামে আরেকটি গুরুত্বপূর্ণ বিষয় আলোচনা শুরু করেন।
+
+তিনি এমন একটি Trade Situation-এর কথা বলেন যেখানে অনেক সময় Entry নেওয়ার ঠিক আগেই Price চলে যায়। ফলে Trader বিভ্রান্ত হন—কেন Entry-এর আগে Price দ্রুত সরে যাচ্ছে। বিষয়টি বোঝাতে তিনি একটি Red Candle, একটি Base Candle এবং তার পরের Green Candle-গুলোর উদাহরণ আঁকেন।
+
+**1:27:27 — Gap-সহ শক্তিশালী Candle Structure**
+
+বক্তা দুটি Candle Structure তুলনা করেন। দ্বিতীয় চিত্রে আগের Candle-গুলোর তুলনায় একটি Green Candle Gap রেখে অবস্থান করছে। তাঁর মতে, এই দ্বিতীয় Structure আরও শক্তিশালী হতে পারে।
+
+এখন প্রশ্ন হলো, এত শক্তিশালী Structure কীভাবে Marking করতে হবে—বিশেষ করে Entry কোথায় নির্ধারণ করা উচিত।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৯
+
+**1:28:07 — Window Gap-এর কারণে Entry Miss হতে পারে**
+
+বক্তা বলেন, Wick-to-Wick Entry রাখলেও অথবা Proximal Line-এর সামান্য ওপরে Entry রাখলেও অনেক সময় Entry Miss হতে পারে। এর কারণ হলো Candle-গুলোর মাঝখানে থাকা একটি অংশ, যাকে তিনি Window Gap বলছেন।
+
+উদাহরণে Base Candle-এর পরের Green Candle Gap Up Open হয়েছে এবং সেখানে একটি ছোট Lower Wick তৈরি হয়েছে। এই Gap-সহ অংশটিই Window Gap। Lower Wick না থাকলে কীভাবে বিষয়টি বিবেচনা করতে হবে, সেটিও তিনি ব্যাখ্যা করবেন বলে জানান।
+
+**1:28:48 — Window Gap-এর কারণে Price Entry না ছুঁয়েই চলে যেতে পারে**
+
+বক্তা বলেন, Price নিচে নেমে Base Candle বা Wick-to-Wick Entry Level স্পর্শ না করেই দ্রুত উপরে চলে যেতে পারে। কখনো Base Candle-এর কাছ থেকে, কখনো Wick-এর কাছ থেকে, আবার কখনো এই দুইয়ের মাঝামাঝি কোনো জায়গা থেকে Rally শুরু হতে পারে। ফলে নির্ধারিত Entry Level Hit না করেই Price চলে যায়।
+
+**1:29:31 — Gap-এর আগে Candle-এর ভিতরে Buyer–Seller Fight ও Pending Order**
+
+বক্তা ব্যাখ্যা করেন, Base Candle হলো Buyer ও Seller-এর লড়াইয়ের Origin। ওই লড়াইয়ের পর Pending Order থেকে যেতে পারে।
+
+পরবর্তী Candle Gap Up Open হওয়ার আগে যদি তার Lower Wick তৈরি হয়ে থাকে, তাহলে Live Market-এ Candle-টি এক পর্যায়ে Red ছিল—অর্থাৎ Price প্রথমে নিচে নেমেছিল। পরে Buyer এসে Price-কে উপরে নিয়ে গিয়ে Candle-টিকে Green করেছে।
+
+এই সময়ের মধ্যে Buyer ও Seller-এর লড়াই হয়েছে—সেটি এক মিনিট, পাঁচ মিনিট, ১৫ মিনিট, আধা ঘণ্টা বা এক ঘণ্টা স্থায়ী হতে পারে। সেই লড়াইয়ের কারণে Window Gap-এর আশপাশেও Pending Order থাকতে পারে।
+
+বক্তা বলেন, Daily Candle হলে ছোট Time Frame-এ, যেমন ৫ মিনিটের Chart-এ, এই লড়াইয়ের চিহ্ন দেখা যেতে পারে। Weekly Candle হলে Daily বা আরও ছোট Time Frame-এ বিষয়টি দেখা যেতে পারে। তাঁর বক্তব্য অনুযায়ী, Lower Wick তৈরি হয়ে পরে Candle Green হলে ওই Candle-এর ভিতরে Buyer–Seller Fight হয়েছিল।
+
+**1:30:55 — Window Gap-এর ভিতরের Buying Pressure**
+
+বক্তা বলেন, Candle প্রথমে Red হয়ে নিচে নেমেছিল, পরে Buyer এসে সেটিকে Green করেছে। অর্থাৎ ওই Candle-এর ভিতরেই Buyer-রা শক্তিশালীভাবে Price উপরে তুলেছে। এই লড়াইয়ের কারণে Window Gap-এর আশপাশে Pending Order থাকার সম্ভাবনা ব্যাখ্যা করেন তিনি।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৩০
+
+**1:31:39 — Window Gap-এর Entry ও শক্তিশালী Buying**
+
+বক্তা বলেন, বড় Green Candle তৈরি হওয়ার পেছনে ওই Pending Order-গুলোর ভূমিকা থাকতে পারে। Base Candle-এর Origin-এ যেমন Buying দেখা যায়, তেমনি Window Gap-এর জায়গাতেও শক্তিশালী Buying হয়ে থাকতে পারে।
+
+Price কতটা Selling Pressure-এর মুখোমুখি হবে, তার ওপর নির্ভর করে পরবর্তী Movement। Price সামান্য নিচে এসে ওই অংশ Hit করে আবার উপরে যেতে পারে, অথবা ওই অংশের মাঝখান দিয়ে চলে যেতে পারে।
+
+**1:32:20 — Lower Wick না থাকলে Window Gap কীভাবে বিবেচনা করবেন**
+
+বক্তা বলেন, Lower Wick না থাকলে Price হয়তো Opening-এর পর সরাসরি Rally করেছে। আবার এটিও সম্ভব যে Price কিছু সময় থেমে তারপর উপরে গেছে। তবে এটি নিশ্চিত তথ্য নয়—সম্ভাবনা মাত্র।
+
+পুরোনো Candle হলে ছোট Time Frame-এ গিয়ে সেই মুহূর্তের Movement খুঁজে বের করা কঠিন হতে পারে। Lower Wick থাকলে Buyer–Seller Fight-এর প্রমাণ তুলনামূলকভাবে পরিষ্কার; Wick না থাকলে Fight হয়েছিল কি না, তা নিশ্চিতভাবে বলা যায় না।
+
+তবু বক্তার মূল বক্তব্য হলো, Wick থাকুক বা না থাকুক, Opening-এর পর Price যদি Aggressive Buying-এর মাধ্যমে নিচে না নেমে উপরে চলে যায়, তাহলে Window Gap-কে বিবেচনা করতে হবে। দুই ক্ষেত্রেই তাঁর দেখানো Entry একই জায়গায় থাকবে।
+
+**1:33:02 — Price একবার চলে গেলে পুনরায় Entry নেওয়ার ঝুঁকি**
+
+বক্তা বলেন, Price একবার শক্তভাবে উপরে চলে যাওয়ার পর আবার Entry Level-এ ফিরে এলে নতুন করে Entry নেওয়ার সুযোগ থাকলেও সেটি তুলনামূলকভাবে কম সম্ভাবনাময় হতে পারে। তিনি প্রায় ৭০ শতাংশ ক্ষেত্রে Price চলতে পারে বলে উল্লেখ করেন, তবে Price ইতিমধ্যে Move করে যাওয়ার পর অপ্রয়োজনীয় ঝুঁকি নেওয়া উচিত নয়।
+
+**1:33:42 — Window Gap দূরে সরে গেলে Stop Loss-এর অবস্থান**
+
+বক্তা প্রশ্ন তোলেন, পরবর্তী Green Candle যদি আগের Base Candle থেকে অনেক দূরে তৈরি হয়, তাহলে Entry কি Window Gap-এর জায়গাতেই রাখতে হবে? তিনি বলেন, Entry দূরে হলেও Stop Loss আগের নির্ধারিত Structure-এর নিচেই থাকবে। Candle একটি হোক বা অন্যটি—Stop Loss-এর অবস্থান সেই Structure-এর নিচে থাকবে।
+
+মূল DOCX পৃষ্ঠা ৩০-এর দৃশ্যমান অংশ এখানে “Stop…” শব্দের মাঝখানে শেষ হয়েছে; বাক্যের পরবর্তী অংশ অনুমান করে যোগ করা হয়নি।
