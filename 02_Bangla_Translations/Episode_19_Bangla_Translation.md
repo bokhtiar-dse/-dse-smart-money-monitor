@@ -1673,3 +1673,129 @@ Chart-এ Stochastic-এর দুটি Line—সবুজ ও লাল—এ
 
 **অনুবাদ অগ্রগতি:** ৬৫/৭৮ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৬৬–৭০।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৬
+
+**2:31:24 — Entry ও Stop Loss নির্ধারণের পর Stochastic একবার দেখে নেওয়া**
+
+বক্তা বলেন, Chart-এ Candle বোঝার জায়গা কমে গেলে Indicator সবসময় লাগিয়ে রাখা উচিত নয়। Entry, Stop Loss ইত্যাদি চিহ্নিত করার পর প্রয়োজন হলে Stochastic একবার যোগ করে Stock-এর অবস্থা দেখে আবার সরিয়ে ফেলতে পারেন।
+
+যদি RSI বা Stochastic আপনার Trade-কে সমর্থন করে, তাহলে অতিরিক্ত একটি পয়েন্ট দিতে পারেন; সমর্থন না করলেও সমস্যা নেই। কারণ কিছু Trader Overbought/Oversold অবস্থার ভিত্তিতেই Trade করেন। কোনো Demand Zone-এ Entry-এর সময় Indicator Oversold থাকলে বোঝা যায়, ঐ এলাকায় অন্য Trader-দের মধ্যেও সম্ভাব্য Buyer-এর দৃষ্টিভঙ্গি তৈরি হতে পারে। এটি আপনার Trade-এর জন্য অতিরিক্ত সহায়ক তথ্য, মূল সিদ্ধান্ত নয়।
+
+**2:32:05 — Zone-এর Quality-ই প্রধান; Indicator-নির্ভর হওয়া যাবে না**
+
+বক্তা EMA-এর উদাহরণ দেন: EMA-তে অনেক Trader Buy করেন, কিন্তু তাদের ওপর পুরোপুরি নির্ভর করা যায় না। কতজন Trader Buy করছেন বা কোন জায়গায় করছেন, তা আমাদের জানা নেই। তাই Random জায়গায় Buy না করে নিজের Demand Zone-এর Quality যাচাই করতে হবে।
+
+কোনো Zone নিয়ে সন্দেহ থাকলে Indicator-কে অতিরিক্ত Confirmation হিসেবে দেখা যেতে পারে। বক্তা Trent-এর উদাহরণ দিয়ে বলেন, Price নিচে এসে Trend-এর মধ্যে Demand Zone-এ Entry দিলে এবং সেখানে Stochastic সমর্থন করলে অতিরিক্ত একটি পয়েন্ট দেওয়া যায়।
+
+**2:32:46 — SBI Card উদাহরণ: Execution Time Frame-এ অতিরিক্ত পয়েন্ট**
+
+বক্তা SBI Card-এর Chart দেখিয়ে বলেন, Entry পাওয়া গেলে Stochastic-এর অবস্থান Trade-টিকে একটি অতিরিক্ত পয়েন্ট দিতে পারে। Demand বা Supply—দুই ক্ষেত্রেই একই যুক্তি প্রযোজ্য। কোনো Supply Zone হলে সেটিও একইভাবে পরীক্ষা করা হবে।
+
+তিনি ব্যাখ্যা করেন, Indicator আগে অন্য জায়গাতেও Oversold Confirmation দেখিয়েছে, কিন্তু Price তখনও নিচে নেমেছে। তাই কেবল Indicator-এর Signal দেখে Random Trade নেওয়া ঠিক নয়।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৭
+
+**2:33:27 — Random Stochastic Signal বারবার ব্যর্থ হতে পারে**
+
+বক্তা দেখান, Stock কখনো সামান্য Green Base Candle তৈরি করেও উপরে উঠেছে, আবার পরে নিচে নেমে Indicator নতুন Confirmation দিলেও Price পতন অব্যাহত রেখেছে। অর্থাৎ বিভিন্ন জায়গায় পাওয়া Stochastic Confirmation বারবার ব্যর্থ হয়েছে।
+
+তাই Random Trade-এর ক্ষেত্রে এসব Signal অনুসরণ করা বুদ্ধিমানের কাজ নয়। সঠিক Demand/Supply Zone-এ Trade-এর সুযোগ তৈরি হলে Indicator অতিরিক্ত সহায়তা দিতে পারে। Green Line ও Red Line-এর Crossover-এর জন্য অপেক্ষা করলে Price অনেকটা এগিয়ে যেতে পারে—এ কারণেই তিনি অপেক্ষা করেন না।
+
+**2:34:07 — Stochastic মূলত Execution Time Frame-এ দেখতে হবে**
+
+বক্তা বলেন, Nifty, Bank Nifty বা অন্য Stock—সব ক্ষেত্রেই Stochastic-এর এই ব্যবহার প্রযোজ্য। তবে এটি মূলত Execution Time Frame-এ দেখতে হবে। Weekly Time Frame-এও যদি Oversold অবস্থা থাকে, তাহলে সেটি অতিরিক্ত Booster Point হতে পারে।
+
+অন্য Time Frame থেকে সামগ্রিক ধারণা নেওয়া যায়, কিন্তু এই Indicator ব্যবহারের ক্ষেত্রে অগ্রাধিকার থাকবে Execution Time Frame-এর। Stochastic-এর ভূমিকা এতটুকুই।
+
+**2:34:48 — RSI Indicator যোগ করা**
+
+বক্তা Stochastic সরিয়ে RSI যোগ করেন। RSI-এর Default Setting পরিবর্তন করতে হবে না। Stochastic-এ Overbought Level ছিল 80 এবং Oversold Level 20; RSI-তে Overbought Level 70, Oversold Level 30 এবং মাঝের Level 50।
+
+দুটি Indicator দেখতে কিছুটা একই রকম হলেও RSI-এর ব্যবহার আলাদা। RSI দিয়ে Positive Divergence ও Negative Divergence শনাক্ত করা যায়—এবার বক্তা সেটি ব্যাখ্যা করবেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৮
+
+**2:35:30 — RSI দিয়ে Positive ও Negative Divergence শনাক্ত করা**
+
+বক্তা Stochastic সরিয়ে বলেন, এখন RSI-এর Positive ও Negative Divergence বোঝার দিকে মনোযোগ দিতে হবে। উদাহরণটি সহজভাবে বোঝানোর জন্য তিনি আবার Chart-এ ফিরে যান।
+
+**2:36:11 — Divergence দিয়ে সম্ভাব্য Bottom বা Top চেনার ধারণা**
+
+বক্তা বলেন, কোনো Stock বা Index কখন Bottom তৈরি করতে পারে কিংবা কখন Top তৈরি হতে পারে, তা শনাক্ত করার একটি উপায় হলো Price-এর Swing এবং RSI-এর আচরণ তুলনা করা।
+
+তিনি Nifty-এর উদাহরণ নেন। প্রথমে Price-এর তৈরি হওয়া প্রতিটি Low চিহ্নিত করতে হবে। আগে থেকে নিশ্চিতভাবে জানা যায় না কোন Low-টি Final Low হবে; তাই একের পর এক তৈরি হওয়া Low-গুলো Mark করতে হবে।
+
+**2:36:51 — Price-এর Low এবং RSI-এর আচরণ পাশাপাশি পর্যবেক্ষণ**
+
+বক্তা দেখান, Price ধারাবাহিকভাবে নিচে নামছে। কিন্তু RSI-এর রেখা ও Price-এর Low তুলনা করলে এক পর্যায়ে ভিন্ন আচরণ দেখা যায়। Price নতুন Low তৈরি করলেও RSI আগের তুলনায় শক্তিশালী অবস্থান দেখাতে শুরু করে।
+
+**2:37:32 — Price-এ Lower Low, RSI-তে Higher High**
+
+বক্তা দুইটি রেখা ও চিহ্ন পাশাপাশি মিলিয়ে দেখতে বলেন। Nifty-এর Price ধারাবাহিকভাবে Lower Low তৈরি করছে, অর্থাৎ Downtrend চলমান। কিন্তু RSI-এর সংশ্লিষ্ট অংশে Higher High তৈরি হয়েছে।
+
+Price-এর Lower Low এবং Indicator-এর Higher High—এই বিপরীতমুখী আচরণকেই Positive Divergence বলা হয়। এটি সম্ভাব্য ঊর্ধ্বমুখী পরিবর্তনের একটি Confirmation হতে পারে।
+
+**2:38:13 — Positive Divergence-এর অর্থ**
+
+বক্তা বলেন, Stock বা Index-এ Lower Low তৈরি হলেও RSI-তে Higher High তৈরি হলে পুরো প্রক্রিয়াটিকে Positive Divergence বলা হয়। এটি ইঙ্গিত দিতে পারে যে Price এখান থেকে উপরে যেতে পারে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৬৯
+
+**2:38:54 — Swing Low ও RSI-এর Higher High চিহ্নিত করার পদ্ধতি**
+
+বক্তা বলেন, সব Low ধারাবাহিকভাবে Mark করতে হবে; কোনটি Final Low, তা আগে থেকে জানা সম্ভব নয়। এরপর RSI-এর Green Line পর্যবেক্ষণ করতে হবে। Green Line উপরে ওঠার পর আবার নিচে নেমে যখন আগের নির্দিষ্ট রেখা Cross করে, তখন সংশ্লিষ্ট Swing High চিহ্নিত করা যায়।
+
+এরপর Price-এর Low-গুলোর সঙ্গে RSI-এর চিহ্নিত Swing-গুলো মিলিয়ে দেখতে হবে। Price-এ Lower Low তৈরি হচ্ছে, অথচ RSI-তে Higher High—এটাই Positive Divergence।
+
+**2:39:35 — Positive Divergence সম্ভাব্য ঊর্ধ্বমুখী ইঙ্গিত, নিশ্চয়তা নয়**
+
+বক্তা বলেন, Positive Divergence দেখা গেলে Stock-এ একটি Up Move আসতে পারে। তবে কোনো নিশ্চয়তা নেই। আলোচ্য Trade-এ মূল ভিত্তি ছিল Demand Zone; Divergence ছিল অতিরিক্ত Confirmation।
+
+তিনি আরও বলেন, Demand Zone ছাড়াও RSI-এর Lower Low ও Higher High তুলনা করে কিছু ক্ষেত্রে ৫০ শতাংশের বেশি Accuracy পাওয়া যেতে পারে—তবে এটি সবসময় কাজ করবে না। কোনো পদ্ধতিই ১০০ শতাংশ কাজ করে না।
+
+**2:40:17 — Demand-Supply-এর সঙ্গে RSI Divergence মিলিয়ে নেওয়া**
+
+বক্তার মতে, RSI Divergence-কে Demand-Supply-এর সঙ্গে মিলিয়ে নিলে এটি আরও শক্তিশালী অতিরিক্ত পয়েন্ট হতে পারে। শুধু Divergence নয়, Zone-এর Quality ও সামগ্রিক Market Context-ও বিবেচনা করতে হবে। এরপর তিনি আরও উদাহরণ দেখানোর কথা বলেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ৭০
+
+**2:40:58 — Nifty Bank-এর বড় পতনে Positive Divergence-এর উদাহরণ**
+
+বক্তা Nifty Bank-এর Chart দেখান। বড় ধরনের পতনের সময় কয়েকটি ক্ষেত্রে Price ও RSI-এর মধ্যে Positive Divergence-এর মতো Confirmation পাওয়া গেছে। তিনি বলেন, প্রথমে সহজ উদাহরণটি বুঝতে হবে; এরপর এর আরও গুরুত্বপূর্ণ বিষয় ব্যাখ্যা করবেন।
+
+**2:41:40 — Nifty Bank-এ Lower Low ও RSI Higher High**
+
+বক্তা দেখান, Price প্রথমে Lower Low তৈরি করেছে। পরবর্তী পর্যায়েও Lower Low তৈরি হলেও RSI-তে এবার Higher High দেখা গেছে। Price আগে Oversold অঞ্চল থেকে উপরে উঠেছিল, RSI আবার নিচে নেমে পরে উপরে উঠেছে। সংশ্লিষ্ট Swing-গুলো মিলিয়ে দেখলে অতিরিক্ত Confirmation পাওয়া যায়।
+
+Price-এর ঊর্ধ্বমুখী Move আসতে কিছুটা সময় লাগলেও শেষ পর্যন্ত তা হয়েছে বলে বক্তা উল্লেখ করেন। তবে তাঁর মতে, Move-এর মূল কারণ ছিল Demand Zone—RSI Divergence ছিল অতিরিক্ত সহায়ক তথ্য। Weekly ও Monthly Time Frame-এ Zone-টি আরও ভালো ছিল।
+
+**2:42:23 — সেপ্টেম্বর ২০১৯-এর Nifty উদাহরণ**
+
+বক্তা Nifty-এর আরেকটি উদাহরণ দেখান, যেখানে সেপ্টেম্বর ২০১৯-এর সময় Price বারবার নিচে নেমেছে। কিন্তু RSI-তে একটি Higher High তৈরি হওয়ার Confirmation দেখা যায়, যদিও Price-এর Lower Low চলছিল।
+
+**2:43:04 — বড় Rally-এর মূল ভিত্তি ছিল Demand Zone**
+
+বক্তা স্পষ্ট করেন, পরবর্তী ঊর্ধ্বমুখী Move RSI Divergence-এর কারণে হয়েছে—এমন নয়; Move-এর মূল ভিত্তি ছিল সংশ্লিষ্ট Demand Zone। তিনি বলেন, এটি ভালো Monthly Location ছিল এবং Daily Execution Zone সেই Monthly Location-এর মাঝামাঝি অবস্থানে ছিল। Daily Time Frame-এ Consolidation-এর পর Entry-এর সুযোগ তৈরি হয়েছিল।
+
+তিনি আরও উল্লেখ করেন, একই সময় TVS Motor, Eicher Motor ও Maruti-সহ আলোচিত কয়েকটি Stock-এও প্রায় ২০ শতাংশের মতো ঊর্ধ্বমুখী Move দেখা গিয়েছিল। ওই দিন Finance Minister-এর একটি Speech ছিল, তবে বক্তার মতে, শুধু Speech-এর কারণে Nifty-তে এত বড় Move হয়েছে বলা যায় না।
+
+**2:43:45 — দৃশ্যমান শেষ বক্তব্য অসম্পূর্ণ**
+
+বক্তা বলেন, Finance Minister-এর Speech অনেক সময়ই হয়; সাধারণত ২০০–৩০০ পয়েন্টের Up Move-এর সঙ্গে প্রতিবার Speech-কে কারণ হিসেবে ধরা যায় না। মূল DOCX পৃষ্ঠা ৭০-এর দৃশ্যমান অংশ এখানেই শেষ হয়েছে; পরবর্তী বাক্য অনুমান করে যোগ করা হয়নি।
+
+---
+
+**অনুবাদ অগ্রগতি:** ৭০/৭৮ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ৭১–৭৫।
