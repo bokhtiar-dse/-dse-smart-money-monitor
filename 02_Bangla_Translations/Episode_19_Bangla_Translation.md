@@ -1841,6 +1841,10 @@ Price-এর ঊর্ধ্বমুখী Move আসতে কিছুটা
 
 বক্তা বলেন, Entry যদি আগে থেকেই পাওয়া যায়, তাহলে RSI-এর Confirmation পাওয়ার জন্য অপ্রয়োজনীয়ভাবে Price-এর নির্দিষ্ট Candle তৈরি হওয়ার অপেক্ষা করার দরকার নেই।
 
+**2:48:00 — Entry পাওয়া গেলে RSI-এর Confirmation-এর জন্য অতিরিক্ত অপেক্ষা নয়**
+
+বক্তা বলেন, Price যখন Demand Zone-এ আসে, তখন Entry নিয়ে অনেকের দ্বিধা তৈরি হতে পারে। RSI-ও এখানে অতিরিক্ত Confirmation দিতে পারে। তবে Entry যদি আগেই পাওয়া যায়, তাহলে RSI-এর নির্দিষ্ট Red Candle বা Crossover তৈরি হওয়ার জন্য অপেক্ষা করার প্রয়োজন নেই। Price-এর Entry Setup তৈরি হয়ে গেলে Indicator-এর প্রতিটি ধাপ পূরণ করানোর জন্য অপ্রয়োজনীয় অপেক্ষা না করাই তাঁর বক্তব্য।
+
 **2:48:40 — Stochastic ও RSI একই সঙ্গে Confirmation দিতে পারে**
 
 বক্তা বলেন, কখনো Stochastic ও RSI—দুটি Indicator-ই একই সময়ে Confirmation দিতে পারে। Stochastic আগেও Oversold অবস্থায় গিয়েছিল, কিন্তু তখন Price কোনো Demand Zone-এ পৌঁছায়নি। তাই আগের Signal-গুলোকে তিনি কার্যকর Confirmation হিসেবে ধরেননি।
