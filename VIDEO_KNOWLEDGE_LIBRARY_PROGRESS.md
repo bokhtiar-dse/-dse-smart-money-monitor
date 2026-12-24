@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 40/78 pages | In progress; pages 1–40 committed and verified | Pending | Continue translation pages 41–45 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 45/78 pages | In progress; pages 1–45 committed and verified | Pending | Continue translation pages 46–50 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1675,4 +1675,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: IOC Monthly/Weekly/Daily demand and supply zones; Gap Up trap; sector-wide confirmation through BPCL and IOC; MIT Long evaluation; tested Supply Zones and profit booking; Weekly trend versus Daily short setup; Monthly Box, Origin and LTL with Trap.
 - Original page 40 ends mid-discussion at 1:31:29; no continuation invented.
 - Current translation completion: 40/78 pages. Next batch: original DOCX pages 41–45.
+- Technical Points Research and Trading Strategy Research remain pending until all 78 pages are translated and checked.
+
+
+### Episode 19 checkpoint — original pages 41–45
+
+- Read original DOCX pages 41–45 directly from the ChatGPT Library; raw source unchanged.
+- Appended Bangla translation pages 41–45 to the existing translation file.
+- Translation commit: `caebb69308884ee46fd68afe0077d7d75cb96314`.
+- Read-back verification: 45 sequential page headings; all 17 visible timestamps from pages 41–45 present.
+- Topics: Top-down analysis and Demand/Supply zones; L&T Finance Holdings example; Weekly Supply impact on Daily execution; 125-minute Trap Level and actual Origin; tracking stocks over time; conventional Support-Resistance theory and tested Demand Zones.
+- Original page 45 ends mid-discussion after 1:43:00; no continuation invented.
+- Current translation completion: 45/78 pages. Next batch: original DOCX pages 46–50.
 - Technical Points Research and Trading Strategy Research remain pending until all 78 pages are translated and checked.
