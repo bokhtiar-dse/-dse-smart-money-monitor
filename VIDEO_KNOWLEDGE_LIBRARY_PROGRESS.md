@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 65/78 pages | In progress; pages 1–65 committed and verified | Pending | Continue translation pages 66–70 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 70/78 pages | In progress; pages 1–70 committed and verified | Pending | Continue translation pages 71–75 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1741,3 +1741,16 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Original page 65 ends mid-discussion; no continuation was invented.
 - Current translation completion: 65/78 pages. Next batch: original DOCX pages 66–70.
 - Technical Points Research and Trading Strategy Research remain pending until all 78 pages are translated and checked.
+
+
+
+
+### Episode 19 checkpoint — original pages 66–70
+
+- Read original Hindi DOCX pages 66–70 directly from ChatGPT Library; raw source remains unchanged.
+- Appended Bangla translation pages 66–70; pages 1–65 preserved.
+- Translation commit: `e8583423d8c44ebb39fecb97958020b30abb7063`.
+- Topics: Stochastic as additional support at quality Demand/Supply Zones; Execution Time Frame priority; RSI settings and divergence; Positive Divergence (Price Lower Low, RSI Higher High); Nifty Bank and Nifty examples; Demand Zone remains the main basis, not the indicator alone.
+- Original page 70 ends mid-discussion; no continuation was invented.
+- Current translation completion: 70/78 pages. Next batch: original DOCX pages 71–75.
+- Research documents remain pending until all 78 pages are translated and checked.
