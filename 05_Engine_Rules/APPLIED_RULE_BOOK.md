@@ -58,6 +58,51 @@ Episode 6-এর Gap Theory থেকে সংরক্ষিত Source Guidanc
 
 **Temporary status:** DISCOVERY NOTE — NOT APPROVED AS ACTIVE RULE. No automatic trading/Engine enforcement until final review and explicit approval.
 
+## 2.4 Discussion / Progress Update — Technical Points (NOT ACTIVE)
+
+> এই অংশটি চলমান Rule Discovery আলোচনা ও অগ্রগতি ধরে রাখার জন্য। এটি কোনো Approved/Active Rule নয়। Rule চূড়ান্ত ও ব্যবহারকারীর স্পষ্ট অনুমোদন পেলে সংশ্লিষ্ট Discussion Note সরিয়ে/সংক্ষিপ্ত করে Final Rule রাখা হবে; সিদ্ধান্তের প্রয়োজনীয় ইতিহাস Change History-তে থাকবে।
+
+### Current Roadmap — Technical Points Only
+
+1. Core Score 7/7: Freshness (0–3), Strength (0–2), Time at Base (0–2)।
+2. Strength-এর মধ্যে Gap Theory প্রয়োগ।
+3. Core 7/7 বাধ্যতামূলক Trade Qualification Gate।
+4. Optional 6 Points-এর নির্দিষ্ট Parameter ও Scoring নির্ধারণ।
+5. Core ও Optional-এর Double Counting / Conflict যাচাই।
+6. Tested Zone-এর Optional / Conditional Rules Source অনুযায়ী আলাদা রাখা।
+7. DSE Data দিয়ে Backtesting ও Validation।
+8. সব Rule-এর Final Approval নেওয়া।
+9. এরপর Rule Book-এর Final Rule Register সম্পন্ন করা।
+
+### Current Discussion — Freshness / Demand Zone Test Definition
+
+**Status:** SOURCE REVIEW COMPLETED — PROPOSED INTERPRETATION PENDING USER DECISION; NOT APPROVED.
+
+**Raw sources reviewed in full:**
+- Episode 3: `Hindi Demand & Supply in the Stock Market _ Demand & Supply Zone Marking _ Trading in the Zone _ Episode_3.docx`
+  - 53:30–54:52: First Leg-out-এর পরে Price Proximal Line touch করে Demand Zone থেকে উপরে চলে গেলে zone Played Out / Tested; pending orders picked up; আর trade না করার নির্দেশ।
+  - 54:10–56:56: Zone-এর ভেতরে প্রবেশ করলেই Tested নয়; Price zone-এর ভেতরে থাকলে Freshness বাতিল হয় না। Touch-এর পর zone থেকে বেরিয়ে গেলে Tested।
+  - 56:56–57:36: শুধু touch নয়—Price zone-এ ঢুকে এখনো zone-এর ভেতরে থাকলে Tested নয়; zone থেকে বের হলে Tested।
+  - 1:21:49–1:24:34: একই logic Supply Zone-এ বিপরীত দিকে প্রয়োগ; First Leg-out-এর পর পরবর্তী candle, এমনকি Second Leg-out candle-ও Proximal Line touch করে বিপরীত দিকে বের হলে Tested। সব Leg-out candle আলাদা করে নতুন করে গণনা নয়; First Leg-out-কে reference ধরা।
+  - 1:42:10–1:42:51: First Leg-out-এর পর পরবর্তী Base বা Second Leg-out candle Proximal Line touch করে Price উপরে গেলে Demand Zone Tested।
+  - 2:12:57–2:15:00: একই freshness logic পুনরায় নিশ্চিত; pending order কিছু বাকি থাকলেও zone আবার ব্যবহার নয়। Lightly Tested/Pending Zone ভবিষ্যতে বিবেচনার কথা বলা হয়েছে, কিন্তু বর্তমান নিয়মে তা বাদ রাখতে বলা হয়েছে।
+- Episode 4: `Hindi Best way to mark Entry, Stoploss and Target _ Trading in the Zone _ Episode_ 4.docx`
+  - 12:01–12:41: First Leg-out-এর পরে Proximal Line touch না হলে Demand/Supply zone Fresh।
+  - 18:16–18:57: Proximal Line touch না হওয়া পর্যন্ত Fresh; touch করে বিপরীত দিকে ফিরে গেলে Tested।
+  - 28:13–28:55: First Leg-out-এর পরে Proximal Line touch না হওয়াই Fresh থাকার ভিত্তি।
+  - 2:00:30–2:03:13: Entry নেওয়ার জন্য স্বাভাবিকভাবে Zone-এ ঢোকা মাত্র Tested নয়; Entry হওয়ার পরে Price Zone থেকে উপরে সরে গেলে pending orders picked / zone played out—পুনরায় consider নয়।
+  - 2:05:50–2:06:31: Price Proximal Line স্পর্শ করে Zone-এর ভেতরে থাকলে Tested নয়; Zone থেকে বের হলে Entry নেওয়া যাবে না।
+  - 2:16:04–2:16:46: Entry পাওয়ার পর Price target-side-এ চলে গেলে আর Fresh setup হিসেবে পুনরায় consider নয়; Stop-loss hit হলে zone invalid।
+  
+**Source-based interpretation to present for user decision (not an approved rule):**
+- Demand Zone: First Leg-out candle-এর পর থেকে পরবর্তী price action পর্যবেক্ষণ করতে হবে। Price Proximal Line touch করে Zone-এর ভেতরে থাকলে এখনো Completed Test নয়। Touch করার পর Price Zone থেকে উপরে বেরিয়ে গেলে একটি Completed Test হিসেবে গণ্য হবে।
+- একবার Completed Test হলে Episode 3 অনুযায়ী অবশিষ্ট pending orders থাকার সম্ভাবনা সত্ত্বেও একই zone-এ পুনরায় trade নয়।
+- Body-to-Wick marking-এর Proximal Line-ই এই freshness check-এর reference; zone marking method বদলালে আলাদা review দরকার।
+- Episode 3-এর lightly-tested/pending-zone future possibility বর্তমান Primary Rule-এর অংশ নয়; আলাদা Optional/Conditional research item থাকবে।
+- Episode 3/4-এর “Fresh zone only” trade-selection language এবং Episode 8-এর “Tested once = 1.5 Freshness score” একসঙ্গে কীভাবে Core 7/7 gate-এ কাজ করবে, তা আলাদা করে reconcile করতে হবে। কোনো অনুমান করে 1.5 score-কে trade-eligible ধরা যাবে না।
+
+**Next pending user decision:** Demand Zone-এ First Leg-out-এর পর Proximal Line touch করে Price Zone থেকে উপরে বের হলে সেটিকে একটি Completed Test হিসেবে গণ্য করা হবে কি না?
+
 ## 2. Applied Rule Register
 
 **বর্তমান অবস্থা: কোনো Rule/Entry নেই।**
