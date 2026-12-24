@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, 45 pages | 20/45 pages | In progress; pages 1–20 committed and verified | Pending until translation complete | Pending until translation complete |
+| 18 — Gap Theory | Yes, 45 pages | 25/45 pages | In progress; pages 1–25 committed and verified | Pending until translation complete | Pending until translation complete |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1493,3 +1493,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 20 source excerpt continues beyond the visible page; continuation is not invented.
 - Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
 - Next batch: pages 21–25.
+
+
+## Episode 18 translation checkpoint — pages 21–25 — 2026-12-24
+- Original Hindi DOCX pages 21–25 read directly from Library; raw source unchanged.
+- Bangla translation appended to `02_Bangla_Translations/Episode_18_Bangla_Translation.md`.
+- Translation commit: `25a9863bc0a3ee966bf11b8b2b22add85a0412ba`; fetched back and verified (blob SHA: `d34899a7339388f625da52a4120889bf17d3c725`).
+- Exactly 25 sequential page headings are present; all 20 source timestamps from pages 21–25 are present (1:05:10 through 1:18:25).
+- Topics: 7/7 setup and additional confluences; multi-timeframe zones; limits of predicting Gap Fill time; buyer/seller balance and news impact; avoiding artificially created Gap applications; quality of setup over labels.
+- Page 25 source excerpt continues beyond the visible page; continuation is not invented.
+- Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
+- Next batch: pages 26–30.
