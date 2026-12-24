@@ -33,7 +33,7 @@ Last verified: 2026-12-24
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
 | 18 — Gap Theory | Yes, 45 pages | 45/45 pages | Committed & verified | Committed & verified | Complete; all three Episode 18 artifacts committed and verified |
-| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 60/78 pages | In progress; pages 1–60 committed and verified | Pending | Continue translation pages 61–65 |
+| 19 — Market Traps and Truth Behind Conventional Patterns | Yes, 78 pages | 65/78 pages | In progress; pages 1–65 committed and verified | Pending | Continue translation pages 66–70 |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1726,4 +1726,18 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Cup and Handle failing at quality Supply; multi-timeframe Demand/Supply context; irregular Head and Shoulders; repeated zone testing; Trendline touch points; narrowing price action and breakout context; LTL/Flag interpretation; HDFC and other chart examples.
 - Original page 60 ends mid-discussion; no continuation was invented.
 - Current translation completion: 60/78 pages. Next batch: original DOCX pages 61–65.
+- Technical Points Research and Trading Strategy Research remain pending until all 78 pages are translated and checked.
+
+
+
+
+### Episode 19 checkpoint — original pages 61–65
+
+- Read original Hindi DOCX pages 61–65 directly from ChatGPT Library file `file_00000000f5f49211a9e887e742b274f6`; raw source remains unchanged.
+- Appended Bangla translation pages 61–65; pages 1–60 preserved.
+- Translation commit: `7a49d8218d0982658d38ea0329bc819f87d3355f`.
+- Read-back verification pending in this checkpoint record; source timestamps transcribed from the extracted pages, from 2:19:45 through 2:30:42.
+- Topics: focus on Demand/Supply rather than decorative pattern naming; Stochastic settings and 80/20 levels; multi-timeframe differences; crossover limitations; Lagging Indicator; use as additional confirmation only at quality Demand/Supply Zones; Ajanta Pharma example; do not use indicator alone to trigger Buy/Sell.
+- Original page 65 ends mid-discussion; no continuation was invented.
+- Current translation completion: 65/78 pages. Next batch: original DOCX pages 66–70.
 - Technical Points Research and Trading Strategy Research remain pending until all 78 pages are translated and checked.
