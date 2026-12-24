@@ -32,7 +32,7 @@ Last verified: 2026-12-23
 | 14 — Trading Against the Trend | Yes, 51 pages | 51/51 pages | Committed & verified | Committed & verified | Complete |
 | 15 — Revision Class | Yes, 56 pages | 56/56 pages | Complete; translation verified | Complete; research document committed and verified | Complete; research document committed and verified |
 | 16 — Sectoral Analysis | Yes, 70 pages | 70/70 pages | Complete; all 70 pages committed and verified | Complete | Complete |
-| 18 — Gap Theory | Yes, 45 pages | 5/45 pages | In progress; pages 1–5 committed and verified | Pending until translation complete | Pending until translation complete |
+| 18 — Gap Theory | Yes, 45 pages | 10/45 pages | In progress; pages 1–10 committed and verified | Pending until translation complete | Pending until translation complete |
 | 19 — Market Traps and Truth Behind Conventional Patterns | Yes, DOCX found; page count not yet verified | Not started | Pending | Pending | Pending |
 
 ## Episode 3
@@ -1460,3 +1460,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Topics: Gap Up/Gap Down; Real/Fake Gap (speaker's claims attributed); Inside/Outside Gap; preliminary Novice Gap definition.
 - Technical Points Research and Trading Strategy Research pending until all 45 pages are translated.
 - Next batch: pages 6–10.
+
+
+## Episode 18 translation checkpoint — pages 6–10 — 2026-12-24
+- Original Hindi DOCX pages 6–10 read directly from Library; raw source unchanged.
+- Bangla translation appended to `02_Bangla_Translations/Episode_18_Bangla_Translation.md`.
+- Translation commit: `152614df2f16c494b9e7c5475e40b4ca0e92beb4`; fetched back and verified (blob SHA: `7b6cd8564e80230c6e1e407cc0d74e2c406f60b0`).
+- Exactly 10 sequential page headings are present; all 23 source timestamps from pages 6–10 are present (16:37 through 32:37).
+- Topics: Novice Gap vs Pro Gap; significance of Gap size; trend direction versus candle colour; Gap entry into Demand/Supply Zone; Gap as additional confluence, not a substitute for a strong setup.
+- Page 10 ends mid-explanation in the source; the incomplete ending is explicitly marked without inventing continuation.
+- Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
+- Next batch: pages 11–15.
