@@ -23,7 +23,7 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 | 15 | Revision Class | 56 | Complete | Complete | Complete |
 | 16 | Sectoral Analysis | 70 | Complete | Complete | Complete |
 | 18 | Gap Theory | 45 | Complete (45/45) | Complete | Complete |
-| 19 | Market Traps and Truth Behind Conventional Patterns | 78 | In progress (75/78) | Pending | Pending |
+| 19 | Market Traps and Truth Behind Conventional Patterns | 78 | Translation complete (78/78) | Pending | Pending |
 
 *Library inventory checked 2026-12-23: matching Hindi Episode DOCX files are present for Episodes 3–16, 18 and 19. No matching Episode 1, 2 or 17 file appeared in the DOCX inventory. Episodes 3–16 are complete; Episode 18 is complete (45/45); Episode 19 is in progress (65/78).*
 
@@ -118,12 +118,12 @@ This index tracks the episode-based research library for the DSE Smart Money Mon
 - Gap-fill timing is not deterministic; news, zone strength and buyer/seller behaviour can change the outcome.
 
 
-## Episode 19 — Market Traps and Truth Behind Conventional Patterns (in progress)
+## Episode 19 — Market Traps and Truth Behind Conventional Patterns (translation complete)
 
-- [Bangla Translation — pages 1–75](02_Bangla_Translations/Episode_19_Bangla_Translation.md)
+- [Bangla Translation — all 78 pages](02_Bangla_Translations/Episode_19_Bangla_Translation.md)
 - Source: `Hindi Market Traps and Truth Behind Conventional Patterns _ Trading in the Zone _ Episode_ 19.docx` — 78 pages.
 - Raw source Library ID: `file_00000000f5f49211a9e887e742b274f6`; immutable and unchanged.
-- Pages 1–75 translated, committed and read-back verified; page 72 timestamp 2:48:00 was added in a correction commit.
-- Latest translation checkpoint commit: `a5c0ce73caefa98e1d69cf599a84dbc3259c9a22`.
-- Next batch: original DOCX pages 76–78.
-- Technical Points Research and Trading Strategy Research will be created only after all 78 pages are translated and checked.
+- All 78 original pages translated; final batch pages 76–78 appended and committed.
+- Translation completion commit: `739f2cc5ff726d1a6d0b026409bb4812958250f1`.
+- Final full-document verification is the next step.
+- Technical Points Research and Trading Strategy Research remain pending until verification is complete; then create them as separate documents.
