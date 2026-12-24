@@ -76,4 +76,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Rejected Rule Book — Version 2.0**
+**End of Rejected Rule Book — Version 2.1**
