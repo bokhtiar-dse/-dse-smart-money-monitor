@@ -1,8 +1,8 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 2.9  
-**Status:** ACTIVE REGISTER — five explicitly approved Rules  
+**Version:** 3.0  
+**Status:** ACTIVE REGISTER — four explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
 ## 1. Rule Governance
@@ -57,16 +57,6 @@
 | Approval Date | 2026-12-24 |
 | Status | ACTIVE — validation and measurement definition pending |
 
-### BC-C04 — Wick-to-Body Character
-
-| Field | Details |
-|---|---|
-| Rule ID | BC-C04 |
-| Exact Rule | Wick-এর দৈর্ঘ্য Body-এর তুলনায় বেশি হবে। |
-| Scope | Base Candle Character |
-| Approval | Explicitly approved by user |
-| Approval Date | 2026-12-24 |
-| Status | ACTIVE — exact wick measurement interpretation requires consistency review |
 
 ### BC-C05 — Combined Upper and Lower Wick Character
 
@@ -90,7 +80,6 @@
 | Approval Date | 2026-12-24 |
 | Status | ACTIVE |
 
-**Base Candle Character consistency note:** BC-C04 and BC-C05 may overlap depending on how “Wick length” in BC-C04 is interpreted. Their approved wording has been preserved without silently merging or changing either rule. Resolve the interpretation in a later consistency review before Engine implementation.
 
 ## 3. Change History
 
@@ -106,6 +95,7 @@
 | 2.7 | EC-06-এর বিস্তারিত source research, open questions ও measurement gaps আলাদা Research Document-এ স্থানান্তর; Applied Rule Book-এ সংক্ষিপ্ত status রাখা হয়েছিল। |
 | 2.8 | Applied Rule Book পরিষ্কার করা হয়েছে: শুধু Approved/Active FR-DZ-001 রাখা হয়েছে। Pending Draft ও Review Notes নতুন Rule Draft & Review Register-এ এবং OR-DZ-001–OR-DZ-012 Research Document-এ স্থানান্তর করা হয়েছে। কোনো Rule-এর approval status পরিবর্তন করা হয়নি। |
 | 2.9 | ব্যবহারকারীর স্পষ্ট অনুমোদনে BC-C01, BC-C04, BC-C05 ও BC-C08 Base Candle Character Rule হিসেবে যোগ করা হয়েছে। BC-C04/BC-C05-এর সম্ভাব্য overlap consistency review-এর জন্য চিহ্নিত। |
+| 3.0 | ব্যবহারকারীর নির্দেশে পূর্বে Approved BC-C04 Applied Rule Book থেকে RETIRED করা হয়েছে; সিদ্ধান্তের audit record Rejected Rule Book-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
 
@@ -115,4 +105,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 2.9**
+**End of Applied Rule Book — Version 3.0**
