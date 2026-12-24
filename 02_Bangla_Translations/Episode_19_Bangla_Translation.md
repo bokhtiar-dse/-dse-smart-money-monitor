@@ -563,3 +563,145 @@ Yearly, Half-Yearly এবং Quarterly Chart দেখে Stock-এর সা�
 
 **অনুবাদ অগ্রগতি:** ২০/৭৮ পৃষ্ঠা সম্পন্ন।  
 **পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ২১–২৫।
+
+
+---
+
+## মূল DOCX পৃষ্ঠা ২১
+
+**44:39 — 2:1 Target পূরণ না হওয়া পর্যন্ত ফলাফল নিশ্চিত নয়**
+
+আগের পৃষ্ঠার আলোচনা চালিয়ে বক্তা বলেন, এই Trade-এ এখনো 2:1 Risk–Reward Ratio পাওয়া যায়নি; বর্তমানে প্রায় 1.51 পাওয়া গেছে। 2:1 কোথায় পূরণ হবে, তা দেখার জন্য অপেক্ষা করতে হবে। এর আগে Price নিচে নেমে Proximal Line-এ আঘাত করে আবার Movement তৈরি করতে পারে—বিভিন্ন সম্ভাবনা রয়েছে।
+
+বক্তা বলেন, এ ধরনের Trade থেকে শেখার জন্য বাস্তব Account-এ Trade নেওয়ার অভিজ্ঞতাও প্রয়োজন। শুধু Paper Trading করে বাস্তব অর্থ ব্যবস্থাপনার অভিজ্ঞতা পাওয়া যায় না। তিনি নিজের বক্তব্যে Profit-এর বদলে Stop Loss-ভিত্তিক ঝুঁকি নিয়ন্ত্রণের কথা উল্লেখ করে বলেন, ৫,০০০ টাকার মতো ছোট পরিসরেও অনেক কিছু শেখা সম্ভব।
+
+**45:21 — ১০০টি Trade-এর Learning Journal ও Remark রাখা**
+
+বক্তা পরামর্শ দেন, ১০০টি Trade নিয়ে প্রতিটির Remark লিখতে। আগে দশম শ্রেণির আলোচনায় যে বিষয়গুলো বলা হয়েছিল, সেগুলোর গুরুত্ব প্রতিটি Trade-এর পাশে লিখে রাখতে হবে।
+
+উদাহরণস্বরূপ, কোনো Trade Downtrend-এর মধ্যে নেওয়া হয়েছে কি না, নিজের সর্বোচ্চ চেষ্টা করে LOTL নেওয়া হয়েছিল কি না, Entry অতিরিক্ত Aggressive ছিল কি না—এসব লিখে রাখতে হবে। Consigner বা SBI Card-এর মতো উদাহরণেও একইভাবে Learning Note রাখতে হবে।
+
+কোনো Trade একই দিনে ফলাফল দিলে সেটির জন্য বিশেষ Remark লিখতে হবে—কেন দ্রুত ফলাফল এলো, কোন বিষয়টি আলাদা ছিল। পরে ১০০টি Trade একসঙ্গে পর্যালোচনা করলে কোন ধরনের Trade ভালো কাজ করে, তা বোঝা সহজ হবে।
+
+**46:03 — কাছাকাছি Supply Level-ও একসঙ্গে বিবেচনা করতে হবে**
+
+বক্তা একটি Chart-এ দুটি কাছাকাছি Supply Level দেখান। শুধু উপরের Level-টিকে আলাদা করে বিবেচনা করা উচিত নয়; নিচের Level-সহ দুটিকেই Merge করে দেখতে হবে। কারণ মূল Origin নিচের দিকে থাকতে পারে, অথচ Price উপরের Level-এ আঘাত করেই নিচে নেমে আসতে পারে।
+
+উদাহরণে Price প্রথমে উপরের Level-এ আঘাত করে নিচে এসেছে; দ্বিতীয়বার আরও গভীরভাবে নেমে গিয়ে শক্তিশালী Movement তৈরি করেছে। বক্তার মূল বক্তব্য হলো, Demand Zone বা Supply Zone—দুটি Level কাছাকাছি থাকলে দুটিকে Merge করে বিবেচনা করা উচিত।
+
+**46:44 — LOTL আলোচনা থেকে Market Trap প্রসঙ্গে যাত্রা**
+
+বক্তা বলেন, কাছাকাছি Level Merge করার নিয়ম Demand ও Supply—উভয় ক্ষেত্রেই প্রযোজ্য। LOTL-এর আলোচনা শেষ করে তিনি এবার Market Trap নিয়ে আলোচনা শুরু করেন।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২২
+
+**47:07 — Market Trap-এর পরিচয়: Bull Trap ও Bear Trap**
+
+বক্তা Market Trap নিয়ে আলোচনা শুরু করেন। Market Trap-এর একটি অংশ LOTL-এর সঙ্গেও সম্পর্কিত, তাই পরে আবার LOTL প্রসঙ্গে ফিরে আসা হবে। প্রথমে Trap কীভাবে তৈরি হয়, তা বোঝানো হচ্ছে।
+
+বক্তার ব্যাখ্যায়, Retail Trader-দের ফাঁদে ফেলার মতো পরিস্থিতি অনেক সময় তৈরি হয় এবং এর পেছনে Institutional Activity ভূমিকা রাখতে পারে। সাধারণভাবে দুটি পরিচিত Trap হলো Bull Trap এবং Bear Trap। তিনি এই দুই ধরনের Trap কীভাবে কাজ করে, তা ব্যাখ্যা করার কথা বলেন।
+
+**47:47 — Sideways Market, Demand–Supply এবং Support–Resistance**
+
+Price যখন Sideways অবস্থায় থাকে, তখন Chart-এ Higher Point ও Lower Point চিহ্নিত করে একটি Range তৈরি করা যায়। প্রচলিত ভাষায় একে Support ও Resistance-এর ধারণা দিয়ে ব্যাখ্যা করা হয়। বক্তা পরে এই Support–Resistance Theory-কে Demand–Supply-এর সঙ্গে তুলনা করবেন।
+
+তিনি দেখান, এ ধরনের Structure তৈরি হওয়ার পেছনে Demand ও Supply Zone-এর পারস্পরিক প্রতিক্রিয়া থাকতে পারে। একটি Demand Zone থেকে Price উপরে উঠেছে, পরে Supply Zone-এ আঘাত করে নিচে এসেছে। আবার অন্য একটি Demand Zone থেকেও Price উঠেছে, যদিও সেটি Authentic বা Tradeable Zone নাও হতে পারে।
+
+এভাবে Demand ও Supply-এর প্রতিক্রিয়ার কারণে Price একটি সীমার মধ্যে ওঠানামা করতে পারে।
+
+**48:30 — Resistance Breakout-এর প্রচলিত ব্যাখ্যা ও Retail Buying**
+
+বক্তা বলেন, Consolidation-এর পর অনেকেই Chart-এ দুটি রেখা টেনে নিচের অংশকে Support এবং উপরের অংশকে Resistance হিসেবে চিহ্নিত করেন।
+
+Price যখন উপরের Resistance অতিক্রম করে, তখন প্রচলিত Technical Analysis-এ বলা হয় Resistance Break হয়েছে এবং Breakout আসতে পারে। এ সময় অনেক Retail Trader Buy করেন। বক্তার মতে, Television Channel-ও অনেক সময় দীর্ঘমেয়াদি Consolidation-এর শক্তিশালী Resistance ভাঙার কথা প্রচার করে দ্রুত Buying-এর আগ্রহ তৈরি করতে পারে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৩
+
+**49:11 — Breakout-এর পর উল্টো দিকে Selling Pressure: Bull Trap-এর ভিত্তি**
+
+বক্তা বলেন, Resistance Breakout-এর খবর বা প্রচারণার পর Price সাময়িকভাবে কিছুটা উপরে যেতে পারে। কিন্তু পরে সেখান থেকে বড় Selling Pressure এসে Price-কে নিচে নামিয়ে দিতে পারে। অর্থাৎ যে Breakout-কে Upward Movement-এর সংকেত মনে করা হয়েছিল, সেটি উল্টো Downside Movement-এ পরিণত হতে পারে।
+
+এর পেছনে Demand–Supply Zone-এর ভূমিকা থাকতে পারে। Downtrend-এর মধ্যে এমন একটি Supply Zone তৈরি হয়েছিল, যেটি অনেকেই লক্ষ্য করেনি। পরে Price একটি সাধারণ Demand Zone থেকে সাময়িক Support পেয়ে Sideways Consolidation তৈরি করে।
+
+**49:52 — Downtrend-এর মধ্যে সাধারণ Demand Zone-এর সাময়িক Support**
+
+বক্তা একটি সম্ভাব্য পরিস্থিতি ব্যাখ্যা করেন। Stock শক্তিশালী Downtrend-এ রয়েছে এবং একটি সাধারণ Daily Supply Zone তৈরি হয়েছে। যদি সেটি Monthly বা অন্য কোনো Higher Time Frame-এর Supply Zone হতো, তাহলে Consolidation-এর পর উপরের দিকে Confirmation Entry পাওয়া যেতে পারত।
+
+কিন্তু এখানে Price একটি সাধারণ Demand Zone-এ এসে সাময়িকভাবে থেমেছে। Market কিছুদিন Sideways থেকেছে। এই সময় Retail Trader-দের মনে হতে পারে, Consolidation শেষ হয়েছে এবং Resistance Break হলে Breakout আসবে।
+
+বক্তা সতর্ক করেন, এই ধারণার পক্ষে হয়তো শক্তিশালী কোনো Higher Time Frame Support নেই। Downtrend-এর মধ্যে তৈরি হওয়া Supply Zone এখনো কার্যকর থাকতে পারে।
+
+**50:33 — Bull Trap: Breakout-এর পর Supply থেকে Selling Pressure ফিরে আসা**
+
+বক্তা বলেন, Downtrend-এর মধ্যে তৈরি হওয়া Supply Zone-গুলো অনেক সময় কার্যকর থাকে। Price যখন Consolidation-এর উপরের অংশ অতিক্রম করে, তখন সবাই Breakout হয়েছে বলে মনে করতে পারে। কিন্তু Price যদি উপরের Supply Area-তে পৌঁছে, তাহলে সেখান থেকে আবার Selling Pressure শুরু হতে পারে।
+
+এ অবস্থায় নতুন বা অনভিজ্ঞ Retail Buyer-রা Breakout দেখে Buy করে ফাঁদে পড়তে পারেন। বক্তা এই পরিস্থিতিকে Bull Trap হিসেবে ব্যাখ্যা করেন। তিনি এটিকে Supply Zone-ভিত্তিক Trap এবং Novice Buying Mistake-এর উদাহরণ হিসেবে উল্লেখ করেন।
+
+**51:13 — Bull Trap-এর সংজ্ঞা**
+
+বক্তার বক্তব্য অনুযায়ী, প্রচলিত Technical Analysis অনুসরণকারী বা অনভিজ্ঞ Trader-রা যখন Supply Zone-এর প্রভাব না বুঝে Breakout দেখে Buy করেন, তখন তারা Novice Buying Mistake করতে পারেন। এরপর Price আবার Selling Pressure-এর কারণে নিচে নেমে আসে। এই ঘটনাকেই Bull Trap বলা হচ্ছে।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৪
+
+**51:55 — Bull Trap যেকোনো Time Frame-এ ঘটতে পারে**
+
+বক্তা বলেন, Bull Trap বিভিন্ন Time Frame-এ দেখা যেতে পারে—৬০ মিনিট, ৭৫ মিনিট বা ১২৫ মিনিটের Chart-এও হতে পারে। Consolidation একটি Time Frame-এ চলতে পারে, আর Price অন্য কোনো Higher Time Frame-এর Supply Zone-এ গিয়ে আঘাত করে ফিরে আসতে পারে।
+
+উদাহরণস্বরূপ, Consolidation Daily Chart-এ তৈরি হতে পারে এবং উপরের Supply Zone Weekly Chart-এর হতে পারে। তাই Trap বোঝার সময় শুধু Consolidation-এর Time Frame দেখলে চলবে না; Higher Time Frame-এর Supply–Demand-ও বিবেচনা করতে হবে।
+
+**52:35 — Bear Trap-এর বিপরীতধর্মী চিত্র: Support Break করে Price ঘুরে দাঁড়ানো**
+
+বক্তা আগের ছবির মতোই আরেকটি পরিস্থিতি দেখান, তবে এবার Price নিচের দিকে যায় এবং Support অতিক্রম করে। Support Break হয়েছে দেখে অনেক Trader Sell করতে শুরু করেন। তাদের ধারণা হতে পারে, একটি গুরুত্বপূর্ণ Support ভেঙে গেছে এবং Price আরও নিচে নামবে।
+
+কিন্তু বক্তা বলেন, এ ধরনের পরিস্থিতিতেও Trap তৈরি হতে পারে। তিনি প্রথমে Price-এর আগের Movement-এর কারণ এবং পরে কেন এমন ঘটনা ঘটে, তা ব্যাখ্যা করবেন বলে জানান।
+
+**53:23 — Daily Demand-এর সাময়িক Support বনাম Monthly Demand**
+
+বক্তা একটি উদাহরণ দেন, যেখানে একটি Demand Zone হলো Drop–Base–Rally Pattern; এটি যেকোনো Time Frame-এর হতে পারে। উদাহরণে Daily Chart-এ Price Movement চলছে এবং Monthly Chart-এ একটি বড় Demand Zone রয়েছে।
+
+তিনি বলেন, Price এখনো Monthly Demand Zone-এর Proximal Line-এ আঘাত করেনি। বরং Daily Chart-এর উপরের একটি Demand Zone কয়েক দিনের জন্য Price-কে ধরে রেখেছে। Stock তখন Downtrend-এ ছিল। এই সাময়িক Support দেখে মনে হতে পারে, Price স্থিতিশীল হয়ে গেছে; কিন্তু পরে Price আবার নিচে নেমে Monthly Demand Zone-এর দিকে যেতে পারে।
+
+**54:04 — Monthly Demand-এ পৌঁছানোর আগে Sell করলে Trap-এ পড়ার ঝুঁকি**
+
+বক্তা ব্যাখ্যা করেন, Price যখন Monthly Demand Zone-এর Proximal Line-এ পৌঁছে আঘাত করে, তখন সেখান থেকে বড় Upward Movement আসতে পারে। যারা তার আগে Support Break হয়েছে মনে করে Sell করেছিলেন, তারা Trap-এ পড়তে পারেন।
+
+বক্তা স্পষ্ট করেন, তিনি এখানে শুধু সম্ভাব্য পরিস্থিতি ব্যাখ্যা করছেন। তিনি নিজে Support–Resistance-এর এই প্রচলিত রেখাগুলোকে গুরুত্ব না দিলেও, অন্যরা কীভাবে Trap-এ পড়তে পারেন, তা জানা দরকার।
+
+---
+
+## মূল DOCX পৃষ্ঠা ২৫
+
+**54:04 — Bull Trap ও Bear Trap চিনতে পারার প্রয়োজনীয়তা**
+
+আগের বক্তব্যের ধারাবাহিকতায় বক্তা বলেন, Support–Resistance ব্যবহার না করলেও Bull Trap ও Bear Trap কীভাবে তৈরি হয়, তা জানা দরকার। কারণ পরবর্তী আলোচনায় আরও বিস্তারিত কিছু বিষয় আসবে, যেখানে এমন ভুল Trader-দেরও হতে পারে যারা ইতিমধ্যে অনেক Concept শিখেছেন।
+
+**54:45 — Monthly Demand Zone-এর আগে ও পরে Consolidation-এর পার্থক্য**
+
+বক্তা বলেন, Consolidation কোথায় তৈরি হচ্ছে, সেটি গুরুত্বপূর্ণ—Price কি Monthly Demand Zone-এ পৌঁছানোর আগেই Consolidation করছে, নাকি Monthly Demand Zone-এ আঘাত করার পরে করছে?
+
+যদি শক্তিশালী Downtrend-এর মধ্যে Daily বা Weekly Demand Zone Price-কে সাময়িকভাবে থামিয়ে রাখে এবং পরে Price Monthly Demand Zone-এ পৌঁছে যায়, তাহলে তার আগে Sell করে থাকা Trader-রা Trap-এ পড়তে পারেন। কারণ Monthly Demand থেকে বড় Upward Movement আসার সম্ভাবনা থাকে।
+
+অন্যদিকে, Price Monthly Demand Zone-এ আঘাত করার পরও Consolidation করতে পারে। Confirmation Entry-এর আলোচনায় বক্তা আগেই দেখিয়েছেন, শক্তিশালী Downtrend থেকে Monthly Demand-এ পৌঁছানোর পর Price সবসময় সঙ্গে সঙ্গে উপরে চলে যায় না; অনেক সময় আগে Consolidation তৈরি হয়।
+
+**55:27 — Monthly Demand-এর পর Daily Demand তৈরি ও Confirmation-এর অপেক্ষা**
+
+বক্তা Canara Bank-এর একটি আগের উদাহরণ স্মরণ করিয়ে দেন। ধরুন, Price Monthly Demand Zone-এ আঘাত করেছে। এরপর Daily Chart-এ একটি নতুন Demand Zone তৈরি হয়েছে। এই নতুন Daily Demand Zone হয়তো কোনো Supply Zone Break করেছে—উদাহরণটি বোঝাতে বক্তা ধরে নিচ্ছেন, Supply Zone পুরোপুরি শেষ হয়েছে এবং Price তার ওপরে Close করেছে।
+
+এখন Trader Confirmation Entry-এর জন্য অপেক্ষা করছেন। কিন্তু Confirmation Entry পাওয়ার আগে Price অনেক দিন Consolidation করতে পারে। আগের Confirmation Trade-এর উদাহরণগুলোতেও দেখা গেছে, সব ক্ষেত্রে সঙ্গে সঙ্গে Entry পাওয়া যায়নি; কিছু ক্ষেত্রে অনেক দিন অপেক্ষা করতে হয়েছে।
+
+**56:07 — Confirmation Trade-এ Consolidation-এর ভূমিকা**
+
+বক্তা বলেন, Confirmation Trade-এর ক্ষেত্রে Price নতুন Demand Zone তৈরি করার পরও Entry Signal পাওয়ার আগে দীর্ঘ সময় Consolidation করতে পারে। আগের Demand–Supply ও Top-down Approach-এর Concept-গুলো একসঙ্গে বিবেচনা করলে এই পরিস্থিতি আরও ভালোভাবে বোঝা যাবে।
+
+মূল DOCX পৃষ্ঠা ২৫-এর দৃশ্যমান অংশে বক্তব্য 56:07-এ অসম্পূর্ণভাবে শেষ হয়েছে; পরবর্তী আলোচনা অনুমান করে যোগ করা হয়নি।
+
+---
+
+**অনুবাদ অগ্রগতি:** ২৫/৭৮ পৃষ্ঠা সম্পন্ন।  
+**পরবর্তী ব্যাচ:** মূল DOCX পৃষ্ঠা ২৬–৩০।
