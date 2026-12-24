@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 2.4  
+**Version:** 2.5  
 **Status:** ACTIVE REGISTER — one explicitly approved Freshness rule; remaining rules under discovery  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর নিয়ম রাখা হবে।
 
@@ -260,6 +260,24 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 - **Next action:** Clarify the operational meaning and observable evidence for “more Explosive” and “meaningful Price Expansion”; then prepare a complete Proposed Rule and request explicit Final Approval.
 
 
+### EC-06-A — Additional Source Review Instruction (DISCUSSION / RESEARCH IN PROGRESS)
+
+**User selection:** Option B — search further Episodes and Source Documents for additional explanation or measurable criteria for “Explosive” Leg-out.  
+**User comment:** No comment.  
+**Status:** RESEARCH REQUEST — NOT A RULE; NOT APPROVED; NOT ACTIVE.
+
+**Additional source findings identified during this review:**
+- **Episode 3 — 45:13–45:55:** Instructor says, in a technical sense, Leg-out should be greater than Leg-in; the transcript does not define the comparison metric.
+- **Episode 3 — 58:21–59:02:** Green Exciting Candle identification considers the Opening Price location in relation to the reference level; the instructor says a gap case will be handled separately. This is a candle-identification detail, not a Leg-out Strength formula.
+- **Episode 3 — 2:08:06 onward:** A small Leg-out may technically complete a zone but can leave it Poor because it has not achieved a substantial upward move.
+- **Episode 6 — 25:41–26:47:** Significant Gap + Base Candle can be interpreted as an invisible Leg-out / Exciting Candle in a conditional structure; the instructor explicitly says further closing/colour details will be explained later.
+- **Episode 6 — 50:42–51:22:** Merely recovering from a gap down is not necessarily a meaningful rally if price does not rise above the Base; meaningful expansion is important.
+
+**Research boundary:** These findings do not establish an objective numeric threshold for “Explosive”. Do not infer a percentage, ATR multiple, range ratio, volume threshold, or Leg-out/Leg-in formula without explicit source evidence. Continue reviewing available raw Episodes and preserve Source Teaching separately from interpretation.
+
+**Next action:** Complete the broader source review; report any additional direct teachings, contradictions, examples, and unresolved measurement gaps before asking the user to define or approve a Proposed Rule.
+
+
 ## 2. Applied Rule Register
 
 ### FR-DZ-001 — Demand Zone Completed Test Definition
@@ -317,7 +335,8 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 | 2.1 | FR-DZ-001 Demand Zone Completed Test Definition ব্যবহারকারীর স্পষ্ট অনুমোদনে ACTIVE Register-এ যোগ; Lightly Tested Pending Zone আলাদা NOT ACTIVE Conditional Research হিসেবে সংরক্ষণ। |
 | 2.2 | User-approved documentation authorization অনুযায়ী OR-DZ-001–OR-DZ-012 source-mapped Research Proposal হিসেবে যুক্ত; Fresh Demand Zone Entry-এর DRAFT-FR-DZ-002 খসড়া আলাদা করে নথিভুক্ত। কোনো নতুন Active Rule অনুমোদিত/সক্রিয় হয়নি। |
 | 2.3 | Base Candle Definition-এর BC-01–BC-19 Discovery Status Register Discussion / Progress Update-এ যোগ; সবগুলো DRAFT / NOT APPROVED, BC-09 clarification pending। |
-| 2.4 | EC-06-এর user selection A ও C Discussion / Progress Update-এ নথিভুক্ত; B ও D নির্বাচিত হয়নি—Rejected Rule Book-এ DEFERRED / NOT SELECTED হিসেবে cross-reference। কোনো Exciting Candle Rule Approved বা Active হয়নি।
+| 2.4 | EC-06-এর user selection A ও C Discussion / Progress Update-এ নথিভুক্ত; B ও D নির্বাচিত হয়নি—Rejected Rule Book-এ DEFERRED / NOT SELECTED হিসেবে cross-reference। কোনো Exciting Candle Rule Approved বা Active হয়নি। |
+| 2.5 | EC-06-A-তে user Option B নির্বাচন করেছেন: আরও Episode/Source Document যাচাই করতে হবে। অতিরিক্ত source findings ও research boundaries Discussion / Progress Update-এ নথিভুক্ত; কোনো নতুন Rule Approved/Active হয়নি।
 
 ## 6. Related Documents
 
@@ -325,4 +344,4 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 2.4**
+**End of Applied Rule Book — Version 2.5**
