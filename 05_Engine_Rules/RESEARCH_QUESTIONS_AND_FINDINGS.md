@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.4  
+**Version:** 1.5  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -500,5 +500,45 @@ These are mathematical representations of the episode's examples, not approved p
 | 2026-12-24 | Episode 10 — Risk Management in Stock Market | Reviewed the 59-page raw Hindi transcript; catalogued position sizing, risk-per-trade examples, RR, stop-loss discipline, trade-count and 100-trade practice guidance, AIT/DIT/WIT/MIT capital management, margin avoidance, concentration and MTF reassessment. Added DSE-specific open research questions and interpretation boundaries. | Source research only; no Rule added or activated. |
 
 
-**End of Research Questions & Findings — Version 1.4**
+
+## 7. Demand / Supply Zone Optional Research Proposals (OR-DZ-001–012)
+
+**Origin:** These twelve source-mapped items were previously documented in the Applied Rule Book's non-active research section. They are moved here to keep research proposals outside the Applied Rule Book.  
+**Status:** RESEARCH_ONLY / CONDITIONAL — NOT APPROVED, NOT ACTIVE. Documentation authorization is not operational approval.  
+**Scope:** Freshness, partially tested Location Zones, residual Pending Orders, zone reuse, and multi-zone context.
+
+| Proposal ID | Episode / Timestamp | Research proposal / source teaching to investigate | Current boundary |
+|---|---|---|---|
+| OR-DZ-001 | Episode 3 — 2:12:57–2:15:00 | Future possibility of considering a Lightly Tested / Pending Zone. | Instructor says ignore this possibility for the current method; definition absent. Research only. |
+| OR-DZ-002 | Episode 7 — 58:09–58:50 | A Location Timeframe Zone may be considered when tested up to approximately 25%. | Measurement method is undefined; no general reuse permission. |
+| OR-DZ-003 | Episode 8 — 1:17:01–1:17:42 | A Location Zone tested approximately 25% may be considered in a conditional example when the Execution setup is very strong and has good closing. | Context-specific Location + Execution example; not a blanket exception. |
+| OR-DZ-004 | Episode 7 — 58:09–58:50 | Execution Timeframe Zone should be Fresh / not tested and of high quality. | Keep distinct from the Location-Timeframe allowance; operational definition to validate. |
+| OR-DZ-005 | Episode 8 — 1:17:01–1:17:42 | Execution setup should be strong and fresh when relying on a partially tested Location Zone. | “Strong” and “fresh” criteria need separate approved definitions; no score changes authorized. |
+| OR-DZ-006 | Episode 5 — 19:23–20:47 | A Wick-to-Wick Zone already played out should not automatically be reused as a Body-to-Wick entry. | Zone-marking/re-entry research; no automatic conversion or second entry. |
+| OR-DZ-007 | Episode 11 — 1:45:26–1:46:07 | Some Pending Orders may remain near the distal-side portion of a Tested Demand Zone and cause temporary reaction/consolidation. | Residual orders do not establish that the zone is Fresh or reusable. |
+| OR-DZ-008 | Episode 13 — 24:56–25:38 | Remaining Pending Orders / new buyers may be overwhelmed by opposing selling pressure. | Pending-order balance is uncertain; no OHLCV measurement rule established. |
+| OR-DZ-009 | Episode 16 — 1:32:45–1:33:26 | A small residual area near the Distal side of a Tested Zone may temporarily hold price. | Temporary pause does not restore whole-zone Freshness. |
+| OR-DZ-010 | Episode 15 — 15:18–15:58 | Repeatedly Tested Supply may eventually break under pressure from stronger / repeatedly respected Demand. | Broader multi-zone context; not a Lightly Tested definition. |
+| OR-DZ-011 | Episode 19 — 1:45:45–1:47:09 | Repeated tests consume Pending Orders and weaken Demand/Supply Zones. | General depletion principle; does not define a numeric test threshold. |
+| OR-DZ-012 | Episode 10 — 28:24–31:50 | Stop-loss hit / Pending Orders exhaustion may reduce the remaining trade probability; avoid recycling the same failed trade. | SOURCE RECHECK REQUIRED before relying on this timestamp or converting it into a rule. |
+
+### Research controls
+
+1. “25% tested” has no confirmed measurement formula: zone-height penetration, wick/body, close/intrabar touch, and measurement origin remain unresolved.
+2. The Location-Timeframe allowance must not be transferred to Execution-Timeframe Zones without separate evidence and approval.
+3. Remaining Pending Orders / residual distal area cannot be inferred reliably from price reaction alone; a measurable DSE data method has not been established.
+4. Episode 8 Freshness scoring (Fresh = 3, Tested once = 1.5, Tested 2+ = 0) and the mandatory Core 7/7 gate remain unchanged. A Tested Once score of 1.5 does not qualify a setup through the Core gate.
+5. Each proposal must be reviewed individually; approval to document this register is not approval to activate any proposal.
+6. OR-DZ-012 timestamp/source interpretation must be rechecked against the raw Episode 10 transcript.
+
+**Current handling:** Keep OR-DZ-001–OR-DZ-012 as research-only items. Do not add them to Applied Rule Book or treat them as Engine rules.
+
+### Document relocation log
+
+| Date | Change | Status |
+|---|---|---|
+| 2026-12-24 | Moved OR-DZ-001–OR-DZ-012 from the non-active section of Applied Rule Book into this Research Document to separate source research proposals from applied rules. | Research only; no activation. |
+
+
+**End of Research Questions & Findings — Version 1.5**
 
