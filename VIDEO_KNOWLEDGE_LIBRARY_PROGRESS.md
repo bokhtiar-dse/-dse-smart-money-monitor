@@ -1515,3 +1515,14 @@ Matching Hindi + Episode-named Raw Transcript DOCX files found in Library: Episo
 - Page 30 source excerpt ends mid-explanation; continuation is not invented.
 - Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
 - Next batch: pages 31–35.
+
+
+## Episode 18 translation checkpoint — pages 26–30 — 2026-12-24
+- Original Hindi DOCX pages 26–30 read directly from Library; raw source unchanged.
+- Bangla translation appended to `02_Bangla_Translations/Episode_18_Bangla_Translation.md`.
+- Translation checkpoint commit: `25a9863bc0a3ee966bf11b8b2b22add85a0412ba`; timestamp-coverage correction commit: `5bbb6d0805b5c6fa3a411dcb0593683406ab1bbc`.
+- Fetched the final translation back from GitHub and verified exactly 30 sequential Bengali page headings (pages 1–30) and all 22 source timestamps from pages 26–30 (1:19:06 through 1:33:42).
+- Topics: top-down filtering of short trades; Monday Gap Up into Supply and bull traps; strong Novice Gap into Zone; Higher Time Frame Demand/Supply context; Window Gap, pending orders, intrabar Buyer–Seller fight, missed entries, and Stop Loss placement.
+- Page 30 source ends mid-sentence after “Stop…”; no continuation was invented.
+- Technical Points Research and Trading Strategy Research remain pending until all 45 pages are translated.
+- Next batch: pages 31–35.
