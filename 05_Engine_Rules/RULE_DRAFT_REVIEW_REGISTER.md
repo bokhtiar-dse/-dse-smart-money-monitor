@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Rule Draft & Review Register
 
 **Document ID:** DSE-SMC-RDR-001  
-**Version:** 1.3  
+**Version:** 1.4  
 **Status:** ACTIVE DISCOVERY REGISTER — ALL ITEMS BELOW ARE NOT APPROVED / NOT ACTIVE  
 **Purpose:** Applied Rule Book থেকে Pending, Draft, Discussion ও User Review Status-এ থাকা বিষয়গুলো আলাদা করে সংরক্ষণ। এই নথি কোনো Rule-কে অনুমোদন বা Engine-এ প্রয়োগের অনুমতি দেয় না।
 
@@ -171,12 +171,12 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 | ID | Rule / Proposal | User Decision | Current Status |
 |---|---|---|---|
 | BC-C01 | Base Candle-এর Body তুলনামূলক ছোট হবে। | Approve | APPROVED — recorded in Applied Rule Book |
-| BC-C02 | Body-এর আকার Total Candle Range (High–Low)-এর তুলনায় ছোট হবে। | Not selected | UNDECIDED — no Rule created |
+| BC-C02 | Revised: Base Candle-এর Wick Part-এর মোট Range (Upper Wick + Lower Wick), Body-এর তুলনায় বড় হবে। | EXCLUDED — user confirmed duplicate on 2026-12-24 | Duplicate of approved BC-C05; see BC-CHAR-EX-003 in Rejected Rule Book |
 | BC-C03 | Wick-এর মোট দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। | EXCLUDED — user instructed removal | Duplicate of approved BC-C05; see BC-CHAR-EX-001 in Rejected Rule Book |
 | BC-C04 | Wick-এর দৈর্ঘ্য Body-এর তুলনায় বেশি হবে। | Delete | RETIRED — user instructed removal from Applied Rule Book; audit record in Rejected Rule Book |
 | BC-C05 | Upper Wick ও Lower Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। | Approve | APPROVED — recorded in Applied Rule Book |
 | BC-C06 | Body ছোট হবে এবং দুই Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর চেয়ে বেশি হবে। | EXCLUDED — user instructed removal | Combined restatement of approved BC-C01 and BC-C05; see BC-CHAR-EX-002 in Rejected Rule Book |
-| BC-C07 | Base Candle-এর Total High-Low Range নির্দিষ্ট সীমার মধ্যে থাকবে। | Not selected | UNDECIDED — no Rule created |
+| BC-C07 | Base Candle-এর Total High-Low Range নির্দিষ্ট সীমার মধ্যে থাকবে। | REJECTED — user explicitly rejected | Not an approved criterion; retain rejection record/status |
 | BC-C08 | Base Candle Green অথবা Red—যেকোনো Colour-এর হতে পারবে। | Approve | APPROVED — recorded in Applied Rule Book |
 
 **Important overlap notes**
@@ -184,4 +184,4 @@ Small Body, Large Wick, Body-to-Wick ratio, High-Low range threshold, adjacent B
 - BC-C04 was retired at the user's instruction on 2026-12-24; see BC-CHAR-RET-001 in Rejected Rule Book.
 - BC-C02 ও BC-C07-এর বিষয়ে কোনো সিদ্ধান্ত দেওয়া হয়নি; এগুলোকে Approved বা Rejected ধরা যাবে না।
 
-**End of Rule Draft & Review Register — Version 1.3**
+**End of Rule Draft & Review Register — Version 1.4**
