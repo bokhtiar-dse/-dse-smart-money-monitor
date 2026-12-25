@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.4  
+**Version:** 4.5  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -697,6 +697,38 @@
 - নির্দিষ্ট Trading Style অনুযায়ী Timeframe Pairing-এর পূর্ণ তালিকা এই Rule-এ স্থির করা হয়নি।
 - Location ও Execution Zone-এর পৃথক Quality Standard বিদ্যমান EC-C11-এর অধীনে থাকবে; MTA-R01 তিনটি Timeframe-এর দায়িত্ব নির্ধারণ করে।
 
+### MTA-R02 — Trading Purpose-Based Timeframe Matrix
+
+| Field | Approved specification |
+|---|---|
+| Rule ID | MTA-R02 |
+| Status | ACTIVE |
+| Approval | Explicit user approval — Option A; user comment: retain the supplied Timeframe Matrix as the primary reference |
+| Approval date | 2026-12-25 |
+| Source | Episode 7 — “Multiple Time Frame Analysis”; timeframe-set discussion at 26:45–34:20, with additional execution-timeframe examples at 1:43:53–1:45:14; the exact matrix below was supplied and approved by the user |
+| Scope | Reference timeframe selection according to Trading Purpose, using the Location / Trend / Execution roles defined in MTA-R01 |
+
+**Rule wording**
+
+প্রতিটি Trade Setup-এর Trading Purpose অনুযায়ী Higher Timeframe (HTF / Location), Intermediate Timeframe (ITF / Trending) এবং Lower Timeframe (LTF / Execution) নির্বাচন করতে হবে। অনুমোদিত মূল Reference Matrix:
+
+| Trading Purpose | HTF (Location Timeframe) | ITF (Trending Timeframe) | LTF (Execution Timeframe) |
+|---|---|---|---|
+| Hourly Income | 75 min | 15 min | 5 min / 3 min |
+| Daily Income | Daily Chart | 75 min | 15 min / 10 min |
+| Weekly Income | Weekly Chart | Daily Chart | 125 min / 75 min |
+| Monthly Income | Monthly Chart | Weekly Chart | Daily Chart |
+
+**Limitations and boundaries**
+
+- উপরের Matrix-ই ব্যবহারকারীর অনুমোদিত মূল Reference; বিকল্পগুলো (5/3 min, 15/10 min এবং 125/75 min) অপরিবর্তিত থাকবে।
+- Slash দিয়ে দেওয়া বিকল্পগুলোর মধ্যে কোনটি কখন অগ্রাধিকার পাবে, তার আলাদা selection condition এই Rule নির্ধারণ করে না।
+- 75-minute ও 125-minute Candle-এর DSE session alignment, candle construction, data availability এবং historical consistency যাচাই করতে হবে; যাচাই না হওয়া পর্যন্ত এগুলোকে বাস্তবে নির্ভরযোগ্য data interval ধরে নেওয়া যাবে না।
+- একই শেয়ারে ভিন্ন Trading Purpose-এর জন্য পৃথক Setup ও পৃথক Timeframe Matrix প্রয়োগ করা যেতে পারে; একটি মাত্র timeframe set বাধ্যতামূলক নয়।
+- এই Rule MTA-R01-এর তিনটি Timeframe-এর ভূমিকা পরিবর্তন করে না।
+- এই Rule কোনো Technical Point, Trade Score, Entry Signal বা Core 7/7 qualification change তৈরি করে না।
+- Timeframe alignment একা Trade-এর profitability নিশ্চিত করে না।
+
 ## 3. Change History
 
 | Version | Change |
@@ -725,6 +757,7 @@
 | 4.2 | User explicitly approved GAP-R03 Novice Gap into Demand/Supply Zone and GAP-R04 Novice Gap into Pro Gap from Episode 18. Added both with historical gap-evidence and setup-quality boundaries; no extra score or automatic qualification was approved. |
 | 4.3 | User explicitly approved GAP-R05 Gap Fill and Demand/Supply Strength and GAP-R06 Higher Timeframe Support and Gap Setup from Episode 18. Added observation/context rules; no fixed fill-time prediction, extra Technical Point, automatic qualification or Entry Signal was approved. |
 | 4.4 | User explicitly approved MTA-R01 — Mandatory Three-Timeframe Analysis Architecture (Location, Trend, Execution) from Episode 7, Option A, 2026-12-25. Added the minimum three-role timeframe requirement; no fixed timeframe pairing, Technical Point or Core 7/7 change. |
+| 4.5 | User explicitly approved MTA-R02 — Trading Purpose-Based Timeframe Matrix, Option A, 2026-12-25. Added the user's four-row Hourly / Daily / Weekly / Monthly Income matrix as the primary reference; DSE 75m/125m interval validation and alternate-choice conditions remain open. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -735,4 +768,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.4**
+**End of Applied Rule Book — Version 4.5**
