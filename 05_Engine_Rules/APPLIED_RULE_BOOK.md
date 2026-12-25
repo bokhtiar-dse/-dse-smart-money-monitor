@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.5  
+**Version:** 3.6  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -218,6 +218,20 @@
 3. BC-C16 Base Candle-ভিত্তিক Zone Boundary নীতি নিশ্চিত করে; এটি Base Candle Group Boundary-এর আলাদা Highest Body / Lowest Wick rule অনুমোদন করে না।
 4. Alternative Marking when no Base Candle is found even on lower timeframes is not included here; its conditions and meaning remain under research.
 
+
+#### BC-C17 — Adjacent Base Candle Price-Envelope Exception
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-C17 |
+| Exact Rule | আশপাশের শনাক্তকৃত Base Candle-গুলোর সর্বোচ্চ High এবং সর্বনিম্ন Low দিয়ে গঠিত Price Envelope-এর মধ্যে কোনো Adjacent Candle-এর সম্পূর্ণ High-Low Range অবস্থান করলে, Combined Wick Body-এর সমান বা ছোট হলেও সেই Candle-কে Base Candle হিসেবে গণ্য করতে হবে। |
+| Scope | Adjacent Base Candle identification within an existing Base Candle structure |
+| Boundary | Adjacent Candle-এর Low অবশ্যই Envelope-এর সর্বনিম্ন Low-এর সমান বা বেশি এবং High অবশ্যই Envelope-এর সর্বোচ্চ High-এর সমান বা কম হতে হবে। এই বিশেষ ক্ষেত্রে BC-C05-এর Combined Wick > Body শর্ত প্রযোজ্য হবে না। এটি BC-C05-এর সাধারণ প্রয়োগ বাতিল করে না; শুধু এই নির্দিষ্ট Adjacent Candle exception-এ override করবে। Envelope-এর বাইরে High বা Low থাকলে এই Rule-এর অধীনে Candle-টি Base হিসেবে গণ্য হবে না। |
+| Rationale | User-confirmed BC-RQ-22 price-envelope interpretation; surrounding Base Candles-এর একই price area-তে থাকা adjacent candle-কে Base হিসেবে অন্তর্ভুক্ত করা। |
+| Approval | User explicitly instructed: “বিচার বিশএন্ড ব২২ যদি চূড়ান্ত হয়ে থাকে এড করে দাও ২১ নিয়ে আমরা কাজ করব” — BC-RQ-22 final decision approved for addition. |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — implementation pending overall rulebook completion; validation required |
+
 ## 3. Change History
 
 | Version | Change |
@@ -237,6 +251,7 @@
 | 3.2 | ব্যবহারকারীর পুনর্নিশ্চিত অনুমোদনে Base Candle Character-এর BC-C01, BC-C05 ও BC-C08-কে Serial No. 1–3 হিসেবে সাজানো হয়েছে; বাদ দেওয়া Property-গুলো তালিকায় রাখা হয়নি; existing Rule ID অপরিবর্তিত। |
 | 3.3 | ব্যবহারকারীর নির্দেশে ছয়টি আন্তর্জাতিক Single-Candle Reference Type নথিভুক্ত করা হয়েছিল; এগুলো তখন reference-only ছিল। |
 | 3.4 | ব্যবহারকারীর স্পষ্ট অনুমোদনে Doji, Spinning Top, Hammer, Inverted Hammer ও Shooting Star-কে BC-C09–BC-C13 হিসেবে Single-Candle Pattern Classification Rules করা হয়েছে। Marubozu ও Engulfing বাদ। কোনো নতুন Technical Point বা automatic Base eligibility যোগ হয়নি। |
+| 3.6 | BC-C17 Adjacent Base Candle Price-Envelope Exception added with explicit user approval; BC-C05 retained with a narrow exception for qualifying adjacent candles. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
