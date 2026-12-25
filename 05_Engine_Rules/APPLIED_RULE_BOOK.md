@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.6  
+**Version:** 3.7  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -232,6 +232,32 @@
 | Approval Date | 2026-12-25 |
 | Status | ACTIVE — implementation pending overall rulebook completion; validation required |
 
+
+### Exciting Candle Rule
+
+#### EC-C01 — Exciting Candle Body-to-Range Ratio
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C01 |
+| Exact Rule | কোনো Candle-কে Exciting Candle হিসেবে শ্রেণিবদ্ধ করতে হলে তার Real Body-এর দৈর্ঘ্য (absolute Open–Close difference) মোট High–Low Range-এর ৫০%-এর বেশি হতে হবে। |
+| Measurement | Real Body = \\( |Close - Open| \\); Total Range = High - Low; Exciting Candle শর্ত: Real Body / Total Range > 0.50। |
+| Boundary | অনুপাত ঠিক ৫০% হলে বা ৫০%-এর কম হলে Candle এই Rule অনুযায়ী Exciting Candle নয়। এই Rule Explosive Candle-এর সংজ্ঞা বা Threshold নির্ধারণ করে না; Price Achievement, Leg-out Strength, Zone Strength বা Technical Points-এর কোনো অতিরিক্ত শর্তও তৈরি করে না। |
+| Scope | Exciting Candle single-candle anatomical classification |
+| Rationale / Source | Episode 4 এবং Episode 15; Episode 15 source timestamp: 58:13–59:35. Episode 4-এর একই Body-to-Range definition source review-তে পাওয়া গেছে। |
+| Validation | DSE OHLCV candle classification and edge-case validation required before engine implementation; zero-range candle handling remains to be specified. |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.7 |
+| Status | ACTIVE — approved rule; implementation pending overall rulebook completion |
+
+**Application boundaries**
+1. EC-C01 কেবল Exciting Candle-এর Body-to-Range গঠনগত শর্ত নির্ধারণ করে।
+2. Exciting Candle হওয়া মানেই Explosive Candle হওয়া নয়।
+3. Explosive Candle-এর কোনো fixed percentage, ATR multiplier বা minimum price expansion এই Rule দ্বারা নির্ধারিত হয়নি।
+4. EC-C01 কোনো নতুন Technical Point, Strength score, Core 7/7 condition বা Trade Entry Signal তৈরি করে না।
+5. Base Candle Rules BC-C01 ও BC-C05 স্বতন্ত্রভাবে কার্যকর থাকবে; EC-C01 সেগুলো পরিবর্তন করে না।
+
 ## 3. Change History
 
 | Version | Change |
@@ -252,6 +278,7 @@
 | 3.3 | ব্যবহারকারীর নির্দেশে ছয়টি আন্তর্জাতিক Single-Candle Reference Type নথিভুক্ত করা হয়েছিল; এগুলো তখন reference-only ছিল। |
 | 3.4 | ব্যবহারকারীর স্পষ্ট অনুমোদনে Doji, Spinning Top, Hammer, Inverted Hammer ও Shooting Star-কে BC-C09–BC-C13 হিসেবে Single-Candle Pattern Classification Rules করা হয়েছে। Marubozu ও Engulfing বাদ। কোনো নতুন Technical Point বা automatic Base eligibility যোগ হয়নি। |
 | 3.6 | BC-C17 Adjacent Base Candle Price-Envelope Exception added with explicit user approval; BC-C05 retained with a narrow exception for qualifying adjacent candles. |
+| 3.7 | EC-C01 — Exciting Candle Body-to-Range Ratio added with explicit user approval, based on Episode 4 and Episode 15; Explosive Candle threshold remains undefined. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -262,4 +289,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 3.5**
+**End of Applied Rule Book — Version 3.7**
