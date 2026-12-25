@@ -540,7 +540,7 @@ These are mathematical representations of the episode's examples, not approved p
 | 2026-12-24 | Moved OR-DZ-001–OR-DZ-012 from the non-active section of Applied Rule Book into this Research Document to separate source research proposals from applied rules. | Research only; no activation. |
 
 
-**End of Research Questions & Findings — Version 1.5**
+**End of Research Questions & Findings — Version 1.17**
 
 ## Base Candle — International Single-Candle Classification Decision Log
 
