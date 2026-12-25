@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.0  
+**Version:** 4.1  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -576,6 +576,41 @@
 9. এই Part 2-এর কোনো সিদ্ধান্ত Technical Points maximum, Core 7/7 gate, Freshness score values, Entry Signal বা application coding authorization পরিবর্তন করে না।
 
 
+
+### Episode 18 — Gap Theory: Approved Classification Rules
+
+#### GAP-R01 — Inside Gap vs Outside Gap
+
+| Field | Details |
+|---|---|
+| Rule ID | GAP-R01 |
+| Exact Rule | পরবর্তী Candle-এর Opening Price আগের Candle-এর High–Low Range-এর মধ্যে বা বাইরে কোথায় অবস্থান করছে, তার ভিত্তিতে Gap-কে Inside Gap অথবা Outside Gap হিসেবে শ্রেণিবদ্ধ করতে হবে। Opening Price আগের Candle-এর High–Low Range-এর মধ্যে থাকলে Inside Gap; Range-এর সম্পূর্ণ বাইরে থাকলে Outside Gap। পরবর্তী Price Movement-এ Price আগের Range-এ ফিরে এলেও Opening Price-ভিত্তিক প্রাথমিক Classification পরিবর্তন করা যাবে না। |
+| Scope | Gap classification using consecutive candles |
+| Source | Episode 18 — 7:55–12:17 |
+| Boundary | এই Rule Gap-এর classification নির্ধারণ করে; Gap-এর quality, Zone Strength, Trade Qualification বা Entry Signal নিশ্চিত করে না। |
+| Approval | Explicitly approved by user — Option A; no additional comment |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — implementation pending overall rulebook completion; chart-edge validation required |
+
+#### GAP-R02 — Novice Gap vs Pro Gap
+
+| Field | Details |
+|---|---|
+| Rule ID | GAP-R02 |
+| Exact Rule | Gap-এর Direction এবং Gap-এর আগের Price Movement-এর Direction তুলনা করে Gap-কে Novice Gap অথবা Pro Gap হিসেবে শ্রেণিবদ্ধ করতে হবে। পূর্ববর্তী Price Movement-এর একই দিকে Gap হলে Novice Gap; বিপরীত দিকে Gap হলে Pro Gap। |
+| Scope | Gap classification by direction relative to preceding price movement |
+| Source | Episode 18 — 14:20–17:18; 25:43–27:49 |
+| Boundary | শুধু Novice/Pro label দিয়ে Zone Strength, setup quality, probability, Entry Signal বা Trade Qualification নিশ্চিত করা যাবে না। Trivial বা খুব ছোট Gap-এর ব্যবহারিক তাৎপর্য আলাদাভাবে যাচাই করতে হবে; কোনো minimum gap-size threshold এই Rule নির্ধারণ করে না। |
+| Approval | Explicitly approved by user — Option A; no additional comment |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — implementation pending overall rulebook completion; classification and chart-context validation required |
+
+**Gap Theory application boundaries**
+1. GAP-R01 ও GAP-R02 হলো Classification Rules; এগুলো নিজে কোনো Technical Point যোগ করে না।
+2. GAP-R02-এর Novice/Pro classification একা Demand/Supply Zone-এর Strength বা Trade Qualification নির্ধারণ করে না।
+3. Gap-এর অতিরিক্ত +1 Trade Score, Gap Fill timing, Gap into Zone, Pro Gap Zone confluence এবং Entry/Stop-loss adjustment এই দুটি Rule দ্বারা অনুমোদিত হয়নি; সেগুলো পৃথক Source Review ও User Decision-এর বিষয়।
+4. Existing Technical Points maximum 13, Strength maximum 2 এবং Core 7/7 Trade Qualification Gate অপরিবর্তিত থাকবে।
+
 ## 3. Change History
 
 | Version | Change |
@@ -600,6 +635,7 @@
 | 3.8 | EC-C02–EC-C12 added with explicit user selection/approval: directional labels, Leg-in/Leg-out expectations, Demand/Supply Leg-out colour, mandatory Price Achievement assessment, Exciting vs Explosive distinction, anatomical vs structural grouping, minimum two consecutive Exciting Candles, single Explosive Exciting Candle potential-Zone consideration, Candle Close confirmation, timeframe context, and Episode 8 Strength interpretation. Gap + Base recognition remains excluded pending separate Gap Theory cross-check. |
 | 3.9 | User approved Demand Zone Identification Selection Part 1 Items DZ01–DZ06. Added DZ-C01–DZ-C06; DZ-C06 aligns with existing BC-C15. Alternative Marking approval recorded for research because exact geometry remains unresolved under BC-RQ-24. |
 | 4.0 | User approved DZ08, DZ09, DZ10, DZ12 and DZ13. Added DZ-C07–DZ-C11 after duplicate/conflict review. DZ11 mapped to existing EC-C11 without creating a duplicate; DZ14 remains under Gap Theory research after Modify decision; DZ15 not selected. |
+| 4.1 | User explicitly approved GAP-R01 Inside Gap vs Outside Gap and GAP-R02 Novice Gap vs Pro Gap from Episode 18. Added both as classification-only Rules; no extra Technical Point, Trade Score, Zone Strength or Entry Signal effect was approved. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -610,4 +646,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.0**
+**End of Applied Rule Book — Version 4.1**
