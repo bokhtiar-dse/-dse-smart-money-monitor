@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.7  
+**Version:** 4.8  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -729,6 +729,27 @@
 - এই Rule কোনো Technical Point, Trade Score, Entry Signal বা Core 7/7 qualification change তৈরি করে না।
 - Timeframe alignment একা Trade-এর profitability নিশ্চিত করে না।
 
+### TQ-CORE-001 — Mandatory Core 7/7 Trade Qualification Rule
+
+| Field | Details |
+|---|---|
+| Rule ID | TQ-CORE-001 |
+| Rule Title | Mandatory Core 7/7 Trade Qualification Rule |
+| Exact Rule | কোনো Zone / Trading Setup-কে Trade Qualified হিসেবে গণ্য করতে হলে Core Technical Score অবশ্যই পূর্ণ 7/7 হতে হবে: Freshness 3/3, Strength 2/2 এবং Time at Base 2/2। Core-এর যেকোনো একটি component-এ ঘাটতি থাকলে Optional Technical Points দিয়ে সেই ঘাটতি পূরণ বা compensate করা যাবে না। |
+| Scope | Mandatory Trade Qualification Gate for a Zone / Trading Setup |
+| Impact | এটি Trade Qualification gate; Entry Signal, Entry confirmation বা Trade execution approval নয়। |
+| Boundary | Zone Break বা Cross-Timeframe Relative Strength এই Rule-এর কোনো স্বয়ংক্রিয় ব্যতিক্রম তৈরি করে না। FR-DZ-001-এর Completed Test definition এবং অনুমোদিত Freshness scoring অপরিবর্তিত থাকবে। |
+| Approval | Previously explicitly approved by the user; reaffirmed through Research Decision Q5 — Option A, 2026-12-25 |
+| Effective Version | 4.8 |
+| Status | ACTIVE — approved Rule; implementation pending overall Rule Book completion |
+
+**Scope boundaries**
+1. Core 7/7-এর তিনটি component হলো Freshness 3/3, Strength 2/2 এবং Time at Base 2/2।
+2. Core score 7/7 না হলে Optional Technical Points Trade Qualification দিতে পারবে না।
+3. Zone Break, Zone dominance বা Relative Strength এই qualification gate-কে bypass করে না।
+4. এই Rule নিজে কোনো Entry Signal, Entry method, Stop-loss বা Target নির্ধারণ করে না।
+5. এই Rule Technical Points maximum 13 বা Optional Technical Points-এর allocation পরিবর্তন করে না।
+
 ## 3. Change History
 
 | Version | Change |
@@ -759,6 +780,7 @@
 | 4.4 | User explicitly approved MTA-R01 — Mandatory Three-Timeframe Analysis Architecture (Location, Trend, Execution) from Episode 7, Option A, 2026-12-25. Added the minimum three-role timeframe requirement; no fixed timeframe pairing, Technical Point or Core 7/7 change. |
 | 4.5 | User explicitly approved MTA-R02 — Trading Purpose-Based Timeframe Matrix, Option A, 2026-12-25. Added the user's four-row Hourly / Daily / Weekly / Monthly Income matrix as the primary reference; DSE 75m/125m interval validation and alternate-choice conditions remain open. |
 | 4.7 | User explicitly approved MTA-R04 — Comparative Assessment of Multiple Execution Zone Candidates, Option A, 2026-12-25; added the requirement to compare candidate Structure, Quality, potential Entry and Stop-loss rather than select by chart height alone. No numeric ranking, automatic Entry approval, scoring or Core 7/7 change. |
+| 4.8 | Added the previously explicitly approved TQ-CORE-001 — Mandatory Core 7/7 Trade Qualification Rule to the Applied Rule Register and recorded the user's 2026-12-25 reaffirmation that Zone Break does not waive Freshness or Core 7/7. No cross-timeframe Zone Break rule was added. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -769,7 +791,7 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.7**
+**End of Applied Rule Book — Version 4.8**
 
 
 ### MTA-R03 — Curve-Based Location and Directional Bias
