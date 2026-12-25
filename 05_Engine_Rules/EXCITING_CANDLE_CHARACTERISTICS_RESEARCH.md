@@ -1,10 +1,10 @@
 # DSE Smart Money Monitor — Exciting Candle Characteristics Research
 
 **Document ID:** DSE-SMC-ECCR-001  
-**Version:** 1.0  
+**Version:** 1.1  
 **Status:** CONSOLIDATED SOURCE RESEARCH — NOT A COMPLETE RULE SET  
-**Research date:** 2026-12-25  
-**Research scope:** Only the Episodes and documents the user has retained for this project. Episodes intentionally omitted by the user are excluded and are not required for this research unless the user later supplies them.  
+**Research date:** 2026-12-25 (expanded full-series inventory review)  
+**Research scope:** Full 20-episode Trading in the Zone course series was checked against the user's Library inventory and publicly indexed official course/video information. Raw transcript DOCX files are present in the Library for Episodes 3–16, 18 and 19. Episodes 1, 2, 17 and 20 were not present as raw transcript DOCX files in the Library at this review; for these, only official video descriptions/course timeline and limited publicly indexed notes were available. Do not claim their full transcripts were reviewed.  
 **Purpose:** Consolidate all currently available source findings and the user's recorded decisions about Exciting Candle anatomy, colour, Leg-in/Leg-out context, Explosive movement, Price Achievement, Gap cases, and Strength teaching.
 
 ---
@@ -324,3 +324,84 @@ Current Base Candle reference points already in the Applied Rule Book:
 ---
 
 **End of Exciting Candle Characteristics Research — Version 1.0**
+
+
+## 10. Expanded full-series coverage audit (Episodes 1–20)
+
+### 10.1 Series inventory and source availability
+
+The official GTF course compilation identifies a 20-episode course. The user's Library contains raw Hindi transcript DOCX files for Episodes 3–16, 18 and 19. The following four episodes were not found as raw transcript DOCX files in the Library during this review:
+
+| Episode | Official course topic | Source material checked | Exciting Candle finding |
+|---|---|---|---|
+| 1 | Best Charting Software / candle formation basics | Official episode listing and indexed video summary | No direct Exciting Candle characteristic confirmed from the available material. |
+| 2 | Why stock price goes up and down; formation of candles; What is an Exciting Candle? | Official Episode 2 video description and publicly indexed course notes | Directly relevant. Notes define Exciting Candle as Body part >50% of total Candle Range. |
+| 17 | Candlestick Patterns and their Truth | Official Episode 17 description and course listing | The available description focuses on conventional candle patterns (engulfing, morning/evening star, hammer, inverted hammer); no separate Exciting Candle definition confirmed. |
+| 20 | Putting it All Together | Official course compilation / episode listing | No full raw transcript available in the Library for verification; no additional Exciting Candle feature confirmed from the available listing. |
+
+**Source availability limitation:** Episodes 1, 2, 17 and 20 cannot be represented as fully transcript-reviewed. The official course video listing establishes that these episodes exist, but an episode title or description is not a substitute for its complete transcript. If the user later adds the raw transcript files, recheck them before closing the research.
+
+### 10.2 Episode 2 — primary introductory definition
+
+- Official Episode 2 video description lists a dedicated segment, “What is an Exciting Candle?”, at **00:21:35** of that episode.
+- Publicly indexed GTF course notes state: **“Exciting Candle => Body part >50% of the range of candle.”**
+- This is consistent with EC-C01, already ACTIVE in Applied Rule Book v3.7.
+- The notes also describe Green and Red candle direction through the Close relative to the Open. This supports directional naming (Green Exciting / Red Exciting), not a separate wick-size requirement.
+
+**Source quality:** Official video metadata confirms the lesson and segment timestamp; the precise >50% wording is from publicly indexed course notes, not a raw Episode 2 transcript file in the user's Library. Treat it as corroborative secondary-source evidence pending raw transcript availability.
+
+### 10.3 Additional source refinements from the full transcript search
+
+#### Episode 3 — practical classification and structural role
+- **19:27–20:09:** A Leg-out can meet the >50% Body condition and therefore be Exciting, yet still be comparatively weak / not powerful if the move from the Base is small and lacks meaningful Price Achievement.
+- **58:21 onward:** Green Exciting Candle is used as the visual search reference for Demand Zone discovery.
+- **1:27:16 onward:** A comparatively small drop may still be an Exciting Candle, but the example is not accepted as a complete Zone when all required structural components are not present.
+- **1:53:35–1:54:27:** The instructor identifies an Explosive upward move / Green Exciting Candle and discusses a nearby candle whose Body may exceed 50%; the surrounding price range and lack of meaningful expansion can still lead to treating that candle as Base in the practical structure.
+- **1:55:07 onward:** The instructor warns against rigidly treating borderline 49% / 51% anatomy without considering the actual movement and structure. This is contextual interpretation, not a replacement for EC-C01's explicit >50% anatomical threshold.
+
+#### Episode 4 — definition versus practical grouping
+- **4:24–7:11:** Body >50% of total Candle Range is used to identify an Exciting Candle / Leg-in example; a Body below 50% is treated as Base under the lesson's basic classification.
+- **7:11 onward:** The instructor distinguishes the strict classification rule from practical chart grouping: both the rule-based grouping and the broader area-based grouping may lead to the same zone marking in the illustrated case.
+- **1:55:32–1:56:54:** A candle with Body >50% may still be considered part of the Base area in the practical structural reading when the price origin / full movement context indicates that the buying pressure came from the wider area. This does not change EC-C01's candle anatomy; it shows that anatomical classification and the candle's role in a Zone structure are separate decisions.
+
+#### Episode 6 — conditional invisible Exciting Leg-out
+- **25:41–26:47:** Significant Gap + Base Candle can be read as an invisible Leg-out. For the Supply-side example, a Gap Down followed by another Base Candle may be treated as a Red Exciting Candle. The instructor explicitly says further Closing / Colour conditions will be explained later; therefore this is conditional and not a universal replacement for ordinary candle classification.
+- **29:31–34:11:** The gap is explained as evidence of pre-market buying pressure in the Gap Up case; the Base Candle after the gap represents the day's buyer/seller fight. A later close above the Leg-in is described as a stronger picture. This is contextual validation of the gap case, not a new body-ratio formula.
+
+#### Episode 18 — Gap interaction with Exciting Candles
+- **39:32:** The instructor describes a zone as 7/7 in the example and says that an Exciting Candle with a Gap can receive the Strength component in the source's scoring example. This is source scoring context only, not an approved project score change.
+- **1:39:13:** A Drop-Base-Rally example is described as a strong rally with a Gap and an Exciting Candle, supporting the idea that Gap context may add strength to an already strong structure.
+- These passages do not create a new Exciting Candle anatomical condition; they describe how Exciting Candle and Gap context can coexist in a Zone example.
+
+### 10.4 Full-series Exciting Candle conclusion
+
+The cross-episode evidence supports the following distinct layers:
+
+1. **Anatomical identity:** Body >50% of total High–Low Range (EC-C01).
+2. **Directional label:** Green Exciting when the candle closes above Open; Red Exciting when it closes below Open. This is candle-colour terminology, not a wick formula.
+3. **Structural role:** A candle that meets the anatomical Exciting condition may still be grouped as Base in a practical Zone reading when the wider price origin / range context indicates that the movement did not form a separate Leg-in or Leg-out. Do not rewrite EC-C01 because this is a separate structure-role decision.
+4. **Leg-in / Leg-out expectation:** The course notes describe Leg-in and Leg-out as needing to be Exciting at minimum for a complete standard Zone, while Leg-out is separately expected to be Explosive in the stronger-zone teaching. This does not mean every Exciting Candle is Explosive.
+5. **Directional Zone context:** Demand Leg-out is Green; Supply Leg-out is Red. Leg-in may be either colour according to the course notes.
+6. **Gap exception:** Significant Gap + Base can represent an invisible Exciting Leg-out in specific conditional examples; the exact closing/colour details are not fully captured in the Episode 6 transcript segment reviewed.
+7. **Price Achievement:** Body ratio alone does not establish a powerful Zone. Meaningful movement beyond the Base and total Price Achievement remain separate contextual assessments.
+8. **Candle completion:** Do not finalize the judgement of an unfinished candle; Episode 11 teaches waiting for Candle Close.
+9. **Multiple / consecutive Exciting Candles:** These appear in examples and source scoring, but no automatic project score or minimum consecutive count is approved.
+10. **Timeframe:** A Location Timeframe Zone may have a normal / non-explosive Leg-out in some examples; do not confuse Exciting minimum structural expectation with an Explosive requirement for every timeframe.
+
+### 10.5 Rule boundary
+
+Only EC-C01 remains the active Exciting Candle anatomy Rule in Applied Rule Book v3.7. This expanded research does not authorize:
+- a new wick threshold;
+- a new Explosive threshold;
+- a new Strength point or score formula;
+- a change to Core 7/7 or Trade Qualification;
+- automatic classification of every >50% Body candle as a separate Leg-in or Leg-out;
+- treating every Gap + Base as an invisible Exciting Leg-out without the relevant conditions.
+
+### 10.6 Update log
+
+| Date | Version | Change |
+|---|---|---|
+| 2026-12-25 | 1.1 | Expanded review to the full 20-episode course inventory; added Episode 2 corroborating definition, Episode 3/4 practical grouping nuance, Episode 6 gap exception, Episode 18 gap context, and explicit transcript availability limitations for Episodes 1, 2, 17 and 20. |
+
+**End of Expanded Full-Series Coverage Audit — Research Document v1.1**
