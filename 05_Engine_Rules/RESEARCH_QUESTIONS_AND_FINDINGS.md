@@ -734,7 +734,81 @@ BC-C16 সাধারণ নীতি হিসেবে Base Candle-ভিত�
 
 **End of Base Candle User Decision Review — Research Document v1.10**
 
-**End of Research Questions & Findings — Version 1.11**
+
+## Demand Zone Identification — User Decision Log (Selection Part 2)
+
+**Decision date:** 2026-12-25  
+**Applied Rule Book reviewed:** Version 3.9  
+**Outcome:** Five non-duplicate approved Rule applications added as DZ-C07–DZ-C11 in Applied Rule Book v4.0. DZ11 was mapped to existing EC-C11 and not duplicated. DZ14 remains under research; DZ15 was not selected.
+
+### A. User decisions
+
+| Item | Topic | User decision | Documentation outcome |
+|---|---|---|---|
+| DZ08 | Leg-out Price Achievement / Zone Quality | A — Approve | Added DZ-C07 as Demand-specific application of EC-C05; no numeric threshold invented |
+| DZ09 | Nested / Overlapping Demand Zones | A — Approve | Added DZ-C08; separate Zone assessment without priority/merging formula |
+| DZ10 | Multiple Leg-out / Strong Demand Zone | A — Approve | Added DZ-C09; preserves BC-ZS-001 and EC-C12 maximum Strength score of 2 |
+| DZ11 | Location Timeframe vs Execution Timeframe | A — Approve | Duplicate of existing EC-C11; no new Rule created, cross-reference retained |
+| DZ12 | Fresh / Tested / Repeatedly Tested Demand Zone | A — Approve | Added DZ-C10; FR-DZ-001 and existing Freshness scoring remain unchanged |
+| DZ13 | Demand Zone Authenticity | A — Approve | Added DZ-C11 as contextual assessment factors; no deterministic formula |
+| DZ14 | Gap + Base / Invisible Leg-out | B — Modify | Not added to Applied Rule Book; revise after verifying the existing Gap Theory Gap Zone Start formula |
+| DZ15 | Invalidation / Lifecycle | Not selected | No approval inferred; remains pending |
+
+### B. Duplicate and conflict review against Applied Rule Book v3.9
+
+| Proposed item | Existing rule(s) checked | Finding and handling |
+|---|---|---|
+| DZ08 | EC-C05; DZ-C04 | EC-C05 already mandates Price Achievement assessment. DZ-C07 adds only Demand-specific checks for Base-to-Leg-out expansion and PL crossing; numeric threshold remains open. |
+| DZ09 | DZ-C02; BC-ZS-001 | DZ-C02 permits multiple Base / Leg-out components within a Zone, but does not govern multiple overlapping Zones. DZ-C08 is distinct. |
+| DZ10 | BC-ZS-001; EC-C09; EC-C12 | No direct duplicate. DZ-C09 clarifies assessment of multiple Leg-outs while preserving existing Base Candle comparison and the 0–2 Strength cap. |
+| DZ11 | EC-C11 | Direct duplicate in principle and scope. No DZ Rule added; EC-C11 remains authoritative. |
+| DZ12 | FR-DZ-001; Freshness scoring / TQ-CORE-001 | FR-DZ-001 defines a Completed Test, not the full tracking labels. DZ-C10 adds status-history tracking without changing the completed-test trigger, score values or qualification gate. |
+| DZ13 | DZ-C01–DZ-C06; EC-C05; TQ-CORE-001 | No direct duplicate. DZ-C11 adds contextual Authenticity considerations without creating a score or automatic validity formula. |
+
+### C. Approved Rule additions and source mapping
+
+- **DZ-C07 — Demand Leg-out Price Achievement Assessment:** Episode 3 (2:08:06 onward), Episode 4 (14:06–15:28), Episode 9 (1:06:52–1:07:32). Price Achievement remains mandatory under EC-C05; no numeric threshold or measurement window is defined.
+- **DZ-C08 — Independent Assessment of Nested / Overlapping Demand Zones:** Episode 4 (25:58–26:40), Episode 6 (43:35–45:03). One Candle may serve different structural roles in separate Zones. Zone priority, merging and trade selection remain open.
+- **DZ-C09 — Multiple Leg-out Count and Quality Assessment:** Episode 5 (10:59–12:21), Episode 6 (43:35–45:03; source example is Supply-side and requires Demand-side transfer validation), Episode 16 (2:44:59–2:45:42). No minimum count or extra point is approved; EC-C12 maximum remains 2.
+- **DZ-C10 — Demand Zone Test-History and Lifecycle Status Tracking:** Episode 3 (59:43–1:01:07), Episode 8 (26:10–26:55), Episodes 11, 13, 16 and 19. FR-DZ-001 remains the Completed Test definition. Testing alone does not establish invalidation.
+- **DZ-C11 — Demand Zone Authenticity Context Assessment:** Episode 19 (1:21:09–1:22:33; 1:23:13–1:24:33). Higher Timeframe context, Price origin, reaction source and own Price Achievement are review factors; exact operational criteria remain open.
+
+### D. DZ14 — Gap Theory dependency / required modification
+
+The user selected **B — Modify** and instructed: “গ্যাপ থিওরির ক্ষেত্রে গ্যাপ জুনের স্টার্ট বিবেচনার যে সূত্র এখানে দেয়া আছে”.
+
+Required handling:
+1. Locate the already documented Gap Theory formula used to determine the Gap Zone Start / starting boundary.
+2. Verify its exact definition, source Episode/document and timestamp, direction-specific application (Gap Up / Gap Down), and worked examples.
+3. Distinguish the Gap identification formula from the Gap Zone boundary / Start formula; do not assume they are interchangeable.
+4. Cross-check Gap + Base / Invisible Leg-out against the approved EC-C12 qualifying-Gap requirement and the unresolved Gap / Exciting Candle double-counting question.
+5. Prepare revised DZ14 wording using the existing Gap Theory formula only. Do not invent a new boundary formula or activate DZ14 until the user reviews the revised wording.
+
+**Current status:** Research required; not an Active Rule.
+
+### E. DZ15 — Not selected
+
+No approval or rejection is inferred. Demand Zone Invalidation trigger (wick below DL, candle close below DL, intraday break, timeframe close, etc.) remains unresolved. FR-DZ-001 is only a Completed Test definition and must not be treated as an Invalidation formula.
+
+### F. Governance and scoring boundaries
+
+1. DZ-C07–DZ-C11 do not add Technical Points, modify the Technical Points maximum, or change Core 7/7 Trade Qualification.
+2. DZ-C09 does not raise Strength beyond the existing maximum of 2.
+3. DZ-C10 does not change Freshness score values or FR-DZ-001.
+4. DZ11 is recorded as a duplicate mapping to EC-C11, not a new Rule.
+5. DZ14 remains a Research item pending Gap Theory formula verification and revised user approval.
+6. DZ15 remains unselected.
+7. No application code or implementation phase is authorized by these decisions.
+
+### G. Decision / change log
+
+| Date | Decision | Outcome |
+|---|---|---|
+| 2026-12-25 | A for DZ08, DZ09, DZ10, DZ11, DZ12 and DZ13; B for DZ14; DZ15 not selected. | DZ-C07–DZ-C11 added in Applied Rule Book v4.0 after duplicate/conflict review; DZ11 cross-referenced to EC-C11; DZ14 and DZ15 remain outside Active Rules. |
+
+
+
+**End of Research Questions & Findings — Version 1.12**
 
 
 ## Demand Zone Identification — User Decision Log (Selection Part 1)
