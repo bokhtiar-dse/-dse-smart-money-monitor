@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.7  
+**Version:** 3.8  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -258,6 +258,176 @@
 4. EC-C01 কোনো নতুন Technical Point, Strength score, Core 7/7 condition বা Trade Entry Signal তৈরি করে না।
 5. Base Candle Rules BC-C01 ও BC-C05 স্বতন্ত্রভাবে কার্যকর থাকবে; EC-C01 সেগুলো পরিবর্তন করে না।
 
+
+#### EC-C02 — Green and Red Exciting Candle Classification
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C02 |
+| Exact Rule | EC-C01 অনুযায়ী Exciting Candle হলে Close > Open হলে সেটিকে Green Exciting Candle এবং Close < Open হলে Red Exciting Candle হিসেবে শ্রেণিবদ্ধ করতে হবে। |
+| Scope | Exciting Candle directional classification |
+| Boundary | Close = Open হলে Candle-টি Green বা Red Exciting হিসেবে শ্রেণিবদ্ধ হবে না। এই Rule একা Zone Direction বা Trade Signal নির্ধারণ করে না। |
+| Rationale / Source | Episode 2-এর Green/Red candle terminology; Episode 3-এর Demand-side Green Exciting reference. |
+| Approval | Explicitly approved by user through Exciting Candle Rule Selection — Part 1 |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — implementation pending overall rulebook completion |
+
+#### EC-C03 — Leg-in and Leg-out Exciting Character Expectation
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C03 |
+| Exact Rule | Standard Zone Structure মূল্যায়নের সময় Leg-in এবং Leg-out—উভয়ের Exciting Candle বৈশিষ্ট্য প্রত্যাশা করতে হবে। Exciting হওয়ার anatomical test EC-C01 অনুযায়ী নির্ধারিত হবে। |
+| Scope | Standard Zone Structure / Leg-in and Leg-out quality assessment |
+| Boundary | এটি Standard Zone Structure-এর expectation; কোনো candle EC-C01 পূরণ করলেই স্বয়ংক্রিয়ভাবে আলাদা Leg-in বা Leg-out হয়ে যায় না। Structural role আলাদাভাবে নির্ধারণ করতে হবে। |
+| Rationale / Source | Course source synthesis; Episodes 3, 4 and consolidated course teaching. |
+| Approval | Explicitly approved by user through Exciting Candle Rule Selection — Part 1 |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — structural interpretation and DSE validation required |
+
+#### EC-C04 — Demand and Supply Leg-out Colour
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C04 |
+| Exact Rule | Demand Zone-এর Leg-out Green Exciting Candle হতে হবে এবং Supply Zone-এর Leg-out Red Exciting Candle হতে হবে। |
+| Scope | Demand / Supply Leg-out directional candle classification |
+| Boundary | Green/Red classification EC-C02 অনুযায়ী হবে। Gap-based invisible Leg-out এই Rule-এর আওতায় স্বয়ংক্রিয়ভাবে অন্তর্ভুক্ত নয়; Gap recognition আলাদা approved Gap Rule-এর অধীন হবে। |
+| Rationale / Source | Episode 3 Demand-side Green Exciting reference; Supply-side Red Leg-out teaching and Episode 13 Supply context. |
+| Approval | Explicitly approved by user through Exciting Candle Rule Selection — Part 1 |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — implementation pending overall rulebook completion |
+
+#### EC-C05 — Price Achievement Assessment for Leg-out
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C05 |
+| Exact Rule | Zone-এর Leg-out Quality মূল্যায়নের সময় Base থেকে Leg-out-এর পরবর্তী Price Achievement অবশ্যই বিবেচনা করতে হবে। শুধু EC-C01-এর Body-to-Range শর্ত পূরণ করলেই Leg-out বা Zone শক্তিশালী বলে গণ্য হবে না। |
+| Scope | Leg-out quality / Zone strength assessment |
+| Boundary | Price Achievement-এর Numeric Threshold, measurement window এবং exact calculation এখনো নির্ধারিত নয়; এগুলো Research ও DSE OHLCV Backtesting-এর মাধ্যমে নির্ধারণ করতে হবে। এই Rule কোনো অজানা threshold অনুমান করে না এবং EC-C01-এর anatomical definition পরিবর্তন করে না। |
+| Rationale / Source | Episode 3 (2:08:06 onward); Episode 9 (1:06:52–1:07:32); Episodes 3, 4 and 9 Price Achievement teaching. |
+| Approval | Explicitly approved by user; user selected Policy A: Price Achievement is mandatory for assessment, with numeric threshold to be determined through research/backtesting |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — measurement specification and DSE validation pending |
+
+#### EC-C06 — Exciting and Explosive are Separate Classifications
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C06 |
+| Exact Rule | Exciting Candle হলো EC-C01 অনুযায়ী নির্ধারিত anatomical classification। Explosive হলো তুলনামূলকভাবে অধিক forceful / বড় Price Movement-এর qualitative classification; তাই কোনো Candle Exciting হলেই সেটি স্বয়ংক্রিয়ভাবে Explosive হবে না। Explosive বিচার করার সময় Leg-out-এর Price Achievement বিবেচনা করতে হবে। |
+| Scope | Exciting Candle anatomy vs. Explosive movement quality |
+| Boundary | Explosive-এর fixed percentage, ATR multiplier, volume threshold বা numeric cutoff এখনো অনুমোদিত নয়। Sufficient Price Achievement এবং তার চেয়ে বড় Explosive Movement-এর measurable boundary Research ও Backtesting-এ নির্ধারণ করতে হবে। Anatomy এবং Price Achievement আলাদা থাকবে। |
+| Rationale / Source | Episode 3 (19:27–20:09; 2:08:06 onward); Episode 15 (58:13–59:35); Episode 9 (1:06:52–1:07:32). |
+| Approval | Explicitly approved by user through Exciting Candle Rule Selection — Part 1; user clarified that Anatomy and Price Achievement remain separate |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — qualitative distinction approved; numeric measurement pending |
+
+#### EC-C07 — Anatomical Classification and Zone Structural Grouping are Separate
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C07 |
+| Exact Rule | কোনো Candle EC-C01 অনুযায়ী Exciting হলেও Zone Structure-এর Price Area / Base grouping context অনুযায়ী সেটি Base Area-এর অংশ হিসেবে group করা যেতে পারে। Candle-এর anatomical identity এবং Zone Structure-এ তার functional role আলাদাভাবে নির্ধারণ করতে হবে। |
+| Scope | Candle anatomy vs. Zone structural grouping |
+| Boundary | Structural grouping EC-C01-এর >50% anatomical threshold পরিবর্তন বা বাতিল করে না। কোনো >50% Body Candle-কে Base Area-তে group করার সিদ্ধান্ত surrounding price range, origin এবং meaningful separate expansion হয়েছে কি না—এসব structural context-এর ভিত্তিতে নিতে হবে; নতুন numeric threshold এই Rule নির্ধারণ করে না। |
+| Rationale / Source | Episode 3 (1:53:35–1:54:27; 1:55:07 onward); Episode 4 (7:11 onward; 1:55:32–1:56:54). |
+| Approval | Explicitly approved by user through Exciting Candle Rule Selection — Part 1 |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — structural grouping criteria require validation |
+
+#### EC-C08 — Multiple Consecutive Exciting Candles
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C08 |
+| Exact Rule | একই ধারাবাহিক Candle Sequence-এ পরপর কমপক্ষে দুইটি EC-C01-qualified Exciting Candle থাকলে সেটিকে Multiple Consecutive Exciting Candles হিসেবে গণ্য করতে হবে। |
+| Scope | Consecutive Exciting Candle sequence identification |
+| Boundary | মাঝখানে একটি Non-Exciting Candle থাকলেও আগের ধারাবাহিকতা ভেঙে যাবে। এই Rule নিজে কোনো অতিরিক্ত Strength Point দেয় না; Strength scoring EC-C12-এর সীমার মধ্যে থাকবে। |
+| Rationale / Source | Episode 12 (1:33:06–1:33:46) consecutive Green Exciting Candle example; Episodes 5, 12, 16 and 18 multiple-candle context. Minimum count and consecutive requirement explicitly selected by user. |
+| Approval | Explicitly approved by user; minimum two and consecutive sequence explicitly confirmed |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — sequence identification and DSE validation required |
+
+#### EC-C09 — Single Explosive Exciting Candle as a Potential Zone Leg-out
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C09 |
+| Exact Rule | একটি মাত্র Exciting Candle থাকলেও সেটি Explosive হলে সংশ্লিষ্ট structure-কে Zone হিসেবে বিবেচনা করা যেতে পারে। |
+| Scope | Single-candle Leg-out / potential Zone consideration |
+| Boundary | এটি সম্ভাব্য Zone হিসেবে বিবেচনার অনুমতি, স্বয়ংক্রিয় Zone confirmation নয়। অন্যান্য Zone Structure, Price Achievement এবং প্রযোজ্য qualification criteria পূরণ করতে হবে। Explosive-এর Numeric Threshold EC-C06 অনুযায়ী এখনো Research-এ রয়েছে। |
+| Rationale / Source | Episode 12 (28:08–28:48) single Exciting Candle acceptability; Explosive quality distinction in Episodes 3 and 15; exact conditional wording explicitly supplied by user. |
+| Approval | Explicitly approved by user through Single Exciting Candle decision A |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — Explosive measurement and Zone validation pending |
+
+#### EC-C10 — Candle Close Confirmation for Exciting / Explosive Judgement
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C10 |
+| Exact Rule | কোনো Candle Exciting / Explosive হিসেবে Final Judgement করার আগে Candle সম্পূর্ণ Close হওয়া পর্যন্ত অপেক্ষা করতে হবে। |
+| Scope | Final Exciting / Explosive candle classification |
+| Boundary | Candle চলমান অবস্থায় provisional observation করা যেতে পারে, কিন্তু Close-এর আগে Final classification দেওয়া যাবে না। |
+| Rationale / Source | Episode 11 (2:21:46–2:22:28). |
+| Approval | Explicitly approved by user through Exciting Candle Rule Selection — Part 2 |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — implementation pending overall rulebook completion |
+
+#### EC-C11 — Location and Execution Timeframe Context
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C11 |
+| Exact Rule | Location Timeframe এবং Execution Timeframe-এ Leg-out Quality expectation একইভাবে প্রয়োগ করা যাবে না। Location Timeframe-এর Zone-এ Normal / Non-Explosive Leg-out গ্রহণযোগ্য হতে পারে; Execution Timeframe-এ তুলনামূলক উচ্চ Quality প্রত্যাশা করতে হবে। |
+| Scope | Multi-timeframe Zone quality assessment |
+| Boundary | Location ও Execution Timeframe-এর নির্দিষ্ট Quality Threshold, timeframe pairing বা numeric criteria এই Rule নির্ধারণ করে না; এগুলো আলাদা Research ও validation-এর বিষয়। |
+| Rationale / Source | Episode 7 (58:09–58:50). |
+| Approval | Explicitly approved by user through Exciting Candle Rule Selection — Part 2 |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — operational criteria and timeframe validation pending |
+
+#### EC-C12 — Exciting Leg-out Strength Score Interpretation
+
+| Field | Details |
+|---|---|
+| Rule ID | EC-C12 |
+| Exact Rule | Exciting Leg-out সম্পর্কিত Strength component-এর source teaching অনুযায়ী: (a) দুইটি Exciting Leg-out Candle = 2 points; (b) একটি Exciting Leg-out + qualifying Gap = 2 points; (c) একটি Exciting Leg-out without Gap = 1 point; (d) তিন বা চারটি Exciting Candle হলেও এই component-এর সর্বোচ্চ Score = 2 points। |
+| Scope | Exciting Leg-out contribution to the existing Strength component (maximum 2 points) |
+| Boundary | এই Rule Strength component-এর existing 0–2 সীমা বাড়ায় না, নতুন Optional Technical Point তৈরি করে না এবং Core 7/7 gate পরিবর্তন করে না। “Qualifying Gap” অবশ্যই আলাদাভাবে অনুমোদিত Gap Theory criteria পূরণ করবে; এই Rule Gap + Base recognition criteria নির্ধারণ করে না। একই structure-এ Gap ও Exciting Candle double-counting হবে কি না, তা Gap Theory consistency review-তে যাচাই করতে হবে। |
+| Rationale / Source | Episode 8 (14:58–15:42; 18:00–18:29); Episode 18 (39:32) corroborating Gap + Exciting context. |
+| Approval | Explicitly approved by user through Exciting Candle Rule Selection — Part 2 |
+| Approval Date | 2026-12-25 |
+| Effective Version | 3.8 |
+| Status | ACTIVE — Gap eligibility, double-counting and source-to-engine mapping validation pending |
+
+**Exciting Candle Rule application boundaries**
+1. EC-C01 remains the sole anatomical Body-to-Range definition of an Exciting Candle; EC-C02 adds directional naming only.
+2. EC-C03–EC-C04 define standard Zone expectations and Demand/Supply Leg-out colour; they do not make every Exciting Candle a separate Zone leg.
+3. EC-C05 makes Price Achievement a mandatory part of Leg-out Quality assessment, but no numeric threshold or measurement formula is yet approved.
+4. EC-C06 keeps Exciting anatomy separate from Explosive movement quality; no numeric Explosive threshold is approved.
+5. EC-C07 permits anatomical Exciting classification and Base Area structural grouping to coexist without changing EC-C01.
+6. EC-C08 requires at least two consecutive Exciting Candles; it does not create an additional score.
+7. EC-C09 allows a single Explosive Exciting Candle to be considered as a potential Zone structure; it does not automatically confirm a Zone.
+8. EC-C10 requires Candle Close before final judgement.
+9. EC-C11 preserves different Location-Timeframe and Execution-Timeframe quality expectations; exact operational criteria remain under research.
+10. EC-C12 caps the Exciting Leg-out Strength component at 2; Gap eligibility and double-counting must follow the separately approved Gap Theory rules.
+11. Gap + Base / invisible Leg-out recognition is not added as a new rule in this update because the user directed that it be checked against the separate Gap Theory research first.
+12. None of EC-C02–EC-C12 changes the Core 7/7 Trade Qualification gate, adds Optional Technical Points, creates an Entry Signal, or authorizes application coding.
+
+
 ## 3. Change History
 
 | Version | Change |
@@ -279,6 +449,7 @@
 | 3.4 | ব্যবহারকারীর স্পষ্ট অনুমোদনে Doji, Spinning Top, Hammer, Inverted Hammer ও Shooting Star-কে BC-C09–BC-C13 হিসেবে Single-Candle Pattern Classification Rules করা হয়েছে। Marubozu ও Engulfing বাদ। কোনো নতুন Technical Point বা automatic Base eligibility যোগ হয়নি। |
 | 3.6 | BC-C17 Adjacent Base Candle Price-Envelope Exception added with explicit user approval; BC-C05 retained with a narrow exception for qualifying adjacent candles. |
 | 3.7 | EC-C01 — Exciting Candle Body-to-Range Ratio added with explicit user approval, based on Episode 4 and Episode 15; Explosive Candle threshold remains undefined. |
+| 3.8 | EC-C02–EC-C12 added with explicit user selection/approval: directional labels, Leg-in/Leg-out expectations, Demand/Supply Leg-out colour, mandatory Price Achievement assessment, Exciting vs Explosive distinction, anatomical vs structural grouping, minimum two consecutive Exciting Candles, single Explosive Exciting Candle potential-Zone consideration, Candle Close confirmation, timeframe context, and Episode 8 Strength interpretation. Gap + Base recognition remains excluded pending separate Gap Theory cross-check. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -289,4 +460,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 3.7**
+**End of Applied Rule Book — Version 3.8**
