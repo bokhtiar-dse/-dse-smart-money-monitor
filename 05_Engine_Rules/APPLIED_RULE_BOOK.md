@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.6  
+**Version:** 4.7  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -758,6 +758,7 @@
 | 4.3 | User explicitly approved GAP-R05 Gap Fill and Demand/Supply Strength and GAP-R06 Higher Timeframe Support and Gap Setup from Episode 18. Added observation/context rules; no fixed fill-time prediction, extra Technical Point, automatic qualification or Entry Signal was approved. |
 | 4.4 | User explicitly approved MTA-R01 — Mandatory Three-Timeframe Analysis Architecture (Location, Trend, Execution) from Episode 7, Option A, 2026-12-25. Added the minimum three-role timeframe requirement; no fixed timeframe pairing, Technical Point or Core 7/7 change. |
 | 4.5 | User explicitly approved MTA-R02 — Trading Purpose-Based Timeframe Matrix, Option A, 2026-12-25. Added the user's four-row Hourly / Daily / Weekly / Monthly Income matrix as the primary reference; DSE 75m/125m interval validation and alternate-choice conditions remain open. |
+| 4.7 | User explicitly approved MTA-R04 — Comparative Assessment of Multiple Execution Zone Candidates, Option A, 2026-12-25; added the requirement to compare candidate Structure, Quality, potential Entry and Stop-loss rather than select by chart height alone. No numeric ranking, automatic Entry approval, scoring or Core 7/7 change. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -768,7 +769,7 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.5**
+**End of Applied Rule Book — Version 4.7**
 
 
 ### MTA-R03 — Curve-Based Location and Directional Bias
@@ -795,3 +796,28 @@
 5. Location bias does not replace Lower / Execution Timeframe Zone Quality and Entry Conditions.
 6. The approximate 25% Tested Location Zone teaching is not incorporated here; its measurement and cross-Episode Freshness reconciliation remain in Research.
 7. This Rule does not add Technical Points, change the Technical Points maximum, alter the Core 7/7 qualification gate, or create an Entry Signal.
+
+
+### MTA-R04 — Comparative Assessment of Multiple Execution Zone Candidates
+
+| Field | Details |
+|---|---|
+| Rule ID | MTA-R04 |
+| Rule Title | Comparative Assessment of Multiple Execution Zone Candidates |
+| Exact Rule | একই Trade Setup-এর জন্য Lower / Execution Timeframe-এ একাধিক Zone Candidate পাওয়া গেলে প্রতিটি Candidate-এর Structure ও Quality এবং সম্ভাব্য Entry ও Stop-loss পৃথকভাবে মূল্যায়ন ও তুলনা করতে হবে। শুধু Chart-এ Zone-এর উচ্চ বা নিম্ন অবস্থানের ভিত্তিতে Candidate নির্বাচন করা যাবে না; Lower Zone, Higher Zone-এর তুলনায় ভালো Candidate হতে পারে। |
+| Scope | Same-setup comparison and selection of multiple Lower / Execution Timeframe Zone candidates |
+| Rationale / Source | Episode 7: E7-SR-22 (58:09–59:32), E7-SR-23 (1:00:15–1:03:00), E7-SR-24 (1:31:17–1:32:46) |
+| Impact | Requires comparative assessment of candidate structure, quality, potential Entry and Stop-loss; does not prescribe a numeric ranking formula |
+| Validation | Candidate comparison examples, Entry / Stop-loss feasibility and higher-timeframe Location dependency require DSE OHLCV validation before Engine implementation |
+| Approval | Explicitly approved by user — Option A; no additional comment |
+| Approval Date | 2026-12-25 |
+| Effective Version | 4.7 |
+| Status | ACTIVE — approved Rule; implementation pending overall Rule Book completion |
+
+**Scope boundaries**
+1. Lower Zone সবসময় Higher Zone-এর চেয়ে ভালো—এমন কোনো স্থায়ী অগ্রাধিকার এই Rule নির্ধারণ করে না; প্রতিটি Candidate-এর গুণগত বৈশিষ্ট্য ও সম্ভাব্য Entry / Stop-loss তুলনা করতে হবে।
+2. কোনো numeric ranking score, weighting, tie-break formula বা minimum difference threshold অনুমোদিত হয়নি।
+3. Candidate comparison নিজে Entry অনুমোদন করে না; পৃথক Entry Conditions এবং বিদ্যমান qualification controls অপরিবর্তিত থাকবে।
+4. Execution Zone-এর Freshness requirement, Core 7/7, Technical Points allocation এবং EC-C11-এর Location বনাম Execution quality distinction অপরিবর্তিত থাকবে।
+5. Higher / Location Timeframe-এর প্রাসঙ্গিক Zone ভেঙে গেলে বা অকার্যকর হলে Lower-Timeframe Candidate-এর relevance আলাদাভাবে যাচাই করতে হবে; MTA-R04 এই dependency বাতিল করে না।
+6. এই Rule কোনো Technical Point, Trade Score, Entry Signal বা Core 7/7 qualification পরিবর্তন করে না।
