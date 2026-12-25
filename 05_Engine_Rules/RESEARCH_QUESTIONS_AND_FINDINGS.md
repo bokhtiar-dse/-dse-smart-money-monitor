@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.18  
+**Version:** 1.19  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -1088,4 +1088,50 @@ The source supports a **relative-strength finding**: a lower-timeframe Zone that
 |---|---|---|---|
 | 2026-12-25 | MTF cross-timeframe Zone conflict | Connected Episode 7's deferred question (2:30:08–2:30:51) to Episode 14's later teaching (1:55:10–1:58:23). Recorded relative-strength principle and unresolved break / invalidation / higher-timeframe context definitions. | Research only; no Rule proposed or activated. |
 
-**End of Research Questions & Findings — Version 1.18**
+
+
+## MTF Cross-Timeframe Zone Conflict — User Research Decisions (2026-12-25)
+
+**Status:** USER RESEARCH DECISIONS RECORDED — NOT AUTOMATIC RULE APPROVAL  
+**Related research:** Episode 7 (2:30:08–2:30:51) and Episode 14 (1:55:10–1:58:23).  
+**Governance:** The user's selections below record the preferred research / operational direction. Only the separately reaffirmed existing TQ-CORE-001 qualification gate has been carried into the Applied Rule Book. No new MTA-R05 or Zone Break Rule is approved by this record.
+
+### A. User decisions
+
+| ID | Topic | User selection | Research disposition |
+|---|---|---|---|
+| RD-CF-01 | Supply Zone Break | A — Candle Close above the Distal Line is mandatory | Partially supported by Episode 14 Supply examples (49:53–50:45; 1:04:38–1:05:29), but universal applicability across all Supply Zone break contexts is not established. Keep in Research pending scope clarification / further evidence. |
+| RD-CF-02 | Demand Zone Break | A — Candle Close below the Distal Line is mandatory | User-selected symmetric condition; direct transcript evidence for the Demand-side Distal-close condition has not yet been verified. Keep in Research. |
+| RD-CF-03 | Confirmation timeframe | B — Lower-Timeframe Candle Close is sufficient | User-selected operational preference. Source evidence has not yet established which timeframe's close confirms a cross-timeframe Zone break. Keep in Research. |
+| RD-CF-04 | Multiple Higher-Timeframe Zones | B — Once one opposing Zone is broken, treat the Lower-Timeframe Zone as stronger than all Higher-Timeframe Zones | User-selected position conflicts with Episode 14's examples that a larger / subsequent Higher-Timeframe opposing Zone may still constrain price (1:55:10–1:57:55). Keep unresolved; do not operationalize as universal dominance. |
+| RD-CF-05 | Freshness and Core 7/7 after Zone Break | A — Existing Freshness and Core 7/7 requirements remain mandatory and unchanged | Consistent with existing qualification governance. TQ-CORE-001 reaffirmed; FR-DZ-001 and approved Freshness scoring remain unchanged. |
+
+### B. Evidence gaps and conflicts requiring further research
+
+1. **RD-CF-01 — Universal Supply Break condition:** Episode 14 provides direct examples of a Close above the Supply Distal Line as confirmation that the Supply / consolidation curve has ended. The reviewed excerpts do not establish that this is a mandatory universal condition in every Supply Zone break scenario.
+2. **RD-CF-02 — Demand-side symmetry:** The selected rule mirrors the Supply condition, but an explicit Demand example confirming Close below the Demand Distal Line still needs source verification.
+3. **RD-CF-03 — Lower-Timeframe close:** The user's selection is clear, but the reviewed source excerpts do not establish that a Lower-Timeframe Candle Close alone is sufficient to confirm the break of a Higher-Timeframe Zone. The exact candle completion / confirmation mechanics also need verification.
+4. **RD-CF-04 — All-Higher-Timeframe dominance:** Episode 7 says an LTF Zone that breaks an opposing HTF Zone becomes more powerful (2:30:08–2:30:51); Episode 14 also describes larger / subsequent HTF opposing Zones that can still stop or constrain price (1:55:10–1:57:55). The user's universal-dominance selection therefore conflicts with the available contextual evidence. Clarify whether “stronger” means stronger only than the specific Zone broken, or stronger than every opposing Zone at every higher timeframe.
+5. **RD-CF-05 — Qualification gate:** No conflict identified. Zone Break changes relative-strength context only; it does not waive Freshness or Core 7/7 qualification.
+
+### C. Applied Rule Book disposition
+
+- **Added / reaffirmed:** TQ-CORE-001 — Mandatory Core 7/7 Trade Qualification Rule, Applied Rule Book Version 4.8. The user reaffirmed Option A: Freshness and Core 7/7 remain mandatory after Zone Break.
+- **Not added as new Rules:** RD-CF-01 through RD-CF-04 remain research decisions only because source coverage / operational definitions are incomplete or conflicting.
+- **No change:** FR-DZ-001, approved Freshness score values, MTA-R01–MTA-R04, EC-C11 and the Technical Points maximum remain unchanged.
+- **No coding authorization:** Rule Discovery continues; no application code is authorized.
+
+### D. Next research actions
+
+1. Find explicit Demand Zone Distal-break examples and determine whether Close below Distal is taught as confirmation.
+2. Check whether any source explicitly authorizes Lower-Timeframe Candle Close as sufficient to confirm the break of a Higher-Timeframe Zone.
+3. Reconcile Episode 7's relative-strength statement with Episode 14's larger / subsequent Higher-Timeframe Zone examples; define the scope of “stronger” before proposing any dominance Rule.
+4. Revisit the word “always” in RD-CF-01 only after checking additional Supply examples and any exceptions.
+
+### E. Decision log
+
+| Date | User decision | Outcome |
+|---|---|---|
+| 2026-12-25 | Q1 A; Q2 A; Q3 B; Q4 B; Q5 A; no custom wording | Recorded as RD-CF-01–RD-CF-05. Only Q5 reaffirmed existing TQ-CORE-001; Q1–Q4 remain Research only. |
+
+**End of Research Questions & Findings — Version 1.19**
