@@ -1,8 +1,8 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.3  
-**Status:** ACTIVE REGISTER — five explicitly approved Rules  
+**Version:** 3.4  
+**Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
 ## 1. Rule Governance
@@ -77,26 +77,72 @@
 
 
 
-### Approved Base Candle — International Single-Candle Reference Types
+### Approved Base Candle — Single-Candle Pattern Classification Rules
 
-**Status:** APPROVED REFERENCE CLASSIFICATION — included for Base Candle analysis; these labels are not independent mandatory qualification criteria and do not create additional Technical Points.
+**Status:** ACTIVE — explicitly approved by the user on 2026-12-25. These Rules classify single-candle anatomy/pattern shape only. They do not independently qualify a candle as a Base Candle, create a Zone, generate a signal, or add Technical Points.
 
-| Ref ID | Single-Candle Type | General visual characteristics | Interpretation boundary |
-|---|---|---|---|
-| BC-REF-01 | Doji | Open and Close are equal or very close, creating an extremely small or near-zero real body; upper/lower shadows may vary. | Indicates indecision; shape alone does not establish a Base or reversal. |
-| BC-REF-02 | Spinning Top | Small real body, generally positioned near the middle of the candle range, with upper and lower shadows. | A small-body / two-sided-wick reference shape; no numeric ratio is adopted. |
-| BC-REF-03 | Hammer | Small body near the upper part of the candle range, long lower shadow, and small or absent upper shadow. | Conventional reversal interpretation depends on preceding downtrend and context; not automatically a qualifying Base Candle. |
-| BC-REF-04 | Inverted Hammer | Small body near the lower part of the candle range, long upper shadow, and small or absent lower shadow. | Conventional interpretation depends on preceding downtrend and context; not automatically a qualifying Base Candle. |
-| BC-REF-05 | Shooting Star | Small body near the lower part of the candle range, long upper shadow, and small or absent lower shadow. | Same broad geometry as an Inverted Hammer; conventional name/interpretation depends on preceding uptrend and context. |
-| BC-REF-06 | Marubozu | Long real body with little or no upper/lower shadow. | Directional momentum reference; its large body generally contrasts with BC-C01 Small Body, so it is not automatically a qualifying Base Candle. |
+#### BC-C09 — Doji Classification
+| Field | Details |
+|---|---|
+| Rule ID | BC-C09 |
+| Exact Rule | কোনো Candle-এর Open ও Close সমান বা প্রায় সমান হলে এবং Real Body অত্যন্ত ছোট বা প্রায় শূন্য হলে সেটিকে Doji হিসেবে শ্রেণিবদ্ধ করতে হবে। Upper ও Lower Wick-এর দৈর্ঘ্য ভিন্ন হতে পারে। |
+| Scope | Base Candle single-candle pattern classification |
+| Boundary | Doji নাম একা Base Candle eligibility, reversal বা trade signal নিশ্চিত করে না; কোনো numeric threshold এখনো নির্ধারিত নয়। |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — quantitative threshold and DSE validation pending |
+
+#### BC-C10 — Spinning Top Classification
+| Field | Details |
+|---|---|
+| Rule ID | BC-C10 |
+| Exact Rule | কোনো Candle-এর Real Body তুলনামূলক ছোট এবং তার উপরে ও নিচে উভয় দিকে Wick থাকলে সেটিকে Spinning Top হিসেবে শ্রেণিবদ্ধ করতে হবে। |
+| Scope | Base Candle single-candle pattern classification |
+| Boundary | এটি BC-C01 ও BC-C05-এর সঙ্গে সম্পর্কিত; কোনো numeric body/wick ratio নির্ধারণ করে না এবং একা Base Candle eligibility নিশ্চিত করে না। |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — quantitative threshold and DSE validation pending |
+
+#### BC-C11 — Hammer Classification
+| Field | Details |
+|---|---|
+| Rule ID | BC-C11 |
+| Exact Rule | কোনো Candle-এর Real Body range-এর উপরের দিকে অবস্থান করলে, Lower Wick দীর্ঘ হলে এবং Upper Wick ছোট বা অনুপস্থিত হলে সেটিকে Hammer হিসেবে শ্রেণিবদ্ধ করতে হবে। |
+| Scope | Base Candle single-candle pattern classification |
+| Boundary | প্রচলিত reversal interpretation-এর জন্য পূর্ববর্তী downtrend/context বিবেচ্য; শুধু আকৃতি Base Candle বা reversal নিশ্চিত করে না। |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — quantitative threshold and DSE validation pending |
+
+#### BC-C12 — Inverted Hammer Classification
+| Field | Details |
+|---|---|
+| Rule ID | BC-C12 |
+| Exact Rule | কোনো Candle-এর Real Body range-এর নিচের দিকে অবস্থান করলে, Upper Wick দীর্ঘ হলে এবং Lower Wick ছোট বা অনুপস্থিত হলে সেটিকে Inverted Hammer হিসেবে শ্রেণিবদ্ধ করতে হবে। |
+| Scope | Base Candle single-candle pattern classification |
+| Boundary | প্রচলিত reversal interpretation-এর জন্য পূর্ববর্তী downtrend/context বিবেচ্য; শুধু আকৃতি Base Candle বা reversal নিশ্চিত করে না। |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — quantitative threshold and DSE validation pending |
+
+#### BC-C13 — Shooting Star Classification
+| Field | Details |
+|---|---|
+| Rule ID | BC-C13 |
+| Exact Rule | কোনো Candle-এর Real Body range-এর নিচের দিকে অবস্থান করলে, Upper Wick দীর্ঘ হলে এবং Lower Wick ছোট বা অনুপস্থিত হলে সেটিকে Shooting Star হিসেবে শ্রেণিবদ্ধ করতে হবে, যখন এটি পূর্ববর্তী uptrend/context-এর পরে গঠিত হয়। |
+| Scope | Base Candle single-candle pattern classification |
+| Boundary | Hammer-family-এর বিপরীত market context-এ এই নাম ব্যবহৃত হয়; শুধু আকৃতি Base Candle বা reversal নিশ্চিত করে না। |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — quantitative threshold and DSE validation pending |
 
 **Application boundaries**
-1. These six types are approved as a reference classification for analysing single-candle anatomy under Base Candle research.
-2. Existing approved Base Candle Character Rules BC-C01, BC-C05 and BC-C08 remain unchanged and take precedence as the currently approved properties.
-3. A reference-type label alone does not qualify a candle as a Base Candle, create a Zone, or generate an entry/trade signal.
-4. No numeric body, wick, range, or ratio thresholds are introduced by this catalogue.
-5. Pattern interpretation that depends on prior trend (e.g. Hammer vs. Shooting Star context) must not be mistaken for a standalone candle-shape property.
-6. Engulfing Pattern is deliberately excluded from this Applied reference list because it is a two-candle formation, whereas this catalogue is limited to single-candle types.
+1. BC-C09–BC-C13 হলো Single-Candle Pattern Classification Rules; এগুলো BC-C01, BC-C05 ও BC-C08-কে প্রতিস্থাপন বা বাতিল করে না।
+2. Doji ও Spinning Top-এর small-body বৈশিষ্ট্য বিদ্যমান BC-C01/BC-C05-এর সঙ্গে overlap করতে পারে; এগুলোকে আলাদা Technical Point হিসেবে গণনা করা যাবে না।
+3. Hammer, Inverted Hammer ও Shooting Star-এর wick asymmetry ও trend-context classification আলাদা করে বিবেচনা করতে হবে।
+4. কোনো numeric body, wick, range বা ratio threshold এই Rules দ্বারা নির্ধারিত হয়নি; পরিমাপ ও DSE OHLCV validation বাকি।
+5. Pattern label একা Base Candle eligibility, Zone creation, Entry Signal বা Trade Qualification নিশ্চিত করে না।
+6. Marubozu বাদ দেওয়া হয়েছে; এটি BC-C01 Small Body-এর সঙ্গে সাধারণত অসামঞ্জস্যপূর্ণ। Engulfing বাদ দেওয়া হয়েছে, কারণ এটি two-candle pattern।
 
 
 ### BC-ZS-001 — Base Candle Count and Zone Strength
@@ -145,7 +191,8 @@
 | 3.0 | ব্যবহারকারীর নির্দেশে পূর্বে Approved BC-C04 Applied Rule Book থেকে RETIRED করা হয়েছে; সিদ্ধান্তের audit record Rejected Rule Book-এ রাখা হয়েছে। |
 | 3.1 | BC-Q01-এর স্পষ্ট অনুমোদনে BC-ZS-001 — Base Candle Count and Zone Strength যোগ করা হয়েছে; এটি comparative strength guidance, numeric score নয়। |
 | 3.2 | ব্যবহারকারীর পুনর্নিশ্চিত অনুমোদনে Base Candle Character-এর BC-C01, BC-C05 ও BC-C08-কে Serial No. 1–3 হিসেবে সাজানো হয়েছে; বাদ দেওয়া Property-গুলো তালিকায় রাখা হয়নি; existing Rule ID অপরিবর্তিত। |
-| 3.3 | ব্যবহারকারীর স্পষ্ট নির্দেশে Doji, Spinning Top, Hammer, Inverted Hammer, Shooting Star ও Marubozu-কে Base Candle-এর Approved International Single-Candle Reference Types হিসেবে যোগ করা হয়েছে। Engulfing বাদ, কারণ এটি two-candle pattern। Reference type কোনো স্বতন্ত্র mandatory qualification বা Technical Point নয়। |
+| 3.3 | ব্যবহারকারীর নির্দেশে ছয়টি আন্তর্জাতিক Single-Candle Reference Type নথিভুক্ত করা হয়েছিল; এগুলো তখন reference-only ছিল। |
+| 3.4 | ব্যবহারকারীর স্পষ্ট অনুমোদনে Doji, Spinning Top, Hammer, Inverted Hammer ও Shooting Star-কে BC-C09–BC-C13 হিসেবে Single-Candle Pattern Classification Rules করা হয়েছে। Marubozu ও Engulfing বাদ। কোনো নতুন Technical Point বা automatic Base eligibility যোগ হয়নি। |
 
 ## 4. Related Documents
 
@@ -155,4 +202,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 3.2**
+**End of Applied Rule Book — Version 3.4**
