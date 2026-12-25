@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.17  
+**Version:** 1.18  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -1043,3 +1043,49 @@ Higher / Location Timeframe-এ নিকটবর্তী Demand Zone-এর P
 | Date | Item | User decision | Outcome |
 |---|---|---|---|
 | 2026-12-25 | MTA-R04 — Comparative Assessment of Multiple Execution Zone Candidates | A — Approve; no comment | Added as ACTIVE MTA-R04 in Applied Rule Book Version 4.7. |
+
+
+## MTF Cross-Timeframe Zone Conflict — Episode 7 Follow-up / Episode 14 Evidence
+
+**Research status:** SOURCE FINDING — NOT AN APPROVED RULE  
+**Primary prompt from Episode 7:** At 2:30:08–2:30:51, the instructor answers a question about a Lower-Timeframe Demand Zone breaking a Higher-Timeframe Supply Zone. He states that the Lower-Timeframe Demand Zone becomes more powerful, but explicitly says the detailed rule will be taught later.  
+**Follow-up source:** `Hindi Trading against the Trend _ Trading in the Zone _ Episode_ 14.docx` (Library file ID: `file_0000000072dc9211af46a3d6c68aa3d6`).
+
+### A. Source findings
+
+1. **Lower-TF Demand overcoming Higher-TF Supply — Episode 14, 1:56:33–1:57:15.** The instructor states that if a Lower-Timeframe Demand Zone eliminates / overcomes a Higher-Timeframe Supply Zone, the Lower-Timeframe Demand is more powerful because it has demonstrated strength by overcoming that opposing Supply. He gives the symmetric example: a Lower-Timeframe Supply Zone overcoming a Higher-Timeframe Demand Zone is also considered much more powerful.
+2. **Higher-TF zone can remain relevant — Episode 14, 1:55:10–1:55:51.** The instructor explains that a seemingly strong Daily Demand / lower-timeframe Long setup may still fail when price is reacting from a Monthly Supply Zone. He uses this as a reason to inspect the larger timeframe context rather than judging the lower-timeframe setup alone.
+3. **Do not treat a lower-TF break as universal dominance — Episode 14, 1:57:15–1:57:55.** The instructor discusses cases where a strong Weekly Supply may still stop price even when a Monthly Supply is temporary, and notes that an even larger Monthly area may remain relevant. Nearby opposing Daily / Weekly zones can also matter in a top-down review.
+4. **Contextual implication — Episode 14, 1:58:23 onward.** The instructor describes checking the sequence of higher-timeframe Demand / Supply areas and says not to implement certain advanced personal practices immediately; these are presented as advanced discretionary analysis, not a simple universal formula.
+
+### B. Relationship to existing approved Rules
+
+- MTA-R01 establishes the three roles: Location, Trend and Execution.
+- MTA-R03 establishes Curve-based directional context and requires Trend review.
+- MTA-R04 requires comparing multiple Execution candidates by Structure, Quality, potential Entry and Stop-loss.
+- MTA-R04 does not define cross-timeframe Zone dominance, nor does it define when a higher-timeframe opposing Zone has been eliminated.
+- No existing approval allows a lower-timeframe Zone to automatically override all higher-timeframe context.
+
+### C. Unresolved questions before any Rule proposal
+
+1. What exact event qualifies as a Zone being “broken”, “eliminated” or “overcome”: wick penetration, candle close beyond the boundary, completed Leg-out, or a separate Price Achievement / Closing condition?
+2. Must the opposing higher-timeframe Zone be fully invalidated, or is partial penetration sufficient for the lower-timeframe Zone to gain relative strength?
+3. Does the lower-timeframe Zone need to remain Fresh and satisfy the existing Core 7/7 gate after overcoming the higher-timeframe Zone?
+4. How should multiple higher-timeframe opposing Zones be handled when the lower-timeframe Zone overcomes one but not the next?
+5. Does the symmetric Supply-over-Demand case use exactly the same conditions?
+6. How should this evidence be reconciled with MTA-R03 Curve Location, Intermediate Trend, and the Episode 14 examples where Monthly Supply can still constrain Daily / lower-timeframe Long setups?
+7. What are the boundaries between a stronger Zone, a valid trade direction, and actual Entry approval? The source does not say that Zone dominance alone authorizes Entry.
+
+### D. Current research conclusion
+
+The source supports a **relative-strength finding**: a lower-timeframe Zone that demonstrably overcomes an opposing higher-timeframe Zone may be considered stronger. However, the instructor's operational meaning of “overcomes / eliminates” is not yet quantified in the reviewed evidence. The source also emphasizes that larger-timeframe opposing Zones can still constrain lower-timeframe trades. Therefore, the evidence is insufficient to create a self-contained, automatic dominance Rule at this stage.
+
+**Governance:** Keep this as Research only. Do not add MTA-R05 or change MTA-R01–MTA-R04, EC-C11, Freshness, Technical Points, or Core 7/7 without a separate user decision.
+
+### E. Research log
+
+| Date | Topic | Update | Rule status |
+|---|---|---|---|
+| 2026-12-25 | MTF cross-timeframe Zone conflict | Connected Episode 7's deferred question (2:30:08–2:30:51) to Episode 14's later teaching (1:55:10–1:58:23). Recorded relative-strength principle and unresolved break / invalidation / higher-timeframe context definitions. | Research only; no Rule proposed or activated. |
+
+**End of Research Questions & Findings — Version 1.18**
