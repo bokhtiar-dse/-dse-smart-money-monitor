@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.6  
+**Version:** 1.7  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -574,3 +574,147 @@ These are mathematical representations of the episode's examples, not approved p
 | 2026-12-25 | Add all single-candle patterns except Marubozu; Engulfing is excluded because it uses multiple candles. | BC-C09–BC-C13 added to Applied Rule Book v3.4; Marubozu and Engulfing excluded. |
 
 **End of Base Candle International Single-Candle Classification Decision Log — Research Document v1.6**
+
+## Base Candle — User Decision Review and Remaining Questions
+
+**Updated:** 2026-12-25  
+**Research status:** User decisions recorded; unresolved measurements and Alternative Marking remain open.  
+**Applied Rule Book destination:** Version 3.5 includes BC-C14–BC-C16 only. This section is a research record, not an additional Rule register.
+
+### A. Decisions recorded from the user's answers
+
+| Topic | User decision / interpretation | Handling |
+|---|---|---|
+| Small Body / Wick relation | No fixed percentage or ratio is wanted; user stated that Wick should be larger than Body. | Measurement detail remains open: whether this means either Wick individually or Combined Wick. Existing BC-C05 already requires Combined Wick > Body. |
+| Combined Wick | Upper Wick + Lower Wick must be strictly greater than Body; it must not be equal or smaller. | Already represented by BC-C05; equality is excluded by the strict greater-than condition. |
+| Pattern-specific Wick ratio | No separate ratio rules are required for Hammer, Inverted Hammer or Shooting Star for now; Wick should be larger than Body. | No new pattern-specific ratio Rule added. Clarify the meaning of “Wick > Body” in the questions below. |
+| Multiple Base Candle Group | No separate Group Detection / Group Boundary logic is required for Entry Zone selection; Base Candle count is what matters. Base Candles are comparatively smaller than nearby Exciting Candles. | Existing BC-ZS-001 covers Base Candle count as a comparative factor. The comparative size test remains open. |
+| Adjacent Candle | A nearby Candle with small Wick but larger Body may still count as Base if its total High-Low Range is equal or close to surrounding Base Candles and it has no significant Price Achievement. | Conditional identification idea recorded; measurement and Price Achievement definition remain open. |
+| Multiple Base Candle Group Boundary | A separate Highest Body / Lowest Wick Group Boundary rule is not needed here; Zone criteria and Trading Score will address their own details. | No separate Group Boundary Rule added. |
+| Candle Close | Candle must be fully closed before final Base Candle confirmation. | Added to Applied Rule Book as BC-C14. |
+| Lower Timeframe | If no Base Candle is found on the current Timeframe, Lower Timeframe must be searched. | Added to Applied Rule Book as BC-C15; search depth remains open. |
+| Alternative Marking | If no Base Candle is found even on Lower Timeframe, Episode 5 Alternative Marking will be considered; user will provide more detailed Demand Zone logic. | Not added as a Rule; pending user explanation and source alignment. |
+| Zone Boundary | Zone Boundary is determined based on the Base Candle. | Added as general principle BC-C16; exact Demand/Supply boundary calculations remain in their respective Zone Rules. |
+
+### B. Open questions requiring user clarification
+
+#### BC-RQ-20 — What exactly does “Wick greater than Body” mean?
+
+Existing BC-C05 already says Combined Upper + Lower Wick must be greater than Body. The user's separate Small Body statement may mean a different condition.
+
+**Question:** Base Candle-এর ক্ষেত্রে কোন শর্তটি বোঝানো হয়েছে?
+
+- Upper Wick অথবা Lower Wick—যেকোনো একটি Body-এর চেয়ে বড় হলেই হবে?
+- নাকি Combined Wick (Upper + Lower) Body-এর চেয়ে বড় হলেই হবে?
+- নাকি দুটো শর্তই আলাদাভাবে প্রয়োজন?
+
+**User's answer:**
+
+[Pending user response]
+
+#### BC-RQ-21 — Exciting Candle-এর তুলনায় Base Candle-এর আকার
+
+User indicated that Base Candles should be smaller than the nearby Exciting Candle(s), but the comparison method is not defined.
+
+**Question:** Exciting Candle-এর তুলনায় Base Candle ছোট—এটি কীভাবে নির্ধারণ করবে?
+
+**User's answer:**
+
+[Pending user response]
+
+#### BC-RQ-22 — Adjacent Candle-এর “সমান বা কাছাকাছি” High-Low Range
+
+User permits a nearby Candle with a larger Body and smaller Wick to be counted as Base when its total High-Low Range is equal or close to surrounding Base Candles and it has no significant Price Achievement.
+
+**Question 1:** “কাছাকাছি” বলতে কী বোঝাবে? কোনো নির্দিষ্ট তুলনা, উদাহরণ বা সহনশীলতার সীমা আছে কি?
+
+**User's answer:**
+
+[Pending user response]
+
+**Question 2:** “Significant Price Achievement নেই”—এটি কীভাবে বুঝব? কোন Price Movement বা কোন Reference Candle-এর সঙ্গে তুলনা করতে হবে?
+
+**User's answer:**
+
+[Pending user response]
+
+**Question 3:** এই Adjacent Candle exception কি শুধু Base Candle-এর পাশে থাকা Candle-এর জন্য প্রযোজ্য হবে?
+
+**User's answer:**
+
+[Pending user response]
+
+#### BC-RQ-23 — Lower Timeframe Search-এর সীমা
+
+BC-C15 অনুযায়ী Lower Timeframe খুঁজতে হবে, কিন্তু কতদূর খুঁজতে হবে তা এখনো নির্ধারিত নয়।
+
+**Question:** Current Timeframe-এ Base না পেলে কোন কোন Lower Timeframe ধারাবাহিকভাবে পরীক্ষা করা হবে, এবং সর্বনিম্ন কোন Timeframe-এ গিয়ে অনুসন্ধান বন্ধ হবে?
+
+**User's answer:**
+
+[Pending user response]
+
+#### BC-RQ-24 — Alternative Marking: Demand Zone
+
+User's initial explanation: দুটি Exciting Candle-এর মধ্যে যার Body-এর নিচের অংশ তুলনামূলক উপরে থাকবে, সেই অবস্থান থেকে দুটি Candle-এর মধ্যে সর্বনিম্ন Wick পর্যন্ত Entry Point / Base হিসেবে বিবেচনার কথা বলেছেন। পূর্ণ শর্ত এখনো পাওয়া যায়নি।
+
+**Question 1:** দুটি Exciting Candle নির্বাচন করার সুনির্দিষ্ট শর্ত কী? তারা কি একই movement / structure-এর অংশ হতে হবে?
+
+**User's answer:**
+
+[Pending user response]
+
+**Question 2:** “যার Body-এর নিচের অংশ উপরে থাকবে”—এটি কি দুটি Candle-এর Body Low তুলনা করে নির্ধারণ করা হবে?
+
+**User's answer:**
+
+[Pending user response]
+
+**Question 3:** সর্বনিম্ন Wick কোন Candle-এর হবে—দুটি Exciting Candle-এর মধ্যে যেটির Wick সবচেয়ে নিচে, নাকি মাঝখানের অন্য কোনো Candle-সহ পুরো structure-এর সর্বনিম্ন Wick?
+
+**User's answer:**
+
+[Pending user response]
+
+**Question 4:** Alternative Marking-এর ফলাফল কি প্রকৃত Base Candle হিসেবে গণ্য হবে, নাকি Base Candle অনুপস্থিত থাকলে এটি শুধু বিকল্প Zone / Entry Boundary Marking হবে?
+
+**User's answer:**
+
+[Pending user response]
+
+**Question 5:** এই Alternative Marking কি শুধু Demand Zone-এর জন্য, নাকি Supply Zone-এর জন্যও আলাদা নিয়ম থাকবে?
+
+**User's answer:**
+
+[Pending user response]
+
+#### BC-RQ-25 — Zone Boundary-এর Demand / Supply বিস্তারিত
+
+BC-C16 সাধারণ নীতি হিসেবে Base Candle-ভিত্তিক Zone Boundary নিশ্চিত করে। Demand ও Supply-এর সুনির্দিষ্ট boundary calculation সংশ্লিষ্ট Zone Rules-এ সামঞ্জস্য করতে হবে।
+
+**Question:** Demand Zone এবং Supply Zone-এর ক্ষেত্রে Base Candle-এর কোন অংশ থেকে Proximal ও Distal Boundary নির্ধারণ করতে চাও? কোনো পার্থক্য থাকলে লিখো।
+
+**User's answer:**
+
+[Pending user response]
+
+### C. Explicitly not added as Rules
+
+1. No separate Multiple Base Candle Group Detection or Group Boundary formula.
+2. No Highest Body / Lowest Wick Group Boundary rule under this decision.
+3. No numeric “close enough” range tolerance or Price Achievement threshold.
+4. No Lower Timeframe search-depth limit.
+5. No Alternative Marking Rule until the user provides and approves the complete conditions.
+6. No new Technical Point, scoring change, or modification to Core 7/7 qualification.
+
+### D. Decision / change log
+
+| Date | User decision | Result |
+|---|---|---|
+| 2026-12-25 | Candle must close before final Base Candle confirmation. | BC-C14 added to Applied Rule Book v3.5. |
+| 2026-12-25 | Search Lower Timeframe when no Base Candle is found on current Timeframe. | BC-C15 added; search depth remains open. |
+| 2026-12-25 | Zone Boundary is based on Base Candle. | BC-C16 added as a general principle; exact zone formulas remain separate. |
+| 2026-12-25 | No separate Group Boundary logic; count Base Candles for relevant comparison. | No new Group Boundary Rule; existing BC-ZS-001 remains. |
+| 2026-12-25 | Adjacent Candle may qualify based on similar High-Low Range and lack of significant Price Achievement. | Research question retained; measurement not yet defined. |
+
+**End of Base Candle User Decision Review — Research Document v1.7**
