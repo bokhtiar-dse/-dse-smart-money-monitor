@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.14  
+**Version:** 1.15  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -920,3 +920,37 @@ The user approved a minimum three-timeframe architecture with distinct roles:
 |---|---|---|---|
 | 2026-12-25 | MTA-R01 — Mandatory Three-Timeframe Analysis Architecture | A — Approve; no comment | Added to Applied Rule Book as ACTIVE MTA-R01 in Version 4.4. |
 
+
+
+## Episode 7 — MTA-R02 User Approval Record
+
+**Decision date:** 2026-12-25  
+**Source:** `Hindi Multiple Time Frame Analysis _ Trading in the Zone _ Episode_ 7.docx`  
+**Source Library file ID:** `file_00000000e3c49211baab712bf8a0716c`  
+**Decision:** Option A — Approve. User comment: “আপনার দেওয়া Timeframe Matrix-টি MTA-R02-এর মূল Reference হিসেবে রাখুন।”  
+**Status:** Approved and transferred to Applied Rule Book Version 4.5 as ACTIVE MTA-R02.
+
+### Approved Timeframe Matrix
+
+| Trading Purpose | HTF (Location Timeframe) | ITF (Trending Timeframe) | LTF (Execution Timeframe) |
+|---|---|---|---|
+| Hourly Income | 75 min | 15 min | 5 min / 3 min |
+| Daily Income | Daily Chart | 75 min | 15 min / 10 min |
+| Weekly Income | Weekly Chart | Daily Chart | 125 min / 75 min |
+| Monthly Income | Monthly Chart | Weekly Chart | Daily Chart |
+
+### Interpretation and boundaries
+
+1. The user's supplied matrix is the primary approved reference. The alternative intervals shown with slashes are retained exactly as supplied.
+2. No rule has yet been approved for choosing between each alternative pair.
+3. DSE session alignment, candle construction, data availability and historical consistency for 75-minute and 125-minute candles remain validation questions.
+4. Different Trading Purposes may have separate setups and timeframe sets in the same stock; one universal timeframe set is not imposed.
+5. MTA-R02 operationalizes timeframe selection within the three-role architecture approved in MTA-R01; it does not change those roles.
+6. No Technical Point, Trade Score, Entry Signal or Core 7/7 qualification change is created.
+7. The matrix does not guarantee profitability. Data validation is required before implementation.
+
+### Decision log
+
+| Date | Item | User decision | Outcome |
+|---|---|---|---|
+| 2026-12-25 | MTA-R02 — Trading Purpose-Based Timeframe Matrix | A — Approve; retain the supplied matrix as the primary reference | Added as ACTIVE MTA-R02 in Applied Rule Book Version 4.5. |
