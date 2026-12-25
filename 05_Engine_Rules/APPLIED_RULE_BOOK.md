@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.2  
+**Version:** 4.3  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -632,11 +632,40 @@
 | Approval Date | 2026-12-25 |
 | Status | ACTIVE — implementation pending overall rulebook completion; gap significance and zone quality remain separate assessments |
 
+
+#### GAP-R05 — Gap Fill and Demand/Supply Strength
+
+| Field | Details |
+|---|---|
+| Rule ID | GAP-R05 |
+| Exact Rule | Gap Fill হলে তার Fill Status এবং Fill হওয়ার সময় পর্যবেক্ষণ ও রেকর্ড করতে হবে। Gap Fill-এর গতি Demand/Supply Strength এবং Market Context মূল্যায়নের সহায়ক তথ্য হতে পারে। তবে নির্দিষ্ট কত দিনে Gap Fill হবে—এমন পূর্বাভাস বা নিশ্চয়তা দেওয়া যাবে না। |
+| Scope | Gap fill status, timing and contextual observation |
+| Source | Episode 18 — 31:56–34:03; 1:07:55–1:12:47; especially 1:08:37–1:10:44 |
+| Boundary | Gap Fill-এর গতি একা Zone-কে Strong বা Weak প্রমাণ করে না। Buyer/Seller behaviour, Market Context, news and other circumstances fill timing-কে প্রভাবিত করতে পারে। নির্দিষ্ট দিনের পূর্বাভাস, কোনো fixed formula বা অতিরিক্ত Technical Point এই Rule অনুমোদন করে না। |
+| Approval | Explicitly approved by user — Option A; no additional comment |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — implementation pending overall rulebook completion; observation and contextual validation required |
+
+#### GAP-R06 — Higher Timeframe Support and Gap Setup
+
+| Field | Details |
+|---|---|
+| Rule ID | GAP-R06 |
+| Exact Rule | Gap-based Trading Setup মূল্যায়নের সময় সংশ্লিষ্ট Zone-এর Higher Timeframe Demand/Supply Context পরীক্ষা ও রেকর্ড করতে হবে। বিশেষ করে Daily Zone-এর ক্ষেত্রে Monthly ও Quarterly Support/Resistance বিবেচনা করতে হবে। Higher Timeframe Context Setup-এর মূল্যায়নে সহায়ক হবে, তবে একে নিশ্চিত Price Direction বা Trade Signal হিসেবে ব্যবহার করা যাবে না। |
+| Scope | Higher Timeframe context assessment for Gap-based Trading Setups |
+| Source | Episode 18 — 1:00:59–1:03:48; 1:04:00–1:07:55 |
+| Boundary | Higher Timeframe support/resistance একা Setup-কে Trade Qualified করে না এবং Entry Signal বা নিশ্চিত Price Direction দেয় না। কোনো নতুন Technical Point বা scoring change অনুমোদিত নয়; Core 7/7 Trade Qualification Gate অপরিবর্তিত থাকবে। |
+| Approval | Explicitly approved by user — Option A; no additional comment |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — implementation pending overall rulebook completion; multi-timeframe context validation required |
+
 **Gap Theory application boundaries**
 1. GAP-R01 ও GAP-R02 হলো Classification Rules; এগুলো নিজে কোনো Technical Point যোগ করে না।
 2. GAP-R02-এর Novice/Pro classification একা Demand/Supply Zone-এর Strength বা Trade Qualification নির্ধারণ করে না।
 3. Gap-এর অতিরিক্ত +1 Trade Score, Gap Fill timing, Gap into Zone, Pro Gap Zone confluence এবং Entry/Stop-loss adjustment এই দুটি Rule দ্বারা অনুমোদিত হয়নি; সেগুলো পৃথক Source Review ও User Decision-এর বিষয়।
-4. Existing Technical Points maximum 13, Strength maximum 2 এবং Core 7/7 Trade Qualification Gate অপরিবর্তিত থাকবে।
+4. GAP-R05 অনুযায়ী Gap Fill-এর status ও timing পর্যবেক্ষণযোগ্য তথ্য; নির্দিষ্ট দিনের পূর্বাভাস বা fixed formula নয়।
+5. GAP-R06 অনুযায়ী Higher Timeframe context মূল্যায়নের অংশ; এটি একা Trade Qualification বা Entry Signal নয়।
+6. Existing Technical Points maximum 13, Strength maximum 2 এবং Core 7/7 Trade Qualification Gate অপরিবর্তিত থাকবে।
 
 ## 3. Change History
 
@@ -664,6 +693,7 @@
 | 4.0 | User approved DZ08, DZ09, DZ10, DZ12 and DZ13. Added DZ-C07–DZ-C11 after duplicate/conflict review. DZ11 mapped to existing EC-C11 without creating a duplicate; DZ14 remains under Gap Theory research after Modify decision; DZ15 not selected. |
 | 4.1 | User explicitly approved GAP-R01 Inside Gap vs Outside Gap and GAP-R02 Novice Gap vs Pro Gap from Episode 18. Added both as classification-only Rules; no extra Technical Point, Trade Score, Zone Strength or Entry Signal effect was approved. |
 | 4.2 | User explicitly approved GAP-R03 Novice Gap into Demand/Supply Zone and GAP-R04 Novice Gap into Pro Gap from Episode 18. Added both with historical gap-evidence and setup-quality boundaries; no extra score or automatic qualification was approved. |
+| 4.3 | User explicitly approved GAP-R05 Gap Fill and Demand/Supply Strength and GAP-R06 Higher Timeframe Support and Gap Setup from Episode 18. Added observation/context rules; no fixed fill-time prediction, extra Technical Point, automatic qualification or Entry Signal was approved. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -674,4 +704,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.2**
+**End of Applied Rule Book — Version 4.3**
