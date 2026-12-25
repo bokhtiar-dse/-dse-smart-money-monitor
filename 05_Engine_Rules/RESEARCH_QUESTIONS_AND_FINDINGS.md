@@ -542,3 +542,33 @@ These are mathematical representations of the episode's examples, not approved p
 
 **End of Research Questions & Findings — Version 1.5**
 
+## Base Candle International Candlestick Reference Catalogue — Research Only
+
+**Added:** 2026-12-25  
+**Status:** REFERENCE INVENTORY — NOT APPROVED AS RULES; NOT ACTIVE; NO SCORE / ENGINE EFFECT.  
+**Purpose:** Record internationally recognised single-candle shapes and multi-candle patterns for comparison with the already approved Base Candle Character Properties (BC-C01 Small Body, BC-C05 Combined Upper and Lower Wick, BC-C08 Candle Colour Independence). These pattern names are reference labels only. They do not create additional Base Candle eligibility conditions.
+
+| Ref ID | International candle / pattern | Common structural description | Relationship to current Base Candle properties | Research boundary |
+|---|---|---|---|---|
+| INT-CAN-01 | Doji | Open and Close are equal or very close; very small real body; shadows may vary. | Closely overlaps the approved Small Body property; colour is not a defining requirement. | No universal numeric body threshold is adopted. Confirm whether the project needs the Doji label at all. |
+| INT-CAN-02 | Spinning Top | Small real body with upper and lower shadows; often indicates indecision. | Closely overlaps BC-C01 and BC-C05. | No universal wick/body ratio is adopted. |
+| INT-CAN-03 | Hammer | Small real body, long lower shadow, small or absent upper shadow; contextually interpreted after a decline. | May overlap Small Body, but its one-sided wick structure may not satisfy the approved combined-wick property in every case. | A reversal-pattern label, not automatically a Base Candle. |
+| INT-CAN-04 | Inverted Hammer | Small real body, long upper shadow, small or absent lower shadow; contextually interpreted after a decline. | May overlap Small Body; wick distribution differs from a two-sided-shadow candle. | A reversal-pattern label, not automatically a Base Candle. |
+| INT-CAN-05 | Shooting Star | Small real body, long upper shadow, small or absent lower shadow; contextually interpreted after an advance. | Similar geometry to an Inverted Hammer; market context changes the conventional pattern name/interpretation. | Do not treat the name alone as a Base Candle qualification. |
+| INT-CAN-06 | Marubozu | Large real body with little or no shadow. | Generally contrasts with the approved Small Body property; may be more relevant to directional / Exciting Candle research. | Not to be added as a Base Candle criterion without separate evidence and user approval. |
+| INT-CAN-07 | Engulfing Pattern | Two-candle pattern in which the second real body engulfs the first real body under the relevant convention. | Not a single-candle characteristic; may occur around a Base but does not define one by itself. | Keep separate from single Base Candle identification. |
+
+### Cross-check against the current project rules
+
+1. The only currently approved Base Candle Character Properties remain BC-C01, BC-C05 and BC-C08 in Applied Rule Book v3.2.
+2. The catalogue above does not add new Rule IDs, alter approved wording, introduce numeric thresholds, or award Technical Points.
+3. Doji and Spinning Top are reference shapes that substantially overlap the existing Small Body / Combined Wick properties; they should not be counted as two additional independent rules.
+4. Hammer, Inverted Hammer and Shooting Star describe asymmetric wick distributions and rely on market context. Their compatibility with the current combined-wick requirement requires explicit review; do not assume they qualify.
+5. Marubozu generally has a large body and minimal shadows, so it is not an obvious Base Candle candidate. Review primarily against Exciting Candle / Leg-out research.
+6. Engulfing is a multi-candle pattern and must not be represented as a single-candle Base Candle characteristic.
+7. Candlestick pattern interpretation is context-dependent. No pattern name alone establishes a valid Demand/Supply Base, Zone, trade setup, or signal.
+
+### Evidence and verification status
+
+This is a structured international terminology inventory for later review, not a completed source-verification dossier. Before any item is promoted to a Rule, record an authoritative reference, its exact definition and scope, project relevance, conflicts with existing approved rules, and DSE OHLCV validation requirements. No thresholds or performance claims are inferred here.
+
