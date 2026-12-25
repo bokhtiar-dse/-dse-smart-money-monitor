@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.11  
+**Version:** 1.13  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -808,7 +808,7 @@ No approval or rejection is inferred. Demand Zone Invalidation trigger (wick bel
 
 
 
-**End of Research Questions & Findings — Version 1.12**
+**End of Research Questions & Findings — Version 1.13**
 
 
 ## Demand Zone Identification — User Decision Log (Selection Part 1)
@@ -860,3 +860,33 @@ Until these are specified, do not invent a boundary formula or treat the method 
 |---|---|---|
 | 2026-12-25 | A selected for DZ01–DZ07; no comments/custom wording | DZ-C01–DZ-C06 recorded in Applied Rule Book v3.9; DZ07 method retained for completion under BC-RQ-24 |
 
+
+
+## Episode 18 — GAP-R07 / GAP-R08 User Decision
+
+**Decision date:** 2026-12-25  
+**Source:** `Hindi Gap Theory _ Trading in the Zone _ Episode_ 18.docx`  
+**Source Library reference:** `turn5file2`  
+**Status:** User disposition recorded; neither item creates a new Applied Rule.
+
+### A. User decisions
+
+| Item | Topic | User decision | Documentation outcome |
+|---|---|---|---|
+| GAP-R07 | Novice Gap + Pro Gap and +1 Trade Score | Not approved as a separate Rule / separate score. User clarified that this has already been included within the existing Core 7/7 framework. | Do not create a separate +1 Trade Score Rule. Do not add a duplicate Technical Point or change the Core 7/7 Gate. Treat the user's existing Core 7/7 treatment as authoritative. |
+| GAP-R08 | Window Gap and Entry adjustment | Consider at the Entry stage; explicitly do not add it to the Rule Book. | Retain as an Entry-stage consideration for later Entry methodology / execution review. Do not add an operational Rule, fixed Entry adjustment, or Stop-loss formula to the Applied Rule Book from this Episode proposal. |
+
+### B. Interpretation and boundaries
+
+1. GAP-R07's source teaching at Episode 18, 2:05:33–2:06:54 mentions +1 Trade Score for the Novice Gap / Pro Gap combination. The user clarified that this concept is already incorporated within the existing Core 7/7 framework. Therefore, a second independent +1 Rule would duplicate the user's established treatment and must not be created.
+2. This decision does not authorize changing the Core 7/7 definition, score allocation, Technical Points maximum, or any existing qualification condition.
+3. GAP-R08 source teaching at Episode 18, 1:27:27–1:42:39 explains Window Gap and possible Entry adjustment while preserving the Stop-loss boundary and considering distance / Risk–Reward. The user wants this considered when the project reaches Entry methodology, not formalized as a Rule now.
+4. No Entry formula, price offset, percentage, or automatic adjustment is approved by this decision.
+5. Neither GAP-R07 nor GAP-R08 is to be added to the Applied Rule Book as a new Rule.
+
+### C. Decision log
+
+| Date | User decision | Outcome |
+|---|---|---|
+| 2026-12-25 | GAP-R07 is already included within Core 7/7; no separate Rule / +1 score. | Separate GAP-R07 proposal not adopted; existing Core 7/7 treatment remains unchanged. |
+| 2026-12-25 | GAP-R08 to be considered at Entry stage; not added to Rule Book. | Deferred as an Entry-stage consideration; no Applied Rule created. |
