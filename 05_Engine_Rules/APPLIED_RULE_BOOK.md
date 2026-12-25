@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.5  
+**Version:** 4.6  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -769,3 +769,29 @@
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
 **End of Applied Rule Book — Version 4.5**
+
+
+### MTA-R03 — Curve-Based Location and Directional Bias
+
+| Field | Details |
+|---|---|
+| Rule ID | MTA-R03 |
+| Rule Title | Curve-Based Location and Directional Bias |
+| Exact Rule | Higher / Location Timeframe-এ নিকটবর্তী Demand Zone-এর Proximal Line (PL) এবং Supply Zone-এর Proximal Line (PL) চিহ্নিত করে Price-এর অবস্থানকে পাঁচটি Curve Location-এ শ্রেণিবদ্ধ করতে হবে: Very Low, Low, Equilibrium, High এবং Very High। Very Low ও Low Location-এ Buy Direction বিবেচনা করতে হবে; High ও Very High Location-এ Sell Direction বিবেচনা করতে হবে; Equilibrium Location-এ Intermediate / Trend Timeframe-এর Trend অনুসরণ করতে হবে। প্রতিটি Location-এ Intermediate Timeframe-এর Trend যাচাই করতে হবে। Low Location-এ Trend-বিরোধী Setup ঝুঁকিপূর্ণ হিসেবে বিবেচনা করতে হবে। Very Low Location-এ Trend-বিরোধী Setup বিশেষ সতর্কতার সঙ্গে বিবেচনা করা যেতে পারে; এটি স্বয়ংক্রিয় Trade Approval নয়। Trend Sideways বা অস্পষ্ট হলে জোর করে Trading Direction নির্ধারণ করা যাবে না। Location-এর Directional Bias চূড়ান্ত Entry অনুমোদন করে না; Lower / Execution Timeframe-এ পৃথকভাবে Zone Quality ও Entry Conditions যাচাই করতে হবে। |
+| Scope | Higher / Location Timeframe Curve classification and potential directional bias, checked against Intermediate / Trend Timeframe |
+| Rationale / Source | Episode 7: 37:49–41:17; 42:06–45:33; 46:18–48:25; 48:25–51:53; 54:39–55:21; 1:41:08–1:43:53; 2:00:19–2:04:31; 2:34:17–2:34:57 |
+| Impact | Establishes potential Buy / Sell directional bias from Location and Trend context only; does not approve Entry or create a signal |
+| Validation | Curve boundary calculation, Zone PL selection, Sideways / unclear Trend handling and DSE OHLCV examples require validation before Engine implementation |
+| Approval | Explicitly approved by user — Option A; no additional comment |
+| Approval Date | 2026-12-25 |
+| Effective Version | 4.6 |
+| Status | ACTIVE — approved Rule; implementation pending overall Rule Book completion |
+
+**Scope boundaries**
+1. Five Curve sections are Very Low, Low, Equilibrium, High and Very High; the three middle sections are formed by dividing the distance between the nearest Demand PL and Supply PL into three equal parts, with Very Low below the Low boundary and Very High above the High boundary as described in Episode 7.
+2. The directional mapping is a potential bias, not a guaranteed market direction or automatic Trade Approval.
+3. Intermediate / Trend Timeframe must be checked in every Curve section. A Sideways or unclear Trend must not be forced into a Buy / Sell decision.
+4. Very Low may permit cautious consideration of a counter-trend setup, but this Rule defines no risk percentage, position size or special Entry permission.
+5. Location bias does not replace Lower / Execution Timeframe Zone Quality and Entry Conditions.
+6. The approximate 25% Tested Location Zone teaching is not incorporated here; its measurement and cross-Episode Freshness reconciliation remain in Research.
+7. This Rule does not add Technical Points, change the Technical Points maximum, alter the Core 7/7 qualification gate, or create an Entry Signal.
