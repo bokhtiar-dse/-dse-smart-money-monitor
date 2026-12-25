@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.1  
+**Version:** 3.2  
 **Status:** ACTIVE REGISTER — five explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -46,10 +46,15 @@
 3. Freshness scoring thresholds এবং Core 7/7 Trade Qualification Gate-এ এই Rule নিজে কোনো পরিবর্তন আনে না।
 4. Engine implementation-এর আগে DSE OHLCV backtesting ও edge-case validation প্রয়োজন।
 
-### BC-C01 — Small Body Character
+### Base Candle Character Properties — Approved Serial Order
+
+নিচের তিনটি Property ব্যবহারকারীর স্পষ্ট অনুমোদনে Serial No. 1–3 হিসেবে সাজানো হয়েছে। বাদ দেওয়া/Excluded Property-গুলো এই তালিকায় রাখা হয়নি। বিদ্যমান Rule ID অপরিবর্তিত রাখা হয়েছে।
+
+#### Serial No. 1 — BC-C01: Small Body Character
 
 | Field | Details |
 |---|---|
+| Serial No. | 1 |
 | Rule ID | BC-C01 |
 | Exact Rule | Base Candle-এর Body তুলনামূলক ছোট হবে। |
 | Scope | Base Candle Character |
@@ -58,10 +63,11 @@
 | Status | ACTIVE — validation and measurement definition pending |
 
 
-### BC-C05 — Combined Upper and Lower Wick Character
+#### Serial No. 2 — BC-C05: Combined Upper and Lower Wick Character
 
 | Field | Details |
 |---|---|
+| Serial No. | 2 |
 | Rule ID | BC-C05 |
 | Exact Rule | Upper Wick ও Lower Wick-এর সম্মিলিত দৈর্ঘ্য Body-এর দৈর্ঘ্যের চেয়ে বেশি হবে। |
 | Scope | Base Candle Character |
@@ -86,10 +92,11 @@
 | Status | ACTIVE — approved rule; implementation pending overall rulebook completion |
 
 
-### BC-C08 — Candle Colour Independence
+#### Serial No. 3 — BC-C08: Candle Colour Independence
 
 | Field | Details |
 |---|---|
+| Serial No. | 3 |
 | Rule ID | BC-C08 |
 | Exact Rule | Base Candle Green অথবা Red—যেকোনো Colour-এর হতে পারবে। |
 | Scope | Base Candle Character |
@@ -114,6 +121,7 @@
 | 2.9 | ব্যবহারকারীর স্পষ্ট অনুমোদনে BC-C01, BC-C04, BC-C05 ও BC-C08 Base Candle Character Rule হিসেবে যোগ করা হয়েছে। BC-C04/BC-C05-এর সম্ভাব্য overlap consistency review-এর জন্য চিহ্নিত। |
 | 3.0 | ব্যবহারকারীর নির্দেশে পূর্বে Approved BC-C04 Applied Rule Book থেকে RETIRED করা হয়েছে; সিদ্ধান্তের audit record Rejected Rule Book-এ রাখা হয়েছে। |
 | 3.1 | BC-Q01-এর স্পষ্ট অনুমোদনে BC-ZS-001 — Base Candle Count and Zone Strength যোগ করা হয়েছে; এটি comparative strength guidance, numeric score নয়। |
+| 3.2 | ব্যবহারকারীর পুনর্নিশ্চিত অনুমোদনে Base Candle Character-এর BC-C01, BC-C05 ও BC-C08-কে Serial No. 1–3 হিসেবে সাজানো হয়েছে; বাদ দেওয়া Property-গুলো তালিকায় রাখা হয়নি; existing Rule ID অপরিবর্তিত। |
 
 ## 4. Related Documents
 
@@ -123,4 +131,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 3.1**
+**End of Applied Rule Book — Version 3.2**
