@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.10  
+**Version:** 1.11  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -733,3 +733,56 @@ BC-C16 সাধারণ নীতি হিসেবে Base Candle-ভিত�
 | 2026-12-25 | Adjacent Candle fully inside the surrounding Base Candle price envelope may qualify even when Combined Wick <= Body; user approved finalization. | Added as ACTIVE BC-C17 in Applied Rule Book v3.6; BC-RQ-21 remains open for research. |
 
 **End of Base Candle User Decision Review — Research Document v1.10**
+
+**End of Research Questions & Findings — Version 1.11**
+
+
+## Demand Zone Identification — User Decision Log (Selection Part 1)
+
+**Decision date:** 2026-12-25  
+**Decision:** User selected A for all seven items (DZ01–DZ07); no custom wording/comments supplied.  
+**Source coverage limitation:** Raw transcript review currently available for Episodes 3–16, 18 and 19. Episodes 1, 2, 17 and 20 raw transcripts were not present in the reviewed Library inventory. Therefore, this record must not claim exhaustive review of all 20 raw transcripts.
+
+### Decision register
+
+| Item | Topic | User decision | Documentation outcome |
+|---|---|---|---|
+| DZ01 | DBR and RBR formation patterns | A — Add as Rule | Added as DZ-C01 in Applied Rule Book v3.9 |
+| DZ02 | Minimum structure: Leg-in + Base + Leg-out | A — Add as Rule | Added as DZ-C02 in Applied Rule Book v3.9 |
+| DZ03 | CMP reference; Look Left and Down | A — Add as Rule | Added as DZ-C03 in Applied Rule Book v3.9 |
+| DZ04 | Standard PL / DL marking | A — Add as Rule | Added as DZ-C04 in Applied Rule Book v3.9 |
+| DZ05 | Exceptional Demand Zone marking | A — Add as Rule | Added conditionally as DZ-C05; RBR-side operational details remain subject to source validation |
+| DZ06 | Search Lower Timeframe if Base is not found | A — Add as Rule | Added as DZ-C06, aligned with existing BC-C15; no duplicate search-depth rule created |
+| DZ07 | Alternative Demand Zone Marking | A — Add as Rule | Approval to pursue/establish the method recorded; not activated as an operational geometry Rule because the exact conditions in BC-RQ-24 remain unanswered |
+
+### Source findings cross-reference
+- Episode 3 (15:54–16:34): minimum structure of one Leg-in, one Base and one Leg-out.
+- Episode 3 (33:59–34:40) and Episode 4 (3:01–3:42; 21:05–22:29): CMP-based discovery; Demand search Look Left and Down.
+- Episode 4 (5:07–6:31): standard Demand PL = highest Base Candle Body boundary; DL = lowest Base Candle Wick / Low.
+- Episode 4 (57:52–59:16): exceptional marking; DBR and RBR cases require separate conditional handling.
+- Episode 5 (25:12–30:06): when Base is not visible on current timeframe, search lower timeframe; aligned with BC-C15.
+- Episode 4 (25:58–26:40): nested / overlapping zone context; one candle may serve different structural roles in different zones. To be reviewed in the next Demand Zone selection round.
+- Episodes 6 and 18: Gap + Base / invisible Leg-out remains conditional and must be cross-checked against Gap Theory; no new rule is approved by this decision.
+
+### DZ07 / BC-RQ-24 — Alternative Marking boundary
+The user's A decision confirms that Alternative Demand Zone Marking should be developed as a Rule. However, the exact method still requires answers to the existing BC-RQ-24 questions:
+1. Which two Exciting Candles qualify, and must they belong to the same movement / structure?
+2. How exactly is the higher lower-body position selected?
+3. Which candle(s) contribute the lowest Wick used for the boundary?
+4. Is the result a substitute Zone boundary only, or is it to be treated as a Base Candle?
+5. Is the method Demand-only, or is a separate Supply method required?
+
+Until these are specified, do not invent a boundary formula or treat the method as fully operational. The A decision is retained; the missing technical geometry remains a focused clarification, not a rejection.
+
+### Governance / scoring boundaries
+1. These decisions do not add Technical Points, change Strength or Freshness scoring, modify Core 7/7, or create an Entry Signal.
+2. Existing FR-DZ-001 Completed Test definition remains unchanged.
+3. Existing EC-C01–EC-C12 and BC-C14–BC-C17 remain unchanged.
+4. DZ-C06 reuses BC-C15; it does not create a second Lower Timeframe search-depth requirement.
+5. No application code is authorized during Rule Discovery.
+
+### Decision log
+| Date | Decision | Outcome |
+|---|---|---|
+| 2026-12-25 | A selected for DZ01–DZ07; no comments/custom wording | DZ-C01–DZ-C06 recorded in Applied Rule Book v3.9; DZ07 method retained for completion under BC-RQ-24 |
+
