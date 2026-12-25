@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.8  
+**Version:** 3.9  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -428,6 +428,86 @@
 12. None of EC-C02–EC-C12 changes the Core 7/7 Trade Qualification gate, adds Optional Technical Points, creates an Entry Signal, or authorizes application coding.
 
 
+
+
+### Demand Zone Identification Rules — User Approved
+
+**Approval date:** 2026-12-25  
+**Decision source:** Demand Zone Identification Rule Selection — Part 1  
+**Approval:** User selected A for DZ01–DZ07. DZ07 is recorded as an approved direction, but its operational boundary remains incomplete and is therefore held in Research rather than activated as an executable Rule.
+
+#### DZ-C01 — Demand Zone Formation Patterns
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C01 |
+| Exact Rule | Demand Zone শনাক্তকরণের জন্য উভয় Formation Pattern বিবেচনা করতে হবে: (a) Drop–Base–Rally (DBR) — Reversal pattern; এবং (b) Rally–Base–Rally (RBR) — Continuation pattern। |
+| Scope | Demand Zone structural pattern identification |
+| Source | Episode 3 — DBR / RBR source teaching; source transcript review |
+| Boundary | Pattern name alone does not confirm Zone quality, Freshness, Strength, or Trade Qualification. Leg-in, Base and Leg-out requirements remain applicable. |
+| Approval | Explicitly approved by user — Selection Part 1, Item 1 (A) |
+| Status | ACTIVE — source/episode validation and implementation pending |
+
+#### DZ-C02 — Minimum Demand Zone Structure
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C02 |
+| Exact Rule | একটি Demand Zone-এর ন্যূনতম Structure-এ অন্তত একটি Leg-in, একটি Base এবং একটি Leg-out থাকতে হবে। |
+| Scope | Demand Zone minimum structural components |
+| Source | Episode 3 — 15:54–16:34 |
+| Boundary | এটি minimum structural requirement; একাধিক Base বা Leg-out-এর সম্ভাবনা বাতিল করে না। Single Explosive Exciting Candle-এর সম্ভাব্য Zone treatment EC-C09 অনুযায়ী আলাদাভাবে প্রযোজ্য। |
+| Approval | Explicitly approved by user — Selection Part 1, Item 2 (A) |
+| Status | ACTIVE — implementation and edge-case validation pending |
+
+#### DZ-C03 — Demand Zone Directional Search
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C03 |
+| Exact Rule | Demand Zone খোঁজার সময় Current Market Price (CMP)-কে reference ধরে Chart-এ বাম দিকে (Look Left) এবং নিচের দিকে (Look Down) অনুসন্ধান করতে হবে; সম্ভাব্য Green Exciting / Explosive upward price movement-এর origin ও structure পরীক্ষা করতে হবে। |
+| Scope | Chart-based Demand Zone discovery workflow |
+| Source | Episode 3 — 33:59–34:40; Episode 4 — 3:01–3:42 and 21:05–22:29 |
+| Boundary | এটি discovery direction, Zone confirmation বা trade selection নয়। Exciting anatomy, Price Achievement, structure and quality rules independently apply. |
+| Approval | Explicitly approved by user — Selection Part 1, Item 3 (A) |
+| Status | ACTIVE — workflow validation pending |
+
+#### DZ-C04 — Standard Demand Zone Proximal / Distal Boundary
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C04 |
+| Exact Rule | Standard Demand Zone marking-এ Proximal Line (PL) হবে সব Base Candle-এর মধ্যে সর্বোচ্চ Body boundary; Distal Line (DL) হবে সব Base Candle-এর মধ্যে সর্বনিম্ন Wick / Low boundary। |
+| Scope | Standard Demand Zone boundary marking |
+| Source | Episode 4 — 5:07–6:31 |
+| Boundary | এই Rule standard Base-based marking-এর জন্য। Exceptional Marking আলাদা DZ-C05-এ; Supply Zone-এর boundary formula এতে অন্তর্ভুক্ত নয়। BC-C16-এর general Base-based boundary principle-এর সঙ্গে সামঞ্জস্যপূর্ণ। |
+| Approval | Explicitly approved by user — Selection Part 1, Item 4 (A) |
+| Status | ACTIVE — implementation and chart-edge validation pending |
+
+#### DZ-C05 — Exceptional Demand Zone Marking
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C05 |
+| Exact Rule | Standard Base-only marking যথেষ্ট না হলে Episode 4-এ বর্ণিত Exceptional Marking বিবেচনা করতে হবে। Proximal Line standard rule অনুযায়ী Base-এর সর্বোচ্চ Body boundary-তেই থাকবে। DBR reversal structure-এ Distal boundary নির্ধারণের সময় Leg-in, Base ও Leg-out structure-এর মধ্যে সর্বনিম্ন প্রাসঙ্গিক Wick বিবেচনা করতে হবে। RBR continuation structure-এ exceptional review মূলত Leg-out-side structure-এ প্রযোজ্য হতে পারে। |
+| Scope | Conditional / exceptional Demand Zone boundary marking |
+| Source | Episode 4 — 57:52–59:16 |
+| Boundary | Exceptional marking standard DZ-C04-কে সাধারণভাবে প্রতিস্থাপন করে না। RBR exceptional case-এর সুনির্দিষ্ট boundary selection এবং কোন পরিস্থিতিতে exception বাধ্যতামূলক হবে—তা source recheck ও chart-example validation-এ নিশ্চিত করতে হবে। |
+| Approval | Explicitly approved by user — Selection Part 1, Item 5 (A) |
+| Status | ACTIVE — conditional interpretation approved; RBR operational detail and validation pending |
+
+#### DZ-C06 — Lower Timeframe Search for Demand Zone Base
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C06 |
+| Exact Rule | বর্তমান Timeframe-এ Demand Zone-এর Base Candle শনাক্ত করা না গেলে Lower Timeframe-এ অনুসন্ধান করতে হবে। |
+| Scope | Demand Zone Base discovery / timeframe fallback |
+| Source | Episode 5 — 25:12–30:06; aligned with BC-C15 |
+| Boundary | এটি BC-C15-এর Demand Zone application; নতুন বা ভিন্ন Lower Timeframe search-depth rule নয়। সর্বনিম্ন Timeframe বা search-depth limit এখনো নির্ধারিত নয়। |
+| Approval | Explicitly approved by user — Selection Part 1, Item 6 (A) |
+| Status | ACTIVE — operational search-depth and validation pending |
+
+**Demand Zone rule application boundaries**
+1. DZ-C01–DZ-C06 do not create a new Technical Point or alter the existing Technical Points maximum, Core 7/7 gate, Freshness scoring, or Entry Signal.
+2. DZ-C06 applies the already-approved BC-C15 Lower Timeframe search requirement; it does not duplicate or supersede BC-C15.
+3. DZ-C05 is conditional and its RBR exception details require source-example validation before coding.
+4. Alternative Marking (DZ07) is not included as an operational formula here because BC-RQ-24's exact two-Exciting-Candle selection and boundary conditions remain unanswered. The user's A decision is recorded in the Research Document as approval to pursue the method, not permission to invent missing geometry.
+
 ## 3. Change History
 
 | Version | Change |
@@ -450,6 +530,7 @@
 | 3.6 | BC-C17 Adjacent Base Candle Price-Envelope Exception added with explicit user approval; BC-C05 retained with a narrow exception for qualifying adjacent candles. |
 | 3.7 | EC-C01 — Exciting Candle Body-to-Range Ratio added with explicit user approval, based on Episode 4 and Episode 15; Explosive Candle threshold remains undefined. |
 | 3.8 | EC-C02–EC-C12 added with explicit user selection/approval: directional labels, Leg-in/Leg-out expectations, Demand/Supply Leg-out colour, mandatory Price Achievement assessment, Exciting vs Explosive distinction, anatomical vs structural grouping, minimum two consecutive Exciting Candles, single Explosive Exciting Candle potential-Zone consideration, Candle Close confirmation, timeframe context, and Episode 8 Strength interpretation. Gap + Base recognition remains excluded pending separate Gap Theory cross-check. |
+| 3.9 | User approved Demand Zone Identification Selection Part 1 Items DZ01–DZ06. Added DZ-C01–DZ-C06; DZ-C06 aligns with existing BC-C15. Alternative Marking approval recorded for research because exact geometry remains unresolved under BC-RQ-24. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -460,4 +541,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 3.8**
+**End of Applied Rule Book — Version 3.9**
