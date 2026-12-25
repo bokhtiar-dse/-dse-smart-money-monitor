@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.5  
+**Version:** 1.6  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -542,33 +542,35 @@ These are mathematical representations of the episode's examples, not approved p
 
 **End of Research Questions & Findings — Version 1.5**
 
-## Base Candle International Candlestick Reference Catalogue — Research Only
+## Base Candle — International Single-Candle Classification Decision Log
 
-**Added:** 2026-12-25  
-**Status:** REFERENCE INVENTORY — NOT APPROVED AS RULES; NOT ACTIVE; NO SCORE / ENGINE EFFECT.  
-**Purpose:** Record internationally recognised single-candle shapes and multi-candle patterns for comparison with the already approved Base Candle Character Properties (BC-C01 Small Body, BC-C05 Combined Upper and Lower Wick, BC-C08 Candle Colour Independence). These pattern names are reference labels only. They do not create additional Base Candle eligibility conditions.
+**Updated:** 2026-12-25  
+**Decision status:** User explicitly approved five Single-Candle Pattern Classification Rules for the Applied Rule Book.  
+**Applied destination:** `05_Engine_Rules/APPLIED_RULE_BOOK.md`, Version 3.4, Rules BC-C09–BC-C13.
 
-| Ref ID | International candle / pattern | Common structural description | Relationship to current Base Candle properties | Research boundary |
-|---|---|---|---|---|
-| INT-CAN-01 | Doji | Open and Close are equal or very close; very small real body; shadows may vary. | Closely overlaps the approved Small Body property; colour is not a defining requirement. | No universal numeric body threshold is adopted. Confirm whether the project needs the Doji label at all. |
-| INT-CAN-02 | Spinning Top | Small real body with upper and lower shadows; often indicates indecision. | Closely overlaps BC-C01 and BC-C05. | No universal wick/body ratio is adopted. |
-| INT-CAN-03 | Hammer | Small real body, long lower shadow, small or absent upper shadow; contextually interpreted after a decline. | May overlap Small Body, but its one-sided wick structure may not satisfy the approved combined-wick property in every case. | A reversal-pattern label, not automatically a Base Candle. |
-| INT-CAN-04 | Inverted Hammer | Small real body, long upper shadow, small or absent lower shadow; contextually interpreted after a decline. | May overlap Small Body; wick distribution differs from a two-sided-shadow candle. | A reversal-pattern label, not automatically a Base Candle. |
-| INT-CAN-05 | Shooting Star | Small real body, long upper shadow, small or absent lower shadow; contextually interpreted after an advance. | Similar geometry to an Inverted Hammer; market context changes the conventional pattern name/interpretation. | Do not treat the name alone as a Base Candle qualification. |
-| INT-CAN-06 | Marubozu | Large real body with little or no shadow. | Generally contrasts with the approved Small Body property; may be more relevant to directional / Exciting Candle research. | Not to be added as a Base Candle criterion without separate evidence and user approval. |
-| INT-CAN-07 | Engulfing Pattern | Two-candle pattern in which the second real body engulfs the first real body under the relevant convention. | Not a single-candle characteristic; may occur around a Base but does not define one by itself. | Keep separate from single Base Candle identification. |
+| Rule ID | Approved single-candle type | Classification summary | Remaining validation |
+|---|---|---|---|
+| BC-C09 | Doji | Open and Close equal or very close; extremely small / near-zero real body; shadows may vary. | Define measurable threshold; DSE OHLCV validation. |
+| BC-C10 | Spinning Top | Small real body with both upper and lower shadows. | Define measurable threshold; DSE OHLCV validation. |
+| BC-C11 | Hammer | Small body near upper range; long lower wick; upper wick small or absent. | Define measurable wick/body threshold; assess context and DSE OHLCV. |
+| BC-C12 | Inverted Hammer | Small body near lower range; long upper wick; lower wick small or absent. | Define measurable wick/body threshold; assess context and DSE OHLCV. |
+| BC-C13 | Shooting Star | Small body near lower range; long upper wick; lower wick small or absent, conventionally after an advance. | Define measurable wick/body threshold; assess context and DSE OHLCV. |
 
-### Cross-check against the current project rules
+### Explicit exclusions
+1. **Marubozu — excluded** at the user's direction. Its large real body and minimal shadows generally conflict with the project's approved BC-C01 Small Body property.
+2. **Engulfing — excluded** at the user's direction because it is a multi-candle formation, not a single-candle characteristic.
 
-1. The only currently approved Base Candle Character Properties remain BC-C01, BC-C05 and BC-C08 in Applied Rule Book v3.2.
-2. The catalogue above does not add new Rule IDs, alter approved wording, introduce numeric thresholds, or award Technical Points.
-3. Doji and Spinning Top are reference shapes that substantially overlap the existing Small Body / Combined Wick properties; they should not be counted as two additional independent rules.
-4. Hammer, Inverted Hammer and Shooting Star describe asymmetric wick distributions and rely on market context. Their compatibility with the current combined-wick requirement requires explicit review; do not assume they qualify.
-5. Marubozu generally has a large body and minimal shadows, so it is not an obvious Base Candle candidate. Review primarily against Exciting Candle / Leg-out research.
-6. Engulfing is a multi-candle pattern and must not be represented as a single-candle Base Candle characteristic.
-7. Candlestick pattern interpretation is context-dependent. No pattern name alone establishes a valid Demand/Supply Base, Zone, trade setup, or signal.
+### Interpretation and validation boundaries
+1. These five Rules classify candle anatomy/pattern shape. A pattern label alone does not establish Base Candle eligibility, a valid Zone, reversal, Entry Signal, or Trade Qualification.
+2. BC-C09 and BC-C10 overlap substantially with existing BC-C01 Small Body and BC-C05 Combined Wick Character. Do not count them as additional Technical Points.
+3. Hammer, Inverted Hammer and Shooting Star have asymmetric wick geometry; their conventional pattern interpretation also depends on prior trend/context. That context must not be confused with the candle's standalone shape.
+4. No numeric body, wick, range, or ratio thresholds have been invented or approved. Measurement definitions and DSE OHLCV validation remain open.
+5. Existing BC-C01, BC-C05, BC-C08 and BC-ZS-001 remain unchanged.
+6. No application code or Technical Point scoring change is authorized by this decision.
 
-### Evidence and verification status
+### Decision log
+| Date | User decision | Result |
+|---|---|---|
+| 2026-12-25 | Add all single-candle patterns except Marubozu; Engulfing is excluded because it uses multiple candles. | BC-C09–BC-C13 added to Applied Rule Book v3.4; Marubozu and Engulfing excluded. |
 
-This is a structured international terminology inventory for later review, not a completed source-verification dossier. Before any item is promoted to a Rule, record an authoritative reference, its exact definition and scope, project relevance, conflicts with existing approved rules, and DSE OHLCV validation requirements. No thresholds or performance claims are inferred here.
-
+**End of Base Candle International Single-Candle Classification Decision Log — Research Document v1.6**
