@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.16  
+**Version:** 1.17  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -1006,3 +1006,40 @@ Higher / Location Timeframe-এ নিকটবর্তী Demand Zone-এর P
 | Date | Item | User decision | Outcome |
 |---|---|---|---|
 | 2026-12-25 | MTA-R03 — Curve-Based Location and Directional Bias | A — Approve; no comment | Added as ACTIVE MTA-R03 in Applied Rule Book Version 4.6. |
+
+
+## Episode 7 — MTA-R04 User Approval Record
+
+**Decision date:** 2026-12-25  
+**Source:** `Hindi Multiple Time Frame Analysis _ Trading in the Zone _ Episode_ 7.docx`  
+**Source Library file ID:** `file_00000000e3c49211baab712bf8a0716c`  
+**Decision:** Option A — Approve. User comment: “কোনো মন্তব্য নেই”.  
+**Status:** Approved and transferred to Applied Rule Book Version 4.7 as ACTIVE MTA-R04.
+
+### Approved Rule
+
+**MTA-R04 — Comparative Assessment of Multiple Execution Zone Candidates**
+
+একই Trade Setup-এর জন্য Lower / Execution Timeframe-এ একাধিক Zone Candidate পাওয়া গেলে প্রতিটি Candidate-এর Structure ও Quality এবং সম্ভাব্য Entry ও Stop-loss পৃথকভাবে মূল্যায়ন ও তুলনা করতে হবে। শুধু Chart-এ Zone-এর উচ্চ বা নিম্ন অবস্থানের ভিত্তিতে Candidate নির্বাচন করা যাবে না; Lower Zone, Higher Zone-এর তুলনায় ভালো Candidate হতে পারে।
+
+### Source evidence
+
+- E7-SR-22 — 58:09–59:32: Execution Zone-এর জন্য তুলনামূলক উচ্চ Quality expectation; Freshness, Base ও Leg-out quality।
+- E7-SR-23 — 1:00:15–1:03:00: একাধিক Execution candidate-এর Structure / Quality এবং Entry / Stop-loss তুলনা; Lower Zone কখনো Higher Zone-এর চেয়ে ভালো হতে পারে।
+- E7-SR-24 — 1:31:17–1:32:46: Higher-Timeframe Location Zone ভেঙে / exhausted হলে Lower-Timeframe Demand candidate-এর relevance প্রভাবিত হতে পারে।
+
+### Interpretation and boundaries retained
+
+1. Candidate-কে শুধু chart position দিয়ে rank করা যাবে না; Structure, Quality, potential Entry ও Stop-loss একসঙ্গে তুলনা করতে হবে।
+2. Lower Zone সর্বদা শ্রেষ্ঠ নয়; কোনো numeric ranking score, weight বা tie-break formula অনুমোদিত হয়নি।
+3. Candidate comparison Entry approval নয়; পৃথক Entry Conditions বহাল থাকবে।
+4. Existing EC-C11 Location বনাম Execution quality distinction, Freshness requirement এবং Core 7/7 অপরিবর্তিত।
+5. Higher-Timeframe Location Zone-এর অবস্থা Lower-Timeframe Candidate-এর relevance যাচাইয়ে বিবেচ্য থাকবে।
+6. কোনো Technical Point, Trade Score, Entry Signal বা Core 7/7 qualification পরিবর্তন হয়নি।
+7. No application code or implementation phase is authorized by this decision.
+
+### Decision log
+
+| Date | Item | User decision | Outcome |
+|---|---|---|---|
+| 2026-12-25 | MTA-R04 — Comparative Assessment of Multiple Execution Zone Candidates | A — Approve; no comment | Added as ACTIVE MTA-R04 in Applied Rule Book Version 4.7. |
