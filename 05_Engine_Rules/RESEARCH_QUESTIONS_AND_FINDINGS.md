@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.8  
+**Version:** 1.9  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -644,9 +644,20 @@ If surrounding Base Candles define an envelope [2, 10], then an adjacent Candle 
 
 “এটা মাপা হবে আশপাশের বেস ক্যান্ডেলের সমান... সর্বোচ্চ উইক একটার প্রাইস দশে আছে, আর একটার লো প্রাইস আছে দুইয়ে... পাশেই এমন একটা ক্যান্ডেল হল যার বডি উইকের তুলনায় বেশি, কিন্তু তার প্রাইসের হাই লো আছে ২ থেকে ১০, বা তিন থেকে নয়, বা দুই থেকে নয়, বা তিন থেকে ১০... তাহলে সেটাকে বেস ক্যান্ডেল হিসেবেই ধরা।”
 
-**Remaining clarification:** If the adjacent Candle's Low is below the surrounding lowest Low (2) or its High is above the surrounding highest High (10), does it automatically fail this range-location condition? Also, does the Candle still need to satisfy the existing Combined Wick > Body criterion, or is this adjacent-Candle exception intended to override that criterion when its range is inside the envelope?
+**User clarification received (2026-12-25):**
+- Even when the adjacent Candle's Combined Wick is smaller than its Body, it will still be counted as a Base Candle if its entire High-Low range remains inside the surrounding Base Candles' outer price envelope.
+- Therefore, for this specific adjacent-Candle case, the price-envelope inclusion condition overrides the ordinary BC-C05 Combined Wick > Body condition.
+- This is a narrow exception for an adjacent Candle that remains within the established Base Candle price envelope; it does not generally remove or amend BC-C05 for other Base Candle identification.
 
-**Status:** Core interpretation recorded; boundary cases and interaction with BC-C05 require clarification.
+**User's answer:**
+
+“হ্যাঁ তাতেও আমরা বেশ ক্যান্ডেল হিসেবে গণ্য করব”
+
+**Current interpretation:** Adjacent Candle with Low >= envelope Low and High <= envelope High may qualify as Base even when Combined Wick <= Body. The envelope condition is a specific exception to BC-C05 for this case.
+
+**Still unresolved:** Whether a Candle whose Low falls below the envelope Low or whose High exceeds the envelope High can qualify under any other condition. No tolerance or extension rule has been supplied.
+
+**Status:** User clarification received; BC-RQ-22's interaction with BC-C05 is clarified. Keep this as research/decision record pending explicit Rule promotion approval.
 
 #### BC-RQ-23 — Lower Timeframe Search-এর সীমা
 
@@ -719,6 +730,6 @@ BC-C16 সাধারণ নীতি হিসেবে Base Candle-ভিত�
 | 2026-12-25 | Search Lower Timeframe when no Base Candle is found on current Timeframe. | BC-C15 added; search depth remains open. |
 | 2026-12-25 | Zone Boundary is based on Base Candle. | BC-C16 added as a general principle; exact zone formulas remain separate. |
 | 2026-12-25 | No separate Group Boundary logic; count Base Candles for relevant comparison. | No new Group Boundary Rule; existing BC-ZS-001 remains. |
-| 2026-12-25 | Adjacent Candle may qualify based on similar High-Low Range and lack of significant Price Achievement. | Research question retained; measurement not yet defined. |
+| 2026-12-25 | Adjacent Candle fully inside the surrounding Base Candle price envelope may qualify even when Combined Wick <= Body. | BC-RQ-22 clarified; specific exception to BC-C05 recorded as research pending explicit Rule-promotion decision. |
 
-**End of Base Candle User Decision Review — Research Document v1.8**
+**End of Base Candle User Decision Review — Research Document v1.9**
