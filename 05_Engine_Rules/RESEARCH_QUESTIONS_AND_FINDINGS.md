@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.15  
+**Version:** 1.16  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -954,3 +954,55 @@ The user approved a minimum three-timeframe architecture with distinct roles:
 | Date | Item | User decision | Outcome |
 |---|---|---|---|
 | 2026-12-25 | MTA-R02 — Trading Purpose-Based Timeframe Matrix | A — Approve; retain the supplied matrix as the primary reference | Added as ACTIVE MTA-R02 in Applied Rule Book Version 4.5. |
+
+
+## Episode 7 — MTA-R03 User Approval Record
+
+**Decision date:** 2026-12-25  
+**Source:** `Hindi Multiple Time Frame Analysis _ Trading in the Zone _ Episode_ 7.docx`  
+**Source Library file ID:** `file_00000000e3c49211baab712bf8a0716c`  
+**Decision:** Option A — Approve; no additional comment.  
+**Status:** Approved and transferred to Applied Rule Book Version 4.6 as ACTIVE MTA-R03.
+
+### Approved Rule
+
+**MTA-R03 — Curve-Based Location and Directional Bias**
+
+Higher / Location Timeframe-এ নিকটবর্তী Demand Zone-এর Proximal Line (PL) এবং Supply Zone-এর Proximal Line (PL) চিহ্নিত করে Price-এর অবস্থানকে পাঁচটি Curve Location-এ শ্রেণিবদ্ধ করতে হবে: Very Low, Low, Equilibrium, High এবং Very High।
+
+1. Very Low ও Low Location-এ Buy Direction বিবেচনা করতে হবে।
+2. High ও Very High Location-এ Sell Direction বিবেচনা করতে হবে।
+3. Equilibrium Location-এ Intermediate / Trend Timeframe-এর Trend অনুসরণ করতে হবে।
+4. প্রতিটি Location-এ Intermediate Timeframe-এর Trend যাচাই করতে হবে।
+5. Low Location-এ Trend-বিরোধী Setup ঝুঁকিপূর্ণ হিসেবে বিবেচনা করতে হবে।
+6. Very Low Location-এ Trend-বিরোধী Setup বিশেষ সতর্কতার সঙ্গে বিবেচনা করা যেতে পারে; এটি স্বয়ংক্রিয় Trade Approval নয়।
+7. Trend Sideways বা অস্পষ্ট হলে জোর করে Trading Direction নির্ধারণ করা যাবে না।
+8. Location-এর Directional Bias চূড়ান্ত Entry অনুমোদন করে না; Lower / Execution Timeframe-এ পৃথকভাবে Zone Quality ও Entry Conditions যাচাই করতে হবে।
+
+### Source evidence
+
+- E7-SR-15 — 37:49–41:17: Location Timeframe-এ CMP এবং নিকটবর্তী Fresh Demand / Supply Zone চিহ্নিত করা।
+- E7-SR-16 — 42:06–45:33: Demand PL ও Supply PL-এর মধ্যবর্তী দূরত্ব তিন সমান ভাগে বিভক্ত করা।
+- E7-SR-17 — 46:18–48:25: Low, Equilibrium, High এবং Very Low / Very High নির্ধারণ।
+- E7-SR-18 — 48:25–51:53: Curve Location অনুযায়ী সম্ভাব্য Buy / Sell bias এবং Equilibrium-এ Trend অনুসরণ।
+- E7-SR-19 — 54:39–55:21: Low-তে counter-trend ঝুঁকি; Very Low-তে সতর্ক বিবেচনার সুযোগ।
+- E7-SR-20 — 1:41:08–1:43:53: Curve ও Intermediate Trend পুনরায় যাচাই; Trend অস্পষ্ট হলে জোর না করা।
+- E7-SR-28 — 2:00:19–2:04:31: Counter-trend Location এবং Very Low ব্যতিক্রমের সতর্কতা।
+- E7-SR-29 — 2:00:19–2:03:48: ভালো Location একা যথেষ্ট নয়; Execution Quality আলাদাভাবে প্রয়োজন।
+- E7-SR-31 — 2:34:17–2:34:57: Supply Zone / প্রাসঙ্গিক Supply data ছাড়া শুধু All-Time High দেখে Short নয়।
+
+### Interpretation and boundaries retained
+
+1. Curve Location একটি directional context; এটি Entry Signal বা Trade Approval নয়।
+2. Intermediate / Trend Timeframe প্রতিটি Location-এ যাচাই করতে হবে।
+3. Sideways / unclear Trend-এ জোর করে direction নির্ধারণ করা যাবে না।
+4. Very Low counter-trend consideration স্বয়ংক্রিয় অনুমতি নয়; কোনো risk percentage বা position-sizing rule অনুমোদিত হয়নি।
+5. Lower / Execution Timeframe-এ Zone Quality ও Entry Conditions পৃথকভাবে যাচাই করতে হবে।
+6. Episode 7-এর প্রায় 25% Tested Location Zone ধারণা এই Rule-এ অন্তর্ভুক্ত নয়; এর measurement এবং অন্য Episode-এর Freshness teaching-এর সঙ্গে reconciliation আলাদা Research হিসেবে থাকবে।
+7. কোনো Technical Point, Technical Points maximum, Core 7/7 qualification বা Entry Signal পরিবর্তন হয়নি।
+
+### Decision log
+
+| Date | Item | User decision | Outcome |
+|---|---|---|---|
+| 2026-12-25 | MTA-R03 — Curve-Based Location and Directional Bias | A — Approve; no comment | Added as ACTIVE MTA-R03 in Applied Rule Book Version 4.6. |
