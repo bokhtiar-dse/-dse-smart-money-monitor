@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.9  
+**Version:** 4.0  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -508,6 +508,74 @@
 3. DZ-C05 is conditional and its RBR exception details require source-example validation before coding.
 4. Alternative Marking (DZ07) is not included as an operational formula here because BC-RQ-24's exact two-Exciting-Candle selection and boundary conditions remain unanswered. The user's A decision is recorded in the Research Document as approval to pursue the method, not permission to invent missing geometry.
 
+
+#### DZ-C07 — Demand Leg-out Price Achievement Assessment
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C07 |
+| Exact Rule | Demand Zone-এর Leg-out মূল্যায়নের সময় Base থেকে Price Expansion কতটা হয়েছে এবং Price Proximal Line (PL) অতিক্রম করেছে কি না—দুটিই পরীক্ষা করতে হবে। শুধু Exciting / Explosive Candle-এর গঠন বা সংখ্যা দেখে Leg-out Quality বা Zone Strength নিশ্চিত করা যাবে না। |
+| Scope | Demand Zone Leg-out quality / Price Achievement application |
+| Source | Episode 3 — 2:08:06 onward; Episode 4 — 14:06–15:28; Episode 9 — 1:06:52–1:07:32 |
+| Boundary | এটি EC-C05-এর Demand Zone-নির্দিষ্ট প্রয়োগ; EC-C05-এর mandatory Price Achievement assessment পুনরায় তৈরি করে না। Numeric Price Achievement threshold, measurement window বা calculation formula নির্ধারণ করে না। |
+| Approval | Explicitly approved by user — Demand Zone Identification Part 2, DZ08 (A) |
+| Status | ACTIVE — measurement specification and DSE validation pending |
+
+#### DZ-C08 — Independent Assessment of Nested / Overlapping Demand Zones
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C08 |
+| Exact Rule | একই Price Structure থেকে একাধিক সম্ভাব্য Demand Zone তৈরি হলে প্রতিটি Zone-কে তার নিজস্ব Leg-in, Base ও Leg-out Structure অনুযায়ী আলাদাভাবে শনাক্ত ও মূল্যায়ন করতে হবে। একই Candle এক Zone-এর Leg-in এবং অন্য Zone-এর Leg-out হিসেবে কাজ করতে পারে। একটি Zone শনাক্ত হয়েছে বলে অন্য Nested বা Overlapping Zone স্বয়ংক্রিয়ভাবে বাতিল হবে না। |
+| Scope | Multiple, nested and overlapping Demand Zone identification |
+| Source | Episode 4 — 25:58–26:40; Episode 6 — 43:35–45:03 |
+| Boundary | এই Rule Primary / Secondary Zone ranking, reaction priority, Zone merging বা কোন Zone-এ trade নিতে হবে তা নির্ধারণ করে না। প্রতিটি Zone-এর নিজস্ব quality ও qualification criteria বহাল থাকবে। |
+| Approval | Explicitly approved by user — Demand Zone Identification Part 2, DZ09 (A) |
+| Status | ACTIVE — chart-example and DSE validation pending |
+
+#### DZ-C09 — Multiple Leg-out Count and Quality Assessment
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C09 |
+| Exact Rule | Demand Zone মূল্যায়নের সময় Leg-out-এর সংখ্যা এবং প্রতিটি Leg-out-এর Price Movement / Quality বিবেচনা করতে হবে। একাধিক শক্তিশালী Leg-out Zone-এর সম্ভাব্য শক্তির প্রমাণ হতে পারে; তবে শুধু Leg-out-এর সংখ্যা দিয়ে Zone Strength নির্ধারণ করা যাবে না। |
+| Scope | Demand Zone structural strength assessment |
+| Source | Episode 5 — 10:59–12:21; Episode 6 — 43:35–45:03 (Supply-side example; Demand-side transfer requires validation); Episode 16 — 2:44:59–2:45:42 |
+| Boundary | এই Rule কোনো minimum Leg-out count, numeric quality threshold বা অতিরিক্ত Technical Point নির্ধারণ করে না। BC-ZS-001-এর Base Candle count comparison বহাল থাকবে এবং EC-C12 অনুযায়ী Exciting Leg-out Strength component-এর সর্বোচ্চ Score 2 থাকবে। |
+| Approval | Explicitly approved by user — Demand Zone Identification Part 2, DZ10 (A) |
+| Status | ACTIVE — source-example and DSE validation pending |
+
+#### DZ-C10 — Demand Zone Test-History and Lifecycle Status Tracking
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C10 |
+| Exact Rule | Demand Zone শনাক্ত হওয়ার পর তার Test History সংরক্ষণ করতে হবে এবং Fresh, First Tested ও Repeatedly Tested অবস্থা আলাদাভাবে চিহ্নিত করতে হবে। শুধু Zone-এর ভেতরে Price প্রবেশ করলেই Completed Test গণ্য হবে না; FR-DZ-001-এর Completed Test definition অনুসরণ করতে হবে। Testing হয়েছে বলেই Zone স্বয়ংক্রিয়ভাবে Invalidated হবে না। |
+| Scope | Demand Zone freshness / test-history tracking |
+| Source | Episode 3 — 59:43–1:01:07; Episode 8 — 26:10–26:55; Episodes 11, 13, 16 and 19 — repeated testing and pending-order discussion |
+| Boundary | FR-DZ-001 অপরিবর্তিত থাকবে। Freshness scoring, Core 7/7 qualification, repeated-test score effect এবং Invalidation formula এই Rule পরিবর্তন বা নির্ধারণ করে না; DZ15 / পৃথক গবেষণা প্রয়োজন। Broken / Invalidated status-এর operational trigger এখানে অনুমোদিত নয়। |
+| Approval | Explicitly approved by user — Demand Zone Identification Part 2, DZ12 (A) |
+| Status | ACTIVE — test-history edge cases and DSE validation pending |
+
+#### DZ-C11 — Demand Zone Authenticity Context Assessment
+| Field | Details |
+|---|---|
+| Rule ID | DZ-C11 |
+| Exact Rule | Demand Zone-এর Authenticity মূল্যায়নের সময় Higher Timeframe context, Price-এর origin, সংশ্লিষ্ট Price Reaction কোন Zone / Structure থেকে এসেছে এবং Demand Zone-এর নিজস্ব Price Achievement বিবেচনা করতে হবে। শুধু কোনো Price Reaction ঘটেছে—এ কারণে Zone-কে Authentic হিসেবে নিশ্চিত করা যাবে না। |
+| Scope | Demand Zone contextual authenticity assessment |
+| Source | Episode 19 — 1:21:09–1:22:33; 1:23:13–1:24:33 |
+| Boundary | এই Rule কোনো নির্দিষ্ট Authenticity score, numeric threshold, automatic rejection condition বা timeframe hierarchy formula নির্ধারণ করে না। এসব operational criteria Research ও validation-এর বিষয়। |
+| Approval | Explicitly approved by user — Demand Zone Identification Part 2, DZ13 (A) |
+| Status | ACTIVE — operational criteria and DSE validation pending |
+
+**Demand Zone Identification Part 2 application boundaries**
+1. DZ-C07 হলো EC-C05-এর Demand Zone-specific application; EC-C05-এর mandatory Price Achievement assessment বহাল এবং কোনো numeric threshold অনুমান করা হয়নি।
+2. DZ-C08 multiple Zone-কে আলাদাভাবে assess করতে বলে; এটি Zone priority, merging বা trade selection নির্ধারণ করে না।
+3. DZ-C09 Leg-out count ও quality-কে বিবেচনায় আনে; BC-ZS-001 এবং EC-C12-এর বিদ্যমান সীমা অপরিবর্তিত।
+4. DZ-C10 FR-DZ-001 ও বিদ্যমান Freshness scoring পরিবর্তন করে না; Invalidation formula অনুমোদন করে না।
+5. DZ-C11 Authenticity-এর context factors নির্ধারণ করে; কোনো অপ্রমাণিত deterministic formula তৈরি করে না।
+6. DZ11-এর বিষয়বস্তু EC-C11-এ আগে থেকেই ACTIVE; তাই কোনো duplicate Demand Zone Rule তৈরি করা হয়নি। Demand Zone application-এর ক্ষেত্রে EC-C11-কে cross-reference করতে হবে।
+7. DZ14 (B — Modify) Gap Theory-এর Gap Zone Start formula যাচাই ও সংশোধিত Rule wording তৈরির জন্য Research-এ রাখা হয়েছে; Active Rule নয়।
+8. DZ15 নির্বাচন করা হয়নি; Invalidation / Lifecycle-এর operational criteria এখনো অনুমোদিত নয়।
+9. এই Part 2-এর কোনো সিদ্ধান্ত Technical Points maximum, Core 7/7 gate, Freshness score values, Entry Signal বা application coding authorization পরিবর্তন করে না।
+
+
 ## 3. Change History
 
 | Version | Change |
@@ -531,6 +599,7 @@
 | 3.7 | EC-C01 — Exciting Candle Body-to-Range Ratio added with explicit user approval, based on Episode 4 and Episode 15; Explosive Candle threshold remains undefined. |
 | 3.8 | EC-C02–EC-C12 added with explicit user selection/approval: directional labels, Leg-in/Leg-out expectations, Demand/Supply Leg-out colour, mandatory Price Achievement assessment, Exciting vs Explosive distinction, anatomical vs structural grouping, minimum two consecutive Exciting Candles, single Explosive Exciting Candle potential-Zone consideration, Candle Close confirmation, timeframe context, and Episode 8 Strength interpretation. Gap + Base recognition remains excluded pending separate Gap Theory cross-check. |
 | 3.9 | User approved Demand Zone Identification Selection Part 1 Items DZ01–DZ06. Added DZ-C01–DZ-C06; DZ-C06 aligns with existing BC-C15. Alternative Marking approval recorded for research because exact geometry remains unresolved under BC-RQ-24. |
+| 4.0 | User approved DZ08, DZ09, DZ10, DZ12 and DZ13. Added DZ-C07–DZ-C11 after duplicate/conflict review. DZ11 mapped to existing EC-C11 without creating a duplicate; DZ14 remains under Gap Theory research after Modify decision; DZ15 not selected. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -541,4 +610,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 3.9**
+**End of Applied Rule Book — Version 4.0**
