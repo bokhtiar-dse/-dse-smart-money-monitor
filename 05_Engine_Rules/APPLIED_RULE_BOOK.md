@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.1  
+**Version:** 4.2  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -605,6 +605,33 @@
 | Approval Date | 2026-12-25 |
 | Status | ACTIVE — implementation pending overall rulebook completion; classification and chart-context validation required |
 
+
+#### GAP-R03 — Novice Gap into Demand/Supply Zone
+
+| Field | Details |
+|---|---|
+| Rule ID | GAP-R03 |
+| Exact Rule | কোনো Price Gap-এর মাধ্যমে সরাসরি পূর্বে শনাক্তকৃত Demand অথবা Supply Zone-এর মধ্যে Open হলে, Opening Price ও Gap Direction-এর ভিত্তিতে সেটিকে Novice Gap into Demand/Supply Zone হিসেবে রেকর্ড করতে হবে। পরবর্তীতে Gap Fill হলেও Entry-সময়ের Gap Classification ও Evidence সংরক্ষণ করতে হবে। |
+| Scope | Historical and live identification of a Novice Gap opening inside an identified Demand/Supply Zone |
+| Source | Episode 18 — 48:05–50:49; 49:28–50:08 |
+| Boundary | Gap দিয়ে Zone-এ প্রবেশ একা Trade Qualification, Entry Signal, Zone Strength বা অতিরিক্ত Technical Point নিশ্চিত করে না। Multiple index/weighted-stock confluence may be recorded as market context, not as an automatic signal. |
+| Approval | Explicitly approved by user — Option A; no additional comment |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — implementation pending overall rulebook completion; historical opening-price evidence must be retained |
+
+#### GAP-R04 — Novice Gap into Pro Gap
+
+| Field | Details |
+|---|---|
+| Rule ID | GAP-R04 |
+| Exact Rule | পূর্বে শনাক্তকৃত Pro Gap Zone-এর মধ্যে Price যদি Novice Gap-এর মাধ্যমে প্রবেশ করে, তাহলে সেটিকে Novice Gap into Pro Gap Setup হিসেবে চিহ্নিত করতে হবে। তবে Gap-এর বাস্তব উপস্থিতি, Gap-এর তাৎপর্য এবং Zone-এর Quality যাচাই ছাড়া শুধু এই Classification-এর ভিত্তিতে Setup-কে উচ্চ সম্ভাবনাময় বা Trade Qualified ঘোষণা করা যাবে না। |
+| Scope | Setup classification when a Novice Gap opens into a previously identified Pro Gap |
+| Source | Episode 18 — 50:49–57:12; especially 53:50–56:32 |
+| Boundary | Classification alone does not guarantee probability, profitability, Entry Signal, Trade Qualification or an extra score. No minimum gap-size threshold is defined by this Rule. |
+| Approval | Explicitly approved by user — Option A; no additional comment |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — implementation pending overall rulebook completion; gap significance and zone quality remain separate assessments |
+
 **Gap Theory application boundaries**
 1. GAP-R01 ও GAP-R02 হলো Classification Rules; এগুলো নিজে কোনো Technical Point যোগ করে না।
 2. GAP-R02-এর Novice/Pro classification একা Demand/Supply Zone-এর Strength বা Trade Qualification নির্ধারণ করে না।
@@ -636,6 +663,7 @@
 | 3.9 | User approved Demand Zone Identification Selection Part 1 Items DZ01–DZ06. Added DZ-C01–DZ-C06; DZ-C06 aligns with existing BC-C15. Alternative Marking approval recorded for research because exact geometry remains unresolved under BC-RQ-24. |
 | 4.0 | User approved DZ08, DZ09, DZ10, DZ12 and DZ13. Added DZ-C07–DZ-C11 after duplicate/conflict review. DZ11 mapped to existing EC-C11 without creating a duplicate; DZ14 remains under Gap Theory research after Modify decision; DZ15 not selected. |
 | 4.1 | User explicitly approved GAP-R01 Inside Gap vs Outside Gap and GAP-R02 Novice Gap vs Pro Gap from Episode 18. Added both as classification-only Rules; no extra Technical Point, Trade Score, Zone Strength or Entry Signal effect was approved. |
+| 4.2 | User explicitly approved GAP-R03 Novice Gap into Demand/Supply Zone and GAP-R04 Novice Gap into Pro Gap from Episode 18. Added both with historical gap-evidence and setup-quality boundaries; no extra score or automatic qualification was approved. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -646,4 +674,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.1**
+**End of Applied Rule Book — Version 4.2**
