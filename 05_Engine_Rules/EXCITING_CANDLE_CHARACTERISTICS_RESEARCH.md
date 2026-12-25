@@ -390,7 +390,7 @@ The cross-episode evidence supports the following distinct layers:
 
 ### 10.5 Rule boundary
 
-Only EC-C01 remains the active Exciting Candle anatomy Rule in Applied Rule Book v3.7. This expanded research does not authorize:
+Applied Rule Book v3.8 now contains EC-C01–EC-C12 as explicitly user-approved Active Rules. EC-C01 remains the sole anatomical Body-to-Range definition; EC-C02–EC-C12 add directional, structural, quality-assessment, close-confirmation, timeframe and Strength interpretation rules. This research document remains the evidence and measurement-gap record. The v1.2 approval update does not authorize:
 - a new wick threshold;
 - a new Explosive threshold;
 - a new Strength point or score formula;
@@ -403,5 +403,31 @@ Only EC-C01 remains the active Exciting Candle anatomy Rule in Applied Rule Book
 | Date | Version | Change |
 |---|---|---|
 | 2026-12-25 | 1.1 | Expanded review to the full 20-episode course inventory; added Episode 2 corroborating definition, Episode 3/4 practical grouping nuance, Episode 6 gap exception, Episode 18 gap context, and explicit transcript availability limitations for Episodes 1, 2, 17 and 20. |
+| 2026-12-25 | 1.2 | Recorded the user's approval of EC-C02–EC-C12 in Applied Rule Book v3.8; Price Achievement is mandatory for Leg-out quality assessment but its numeric threshold remains open; Explosive measurement, timeframe criteria, and Gap + Base recognition remain research items. |
 
 **End of Expanded Full-Series Coverage Audit — Research Document v1.1**
+
+
+### 10.7 User approval update — Applied Rule Book v3.8
+
+On 2026-12-25, the user explicitly selected the following Exciting Candle items for addition as Rules and instructed that the selected Rules be added to the Applied Rule Book. They are recorded as EC-C02–EC-C12 in Applied Rule Book v3.8:
+
+- EC-C02: Green / Red Exciting Candle directional classification.
+- EC-C03: Leg-in and Leg-out Exciting character expectation in standard Zone structures.
+- EC-C04: Green Demand Leg-out and Red Supply Leg-out.
+- EC-C05: Mandatory Price Achievement assessment for Leg-out Quality; numeric measurement remains open.
+- EC-C06: Exciting anatomy and Explosive movement quality are separate classifications; Explosive numeric threshold remains open.
+- EC-C07: Anatomical classification and Base Area structural grouping are separate decisions.
+- EC-C08: Multiple Exciting Candles means at least two consecutive Exciting Candles.
+- EC-C09: A single Exciting Candle may be considered as a potential Zone structure if it is Explosive; this is not automatic Zone confirmation.
+- EC-C10: Final Exciting / Explosive judgement must wait for Candle Close.
+- EC-C11: Location Timeframe and Execution Timeframe have different quality expectations; exact operational criteria remain open.
+- EC-C12: Episode 8 Strength interpretation is adopted with a maximum of 2 points; qualifying Gap recognition and double-counting remain subject to the separate Gap Theory rules.
+
+**Not added:** Gap + Base / invisible Exciting Leg-out recognition was not added as a new Rule. The user selected “E” and directed that it be checked against the separate Gap Theory research first.
+
+**Measurement / validation items still open:** Explosive numeric threshold; Sufficient Price Achievement measurement; operational Location vs Execution Timeframe criteria; qualifying Gap recognition and double-counting; DSE OHLCV validation. These remain research/validation tasks and are not grounds to invent thresholds.
+
+**Governance:** No new Optional Technical Point, no change to the Core 7/7 Trade Qualification gate, no new Entry Signal, and no application coding authorization resulted from this update.
+
+**End of Approval Update — Research Document v1.2**
