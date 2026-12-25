@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.13  
+**Version:** 1.14  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -808,7 +808,7 @@ No approval or rejection is inferred. Demand Zone Invalidation trigger (wick bel
 
 
 
-**End of Research Questions & Findings — Version 1.13**
+**End of Research Questions & Findings — Version 1.14**
 
 
 ## Demand Zone Identification — User Decision Log (Selection Part 1)
@@ -890,3 +890,33 @@ Until these are specified, do not invent a boundary formula or treat the method 
 |---|---|---|
 | 2026-12-25 | GAP-R07 is already included within Core 7/7; no separate Rule / +1 score. | Separate GAP-R07 proposal not adopted; existing Core 7/7 treatment remains unchanged. |
 | 2026-12-25 | GAP-R08 to be considered at Entry stage; not added to Rule Book. | Deferred as an Entry-stage consideration; no Applied Rule created. |
+
+
+## Episode 7 — MTA-R01 User Approval Record
+
+**Decision date:** 2026-12-25  
+**Source:** `Hindi Multiple Time Frame Analysis _ Trading in the Zone _ Episode_ 7.docx`  
+**Source Library file ID:** `file_00000000e3c49211baab712bf8a0716c`  
+**Decision:** Option A — Approve; no additional comment.  
+**Status:** Approved and transferred to Applied Rule Book Version 4.4 as MTA-R01.
+
+### Approved scope
+
+The user approved a minimum three-timeframe architecture with distinct roles:
+1. Higher / Location Timeframe — overall Price Location and potential Trading Direction.
+2. Intermediate / Trend Timeframe — Trend Context supporting or opposing the Location direction.
+3. Lower / Execution Timeframe — Entry, Stop-loss and Target planning.
+
+### Boundaries retained
+
+- Exact timeframe intervals remain dependent on Trading Style and Trade Duration; this approval does not establish a universal fixed pairing.
+- No Technical Point, Trade Score, Entry Signal, or modification to Core 7/7 is created.
+- Location and Execution Zone quality standards remain governed separately, including existing EC-C11.
+- The approval does not guarantee profitability or make alignment alone sufficient for a trade.
+
+### Decision log
+
+| Date | Item | User decision | Outcome |
+|---|---|---|---|
+| 2026-12-25 | MTA-R01 — Mandatory Three-Timeframe Analysis Architecture | A — Approve; no comment | Added to Applied Rule Book as ACTIVE MTA-R01 in Version 4.4. |
+
