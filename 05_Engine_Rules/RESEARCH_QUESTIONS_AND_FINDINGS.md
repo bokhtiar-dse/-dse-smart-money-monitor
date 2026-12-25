@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.7  
+**Version:** 1.8  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -600,49 +600,53 @@ These are mathematical representations of the episode's examples, not approved p
 
 #### BC-RQ-20 — What exactly does “Wick greater than Body” mean?
 
-Existing BC-C05 already says Combined Upper + Lower Wick must be greater than Body. The user's separate Small Body statement may mean a different condition.
+**User clarification received (2026-12-25):**
+- Upper Wick may be larger or smaller; it does not independently have to exceed Body.
+- Lower Wick may be larger or smaller; it does not independently have to exceed Body.
+- The governing condition is that the sum of Upper Wick + Lower Wick (Combined Wick) must be greater than Body.
+- This confirms the interpretation already stated in BC-C05. No additional requirement that either individual Wick exceed Body is introduced.
 
-**Question:** Base Candle-এর ক্ষেত্রে কোন শর্তটি বোঝানো হয়েছে?
-
-- Upper Wick অথবা Lower Wick—যেকোনো একটি Body-এর চেয়ে বড় হলেই হবে?
-- নাকি Combined Wick (Upper + Lower) Body-এর চেয়ে বড় হলেই হবে?
-- নাকি দুটো শর্তই আলাদাভাবে প্রয়োজন?
+**Current interpretation:** Combined Wick > Body; Upper Wick and Lower Wick are assessed together, not as separate mandatory tests.
 
 **User's answer:**
 
-[Pending user response]
+“আপার উইক বড় হলেও সমস্যা নেই, লোয়ার উইক বড় হলেও সমস্যা নেই, যেকোনো একটা বড় ছোট হতেই পারে, দুটো মিলে অর্থাৎ দুটোর যোগফল কম্বাইন উইক বডির তুলনায় বড় হতে হবে এটাই মূল বিষয়।”
+
+**Status:** Clarified; no new Rule required beyond existing BC-C05.
 
 #### BC-RQ-21 — Exciting Candle-এর তুলনায় Base Candle-এর আকার
 
-User indicated that Base Candles should be smaller than the nearby Exciting Candle(s), but the comparison method is not defined.
+User deferred this comparison until the Exciting Candle characteristics are researched across the available source documents and Episodes.
 
-**Question:** Exciting Candle-এর তুলনায় Base Candle ছোট—এটি কীভাবে নির্ধারণ করবে?
+**User decision / instruction:**
+- First research the Exciting Candle characteristics from all relevant documents.
+- Once those characteristics are established, compare them with Base Candle characteristics to clarify the distinction.
+- Do not invent a size ratio, percentage, or independent comparison threshold before that research is completed.
 
 **User's answer:**
 
-[Pending user response]
+“এই ক্ষেত্রে আমরা এক্সাইটিং ক্যান্ডেলের বৈশিষ্ট্য প্রদান করব, আমরা রিসার্চ করব সব ডকুমেন্টগুলো তারপরে এই বৈশিষ্ট্যগুলো দিলে Base Candle থেকে তার পার্থক্য ক্লিয়ার হয়ে যাবে।”
+
+**Status:** Deferred; dependent on Exciting Candle source research.
 
 #### BC-RQ-22 — Adjacent Candle-এর “সমান বা কাছাকাছি” High-Low Range
 
-User permits a nearby Candle with a larger Body and smaller Wick to be counted as Base when its total High-Low Range is equal or close to surrounding Base Candles and it has no significant Price Achievement.
+**User clarification received (2026-12-25):**
+- Determine the outer price envelope of the surrounding Base Candles using the highest High / upper Wick and the lowest Low / lower Wick.
+- An adjacent Candle may still qualify as Base even if its Body is larger than its Wick, provided its entire High-Low range lies within that surrounding Base Candle price envelope.
+- User example: surrounding Base Candles have an outer range from 2 (lowest Low) to 10 (highest High). An adjacent Candle with ranges 2–10, 3–9, 2–9, or 3–10 may be counted as Base because it remains within that same price area.
+- This is an inclusion-within-the-envelope comparison, not a percentage or ratio tolerance, based on the examples supplied.
 
-**Question 1:** “কাছাকাছি” বলতে কী বোঝাবে? কোনো নির্দিষ্ট তুলনা, উদাহরণ বা সহনশীলতার সীমা আছে কি?
-
-**User's answer:**
-
-[Pending user response]
-
-**Question 2:** “Significant Price Achievement নেই”—এটি কীভাবে বুঝব? কোন Price Movement বা কোন Reference Candle-এর সঙ্গে তুলনা করতে হবে?
-
-**User's answer:**
-
-[Pending user response]
-
-**Question 3:** এই Adjacent Candle exception কি শুধু Base Candle-এর পাশে থাকা Candle-এর জন্য প্রযোজ্য হবে?
+**Illustrative interpretation (not a numeric price rule):**
+If surrounding Base Candles define an envelope [2, 10], then an adjacent Candle whose Low and High are both within [2, 10] meets the range-location condition. This condition alone does not establish that every such Candle is Base; the surrounding Base Candle context and the user's existing Base characteristics still matter.
 
 **User's answer:**
 
-[Pending user response]
+“এটা মাপা হবে আশপাশের বেস ক্যান্ডেলের সমান... সর্বোচ্চ উইক একটার প্রাইস দশে আছে, আর একটার লো প্রাইস আছে দুইয়ে... পাশেই এমন একটা ক্যান্ডেল হল যার বডি উইকের তুলনায় বেশি, কিন্তু তার প্রাইসের হাই লো আছে ২ থেকে ১০, বা তিন থেকে নয়, বা দুই থেকে নয়, বা তিন থেকে ১০... তাহলে সেটাকে বেস ক্যান্ডেল হিসেবেই ধরা।”
+
+**Remaining clarification:** If the adjacent Candle's Low is below the surrounding lowest Low (2) or its High is above the surrounding highest High (10), does it automatically fail this range-location condition? Also, does the Candle still need to satisfy the existing Combined Wick > Body criterion, or is this adjacent-Candle exception intended to override that criterion when its range is inside the envelope?
+
+**Status:** Core interpretation recorded; boundary cases and interaction with BC-C05 require clarification.
 
 #### BC-RQ-23 — Lower Timeframe Search-এর সীমা
 
@@ -717,4 +721,4 @@ BC-C16 সাধারণ নীতি হিসেবে Base Candle-ভিত�
 | 2026-12-25 | No separate Group Boundary logic; count Base Candles for relevant comparison. | No new Group Boundary Rule; existing BC-ZS-001 remains. |
 | 2026-12-25 | Adjacent Candle may qualify based on similar High-Low Range and lack of significant Price Achievement. | Research question retained; measurement not yet defined. |
 
-**End of Base Candle User Decision Review — Research Document v1.7**
+**End of Base Candle User Decision Review — Research Document v1.8**
