@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 3.4  
+**Version:** 3.5  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -174,6 +174,50 @@
 | Status | ACTIVE |
 
 
+### Additional Approved Base Candle Operational Rules
+
+#### BC-C14 — Candle Close Confirmation
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-C14 |
+| Exact Rule | কোনো Candle সম্পূর্ণ Close হওয়ার আগে সেটিকে চূড়ান্তভাবে Confirmed Base Candle হিসেবে গণ্য করা যাবে না। |
+| Scope | Base Candle confirmation |
+| Boundary | এটি Candle Close-এর আগে চলমান অবস্থায় Base Candle হিসেবে final classification আটকায়; অন্য কোনো Base Candle criterion পরিবর্তন করে না। |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — implementation pending overall rulebook completion |
+
+#### BC-C15 — Lower Timeframe Base Candle Search
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-C15 |
+| Exact Rule | বর্তমান Timeframe-এ Base Candle শনাক্ত করা না গেলে, Base Candle খুঁজতে Lower Timeframe পরীক্ষা করতে হবে। |
+| Scope | Base Candle discovery / timeframe fallback |
+| Boundary | কতগুলো Lower Timeframe বা সর্বনিম্ন কোন Timeframe পর্যন্ত অনুসন্ধান চলবে, তা এখনো নির্ধারিত নয়; এই Rule কোনো নির্দিষ্ট search depth অনুমোদন করে না। |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — search-depth specification and validation pending |
+
+#### BC-C16 — Zone Boundary Based on Base Candle
+
+| Field | Details |
+|---|---|
+| Rule ID | BC-C16 |
+| Exact Rule | Zone Boundary নির্ধারণ Base Candle-এর অবস্থান ও গঠনের ভিত্তিতে করতে হবে। |
+| Scope | Base Candle → Zone Boundary determination |
+| Boundary | Demand ও Supply Zone-এর সুনির্দিষ্ট Proximal / Distal Boundary calculation সংশ্লিষ্ট Zone Rules-এ নির্ধারিত হবে; এই Rule নিজে কোনো নতুন boundary formula নির্ধারণ করে না। |
+| Approval | Explicitly approved by user |
+| Approval Date | 2026-12-25 |
+| Status | ACTIVE — alignment with Demand/Supply Zone marking rules required |
+
+**Additional application boundaries**
+1. BC-C14–BC-C16 নতুন Technical Points তৈরি করে না এবং বিদ্যমান scoring বা Core 7/7 qualification পরিবর্তন করে না।
+2. BC-C15-এ Lower Timeframe search বাধ্যতামূলক; search depth এখনো Research Question।
+3. BC-C16 Base Candle-ভিত্তিক Zone Boundary নীতি নিশ্চিত করে; এটি Base Candle Group Boundary-এর আলাদা Highest Body / Lowest Wick rule অনুমোদন করে না।
+4. Alternative Marking when no Base Candle is found even on lower timeframes is not included here; its conditions and meaning remain under research.
+
 ## 3. Change History
 
 | Version | Change |
@@ -193,6 +237,7 @@
 | 3.2 | ব্যবহারকারীর পুনর্নিশ্চিত অনুমোদনে Base Candle Character-এর BC-C01, BC-C05 ও BC-C08-কে Serial No. 1–3 হিসেবে সাজানো হয়েছে; বাদ দেওয়া Property-গুলো তালিকায় রাখা হয়নি; existing Rule ID অপরিবর্তিত। |
 | 3.3 | ব্যবহারকারীর নির্দেশে ছয়টি আন্তর্জাতিক Single-Candle Reference Type নথিভুক্ত করা হয়েছিল; এগুলো তখন reference-only ছিল। |
 | 3.4 | ব্যবহারকারীর স্পষ্ট অনুমোদনে Doji, Spinning Top, Hammer, Inverted Hammer ও Shooting Star-কে BC-C09–BC-C13 হিসেবে Single-Candle Pattern Classification Rules করা হয়েছে। Marubozu ও Engulfing বাদ। কোনো নতুন Technical Point বা automatic Base eligibility যোগ হয়নি। |
+| 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
 
@@ -202,4 +247,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 3.4**
+**End of Applied Rule Book — Version 3.5**
