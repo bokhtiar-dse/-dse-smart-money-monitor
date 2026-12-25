@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Research Questions & Findings
 
 **Document ID:** DSE-SMC-RQF-001  
-**Version:** 1.9  
+**Version:** 1.10  
 **Status:** ACTIVE RESEARCH REGISTER — NOT A RULE BOOK  
 **Purpose:** Source research, unresolved questions, evidence, contradictions, and measurement gaps are maintained here separately from Applied / Rejected Rule Books. A research finding does not become a Rule automatically.
 
@@ -657,7 +657,7 @@ If surrounding Base Candles define an envelope [2, 10], then an adjacent Candle 
 
 **Still unresolved:** Whether a Candle whose Low falls below the envelope Low or whose High exceeds the envelope High can qualify under any other condition. No tolerance or extension rule has been supplied.
 
-**Status:** User clarification received; BC-RQ-22's interaction with BC-C05 is clarified. Keep this as research/decision record pending explicit Rule promotion approval.
+**Status:** FINALIZED AND APPROVED. Converted into Applied Rule BC-C17 in Applied Rule Book v3.6. The narrow exception to BC-C05 is active; BC-RQ-21 remains deferred and is the next Base Candle topic.
 
 #### BC-RQ-23 — Lower Timeframe Search-এর সীমা
 
@@ -730,6 +730,6 @@ BC-C16 সাধারণ নীতি হিসেবে Base Candle-ভিত�
 | 2026-12-25 | Search Lower Timeframe when no Base Candle is found on current Timeframe. | BC-C15 added; search depth remains open. |
 | 2026-12-25 | Zone Boundary is based on Base Candle. | BC-C16 added as a general principle; exact zone formulas remain separate. |
 | 2026-12-25 | No separate Group Boundary logic; count Base Candles for relevant comparison. | No new Group Boundary Rule; existing BC-ZS-001 remains. |
-| 2026-12-25 | Adjacent Candle fully inside the surrounding Base Candle price envelope may qualify even when Combined Wick <= Body. | BC-RQ-22 clarified; specific exception to BC-C05 recorded as research pending explicit Rule-promotion decision. |
+| 2026-12-25 | Adjacent Candle fully inside the surrounding Base Candle price envelope may qualify even when Combined Wick <= Body; user approved finalization. | Added as ACTIVE BC-C17 in Applied Rule Book v3.6; BC-RQ-21 remains open for research. |
 
-**End of Base Candle User Decision Review — Research Document v1.9**
+**End of Base Candle User Decision Review — Research Document v1.10**
