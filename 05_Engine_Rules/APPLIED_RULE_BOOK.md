@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.3  
+**Version:** 4.4  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -667,6 +667,36 @@
 5. GAP-R06 অনুযায়ী Higher Timeframe context মূল্যায়নের অংশ; এটি একা Trade Qualification বা Entry Signal নয়।
 6. Existing Technical Points maximum 13, Strength maximum 2 এবং Core 7/7 Trade Qualification Gate অপরিবর্তিত থাকবে।
 
+### MTA-R01 — Mandatory Three-Timeframe Analysis Architecture
+
+| Field | Approved specification |
+|---|---|
+| Rule ID | MTA-R01 |
+| Status | ACTIVE |
+| Approval | Explicit user approval — Option A |
+| Approval date | 2026-12-25 |
+| Source | Episode 7 — “Multiple Time Frame Analysis”; 0:02–1:25, 20:34–22:36, 23:17–26:45, 56:03–56:46 |
+| Scope | Trade Setup analysis across Location, Trend and Execution roles |
+
+**Rule wording**
+
+প্রতিটি Trade Setup মূল্যায়নের জন্য কমপক্ষে তিনটি Timeframe ব্যবহার করতে হবে:
+
+1. **Higher / Location Timeframe:** সামগ্রিক Price Location এবং সম্ভাব্য Trading Direction মূল্যায়ন করতে হবে।
+2. **Intermediate / Trend Timeframe:** Location-এর সম্ভাব্য Direction-এর পক্ষে বা বিপক্ষে Trend Context যাচাই করতে হবে।
+3. **Lower / Execution Timeframe:** Entry, Stop-loss এবং Target পরিকল্পনা করতে হবে।
+
+এই তিনটি Timeframe-এর নির্দিষ্ট Interval Trading Style ও Trade Duration অনুযায়ী নির্ধারিত হবে।
+
+**Limitations and boundaries**
+
+- তিনটি Timeframe একই Direction দেখালেই Trade নিশ্চিতভাবে লাভজনক হবে—এমন নিশ্চয়তা নেই।
+- ভালো Location একা Entry অনুমোদন করে না; Execution-এর মানও আলাদাভাবে মূল্যায়ন করতে হবে।
+- ভালো Execution Zone দুর্বল Location-কে স্বয়ংক্রিয়ভাবে গ্রহণযোগ্য করে না।
+- এই Rule কোনো Technical Point যোগ করে না এবং Core 7/7 Trade Qualification Gate পরিবর্তন করে না।
+- নির্দিষ্ট Trading Style অনুযায়ী Timeframe Pairing-এর পূর্ণ তালিকা এই Rule-এ স্থির করা হয়নি।
+- Location ও Execution Zone-এর পৃথক Quality Standard বিদ্যমান EC-C11-এর অধীনে থাকবে; MTA-R01 তিনটি Timeframe-এর দায়িত্ব নির্ধারণ করে।
+
 ## 3. Change History
 
 | Version | Change |
@@ -694,6 +724,7 @@
 | 4.1 | User explicitly approved GAP-R01 Inside Gap vs Outside Gap and GAP-R02 Novice Gap vs Pro Gap from Episode 18. Added both as classification-only Rules; no extra Technical Point, Trade Score, Zone Strength or Entry Signal effect was approved. |
 | 4.2 | User explicitly approved GAP-R03 Novice Gap into Demand/Supply Zone and GAP-R04 Novice Gap into Pro Gap from Episode 18. Added both with historical gap-evidence and setup-quality boundaries; no extra score or automatic qualification was approved. |
 | 4.3 | User explicitly approved GAP-R05 Gap Fill and Demand/Supply Strength and GAP-R06 Higher Timeframe Support and Gap Setup from Episode 18. Added observation/context rules; no fixed fill-time prediction, extra Technical Point, automatic qualification or Entry Signal was approved. |
+| 4.4 | User explicitly approved MTA-R01 — Mandatory Three-Timeframe Analysis Architecture (Location, Trend, Execution) from Episode 7, Option A, 2026-12-25. Added the minimum three-role timeframe requirement; no fixed timeframe pairing, Technical Point or Core 7/7 change. |
 | 3.5 | ব্যবহারকারীর স্পষ্ট সিদ্ধান্তে BC-C14 Candle Close Confirmation, BC-C15 Lower Timeframe Base Candle Search এবং BC-C16 Zone Boundary Based on Base Candle যোগ করা হয়েছে। Lower Timeframe search depth ও Alternative Marking এখনো Research-এ রাখা হয়েছে। |
 
 ## 4. Related Documents
@@ -704,4 +735,4 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.3**
+**End of Applied Rule Book — Version 4.4**
