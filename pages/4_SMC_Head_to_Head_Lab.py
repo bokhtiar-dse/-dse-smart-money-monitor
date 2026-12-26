@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import json
+import traceback
 import streamlit.components.v1 as components
 
 from traditional_smc_engine import run_traditional_engine
@@ -151,7 +152,17 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             target_r=float(target_r), max_holding=int(max_holding),
             fee_pct_per_side=float(fee)
         )
-        b_result = run_custom_smc_engine_v2(valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right), target_r=float(target_r), max_holding=int(max_holding), fee_pct_per_side=float(fee), risk_pct=1.0)
+        try:
+            b_result = run_custom_smc_engine_v2(
+                valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right),
+                target_r=float(target_r), max_holding=int(max_holding),
+                fee_pct_per_side=float(fee), risk_pct=1.0
+            )
+        except Exception as exc:
+            st.error(f"Custom SMC Engine failed for {symbol}: {type(exc).__name__}: {exc}")
+            with st.expander("সম্পূর্ণ Diagnostic Traceback", expanded=True):
+                st.code(traceback.format_exc(), language="text")
+            st.stop()
         reports[symbol] = {
             "traditional": a_result,
             "custom": b_result,
