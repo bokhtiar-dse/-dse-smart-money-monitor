@@ -1,5 +1,12 @@
 # DSE Smart Money Monitor
 
+## SMC Engine
+- The active SMC analysis engine is the **Universal SMC Core** in `smc_core.py`.
+- It provides causal confirmed market structure (BOS/CHoCH), Fair Value Gaps, EQH/EQL liquidity-pool diagnostics, Order Blocks, and Premium/Discount context.
+- Experimental parameters such as EQH/EQL tolerance and rolling dealing-range lookback are configurable diagnostics, not universal or approved Rule Book thresholds.
+- The former Custom SMC V2 and Traditional-vs-Custom Head-to-Head implementation has been removed. The Universal SMC Core is the single SMC analysis engine presented in the app.
+- The separate legacy backtest pages remain research utilities and are not the active Universal SMC Engine.
+
 ## Hybrid storage architecture
 - GitHub: all application source code.
 - Backblaze B2: compressed monthly Daily OHLCV archive for all DSE symbols.
@@ -40,7 +47,6 @@ The storage layer currently supports Daily OHLCV only, not intraday candles.
 - Never commit actual API keys or service-role credentials to GitHub.
 - If cloud credentials are absent, the app reports that cloud storage is not configured.
 
-
 ## Permanent all-share database policy
 - Supabase stores valid raw daily OHLCV candles for all symbols marked active in the share universe registry.
 - The registry supports `active`, `suspended`, `excluded`, and `delisted`. Changing status never deletes stored candles; excluded symbols can be reactivated later.
@@ -49,9 +55,8 @@ The storage layer currently supports Daily OHLCV only, not intraday candles.
 - Only newly available dates should be fetched during routine updates. Historical recovery is exceptional and must be audited.
 - The app must not claim a symbol's history is complete until row/date coverage has been checked.
 
-
 ## SMC, chart performance, and news intelligence
-- The SMC dashboard analyses the full available validated history for external/internal structure, BOS, CHoCH, displacement-confirmed MSS, swing classifications, protected levels, Order Blocks, Fair Value Gaps, liquidity pools/sweeps, premium/discount, and Daily/Weekly/Monthly context.
+- The SMC dashboard analyses available validated history for external/internal structure, BOS, CHoCH, displacement-confirmed MSS, swing classifications, protected levels, Order Blocks, Fair Value Gaps, liquidity pools/sweeps, premium/discount, and Daily/Weekly/Monthly context.
 - Multi-timeframe structure and independent higher-timeframe zones use Streamlit caching so unchanged historical data is not recalculated on every UI rerun.
 - Chart rendering is limited to a user-selected visible candle window (150–1,500; default 600). This is a display optimisation only: SMC calculations continue to use the full analysis history.
 - News Intelligence discovers symbol and Bangladesh market headlines through Google News RSS, tags broad categories and keyword-based sentiment, and marks direct DSE/BSEC domain URLs when identifiable. It is not an official real-time DSE PSI API and does not replace checking the original DSE/BSEC/company disclosure. Sentiment and potential price relevance are informational heuristics, not forecasts.
@@ -66,7 +71,6 @@ Episode 10 (Risk Management in Stock Market) is complete:
 - [Trading Strategy Research](04_Trading_Strategy_Research/Episode_10_Trading_Strategy_Research.md)
 
 Raw Hindi source transcripts are preserved unchanged in ChatGPT Library. Research-derived rules remain candidates until validated with DSE data.
-
 
 ### Episode 16 — Sectoral Analysis
 - [Complete Bangla Translation](02_Bangla_Translations/Episode_16_Bangla_Translation.md)
