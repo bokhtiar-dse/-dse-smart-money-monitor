@@ -7,6 +7,9 @@ import importlib
 import streamlit.components.v1 as components
 
 from traditional_smc_engine import run_traditional_engine
+# Reload the backtest module first so Custom SMC cannot retain a stale function reference.
+import smc_backtest as smc_backtest_module
+smc_backtest_module = importlib.reload(smc_backtest_module)
 import custom_smc_engine_v2 as custom_smc_module
 custom_smc_module = importlib.reload(custom_smc_module)
 run_custom_smc_engine_v2 = custom_smc_module.run_custom_smc_engine_v2
