@@ -395,6 +395,7 @@ def run_custom_smc_engine_v2(
         entry_filter = _build_core7_entry_filter(candles, zones, frame, ob_lookback=ob_lookback)
         custom_backtest = run_smc_backtest(
             frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
+            ob_lookback=int(ob_lookback),
             target_r=float(target_r), max_holding=int(max_holding),
             fee_pct_per_side=float(fee_pct_per_side),
             entry_allowed=entry_filter,
