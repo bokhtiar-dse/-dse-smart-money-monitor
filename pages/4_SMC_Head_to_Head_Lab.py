@@ -252,6 +252,14 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                 if not b_result.get("fvg", pd.DataFrame()).empty:
                     st.markdown("**FVG Diagnostic Evidence**")
                     st.dataframe(b_result["fvg"], use_container_width=True, hide_index=True)
+                if not b_result.get("liquidity", pd.DataFrame()).empty:
+                    st.markdown("**EQH / EQL Liquidity Pools (experimental tolerance)**")
+                    st.dataframe(b_result["liquidity"],use_container_width=True,hide_index=True)
+                if not b_result.get("order_blocks", pd.DataFrame()).empty:
+                    st.markdown("**Order Block Diagnostics**")
+                    st.dataframe(b_result["order_blocks"],use_container_width=True,hide_index=True)
+                st.markdown("**Premium / Discount Context (latest completed candle)**")
+                st.write(b_result.get("premium_discount",{}))
 
             st.divider()
             st.markdown("### Zone, Entry and Outcome Reports")
