@@ -344,12 +344,22 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                 cards[2].metric("7/7 Qualified Zones", len(b_result.get("qualified_zones", pd.DataFrame())))
                 diag = b_result.get("signal_diagnostics", {})
                 st.markdown("**Core 7/7 Filter Diagnostics**")
+                st.caption("Historical signal-এর Core 7/7 স্কোর প্রতিটি Signal Date পর্যন্ত পাওয়া Candle দিয়েই হিসাব করা হয়। পরবর্তী দিনের Test আগের Signal-এর Qualification পরিবর্তন করে না। নিচের Zone table-এর Latest Status আলাদা—এটি সর্বশেষ Candle পর্যন্ত অবস্থা।")
+                historical_audit = b_result.get("historical_signal_audit", pd.DataFrame())
+                if not historical_audit.empty:
+                    st.markdown("**Historical Signal-Time Core 7/7 Audit**")
+                    st.dataframe(historical_audit, use_container_width=True, hide_index=True)
+                    st.download_button(f"{symbol} Historical Signal-Time Core 7-7 Audit CSV", historical_audit.to_csv(index=False).encode("utf-8"), f"{symbol}_historical_core7_signal_audit.csv", "text/csv", key=f"historical_core7_audit_{symbol}")
+                else:
+                    st.info("এই Sample-এ কোনো Raw Traditional Setup Signal তৈরি হয়নি, তাই Historical Signal-Time Audit নেই।")
                 st.write({
                     "Filter Status": "ACTIVE" if diag.get("filter_evaluated", False) else "NOT EVALUATED",
                     "Traditional raw setup signals before filter": diag.get("raw_setup_signals", 0),
                     "Signals passed Core 7/7": diag.get("filter_passed_signals", 0),
                     "Signals rejected by Core 7/7": diag.get("filter_rejected_signals", 0),
-                    "Qualified Demand Zones": len(b_result.get("qualified_zones", pd.DataFrame())),
+                    "Latest-candle 7/7 Qualified Zones": len(b_result.get("qualified_zones", pd.DataFrame())),
+                    "Historical signal-time 7/7 passed": int((historical_audit.get("Historical Core 7/7 Result", pd.Series(dtype=str)) == "PASSED").sum()) if not historical_audit.empty else 0,
+                    "Historical signal-time 7/7 rejected": int((historical_audit.get("Historical Core 7/7 Result", pd.Series(dtype=str)) == "REJECTED").sum()) if not historical_audit.empty else 0,
                     "Filter rule": "Freshness 3/3 + Strength 2/2 + Time at Base 2/2",
                 })
                 st.write({
