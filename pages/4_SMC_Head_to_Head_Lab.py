@@ -3,10 +3,14 @@ import pandas as pd
 import numpy as np
 import json
 import traceback
+import importlib
 import streamlit.components.v1 as components
 
 from traditional_smc_engine import run_traditional_engine
-from custom_smc_engine_v2 import run_custom_smc_engine_v2, calculate_position_size
+import custom_smc_engine_v2 as custom_smc_module
+custom_smc_module = importlib.reload(custom_smc_module)
+run_custom_smc_engine_v2 = custom_smc_module.run_custom_smc_engine_v2
+calculate_position_size = custom_smc_module.calculate_position_size
 from storage import load_supabase_history, load_r2_history, get_active_share_symbols
 
 st.set_page_config(page_title="SMC Head-to-Head Lab", page_icon="⚖️", layout="wide")
