@@ -2,8 +2,8 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 
-from smc_backtest import run_smc_backtest
-from rule_validation_engine import run_rule_validation
+from traditional_smc_engine import run_traditional_engine
+from custom_smc_engine import run_custom_engine
 from storage import load_supabase_history, load_r2_history, get_symbols_with_history
 
 st.set_page_config(page_title="SMC Head-to-Head Lab", page_icon="⚖️", layout="wide")
@@ -123,12 +123,12 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
         valid = raw.copy()
         valid["Date"] = pd.to_datetime(valid["Date"], utc=True, errors="coerce")
         valid = valid.dropna(subset=["Date"]).sort_values("Date").drop_duplicates("Date", keep="last")
-        a_result = run_smc_backtest(
+        a_result = run_traditional_engine(
             valid, pivot_left=int(pivot_left), pivot_right=int(pivot_right),
             target_r=float(target_r), max_holding=int(max_holding),
             fee_pct_per_side=float(fee)
         )
-        b_result = run_rule_validation(valid, symbol, int(pivot_left), int(pivot_right))
+        b_result = run_custom_engine(valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right))
         reports[symbol] = {
             "traditional": a_result,
             "custom": b_result,
