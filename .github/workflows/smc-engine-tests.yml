@@ -2,7 +2,7 @@ name: SMC engine smoke tests
 
 on:
   push:
-    branches: [feature/head-to-head-smc-engine-lab, feature/custom-smc-7of7-qualification]
+    branches: [feature/head-to-head-smc-engine-lab, feature/custom-smc-7of7-qualification, feature/custom-smc-engine-v2]
   pull_request:
     branches: [main]
 
