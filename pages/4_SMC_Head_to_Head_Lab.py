@@ -187,6 +187,8 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             "Traditional PF": am["Profit Factor"],
             "Traditional Net Return": am["Net Return"],
             "Traditional Max DD": am["Max Drawdown"],
+            "Traditional Demand Zones": int((a_result.get("zones", pd.DataFrame()).get("Side", pd.Series(dtype=str)) == "Demand").sum()),
+            "Traditional Supply Zones": int((a_result.get("zones", pd.DataFrame()).get("Side", pd.Series(dtype=str)) == "Supply").sum()),
             "Custom Demand Zones": bm["Demand Zones Identified"],
             "Custom Supply Zones": bm["Supply Zones Identified"],
             "Core 7/7 Qualified Zones": bm["Core 7/7 Qualified Zones"],
@@ -227,9 +229,9 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
     b_wins=int((b_net>0).sum()) if not b_trades.empty else 0
     b_losses=abs(float(b_r[b_r<=0].sum())) if not b_trades.empty else 0.0
     scoreboard=pd.DataFrame([
-      {"Metric":"Core Qualification","Traditional SMC":"Independent Traditional rules","Our Custom SMC":"Mandatory 7/7 per zone"},
-      {"Metric":"Demand Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_demand},
-      {"Metric":"Supply Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_supply},
+      {"Metric":"Zone Source / Qualification","Traditional SMC":"Traditional zone detection","Our Custom SMC":"Same zones; mandatory Core 7/7 filter"},
+      {"Metric":"Demand Zones Identified","Traditional SMC":b_demand,"Our Custom SMC":b_demand},
+      {"Metric":"Supply Zones Identified","Traditional SMC":b_supply,"Our Custom SMC":b_supply},
       {"Metric":"Successful Zones","Traditional SMC":"REVIEW_REQUIRED — outcome definition unavailable","Our Custom SMC":"REVIEW_REQUIRED — outcome definition unavailable"},
       {"Metric":"Zone Accuracy","Traditional SMC":"REVIEW_REQUIRED","Our Custom SMC":"REVIEW_REQUIRED"},
       {"Metric":"Core 7/7 Qualified Zones","Traditional SMC":"N/A — separate scoring model","Our Custom SMC":int(len(b_zones[b_zones.get("Trade Qualified",pd.Series(dtype=bool)).eq(True)])) if not b_zones.empty else 0},
