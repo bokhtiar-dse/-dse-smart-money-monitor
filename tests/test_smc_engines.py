@@ -41,4 +41,8 @@ def test_custom_engine_layers_rules_over_standard_core():
     assert result["engine"]["id"]=="OUR_CUSTOM_SMC"
     assert result["standard_core"]["core_status"]=="EXECUTED"
     assert "zones" in result and "liquidity" in result
-    assert result["engine"]["trade_metrics_status"]=="REVIEW_REQUIRED"
+    assert result["engine"]["trade_metrics_status"].startswith("REVIEW_REQUIRED")
+    assert result["engine"]["qualification_gate"]["time_at_base_required"] == 2
+    assert result["engine"]["qualification_gate"]["optional_points_can_replace_core"] is False
+    assert result["trades"].empty
+    assert "traditional_fallback_candidates" in result
