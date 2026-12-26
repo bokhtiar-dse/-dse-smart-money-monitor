@@ -67,11 +67,13 @@ Their score fields remain REVIEW_REQUIRED until each exact approved operational 
 - Brokerage, taxes, slippage, circuit/queue effects and tick-size rounding are excluded and clearly disclosed.
 - A calculator is exposed in the Head-to-Head Lab.
 
-## Execution boundary
-- Passing 7/7 does not automatically create an order.
-- Exact DSE tick buffer, complete invalidation/lifecycle and approved target/exit policy remain operational gaps.
-- Therefore V2 reports qualified zones but currently emits no Custom trade rows or Custom Win Rate/PF/Net Return/Drawdown.
-- Traditional fallback candidates are shown separately and never labelled Custom trades.
+## Execution inheritance
+- Passing 7/7 alone is not an entry signal. A normal Traditional SMC setup must also occur.
+- V2 sends the same OHLCV and common test settings through the same Traditional backtest execution function.
+- Entry timing, stop calculation, target, structure-based exit, maximum holding period, fee treatment and trade management are inherited unchanged.
+- The sole additional condition is a fresh Core 7/7 Demand zone overlapping the Traditional signal's Order Block at the signal candle.
+- Custom trades, Win Rate, Average R, Profit Factor, Net Return and Drawdown are calculated from the resulting filtered trade series.
+- The repository's existing Traditional execution implementation is a deterministic long-only proxy. Both engines therefore inherit that current scope; a short-side Supply execution model is not yet present in the baseline.
 
 ## Comparison integrity
 - Both engines receive the same symbol, source rows, date window and shared pivot settings.
@@ -83,7 +85,7 @@ Their score fields remain REVIEW_REQUIRED until each exact approved operational 
 1. Run the Python unit tests and confirm the CI result.
 2. Inspect the generated zone score fields against manually verified DSE chart examples.
 3. Verify Gap proxy against Episode 18's final Gap Zone Start formula before treating it as fully approved.
-4. Complete optional score criteria and execution policy before Custom trade performance is calculated.
+4. Complete Optional 6 criteria separately; they are supplementary and do not block trade execution once Core 7/7 and Traditional setup conditions pass.
 5. Run Streamlit and a real Supabase sample test before merging or deployment.
 
-**No deployment or profitability claim is made by this experimental implementation.**
+**No deployment or profitability claim is made by this experimental implementation. Backtest metrics are calculated from the inherited Traditional execution model with the additional Core 7/7 filter.**
