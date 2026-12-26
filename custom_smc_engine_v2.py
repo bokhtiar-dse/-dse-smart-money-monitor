@@ -205,66 +205,71 @@ def _legout_evidence(candles, zone, end_index=None):
 
 
 
-def _core7_allows_traditional_signal(candles, zones, signal_i, ob_i, backtest_candles):
-    """Gate an existing Traditional long setup with a causal, overlapping Core 7/7 demand zone.
-
-    Zone scores are recomputed only through the signal candle, so later retests
-    cannot retroactively disqualify an earlier historical setup.
-    """
-    if ob_i is None or zones is None or zones.empty:
-        return False
+def _core7_allows_traditional_signal(candles, zones, signal_i, ob_i, backtest_candles, audit_records=None):
+    """Evaluate Core 7/7 strictly as of each historical Traditional signal candle."""
     signal_date = backtest_candles.iloc[int(signal_i)]["Date"]
-    ob_date = backtest_candles.iloc[int(ob_i)]["Date"]
+    ob_date = backtest_candles.iloc[int(ob_i)]["Date"] if ob_i is not None else pd.NaT
     candle_signal_i = _find_date_index(candles, signal_date)
-    candle_ob_i = _find_date_index(candles, ob_date)
-    if candle_signal_i is None or candle_ob_i is None:
-        return False
-    ob = candles.iloc[candle_ob_i]
-    ob_low, ob_high = float(ob["Low"]), float(ob["High"])
-
-    for _, zone in zones.iterrows():
-        if str(zone.get("Side")) != "Demand":
-            continue
-        legout_i = _find_date_index(candles, zone.get("Leg-out Date"))
-        if legout_i is None or legout_i > candle_signal_i:
-            continue
-        # The Traditional setup's Order Block must overlap this qualified Demand zone.
-        zone_low = min(float(zone["Proximal"]), float(zone["Distal"]))
-        zone_high = max(float(zone["Proximal"]), float(zone["Distal"]))
-        if ob_high < zone_low or ob_low > zone_high:
-            continue
-
-        exciting_count, gap, _ = _legout_evidence(
-            candles, zone, end_index=candle_signal_i
-        )
-        completed_tests = _completed_test_count(
-            candles, "Demand", float(zone["Proximal"]),
-            zone["Leg-out Date"], end_index=candle_signal_i
-        )
-        score = score_zone_core(
-            side="Demand",
-            base_candles=zone["Base Candles"],
-            exciting_candles=exciting_count,
-            qualifying_gap=gap,
-            completed_tests=completed_tests,
-        )
-        if score["Trade Qualified"]:
-            return True
-    return False
+    candle_ob_i = _find_date_index(candles, ob_date) if pd.notna(ob_date) else None
+    candidates = []
+    if candle_signal_i is not None and candle_ob_i is not None and zones is not None and not zones.empty:
+        ob = candles.iloc[candle_ob_i]
+        ob_low, ob_high = float(ob["Low"]), float(ob["High"])
+        for _, zone in zones.iterrows():
+            if str(zone.get("Side")) != "Demand":
+                continue
+            legout_i = _find_date_index(candles, zone.get("Leg-out Date"))
+            if legout_i is None or legout_i > candle_signal_i:
+                continue
+            zone_low = min(float(zone["Proximal"]), float(zone["Distal"]))
+            zone_high = max(float(zone["Proximal"]), float(zone["Distal"]))
+            if ob_high < zone_low or ob_low > zone_high:
+                continue
+            exciting_count, gap, gap_method = _legout_evidence(candles, zone, end_index=candle_signal_i)
+            completed_tests = _completed_test_count(
+                candles, "Demand", float(zone["Proximal"]),
+                zone["Leg-out Date"], end_index=candle_signal_i
+            )
+            score = score_zone_core(
+                side="Demand", base_candles=zone["Base Candles"],
+                exciting_candles=exciting_count, qualifying_gap=gap,
+                completed_tests=completed_tests,
+            )
+            candidates.append({
+                "Zone Base Start": zone.get("Base Start"),
+                "Zone Leg-out Date": zone.get("Leg-out Date"),
+                "Freshness Score (at signal)": score["Freshness Score"],
+                "Completed Tests (at signal)": score["Completed Tests"],
+                "Strength Score (at signal)": score["Strength Score"],
+                "Exciting Candles (at signal)": score["Leg-out Exciting Candle Count"],
+                "Qualifying Gap (proxy)": score["Qualifying Gap"],
+                "Time at Base Score": score["Time at Base Score"],
+                "Core Score (at signal)": score["Core Score"],
+                "Core 7/7 Status (at signal)": score["Core 7/7 Status"],
+                "Gap Detection Method": gap_method,
+            })
+    passed = any(row["Core 7/7 Status (at signal)"] == "QUALIFIED" for row in candidates)
+    if audit_records is not None:
+        best = next((row for row in candidates if row["Core 7/7 Status (at signal)"] == "QUALIFIED"),
+                    candidates[0] if candidates else {})
+        audit_records.append({
+            "Signal Date": signal_date, "Traditional OB Date": ob_date,
+            "Overlapping Demand Zones": len(candidates),
+            "Historical Core 7/7 Result": "PASSED" if passed else "REJECTED",
+            **best,
+            "Evaluation Basis": "Only candles up to and including this signal date",
+        })
+    return passed
 
 
 def _build_core7_entry_filter(candles, zones):
-    """Return a callback using the exact signal and OB indices from the backtest.
-
-    The callback is evaluated only when the Traditional backtest has found a
-    complete raw setup. It therefore cannot drift from the backtest's own
-    candle preparation, sorting, duplicate handling or OB selection.
-    """
+    """Return the causal entry filter and its per-signal audit log."""
+    audit_records = []
     def _allows(signal_i, ob_i, backtest_candles):
         return _core7_allows_traditional_signal(
-            candles, zones, signal_i, ob_i, backtest_candles
+            candles, zones, signal_i, ob_i, backtest_candles, audit_records
         )
-    return _allows
+    return _allows, audit_records
 
 
 def _apply_core_scores(zones, candles):
@@ -369,7 +374,7 @@ def run_custom_smc_engine_v2(
     custom_backtest = {"trades": pd.DataFrame(), "equity": pd.DataFrame(),
                        "summary": {"trade_count": 0, "warning": "Traditional SMC backtest unavailable."}}
     if run_smc_backtest is not None:
-        entry_filter = _build_core7_entry_filter(candles, zones)
+        entry_filter, historical_signal_audit_records = _build_core7_entry_filter(candles, zones)
         custom_backtest = run_smc_backtest(
             frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
             ob_lookback=int(ob_lookback),
@@ -378,6 +383,7 @@ def run_custom_smc_engine_v2(
             fee_pct_per_side=float(fee_pct_per_side),
             entry_allowed=entry_filter,
         )
+    historical_signal_audit = pd.DataFrame(historical_signal_audit_records if run_smc_backtest is not None else [])
     custom_trades = custom_backtest.get("trades", pd.DataFrame()).copy()
     if not custom_trades.empty:
         custom_trades["Is Custom Trade"] = True
@@ -429,6 +435,7 @@ def run_custom_smc_engine_v2(
         "standard_core": core,
         "zones": zones,
         "qualified_zones": qualified,
+        "historical_signal_audit": historical_signal_audit,
         "traditional_fallback_candidates": fallback_trades,
         "trades": custom_trades,
         "equity": custom_backtest.get("equity", pd.DataFrame()),
