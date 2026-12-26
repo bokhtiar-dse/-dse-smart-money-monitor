@@ -266,7 +266,7 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
 
     # Copy the complete scoreboard as tab-separated text for easy pasting into
     # spreadsheets, documents, or messages.
-    scoreboard_clipboard_text = scoreboard.to_csv(index=False, sep="\\t")
+    scoreboard_clipboard_text = scoreboard.to_csv(index=False, sep="\t")
     clipboard_html = f"""
     <div style="font-family: sans-serif; padding: 2px 0;">
       <button id="copy-scoreboard"
