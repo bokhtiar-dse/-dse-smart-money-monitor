@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.8  
+**Version:** 4.9  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -791,7 +791,7 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.8**
+**End of Applied Rule Book — Version 4.9**
 
 
 ### MTA-R03 — Curve-Based Location and Directional Bias
@@ -843,3 +843,27 @@
 4. Execution Zone-এর Freshness requirement, Core 7/7, Technical Points allocation এবং EC-C11-এর Location বনাম Execution quality distinction অপরিবর্তিত থাকবে।
 5. Higher / Location Timeframe-এর প্রাসঙ্গিক Zone ভেঙে গেলে বা অকার্যকর হলে Lower-Timeframe Candidate-এর relevance আলাদাভাবে যাচাই করতে হবে; MTA-R04 এই dependency বাতিল করে না।
 6. এই Rule কোনো Technical Point, Trade Score, Entry Signal বা Core 7/7 qualification পরিবর্তন করে না।
+
+
+### ZB-CF-001 — Cross-Timeframe Zone Break Confirmation Candle
+
+| Field | Details |
+|---|---|
+| Rule ID | ZB-CF-001 |
+| Rule Title | Cross-Timeframe Zone Break Confirmation Candle |
+| Exact Rule | যখন কোনো Lower Timeframe-এর Zone একটি Higher Timeframe-এর বিপরীত Zone ভাঙে, তখন Break Confirmation-এর জন্য সেই ভাঙনকারী Lower-Timeframe Zone-এর নিজস্ব Timeframe-এর Candle Close-ই গ্রহণ করতে হবে। এর চেয়ে ছোট Timeframe-এর Candle Close এই Confirmation-এর বিকল্প হবে না। |
+| Scope | Confirmation timeframe for a Lower-Timeframe Zone breaking an opposing Higher-Timeframe Zone |
+| Rationale / Source | Episode 10: 2:16:21–2:17:43; user's explicit clarification and approval on 2026-12-26 |
+| Impact | Fixes which timeframe's Candle Close is used for cross-timeframe break confirmation only. It does not independently define the exact break boundary, Zone invalidation, universal dominance over other Higher-Timeframe Zones, Entry approval, or scoring. |
+| Validation | Confirm exact boundary (including Distal Line wording), exceptions and DSE OHLCV examples during remaining Zone Break research before Engine implementation |
+| Approval | User explicitly instructed: “রুল হিসেবে অ্যাড করে দাও” after confirming the exact timeframe rule |
+| Approval Date | 2026-12-26 |
+| Effective Version | 4.9 |
+| Status | ACTIVE — approved Rule; implementation pending overall Rule Book completion |
+
+**Scope boundaries**
+1. যে Lower-Timeframe Zone ভাঙন ঘটাচ্ছে, Confirmation Candle সেই Zone-এর নিজস্ব Timeframe-এর হতে হবে; আরও ছোট Timeframe-এর Candle Close দিয়ে এই Confirmation প্রতিস্থাপন করা যাবে না।
+2. এই Rule শুধু Confirmation-এর Timeframe নির্ধারণ করে; Supply / Demand Zone কোন নির্দিষ্ট Boundary অতিক্রম করলে Break সম্পন্ন হবে, তা নিজে নির্ধারণ করে না।
+3. এই Rule কোনো Lower-Timeframe Zone-কে সব Higher-Timeframe Zone-এর ওপর স্বয়ংক্রিয়ভাবে প্রাধান্য দেয় না; একাধিক Higher-Timeframe Zone-এর প্রভাব আলাদা করে বিবেচ্য থাকবে।
+4. Freshness, Core 7/7 Trade Qualification, Technical Points, Entry Conditions এবং বিদ্যমান MTA Rules অপরিবর্তিত থাকবে।
+5. এই Rule কোনো Entry Signal, automatic Trade Approval বা scoring change তৈরি করে না।
