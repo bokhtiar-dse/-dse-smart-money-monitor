@@ -4,7 +4,8 @@ import pandas as pd
 from smc_core import run_standard_smc_core
 from traditional_smc_engine import run_traditional_engine
 from custom_smc_engine_v2 import (
-    run_custom_smc_engine_v2, score_zone_core, calculate_position_size
+    run_custom_smc_engine_v2, score_zone_core, calculate_position_size,
+    _core7_allows_traditional_signal
 )
 
 
@@ -103,4 +104,41 @@ def test_custom_v2_runs_with_core_and_zone_score_fields():
     assert "qualified_zones" in result
     assert result["engine"]["core_gate"]["optional_can_replace_core"] is False
     assert result["engine"]["risk_management"]["default_risk_pct"] == 1.0
-    assert result["trades"].empty
+    assert result["engine"]["trade_metrics_status"].startswith("EXECUTED")
+    assert "trades" in result and "equity" in result
+    assert result["summary"]["custom_trade_count"] == len(result["trades"])
+
+
+
+def test_custom_gate_inherits_traditional_entry_only_when_overlapping_fresh_core7_zone():
+    dates = pd.date_range("2026-01-01", periods=6, tz="UTC")
+    candles = pd.DataFrame({
+        "Date": dates,
+        "Open": [100.0, 104.0, 108.0, 100.5, 100.0, 101.0],
+        "High": [103.0, 109.0, 113.0, 100.8, 100.9, 102.0],
+        "Low": [98.0, 104.0, 108.0, 99.5, 99.0, 100.0],
+        "Close": [101.0, 108.0, 112.0, 100.0, 100.5, 101.5],
+        "Volume": [1000] * 6,
+    })
+    zones = pd.DataFrame([{
+        "Side": "Demand",
+        "Base End": dates[0],
+        "Leg-out Date": dates[1],
+        "Proximal": 101.0,
+        "Distal": 98.0,
+        "Base Candles": 1,
+    }])
+    # At signal candle 4, the OB overlaps the zone and no completed PL retest exists.
+    assert _core7_allows_traditional_signal(candles, zones, 4, 3, candles) is True
+
+    # A completed retest before the signal removes Freshness 3/3 and blocks the trade.
+    tested = candles.copy()
+    tested.loc[3, "High"] = 101.2
+    tested.loc[3, "Close"] = 101.1
+    assert _core7_allows_traditional_signal(tested, zones, 4, 3, tested) is False
+
+    # A retest after the signal must not leak backwards into the historical decision.
+    future_test = candles.copy()
+    future_test.loc[5, "High"] = 101.2
+    future_test.loc[5, "Close"] = 101.1
+    assert _core7_allows_traditional_signal(future_test, zones, 4, 3, future_test) is True
