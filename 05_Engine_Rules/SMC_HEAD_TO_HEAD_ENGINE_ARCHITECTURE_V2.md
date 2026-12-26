@@ -1,8 +1,8 @@
 # Traditional SMC vs Custom SMC Engine V2 — Architecture
 
 **Version:** 3.0  
-**Branch:** `feature/custom-smc-7of7-qualification`  
-**Status:** Implementation in progress; automated and runtime validation pending.
+**Branch:** `feature/custom-smc-engine-v2`  
+**Status:** Updated implementation; CI validation pending for Traditional execution inheritance.
 
 ## Engine A — Traditional SMC
 - Remains unchanged by this implementation.
@@ -13,6 +13,7 @@
 ## Engine B — Custom SMC Engine V2
 - Implemented as a separate module: `custom_smc_engine_v2.py`.
 - Uses the existing Standard-SMC diagnostic foundation and project Rule Validation zone candidates.
+- Uses the exact same Traditional SMC backtest execution function as Engine A; the only additional filter is a linked, fresh Core 7/7 Demand zone overlapping the signal's Order Block.
 - The old `custom_smc_engine.py` is retained as a legacy module; the Head-to-Head Lab now imports V2.
 - Custom Rule Book overrides apply only where the approved rule explicitly defines a different operational behaviour. Where no custom override exists, retain the Traditional default; where neither is operational, show REVIEW_REQUIRED.
 
