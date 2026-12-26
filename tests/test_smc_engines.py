@@ -3,7 +3,6 @@ import pandas as pd
 
 from smc_core import run_standard_smc_core
 from traditional_smc_engine import run_traditional_engine
-from custom_smc_engine import run_custom_engine
 from custom_smc_engine_v2 import (
     run_custom_smc_engine_v2, score_zone_core, calculate_position_size
 )
@@ -37,19 +36,6 @@ def test_traditional_engine_runs_on_same_ohlcv_contract():
     assert result["engine"]["id"]=="TRADITIONAL_SMC"
     assert "trades" in result and "standard_core" in result
     assert result["summary"]["trade_count"]>=0
-
-
-def test_custom_engine_layers_rules_over_standard_core():
-    result=run_custom_engine(sample_ohlcv(),symbol="SYNTHETIC_TEST_ONLY")
-    assert result["engine"]["id"]=="OUR_CUSTOM_SMC"
-    assert result["standard_core"]["core_status"]=="EXECUTED"
-    assert "zones" in result and "liquidity" in result
-    assert result["engine"]["trade_metrics_status"].startswith("REVIEW_REQUIRED")
-    assert result["engine"]["qualification_gate"]["time_at_base_required"] == 2
-    assert result["engine"]["qualification_gate"]["optional_points_can_replace_core"] is False
-    assert result["trades"].empty
-    assert "traditional_fallback_candidates" in result
-
 
 
 def test_custom_v2_core_score_rules_are_exact():
