@@ -225,7 +225,9 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
       {"Metric":"Maximum Drawdown (%)","Traditional SMC":round(float(pd.to_numeric(a_trades.get("Drawdown %",pd.Series(dtype=float)),errors="coerce").min()),2) if not a_trades.empty else "N/A","Our Custom SMC":round(float(pd.to_numeric(b_trades.get("Drawdown %",pd.Series(dtype=float)),errors="coerce").min()),2) if not b_trades.empty else "N/A"},
     ])
     st.subheader("Main Performance Scoreboard — Traditional vs Custom")
-    st.dataframe(scoreboard,use_container_width=True,hide_index=True)
+    # Keep mixed numeric/text scoreboard values readable while giving Arrow one stable dtype.
+    scoreboard_display = scoreboard.astype("string").fillna("—")
+    st.dataframe(scoreboard_display,use_container_width=True,hide_index=True)
 
     # Copy the complete scoreboard as tab-separated text for easy pasting into
     # spreadsheets, documents, or messages.
