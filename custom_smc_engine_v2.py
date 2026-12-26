@@ -253,11 +253,44 @@ def _core7_allows_traditional_signal(candles, zones, signal_i, ob_i, backtest_ca
     return False
 
 
-def _build_core7_entry_filter(candles, zones):
-    """Return a callback consumed by the unchanged Traditional SMC execution model."""
-    return lambda signal_i, ob_i, backtest_candles: _core7_allows_traditional_signal(
-        candles, zones, signal_i, ob_i, backtest_candles
-    )
+class _Core7EntryFilter:
+    """Callable, sized, indexable adapter for the Traditional backtest filter contract.
+
+    The primary path is __call__(signal_i, ob_i, backtest_candles). __len__ and
+    __getitem__ are also provided so older cached backtest code that treats the
+    filter as a boolean sequence cannot raise len(function) TypeError.
+    """
+    def __init__(self, candles, zones, ob_lookback=12):
+        self.candles = candles
+        self.zones = zones
+        self.ob_lookback = max(1, int(ob_lookback))
+        self._backtest_length = len(candles)
+
+    def __len__(self):
+        return self._backtest_length
+
+    def __call__(self, signal_i, ob_i, backtest_candles):
+        return _core7_allows_traditional_signal(
+            self.candles, self.zones, signal_i, ob_i, backtest_candles
+        )
+
+    def __getitem__(self, signal_i):
+        i = int(signal_i)
+        if i < 0 or i >= self._backtest_length:
+            raise IndexError(i)
+        start = max(0, i - self.ob_lookback)
+        bearish = [
+            j for j in range(start, i)
+            if float(self.candles.Close.iloc[j]) < float(self.candles.Open.iloc[j])
+        ]
+        ob_i = bearish[-1] if bearish else None
+        return _core7_allows_traditional_signal(
+            self.candles, self.zones, i, ob_i, self.candles
+        )
+
+
+def _build_core7_entry_filter(candles, zones, ob_lookback=12):
+    return _Core7EntryFilter(candles, zones, ob_lookback=ob_lookback)
 
 def _apply_core_scores(zones, candles):
     out = zones.copy()
@@ -362,7 +395,7 @@ def run_custom_smc_engine_v2(
     custom_backtest = {"trades": pd.DataFrame(), "equity": pd.DataFrame(),
                        "summary": {"trade_count": 0, "warning": "Traditional SMC backtest unavailable."}}
     if run_smc_backtest is not None:
-        entry_filter = _build_core7_entry_filter(candles, zones)
+        entry_filter = _build_core7_entry_filter(candles, zones, ob_lookback=ob_lookback)
         custom_backtest = run_smc_backtest(
             frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
             target_r=float(target_r), max_holding=int(max_holding),
