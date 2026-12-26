@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 5.2  
+**Version:** 5.3  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -509,16 +509,22 @@
 4. Alternative Marking (DZ07) is not included as an operational formula here because BC-RQ-24's exact two-Exciting-Candle selection and boundary conditions remain unanswered. The user's A decision is recorded in the Research Document as approval to pursue the method, not permission to invent missing geometry.
 
 
-#### DZ-C07 — Demand Leg-out Price Achievement Assessment
+#### DZ-C07 — Leg-out Price Achievement Measurement and DSE Calibration
 | Field | Details |
 |---|---|
 | Rule ID | DZ-C07 |
-| Exact Rule | Demand Zone-এর Leg-out মূল্যায়নের সময় Base থেকে Price Expansion কতটা হয়েছে এবং Price Proximal Line (PL) অতিক্রম করেছে কি না—দুটিই পরীক্ষা করতে হবে। শুধু Exciting / Explosive Candle-এর গঠন বা সংখ্যা দেখে Leg-out Quality বা Zone Strength নিশ্চিত করা যাবে না। |
-| Scope | Demand Zone Leg-out quality / Price Achievement application |
-| Source | Episode 3 — 2:08:06 onward; Episode 4 — 14:06–15:28; Episode 9 — 1:06:52–1:07:32 |
-| Boundary | এটি EC-C05-এর Demand Zone-নির্দিষ্ট প্রয়োগ; EC-C05-এর mandatory Price Achievement assessment পুনরায় তৈরি করে না। Numeric Price Achievement threshold, measurement window বা calculation formula নির্ধারণ করে না। |
-| Approval | Explicitly approved by user — Demand Zone Identification Part 2, DZ08 (A) |
-| Status | ACTIVE — measurement specification and DSE validation pending |
+| Rule Title | Leg-out Price Achievement Measurement and DSE Calibration |
+| Exact Rule | Leg-out-এর Price Achievement-কে Exciting / Explosive Candle-এর anatomical classification থেকে আলাদাভাবে মূল্যায়ন করতে হবে। Zone Formation / departure qualification এবং Price Achievement measurement-কে এক মেট্রিক হিসেবে মেশানো যাবে না। Price Achievement হবে Leg-out-এর পর প্রথম Retest-এর আগে Proximal Line (PL) থেকে departure direction-এ Price-এর সর্বোচ্চ Wick excursion: Demand-এর ক্ষেত্রে ওই সময়সীমার সর্বোচ্চ Wick High থেকে Demand PL পর্যন্ত দূরত্ব; Supply-এর ক্ষেত্রে সর্বনিম্ন Wick Low থেকে Supply PL পর্যন্ত বিপরীতমুখী দূরত্ব। শুধু Exciting / Explosive Candle-এর গঠন বা সংখ্যা দেখে Leg-out Quality বা Zone Strength নিশ্চিত করা যাবে না। |
+| Scope | Demand ও Supply Zone-এর Leg-out Price Achievement measurement; numeric strength threshold calibration |
+| Source | Episode 3 — 14:06–14:47 এবং 2:08:06 onward; Episode 4 — 14:06–15:28; Episode 9 — 1:06:52–1:07:32; SMC / charting measurement research reviewed during DZ-C07 decision |
+| Measurement Window | First Leg-out-এর পর থেকে Price প্রথমবার সংশ্লিষ্ট Zone-এর Proximal Line পুনরায় স্পর্শ করা পর্যন্ত। First Retest-এর পরের Price movement initial Leg-out Price Achievement-এর অংশ হিসেবে গণ্য হবে না। |
+| Boundary | Price Achievement-এর কোনো fixed percentage, minimum distance, ATR multiple বা Strong / Explosive threshold এখনই নির্ধারিত নয়। PL থেকে Wick excursion-এর absolute distance এবং zone/volatility-অনুপাতভিত্তিক percentage বা normalized measure—কোনটি DSE-তে বেশি কার্যকর, তা Engine তৈরি হওয়ার পর DSE historical OHLCV experiment ও backtest-এর মাধ্যমে নির্ধারণ করতে হবে। ATR 1.2 / 1.5 / 2.0 বা অন্য কোনো published indicator preset-কে universal বা pre-approved threshold হিসেবে ধরা যাবে না। Formation/departure qualification-এর close-based condition এবং Price Achievement-এর wick-based excursion আলাদা data point হিসেবে রাখতে হবে; একই price movement-কে একাধিক score-এ double-count করা যাবে না। |
+| Impact | Price Achievement-এর consistent measurement window ও direction নির্ধারণ করে; কোনো numeric score, Strong/Explosive classification threshold, Trade Qualification বা Entry Signal নিজে থেকে তৈরি করে না। |
+| Validation | Engine implementation-এর পর DSE historical OHLCV-তে candidate percentage / normalized thresholds-এর comparative experiment, out-of-sample backtest, timeframe-wise validation এবং robustness check করতে হবে। |
+| Approval | User explicitly instructed to add the researched measurement framework as a Rule and determine the numeric standard later through DSE experiments and backtesting. |
+| Approval Date | 2026-12-26 |
+| Effective Version | 5.3 |
+| Status | ACTIVE — measurement method approved; numeric threshold explicitly deferred to DSE experimentation and backtesting |
 
 #### DZ-C08 — Independent Assessment of Nested / Overlapping Demand Zones
 | Field | Details |
@@ -786,6 +792,7 @@
 
 ## 3. Change History
 
+| 5.3 | ব্যবহারকারীর নির্দেশে DZ-C07-এর Price Achievement measurement method নির্ধারণ করা হয়েছে: প্রথম Retest-এর আগে PL থেকে সর্বোচ্চ Wick excursion (Demand High / Supply Low); কোনো fixed percentage বা ATR threshold নয়—DSE historical experiment ও backtest-এর মাধ্যমে পরে নির্ধারিত হবে। |
 | 5.2 | ব্যবহারকারীর স্পষ্ট নির্দেশে OPT-SCORE-001 যোগ করা হয়েছে: MLTFA, EMA 20, RSI, Sector Support, Origin ও Trend—প্রতিটি সর্বোচ্চ ১ পয়েন্ট; Optional Score সর্বোচ্চ ৬। Core 7/7 gate অপরিবর্তিত; বিস্তারিত indicator thresholds ও measurement criteria validation-এর জন্য খোলা রাখা হয়েছে। |\n| 5.1 | ব্যবহারকারীর স্পষ্ট নির্দেশে RM-PS-001 — Risk-Based Position Sizing Formula যোগ করা হয়েছে; Capital-এর 1% Risk এবং Entry–Stop-loss Price Difference দিয়ে Quantity নির্ধারণ। |\n| 5.0 | ব্যবহারকারীর স্পষ্ট নির্দেশে ENT-01 — Entry Type 1: Set & Forget যোগ করা হয়েছে। Demand/Supply-এর Entry ও Stop-loss placement, Core 7/7 gate এবং price-buffer formula-র সীমা স্পষ্ট করা হয়েছে। |
 
 | Version | Change |
