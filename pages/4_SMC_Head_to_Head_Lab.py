@@ -13,7 +13,7 @@ st.caption("Same DSE share • same daily OHLCV • same date window • indepen
 st.info(
     "এই Lab-এ দুটি আলাদা Engine পাশাপাশি পরীক্ষা করা হবে। Engine A বর্তমানে বিদ্যমান causal Traditional-SMC baseline "
     "(liquidity sweep + BOS/CHoCH + displacement + bearish Order Block reference); Engine B আমাদের অনুমোদিত "
-    "Custom Rule Book-এর zone evidence পরীক্ষা করে। অসম্পূর্ণ Custom Entry/Exit rules অনুমান করে Trade Metrics বানানো হবে না।"
+    "সম্পূর্ণ Traditional SMC core ব্যবহার করে; Approved Custom Rules যেখানে প্রযোজ্য সেখানে Traditional defaults override করে। Freshness 3/3 + Strength 2/2 + Time-at-Base 2/2 বাধ্যতামূলক Core 7/7 Gate। Optional points Gate-এর ঘাটতি পূরণ করতে পারবে না। Custom Rule না থাকলে Traditional SMC default fallback হবে।"
 )
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -125,7 +125,7 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             target_r=float(target_r), max_holding=int(max_holding),
             fee_pct_per_side=float(fee)
         )
-        b_result = run_custom_engine(valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right))
+        b_result = run_custom_engine(valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right), target_r=float(target_r), max_holding=int(max_holding), fee_pct_per_side=float(fee))
         reports[symbol] = {
             "traditional": a_result,
             "custom": b_result,
@@ -227,23 +227,30 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
 
             with right_col:
                 st.markdown("### Engine B — Our Custom SMC")
-                st.caption("Approved project rules: Demand/Supply zone candidates and rule evidence.")
+                st.caption("Traditional SMC core + Approved Custom Rules + mandatory Core 7/7 qualification gate.")
                 demand = int((zones["Side"] == "Demand").sum()) if not zones.empty else 0
                 supply = int((zones["Side"] == "Supply").sum()) if not zones.empty else 0
                 cards = st.columns(3)
                 cards[0].metric("Demand Zones", demand)
                 cards[1].metric("Supply Zones", supply)
-                cards[2].metric("Total Zone Candidates", demand + supply)
+                cards[2].metric("7/7 Qualified Zones", len(b_result.get("qualified_zones", pd.DataFrame())))
+                st.caption("Traditional fallback candidate trades: " + str(len(b_result.get("traditional_fallback_candidates", pd.DataFrame()))) + " — এগুলো Custom trades নয়; 7/7 Gate পাস না করা পর্যন্ত blocked.")
                 st.write({
                     "Win Rate": "N/A — Entry/Exit incomplete",
                     "Average Risk:Reward": "N/A — target policy not approved",
                     "Profit Factor": "N/A — no valid trade series",
                     "Net Return": "N/A — no valid trade series",
                     "Maximum Drawdown": "N/A — no valid trade series",
-                    "Rule Status": "CANDIDATE / REVIEW_REQUIRED",
+                    "Core 7/7 Gate": "MANDATORY — 3/3 + 2/2 + 2/2",
+                    "Qualified Zones": len(b_result.get("qualified_zones", pd.DataFrame())),
+                    "Custom Trades": len(b_result.get("trades", pd.DataFrame())),
+                    "Rule Status": "REVIEW_REQUIRED — Time-at-Base 2/2 definition unresolved",
                 })
+                if not b_result.get("traditional_fallback_candidates", pd.DataFrame()).empty:
+                    st.markdown("**Traditional Default Fallback — Candidate Trades (NOT Custom Trades)**")
+                    st.dataframe(b_result["traditional_fallback_candidates"], use_container_width=True, hide_index=True)
                 if not zones.empty:
-                    st.markdown("**Custom Demand / Supply Zone Evidence**")
+                    st.markdown("**Custom Demand / Supply Zone Evidence + Core 7/7 Scores**")
                     st.dataframe(zones, use_container_width=True, hide_index=True)
                     st.download_button(f"{symbol} Custom Zone Evidence CSV", zones.to_csv(index=False).encode("utf-8"), f"{symbol}_custom_zone_evidence.csv", "text/csv", key=f"zone_{symbol}")
                 if not b_result.get("structure", pd.DataFrame()).empty:
