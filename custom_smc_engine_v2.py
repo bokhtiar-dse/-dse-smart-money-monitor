@@ -253,41 +253,18 @@ def _core7_allows_traditional_signal(candles, zones, signal_i, ob_i, backtest_ca
     return False
 
 
-def _build_core7_entry_filter(candles, zones, backtest_data, ob_lookback=12):
-    """Build a plain boolean list aligned exactly to smc_backtest._prepare() rows.
+def _build_core7_entry_filter(candles, zones):
+    """Return a callback using the exact signal and OB indices from the backtest.
 
-    This avoids passing a function into the backtest API. It also reproduces
-    the backtest's date sorting, numeric validation, OHLC validation and
-    duplicate-date handling before calculating one Core 7/7 decision per bar.
+    The callback is evaluated only when the Traditional backtest has found a
+    complete raw setup. It therefore cannot drift from the backtest's own
+    candle preparation, sorting, duplicate handling or OB selection.
     """
-    cols = ["Date", "Open", "High", "Low", "Close", "Volume"]
-    if backtest_data is None or backtest_data.empty or not set(cols).issubset(backtest_data.columns):
-        return []
-    x = backtest_data[cols].copy()
-    x["Date"] = pd.to_datetime(x["Date"], errors="coerce", utc=True)
-    for col in cols[1:]:
-        x[col] = pd.to_numeric(x[col], errors="coerce")
-    x = x.dropna(subset=cols).sort_values("Date").drop_duplicates("Date", keep="last")
-    good = (
-        (x[["Open", "High", "Low", "Close"]] > 0).all(axis=1)
-        & (x["Volume"] >= 0)
-        & (x["High"] >= x[["Open", "Low", "Close"]].max(axis=1))
-        & (x["Low"] <= x[["Open", "High", "Close"]].min(axis=1))
-    )
-    x = x.loc[good].reset_index(drop=True)
-    decisions = []
-    lookback = max(1, int(ob_lookback))
-    for i in range(len(x)):
-        start = max(0, i - lookback)
-        bearish = [
-            j for j in range(start, i)
-            if float(x["Close"].iloc[j]) < float(x["Open"].iloc[j])
-        ]
-        ob_i = bearish[-1] if bearish else None
-        decisions.append(
-            _core7_allows_traditional_signal(candles, zones, i, ob_i, x)
+    def _allows(signal_i, ob_i, backtest_candles):
+        return _core7_allows_traditional_signal(
+            candles, zones, signal_i, ob_i, backtest_candles
         )
-    return decisions
+    return _allows
 
 
 def _apply_core_scores(zones, candles):
@@ -392,7 +369,7 @@ def run_custom_smc_engine_v2(
     custom_backtest = {"trades": pd.DataFrame(), "equity": pd.DataFrame(),
                        "summary": {"trade_count": 0, "warning": "Traditional SMC backtest unavailable."}}
     if run_smc_backtest is not None:
-        entry_filter = _build_core7_entry_filter(candles, zones, frame, ob_lookback=ob_lookback)
+        entry_filter = _build_core7_entry_filter(candles, zones)
         custom_backtest = run_smc_backtest(
             frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
             ob_lookback=int(ob_lookback),
@@ -453,6 +430,10 @@ def run_custom_smc_engine_v2(
         "traditional_fallback_candidates": fallback_trades,
         "trades": custom_trades,
         "equity": custom_backtest.get("equity", pd.DataFrame()),
+        "signal_diagnostics": custom_backtest.get("signal_diagnostics", {
+            "raw_setup_signals": 0, "filter_passed_signals": 0,
+            "filter_rejected_signals": 0, "filter_evaluated": False,
+        }),
         "structure": core.get("structure", pd.DataFrame()),
         "fvg": core.get("fvg", pd.DataFrame()),
         "liquidity": core.get("liquidity", pd.DataFrame()),
@@ -466,6 +447,7 @@ def run_custom_smc_engine_v2(
             "core_qualified_zones": int(len(qualified)),
             "traditional_fallback_candidate_trades": int(len(fallback_trades)),
             "custom_trade_count": int(len(custom_trades)),
+            "signal_diagnostics": custom_backtest.get("signal_diagnostics", {}),
             "trade_metrics": custom_backtest.get("summary", {}),
 
         },
