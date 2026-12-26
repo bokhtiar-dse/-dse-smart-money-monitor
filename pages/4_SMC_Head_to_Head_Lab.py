@@ -257,6 +257,43 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                     st.dataframe(b_result["fvg"], use_container_width=True, hide_index=True)
 
             st.divider()
+            st.markdown("### Zone, Entry and Outcome Reports")
+            demand_zones=zones[zones["Side"]=="Demand"].copy() if not zones.empty and "Side" in zones else pd.DataFrame()
+            supply_zones=zones[zones["Side"]=="Supply"].copy() if not zones.empty and "Side" in zones else pd.DataFrame()
+            st.markdown("**1. Demand Zone Detection Report**")
+            if not demand_zones.empty: st.dataframe(demand_zones,use_container_width=True,hide_index=True)
+            else: st.info("No Demand Zone candidate detected.")
+            st.markdown("**2. Supply Zone Detection Report**")
+            if not supply_zones.empty: st.dataframe(supply_zones,use_container_width=True,hide_index=True)
+            else: st.info("No Supply Zone candidate detected.")
+            st.markdown("**3. Successful vs Failed Zone Report**")
+            st.caption("Zone success/failure requires an approved outcome and invalidation definition. Current evidence is shown without inventing a success label.")
+            if not zones.empty:
+                outcome_cols=[col for col in ["Side","Pattern","Base Start","Leg-out Date","Proximal","Distal","Price Achievement","First Retest","Completed Test Date","Freshness Status","Core 7/7 Status","Rule Status"] if col in zones]
+                st.dataframe(zones[outcome_cols],use_container_width=True,hide_index=True)
+            else: st.info("No zone candidates.")
+            st.markdown("**4. Entry & Stop Loss Comparison**")
+            st.info("Custom SMC: N/A — exact buffer/tick schedule and complete executable entry policy are not operationally resolved. Traditional baseline entry/stop values are available in its trade log above.")
+            st.markdown("**5. Risk-to-Reward Comparison**")
+            st.info("Custom SMC: N/A — approved target/exit policy is unresolved. Traditional baseline R multiples are shown in its trade log.")
+            st.markdown("**6. Trade-by-Trade Backtest**")
+            if not trades.empty: st.dataframe(trades,use_container_width=True,hide_index=True)
+            else: st.info("Traditional SMC: no qualifying trades in this sample.")
+            st.markdown("**7. Monthly Performance**")
+            if not trades.empty:
+                monthly=trades.copy()
+                monthly["Entry Date"]=pd.to_datetime(monthly["Entry Date"],errors="coerce",utc=True)
+                monthly=monthly.dropna(subset=["Entry Date"]).assign(Month=lambda d:d["Entry Date"].dt.strftime("%Y-%m"))
+                monthly_report=monthly.groupby("Month",as_index=False).agg(Trades=("R Multiple","count"),Net_Return_Pct=("Net Return %","sum"),Average_R=("R Multiple","mean"),Winning_Trades=("Net Return %",lambda s:int((pd.to_numeric(s,errors="coerce")>0).sum())))
+                st.dataframe(monthly_report,use_container_width=True,hide_index=True)
+            else: st.info("Monthly performance: Insufficient Data — no trades.")
+            st.markdown("**8. Drawdown & Net Profit Report**")
+            if not trades.empty:
+                draw_cols=[col for col in ["Entry Date","Exit Date","Net Return %","R Multiple","Equity After Trade","Drawdown %","Exit Reason"] if col in trades]
+                st.dataframe(trades[draw_cols],use_container_width=True,hide_index=True)
+            else: st.info("Drawdown / net profit: Insufficient Data — no trades.")
+
+            st.divider()
             st.markdown("**Data Quality & Source Audit**")
             st.write({
                 "Rows used by both engines": report["rows"],
