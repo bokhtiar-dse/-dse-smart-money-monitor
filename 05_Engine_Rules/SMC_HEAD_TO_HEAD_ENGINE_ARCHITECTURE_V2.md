@@ -1,39 +1,89 @@
-# Traditional SMC vs Our Custom SMC — Corrected Architecture
+# Traditional SMC vs Custom SMC Engine V2 — Architecture
 
-**Version:** 2.1  
-**Status:** Implementation branch; tests and runtime verification pending.
+**Version:** 3.0  
+**Branch:** `feature/custom-smc-7of7-qualification`  
+**Status:** Implementation in progress; automated and runtime validation pending.
 
 ## Engine A — Traditional SMC
-- Remains the unchanged baseline engine.
-- Uses the existing causal Standard-SMC core and deterministic Traditional baseline execution model.
-- Its own Traditional qualification, entry, stop, target and exit assumptions remain independent of the Custom 7/7 gate.
+- Remains unchanged by this implementation.
+- Uses the existing causal Standard-SMC diagnostics and deterministic Traditional baseline execution model.
+- Its own Traditional qualification, entry, stop, target and exit assumptions remain independent of Custom Core 7/7.
+- The current baseline is explicitly a long-only mechanical proxy, not a complete encoding of every discretionary Traditional SMC interpretation.
 
-## Engine B — Our Custom SMC
-- Starts with the complete Traditional SMC foundation.
-- Adds every applicable approved Custom Rule Book rule. A Custom rule overrides the corresponding Traditional default only where the approved rule explicitly defines a different behaviour.
-- If the Custom Rule Book has no separate rule for a parameter, use the Traditional SMC default for that parameter.
-- If neither an operational Custom rule nor a usable Traditional default exists, mark it REVIEW_REQUIRED; never invent a value.
-- Mandatory qualification gate: Freshness 3/3 + Strength 2/2 + Time-at-Base 2/2 = exactly 7/7.
-- Optional points are additional diagnostics/score only. They cannot compensate for a Core score below 7/7.
-- Passing 7/7 is a qualification gate, not an entry signal. All applicable entry and execution conditions must also be satisfied.
+## Engine B — Custom SMC Engine V2
+- Implemented as a separate module: `custom_smc_engine_v2.py`.
+- Uses the existing Standard-SMC diagnostic foundation and project Rule Validation zone candidates.
+- The old `custom_smc_engine.py` is retained as a legacy module; the Head-to-Head Lab now imports V2.
+- Custom Rule Book overrides apply only where the approved rule explicitly defines a different operational behaviour. Where no custom override exists, retain the Traditional default; where neither is operational, show REVIEW_REQUIRED.
 
-## Current operational boundary
-- The code attaches explicit Core 7/7 evidence to Custom zone candidates.
-- Time-at-Base 2/2 has no final operational definition in the current approved material. Therefore it is REVIEW_REQUIRED and no candidate is marked Trade Qualified.
-- Traditional fallback execution is run with the same pivot, target, holding-period and fee settings as Engine A. Those rows are displayed only as fallback candidate opportunities, never mislabelled as Custom trades.
-- Until a zone passes all 7 Core points, the Custom trade series remains empty and Custom Win Rate, Average R, Profit Factor, Net Return and Drawdown remain N/A / REVIEW_REQUIRED.
-- Current zone detector's one-exciting-leg-out implementation does not yet cover the full approved multi-leg-out / qualifying-gap strength matrix. It must not award 2/2 by assumption.
+## Mandatory Core 7/7 scoring
 
-## Shared comparison integrity
-- Same symbol, exact same OHLCV rows, date window, pivot settings, target R, maximum holding sessions and fees are passed to both engines.
-- Supabase is primary; B2 is fallback only. Sources are not merged.
-- No look-ahead data is used for formation-date qualification.
-- Retrospective Price Achievement and retest history remain diagnostics and cannot be backdated into a formation-time signal.
-- Insufficient or unresolved metrics are labelled N/A / REVIEW_REQUIRED, not fabricated zeros.
+### Freshness — maximum 3
+| Zone state | Score |
+|---|---:|
+| Fresh / no completed test | 3 |
+| Tested once | 1.5 |
+| Tested twice or more | 0 |
 
-## Remaining implementation gates
-1. Finalize and approve the Time-at-Base 2/2 operational definition.
-2. Complete multi-leg-out and Gap Theory strength scoring, including Episode 18 gap-zone start and no-double-count rules.
-3. Implement all remaining approved Custom overrides for zone lifecycle, invalidation, entry buffers/tick schedule, targets and exits.
-4. Complete bearish/supply-side trade execution and verify that the default fallback is used only where no Custom override exists.
-5. Run Python unit tests, Streamlit runtime tests and real Supabase sample tests before merging or declaring the Lab ready.
+A completed test is counted when price touches the Proximal Line and subsequently closes out in the zone's departure direction. The detector counts each completed touch/exit cycle once. Demand and Supply are mirrored.
+
+### Strength — maximum 2
+| Leg-out evidence | Score |
+|---|---:|
+| Base-to-leg-out range gap | 2 |
+| Two or more consecutive exciting candles | 2 |
+| One exciting candle, no gap | 1 |
+
+Exciting Candle anatomy uses the approved strict body/range greater-than-50% test and directional close. A gap takes precedence; strength is capped at 2 and is never double-counted.
+
+**Gap limitation:** V2 currently uses a transparent Base-to-Leg-out range non-overlap proxy. Episode 18's detailed Gap Zone Start formula and remaining Gap Theory refinement are still outstanding. The output labels this proxy explicitly; it is not presented as a fully validated Episode 18 implementation.
+
+### Time at Base — maximum 2
+| Number of Base Candles | Score |
+|---|---:|
+| 1–3 | 2 |
+| 4–5 | 1 |
+| More than 5 | 0 |
+
+A zone is Core-qualified only when Freshness=3, Strength=2 and Time-at-Base=2, giving exactly 7/7. Optional points cannot compensate for a Core shortfall. Core 7/7 is a qualification gate, not an entry signal.
+
+## Optional six points
+V2 exposes the six optional components separately:
+- MLTFA
+- EMA20
+- RSI
+- Sector Support
+- Origin
+- Trend
+
+Their score fields remain REVIEW_REQUIRED until each exact approved operational criterion is available in the Rule Book. V2 deliberately does not guess their pass/fail thresholds or report a fabricated Optional total.
+
+## Risk Management / Position Sizing
+- Default risk per trade: 1% of Trading Capital.
+- Risk Budget = Trading Capital × Risk Percentage.
+- Risk per Share = absolute(Entry Price − Stop Loss).
+- Risk-based Quantity = floor(Risk Budget / Risk per Share).
+- For DSE cash-equity sizing, V2 additionally caps quantity by affordable shares (floor(Trading Capital / Entry Price)).
+- Brokerage, taxes, slippage, circuit/queue effects and tick-size rounding are excluded and clearly disclosed.
+- A calculator is exposed in the Head-to-Head Lab.
+
+## Execution boundary
+- Passing 7/7 does not automatically create an order.
+- Exact DSE tick buffer, complete invalidation/lifecycle and approved target/exit policy remain operational gaps.
+- Therefore V2 reports qualified zones but currently emits no Custom trade rows or Custom Win Rate/PF/Net Return/Drawdown.
+- Traditional fallback candidates are shown separately and never labelled Custom trades.
+
+## Comparison integrity
+- Both engines receive the same symbol, source rows, date window and shared pivot settings.
+- Supabase remains primary; B2 is fallback only; sources are not merged.
+- Invalid OHLCV is excluded from analysis without source mutation; no synthetic candles are generated.
+- Historical snapshots can be truncated with `as_of_date`; future observations are excluded before detection and scoring.
+
+## Validation gates
+1. Run the Python unit tests and confirm the CI result.
+2. Inspect the generated zone score fields against manually verified DSE chart examples.
+3. Verify Gap proxy against Episode 18's final Gap Zone Start formula before treating it as fully approved.
+4. Complete optional score criteria and execution policy before Custom trade performance is calculated.
+5. Run Streamlit and a real Supabase sample test before merging or deployment.
+
+**No deployment or profitability claim is made by this experimental implementation.**
