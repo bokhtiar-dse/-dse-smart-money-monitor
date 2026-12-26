@@ -253,44 +253,42 @@ def _core7_allows_traditional_signal(candles, zones, signal_i, ob_i, backtest_ca
     return False
 
 
-class _Core7EntryFilter:
-    """Callable, sized, indexable adapter for the Traditional backtest filter contract.
+def _build_core7_entry_filter(candles, zones, backtest_data, ob_lookback=12):
+    """Build a plain boolean list aligned exactly to smc_backtest._prepare() rows.
 
-    The primary path is __call__(signal_i, ob_i, backtest_candles). __len__ and
-    __getitem__ are also provided so older cached backtest code that treats the
-    filter as a boolean sequence cannot raise len(function) TypeError.
+    This avoids passing a function into the backtest API. It also reproduces
+    the backtest's date sorting, numeric validation, OHLC validation and
+    duplicate-date handling before calculating one Core 7/7 decision per bar.
     """
-    def __init__(self, candles, zones, ob_lookback=12):
-        self.candles = candles
-        self.zones = zones
-        self.ob_lookback = max(1, int(ob_lookback))
-        self._backtest_length = len(candles)
-
-    def __len__(self):
-        return self._backtest_length
-
-    def __call__(self, signal_i, ob_i, backtest_candles):
-        return _core7_allows_traditional_signal(
-            self.candles, self.zones, signal_i, ob_i, backtest_candles
-        )
-
-    def __getitem__(self, signal_i):
-        i = int(signal_i)
-        if i < 0 or i >= self._backtest_length:
-            raise IndexError(i)
-        start = max(0, i - self.ob_lookback)
+    cols = ["Date", "Open", "High", "Low", "Close", "Volume"]
+    if backtest_data is None or backtest_data.empty or not set(cols).issubset(backtest_data.columns):
+        return []
+    x = backtest_data[cols].copy()
+    x["Date"] = pd.to_datetime(x["Date"], errors="coerce", utc=True)
+    for col in cols[1:]:
+        x[col] = pd.to_numeric(x[col], errors="coerce")
+    x = x.dropna(subset=cols).sort_values("Date").drop_duplicates("Date", keep="last")
+    good = (
+        (x[["Open", "High", "Low", "Close"]] > 0).all(axis=1)
+        & (x["Volume"] >= 0)
+        & (x["High"] >= x[["Open", "Low", "Close"]].max(axis=1))
+        & (x["Low"] <= x[["Open", "High", "Close"]].min(axis=1))
+    )
+    x = x.loc[good].reset_index(drop=True)
+    decisions = []
+    lookback = max(1, int(ob_lookback))
+    for i in range(len(x)):
+        start = max(0, i - lookback)
         bearish = [
             j for j in range(start, i)
-            if float(self.candles.Close.iloc[j]) < float(self.candles.Open.iloc[j])
+            if float(x["Close"].iloc[j]) < float(x["Open"].iloc[j])
         ]
         ob_i = bearish[-1] if bearish else None
-        return _core7_allows_traditional_signal(
-            self.candles, self.zones, i, ob_i, self.candles
+        decisions.append(
+            _core7_allows_traditional_signal(candles, zones, i, ob_i, x)
         )
+    return decisions
 
-
-def _build_core7_entry_filter(candles, zones, ob_lookback=12):
-    return _Core7EntryFilter(candles, zones, ob_lookback=ob_lookback)
 
 def _apply_core_scores(zones, candles):
     out = zones.copy()
@@ -372,20 +370,19 @@ def run_custom_smc_engine_v2(
         dealing_range_lookback=dealing_range_lookback,
     )
     # Traditional Engine is the single source of Demand/Supply zone identity.
-    rules = run_rule_validation(
-        frame.copy(), symbol=symbol,
-        pivot_left=pivot_left, pivot_right=pivot_right,
-    )
-    candles = (
-        traditional_result.get("zone_candles", pd.DataFrame()).copy()
-        if isinstance(traditional_result, dict)
-        else rules.get("candles", pd.DataFrame()).copy()
-    )
-    traditional_zones = (
-        traditional_result.get("zones", pd.DataFrame()).copy()
-        if isinstance(traditional_result, dict)
-        else rules.get("zones", pd.DataFrame()).copy()
-    )
+    # Do not run a second independent zone detector when its result is supplied.
+    if isinstance(traditional_result, dict):
+        rules = dict(traditional_result)
+        candles = rules.get("zone_candles", pd.DataFrame()).copy()
+        rules["candles"] = candles
+        traditional_zones = rules.get("zones", pd.DataFrame()).copy()
+    else:
+        rules = run_rule_validation(
+            frame.copy(), symbol=symbol,
+            pivot_left=pivot_left, pivot_right=pivot_right,
+        )
+        candles = rules.get("candles", pd.DataFrame()).copy()
+        traditional_zones = rules.get("zones", pd.DataFrame()).copy()
     zones = _apply_core_scores(traditional_zones, candles)
     qualified = zones.loc[zones["Trade Qualified"].eq(True)].copy() if not zones.empty else pd.DataFrame()
 
@@ -395,7 +392,7 @@ def run_custom_smc_engine_v2(
     custom_backtest = {"trades": pd.DataFrame(), "equity": pd.DataFrame(),
                        "summary": {"trade_count": 0, "warning": "Traditional SMC backtest unavailable."}}
     if run_smc_backtest is not None:
-        entry_filter = _build_core7_entry_filter(candles, zones, ob_lookback=ob_lookback)
+        entry_filter = _build_core7_entry_filter(candles, zones, frame, ob_lookback=ob_lookback)
         custom_backtest = run_smc_backtest(
             frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
             target_r=float(target_r), max_holding=int(max_holding),
