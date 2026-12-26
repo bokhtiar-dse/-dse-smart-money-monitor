@@ -36,6 +36,14 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
     The OB is the latest bearish candle in the prior ob_lookback bars.
     Entry is next open; stop is below OB low. Long-only.
     """
+    # Defensive normalization: a stale/mismatched caller must never pass a
+    # callback into this numeric window parameter.
+    if callable(sweep_window):
+        raise TypeError(
+            "sweep_window must be an integer number of sessions, not a function; "
+            f"received {type(sweep_window).__name__}. Check caller keyword arguments."
+        )
+    sweep_window = int(sweep_window)
     x = _prepare(data)
     empty = {"trades": pd.DataFrame(), "equity": pd.DataFrame(),
              "summary": {"trade_count": 0, "warning": "Insufficient valid candles."},
