@@ -38,7 +38,9 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
     """
     x = _prepare(data)
     empty = {"trades": pd.DataFrame(), "equity": pd.DataFrame(),
-             "summary": {"trade_count": 0, "warning": "Insufficient valid candles."}}
+             "summary": {"trade_count": 0, "warning": "Insufficient valid candles."},
+             "signal_diagnostics": {"raw_setup_signals": 0, "filter_passed_signals": 0,
+                                    "filter_rejected_signals": 0, "filter_evaluated": entry_allowed is not None}}
     l, r = max(1,int(pivot_left)), max(1,int(pivot_right))
     if len(x) < max(80, l+r+20):
         return empty
@@ -49,6 +51,9 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
     trend = 0
     last_bull_sweep = -10**9
     signals = []
+    raw_setup_signals = 0
+    filter_passed_signals = 0
+    filter_rejected_signals = 0
     for i in range(n):
         # Confirm pivot at p=i-r only with the full left/right window available.
         p = i-r
@@ -82,28 +87,35 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
         start = max(0, i-int(ob_lookback))
         bearish = [j for j in range(start, i) if x.Close.iloc[j] < x.Open.iloc[j]]
         ob_i = bearish[-1] if bearish else None
-        try:
-            if entry_allowed is None:
-                filter_ok = True
-            elif callable(entry_allowed):
-                filter_ok = bool(entry_allowed(i, ob_i, x))
+        raw_setup = bool(bos and recent_sweep and displacement and ob_i is not None and i < n-1)
+        if raw_setup:
+            raw_setup_signals += 1
+            try:
+                if entry_allowed is None:
+                    filter_ok = True
+                elif callable(entry_allowed):
+                    # Use the exact OB index selected by this backtest candle.
+                    filter_ok = bool(entry_allowed(i, ob_i, x))
+                else:
+                    filter_ok = i < len(entry_allowed) and bool(entry_allowed[i])
+            except Exception as exc:
+                signal_date = x["Date"].iloc[i] if 0 <= i < len(x) else "unknown"
+                ob_date = x["Date"].iloc[ob_i] if ob_i is not None and 0 <= ob_i < len(x) else "None"
+                raise RuntimeError(
+                    "entry_allowed filter failed: "
+                    f"signal_index={i}, signal_date={signal_date}, "
+                    f"ob_index={ob_i}, ob_date={ob_date}, "
+                    f"filter_type={type(entry_allowed).__name__}, "
+                    f"cause={type(exc).__name__}: {exc}"
+                ) from exc
+            if filter_ok:
+                filter_passed_signals += 1
+                signals.append({"signal_i":i,"ob_i":ob_i,"choch":bool(choch),
+                                "sweep_i":last_bull_sweep})
+                # Consume the sweep only after an accepted signal.
+                last_bull_sweep = -10**9
             else:
-                filter_ok = i < len(entry_allowed) and bool(entry_allowed[i])
-        except Exception as exc:
-            signal_date = x["Date"].iloc[i] if 0 <= i < len(x) else "unknown"
-            ob_date = x["Date"].iloc[ob_i] if ob_i is not None and 0 <= ob_i < len(x) else "None"
-            raise RuntimeError(
-                "entry_allowed filter failed: "
-                f"signal_index={i}, signal_date={signal_date}, "
-                f"ob_index={ob_i}, ob_date={ob_date}, "
-                f"filter_type={type(entry_allowed).__name__}, "
-                f"cause={type(exc).__name__}: {exc}"
-            ) from exc
-        if bos and recent_sweep and displacement and ob_i is not None and i < n-1 and filter_ok:
-            signals.append({"signal_i":i,"ob_i":ob_i,"choch":bool(choch),
-                            "sweep_i":last_bull_sweep})
-            # consume sweep to prevent repeated signals from one liquidity event
-            last_bull_sweep = -10**9
+                filter_rejected_signals += 1
     trades, eq_rows = [], []
     equity, peak = 100.0, 100.0
     next_free = 0
@@ -194,7 +206,17 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
           "fee_pct_per_side":float(fee_pct_per_side),
           "entry_model":"OB retest + displacement" if require_ob_retest else "Next-session baseline + displacement",
           "warning":"Rule-based causal SMC proxy; confirmed pivots wait for right bars. OB retest is a candle-overlap proxy, not intraday execution. OHLC-only fills; no circuit-lock/queue modelling. Fixed 1% equity risk per trade; not investment advice."}
-    return {"trades":td,"equity":ed,"summary":summary}
+    return {
+        "trades": td,
+        "equity": ed,
+        "summary": summary,
+        "signal_diagnostics": {
+            "raw_setup_signals": int(raw_setup_signals),
+            "filter_passed_signals": int(filter_passed_signals),
+            "filter_rejected_signals": int(filter_rejected_signals),
+            "filter_evaluated": entry_allowed is not None,
+        },
+    }
 
 
 def run_smc_backtest_ob_retest(data, **kwargs):
