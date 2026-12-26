@@ -19,4 +19,4 @@ jobs:
       - name: Compile engine modules
         run: python -m compileall -q smc_core.py smc_backtest.py rule_validation_engine.py traditional_smc_engine.py custom_smc_engine.py custom_smc_engine_v2.py pages/4_SMC_Head_to_Head_Lab.py
       - name: Run synthetic software smoke tests
-        run: pytest -q tests/test_smc_engines.py
+        run: python -m pytest -q tests/test_smc_engines.py
