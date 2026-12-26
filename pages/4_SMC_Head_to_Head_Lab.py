@@ -77,7 +77,7 @@ with st.expander("Common test settings", expanded=True):
     d, e = st.columns(2)
     max_holding = d.number_input("Maximum holding sessions", 5, 90, 30, 5)
     fee = e.number_input("Brokerage + fees per side (%)", 0.0, 2.0, 0.40, 0.05)
-    st.caption("একই Pivot, target, holding period, fee ও date window Engine A-তে প্রযোজ্য। Engine B-তে যেসব rule এখনো operationally নির্ধারিত নয়, সেগুলো REVIEW_REQUIRED থাকবে।")
+    st.caption("একই Pivot, target, holding period, fee ও date window দুই Engine-এ প্রযোজ্য। Custom Engine-এ Traditional execution অপরিবর্তিত; শুধু সংশ্লিষ্ট Demand Zone-এর Core 7/7 Gate অতিরিক্তভাবে বাধ্যতামূলক। Optional 6 ও Episode 18-এর বিস্তারিত Gap formula আলাদা REVIEW_REQUIRED থাকবে।")
 
 st.info(
     "Custom Engine Traditional SMC-এর একই Entry, Stop Loss, Target, Exit ও Trade Management ব্যবহার করে। একমাত্র অতিরিক্ত শর্ত হলো সংশ্লিষ্ট Demand Zone-কে signal candle-এর সময় Core 7/7 পাস করতে হবে। Optional 6 কেবল অতিরিক্ত score; Core Gate-এর বিকল্প নয়।"
@@ -357,9 +357,9 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                 st.dataframe(zones[outcome_cols],use_container_width=True,hide_index=True)
             else: st.info("No zone candidates.")
             st.markdown("**4. Entry & Stop Loss Comparison**")
-            st.info("Custom SMC V2: Core-qualified zones are identified. Exact DSE tick buffer and complete executable entry policy remain REVIEW_REQUIRED; use the Position Sizing Calculator once Entry and Stop Loss are defined.")
+            st.info("Custom SMC V2: Core 7/7 পাস করা Demand Zone-সংশ্লিষ্ট Traditional signal-গুলো একই baseline Entry ও Stop Loss নিয়মে ট্রেড হবে। Custom Engine আলাদা কোনো tick buffer বা নতুন Entry rule যোগ করে না।")
             st.markdown("**5. Risk-to-Reward Comparison**")
-            st.info("Custom SMC V2: Position sizing uses Capital × Risk% ÷ |Entry − SL|. Target/exit policy remains REVIEW_REQUIRED.")
+            st.info("Custom SMC V2: Target, Exit, holding period ও trade management Traditional baseline থেকে অপরিবর্তিতভাবে নেওয়া হয়। Position sizing calculator আলাদা সহায়ক হিসাব; এটি backtest execution বদলায় না।")
             st.markdown("**6. Trade-by-Trade Backtest**")
             if not trades.empty: st.dataframe(trades,use_container_width=True,hide_index=True)
             else: st.info("Traditional SMC: no qualifying trades in this sample.")
@@ -386,7 +386,7 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                 "Load errors": report["load_errors"],
             })
 
-    st.caption("Comparison integrity: same source rows/date range are passed to both engines. Traditional baseline metrics are its own rule-based proxy, not a claim to represent every discretionary SMC method. Custom trade metrics remain unavailable until the outstanding approved-rule operational gaps are resolved.")
+    st.caption("Comparison integrity: একই source rows/date range দুই Engine-এ ব্যবহৃত। Custom Engine-এর Trade Metrics হলো Traditional baseline execution-এর উপর Demand Zone Core 7/7 filter প্রয়োগের ফল। Optional 6 ও বিস্তারিত Gap formula আলাদা REVIEW_REQUIRED; এগুলো Core 7/7 বা inherited trade execution-এর বিকল্প নয়। Traditional baseline একটি deterministic long-only proxy, সব discretionary SMC পদ্ধতির প্রতিনিধিত্ব নয়।")
 else:
     st.info("প্রথমে শেয়ার নির্বাচন করে ‘Run Both Engines on Same Data’ চাপুন।")
 
