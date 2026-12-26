@@ -41,6 +41,6 @@ def run_traditional_engine(data, *, pivot_left=3, pivot_right=3,
             "Trade execution is long-only; bearish short-side trades are not implemented.",
             "Daily OHLC cannot resolve intrabar order; same-bar stop/target collision uses conservative stop-first.",
             "EQH/EQL tolerance and rolling dealing-range lookback are experimental diagnostics, not universal SMC thresholds.",
-            "The fixed 2R target and next-session entry are comparison assumptions, not a claim that these are universal Traditional SMC rules."]}
+            "The fixed 2R target and next-session entry are comparison assumptions, not a claim that these are universal Traditional SMC rules."]
     }
     return result
