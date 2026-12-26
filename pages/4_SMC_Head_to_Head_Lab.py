@@ -1,0 +1,313 @@
+import streamlit as st
+import pandas as pd
+import numpy as np
+
+from traditional_smc_engine import run_traditional_engine
+from custom_smc_engine import run_custom_engine
+from storage import load_supabase_history, load_r2_history, get_symbols_with_history
+
+st.set_page_config(page_title="SMC Head-to-Head Lab", page_icon="⚖️", layout="wide")
+st.title("⚖️ Traditional SMC vs Our Custom SMC")
+st.caption("Same DSE share • same daily OHLCV • same date window • independent rule sets")
+
+st.info(
+    "এই Lab-এ দুটি আলাদা Engine পাশাপাশি পরীক্ষা করা হবে। Engine A বর্তমানে বিদ্যমান causal Traditional-SMC baseline "
+    "(liquidity sweep + BOS/CHoCH + displacement + bearish Order Block reference); Engine B আমাদের অনুমোদিত "
+    "Custom Rule Book-এর zone evidence পরীক্ষা করে। অসম্পূর্ণ Custom Entry/Exit rules অনুমান করে Trade Metrics বানানো হবে না।"
+)
+
+@st.cache_data(ttl=300, show_spinner=False)
+def load_symbol(symbol):
+    # Supabase is the authoritative primary store; B2 is fallback only.
+    # Do not merge two potentially conflicting sources or silently overwrite dates.
+    errors=[]
+    for label,loader in (("Supabase",load_supabase_history),("B2 archive",load_r2_history)):
+        try:
+            df=loader(symbol)
+            if df is not None and not df.empty:
+                data=df.copy()
+                data["Date"]=pd.to_datetime(data["Date"],errors="coerce",utc=True)
+                for col in ["Open","High","Low","Close","Volume"]:
+                    data[col]=pd.to_numeric(data[col],errors="coerce")
+                return data, [label], errors
+        except Exception as exc:
+            errors.append(f"{label}: {exc}")
+    return pd.DataFrame(columns=["Date","Open","High","Low","Close","Volume"]), [], errors
+
+try:
+    symbols = sorted(set(str(s).upper() for s in get_symbols_with_history()))
+except Exception as exc:
+    symbols = []
+    st.error(f"Share universe load failed: {exc}")
+
+if not symbols:
+    st.error("History-সহ DSE share list পাওয়া যায়নি। Supabase connection ও symbol table পরীক্ষা করুন।")
+    st.stop()
+
+mode = st.radio("পরীক্ষার ধরন", ["একটি শেয়ার", "একাধিক শেয়ার"], horizontal=True)
+if mode == "একটি শেয়ার":
+    selected = [st.selectbox("DSE Share", symbols)]
+else:
+    selected = st.multiselect("DSE Shares", symbols, default=symbols[:min(10, len(symbols))])
+    st.caption(f"নির্বাচিত শেয়ার: {len(selected)}")
+
+with st.expander("Common test settings", expanded=True):
+    a, b, c = st.columns(3)
+    pivot_left = a.number_input("Pivot left bars", 2, 10, 3, 1)
+    pivot_right = b.number_input("Pivot confirmation bars", 2, 10, 3, 1)
+    target_r = c.number_input("Traditional baseline target (R)", 1.0, 5.0, 2.0, 0.25)
+    d, e = st.columns(2)
+    max_holding = d.number_input("Maximum holding sessions", 5, 90, 30, 5)
+    fee = e.number_input("Brokerage + fees per side (%)", 0.0, 2.0, 0.40, 0.05)
+    st.caption("একই Pivot, target, holding period, fee ও date window Engine A-তে প্রযোজ্য। Engine B-তে যেসব rule এখনো operationally নির্ধারিত নয়, সেগুলো REVIEW_REQUIRED থাকবে।")
+
+st.warning(
+    "গুরুত্বপূর্ণ: Custom Rule Book-এ DSE tick-size schedule, Time-at-Base 2/2 operational definition, "
+    "সম্পূর্ণ invalidation/exit এবং target policy এখনো চূড়ান্ত নয়। তাই Custom Engine-এর Win Rate, RR, PF, "
+    "Net Return ও Drawdown আপাতত N/A থাকবে—এগুলো শূন্য বা কল্পিত ফল নয়।"
+)
+
+def fmt(value, suffix=""):
+    if value is None or (isinstance(value, float) and not np.isfinite(value)):
+        return "—"
+    try:
+        if pd.isna(value):
+            return "—"
+    except Exception:
+        pass
+    return f"{value}{suffix}"
+
+def traditional_metrics(result):
+    s = result.get("summary", {})
+    return {
+        "Trades / Setups": int(s.get("trade_count", 0)),
+        "Win Rate": fmt(round(s["win_rate_pct"], 2), "%") if "win_rate_pct" in s else "N/A",
+        "Average R:R": fmt(round(s["average_r"], 2)) if "average_r" in s else "N/A",
+        "Profit Factor": fmt(round(s["profit_factor"], 2)) if "profit_factor" in s and np.isfinite(s["profit_factor"]) else ("∞" if s.get("profit_factor") == float("inf") else "N/A"),
+        "Net Return": fmt(round(s["net_equity_return_pct"], 2), "%") if "net_equity_return_pct" in s else "N/A",
+        "Max Drawdown": fmt(round(s["max_drawdown_pct"], 2), "%") if "max_drawdown_pct" in s else "N/A",
+    }
+
+def custom_metrics(report):
+    z = report.get("zones", pd.DataFrame())
+    demand = int((z["Side"] == "Demand").sum()) if not z.empty and "Side" in z else 0
+    supply = int((z["Side"] == "Supply").sum()) if not z.empty and "Side" in z else 0
+    return {
+        "Demand Zones Identified": demand,
+        "Supply Zones Identified": supply,
+        "Zone Candidates": demand + supply,
+        "Trade Metrics": "REVIEW_REQUIRED",
+        "Win Rate": "N/A",
+        "Average R:R": "N/A",
+        "Profit Factor": "N/A",
+        "Net Return": "N/A",
+        "Max Drawdown": "N/A",
+    }
+
+if st.button("Run Both Engines on Same Data", type="primary", disabled=not selected):
+    summaries, reports = [], {}
+    progress = st.progress(0)
+    status = st.empty()
+    for i, symbol in enumerate(selected):
+        status.write(f"একই ডেটায় দুই Engine চালানো হচ্ছে: {symbol} ({i + 1}/{len(selected)})")
+        raw, sources, errors = load_symbol(symbol)
+        if raw.empty:
+            summaries.append({"Symbol": symbol, "Data Rows": 0, "Data Sources": "None", "Status": "NO_DATA"})
+            progress.progress((i + 1) / len(selected))
+            continue
+
+        # Both engines receive the exact same validated date slice.
+        valid = raw.copy()
+        valid["Date"] = pd.to_datetime(valid["Date"], utc=True, errors="coerce")
+        valid = valid.dropna(subset=["Date"]).sort_values("Date").reset_index(drop=True)  # preserve duplicates for integrity audit
+        a_result = run_traditional_engine(
+            valid, pivot_left=int(pivot_left), pivot_right=int(pivot_right),
+            target_r=float(target_r), max_holding=int(max_holding),
+            fee_pct_per_side=float(fee)
+        )
+        b_result = run_custom_engine(valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right))
+        reports[symbol] = {
+            "traditional": a_result,
+            "custom": b_result,
+            "sources": sources,
+            "load_errors": errors,
+            "rows": len(valid),
+        }
+        am = traditional_metrics(a_result)
+        bm = custom_metrics(b_result)
+        z = b_result.get("zones", pd.DataFrame())
+        sm = b_result.get("summary", {})
+        trades = a_result.get("trades", pd.DataFrame())
+        summaries.append({
+            "Symbol": symbol,
+            "Data Rows": len(valid),
+            "First Date": str(valid["Date"].iloc[0].date()),
+            "Last Date": str(valid["Date"].iloc[-1].date()),
+            "Traditional Trades": am["Trades / Setups"],
+            "Traditional Win Rate": am["Win Rate"],
+            "Traditional Avg R": am["Average R:R"],
+            "Traditional PF": am["Profit Factor"],
+            "Traditional Net Return": am["Net Return"],
+            "Traditional Max DD": am["Max Drawdown"],
+            "Custom Demand Zones": bm["Demand Zones Identified"],
+            "Custom Supply Zones": bm["Supply Zones Identified"],
+            "Custom Trade Metrics": "REVIEW_REQUIRED",
+            "Data Sources": " + ".join(sources) or "None",
+            "Status": "BOTH ENGINES RAN; CUSTOM TRADE RULES INCOMPLETE",
+        })
+        progress.progress((i + 1) / len(selected))
+
+    st.session_state["smc_h2h_reports"] = reports
+    st.session_state["smc_h2h_summary"] = pd.DataFrame(summaries)
+    status.success("দুই Engine একই নির্বাচিত শেয়ারগুলোর ডেটায় চালানো হয়েছে।")
+
+summary = st.session_state.get("smc_h2h_summary")
+reports = st.session_state.get("smc_h2h_reports", {})
+if isinstance(summary, pd.DataFrame) and not summary.empty:
+    # Aggregate scorecard; unknown composite points and zone outcomes are not fabricated.
+    a_trade_frames=[r["traditional"].get("trades",pd.DataFrame()) for r in reports.values()]
+    a_trades=pd.concat([t for t in a_trade_frames if t is not None and not t.empty],ignore_index=True) if any(t is not None and not t.empty for t in a_trade_frames) else pd.DataFrame()
+    a_net=pd.to_numeric(a_trades.get("Net Return %",pd.Series(dtype=float)),errors="coerce")
+    a_r=pd.to_numeric(a_trades.get("R Multiple",pd.Series(dtype=float)),errors="coerce")
+    a_wins=int((a_net>0).sum()) if not a_trades.empty else 0
+    a_losses=abs(float(a_r[a_r<=0].sum())) if not a_trades.empty else 0.0
+    b_zone_frames=[r["custom"].get("zones",pd.DataFrame()) for r in reports.values()]
+    b_zones=pd.concat([z for z in b_zone_frames if z is not None and not z.empty],ignore_index=True) if any(z is not None and not z.empty for z in b_zone_frames) else pd.DataFrame()
+    b_demand=int((b_zones["Side"]=="Demand").sum()) if not b_zones.empty else 0
+    b_supply=int((b_zones["Side"]=="Supply").sum()) if not b_zones.empty else 0
+    scoreboard=pd.DataFrame([
+      {"Metric":"Total Main Points","Traditional SMC":"REVIEW_REQUIRED — no approved composite rubric","Our Custom SMC":"REVIEW_REQUIRED — no approved composite rubric"},
+      {"Metric":"Demand Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_demand},
+      {"Metric":"Supply Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_supply},
+      {"Metric":"Successful Zones","Traditional SMC":"REVIEW_REQUIRED — outcome definition unavailable","Our Custom SMC":"REVIEW_REQUIRED — outcome definition unavailable"},
+      {"Metric":"Zone Accuracy","Traditional SMC":"REVIEW_REQUIRED","Our Custom SMC":"REVIEW_REQUIRED"},
+      {"Metric":"Total Trades","Traditional SMC":len(a_trades),"Our Custom SMC":"N/A — qualification/exit unresolved"},
+      {"Metric":"Winning Trades","Traditional SMC":a_wins if not a_trades.empty else 0,"Our Custom SMC":"N/A"},
+      {"Metric":"Win Rate","Traditional SMC":round(a_wins/len(a_trades)*100,2) if not a_trades.empty else "N/A","Our Custom SMC":"N/A"},
+      {"Metric":"Average Risk:Reward (R)","Traditional SMC":round(float(a_r.mean()),2) if not a_r.empty else "N/A","Our Custom SMC":"N/A"},
+      {"Metric":"Profit Factor","Traditional SMC":round(float(a_r[a_r>0].sum()/a_losses),2) if a_losses>0 else ("∞" if not a_r.empty and a_r.gt(0).any() else "N/A"),"Our Custom SMC":"N/A"},
+      {"Metric":"Net Profit (%)","Traditional SMC":round(float(a_net.sum()),2) if not a_net.empty else "N/A","Our Custom SMC":"N/A"},
+      {"Metric":"Maximum Drawdown (%)","Traditional SMC":round(float(pd.to_numeric(a_trades.get("Drawdown %",pd.Series(dtype=float)),errors="coerce").min()),2) if not a_trades.empty else "N/A","Our Custom SMC":"N/A"},
+    ])
+    st.subheader("Main Performance Scoreboard — Traditional vs Custom")
+    st.dataframe(scoreboard,use_container_width=True,hide_index=True)
+    st.caption("N/A / REVIEW_REQUIRED মানে নিয়ম বা মাপ এখনো operational নয়; এটি শূন্য ফল নয়। Custom Engine-এর unresolved rules অনুমান করে trade metrics তৈরি করা হয়নি।")
+
+    st.subheader("Share-by-Share Comparison")
+    st.dataframe(summary, use_container_width=True, hide_index=True)
+    st.download_button("Download Main Comparison CSV", summary.to_csv(index=False).encode("utf-8"), "smc_head_to_head_summary.csv", "text/csv")
+
+    st.subheader("Detailed Engine Results")
+    for symbol, report in reports.items():
+        with st.expander(f"{symbol} — দুই Engine-এর বিস্তারিত ফলাফল", expanded=(len(reports) == 1)):
+            left_col, right_col = st.columns(2)
+            a_result = report["traditional"]
+            b_result = report["custom"]
+            a_summary = a_result.get("summary", {})
+            b_summary = b_result.get("summary", {})
+            zones = b_result.get("zones", pd.DataFrame())
+            trades = a_result.get("trades", pd.DataFrame())
+
+            with left_col:
+                st.markdown("### Engine A — Traditional SMC")
+                st.caption("Causal long-only baseline: sweep + BOS/CHoCH + displacement + bearish OB stop reference.")
+                cards = st.columns(3)
+                for card, label, key in zip(cards, ["Trades", "Win Rate", "Average R"], ["trade_count", "win_rate_pct", "average_r"]):
+                    value = a_summary.get(key)
+                    card.metric(label, fmt(round(value, 2) if isinstance(value, (float, int)) else value, "%" if key == "win_rate_pct" and value is not None else ""))
+                st.write({
+                    "Profit Factor": fmt(round(a_summary["profit_factor"], 2)) if "profit_factor" in a_summary and np.isfinite(a_summary["profit_factor"]) else "N/A",
+                    "Net Return %": fmt(round(a_summary["net_equity_return_pct"], 2)) if "net_equity_return_pct" in a_summary else "N/A",
+                    "Max Drawdown %": fmt(round(a_summary["max_drawdown_pct"], 2)) if "max_drawdown_pct" in a_summary else "N/A",
+                })
+                if not trades.empty:
+                    st.markdown("**Traditional SMC Trade Log**")
+                    st.dataframe(trades, use_container_width=True, hide_index=True)
+                    st.download_button(f"{symbol} Traditional Trades CSV", trades.to_csv(index=False).encode("utf-8"), f"{symbol}_traditional_smc_trades.csv", "text/csv", key=f"trad_{symbol}")
+
+            with right_col:
+                st.markdown("### Engine B — Our Custom SMC")
+                st.caption("Approved project rules: Demand/Supply zone candidates and rule evidence.")
+                demand = int((zones["Side"] == "Demand").sum()) if not zones.empty else 0
+                supply = int((zones["Side"] == "Supply").sum()) if not zones.empty else 0
+                cards = st.columns(3)
+                cards[0].metric("Demand Zones", demand)
+                cards[1].metric("Supply Zones", supply)
+                cards[2].metric("Total Zone Candidates", demand + supply)
+                st.write({
+                    "Win Rate": "N/A — Entry/Exit incomplete",
+                    "Average Risk:Reward": "N/A — target policy not approved",
+                    "Profit Factor": "N/A — no valid trade series",
+                    "Net Return": "N/A — no valid trade series",
+                    "Maximum Drawdown": "N/A — no valid trade series",
+                    "Rule Status": "CANDIDATE / REVIEW_REQUIRED",
+                })
+                if not zones.empty:
+                    st.markdown("**Custom Demand / Supply Zone Evidence**")
+                    st.dataframe(zones, use_container_width=True, hide_index=True)
+                    st.download_button(f"{symbol} Custom Zone Evidence CSV", zones.to_csv(index=False).encode("utf-8"), f"{symbol}_custom_zone_evidence.csv", "text/csv", key=f"zone_{symbol}")
+                if not b_result.get("structure", pd.DataFrame()).empty:
+                    st.markdown("**BOS / CHoCH Diagnostic Evidence**")
+                    st.dataframe(b_result["structure"], use_container_width=True, hide_index=True)
+                if not b_result.get("fvg", pd.DataFrame()).empty:
+                    st.markdown("**FVG Diagnostic Evidence**")
+                    st.dataframe(b_result["fvg"], use_container_width=True, hide_index=True)
+                if not b_result.get("liquidity", pd.DataFrame()).empty:
+                    st.markdown("**EQH / EQL Liquidity Pools (experimental tolerance)**")
+                    st.dataframe(b_result["liquidity"],use_container_width=True,hide_index=True)
+                if not b_result.get("order_blocks", pd.DataFrame()).empty:
+                    st.markdown("**Order Block Diagnostics**")
+                    st.dataframe(b_result["order_blocks"],use_container_width=True,hide_index=True)
+                st.markdown("**Premium / Discount Context (latest completed candle)**")
+                st.write(b_result.get("premium_discount",{}))
+
+            st.divider()
+            st.markdown("### Zone, Entry and Outcome Reports")
+            demand_zones=zones[zones["Side"]=="Demand"].copy() if not zones.empty and "Side" in zones else pd.DataFrame()
+            supply_zones=zones[zones["Side"]=="Supply"].copy() if not zones.empty and "Side" in zones else pd.DataFrame()
+            st.markdown("**1. Demand Zone Detection Report**")
+            if not demand_zones.empty: st.dataframe(demand_zones,use_container_width=True,hide_index=True)
+            else: st.info("No Demand Zone candidate detected.")
+            st.markdown("**2. Supply Zone Detection Report**")
+            if not supply_zones.empty: st.dataframe(supply_zones,use_container_width=True,hide_index=True)
+            else: st.info("No Supply Zone candidate detected.")
+            st.markdown("**3. Successful vs Failed Zone Report**")
+            st.caption("Zone success/failure requires an approved outcome and invalidation definition. Current evidence is shown without inventing a success label.")
+            if not zones.empty:
+                outcome_cols=[col for col in ["Side","Pattern","Base Start","Leg-out Date","Proximal","Distal","Price Achievement","First Retest","Completed Test Date","Freshness Status","Core 7/7 Status","Rule Status"] if col in zones]
+                st.dataframe(zones[outcome_cols],use_container_width=True,hide_index=True)
+            else: st.info("No zone candidates.")
+            st.markdown("**4. Entry & Stop Loss Comparison**")
+            st.info("Custom SMC: N/A — exact buffer/tick schedule and complete executable entry policy are not operationally resolved. Traditional baseline entry/stop values are available in its trade log above.")
+            st.markdown("**5. Risk-to-Reward Comparison**")
+            st.info("Custom SMC: N/A — approved target/exit policy is unresolved. Traditional baseline R multiples are shown in its trade log.")
+            st.markdown("**6. Trade-by-Trade Backtest**")
+            if not trades.empty: st.dataframe(trades,use_container_width=True,hide_index=True)
+            else: st.info("Traditional SMC: no qualifying trades in this sample.")
+            st.markdown("**7. Monthly Performance**")
+            if not trades.empty:
+                monthly=trades.copy()
+                monthly["Entry Date"]=pd.to_datetime(monthly["Entry Date"],errors="coerce",utc=True)
+                monthly=monthly.dropna(subset=["Entry Date"]).assign(Month=lambda d:d["Entry Date"].dt.strftime("%Y-%m"))
+                monthly_report=monthly.groupby("Month",as_index=False).agg(Trades=("R Multiple","count"),Net_Return_Pct=("Net Return %","sum"),Average_R=("R Multiple","mean"),Winning_Trades=("Net Return %",lambda s:int((pd.to_numeric(s,errors="coerce")>0).sum())))
+                st.dataframe(monthly_report,use_container_width=True,hide_index=True)
+            else: st.info("Monthly performance: Insufficient Data — no trades.")
+            st.markdown("**8. Drawdown & Net Profit Report**")
+            if not trades.empty:
+                draw_cols=[col for col in ["Entry Date","Exit Date","Net Return %","R Multiple","Equity After Trade","Drawdown %","Exit Reason"] if col in trades]
+                st.dataframe(trades[draw_cols],use_container_width=True,hide_index=True)
+            else: st.info("Drawdown / net profit: Insufficient Data — no trades.")
+
+            st.divider()
+            st.markdown("**Data Quality & Source Audit**")
+            st.write({
+                "Rows used by both engines": report["rows"],
+                "Sources": report["sources"],
+                "Custom data quality": b_result.get("data_quality", {}),
+                "Load errors": report["load_errors"],
+            })
+
+    st.caption("Comparison integrity: same source rows/date range are passed to both engines. Traditional baseline metrics are its own rule-based proxy, not a claim to represent every discretionary SMC method. Custom trade metrics remain unavailable until the outstanding approved-rule operational gaps are resolved.")
+else:
+    st.info("প্রথমে শেয়ার নির্বাচন করে ‘Run Both Engines on Same Data’ চাপুন।")
+

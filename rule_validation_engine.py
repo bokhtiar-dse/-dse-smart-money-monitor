@@ -68,11 +68,29 @@ def _find_zones(x, side):
     # A base candle uses the approved combined-wick > real-body condition.
     body=(x.Close-x.Open).abs(); upper=x.High-x[["Open","Close"]].max(axis=1); lower=x[["Open","Close"]].min(axis=1)-x.Low
     base=(upper+lower)>body
-    # A base group is a contiguous run. Group size has no fixed maximum.
+    # Expand each seed run using approved BC-C17: an adjacent candle wholly
+    # inside the existing base-group price envelope is included even when its
+    # combined wick is not greater than its body. No candle outside the envelope
+    # is admitted. This is a local structural rule, not a look-ahead signal.
     starts=np.where(base & ~base.shift(1,fill_value=False))[0]
-    for start in starts:
-        end=start
+    runs=[]
+    for seed in starts:
+        if any(a <= seed <= b for a,b in runs): continue
+        start=end=int(seed)
         while end+1<len(x) and bool(base.iloc[end+1]): end+=1
+        changed=True
+        while changed:
+            changed=False
+            env_hi=float(x.High.iloc[start:end+1].max())
+            env_lo=float(x.Low.iloc[start:end+1].min())
+            if start>0 and float(x.Low.iloc[start-1])>=env_lo and float(x.High.iloc[start-1])<=env_hi:
+                start-=1; changed=True
+            env_hi=float(x.High.iloc[start:end+1].max())
+            env_lo=float(x.Low.iloc[start:end+1].min())
+            if end+1<len(x) and float(x.Low.iloc[end+1])>=env_lo and float(x.High.iloc[end+1])<=env_hi:
+                end+=1; changed=True
+        runs.append((start,end))
+    for start,end in runs:
         if start==0 or end>=len(x)-1: continue
         pre=x.iloc[start-1]; post=x.iloc[end+1]
         legin_up=pre.Close>pre.Open; legin_dn=pre.Close<pre.Open

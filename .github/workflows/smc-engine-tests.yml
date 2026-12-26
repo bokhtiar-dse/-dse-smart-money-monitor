@@ -1,0 +1,22 @@
+name: SMC engine smoke tests
+
+on:
+  push:
+    branches: [feature/head-to-head-smc-engine-lab]
+  pull_request:
+    branches: [main]
+
+jobs:
+  engine-smoke-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pandas numpy pytest
+      - name: Compile engine modules
+        run: python -m compileall -q smc_core.py smc_backtest.py rule_validation_engine.py traditional_smc_engine.py custom_smc_engine.py pages/4_SMC_Head_to_Head_Lab.py
+      - name: Run synthetic software smoke tests
+        run: pytest -q tests/test_smc_engines.py
