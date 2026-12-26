@@ -18,24 +18,21 @@ st.info(
 
 @st.cache_data(ttl=300, show_spinner=False)
 def load_symbol(symbol):
-    frames, sources, errors = [], [], []
-    for label, loader in (("Supabase", load_supabase_history), ("B2 archive", load_r2_history)):
+    # Supabase is the authoritative primary store; B2 is fallback only.
+    # Do not merge two potentially conflicting sources or silently overwrite dates.
+    errors=[]
+    for label,loader in (("Supabase",load_supabase_history),("B2 archive",load_r2_history)):
         try:
-            df = loader(symbol)
+            df=loader(symbol)
             if df is not None and not df.empty:
-                frames.append(df)
-                sources.append(label)
+                data=df.copy()
+                data["Date"]=pd.to_datetime(data["Date"],errors="coerce",utc=True)
+                for col in ["Open","High","Low","Close","Volume"]:
+                    data[col]=pd.to_numeric(data[col],errors="coerce")
+                return data, [label], errors
         except Exception as exc:
             errors.append(f"{label}: {exc}")
-    if not frames:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"]), sources, errors
-    data = pd.concat(frames, ignore_index=True)
-    data["Date"] = pd.to_datetime(data["Date"], errors="coerce", utc=True)
-    for col in ["Open", "High", "Low", "Close", "Volume"]:
-        data[col] = pd.to_numeric(data[col], errors="coerce")
-    data = data.dropna(subset=["Date", "Open", "High", "Low", "Close", "Volume"])
-    data = data.sort_values("Date").drop_duplicates("Date", keep="last").reset_index(drop=True)
-    return data, sources, errors
+    return pd.DataFrame(columns=["Date","Open","High","Low","Close","Volume"]), [], errors
 
 try:
     symbols = sorted(set(str(s).upper() for s in get_symbols_with_history()))
