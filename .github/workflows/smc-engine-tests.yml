@@ -2,7 +2,7 @@ name: SMC engine smoke tests
 
 on:
   push:
-    branches: [feature/head-to-head-smc-engine-lab]
+    branches: [feature/head-to-head-smc-engine-lab, feature/custom-smc-7of7-qualification]
   pull_request:
     branches: [main]
 
@@ -17,6 +17,6 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install --upgrade pip pandas numpy pytest
       - name: Compile engine modules
-        run: python -m compileall -q smc_core.py smc_backtest.py rule_validation_engine.py traditional_smc_engine.py custom_smc_engine.py pages/4_SMC_Head_to_Head_Lab.py
+        run: python -m compileall -q smc_core.py smc_backtest.py rule_validation_engine.py traditional_smc_engine.py custom_smc_engine.py custom_smc_engine_v2.py pages/4_SMC_Head_to_Head_Lab.py
       - name: Run synthetic software smoke tests
         run: pytest -q tests/test_smc_engines.py
