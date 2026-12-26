@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from smc_core import run_standard_smc_core
-from rule_validation_engine import run_rule_validation
+from rule_validation_engine import run_rule_validation, validate_ohlcv
 
 try:
     from smc_backtest import run_smc_backtest
@@ -128,10 +128,14 @@ def calculate_position_size(trading_capital, entry_price, stop_loss,
 
 
 def _find_date_index(candles, value):
+    """Find an exact UTC candle date; tolerate unavailable/empty candle frames."""
+    if not isinstance(candles, pd.DataFrame) or candles.empty or "Date" not in candles.columns:
+        return None
     target = pd.to_datetime(value, utc=True, errors="coerce")
     if pd.isna(target):
         return None
-    matches = np.flatnonzero(candles["Date"].eq(target).to_numpy())
+    dates = pd.to_datetime(candles["Date"], utc=True, errors="coerce")
+    matches = np.flatnonzero(dates.eq(target).to_numpy())
     return int(matches[0]) if len(matches) else None
 
 
@@ -355,9 +359,16 @@ def run_custom_smc_engine_v2(
     # Do not run a second independent zone detector when its result is supplied.
     if isinstance(traditional_result, dict):
         rules = dict(traditional_result)
-        candles = rules.get("zone_candles", pd.DataFrame()).copy()
-        rules["candles"] = candles
+        candles = rules.get("zone_candles")
         traditional_zones = rules.get("zones", pd.DataFrame()).copy()
+        # The Traditional wrapper normally supplies zone_candles. Older cached
+        # results or partial results may omit it or provide a column-less frame.
+        # Rebuild the exact Rule Validation candle set from the same input rather
+        # than passing an unusable empty frame into historical date lookup.
+        if not isinstance(candles, pd.DataFrame) or "Date" not in candles.columns:
+            candles, _ = validate_ohlcv(frame.copy())
+        else:
+            candles = candles.copy()
     else:
         rules = run_rule_validation(
             frame.copy(), symbol=symbol,
@@ -365,6 +376,9 @@ def run_custom_smc_engine_v2(
         )
         candles = rules.get("candles", pd.DataFrame()).copy()
         traditional_zones = rules.get("zones", pd.DataFrame()).copy()
+        if "Date" not in candles.columns:
+            candles, _ = validate_ohlcv(frame.copy())
+    rules["candles"] = candles
     zones = _apply_core_scores(traditional_zones, candles)
     qualified = zones.loc[zones["Trade Qualified"].eq(True)].copy() if not zones.empty else pd.DataFrame()
 
