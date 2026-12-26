@@ -119,7 +119,7 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
         # Both engines receive the exact same validated date slice.
         valid = raw.copy()
         valid["Date"] = pd.to_datetime(valid["Date"], utc=True, errors="coerce")
-        valid = valid.dropna(subset=["Date"]).sort_values("Date").drop_duplicates("Date", keep="last")
+        valid = valid.dropna(subset=["Date"]).sort_values("Date").reset_index(drop=True)  # preserve duplicates for integrity audit
         a_result = run_traditional_engine(
             valid, pivot_left=int(pivot_left), pivot_right=int(pivot_right),
             target_r=float(target_r), max_holding=int(max_holding),
