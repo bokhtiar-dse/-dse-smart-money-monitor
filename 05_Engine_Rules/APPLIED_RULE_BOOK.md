@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 5.0  
+**Version:** 5.1  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -895,3 +895,38 @@
 4. ENT-01 কেবল TQ-CORE-001 অনুযায়ী Trade Qualified setup-এ প্রয়োগযোগ্য; Optional Technical Points দিয়ে Core 7/7 ঘাটতি পূরণ করা যাবে না।
 5. “সামান্য” Price Buffer-এর নির্দিষ্ট Tick/পরিমাণ, Gap-এর কারণে Entry অতিক্রম করে Open হওয়া, এবং বাস্তব order-fill handling এখনো নির্ধারিত নয়।
 6. এই Rule Technical Points, Freshness scoring, Zone Strength, Core 7/7 বা অন্য কোনো qualification gate পরিবর্তন করে না।
+
+
+### RM-PS-001 — Risk-Based Position Sizing Formula
+
+| Field | Details |
+|---|---|
+| Rule ID | RM-PS-001 |
+| Rule Title | Risk-Based Position Sizing / Quantity Calculation |
+| Exact Rule | প্রতিটি Trade-এর Quantity নির্ধারণ করতে প্রথমে Risk per Trade Amount হিসাব করতে হবে। Episode 10-এর বর্ণিত 1% Capital Risk অনুযায়ী Risk per Trade Amount = Trading Capital × 1%। এরপর Quantity = Risk per Trade Amount ÷ |Entry Price − Stop-loss Price|। অর্থাৎ, Quantity = (Trading Capital × 0.01) ÷ |Entry Price − Stop-loss Price|। |
+| Scope | Equity Cash Trading-এ Entry ও Stop-loss নির্ধারণের পর Risk-based position sizing / share quantity calculation |
+| Rationale / Source | Episode 10 — “Risk Management in Stock Market”; Position Sizing 15:10 onward; Risk-per-Trade quantity formula 17:18–18:00 |
+| Impact | Entry ও Stop-loss-এর মধ্যবর্তী Price Distance অনুযায়ী Quantity নির্ধারণ করে, যাতে নির্ধারিত Risk Amount-এর সঙ্গে সম্ভাব্য Stop-loss loss সামঞ্জস্যপূর্ণ থাকে। Stop-loss distance বেশি হলে Quantity কমবে; distance কম হলে Quantity বাড়বে। |
+| Risk Basis | Episode 10-এর উদাহরণে Capital-এর 1% হলো Risk per Trade-এর ভিত্তি। 1.5% ও 2% আলাদা progression / risk-category হিসেবে আলোচিত; এই Rule সেগুলোকে স্বয়ংক্রিয়ভাবে সক্রিয় করে না। |
+| Boundary | Formula-টি Entry ও Stop-loss-এর Price Difference ব্যবহার করে; Brokerage, fees, slippage, gap-through-stop, lot-size / board-lot rounding, liquidity এবং বাস্তব fill-price adjustment এই Formula-তে অন্তর্ভুক্ত নয়। Quantity গণনার ফল পূর্ণ Share-এ নামানোর operational convention ও এসব অতিরিক্ত খরচের treatment আলাদা specification / validation-এর বিষয়। |
+| Approval | User explicitly instructed: “রোল বুকে অ্যাড করে দাও” following the request to bring the Episode 10 Risk Management formula into the Rule Book. |
+| Approval Date | 2026-12-26 |
+| Effective Version | 5.1 |
+| Status | ACTIVE — approved Rule; implementation pending overall Rule Book completion |
+
+**Formula**
+
+\[
+\text{Risk per Trade Amount}=\text{Trading Capital}\times 1\%
+\]
+
+\[
+\text{Quantity}=\frac{\text{Risk per Trade Amount}}{|\text{Entry Price}-\text{Stop-loss Price}|}
+\]
+
+**Scope boundaries**
+1. Quantity হিসাবের আগে Entry Price এবং Stop-loss Price নির্ধারিত থাকতে হবে।
+2. Demand ও Supply—উভয় Trade-এর ক্ষেত্রে Entry ও Stop-loss-এর absolute Price Difference ব্যবহার করতে হবে।
+3. Risk per Trade Amount হলো সর্বোচ্চ পরিকল্পিত Stop-loss Risk; বাস্তব Gap, Slippage বা execution-এর কারণে প্রকৃত ক্ষতি বেশি হতে পারে।
+4. এই Rule Entry Type, Zone Qualification, Core 7/7, Freshness, Strength বা Technical Points পরিবর্তন করে না।
+5. এই Rule কোনো নির্দিষ্ট Risk–Reward minimum, monthly trade limit, বা 1.5% / 2% Risk Category স্বয়ংক্রিয়ভাবে অনুমোদন করে না; সেগুলো আলাদা Rule Review-এর বিষয়।
