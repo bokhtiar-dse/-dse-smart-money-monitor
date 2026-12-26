@@ -4,7 +4,9 @@ import pandas as pd
 from smc_core import run_standard_smc_core
 from traditional_smc_engine import run_traditional_engine
 from custom_smc_engine import run_custom_engine
-from custom_smc_engine_v2 import (\n    run_custom_smc_engine_v2, score_zone_core, calculate_position_size\n)
+from custom_smc_engine_v2 import (
+    run_custom_smc_engine_v2, score_zone_core, calculate_position_size
+)
 
 
 def sample_ohlcv(n=180):
