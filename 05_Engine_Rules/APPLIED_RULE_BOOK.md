@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 5.1  
+**Version:** 5.2  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -729,6 +729,40 @@
 - এই Rule কোনো Technical Point, Trade Score, Entry Signal বা Core 7/7 qualification change তৈরি করে না।
 - Timeframe alignment একা Trade-এর profitability নিশ্চিত করে না।
 
+### OPT-SCORE-001 — Optional Technical Score (6 Points)
+
+| Field | Details |
+|---|---|
+| Rule ID | OPT-SCORE-001 |
+| Rule Title | Optional Technical Score — Six Supporting Factors |
+| Exact Rule | Core Technical Score-এর বাইরে ছয়টি Optional Factor মূল্যায়ন করতে হবে। প্রতিটি Factor-এর সর্বোচ্চ মান ১ পয়েন্ট; সব মিলিয়ে Optional Score সর্বোচ্চ ৬ পয়েন্ট। Factor-গুলো হলো: (1) MLTFA — Multiple Timeframe Analysis, (2) EMA 20, (3) RSI, (4) Sector Support, (5) Origin, এবং (6) Trend। সংশ্লিষ্ট Factor Setup-কে সমর্থন করলে ১ পয়েন্ট, সমর্থন না করলে ০ পয়েন্ট গণনা হবে। |
+| Scope | Core 7/7-এর অতিরিক্ত supporting score; সর্বোচ্চ Optional 6 points |
+| Approval | User explicitly instructed to add the six-factor Optional Score list on 2026-12-26 |
+| Effective Version | 5.2 |
+| Status | ACTIVE — six categories and 1-point maximum per category approved; detailed indicator thresholds / measurement criteria remain subject to source review and validation |
+
+**Simple scoring list**
+
+| Optional Factor | Maximum |
+|---|---:|
+| MLTFA — Multiple Timeframe Analysis | 1 |
+| EMA 20 | 1 |
+| RSI | 1 |
+| Sector Support | 1 |
+| Origin | 1 |
+| Trend | 1 |
+| **Total Optional Score** | **6** |
+
+**Scope boundaries**
+1. Optional Score সর্বোচ্চ ৬; Core Score সর্বোচ্চ ৭। মোট Technical Points সর্বোচ্চ ১৩।
+2. Trade Qualified হতে Core Score অবশ্যই ৭/৭ হতে হবে। Optional Score কোনোভাবেই Core-এর ঘাটতি পূরণ করতে পারবে না।
+3. এই ছয়টি Factor আলাদা Optional Factor; Core Freshness, Strength বা Time at Base-এর পয়েন্ট হিসেবে গণনা করা যাবে না।
+4. একই বিষয়কে Core এবং Optional—দুই জায়গায় একই কারণে double-count করা যাবে না।
+5. EMA 20 ও RSI-এর নির্দিষ্ট threshold, MLTFA-এর alignment test, Sector Support-এর proxy, Origin-এর measurement এবং Trend-এর exact scoring condition এই Rule-এ নতুন করে নির্ধারণ করা হয়নি; এগুলো source review ও validation-এর বিষয়।
+6. এই Rule Entry Signal বা automatic Trade Approval তৈরি করে না এবং TQ-CORE-001 পরিবর্তন করে না।
+
+---
+
 ### TQ-CORE-001 — Mandatory Core 7/7 Trade Qualification Rule
 
 | Field | Details |
@@ -752,7 +786,7 @@
 
 ## 3. Change History
 
-| 5.0 | ব্যবহারকারীর স্পষ্ট নির্দেশে ENT-01 — Entry Type 1: Set & Forget যোগ করা হয়েছে। Demand/Supply-এর Entry ও Stop-loss placement, Core 7/7 gate এবং price-buffer formula-র সীমা স্পষ্ট করা হয়েছে। |
+| 5.2 | ব্যবহারকারীর স্পষ্ট নির্দেশে OPT-SCORE-001 যোগ করা হয়েছে: MLTFA, EMA 20, RSI, Sector Support, Origin ও Trend—প্রতিটি সর্বোচ্চ ১ পয়েন্ট; Optional Score সর্বোচ্চ ৬। Core 7/7 gate অপরিবর্তিত; বিস্তারিত indicator thresholds ও measurement criteria validation-এর জন্য খোলা রাখা হয়েছে। |\n| 5.1 | ব্যবহারকারীর স্পষ্ট নির্দেশে RM-PS-001 — Risk-Based Position Sizing Formula যোগ করা হয়েছে; Capital-এর 1% Risk এবং Entry–Stop-loss Price Difference দিয়ে Quantity নির্ধারণ। |\n| 5.0 | ব্যবহারকারীর স্পষ্ট নির্দেশে ENT-01 — Entry Type 1: Set & Forget যোগ করা হয়েছে। Demand/Supply-এর Entry ও Stop-loss placement, Core 7/7 gate এবং price-buffer formula-র সীমা স্পষ্ট করা হয়েছে। |
 
 | Version | Change |
 |---|---|
@@ -793,7 +827,7 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 5.0**
+**End of Applied Rule Book — Version 5.2**
 
 
 ### MTA-R03 — Curve-Based Location and Directional Bias
