@@ -160,13 +160,12 @@ def _completed_test_count(candles, side, proximal, legout_date, end_index=None):
     return count
 
 
-def _legout_evidence(candles, zone):
-    """Count consecutive directional exciting candles and detect a base-to-legout gap.
+def _legout_evidence(candles, zone, end_index=None):
+    """Count leg-out evidence using candles available at the requested as-of index.
 
-    Exciting anatomy follows the approved strict body/range > 50% definition.
-    Gap is a transparent non-overlap proxy between the Base envelope and first
-    Leg-out candle; the separate Episode 18 gap-zone-start refinement remains
-    a documented research limitation.
+    The first leg-out candle establishes the base-to-leg-out gap proxy. The
+    exciting-candle sequence is counted only through end_index, preventing
+    later candles from changing a historical signal's Core 7/7 qualification.
     """
     side = str(zone.get("Side", ""))
     base_end = _find_date_index(candles, zone.get("Base End"))
@@ -174,8 +173,12 @@ def _legout_evidence(candles, zone):
         return 0, False, "LEG_OUT_EVIDENCE_UNAVAILABLE"
 
     first = base_end + 1
+    last = len(candles) - 1 if end_index is None else min(len(candles) - 1, int(end_index))
+    if last < first:
+        return 0, False, "LEG_OUT_NOT_YET_AVAILABLE"
+
     count = 0
-    for i in range(first, len(candles)):
+    for i in range(first, last + 1):
         row = candles.iloc[i]
         candle_range = float(row["High"] - row["Low"])
         body = abs(float(row["Close"] - row["Open"]))
@@ -190,7 +193,9 @@ def _legout_evidence(candles, zone):
         else:
             break
 
-    base = candles.iloc[base_end - int(zone.get("Base Candles", 1)) + 1:base_end + 1]
+    base_count = int(zone.get("Base Candles", 1))
+    base_start = max(0, base_end - base_count + 1)
+    base = candles.iloc[base_start:base_end + 1]
     legout = candles.iloc[first]
     if side == "Demand":
         gap = float(legout["Low"]) > float(base["High"].max())
@@ -229,7 +234,9 @@ def _core7_allows_traditional_signal(candles, zones, signal_i, ob_i, backtest_ca
         if ob_high < zone_low or ob_low > zone_high:
             continue
 
-        exciting_count, gap, _ = _legout_evidence(candles, zone)
+        exciting_count, gap, _ = _legout_evidence(
+            candles, zone, end_index=candle_signal_i
+        )
         completed_tests = _completed_test_count(
             candles, "Demand", float(zone["Proximal"]),
             zone["Leg-out Date"], end_index=candle_signal_i
@@ -258,7 +265,9 @@ def _apply_core_scores(zones, candles):
         return out
     scored = []
     for _, zone in out.iterrows():
-        exciting_count, gap, gap_method = _legout_evidence(candles, zone)
+        exciting_count, gap, gap_method = _legout_evidence(
+            candles, zone, end_index=len(candles) - 1
+        )
         completed_tests = _completed_test_count(
             candles, str(zone["Side"]), float(zone["Proximal"]), zone["Leg-out Date"]
         )
