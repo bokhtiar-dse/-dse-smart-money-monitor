@@ -6,7 +6,7 @@ import streamlit.components.v1 as components
 
 from traditional_smc_engine import run_traditional_engine
 from custom_smc_engine_v2 import run_custom_smc_engine_v2, calculate_position_size
-from storage import load_supabase_history, load_r2_history, get_symbols_with_history
+from storage import load_supabase_history, load_r2_history, get_active_share_symbols
 
 st.set_page_config(page_title="SMC Head-to-Head Lab", page_icon="⚖️", layout="wide")
 st.title("⚖️ Traditional SMC vs Custom SMC Engine V2")
@@ -36,14 +36,19 @@ def load_symbol(symbol):
             errors.append(f"{label}: {exc}")
     return pd.DataFrame(columns=["Date","Open","High","Low","Close","Volume"]), [], errors
 
+# Share selector must read only the small registry table.
+# Do not query the historical-candle statistics view until the user runs a test.
 try:
-    symbols = sorted(set(str(s).upper() for s in get_symbols_with_history()))
+    symbols = sorted(set(str(s).upper() for s in get_active_share_symbols() if s))
 except Exception as exc:
     symbols = []
-    st.error(f"Share universe load failed: {exc}")
+    st.error(f"DSE share registry load failed: {exc}")
 
 if not symbols:
-    st.error("History-সহ DSE share list পাওয়া যায়নি। Supabase connection ও symbol table পরীক্ষা করুন।")
+    st.error(
+        "Active DSE share list পাওয়া যায়নি। Supabase-এর share_universe registry "
+        "এবং DSE Tradeable Symbol Registry পরীক্ষা করুন।"
+    )
     st.stop()
 
 mode = st.radio("পরীক্ষার ধরন", ["একটি শেয়ার", "একাধিক শেয়ার"], horizontal=True)
