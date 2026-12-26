@@ -167,7 +167,36 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
 summary = st.session_state.get("smc_h2h_summary")
 reports = st.session_state.get("smc_h2h_reports", {})
 if isinstance(summary, pd.DataFrame) and not summary.empty:
-    st.subheader("Main Performance Comparison — Share by Share")
+    # Aggregate scorecard; unknown composite points and zone outcomes are not fabricated.
+    a_trade_frames=[r["traditional"].get("trades",pd.DataFrame()) for r in reports.values()]
+    a_trades=pd.concat([t for t in a_trade_frames if t is not None and not t.empty],ignore_index=True) if any(t is not None and not t.empty for t in a_trade_frames) else pd.DataFrame()
+    a_net=pd.to_numeric(a_trades.get("Net Return %",pd.Series(dtype=float)),errors="coerce")
+    a_r=pd.to_numeric(a_trades.get("R Multiple",pd.Series(dtype=float)),errors="coerce")
+    a_wins=int((a_net>0).sum()) if not a_trades.empty else 0
+    a_losses=abs(float(a_r[a_r<=0].sum())) if not a_trades.empty else 0.0
+    b_zone_frames=[r["custom"].get("zones",pd.DataFrame()) for r in reports.values()]
+    b_zones=pd.concat([z for z in b_zone_frames if z is not None and not z.empty],ignore_index=True) if any(z is not None and not z.empty for z in b_zone_frames) else pd.DataFrame()
+    b_demand=int((b_zones["Side"]=="Demand").sum()) if not b_zones.empty else 0
+    b_supply=int((b_zones["Side"]=="Supply").sum()) if not b_zones.empty else 0
+    scoreboard=pd.DataFrame([
+      {"Metric":"Total Main Points","Traditional SMC":"REVIEW_REQUIRED — no approved composite rubric","Our Custom SMC":"REVIEW_REQUIRED — no approved composite rubric"},
+      {"Metric":"Demand Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_demand},
+      {"Metric":"Supply Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_supply},
+      {"Metric":"Successful Zones","Traditional SMC":"REVIEW_REQUIRED — outcome definition unavailable","Our Custom SMC":"REVIEW_REQUIRED — outcome definition unavailable"},
+      {"Metric":"Zone Accuracy","Traditional SMC":"REVIEW_REQUIRED","Our Custom SMC":"REVIEW_REQUIRED"},
+      {"Metric":"Total Trades","Traditional SMC":len(a_trades),"Our Custom SMC":"N/A — qualification/exit unresolved"},
+      {"Metric":"Winning Trades","Traditional SMC":a_wins if not a_trades.empty else 0,"Our Custom SMC":"N/A"},
+      {"Metric":"Win Rate","Traditional SMC":round(a_wins/len(a_trades)*100,2) if not a_trades.empty else "N/A","Our Custom SMC":"N/A"},
+      {"Metric":"Average Risk:Reward (R)","Traditional SMC":round(float(a_r.mean()),2) if not a_r.empty else "N/A","Our Custom SMC":"N/A"},
+      {"Metric":"Profit Factor","Traditional SMC":round(float(a_r[a_r>0].sum()/a_losses),2) if a_losses>0 else ("∞" if not a_r.empty and a_r.gt(0).any() else "N/A"),"Our Custom SMC":"N/A"},
+      {"Metric":"Net Profit (%)","Traditional SMC":round(float(a_net.sum()),2) if not a_net.empty else "N/A","Our Custom SMC":"N/A"},
+      {"Metric":"Maximum Drawdown (%)","Traditional SMC":round(float(pd.to_numeric(a_trades.get("Drawdown %",pd.Series(dtype=float)),errors="coerce").min()),2) if not a_trades.empty else "N/A","Our Custom SMC":"N/A"},
+    ])
+    st.subheader("Main Performance Scoreboard — Traditional vs Custom")
+    st.dataframe(scoreboard,use_container_width=True,hide_index=True)
+    st.caption("N/A / REVIEW_REQUIRED মানে নিয়ম বা মাপ এখনো operational নয়; এটি শূন্য ফল নয়। Custom Engine-এর unresolved rules অনুমান করে trade metrics তৈরি করা হয়নি।")
+
+    st.subheader("Share-by-Share Comparison")
     st.dataframe(summary, use_container_width=True, hide_index=True)
     st.download_button("Download Main Comparison CSV", summary.to_csv(index=False).encode("utf-8"), "smc_head_to_head_summary.csv", "text/csv")
 
