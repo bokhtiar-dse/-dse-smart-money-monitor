@@ -1,7 +1,7 @@
 # DSE Smart Money Monitor — Applied Rule Book
 
 **Document ID:** DSE-SMC-ARB-001  
-**Version:** 4.9  
+**Version:** 5.0  
 **Status:** ACTIVE REGISTER — explicitly approved Rules  
 **Purpose:** এখানে কেবল ব্যবহারকারীর স্পষ্ট অনুমোদন পাওয়া এবং বর্তমানে কার্যকর Rule রাখা হবে।
 
@@ -752,6 +752,8 @@
 
 ## 3. Change History
 
+| 5.0 | ব্যবহারকারীর স্পষ্ট নির্দেশে ENT-01 — Entry Type 1: Set & Forget যোগ করা হয়েছে। Demand/Supply-এর Entry ও Stop-loss placement, Core 7/7 gate এবং price-buffer formula-র সীমা স্পষ্ট করা হয়েছে। |
+
 | Version | Change |
 |---|---|
 | 2.0 | আগের Applied Rule/Entry সরিয়ে register নতুন করে শুরু করা হয়েছে। |
@@ -791,7 +793,7 @@
 - [Master Rulebook](DSE_SMART_MONEY_MONITOR_RULEBOOK.md)
 - [Engine Rules & Bypass Policy](ENGINE_RULES_AND_BYPASS_POLICY.md)
 
-**End of Applied Rule Book — Version 4.9**
+**End of Applied Rule Book — Version 5.0**
 
 
 ### MTA-R03 — Curve-Based Location and Directional Bias
@@ -867,3 +869,29 @@
 3. এই Rule কোনো Lower-Timeframe Zone-কে সব Higher-Timeframe Zone-এর ওপর স্বয়ংক্রিয়ভাবে প্রাধান্য দেয় না; একাধিক Higher-Timeframe Zone-এর প্রভাব আলাদা করে বিবেচ্য থাকবে।
 4. Freshness, Core 7/7 Trade Qualification, Technical Points, Entry Conditions এবং বিদ্যমান MTA Rules অপরিবর্তিত থাকবে।
 5. এই Rule কোনো Entry Signal, automatic Trade Approval বা scoring change তৈরি করে না।
+
+
+### ENT-01 — Entry Type 1: Set & Forget
+
+| Field | Details |
+|---|---|
+| Rule ID | ENT-01 |
+| Rule Title | Entry Type 1 — Set & Forget |
+| Exact Rule | Trade Qualified Demand Zone-এর ক্ষেত্রে Entry Zone-এর Proximal Line-এর সামান্য উপরে এবং Stop-loss Distal Line-এর সামান্য নিচে নির্ধারণ করতে হবে। Trade Qualified Supply Zone-এর ক্ষেত্রে বিপরীতভাবে Entry Proximal Line-এর সামান্য নিচে এবং Stop-loss Distal Line-এর সামান্য উপরে নির্ধারণ করতে হবে। Entry ও Stop-loss আগে থেকে নির্ধারণ করে Set & Forget পদ্ধতিতে Trade পরিচালনা করতে হবে; অতিরিক্ত Confirmation Candle-এর জন্য অপেক্ষা করা এই Entry Type-এর অংশ নয়। |
+| Scope | Demand ও Supply Zone-এর Entry Type 1 / Set & Forget Entry এবং Stop-loss placement |
+| Rationale / Source | Episode 9 — “Trading Style | How to Deal with Emotions | Trading in the Zone”; Type 1 আলোচনা আনুমানিক 20:19–20:50 এবং 26:35–27:58 |
+| Impact | Proximal ও Distal Line-ভিত্তিক pre-defined Entry এবং Stop-loss placement নির্ধারণ করে; Entry Type 2/3-এর Confirmation পদ্ধতি এতে অন্তর্ভুক্ত নয়। |
+| Qualification Gate | TQ-CORE-001 অপরিবর্তিত: কেবল Core 7/7 (Freshness 3/3, Strength 2/2, Time at Base 2/2) Trade Qualified। ENT-01 Core 7/7-এর বিকল্প নয় এবং কোনো কম স্কোরের Zone-কে Trade Qualified করে না। |
+| Boundary | “সামান্য উপরে/নিচে” কত Tick বা কী নির্দিষ্ট Price Buffer হবে, এই Rule তা নির্ধারণ করে না; buffer calculation আলাদা Research/Specification হিসেবে নির্ধারণ করতে হবে। এই Rule নিজে Target, position sizing, risk percentage বা order execution method নির্ধারণ করে না। |
+| Approval | User explicitly instructed: “এন্ট্রি টাইপটাইপ ওয়ান কে রোল হিসাবে এড করে ফেলো” |
+| Approval Date | 2026-12-26 |
+| Effective Version | 5.0 |
+| Status | ACTIVE — approved Rule; implementation pending overall Rule Book completion |
+
+**Scope boundaries**
+1. Entry Type 1-এর Demand Entry Proximal Line-এর সামান্য উপরে; Demand Stop-loss Distal Line-এর সামান্য নিচে।
+2. Supply-এর ক্ষেত্রে Entry ও Stop-loss placement Demand-এর বিপরীতমুখী।
+3. এটি Set & Forget পদ্ধতি; Type 2 বা Type 3-এর মতো Zone-এর ভেতরে Candle Close / পরবর্তী Candle Open / Zone Departure Confirmation অপেক্ষা করার নিয়ম এতে নেই।
+4. ENT-01 কেবল TQ-CORE-001 অনুযায়ী Trade Qualified setup-এ প্রয়োগযোগ্য; Optional Technical Points দিয়ে Core 7/7 ঘাটতি পূরণ করা যাবে না।
+5. “সামান্য” Price Buffer-এর নির্দিষ্ট Tick/পরিমাণ, Gap-এর কারণে Entry অতিক্রম করে Open হওয়া, এবং বাস্তব order-fill handling এখনো নির্ধারিত নয়।
+6. এই Rule Technical Points, Freshness scoring, Zone Strength, Core 7/7 বা অন্য কোনো qualification gate পরিবর্তন করে না।
