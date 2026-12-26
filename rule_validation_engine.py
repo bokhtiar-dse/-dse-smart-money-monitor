@@ -79,7 +79,7 @@ def _find_zones(x, side):
         body_post=abs(float(post.Close-post.Open)); rng_post=float(post.High-post.Low)
         exciting=(rng_post>0 and body_post/rng_post>0.5)
         if side=="Demand":
-            valid=legin_dn and post.Close>post.Open and exciting
+            valid=(legin_dn or legin_up) and post.Close>post.Open and exciting
             if not valid: continue
             pl=float(x.loc[start:end,["Open","Close"]].max(axis=1).max())
             dl=float(x.Low.iloc[start:end+1].min())
@@ -89,15 +89,15 @@ def _find_zones(x, side):
             for j in range(end+2,len(x)):
                 if x.Low.iloc[j]<=pl<=x.High.iloc[j]:
                     retest=j; end_measure=j-1; break
-            ach=max(0.0,float(x.High.iloc[end_measure:end_measure+1].max()-pl)) if end_measure>=end+1 else np.nan
+            ach=max(0.0,float(x.High.iloc[end+1:end_measure+1].max()-pl)) if end_measure>=end+1 else np.nan
             test_event=None
             if retest is not None:
-                for k in range(retest+1,len(x)):
+                for k in range(retest,len(x)):
                     if x.Close.iloc[k]>pl:
                         test_event=k; break
             zones.append({"Side":side,"Pattern":pattern,"Base Start":x.Date.iloc[start],"Base End":x.Date.iloc[end],"Leg-out Date":post.Date,"Proximal":pl,"Distal":dl,"Base Candles":end-start+1,"Price Achievement":ach,"First Retest":x.Date.iloc[retest] if retest is not None else pd.NaT,"Completed Test Date":x.Date.iloc[test_event] if test_event is not None else pd.NaT,"Rule Status":"CANDIDATE — REVIEW_REQUIRED","Rule IDs":"DZ-C01,C02,C04,C07 / BC-C05,EC-C01"})
         else:
-            valid=legin_up and post.Close<post.Open and exciting
+            valid=(legin_up or legin_dn) and post.Close<post.Open and exciting
             if not valid: continue
             pl=float(x.loc[start:end,["Open","Close"]].min(axis=1).min())
             dl=float(x.High.iloc[start:end+1].max())
@@ -106,10 +106,10 @@ def _find_zones(x, side):
             for j in range(end+2,len(x)):
                 if x.Low.iloc[j]<=pl<=x.High.iloc[j]:
                     retest=j; end_measure=j-1; break
-            ach=max(0.0,float(pl-x.Low.iloc[end_measure:end_measure+1].min())) if end_measure>=end+1 else np.nan
+            ach=max(0.0,float(pl-x.Low.iloc[end+1:end_measure+1].min())) if end_measure>=end+1 else np.nan
             test_event=None
             if retest is not None:
-                for k in range(retest+1,len(x)):
+                for k in range(retest,len(x)):
                     if x.Close.iloc[k]<pl:
                         test_event=k; break
             zones.append({"Side":side,"Pattern":pattern,"Base Start":x.Date.iloc[start],"Base End":x.Date.iloc[end],"Leg-out Date":post.Date,"Proximal":pl,"Distal":dl,"Base Candles":end-start+1,"Price Achievement":ach,"First Retest":x.Date.iloc[retest] if retest is not None else pd.NaT,"Completed Test Date":x.Date.iloc[test_event] if test_event is not None else pd.NaT,"Rule Status":"CANDIDATE — REVIEW_REQUIRED","Rule IDs":"SZ-C01,C02,C04,C07 / BC-C05,EC-C01"})
