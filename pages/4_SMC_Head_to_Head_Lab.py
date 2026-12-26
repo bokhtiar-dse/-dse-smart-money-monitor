@@ -1,6 +1,8 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+import json
+import streamlit.components.v1 as components
 
 from traditional_smc_engine import run_traditional_engine
 from custom_smc_engine_v2 import run_custom_smc_engine_v2, calculate_position_size
@@ -224,6 +226,42 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
     ])
     st.subheader("Main Performance Scoreboard — Traditional vs Custom")
     st.dataframe(scoreboard,use_container_width=True,hide_index=True)
+
+    # Copy the complete scoreboard as tab-separated text for easy pasting into
+    # spreadsheets, documents, or messages.
+    scoreboard_clipboard_text = scoreboard.to_csv(index=False, sep="\\t")
+    clipboard_html = f"""
+    <div style="font-family: sans-serif; padding: 2px 0;">
+      <button id="copy-scoreboard"
+        style="padding: 8px 14px; border: 1px solid #888; border-radius: 6px;
+               background: transparent; color: inherit; cursor: pointer; font-size: 14px;">
+        📋 Copy Main Performance Scoreboard
+      </button>
+      <span id="copy-status" style="margin-left: 10px; font-size: 13px;"></span>
+    </div>
+    <script>
+      const copyText = {json.dumps(scoreboard_clipboard_text)};
+      const button = document.getElementById("copy-scoreboard");
+      const status = document.getElementById("copy-status");
+      button.addEventListener("click", async () => {{
+        try {{
+          await navigator.clipboard.writeText(copyText);
+          status.textContent = "Copied!";
+        }} catch (err) {{
+          const area = document.createElement("textarea");
+          area.value = copyText;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          const copied = document.execCommand("copy");
+          area.remove();
+          status.textContent = copied ? "Copied!" : "Copy blocked by browser";
+        }}
+      }});
+    </script>
+    """
+    components.html(clipboard_html, height=48)
     st.caption("Core 7/7 হলো বাধ্যতামূলক Zone Qualification Gate। Gate পাস করার পর Entry/SL/Target/Exit Traditional SMC baseline থেকে একইভাবে নেওয়া হয়। Optional 6 কেবল অতিরিক্ত মূল্যায়ন; Gate-এর ঘাটতি পূরণ করে না।")
 
     st.subheader("Share-by-Share Comparison")
