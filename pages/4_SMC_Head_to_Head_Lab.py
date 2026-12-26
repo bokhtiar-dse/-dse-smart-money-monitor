@@ -120,11 +120,16 @@ def custom_metrics(report):
     s = report.get("summary", {}).get("trade_metrics", {})
     demand = int((z["Side"] == "Demand").sum()) if not z.empty and "Side" in z else 0
     supply = int((z["Side"] == "Supply").sum()) if not z.empty and "Side" in z else 0
+    diag = report.get("signal_diagnostics", {})
     return {
         "Demand Zones Identified": demand,
         "Supply Zones Identified": supply,
         "Zone Candidates": demand + supply,
         "Core 7/7 Qualified Zones": int(z["Trade Qualified"].eq(True).sum()) if not z.empty and "Trade Qualified" in z else 0,
+        "Raw Traditional Setup Signals": int(diag.get("raw_setup_signals", 0)),
+        "Signals Passed Core 7/7": int(diag.get("filter_passed_signals", 0)),
+        "Signals Rejected by Core 7/7": int(diag.get("filter_rejected_signals", 0)),
+        "Filter Status": "ACTIVE" if diag.get("filter_evaluated", False) else "NOT EVALUATED",
         "Optional 6 Score": "REVIEW_REQUIRED — supplementary only",
         "Trades / Setups": int(s.get("trade_count", len(trades))),
         "Trade Metrics": "CALCULATED — Traditional execution + Core 7/7 gate",
@@ -196,6 +201,10 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             "Custom Demand Zones": bm["Demand Zones Identified"],
             "Custom Supply Zones": bm["Supply Zones Identified"],
             "Core 7/7 Qualified Zones": bm["Core 7/7 Qualified Zones"],
+            "Raw Traditional Setup Signals": bm["Raw Traditional Setup Signals"],
+            "Signals Passed Core 7/7": bm["Signals Passed Core 7/7"],
+            "Signals Rejected by Core 7/7": bm["Signals Rejected by Core 7/7"],
+            "Core 7/7 Filter Status": bm["Filter Status"],
             "Optional 6 Score": "REVIEW_REQUIRED",
             "Custom Trades": bm["Trades / Setups"],
             "Custom Win Rate": bm["Win Rate"],
@@ -330,6 +339,16 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                 cards[0].metric("Demand Zones", demand)
                 cards[1].metric("Supply Zones", supply)
                 cards[2].metric("7/7 Qualified Zones", len(b_result.get("qualified_zones", pd.DataFrame())))
+                diag = b_result.get("signal_diagnostics", {})
+                st.markdown("**Core 7/7 Filter Diagnostics**")
+                st.write({
+                    "Filter Status": "ACTIVE" if diag.get("filter_evaluated", False) else "NOT EVALUATED",
+                    "Traditional raw setup signals before filter": diag.get("raw_setup_signals", 0),
+                    "Signals passed Core 7/7": diag.get("filter_passed_signals", 0),
+                    "Signals rejected by Core 7/7": diag.get("filter_rejected_signals", 0),
+                    "Qualified Demand Zones": len(b_result.get("qualified_zones", pd.DataFrame())),
+                    "Filter rule": "Freshness 3/3 + Strength 2/2 + Time at Base 2/2",
+                })
                 st.write({
                     "Win Rate": bm["Win Rate"],
                     "Average Risk:Reward": bm["Average R:R"],
