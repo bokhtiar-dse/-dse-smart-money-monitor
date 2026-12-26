@@ -112,6 +112,8 @@ def custom_metrics(report):
         "Demand Zones Identified": demand,
         "Supply Zones Identified": supply,
         "Zone Candidates": demand + supply,
+        "Core 7/7 Qualified Zones": int(z["Trade Qualified"].eq(True).sum()) if not z.empty and "Trade Qualified" in z else 0,
+        "Optional 6 Score": "REVIEW_REQUIRED",
         "Trade Metrics": "REVIEW_REQUIRED",
         "Win Rate": "N/A",
         "Average R:R": "N/A",
@@ -167,11 +169,11 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             "Traditional Max DD": am["Max Drawdown"],
             "Custom Demand Zones": bm["Demand Zones Identified"],
             "Custom Supply Zones": bm["Supply Zones Identified"],
-            "Core 7/7 Qualified Zones": int(report.get("summary", {}).get("core_qualified_zones", 0)),
-        "Optional 6 Score": "REVIEW_REQUIRED",
-        "Custom Trade Metrics": "REVIEW_REQUIRED",
+            "Core 7/7 Qualified Zones": bm["Core 7/7 Qualified Zones"],
+            "Optional 6 Score": "REVIEW_REQUIRED",
+            "Custom Trade Metrics": "REVIEW_REQUIRED",
             "Data Sources": " + ".join(sources) or "None",
-            "Status": "BOTH ENGINES RAN; CUSTOM TRADE RULES INCOMPLETE",
+            "Status": "CORE 7/7 SCORING ACTIVE; EXECUTION / OPTIONAL RULES REVIEW_REQUIRED",
         })
         progress.progress((i + 1) / len(selected))
 
@@ -260,7 +262,7 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                     "Profit Factor": "N/A — no valid trade series",
                     "Net Return": "N/A — no valid trade series",
                     "Maximum Drawdown": "N/A — no valid trade series",
-                    "Core 7/7 Gate": "MANDATORY — 3/3 + 2/2 + 2/2",
+                    "Core 7/7 Gate": "MANDATORY — Freshness 3/3 + Strength 2/2 + Time-at-Base 2/2",
                     "Qualified Zones": len(b_result.get("qualified_zones", pd.DataFrame())),
                     "Custom Trades": len(b_result.get("trades", pd.DataFrame())),
                     "Rule Status": b_result.get("engine", {}).get("trade_metrics_status", "REVIEW_REQUIRED"),
