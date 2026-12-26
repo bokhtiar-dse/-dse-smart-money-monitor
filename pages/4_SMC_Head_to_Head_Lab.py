@@ -201,6 +201,12 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
     b_zones=pd.concat([z for z in b_zone_frames if z is not None and not z.empty],ignore_index=True) if any(z is not None and not z.empty for z in b_zone_frames) else pd.DataFrame()
     b_demand=int((b_zones["Side"]=="Demand").sum()) if not b_zones.empty else 0
     b_supply=int((b_zones["Side"]=="Supply").sum()) if not b_zones.empty else 0
+    b_trade_frames=[r["custom"].get("trades",pd.DataFrame()) for r in reports.values()]
+    b_trades=pd.concat([t for t in b_trade_frames if t is not None and not t.empty],ignore_index=True) if any(t is not None and not t.empty for t in b_trade_frames) else pd.DataFrame()
+    b_net=pd.to_numeric(b_trades.get("Net Return %",pd.Series(dtype=float)),errors="coerce")
+    b_r=pd.to_numeric(b_trades.get("R Multiple",pd.Series(dtype=float)),errors="coerce")
+    b_wins=int((b_net>0).sum()) if not b_trades.empty else 0
+    b_losses=abs(float(b_r[b_r<=0].sum())) if not b_trades.empty else 0.0
     scoreboard=pd.DataFrame([
       {"Metric":"Core Qualification","Traditional SMC":"Independent Traditional rules","Our Custom SMC":"Mandatory 7/7 per zone"},
       {"Metric":"Demand Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_demand},
@@ -208,13 +214,13 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
       {"Metric":"Successful Zones","Traditional SMC":"REVIEW_REQUIRED — outcome definition unavailable","Our Custom SMC":"REVIEW_REQUIRED — outcome definition unavailable"},
       {"Metric":"Zone Accuracy","Traditional SMC":"REVIEW_REQUIRED","Our Custom SMC":"REVIEW_REQUIRED"},
       {"Metric":"Core 7/7 Qualified Zones","Traditional SMC":"N/A — separate scoring model","Our Custom SMC":int(len(b_zones[b_zones.get("Trade Qualified",pd.Series(dtype=bool)).eq(True)])) if not b_zones.empty else 0},
-      {"Metric":"Total Trades","Traditional SMC":len(a_trades),"Our Custom SMC":sum(len(r["custom"].get("trades",pd.DataFrame())) for r in reports.values())},
-      {"Metric":"Winning Trades","Traditional SMC":a_wins if not a_trades.empty else 0,"Our Custom SMC":sum(int((pd.to_numeric(r["custom"].get("trades",pd.DataFrame()).get("Net Return %",pd.Series(dtype=float)),errors="coerce")>0).sum()) for r in reports.values())},
-      {"Metric":"Win Rate","Traditional SMC":round(a_wins/len(a_trades)*100,2) if not a_trades.empty else "N/A","Our Custom SMC":round(sum(int((pd.to_numeric(r["custom"].get("trades",pd.DataFrame()).get("Net Return %",pd.Series(dtype=float)),errors="coerce")>0).sum()) for r in reports.values()) / max(1,sum(len(r["custom"].get("trades",pd.DataFrame())) for r in reports.values()))*100,2) if any(not r["custom"].get("trades",pd.DataFrame()).empty for r in reports.values()) else "N/A"},
-      {"Metric":"Average Risk:Reward (R)","Traditional SMC":round(float(a_r.mean()),2) if not a_r.empty else "N/A","Our Custom SMC":round(float(pd.concat([r["custom"].get("trades",pd.DataFrame()) for r in reports.values() if not r["custom"].get("trades",pd.DataFrame()).empty])["R Multiple"].mean()),2) if any(not r["custom"].get("trades",pd.DataFrame()).empty for r in reports.values()) else "N/A"},
-      {"Metric":"Profit Factor","Traditional SMC":round(float(a_r[a_r>0].sum()/a_losses),2) if a_losses>0 else ("∞" if not a_r.empty and a_r.gt(0).any() else "N/A"),"Our Custom SMC":"See per-share metrics"},
-      {"Metric":"Net Profit (%)","Traditional SMC":round(float(a_net.sum()),2) if not a_net.empty else "N/A","Our Custom SMC":"See per-share metrics"},
-      {"Metric":"Maximum Drawdown (%)","Traditional SMC":round(float(pd.to_numeric(a_trades.get("Drawdown %",pd.Series(dtype=float)),errors="coerce").min()),2) if not a_trades.empty else "N/A","Our Custom SMC":"See per-share metrics"},
+      {"Metric":"Total Trades","Traditional SMC":len(a_trades),"Our Custom SMC":len(b_trades)},
+      {"Metric":"Winning Trades","Traditional SMC":a_wins if not a_trades.empty else 0,"Our Custom SMC":b_wins},
+      {"Metric":"Win Rate","Traditional SMC":round(a_wins/len(a_trades)*100,2) if not a_trades.empty else "N/A","Our Custom SMC":round(b_wins/len(b_trades)*100,2) if not b_trades.empty else "N/A"},
+      {"Metric":"Average Risk:Reward (R)","Traditional SMC":round(float(a_r.mean()),2) if not a_r.empty else "N/A","Our Custom SMC":round(float(b_r.mean()),2) if not b_r.empty else "N/A"},
+      {"Metric":"Profit Factor","Traditional SMC":round(float(a_r[a_r>0].sum()/a_losses),2) if a_losses>0 else ("∞" if not a_r.empty and a_r.gt(0).any() else "N/A"),"Our Custom SMC":round(float(b_r[b_r>0].sum()/b_losses),2) if b_losses>0 else ("∞" if not b_r.empty and b_r.gt(0).any() else "N/A")},
+      {"Metric":"Net Profit (%)","Traditional SMC":round(float(a_net.sum()),2) if not a_net.empty else "N/A","Our Custom SMC":round(float(b_net.sum()),2) if not b_net.empty else "N/A"},
+      {"Metric":"Maximum Drawdown (%)","Traditional SMC":round(float(pd.to_numeric(a_trades.get("Drawdown %",pd.Series(dtype=float)),errors="coerce").min()),2) if not a_trades.empty else "N/A","Our Custom SMC":round(float(pd.to_numeric(b_trades.get("Drawdown %",pd.Series(dtype=float)),errors="coerce").min()),2) if not b_trades.empty else "N/A"},
     ])
     st.subheader("Main Performance Scoreboard — Traditional vs Custom")
     st.dataframe(scoreboard,use_container_width=True,hide_index=True)
