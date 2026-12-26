@@ -2,7 +2,7 @@
 
 **Version:** 3.0  
 **Branch:** `feature/custom-smc-engine-v2`  
-**Status:** Updated implementation; CI validation pending for Traditional execution inheritance.
+**Status:** Updated implementation; GitHub Actions compile and synthetic test workflow passed (run 51930419697). Live Supabase/Streamlit validation remains pending.
 
 ## Engine A — Traditional SMC
 - Remains unchanged by this implementation.
