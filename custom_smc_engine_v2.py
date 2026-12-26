@@ -339,7 +339,6 @@ def run_custom_smc_engine_v2(
         "liquidity": core.get("liquidity", pd.DataFrame()),
         "order_blocks": core.get("order_blocks", pd.DataFrame()),
         "premium_discount": core.get("premium_discount", {}),
-        "position_sizer": calculate_position_size,
         "summary": {
             **rules.get("summary", {}),
             "status": "CUSTOM_SMC_V2_CORE_7_OF_7",
