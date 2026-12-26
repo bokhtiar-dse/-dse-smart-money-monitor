@@ -3,17 +3,17 @@ import pandas as pd
 import numpy as np
 
 from traditional_smc_engine import run_traditional_engine
-from custom_smc_engine import run_custom_engine
+from custom_smc_engine_v2 import run_custom_smc_engine_v2, calculate_position_size
 from storage import load_supabase_history, load_r2_history, get_symbols_with_history
 
 st.set_page_config(page_title="SMC Head-to-Head Lab", page_icon="⚖️", layout="wide")
-st.title("⚖️ Traditional SMC vs Our Custom SMC")
+st.title("⚖️ Traditional SMC vs Custom SMC Engine V2")
 st.caption("Same DSE share • same daily OHLCV • same date window • independent rule sets")
 
 st.info(
     "এই Lab-এ দুটি আলাদা Engine পাশাপাশি পরীক্ষা করা হবে। Engine A বর্তমানে বিদ্যমান causal Traditional-SMC baseline "
     "(liquidity sweep + BOS/CHoCH + displacement + bearish Order Block reference); Engine B আমাদের অনুমোদিত "
-    "সম্পূর্ণ Traditional SMC core ব্যবহার করে; Approved Custom Rules যেখানে প্রযোজ্য সেখানে Traditional defaults override করে। Freshness 3/3 + Strength 2/2 + Time-at-Base 2/2 বাধ্যতামূলক Core 7/7 Gate। Optional points Gate-এর ঘাটতি পূরণ করতে পারবে না। Custom Rule না থাকলে Traditional SMC default fallback হবে।"
+    "Traditional SMC foundation-এর উপর Freshness 3/3 + Strength 2/2 + Time-at-Base 2/2 বাধ্যতামূলক Core 7/7 Gate প্রয়োগ করে। Optional 6 points অতিরিক্ত; Core-এর ঘাটতি পূরণ করতে পারবে না।"
 )
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -50,6 +50,22 @@ if mode == "একটি শেয়ার":
 else:
     selected = st.multiselect("DSE Shares", symbols, default=symbols[:min(10, len(symbols))])
     st.caption(f"নির্বাচিত শেয়ার: {len(selected)}")
+
+with st.expander("Custom Engine V2 — Position Sizing Calculator", expanded=False):
+    rc1, rc2, rc3, rc4 = st.columns(4)
+    capital_input = rc1.number_input("Trading Capital (Tk)", min_value=0.0, value=0.0, step=10000.0)
+    entry_input = rc2.number_input("Entry Price (Tk)", min_value=0.0, value=0.0, step=0.10)
+    stop_input = rc3.number_input("Stop Loss (Tk)", min_value=0.0, value=0.0, step=0.10)
+    risk_input = rc4.number_input("Risk per Trade (%)", min_value=0.1, max_value=5.0, value=1.0, step=0.1)
+    if capital_input > 0 and entry_input > 0 and stop_input > 0 and entry_input != stop_input:
+        sizing = calculate_position_size(capital_input, entry_input, stop_input, risk_input)
+        mc1, mc2, mc3 = st.columns(3)
+        mc1.metric("Risk Budget", f"Tk {sizing['Risk Budget']:,.2f}")
+        mc2.metric("Recommended Quantity", f"{sizing['Recommended Quantity']:,} shares")
+        mc3.metric("Actual Stop-Loss Risk", f"Tk {sizing['Actual Stop-Loss Risk']:,.2f}")
+        st.caption(f"Position value: Tk {sizing['Estimated Position Value']:,.2f} · Status: {sizing['Status']} · Fees/slippage excluded.")
+    else:
+        st.caption("Capital, Entry ও Stop Loss দিয়ে হিসাব চালান। Entry ও Stop Loss আলাদা হতে হবে।")
 
 with st.expander("Common test settings", expanded=True):
     a, b, c = st.columns(3)
@@ -125,7 +141,7 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             target_r=float(target_r), max_holding=int(max_holding),
             fee_pct_per_side=float(fee)
         )
-        b_result = run_custom_engine(valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right), target_r=float(target_r), max_holding=int(max_holding), fee_pct_per_side=float(fee))
+        b_result = run_custom_smc_engine_v2(valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right), target_r=float(target_r), max_holding=int(max_holding), fee_pct_per_side=float(fee), risk_pct=1.0)
         reports[symbol] = {
             "traditional": a_result,
             "custom": b_result,
@@ -151,7 +167,9 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             "Traditional Max DD": am["Max Drawdown"],
             "Custom Demand Zones": bm["Demand Zones Identified"],
             "Custom Supply Zones": bm["Supply Zones Identified"],
-            "Custom Trade Metrics": "REVIEW_REQUIRED",
+            "Core 7/7 Qualified Zones": int(report.get("summary", {}).get("core_qualified_zones", 0)),
+        "Optional 6 Score": "REVIEW_REQUIRED",
+        "Custom Trade Metrics": "REVIEW_REQUIRED",
             "Data Sources": " + ".join(sources) or "None",
             "Status": "BOTH ENGINES RAN; CUSTOM TRADE RULES INCOMPLETE",
         })
@@ -176,12 +194,13 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
     b_demand=int((b_zones["Side"]=="Demand").sum()) if not b_zones.empty else 0
     b_supply=int((b_zones["Side"]=="Supply").sum()) if not b_zones.empty else 0
     scoreboard=pd.DataFrame([
-      {"Metric":"Total Main Points","Traditional SMC":"REVIEW_REQUIRED — no approved composite rubric","Our Custom SMC":"REVIEW_REQUIRED — no approved composite rubric"},
+      {"Metric":"Core Qualification","Traditional SMC":"Independent Traditional rules","Our Custom SMC":"Mandatory 7/7 per zone"},
       {"Metric":"Demand Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_demand},
       {"Metric":"Supply Zones Identified","Traditional SMC":"N/A — no validated standard-zone counter","Our Custom SMC":b_supply},
       {"Metric":"Successful Zones","Traditional SMC":"REVIEW_REQUIRED — outcome definition unavailable","Our Custom SMC":"REVIEW_REQUIRED — outcome definition unavailable"},
       {"Metric":"Zone Accuracy","Traditional SMC":"REVIEW_REQUIRED","Our Custom SMC":"REVIEW_REQUIRED"},
-      {"Metric":"Total Trades","Traditional SMC":len(a_trades),"Our Custom SMC":"N/A — qualification/exit unresolved"},
+      {"Metric":"Core 7/7 Qualified Zones","Traditional SMC":"N/A — separate scoring model","Our Custom SMC":int(len(b_zones[b_zones.get("Trade Qualified",pd.Series(dtype=bool)).eq(True)])) if not b_zones.empty else 0},
+      {"Metric":"Total Trades","Traditional SMC":len(a_trades),"Our Custom SMC":"N/A — entry/exit execution pending"},
       {"Metric":"Winning Trades","Traditional SMC":a_wins if not a_trades.empty else 0,"Our Custom SMC":"N/A"},
       {"Metric":"Win Rate","Traditional SMC":round(a_wins/len(a_trades)*100,2) if not a_trades.empty else "N/A","Our Custom SMC":"N/A"},
       {"Metric":"Average Risk:Reward (R)","Traditional SMC":round(float(a_r.mean()),2) if not a_r.empty else "N/A","Our Custom SMC":"N/A"},
@@ -191,7 +210,7 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
     ])
     st.subheader("Main Performance Scoreboard — Traditional vs Custom")
     st.dataframe(scoreboard,use_container_width=True,hide_index=True)
-    st.caption("N/A / REVIEW_REQUIRED মানে নিয়ম বা মাপ এখনো operational নয়; এটি শূন্য ফল নয়। Custom Engine-এর unresolved rules অনুমান করে trade metrics তৈরি করা হয়নি।")
+    st.caption("Core 7/7 score zone qualification; এটি entry signal নয়। Optional criteria বা unresolved execution rules অনুমান করে কোনো Custom trade metrics তৈরি করা হয়নি।")
 
     st.subheader("Share-by-Share Comparison")
     st.dataframe(summary, use_container_width=True, hide_index=True)
@@ -226,7 +245,7 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                     st.download_button(f"{symbol} Traditional Trades CSV", trades.to_csv(index=False).encode("utf-8"), f"{symbol}_traditional_smc_trades.csv", "text/csv", key=f"trad_{symbol}")
 
             with right_col:
-                st.markdown("### Engine B — Our Custom SMC")
+                st.markdown("### Engine B — Custom SMC Engine V2")
                 st.caption("Traditional SMC core + Approved Custom Rules + mandatory Core 7/7 qualification gate.")
                 demand = int((zones["Side"] == "Demand").sum()) if not zones.empty else 0
                 supply = int((zones["Side"] == "Supply").sum()) if not zones.empty else 0
@@ -244,7 +263,8 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
                     "Core 7/7 Gate": "MANDATORY — 3/3 + 2/2 + 2/2",
                     "Qualified Zones": len(b_result.get("qualified_zones", pd.DataFrame())),
                     "Custom Trades": len(b_result.get("trades", pd.DataFrame())),
-                    "Rule Status": "REVIEW_REQUIRED — Time-at-Base 2/2 definition unresolved",
+                    "Rule Status": b_result.get("engine", {}).get("trade_metrics_status", "REVIEW_REQUIRED"),
+                    "Optional 6": b_result.get("engine", {}).get("optional_score_status", "REVIEW_REQUIRED"),
                 })
                 if not b_result.get("traditional_fallback_candidates", pd.DataFrame()).empty:
                     st.markdown("**Traditional Default Fallback — Candidate Trades (NOT Custom Trades)**")
@@ -281,13 +301,13 @@ if isinstance(summary, pd.DataFrame) and not summary.empty:
             st.markdown("**3. Successful vs Failed Zone Report**")
             st.caption("Zone success/failure requires an approved outcome and invalidation definition. Current evidence is shown without inventing a success label.")
             if not zones.empty:
-                outcome_cols=[col for col in ["Side","Pattern","Base Start","Leg-out Date","Proximal","Distal","Price Achievement","First Retest","Completed Test Date","Freshness Status","Core 7/7 Status","Rule Status"] if col in zones]
+                outcome_cols=[col for col in ["Side","Pattern","Base Start","Leg-out Date","Proximal","Distal","Price Achievement","First Retest","Completed Test Date","Freshness Status","Freshness Score","Strength Score","Time at Base Score","Core Score","Core 7/7 Status","Trade Qualified","Rule Status"] if col in zones]
                 st.dataframe(zones[outcome_cols],use_container_width=True,hide_index=True)
             else: st.info("No zone candidates.")
             st.markdown("**4. Entry & Stop Loss Comparison**")
-            st.info("Custom SMC: N/A — exact buffer/tick schedule and complete executable entry policy are not operationally resolved. Traditional baseline entry/stop values are available in its trade log above.")
+            st.info("Custom SMC V2: Core-qualified zones are identified. Exact DSE tick buffer and complete executable entry policy remain REVIEW_REQUIRED; use the Position Sizing Calculator once Entry and Stop Loss are defined.")
             st.markdown("**5. Risk-to-Reward Comparison**")
-            st.info("Custom SMC: N/A — approved target/exit policy is unresolved. Traditional baseline R multiples are shown in its trade log.")
+            st.info("Custom SMC V2: Position sizing uses Capital × Risk% ÷ |Entry − SL|. Target/exit policy remains REVIEW_REQUIRED.")
             st.markdown("**6. Trade-by-Trade Backtest**")
             if not trades.empty: st.dataframe(trades,use_container_width=True,hide_index=True)
             else: st.info("Traditional SMC: no qualifying trades in this sample.")
