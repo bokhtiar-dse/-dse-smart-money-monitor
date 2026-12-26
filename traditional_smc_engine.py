@@ -8,6 +8,8 @@ SMC implementation or full bearish short-side engine.
 from __future__ import annotations
 from smc_core import run_standard_smc_core
 from smc_backtest import run_smc_backtest, run_smc_backtest_ob_retest
+from rule_validation_engine import run_rule_validation
+import pandas as pd
 
 ENGINE_ID="TRADITIONAL_SMC"
 ENGINE_VERSION="2.0.0"
@@ -27,6 +29,10 @@ def run_traditional_engine(data, *, pivot_left=3, pivot_right=3,
     result=runner(data.copy(),pivot_left=int(pivot_left),pivot_right=int(pivot_right),
         target_r=float(target_r),max_holding=int(max_holding),
         fee_pct_per_side=float(fee_pct_per_side))
+    zone_evidence=run_rule_validation(data.copy(), pivot_left=pivot_left, pivot_right=pivot_right)
+    result["zones"]=zone_evidence.get("zones", pd.DataFrame())
+    result["zone_candles"]=zone_evidence.get("candles", pd.DataFrame())
+    result["zone_data_quality"]=zone_evidence.get("data_quality", {})
     result["standard_core"]=core
     result["structure"]=core["structure"]
     result["fvg"]=core["fvg"]
