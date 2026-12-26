@@ -311,6 +311,7 @@ def run_custom_smc_engine_v2(
     dealing_range_lookback=50,
     risk_pct=1.0,
     as_of_date=None,
+    traditional_result=None,
 ):
     """Run Traditional diagnostic foundation plus explicit Custom Core 7/7.
 
@@ -337,12 +338,22 @@ def run_custom_smc_engine_v2(
         ob_lookback=ob_lookback,
         dealing_range_lookback=dealing_range_lookback,
     )
+    # Traditional Engine is the single source of Demand/Supply zone identity.
     rules = run_rule_validation(
         frame.copy(), symbol=symbol,
         pivot_left=pivot_left, pivot_right=pivot_right,
     )
-    candles = rules.get("candles", pd.DataFrame()).copy()
-    zones = _apply_core_scores(rules.get("zones", pd.DataFrame()), candles)
+    candles = (
+        traditional_result.get("zone_candles", pd.DataFrame()).copy()
+        if isinstance(traditional_result, dict)
+        else rules.get("candles", pd.DataFrame()).copy()
+    )
+    traditional_zones = (
+        traditional_result.get("zones", pd.DataFrame()).copy()
+        if isinstance(traditional_result, dict)
+        else rules.get("zones", pd.DataFrame()).copy()
+    )
+    zones = _apply_core_scores(traditional_zones, candles)
     qualified = zones.loc[zones["Trade Qualified"].eq(True)].copy() if not zones.empty else pd.DataFrame()
 
     # Custom trades use the same Traditional SMC setup, entry, stop, target,
@@ -378,7 +389,7 @@ def run_custom_smc_engine_v2(
             "id": ENGINE_ID,
             "version": ENGINE_VERSION,
             "label": ENGINE_LABEL,
-            "architecture": "Traditional SMC diagnostic foundation + explicit Custom Core 7/7 + Optional 6 + risk sizing",
+            "architecture": "Traditional Engine zone detection → same zones scored by Core 7/7 → identical Traditional execution backtest",
             "core_gate": {
                 "freshness": 3.0,
                 "strength": 2.0,
@@ -394,7 +405,7 @@ def run_custom_smc_engine_v2(
                 "quantity_formula": "floor(Risk Budget / abs(Entry Price − Stop Loss))",
                 "cash_affordability_cap": True,
             },
-            "trade_metrics_status": "EXECUTED — Traditional SMC entry/stop/target/exit rules with mandatory Custom Core 7/7 gate",
+            "trade_metrics_status": "EXECUTED — shared Traditional zones and execution rules filtered by mandatory Custom Core 7/7 gate",
             "execution_inherited_from": "run_smc_backtest — same baseline entry, stop, target, exit and trade management as Traditional Engine",
             "limitations": [
                 "The six Optional criteria are visible but not assigned guessed scores.",
