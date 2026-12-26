@@ -1,40 +1,92 @@
-# Head-to-Head SMC Engines — Architecture and Test Readiness
+# Traditional SMC vs Custom SMC Engine V2 — Architecture
 
-**Branch:** `feature/head-to-head-smc-engine-lab`  
-**Status:** Experimental implementation; not production-ready until runtime tests pass.
+**Version:** 3.0  
+**Branch:** `feature/custom-smc-engine-v2`  
+**Status:** Updated implementation; GitHub Actions compile and synthetic test workflow passed (run 51930419697). Live Supabase/Streamlit validation remains pending.
 
 ## Engine A — Traditional SMC
-- Shared causal Standard-SMC diagnostics: confirmed swing structure, BOS/CHoCH, FVG, Order Block references, EQH/EQL liquidity pools, rolling premium/discount.
-- Existing mechanical trade baseline: bullish liquidity sweep + confirmed BOS/CHoCH + displacement + bearish-candle OB reference.
-- Long-only trade execution in this version. It is a deterministic baseline proxy, not a complete encoding of all discretionary Traditional SMC practice.
-- Experimental assumptions (not universal rules): equal-level tolerance, lookback windows, fixed target R, next-session entry, stop-first same-bar collision.
+- Remains unchanged by this implementation.
+- Uses the existing causal Standard-SMC diagnostics and deterministic Traditional baseline execution model.
+- Its own Traditional qualification, entry, stop, target and exit assumptions remain independent of Custom Core 7/7.
+- The current baseline is explicitly a long-only mechanical proxy, not a complete encoding of every discretionary Traditional SMC interpretation.
 
-## Engine B — Our Custom SMC
-- Runs the same Standard-SMC core first.
-- Applies the project Rule Validation layer on the same OHLCV input.
-- Implements the approved Base Candle / Exciting Candle anatomy and Demand/Supply candidate detection currently executable in the rule engine.
-- Implements BC-C17 adjacent Base Candle price-envelope exception.
-- Preserves candidate zone evidence, PL/DL, Price Achievement, retest/test history, and explicit review statuses.
-- No zone is labelled Trade Qualified while Core 7/7 is not fully computable.
+## Engine B — Custom SMC Engine V2
+- Implemented as a separate module: `custom_smc_engine_v2.py`.
+- Uses the existing Standard-SMC diagnostic foundation and project Rule Validation zone candidates.
+- Uses the exact same Traditional SMC backtest execution function as Engine A; the only additional filter is a linked, fresh Core 7/7 Demand zone overlapping the signal's Order Block.
+- The old `custom_smc_engine.py` is retained as a legacy module; the Head-to-Head Lab now imports V2.
+- Custom Rule Book overrides apply only where the approved rule explicitly defines a different operational behaviour. Where no custom override exists, retain the Traditional default; where neither is operational, show REVIEW_REQUIRED.
 
-## Shared comparison rules
-- Same selected share, source, raw rows, date window and common pivot settings are passed to both engines.
-- Supabase is the primary historical source; B2 archive is fallback only. The two sources are not merged.
-- Duplicate source rows are preserved into the audit input; downstream engines report or handle them according to their validation logic.
-- Invalid OHLCV is excluded from analysis, not silently repaired.
-- No synthetic candles or look-ahead execution signals are created.
+## Mandatory Core 7/7 scoring
 
-## Metrics deliberately not fabricated
-- Composite Total Main Points: no approved common scoring rubric exists for both engines.
-- Zone success/failure and Zone Accuracy: outcome/invalidation definition is not fully approved.
-- Custom trades, Win Rate, R:R, PF, Net Profit and Drawdown: Time-at-Base 2/2, complete Core 7/7 execution, tick/buffer, invalidation and target/exit policy are not all operationally resolved.
-- Such fields remain `N/A` or `REVIEW_REQUIRED`, not zero.
+### Freshness — maximum 3
+| Zone state | Score |
+|---|---:|
+| Fresh / no completed test | 3 |
+| Tested once | 1.5 |
+| Tested twice or more | 0 |
 
-## Remaining implementation / validation gates
-1. Full Traditional-SMC bearish short-side and complete standard supply/demand zone model.
-2. Full Custom Rule Book operationalisation: Gap Theory (including Episode 18 gap-zone start formula), gap eligibility/no-double-count, MTA data alignment, lower-timeframe base search, Time-at-Base, invalidation/lifecycle and entry/exit.
-3. Common trade execution policy once approved or explicitly configured as experimental by the user.
-4. Python syntax/import tests, unit tests, Streamlit runtime test and real Supabase sample run.
-5. Compare engines on identical selected DSE samples only after the above readiness gates are visible.
+A completed test is counted when price touches the Proximal Line and subsequently closes out in the zone's departure direction. The detector counts each completed touch/exit cycle once. Demand and Supply are mirrored.
 
-**Important:** This branch is a research implementation. It has not been runtime-verified or deployed. Do not interpret its current outputs as validated trading performance.
+### Strength — maximum 2
+| Leg-out evidence | Score |
+|---|---:|
+| Base-to-leg-out range gap | 2 |
+| Two or more consecutive exciting candles | 2 |
+| One exciting candle, no gap | 1 |
+
+Exciting Candle anatomy uses the approved strict body/range greater-than-50% test and directional close. A gap takes precedence; strength is capped at 2 and is never double-counted.
+
+**Gap limitation:** V2 currently uses a transparent Base-to-Leg-out range non-overlap proxy. Episode 18's detailed Gap Zone Start formula and remaining Gap Theory refinement are still outstanding. The output labels this proxy explicitly; it is not presented as a fully validated Episode 18 implementation.
+
+### Time at Base — maximum 2
+| Number of Base Candles | Score |
+|---|---:|
+| 1–3 | 2 |
+| 4–5 | 1 |
+| More than 5 | 0 |
+
+A zone is Core-qualified only when Freshness=3, Strength=2 and Time-at-Base=2, giving exactly 7/7. Optional points cannot compensate for a Core shortfall. Core 7/7 is a qualification gate, not an entry signal.
+
+## Optional six points
+V2 exposes the six optional components separately:
+- MLTFA
+- EMA20
+- RSI
+- Sector Support
+- Origin
+- Trend
+
+Their score fields remain REVIEW_REQUIRED until each exact approved operational criterion is available in the Rule Book. V2 deliberately does not guess their pass/fail thresholds or report a fabricated Optional total.
+
+## Risk Management / Position Sizing
+- Default risk per trade: 1% of Trading Capital.
+- Risk Budget = Trading Capital × Risk Percentage.
+- Risk per Share = absolute(Entry Price − Stop Loss).
+- Risk-based Quantity = floor(Risk Budget / Risk per Share).
+- For DSE cash-equity sizing, V2 additionally caps quantity by affordable shares (floor(Trading Capital / Entry Price)).
+- Brokerage, taxes, slippage, circuit/queue effects and tick-size rounding are excluded and clearly disclosed.
+- A calculator is exposed in the Head-to-Head Lab.
+
+## Execution inheritance
+- Passing 7/7 alone is not an entry signal. A normal Traditional SMC setup must also occur.
+- V2 sends the same OHLCV and common test settings through the same Traditional backtest execution function.
+- Entry timing, stop calculation, target, structure-based exit, maximum holding period, fee treatment and trade management are inherited unchanged.
+- The sole additional condition is a fresh Core 7/7 Demand zone overlapping the Traditional signal's Order Block at the signal candle.
+- Custom trades, Win Rate, Average R, Profit Factor, Net Return and Drawdown are calculated from the resulting filtered trade series.
+- The repository's existing Traditional execution implementation is a deterministic long-only proxy. Both engines therefore inherit that current scope; a short-side Supply execution model is not yet present in the baseline.
+
+## Comparison integrity
+- Both engines receive the same symbol, source rows, date window and shared pivot settings.
+- Supabase remains primary; B2 is fallback only; sources are not merged.
+- Invalid OHLCV is excluded from analysis without source mutation; no synthetic candles are generated.
+- Historical snapshots can be truncated with `as_of_date`; future observations are excluded before detection and scoring.
+
+## Validation gates
+1. Run the Python unit tests and confirm the CI result.
+2. Inspect the generated zone score fields against manually verified DSE chart examples.
+3. Verify Gap proxy against Episode 18's final Gap Zone Start formula before treating it as fully approved.
+4. Complete Optional 6 criteria separately; they are supplementary and do not block trade execution once Core 7/7 and Traditional setup conditions pass.
+5. Run Streamlit and a real Supabase sample test before merging or deployment.
+
+**No deployment or profitability claim is made by this experimental implementation. Backtest metrics are calculated from the inherited Traditional execution model with the additional Core 7/7 filter.**

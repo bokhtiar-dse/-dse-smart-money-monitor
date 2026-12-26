@@ -82,7 +82,12 @@ def run_smc_backtest(data, pivot_left=3, pivot_right=3, ob_lookback=12,
         start = max(0, i-int(ob_lookback))
         bearish = [j for j in range(start, i) if x.Close.iloc[j] < x.Open.iloc[j]]
         ob_i = bearish[-1] if bearish else None
-        filter_ok = True if entry_allowed is None else (i < len(entry_allowed) and bool(entry_allowed[i]))
+        if entry_allowed is None:
+            filter_ok = True
+        elif callable(entry_allowed):
+            filter_ok = bool(entry_allowed(i, ob_i, x))
+        else:
+            filter_ok = i < len(entry_allowed) and bool(entry_allowed[i])
         if bos and recent_sweep and displacement and ob_i is not None and i < n-1 and filter_ok:
             signals.append({"signal_i":i,"ob_i":ob_i,"choch":bool(choch),
                             "sweep_i":last_bull_sweep})
