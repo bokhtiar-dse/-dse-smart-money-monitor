@@ -135,14 +135,15 @@ def _find_date_index(candles, value):
     return int(matches[0]) if len(matches) else None
 
 
-def _completed_test_count(candles, side, proximal, legout_date):
-    """Count completed PL retests up to the supplied (already filtered) data end."""
+def _completed_test_count(candles, side, proximal, legout_date, end_index=None):
+    """Count completed PL retests only through the requested as-of candle."""
     start = _find_date_index(candles, legout_date)
-    if start is None or start >= len(candles) - 1:
+    end = len(candles) - 1 if end_index is None else min(len(candles) - 1, int(end_index))
+    if start is None or start >= end:
         return 0
     touched = False
     count = 0
-    for i in range(start + 1, len(candles)):
+    for i in range(start + 1, end + 1):
         row = candles.iloc[i]
         if side == "Demand":
             if float(row["Low"]) <= float(proximal):
@@ -197,6 +198,59 @@ def _legout_evidence(candles, zone):
         gap = float(legout["High"]) < float(base["Low"].min())
     return count, bool(gap), "BASE_TO_LEGOUT_RANGE_NON_OVERLAP_PROXY"
 
+
+
+def _core7_allows_traditional_signal(candles, zones, signal_i, ob_i, backtest_candles):
+    """Gate an existing Traditional long setup with a causal, overlapping Core 7/7 demand zone.
+
+    Zone scores are recomputed only through the signal candle, so later retests
+    cannot retroactively disqualify an earlier historical setup.
+    """
+    if ob_i is None or zones is None or zones.empty:
+        return False
+    signal_date = backtest_candles.iloc[int(signal_i)]["Date"]
+    ob_date = backtest_candles.iloc[int(ob_i)]["Date"]
+    candle_signal_i = _find_date_index(candles, signal_date)
+    candle_ob_i = _find_date_index(candles, ob_date)
+    if candle_signal_i is None or candle_ob_i is None:
+        return False
+    ob = candles.iloc[candle_ob_i]
+    ob_low, ob_high = float(ob["Low"]), float(ob["High"])
+
+    for _, zone in zones.iterrows():
+        if str(zone.get("Side")) != "Demand":
+            continue
+        legout_i = _find_date_index(candles, zone.get("Leg-out Date"))
+        if legout_i is None or legout_i > candle_signal_i:
+            continue
+        # The Traditional setup's Order Block must overlap this qualified Demand zone.
+        zone_low = min(float(zone["Proximal"]), float(zone["Distal"]))
+        zone_high = max(float(zone["Proximal"]), float(zone["Distal"]))
+        if ob_high < zone_low or ob_low > zone_high:
+            continue
+
+        exciting_count, gap, _ = _legout_evidence(candles, zone)
+        completed_tests = _completed_test_count(
+            candles, "Demand", float(zone["Proximal"]),
+            zone["Leg-out Date"], end_index=candle_signal_i
+        )
+        score = score_zone_core(
+            side="Demand",
+            base_candles=zone["Base Candles"],
+            exciting_candles=exciting_count,
+            qualifying_gap=gap,
+            completed_tests=completed_tests,
+        )
+        if score["Trade Qualified"]:
+            return True
+    return False
+
+
+def _build_core7_entry_filter(candles, zones):
+    """Return a callback consumed by the unchanged Traditional SMC execution model."""
+    return lambda signal_i, ob_i, backtest_candles: _core7_allows_traditional_signal(
+        candles, zones, signal_i, ob_i, backtest_candles
+    )
 
 def _apply_core_scores(zones, candles):
     out = zones.copy()
@@ -282,17 +336,32 @@ def run_custom_smc_engine_v2(
     zones = _apply_core_scores(rules.get("zones", pd.DataFrame()), candles)
     qualified = zones.loc[zones["Trade Qualified"].eq(True)].copy() if not zones.empty else pd.DataFrame()
 
-    fallback = {"trades": pd.DataFrame(), "summary": {"trade_count": 0}}
+    # Custom trades use the same Traditional SMC setup, entry, stop, target,
+    # exit and management code. The sole additional filter is Core 7/7 on an
+    # overlapping, still-fresh Demand zone at the signal candle.
+    custom_backtest = {"trades": pd.DataFrame(), "equity": pd.DataFrame(),
+                       "summary": {"trade_count": 0, "warning": "Traditional SMC backtest unavailable."}}
     if run_smc_backtest is not None:
-        fallback = run_smc_backtest(
+        entry_filter = _build_core7_entry_filter(candles, zones)
+        custom_backtest = run_smc_backtest(
             frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
             target_r=float(target_r), max_holding=int(max_holding),
             fee_pct_per_side=float(fee_pct_per_side),
+            entry_allowed=entry_filter,
         )
+    custom_trades = custom_backtest.get("trades", pd.DataFrame()).copy()
+    if not custom_trades.empty:
+        custom_trades["Is Custom Trade"] = True
+        custom_trades["Trade Label"] = "Custom SMC V2 — Traditional execution + Core 7/7 gate"
+    fallback = run_smc_backtest(
+        frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
+        target_r=float(target_r), max_holding=int(max_holding),
+        fee_pct_per_side=float(fee_pct_per_side),
+    ) if run_smc_backtest is not None else {"trades": pd.DataFrame()}
     fallback_trades = fallback.get("trades", pd.DataFrame()).copy()
     if not fallback_trades.empty:
         fallback_trades["Is Custom Trade"] = False
-        fallback_trades["Trade Label"] = "Traditional fallback candidate — not a Custom trade"
+        fallback_trades["Trade Label"] = "Traditional baseline — shown for comparison only"
 
     result = {
         **rules,
@@ -316,16 +385,14 @@ def run_custom_smc_engine_v2(
                 "quantity_formula": "floor(Risk Budget / abs(Entry Price − Stop Loss))",
                 "cash_affordability_cap": True,
             },
-            "trade_metrics_status": (
-                "REVIEW_REQUIRED — zone qualification is implemented, but exact entry buffer/tick, "
-                "invalidation and target/exit execution are not fully operational"
-            ),
+            "trade_metrics_status": "EXECUTED — Traditional SMC entry/stop/target/exit rules with mandatory Custom Core 7/7 gate",
+            "execution_inherited_from": "run_smc_backtest — same baseline entry, stop, target, exit and trade management as Traditional Engine",
             "limitations": [
                 "The six Optional criteria are visible but not assigned guessed scores.",
                 "Gap is detected as a transparent Base-to-Leg-out range non-overlap proxy; Episode 18 gap-zone-start refinement remains outstanding.",
-                "Passing Core 7/7 is a qualification gate, not an entry signal.",
-                "Traditional fallback trades are displayed only as candidates and are never relabelled Custom trades.",
-                "Traditional baseline execution remains the existing long-only deterministic proxy, not a complete discretionary Traditional SMC implementation.",
+                "Passing Core 7/7 is a qualification gate; an overlapping qualified Demand zone must also pass the existing Traditional signal logic.",
+                "Custom trades inherit the exact same deterministic Traditional backtest entry, stop, target, exit and management logic; only the Core 7/7 gate is added.",
+                "The repository's current Traditional execution model is a long-only deterministic proxy; bearish short-side execution is not yet implemented in that shared baseline.",
                 "Position sizing excludes brokerage, taxes, slippage, circuit/queue effects and tick-size rounding.",
             ],
         },
@@ -333,7 +400,8 @@ def run_custom_smc_engine_v2(
         "zones": zones,
         "qualified_zones": qualified,
         "traditional_fallback_candidates": fallback_trades,
-        "trades": pd.DataFrame(),
+        "trades": custom_trades,
+        "equity": custom_backtest.get("equity", pd.DataFrame()),
         "structure": core.get("structure", pd.DataFrame()),
         "fvg": core.get("fvg", pd.DataFrame()),
         "liquidity": core.get("liquidity", pd.DataFrame()),
@@ -346,8 +414,9 @@ def run_custom_smc_engine_v2(
             "supply_candidates": int((zones["Side"] == "Supply").sum()) if not zones.empty else 0,
             "core_qualified_zones": int(len(qualified)),
             "traditional_fallback_candidate_trades": int(len(fallback_trades)),
-            "custom_trade_count": 0,
-            "trade_metrics": "REVIEW_REQUIRED — qualification is scored; executable entry/exit policy is not complete.",
+            "custom_trade_count": int(len(custom_trades)),
+            "trade_metrics": custom_backtest.get("summary", {}),
+
         },
     }
     return result
