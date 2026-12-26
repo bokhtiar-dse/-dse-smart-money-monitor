@@ -78,9 +78,7 @@ with st.expander("Common test settings", expanded=True):
     st.caption("একই Pivot, target, holding period, fee ও date window Engine A-তে প্রযোজ্য। Engine B-তে যেসব rule এখনো operationally নির্ধারিত নয়, সেগুলো REVIEW_REQUIRED থাকবে।")
 
 st.warning(
-    "গুরুত্বপূর্ণ: Custom Rule Book-এ DSE tick-size schedule, Time-at-Base 2/2 operational definition, "
-    "সম্পূর্ণ invalidation/exit এবং target policy এখনো চূড়ান্ত নয়। তাই Custom Engine-এর Win Rate, RR, PF, "
-    "Net Return ও Drawdown আপাতত N/A থাকবে—এগুলো শূন্য বা কল্পিত ফল নয়।"
+    "Core 7/7 scoring ও ১% Risk-based Position Sizing কার্যকর। Optional ৬টি শর্তের সুনির্দিষ্ট scoring criteria, Episode 18 Gap-zone formula, DSE tick buffer এবং সম্পূর্ণ invalidation/target/exit policy এখনো operational নয়। তাই Custom trade performance এখনো REVIEW_REQUIRED।"
 )
 
 def fmt(value, suffix=""):
