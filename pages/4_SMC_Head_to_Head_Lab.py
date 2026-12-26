@@ -156,7 +156,8 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             b_result = run_custom_smc_engine_v2(
                 valid, symbol, pivot_left=int(pivot_left), pivot_right=int(pivot_right),
                 target_r=float(target_r), max_holding=int(max_holding),
-                fee_pct_per_side=float(fee), risk_pct=1.0
+                fee_pct_per_side=float(fee), risk_pct=1.0,
+                traditional_result=a_result
             )
         except Exception as exc:
             st.error(f"Custom SMC Engine failed for {symbol}: {type(exc).__name__}: {exc}")
@@ -197,7 +198,7 @@ if st.button("Run Both Engines on Same Data", type="primary", disabled=not selec
             "Custom Net Return": bm["Net Return"],
             "Custom Max DD": bm["Max Drawdown"],
             "Data Sources": " + ".join(sources) or "None",
-            "Status": "TRADITIONAL EXECUTION + CUSTOM CORE 7/7 GATE",
+            "Status": "SAME TRADITIONAL ZONES + CUSTOM CORE 7/7 FILTER + SAME EXECUTION",
         })
         progress.progress((i + 1) / len(selected))
 
