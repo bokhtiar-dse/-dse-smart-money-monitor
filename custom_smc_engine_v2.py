@@ -373,6 +373,7 @@ def run_custom_smc_engine_v2(
         custom_backtest = run_smc_backtest(
             frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
             ob_lookback=int(ob_lookback),
+            sweep_window=10,
             target_r=float(target_r), max_holding=int(max_holding),
             fee_pct_per_side=float(fee_pct_per_side),
             entry_allowed=entry_filter,
@@ -383,6 +384,7 @@ def run_custom_smc_engine_v2(
         custom_trades["Trade Label"] = "Custom SMC V2 — Traditional execution + Core 7/7 gate"
     fallback = run_smc_backtest(
         frame.copy(), pivot_left=int(pivot_left), pivot_right=int(pivot_right),
+        sweep_window=10,
         target_r=float(target_r), max_holding=int(max_holding),
         fee_pct_per_side=float(fee_pct_per_side),
     ) if run_smc_backtest is not None else {"trades": pd.DataFrame()}
