@@ -44,17 +44,23 @@ def as_number(value):
         return np.nan
 
 def make_period_history(history, timeframe):
-    """Resample daily candles; exclude the unfinished current week/month."""
+    """Resample daily candles and exclude an unfinished current week/month."""
     x = history.copy()
     x["Date"] = pd.to_datetime(x["Date"], utc=True, errors="coerce")
     x = x.dropna(subset=["Date"]).sort_values("Date")
-    if x.empty or timeframe == "Daily": return x
+    if x.empty or timeframe == "Daily":
+        return x
     x = x.set_index("Date")
     rule = "W-FRI" if timeframe == "Weekly" else "M"
     grouped = x.resample(rule, label="right", closed="right").agg({
         "Open":"first", "High":"max", "Low":"min", "Close":"last", "Volume":"sum"
-    }).dropna(subset=["Open","High","Low","Close"])
-    grouped = grouped[grouped.index <= x.index.max()]
+    }).dropna(subset=["Open", "High", "Low", "Close"])
+    today = pd.Timestamp.now(tz="Asia/Dhaka").date()
+    grouped = grouped[grouped.index.date <= today]
+    if timeframe == "Monthly" and len(grouped):
+        last = grouped.index[-1]
+        if last.year == today.year and last.month == today.month:
+            grouped = grouped.iloc[:-1]
     return grouped.reset_index()
 
 def pick_nearest_zone(zones, zone_type, price):
@@ -68,44 +74,88 @@ def pick_nearest_zone(zones, zone_type, price):
     return candidates.sort_values(["_distance","Zone Date"], ascending=[True,False]).iloc[0]
 
 def zone_metrics(price, demand, supply, threshold):
-    if pd.isna(price) or price <= 0: return ("Quote Unavailable","N/A","N/A","N/A","N/A")
+    """Excel-compatible status, distance and proximity calculations."""
+    if pd.isna(price) or price <= 0:
+        return ("Quote Unavailable", "N/A", "N/A", "N/A", "N/A")
+    demand_inside = False
     if demand is None:
-        ds, dd, dp = "Demand Zone N/A", "N/A", "N/A"
+        demand_distance, demand_proximity = "N/A", "N/A"
     else:
-        dl, dh = sorted([float(demand["Proximal"]),float(demand["Distal"])])
-        if dl <= price <= dh: ds,dd,dp = "🟢 Inside Demand Zone","🟢 Inside Zone","🟢 Inside Zone"
+        dl, dh = sorted([float(demand["Proximal"]), float(demand["Distal"])])
+        demand_inside = dl <= price <= dh
+        if demand_inside:
+            demand_distance, demand_proximity = "🟢 Inside Zone", "🟢 Inside Zone"
         elif price < dl:
-            pct=(price-dl)/dl*100
-            ds,dd,dp = "⚠️ Demand Breakdown!",f"{pct:.2f}% নিচে","⚠️ Breakdown"
+            pct = (dl - price) / dl * 100
+            demand_distance, demand_proximity = f"-{pct:.2f}% Down", "⚠️ Breakdown"
         else:
-            pct=(price-dh)/dh*100
-            ds="🟡 Near Demand" if pct <= threshold else "❌ Too Far from Demand"
-            dd,dp=f"{pct:.2f}% ওপরে",("🟢 Near Zone" if pct <= threshold else f"❌ Too Far (>{threshold:g}%)")
+            pct = (price - dh) / dh * 100
+            demand_distance = f"{pct:.2f}% UP"
+            demand_proximity = ("🔥 Entry Zone (0-2%)" if pct <= 2 else
+                                "⏳ Watchlist (2-5%)" if pct <= 5 else
+                                f"❌ Too Far (>{threshold:g}%)")
+    supply_inside = False
+    supply_breakout = False
     if supply is None:
-        ss,sd,sp = "Supply Zone N/A","N/A","N/A"
+        supply_distance, supply_proximity = "N/A", "N/A"
     else:
-        sl,sh=sorted([float(supply["Proximal"]),float(supply["Distal"])])
-        if price > sh:
-            pct=(price-sh)/sh*100
-            ss,sd,sp="🚀 Supply Breakout!",f"{pct:.2f}% ওপরে","🚀 Breakout"
-        elif price >= sl: ss,sd,sp="🟢 Inside Supply Zone","🟢 Inside Zone","🟢 Inside Zone"
+        sl, sh = sorted([float(supply["Proximal"]), float(supply["Distal"])])
+        supply_inside = sl <= price <= sh
+        supply_breakout = price > sh
+        if supply_inside:
+            supply_distance, supply_proximity = "🔴 Inside Supply", "🔴 Inside Supply"
+        elif supply_breakout:
+            pct = (price - sh) / sh * 100
+            supply_distance, supply_proximity = f"{pct:.2f}% ওপরে", "🚀 Breakout"
         else:
-            pct=(sl-price)/sl*100
-            ss,sd,sp="⏳ Waiting",f"{pct:.2f}% নিচে",("✅ Safe Zone (>5% নিচে)" if pct > threshold else "🟡 Near Supply")
-    status = ds if "Breakdown" in ds else ss if "Breakout" in ss else ds if "Inside Demand" in ds else ss if "Inside Supply" in ss else ds
-    return status,dd,dp,sd,sp
+            pct = (sl - price) / sl * 100
+            supply_distance = f"-{pct:.2f}% নিচে"
+            supply_proximity = ("🚨 Alert Zone (0-2% নিচে)" if pct <= 2 else
+                                "⚠️ Near Supply (2-5% নিচে)" if pct <= 5 else
+                                "✅ Safe Zone (>5% নিচে)")
+    # Match the priority of the workbook's nested IF formula.
+    if demand_inside:
+        status = "🟢 Inside Demand Zone"
+    elif supply_inside:
+        status = "🔴 Inside Supply Zone"
+    elif supply_breakout:
+        status = "🚀 Supply Breakout!"
+    elif demand is not None and price < min(float(demand["Proximal"]), float(demand["Distal"])):
+        status = "⚠️ Demand Breakdown!"
+    else:
+        status = "⏳ Waiting"
+    return status, demand_distance, demand_proximity, supply_distance, supply_proximity
+
 
 def risk_reward(price, demand, supply):
-    """Illustrative long setup: entry=LTP, stop=demand distal, target=supply proximal."""
-    if pd.isna(price) or price <= 0 or demand is None or supply is None: return "N/A"
-    stop,target=float(demand["Distal"]),float(supply["Proximal"])
-    if not (0 < stop < price < target): return "N/A"
-    loss=(price-stop)/price*100
-    gain=(target-price)/price*100
-    if loss <= 0 or gain <= 0: return "N/A"
-    rr=gain/loss
-    label="Perfect" if rr >= 2 else "Good" if rr >= 1.5 else "Weak"
-    return f"{label} [1 : {rr:.2f} | L: {loss:.1f}% | G: {gain:.1f}%]"
+    """Workbook rule: Entry=LTP, Stop=Demand Low, Target=Supply Low."""
+    if pd.isna(price) or price <= 0 or demand is None or supply is None:
+        return "N/A"
+    demand_low = min(float(demand["Proximal"]), float(demand["Distal"]))
+    supply_low = min(float(supply["Proximal"]), float(supply["Distal"]))
+    if price <= demand_low or price >= supply_low or demand_low <= 0:
+        return "N/A"
+    loss = (price - demand_low) / price * 100
+    gain = (supply_low - price) / price * 100
+    if loss <= 0 or gain <= 0:
+        return "N/A"
+    rr = (supply_low - price) / (price - demand_low)
+    verdict = "Avoid" if gain < 2 or rr < 2 else "Perfect"
+    return f"{verdict} [1 : {rr:.1f} | L: {loss:.1f}% | G: {gain:.1f}%]"
+
+
+
+SHUTDOWN_SYMBOLS = {"ACTIVEFINE", "APOLOISPAT", "ARAMITCEM", "AZIZPIPES", "CNATEX", "DACCADYE", "EMERALDOIL", "FAMILYTEX", "FARCHEM", "GBBPOWER", "GENERATIONNEXT", "GSPFINANCE", "HFL", "JUTESPINN", "KPCL", "KEYACOSMET", "KPPL", "MEGHNACOND", "MEGHNAPET", "MITHUNKNIT", "RINGSHINE", "SHURWID", "SHYAMPSUG", "TALLUSPIN", "USMANIAGL", "ZAHEENSPIN", "YPL", "ZAHINTEX"}
+VULNERABLE_SYMBOLS = {"FSIBL", "SIBL", "ICBIBANK", "BIFC", "FAREASTFIN", "FIRSTFIN", "FASFIN", "ILFSL", "PLFSL", "PREMIERFIN", "PRIMEFIN", "BARKAPOWER", "DOREENTOWER", "ALLTEX", "ANLIMAYARN", "DULAMIA", "METROSPIN", "SAFKO_SPIN", "SONARGAON", "UNIONBANK", "GLOBALINS"}
+SME_SYMBOLS = {"APEXWEAV", "HIMADRI", "BENGALBISC", "WONDERLAND", "MASTERFEED", "ORYZAAGRO", "MOSTAFAMET", "CRAFTSMAN", "BRAINSTATION", "MKFOOTWEAR", "NIALCO", "KATTALI", "KRISHIBID", "AMPL", "MAMUNAGRO"}
+
+def workbook_company_status(symbol):
+    symbol = str(symbol).strip().upper()
+    if symbol in SHUTDOWN_SYMBOLS: return "Operation Shutdown"
+    if symbol in VULNERABLE_SYMBOLS: return "Vulnerable"
+    if symbol in SME_SYMBOLS: return "SME Platform"
+    return "Active"
+
 
 def build_dashboard(quotes, symbols, threshold):
     if quotes.empty: return pd.DataFrame(),"DSE quote feed থেকে কোনো data পাওয়া যায়নি।"
@@ -127,7 +177,7 @@ def build_dashboard(quotes, symbols, threshold):
         row={"Stock Ticker":symbol,"Current Price":price,
              "Category":"Loading..." if quote is None or meta["Category"] is None else quote[meta["Category"]],
              "Sector":"N/A" if quote is None or meta["Sector"] is None else quote[meta["Sector"]],
-             "Company Status":"N/A" if quote is None or meta["Company Status"] is None else quote[meta["Company Status"]]}
+             "Company Status":workbook_company_status(symbol)}
         found={}
         try:
             history=load_symbol_history(symbol)
@@ -147,16 +197,19 @@ def build_dashboard(quotes, symbols, threshold):
                         f"{prefix} Supply High":np.nan if supply is None else max(float(supply["Proximal"]),float(supply["Distal"])),
                         f"{prefix} Live Status / Signal":status,
                         f"{prefix} Distance % from Demand":dd,
-                        f"{prefix} Demand Proximity":dp,
-                        f"{prefix} Distance % from Supply":sd,
-                        f"{prefix} Supply Proximity":sp})
+                        **({f"{prefix} Demand Proximity":dp, f"{prefix} Supply Proximity":sp} if tf != "Monthly" else {}),
+                        f"{prefix} Distance % from Supply":sd})
         except Exception as exc:
             errors.append(f"{symbol}: {str(exc)[:160]}")
         for tf,prefix in periods:
             for col in ["Demand Low","Demand High","Supply Low","Supply High"]:
                 row.setdefault(f"{prefix} {col}",np.nan)
-            for col in ["Live Status / Signal","Distance % from Demand","Demand Proximity","Distance % from Supply","Supply Proximity"]:
-                row.setdefault(f"{prefix} {col}","N/A")
+            row.setdefault(f"{prefix} Live Status / Signal", "N/A")
+            row.setdefault(f"{prefix} Distance % from Demand", "N/A")
+            row.setdefault(f"{prefix} Distance % from Supply", "N/A")
+            if tf != "Monthly":
+                row.setdefault(f"{prefix} Demand Proximity", "N/A")
+                row.setdefault(f"{prefix} Supply Proximity", "N/A")
         row["Loss/Profit Analysis"]=risk_reward(price,*found.get("Daily",(None,None)))
         rows.append(row)
         progress.progress((i+1)/max(len(symbols),1),text=f"{i+1}/{len(symbols)}: {symbol}")
@@ -191,7 +244,7 @@ if refresh:
 
 if selected:
     st.subheader("Live Market Dashboard — Daily / Weekly / Monthly")
-    st.caption("Weekly/Monthly zone-এ অসম্পূর্ণ চলতি candle বাদ। Loss/Profit হলো illustrative long Risk/Reward: Entry=Current Price, Stop=Daily Demand Distal, Target=Daily Supply Proximal; এটি trade signal নয়।")
+    st.caption("Weekly/Monthly zone-এ অসম্পূর্ণ চলতি candle বাদ। Excel-এর proximity thresholds ও Risk/Reward rule অনুসরণ করা হয়েছে; ভুল Weekly formula reference সংশোধিত। Loss/Profit হলো illustrative long Risk/Reward: Entry=Current Price, Stop=Daily Demand Distal, Target=Daily Supply Proximal; এটি trade signal নয়।")
     if len(selected)>30: st.warning(f"{len(selected)}টি share নির্বাচিত; ছোট batch দ্রুত লোড হবে।")
     with st.spinner("Live quote ও তিন timeframe-এর zone হিসাব হচ্ছে..."):
         dashboard,warnings=build_dashboard(quotes,selected,threshold)
