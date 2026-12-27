@@ -75,7 +75,7 @@ def test_eqh_eql_finds_nearby_pairs_not_only_median_matches():
         "Date": pd.bdate_range("2024-01-01", periods=5, tz="UTC"),
         "Open": [9.5, 9.6, 19.0, 29.0, 39.0],
         "High": [10.00, 10.01, 20.0, 30.0, 40.0],
-        "Low": [5.00, 5.01, 15.0, 25.0, 35.0],
+        "Low": [5.00, 5.005, 15.0, 25.0, 35.0],
         "Close": [9.0, 9.5, 19.5, 29.5, 39.5],
         "Volume": [1000] * 5,
     })
