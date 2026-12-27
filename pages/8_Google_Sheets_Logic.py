@@ -1,12 +1,10 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-from storage import load_supabase_history
-from smc_core import identify_supply_demand_zones
 
 st.set_page_config(page_title="DSE Live Market Dashboard", page_icon="📊", layout="wide")
 st.title("📊 DSE Live Market Dashboard")
-st.caption("Daily, Weekly ও Monthly Demand/Supply Zone, live quote, proximity এবং সম্ভাব্য Risk/Reward বিশ্লেষণ।")
+st.caption("Excel-এর Market sheet অনুযায়ী Live Market Data + Manual Zone Input + Formula-based Monitoring.")
 
 @st.cache_data(ttl=60, show_spinner=False)
 def load_dse_quotes():
@@ -18,16 +16,13 @@ def load_dse_quotes():
 def load_dse_symbols():
     from bdshare import get_current_trading_code
     data = get_current_trading_code()
-    if data is None: return []
+    if data is None:
+        return []
     frame = data if isinstance(data, pd.DataFrame) else pd.DataFrame(data)
     for col in frame.columns:
         if str(col).strip().lower() in {"trading code", "trading_code", "symbol", "code"}:
             return sorted(frame[col].dropna().astype(str).str.strip().str.upper().unique().tolist())
     return []
-
-@st.cache_data(ttl=900, show_spinner=False)
-def load_symbol_history(symbol):
-    return load_supabase_history(symbol)
 
 def norm_col(value):
     return "".join(ch for ch in str(value).lower() if ch.isalnum())
@@ -38,237 +33,256 @@ def find_col(frame, aliases):
 
 def as_number(value):
     try:
-        n = float(str(value).replace(",", "").replace("%", "").strip())
-        return n if np.isfinite(n) else np.nan
+        number = float(str(value).replace(",", "").replace("%", "").strip())
+        return number if np.isfinite(number) else np.nan
     except (TypeError, ValueError):
         return np.nan
 
-def make_period_history(history, timeframe):
-    """Resample daily candles and exclude an unfinished current week/month."""
-    x = history.copy()
-    x["Date"] = pd.to_datetime(x["Date"], utc=True, errors="coerce")
-    x = x.dropna(subset=["Date"]).sort_values("Date")
-    if x.empty or timeframe == "Daily":
-        return x
-    x = x.set_index("Date")
-    rule = "W-FRI" if timeframe == "Weekly" else "M"
-    grouped = x.resample(rule, label="right", closed="right").agg({
-        "Open":"first", "High":"max", "Low":"min", "Close":"last", "Volume":"sum"
-    }).dropna(subset=["Open", "High", "Low", "Close"])
-    today = pd.Timestamp.now(tz="Asia/Dhaka").date()
-    grouped = grouped[grouped.index.date <= today]
-    if len(grouped):
-        last = grouped.index[-1]
-        if timeframe == "Monthly" and last.year == today.year and last.month == today.month:
-            grouped = grouped.iloc[:-1]
-        elif timeframe == "Weekly" and last.isocalendar()[:2] == pd.Timestamp.now(tz="Asia/Dhaka").isocalendar()[:2]:
-            grouped = grouped.iloc[:-1]
-    return grouped.reset_index()
+def zone_number(value):
+    number = as_number(value)
+    return None if pd.isna(number) else float(number)
 
-def pick_nearest_zone(zones, zone_type, price):
-    if zones is None or zones.empty or pd.isna(price): return None
-    candidates = zones[zones["Zone Type"] == zone_type].copy()
-    if candidates.empty: return None
-    candidates["Zone Date"] = pd.to_datetime(candidates["Zone Date"], utc=True, errors="coerce")
-    low = candidates[["Proximal","Distal"]].min(axis=1)
-    high = candidates[["Proximal","Distal"]].max(axis=1)
-    candidates["_distance"] = np.where(price < low, low-price, np.where(price > high, price-high, 0.0))
-    return candidates.sort_values(["_distance","Zone Date"], ascending=[True,False]).iloc[0]
+def distance_from_demand(price, low, high):
+    if low is None or high is None or low <= 0 or high <= 0:
+        return ""
+    low, high = sorted((low, high))
+    if price > high:
+        return f"{(price - high) / high * 100:.2f}% UP"
+    if price < low:
+        return f"-{(low - price) / low * 100:.2f}% Down"
+    return "🟢 Inside Zone"
 
-def zone_metrics(price, demand, supply, threshold):
-    """Excel-compatible status, distance and proximity calculations."""
-    if pd.isna(price) or price <= 0:
-        return ("Quote Unavailable", "N/A", "N/A", "N/A", "N/A")
-    demand_inside = False
-    if demand is None:
-        demand_distance, demand_proximity = "N/A", "N/A"
-    else:
-        dl, dh = sorted([float(demand["Proximal"]), float(demand["Distal"])])
-        demand_inside = dl <= price <= dh
-        if demand_inside:
-            demand_distance, demand_proximity = "🟢 Inside Zone", "🟢 Inside Zone"
-        elif price < dl:
-            pct = (dl - price) / dl * 100
-            demand_distance, demand_proximity = f"-{pct:.2f}% Down", "⚠️ Breakdown"
-        else:
-            pct = (price - dh) / dh * 100
-            demand_distance = f"{pct:.2f}% UP"
-            demand_proximity = ("🔥 Entry Zone (0-2%)" if pct <= 2 else
-                                "⏳ Watchlist (2-5%)" if pct <= 5 else
-                                f"❌ Too Far (>{threshold:g}%)")
-    supply_inside = False
-    supply_breakout = False
-    if supply is None:
-        supply_distance, supply_proximity = "N/A", "N/A"
-    else:
-        sl, sh = sorted([float(supply["Proximal"]), float(supply["Distal"])])
-        supply_inside = sl <= price <= sh
-        supply_breakout = price > sh
-        if supply_inside:
-            supply_distance, supply_proximity = "🔴 Inside Supply", "🔴 Inside Supply"
-        elif supply_breakout:
-            pct = (price - sh) / sh * 100
-            supply_distance, supply_proximity = f"{pct:.2f}% ওপরে", "🚀 Breakout"
-        else:
-            pct = (sl - price) / sl * 100
-            supply_distance = f"-{pct:.2f}% নিচে"
-            supply_proximity = ("🚨 Alert Zone (0-2% নিচে)" if pct <= 2 else
-                                "⚠️ Near Supply (2-5% নিচে)" if pct <= 5 else
-                                "✅ Safe Zone (>5% নিচে)")
-    # Match the priority of the workbook's nested IF formula.
-    if demand_inside:
-        status = "🟢 Inside Demand Zone"
-    elif supply_inside:
-        status = "🔴 Inside Supply Zone"
-    elif supply_breakout:
-        status = "🚀 Supply Breakout!"
-    elif demand is not None and price < min(float(demand["Proximal"]), float(demand["Distal"])):
-        status = "⚠️ Demand Breakdown!"
-    else:
-        status = "⏳ Waiting"
-    return status, demand_distance, demand_proximity, supply_distance, supply_proximity
+def demand_proximity(distance):
+    if not distance:
+        return ""
+    if distance == "🟢 Inside Zone":
+        return "🟢 Inside Zone"
+    if "Down" in distance:
+        return "⚠️ Breakdown"
+    pct = as_number(distance)
+    if pd.isna(pct):
+        return ""
+    if pct <= 2:
+        return "🔥 Entry Zone (0-2%)"
+    if pct <= 5:
+        return "⏳ Watchlist (2-5%)"
+    return "❌ Too Far (>5%)"
 
+def distance_from_supply(price, low, high):
+    if low is None or high is None or low <= 0 or high <= 0:
+        return ""
+    low, high = sorted((low, high))
+    if price > high:
+        return f"{(price - high) / high * 100:.2f}% ওপরে"
+    if price < low:
+        return f"-{(low - price) / low * 100:.2f}% নিচে"
+    return "🔴 Inside Supply"
 
-def risk_reward(price, demand, supply):
-    """Workbook rule: Entry=LTP, Stop=Demand Low, Target=Supply Low."""
-    if pd.isna(price) or price <= 0 or demand is None or supply is None:
+def supply_proximity(distance):
+    if not distance:
+        return ""
+    if distance == "🔴 Inside Supply":
+        return "🔴 Inside Supply"
+    if "ওপরে" in distance:
+        return "🚀 Breakout"
+    pct = abs(as_number(distance))
+    if pd.isna(pct):
+        return ""
+    if pct <= 2:
+        return "🚨 Alert Zone (0-2% নিচে)"
+    if pct <= 5:
+        return "⚠️ Near Supply (2-5% নিচে)"
+    return "✅ Safe Zone (>5% নিচে)"
+
+def live_status(price, demand_low, demand_high, supply_low, supply_high):
+    values = (demand_low, demand_high, supply_low, supply_high)
+    if any(value is None for value in values):
+        return ""
+    dl, dh = sorted((demand_low, demand_high))
+    sl, sh = sorted((supply_low, supply_high))
+    if dl <= price <= dh:
+        return "🟢 Inside Demand Zone"
+    if sl <= price <= sh:
+        return "🔴 Inside Supply Zone"
+    if price > sh:
+        return "🚀 Supply Breakout!"
+    if price < dl:
+        return "⚠️ Demand Breakdown!"
+    return "⏳ Waiting"
+
+def loss_profit(price, demand_low, supply_low):
+    if demand_low is None or supply_low is None or pd.isna(price) or price <= 0:
+        return ""
+    if demand_low <= 0 or price <= demand_low or price >= supply_low:
         return "N/A"
-    demand_low = min(float(demand["Proximal"]), float(demand["Distal"]))
-    supply_low = min(float(supply["Proximal"]), float(supply["Distal"]))
-    if price <= demand_low or price >= supply_low or demand_low <= 0:
-        return "N/A"
-    loss = (price - demand_low) / price * 100
-    gain = (supply_low - price) / price * 100
-    if loss <= 0 or gain <= 0:
-        return "N/A"
+    loss_pct = (price - demand_low) / price * 100
+    gain_pct = (supply_low - price) / price * 100
     rr = (supply_low - price) / (price - demand_low)
-    verdict = "Avoid" if gain < 2 or rr < 2 else "Perfect"
-    return f"{verdict} [1 : {rr:.1f} | L: {loss:.1f}% | G: {gain:.1f}%]"
+    verdict = "Avoid" if gain_pct < 2 or rr < 2 else "Perfect"
+    return f"{verdict} [1 : {rr:.1f} | L: {loss_pct:.1f}% | G: {gain_pct:.1f}%]"
 
+ZONE_COLUMNS = [
+    "Daily Demand Low", "Daily Demand High", "Daily Supply Low", "Daily Supply High",
+    "Weekly Demand Low", "Weekly Demand High", "Weekly Supply Low", "Weekly Supply High",
+    "Monthly Demand Low", "Monthly Demand High", "Monthly Supply Low", "Monthly Supply High",
+]
+EDITOR_COLUMNS = ["Stock Ticker", "Current Price", "Category", "Sector"] + ZONE_COLUMNS
+OUTPUT_COLUMNS = [
+    "Live Status / Signal Daily", "Distance % from Demand", "Demand Proximity",
+    "Distance % from Supply", "Supply Proximity", "Loss/Profit Analysis",
+    "Live Status / Signal Weekly", "Distance % from Demand Weekly", "Demand Proximity Weekly",
+    "Distance % from Supply Weekly", "Supply Proximity Weekly",
+    "Live Status / Signal Monthly", "Distance % from Demand Monthly", "Distance % from Supply Monthly",
+]
+ALL_COLUMNS = EDITOR_COLUMNS + OUTPUT_COLUMNS
 
-
-SHUTDOWN_SYMBOLS = {"ACTIVEFINE", "APOLOISPAT", "ARAMITCEM", "AZIZPIPES", "CNATEX", "DACCADYE", "EMERALDOIL", "FAMILYTEX", "FARCHEM", "GBBPOWER", "GENERATIONNEXT", "GSPFINANCE", "HFL", "JUTESPINN", "KPCL", "KEYACOSMET", "KPPL", "MEGHNACOND", "MEGHNAPET", "MITHUNKNIT", "RINGSHINE", "SHURWID", "SHYAMPSUG", "TALLUSPIN", "USMANIAGL", "ZAHEENSPIN", "YPL", "ZAHINTEX"}
-VULNERABLE_SYMBOLS = {"FSIBL", "SIBL", "ICBIBANK", "BIFC", "FAREASTFIN", "FIRSTFIN", "FASFIN", "ILFSL", "PLFSL", "PREMIERFIN", "PRIMEFIN", "BARKAPOWER", "DOREENTOWER", "ALLTEX", "ANLIMAYARN", "DULAMIA", "METROSPIN", "SAFKO_SPIN", "SONARGAON", "UNIONBANK", "GLOBALINS"}
-SME_SYMBOLS = {"APEXWEAV", "HIMADRI", "BENGALBISC", "WONDERLAND", "MASTERFEED", "ORYZAAGRO", "MOSTAFAMET", "CRAFTSMAN", "BRAINSTATION", "MKFOOTWEAR", "NIALCO", "KATTALI", "KRISHIBID", "AMPL", "MAMUNAGRO"}
-
-def workbook_company_status(symbol):
-    symbol = str(symbol).strip().upper()
-    if symbol in SHUTDOWN_SYMBOLS: return "Operation Shutdown"
-    if symbol in VULNERABLE_SYMBOLS: return "Vulnerable"
-    if symbol in SME_SYMBOLS: return "SME Platform"
-    return "Active"
-
-
-def build_dashboard(quotes, symbols, threshold):
-    if quotes.empty: return pd.DataFrame(),"DSE quote feed থেকে কোনো data পাওয়া যায়নি।"
-    code_col=find_col(quotes,["Trading Code","Trading_Code","Symbol","Code"])
-    price_col=find_col(quotes,["LTP","Last Traded Price","Close","Current Price"])
-    if code_col is None or price_col is None:
-        return pd.DataFrame(),f"Quote feed-এ Trading Code/LTP পাওয়া যায়নি। Columns: {', '.join(map(str,quotes.columns))}"
-    q=quotes.copy()
-    q["_symbol"]=q[code_col].astype(str).str.strip().str.upper()
-    q["_price"]=q[price_col].map(as_number)
-    meta={"Category":find_col(q,["Category","Market Category"]),"Sector":find_col(q,["Sector","Sector Name"]),"Company Status":find_col(q,["Company Status","Status"])}
-    qmap={r["_symbol"]:r for _,r in q.iterrows()}
-    rows,errors=[],[]
-    periods=[("Daily","Daily"),("Weekly","Weekly"),("Monthly","Monthly")]
-    progress=st.progress(0,text="Selected shares বিশ্লেষণ হচ্ছে...")
-    for i,symbol in enumerate(symbols):
-        quote=qmap.get(symbol)
-        price=np.nan if quote is None else quote["_price"]
-        row={"Stock Ticker":symbol,"Current Price":price,
-             "Category":"N/A" if quote is None or meta["Category"] is None else quote[meta["Category"]],
-             "Sector":"N/A" if quote is None or meta["Sector"] is None else quote[meta["Sector"]],
-             "Company Status":workbook_company_status(symbol)}
-        found={}
-        try:
-            history=load_symbol_history(symbol)
-            if history is None or history.empty: errors.append(f"{symbol}: Supabase history পাওয়া যায়নি")
-            else:
-                for tf,prefix in periods:
-                    candles=make_period_history(history,tf)
-                    zones=identify_supply_demand_zones(candles) if len(candles)>=3 else pd.DataFrame()
-                    demand=pick_nearest_zone(zones,"Demand",price)
-                    supply=pick_nearest_zone(zones,"Supply",price)
-                    found[tf]=(demand,supply)
-                    status,dd,dp,sd,sp=zone_metrics(price,demand,supply,threshold)
-                    row.update({
-                        f"{prefix} Demand Low":np.nan if demand is None else min(float(demand["Proximal"]),float(demand["Distal"])),
-                        f"{prefix} Demand High":np.nan if demand is None else max(float(demand["Proximal"]),float(demand["Distal"])),
-                        f"{prefix} Supply Low":np.nan if supply is None else min(float(supply["Proximal"]),float(supply["Distal"])),
-                        f"{prefix} Supply High":np.nan if supply is None else max(float(supply["Proximal"]),float(supply["Distal"])),
-                        f"{prefix} Live Status / Signal":status,
-                        f"{prefix} Distance % from Demand":dd,
-                        **({f"{prefix} Demand Proximity":dp, f"{prefix} Supply Proximity":sp} if tf != "Monthly" else {}),
-                        f"{prefix} Distance % from Supply":sd})
-        except Exception as exc:
-            errors.append(f"{symbol}: {str(exc)[:160]}")
-        for tf,prefix in periods:
-            for col in ["Demand Low","Demand High","Supply Low","Supply High"]:
-                row.setdefault(f"{prefix} {col}",np.nan)
-            row.setdefault(f"{prefix} Live Status / Signal", "N/A")
-            row.setdefault(f"{prefix} Distance % from Demand", "N/A")
-            row.setdefault(f"{prefix} Distance % from Supply", "N/A")
-            if tf != "Monthly":
-                row.setdefault(f"{prefix} Demand Proximity", "N/A")
-                row.setdefault(f"{prefix} Supply Proximity", "N/A")
-        row["Loss/Profit Analysis"]=risk_reward(price,*found.get("Daily",(None,None)))
-        rows.append(row)
-        progress.progress((i+1)/max(len(symbols),1),text=f"{i+1}/{len(symbols)}: {symbol}")
-    progress.empty()
-    result=pd.DataFrame(rows)
-    ordered=["Stock Ticker","Current Price","Category","Sector","Company Status",
-             "Daily Demand Low","Daily Demand High","Daily Supply Low","Daily Supply High",
-             "Daily Live Status / Signal","Daily Distance % from Demand","Daily Demand Proximity",
-             "Daily Distance % from Supply","Daily Supply Proximity","Loss/Profit Analysis",
-             "Weekly Demand Low","Weekly Demand High","Weekly Supply Low","Weekly Supply High",
-             "Weekly Live Status / Signal","Weekly Distance % from Demand","Weekly Demand Proximity",
-             "Weekly Distance % from Supply","Weekly Supply Proximity",
-             "Monthly Demand Low","Monthly Demand High","Monthly Supply Low","Monthly Supply High",
-             "Monthly Live Status / Signal","Monthly Distance % from Demand","Monthly Distance % from Supply"]
-    result=result.reindex(columns=[col for col in ordered if col in result.columns])
-    numeric=["Current Price"]+[f"{tf} {side} {bound}" for tf,_ in periods for side in ["Demand","Supply"] for bound in ["Low","High"]]
-    for col in numeric:
-        if col in result: result[col]=pd.to_numeric(result[col],errors="coerce").round(2)
-    return result,"\n".join(errors[:30])
-
-try: symbols=load_dse_symbols()
+try:
+    symbols = load_dse_symbols()
 except Exception as exc:
-    symbols=[]; st.error(f"DSE share list load failed: {str(exc)[:250]}")
-try: quotes=load_dse_quotes()
+    symbols = []
+    st.error(f"DSE share list load failed: {str(exc)[:250]}")
+
+try:
+    quotes = load_dse_quotes()
 except Exception as exc:
-    quotes=pd.DataFrame(); st.error(f"DSE live quote load failed: {str(exc)[:250]}")
+    quotes = pd.DataFrame()
+    st.error(f"DSE live quote load failed: {str(exc)[:250]}")
+
 if not symbols and not quotes.empty:
-    cc=find_col(quotes,["Trading Code","Trading_Code","Symbol","Code"])
-    if cc: symbols=sorted(quotes[cc].dropna().astype(str).str.strip().str.upper().unique().tolist())
+    code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code"])
+    if code_col:
+        symbols = sorted(quotes[code_col].dropna().astype(str).str.strip().str.upper().unique().tolist())
 
 st.subheader("Share Selection")
 st.caption(f"DSE tradeable share list: {len(symbols):,} symbols.")
-all_selected=st.checkbox("Select All Shares",value=False,help="সব share একসঙ্গে load করলে সময় বেশি লাগবে।")
-selected=st.multiselect("Search and select shares",options=symbols,default=symbols[:1] if symbols else [],placeholder="Ticker লিখে খুঁজুন...")
-threshold=5.0  # Workbook thresholds are fixed: 2% entry/alert, 5% watch/safe boundary.
-c1,c2=st.columns([1,3])
-with c1: refresh=st.button("🔄 Refresh Dashboard",type="primary",use_container_width=True)
-with c2: st.caption("Excel proximity thresholds: 2% / 5% | DSE quote cache: 60 seconds | Supabase OHLCV cache: 15 minutes")
-if all_selected: selected=symbols
+all_selected = st.checkbox("Select All Shares", value=False, help="সব share একসঙ্গে load করলে সময় বেশি লাগবে।")
+selected = st.multiselect(
+    "Search and select shares",
+    options=symbols,
+    default=symbols[:1] if symbols else [],
+    placeholder="Ticker লিখে খুঁজুন..."
+)
+if all_selected:
+    selected = symbols
+
+c1, c2 = st.columns([1, 3])
+with c1:
+    refresh = st.button("🔄 Refresh Live Data", type="primary", use_container_width=True)
+with c2:
+    st.caption("Live quote cache: 60 seconds | Zone values: user-entered and retained in this session")
 if refresh:
-    load_dse_quotes.clear(); load_symbol_history.clear(); st.rerun()
+    load_dse_quotes.clear()
+    load_dse_symbols.clear()
+    st.rerun()
 
 if selected:
-    st.subheader("Live Market Dashboard — Daily / Weekly / Monthly")
-    st.caption("Weekly/Monthly zone-এ অসম্পূর্ণ চলতি candle বাদ। Excel-এর proximity thresholds ও Risk/Reward rule অনুসরণ করা হয়েছে; ভুল Weekly formula reference সংশোধিত। Loss/Profit হলো illustrative long Risk/Reward: Entry=Current Price, Stop=Daily Demand Low, Target=Daily Supply Low; এটি trade signal নয়।")
-    if len(selected)>30: st.warning(f"{len(selected)}টি share নির্বাচিত; ছোট batch দ্রুত লোড হবে।")
-    with st.spinner("Live quote ও তিন timeframe-এর zone হিসাব হচ্ছে..."):
-        dashboard,warnings=build_dashboard(quotes,selected,threshold)
-    if not dashboard.empty:
-        st.dataframe(dashboard,use_container_width=True,hide_index=True)
-        st.download_button("⬇️ Download Dashboard CSV",dashboard.to_csv(index=False).encode("utf-8-sig"),"dse_live_market_dashboard.csv","text/csv")
-        st.caption("যেসব share-এর Supabase OHLCV নেই, তাদের zone N/A থাকবে। Synthetic বা missing candle তৈরি করা হয় না।")
-    if warnings:
-        with st.expander("Data / Zone warnings"): st.code(warnings)
-else: st.info("Dashboard দেখতে অন্তত একটি Share নির্বাচন করুন।")
+    code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code"]) if not quotes.empty else None
+    price_col = find_col(quotes, ["LTP", "Last Traded Price", "Close", "Current Price"]) if not quotes.empty else None
+    category_col = find_col(quotes, ["Category", "Market Category"]) if not quotes.empty else None
+    sector_col = find_col(quotes, ["Sector", "Sector Name"]) if not quotes.empty else None
+    quote_map = {}
+    if code_col and price_col:
+        q = quotes.copy()
+        q["_symbol"] = q[code_col].astype(str).str.strip().str.upper()
+        quote_map = {row["_symbol"]: row for _, row in q.iterrows()}
+
+    saved_zones = st.session_state.setdefault("manual_zone_inputs", {})
+    editor_rows = []
+    for symbol in selected:
+        quote = quote_map.get(symbol)
+        price = np.nan if quote is None or price_col is None else as_number(quote[price_col])
+        category = "N/A" if quote is None or category_col is None else quote[category_col]
+        sector = "N/A" if quote is None or sector_col is None else quote[sector_col]
+        previous = saved_zones.get(symbol, {})
+        row = {"Stock Ticker": symbol, "Current Price": price, "Category": category, "Sector": sector}
+        for column in ZONE_COLUMNS:
+            row[column] = previous.get(column, None)
+        editor_rows.append(row)
+
+    editor_frame = pd.DataFrame(editor_rows, columns=EDITOR_COLUMNS)
+    st.subheader("Live Data & Manual Zone Entry")
+    st.caption("শুধু Daily / Weekly / Monthly Zone-এর ১২টি ঘর আপনি edit করবেন। Stock Ticker, Current Price, Category ও Sector live/source data; এগুলো read-only। কোনো SMC বা Supabase Zone এখানে বসানো হয় না।")
+    edited = st.data_editor(
+        editor_frame,
+        key="dse_manual_zone_editor",
+        use_container_width=True,
+        hide_index=True,
+        num_rows="fixed",
+        disabled=["Stock Ticker", "Current Price", "Category", "Sector"],
+        column_config={
+            "Current Price": st.column_config.NumberColumn("Current Price", format="%.2f"),
+            **{column: st.column_config.NumberColumn(column, format="%.2f") for column in ZONE_COLUMNS},
+        },
+    )
+
+    for _, edited_row in edited.iterrows():
+        symbol = edited_row["Stock Ticker"]
+        saved_zones[symbol] = {column: zone_number(edited_row[column]) for column in ZONE_COLUMNS}
+
+    output_rows = []
+    for _, row in edited.iterrows():
+        symbol = row["Stock Ticker"]
+        price = as_number(row["Current Price"])
+        out = {column: row[column] for column in EDITOR_COLUMNS}
+        if pd.isna(price) or price <= 0:
+            for column in OUTPUT_COLUMNS:
+                out[column] = "No Data"
+        else:
+            def get_zone(name):
+                return zone_number(row[name])
+            daily_dl, daily_dh = get_zone("Daily Demand Low"), get_zone("Daily Demand High")
+            daily_sl, daily_sh = get_zone("Daily Supply Low"), get_zone("Daily Supply High")
+            weekly_dl, weekly_dh = get_zone("Weekly Demand Low"), get_zone("Weekly Demand High")
+            weekly_sl, weekly_sh = get_zone("Weekly Supply Low"), get_zone("Weekly Supply High")
+            monthly_dl, monthly_dh = get_zone("Monthly Demand Low"), get_zone("Monthly Demand High")
+            monthly_sl, monthly_sh = get_zone("Monthly Supply Low"), get_zone("Monthly Supply High")
+
+            daily_demand_distance = distance_from_demand(price, daily_dl, daily_dh)
+            daily_supply_distance = distance_from_supply(price, daily_sl, daily_sh)
+            weekly_demand_distance = distance_from_demand(price, weekly_dl, weekly_dh)
+            weekly_supply_distance = distance_from_supply(price, weekly_sl, weekly_sh)
+            monthly_demand_distance = distance_from_demand(price, monthly_dl, monthly_dh)
+            monthly_supply_distance = distance_from_supply(price, monthly_sl, monthly_sh)
+
+            out.update({
+                "Live Status / Signal Daily": live_status(price, daily_dl, daily_dh, daily_sl, daily_sh),
+                "Distance % from Demand": daily_demand_distance,
+                "Demand Proximity": demand_proximity(daily_demand_distance),
+                "Distance % from Supply": daily_supply_distance,
+                "Supply Proximity": supply_proximity(daily_supply_distance),
+                "Loss/Profit Analysis": loss_profit(price, daily_dl, daily_sl),
+                "Live Status / Signal Weekly": live_status(price, weekly_dl, weekly_dh, weekly_sl, weekly_sh),
+                "Distance % from Demand Weekly": weekly_demand_distance,
+                "Demand Proximity Weekly": demand_proximity(weekly_demand_distance),
+                "Distance % from Supply Weekly": weekly_supply_distance,
+                "Supply Proximity Weekly": supply_proximity(weekly_supply_distance),
+                "Live Status / Signal Monthly": live_status(price, monthly_dl, monthly_dh, monthly_sl, monthly_sh),
+                "Distance % from Demand Monthly": monthly_demand_distance,
+                "Distance % from Supply Monthly": monthly_supply_distance,
+            })
+        output_rows.append(out)
+
+    dashboard = pd.DataFrame(output_rows, columns=ALL_COLUMNS)
+    st.subheader("Formula Results — Daily / Weekly / Monthly")
+    st.caption("Zone input ফাঁকা থাকলে সংশ্লিষ্ট formula output-ও ফাঁকা থাকবে; blank zone-কে zero ধরে কোনো false signal তৈরি হবে না। Daily Risk/Reward: Entry=Current Price, Stop=Daily Demand Low, Target=Daily Supply Low.")
+    st.dataframe(dashboard, use_container_width=True, hide_index=True)
+    st.download_button(
+        "⬇️ Download Market Dashboard CSV",
+        dashboard.to_csv(index=False).encode("utf-8-sig"),
+        "dse_market_dashboard.csv",
+        "text/csv",
+    )
+else:
+    st.info("Dashboard দেখতে অন্তত একটি Share নির্বাচন করুন।")
 
 st.divider()
 with st.expander("Original Google Sheets Script Logic Reference"):
-    ref=[{"Function":"GET_DSE_PRICE(ticker)","কাজ":"DSE source থেকে LTP আনে।"},{"Function":"GET_DSE_CATEGORY(ticker)","কাজ":"Market Category আনে; original script-এ duplicate name ছিল।"},{"Function":"GET_DSE_SECTOR(ticker)","কাজ":"Sector map/API থেকে sector আনে।"},{"Function":"GET_DSE_LIVE(stockSymbol, dataType)","কাজ":"Price, Change, Volume, High, Low আনে।"},{"Function":"GET_TECHNICAL_INDICATOR(symbol, type)","কাজ":"EMA20, RSI14, Trend, EMA50/EMA200 crossover হিসাব করে।"},{"Function":"GET_ALL_INDICATORS(symbol)","কাজ":"চারটি indicator একসঙ্গে ফেরত দেয়।"}]
-    st.dataframe(pd.DataFrame(ref),use_container_width=True,hide_index=True)
+    reference = [
+        {"Function": "GET_DSE_PRICE(ticker)", "কাজ": "DSE source থেকে LTP আনে।"},
+        {"Function": "GET_DSE_CATEGORY(ticker)", "কাজ": "Market Category আনে; original script-এ duplicate name ছিল।"},
+        {"Function": "GET_DSE_SECTOR(ticker)", "কাজ": "Sector map/API থেকে sector আনে।"},
+        {"Function": "GET_DSE_LIVE(stockSymbol, dataType)", "কাজ": "Price, Change, Volume, High, Low আনে।"},
+        {"Function": "GET_TECHNICAL_INDICATOR(symbol, type)", "কাজ": "EMA20, RSI14, Trend, EMA50/EMA200 crossover হিসাব করে।"},
+        {"Function": "GET_ALL_INDICATORS(symbol)", "কাজ": "চারটি indicator একসঙ্গে ফেরত দেয়।"},
+    ]
+    st.dataframe(pd.DataFrame(reference), use_container_width=True, hide_index=True)
