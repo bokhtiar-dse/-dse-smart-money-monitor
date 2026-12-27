@@ -326,12 +326,21 @@ if not symbols and not quotes.empty:
 
 st.subheader("Share Selection")
 st.caption(f"DSE tradeable share list: {len(symbols):,} symbols.")
-all_selected = st.checkbox("Select All Shares", value=False, help="সব share একসঙ্গে load করলে সময় বেশি লাগবে।")
+if "select_all_shares" not in st.session_state:
+    st.session_state["select_all_shares"] = False
+if "share_selection" not in st.session_state:
+    st.session_state["share_selection"] = symbols[:1] if symbols else []
+
+all_selected = st.checkbox(
+    "Select All Shares",
+    help="সব share একসঙ্গে load করলে সময় বেশি লাগবে।",
+    key="select_all_shares",
+)
 selected = st.multiselect(
     "Search and select shares",
     options=symbols,
-    default=symbols[:1] if symbols else [],
-    placeholder="Ticker লিখে খুঁজুন..."
+    placeholder="Ticker লিখে খুঁজুন...",
+    key="share_selection",
 )
 if all_selected:
     selected = symbols
@@ -499,6 +508,14 @@ def _delete_formula_result_row():
             item for item in st.session_state.get("formula_result_symbols", [])
             if item != target_symbol
         ]
+        # Remove it from the current selector too, so it does not immediately
+        # reappear; the user can search and select it again whenever desired.
+        st.session_state["share_selection"] = [
+            item for item in st.session_state.get("share_selection", [])
+            if item != target_symbol
+        ]
+        # Select All would otherwise re-add every ticker on the same rerun.
+        st.session_state["select_all_shares"] = False
 
 
 st.subheader("Formula Results — Daily / Weekly / Monthly")
