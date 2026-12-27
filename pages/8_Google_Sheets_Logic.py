@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
+import re
 
 st.set_page_config(page_title="DSE Live Market Dashboard", page_icon="📊", layout="wide")
 st.title("📊 DSE Live Market Dashboard")
@@ -33,7 +34,11 @@ def find_col(frame, aliases):
 
 def as_number(value):
     try:
-        number = float(str(value).replace(",", "").replace("%", "").strip())
+        raw = str(value).replace(",", "").strip()
+        match = re.search(r"[-+]?\\d*\\.?\\d+", raw)
+        if not match:
+            return np.nan
+        number = float(match.group())
         return number if np.isfinite(number) else np.nan
     except (TypeError, ValueError):
         return np.nan
