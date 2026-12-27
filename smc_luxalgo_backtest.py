@@ -56,10 +56,7 @@ def _prepare_signals(data, engine_result, zones, sweep_window=10,
     x["Body"] = (x["Close"] - x["Open"]).abs()
     avg_range = x["Range"].rolling(20, min_periods=10).mean()
     sweep_rows = sweeps.loc[sweeps["Type"].eq("Bullish Liquidity Sweep")]
-    sweep_by_date = {
-        pd.Timestamp(row["Date"]): i
-        for i, row in sweep_rows.iterrows()
-    }
+    sweep_dates = [pd.Timestamp(d) for d in sweep_rows["Date"]]
     date_to_index = {pd.Timestamp(d): i for i, d in enumerate(x["Date"])}
     bullish_obs = obs.loc[
         obs["Side"].eq("Bullish OB") & obs["Stream"].eq("Internal")
@@ -92,12 +89,12 @@ def _prepare_signals(data, engine_result, zones, sweep_window=10,
             continue
 
         recent_sweeps = [
-            (sdate, sidx) for sdate, sidx in sweep_by_date.items()
+            sdate for sdate in sweep_dates
             if 0 <= i - date_to_index.get(sdate, -10**9) <= int(sweep_window)
         ]
         if not recent_sweeps:
             continue
-        sweep_date, _ = max(recent_sweeps, key=lambda item: item[1])
+        sweep_date = max(recent_sweeps, key=lambda d: date_to_index[d])
         candidates = ob_by_break.get(signal_date, [])
         if not candidates:
             continue
