@@ -276,13 +276,14 @@ def identify_supply_demand_zones(data):
         time_at_base_score = 2 if base_count <= 3 else 1
         core_score = freshness_score + strength_score + time_at_base_score
         core_qualification = "7/7 Qualified" if core_score == 7 else "Not 7/7"
+        zone_confirm_idx = next_idx if strength_score == 2 else leg_out_idx
 
         # Count completed tests: proximal touched, then a later close exits away
         # from the zone. Merely entering the zone is not a completed test.
         test_count = 0
         pending_touch = False
         last_test_date = None
-        for k in range(leg_out_idx + 1, len(x)):
+        for k in range(zone_confirm_idx + 1, len(x)):
             candle = x.iloc[k]
             if zone_type == "Demand":
                 if pending_touch:
@@ -318,8 +319,8 @@ def identify_supply_demand_zones(data):
             "Base Start": x.Date.iloc[base_start],
             "Base End": x.Date.iloc[base_end],
             "Leg-in Date": leg_in.Date,
-            "Leg-out Date": leg_out.Date,
-            "Zone Date": leg_out.Date,
+            "Leg-out Date": x.Date.iloc[zone_confirm_idx],
+            "Zone Date": x.Date.iloc[zone_confirm_idx],
             "Base Candle Count": base_count,
             "Proximal": proximal,
             "Distal": distal,
