@@ -130,6 +130,9 @@ def test_demand_zone_db_r_and_completed_test_lifecycle():
     assert zone["Distal"] == 9.5
     assert zone["Test Count"] == 2
     assert zone["Test Status"] == "Repeatedly Tested"
+    assert zone["Freshness Score"] == 3
+    assert zone["Forward Freshness Score"] == 0
+    assert zone["Forward Core Score"] == zone["Strength Score"] + zone["Time at Base Score"]
 
 
 def test_supply_zone_rbd_and_fresh_status():
@@ -150,6 +153,8 @@ def test_supply_zone_rbd_and_fresh_status():
     assert zone["Distal"] == 12.5
     assert zone["Test Count"] == 0
     assert zone["Test Status"] == "Fresh"
+    assert zone["Forward Freshness Score"] == 3
+    assert zone["Forward Core Score"] == 6
 
 
 def test_zone_detection_handles_empty_and_short_data():
@@ -176,3 +181,24 @@ def test_zone_7_of_7_score_is_confirmed_only_after_second_exciting_legout():
     assert zone["Core Score"] == 7
     assert zone["Core Qualification"] == "7/7 Qualified"
     assert zone["Zone Date"] == data["Date"].iloc[3]
+
+
+def test_time_at_base_score_uses_all_three_approved_bands():
+    def make_data(base_count):
+        opens = [12.0] + [10.0] * base_count + [10.2, 10.0]
+        closes = [10.0] + [10.1] * base_count + [12.0, 10.5]
+        highs = [12.5] + [11.0] * base_count + [12.5, 11.0]
+        lows = [9.5] + [9.8] * base_count + [10.0, 9.8]
+        return pd.DataFrame({
+            "Date": pd.bdate_range("2025-04-01", periods=len(opens), tz="UTC"),
+            "Open": opens, "High": highs, "Low": lows, "Close": closes,
+            "Volume": [1000] * len(opens),
+        })
+
+    scores = {}
+    for count in (2, 4, 6):
+        zones = identify_supply_demand_zones(make_data(count))
+        demand = zones.loc[zones["Zone Type"] == "Demand"]
+        assert len(demand) == 1
+        scores[count] = int(demand.iloc[0]["Time at Base Score"])
+    assert scores == {2: 2, 4: 1, 6: 0}
