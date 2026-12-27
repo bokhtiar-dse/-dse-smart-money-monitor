@@ -155,3 +155,24 @@ def test_supply_zone_rbd_and_fresh_status():
 def test_zone_detection_handles_empty_and_short_data():
     assert identify_supply_demand_zones(pd.DataFrame()).empty
     assert identify_supply_demand_zones(sample_ohlcv(2)).empty
+
+
+def test_zone_7_of_7_score_is_confirmed_only_after_second_exciting_legout():
+    data = pd.DataFrame({
+        "Date": pd.bdate_range("2025-03-01", periods=4, tz="UTC"),
+        "Open":   [12.0, 10.0, 10.5, 12.0],
+        "High":   [12.5, 11.2, 12.5, 14.5],
+        "Low":    [9.5, 9.5, 9.8, 11.8],
+        "Close":  [10.0, 10.2, 12.0, 14.0],
+        "Volume": [1000] * 4,
+    })
+    zones = identify_supply_demand_zones(data)
+    demand = zones.loc[zones["Zone Type"] == "Demand"]
+    assert len(demand) == 1
+    zone = demand.iloc[0]
+    assert zone["Freshness Score"] == 3
+    assert zone["Strength Score"] == 2
+    assert zone["Time at Base Score"] == 2
+    assert zone["Core Score"] == 7
+    assert zone["Core Qualification"] == "7/7 Qualified"
+    assert zone["Zone Date"] == data["Date"].iloc[3]
