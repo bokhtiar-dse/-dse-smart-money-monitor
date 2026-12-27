@@ -124,23 +124,57 @@ if result and meta.get("symbol") == symbol:
     st.markdown("**C1. Historical SMC Trade Backtest — Formation-time 7/7 Gate**")
     st.caption("Standard SMC baseline-এর Entry/Exit setup অপরিবর্তিত। শুধু নির্বাচিত Bullish Order Block-টি যদি Formation-এর সময় 7/7 Demand Zone-এর Base-এর সঙ্গে মিলে, তবেই Entry অনুমোদিত হবে।")
     if st.button("Run Standard SMC + 7/7 Gate Backtest", type="primary"):
-        qualified_demand = zones.loc[
-            (zones["Zone Type"] == "Demand") &
-            (pd.to_numeric(zones["Core Score"], errors="coerce") == 7)
+        qualified_zones = zones.loc[
+            zones["Core Qualification"].astype(str).eq("7/7 Qualified")
         ].copy() if not zones.empty else pd.DataFrame()
+        qualified_demand = qualified_zones.loc[
+            qualified_zones["Zone Type"].eq("Demand")
+        ].copy() if not qualified_zones.empty else pd.DataFrame()
+
+        # Match the Standard SMC-selected OB candle to the price range of each
+        # already-formed 7/7 Demand Zone. Do not require the OB candle date to
+        # be inside the historical base dates: an SMC OB may form later.
+        zone_match_events = []
+        zone_match_lookup = {}
+
+        if not qualified_demand.empty:
+            qualified_demand = qualified_demand.reset_index(drop=True)
+            qualified_demand["_Zone ID"] = [
+                f"{str(row['Zone Date'])}|{row['Pattern']}|{float(row['Distal']):.6f}|{float(row['Proximal']):.6f}"
+                for _, row in qualified_demand.iterrows()
+            ]
 
         def formation_7of7_gate(signal_i, ob_i, candles):
-            # Only zones already confirmed by the signal candle are eligible.
-            signal_date = pd.Timestamp(candles["Date"].iloc[signal_i])
-            ob_date = pd.Timestamp(candles["Date"].iloc[ob_i])
-            eligible = qualified_demand[
-                (pd.to_datetime(qualified_demand["Zone Date"], utc=True) <= signal_date) &
-                (pd.to_datetime(qualified_demand["Base Start"], utc=True) <= ob_date) &
-                (pd.to_datetime(qualified_demand["Base End"], utc=True) >= ob_date)
-            ]
-            return not eligible.empty
+            signal_date = pd.to_datetime(candles["Date"].iloc[signal_i], utc=True)
+            ob_low = float(candles["Low"].iloc[ob_i])
+            ob_high = float(candles["High"].iloc[ob_i])
+            if qualified_demand.empty:
+                return False
 
-        with st.spinner("Standard SMC setup অপরিবর্তিত রেখে Formation-time 7/7 gate-সহ historical trade test চলছে..."):
+            zone_dates = pd.to_datetime(qualified_demand["Zone Date"], utc=True)
+            distal = pd.to_numeric(qualified_demand["Distal"], errors="coerce")
+            proximal = pd.to_numeric(qualified_demand["Proximal"], errors="coerce")
+            # The zone must have been confirmed by the signal close, and the
+            # selected bullish OB candle's price range must overlap its zone.
+            eligible = qualified_demand.loc[
+                (zone_dates <= signal_date) &
+                (distal <= ob_high) &
+                (proximal >= ob_low)
+            ].copy()
+            if eligible.empty:
+                return False
+
+            event = {
+                "Signal Date": signal_date,
+                "OB Date": pd.to_datetime(candles["Date"].iloc[ob_i], utc=True),
+                "Matched Zone IDs": eligible["_Zone ID"].tolist(),
+            }
+            zone_match_events.append(event)
+            for zid in event["Matched Zone IDs"]:
+                zone_match_lookup.setdefault(zid, []).append(event)
+            return True
+
+        with st.spinner("প্রতিটি Formation-time 7/7 Demand Zone-এর সঙ্গে Standard SMC setup মিলিয়ে পরীক্ষা চলছে..."):
             trade_result = run_smc_backtest(
                 x,
                 pivot_left=int(pivot_left),
@@ -153,6 +187,89 @@ if result and meta.get("symbol") == symbol:
                 fee_pct_per_side=0.40,
                 entry_allowed=formation_7of7_gate,
             )
+
+        trade_rows = trade_result.get("trades", pd.DataFrame()).copy()
+        # Assign each unique executed trade to the most recently formed
+        # matching zone. A setup shared by overlapping zones is still one trade.
+        if not trade_rows.empty and not qualified_demand.empty:
+            assigned_zone_ids = []
+            for _, trade in trade_rows.iterrows():
+                sig = pd.to_datetime(trade["Signal Date"], utc=True)
+                ob_date = pd.to_datetime(trade["OB Date"], utc=True)
+                matches = [
+                    ev for ev in zone_match_events
+                    if ev["Signal Date"] == sig and ev["OB Date"] == ob_date
+                ]
+                matched_ids = matches[-1]["Matched Zone IDs"] if matches else []
+                candidates = qualified_demand.loc[
+                    qualified_demand["_Zone ID"].isin(matched_ids)
+                ].sort_values("Zone Date")
+                if candidates.empty:
+                    assigned_zone_ids.append(None)
+                else:
+                    assigned_zone_ids.append(candidates.iloc[-1]["_Zone ID"])
+            trade_rows["Matched 7/7 Demand Zone"] = assigned_zone_ids
+            trade_result["trades"] = trade_rows
+
+        # Zone-by-zone audit: show why each 7/7 zone did or did not produce a trade.
+        zone_audit_rows = []
+        executed_ids = set(trade_rows["Matched 7/7 Demand Zone"].dropna().tolist()) if not trade_rows.empty else set()
+        trade_signal_keys = set()
+        if not trade_rows.empty:
+            trade_signal_keys = {
+                (pd.to_datetime(row["Signal Date"], utc=True), pd.to_datetime(row["OB Date"], utc=True))
+                for _, row in trade_rows.iterrows()
+            }
+
+        for _, zone in qualified_zones.iterrows():
+            if zone["Zone Type"] != "Demand":
+                zone_audit_rows.append({
+                    "Zone Date": zone["Zone Date"], "Zone Type": zone["Zone Type"],
+                    "Pattern": zone["Pattern"], "Core Score": zone["Core Score"],
+                    "Distal": zone["Distal"], "Proximal": zone["Proximal"],
+                    "SMC Setup Match": "Not evaluated — long-only baseline",
+                    "Entry Status": "Not eligible in bullish-only test",
+                    "Reason": "Current Standard SMC backtest supports bullish/long setups only."
+                })
+                continue
+
+            zid = zone["_Zone ID"] if "_Zone ID" in zone.index else None
+            events = zone_match_lookup.get(zid, [])
+            event_keys = {(ev["Signal Date"], ev["OB Date"]) for ev in events}
+            if not events:
+                status = "No matching SMC setup"
+                reason = "No causal bullish sweep + BOS/CHoCH + displacement setup with an OB candle overlapping this zone's price range after zone formation."
+                matched = "No"
+            elif zid in executed_ids:
+                status = "Trade executed"
+                reason = "Standard SMC setup matched; this zone was assigned the unique executed trade."
+                matched = "Yes"
+            elif any(key in trade_signal_keys for key in event_keys):
+                status = "Setup matched — shared zone"
+                reason = "The same Standard SMC setup overlaps another 7/7 zone; the trade is counted once and assigned to the newest matching zone."
+                matched = "Yes"
+            else:
+                status = "Setup matched — no fill"
+                reason = "SMC setup passed the 7/7 gate, but no valid non-overlapping trade was executed (for example invalid risk or an occupied position)."
+                matched = "Yes"
+
+            zone_audit_rows.append({
+                "Zone Date": zone["Zone Date"], "Zone Type": zone["Zone Type"],
+                "Pattern": zone["Pattern"], "Core Score": zone["Core Score"],
+                "Distal": zone["Distal"], "Proximal": zone["Proximal"],
+                "SMC Setup Match": matched, "Entry Status": status, "Reason": reason
+            })
+
+        zone_audit = pd.DataFrame(zone_audit_rows)
+        trade_result["zone_audit"] = zone_audit
+        trade_result["zone_diagnostics"] = {
+            "qualified_zones_total": int(len(qualified_zones)),
+            "qualified_demand_zones": int(len(qualified_demand)),
+            "qualified_supply_zones": int((qualified_zones["Zone Type"] == "Supply").sum()) if not qualified_zones.empty else 0,
+            "demand_zones_matched": int(zone_audit.loc[(zone_audit["Zone Type"] == "Demand") & (zone_audit["SMC Setup Match"] == "Yes")].shape[0]) if not zone_audit.empty else 0,
+            "demand_zones_without_setup": int(zone_audit.loc[(zone_audit["Zone Type"] == "Demand") & (zone_audit["SMC Setup Match"] == "No")].shape[0]) if not zone_audit.empty else 0,
+            "demand_zones_traded": int(len(executed_ids)),
+        }
         st.session_state["universal_smc_7of7_trade_result"] = trade_result
         st.session_state["universal_smc_7of7_trade_symbol"] = symbol
 
@@ -161,27 +278,38 @@ if result and meta.get("symbol") == symbol:
         trade_summary = trade_result.get("summary", {})
         trade_rows = trade_result.get("trades", pd.DataFrame())
         diag = trade_result.get("signal_diagnostics", {})
-        t1, t2, t3, t4 = st.columns(4)
-        t1.metric("Raw SMC Setups", diag.get("raw_setup_signals", 0))
-        t2.metric("Rejected: Not 7/7", diag.get("filter_rejected_signals", 0))
-        t3.metric("7/7 Gate Passed", diag.get("filter_passed_signals", 0))
-        t4.metric("Executed Trades", trade_summary.get("trade_count", 0))
+        zd = trade_result.get("zone_diagnostics", {})
+        t1, t2, t3, t4, t5, t6 = st.columns(6)
+        t1.metric("7/7 Zones Total", zd.get("qualified_zones_total", 0))
+        t2.metric("7/7 Demand Zones", zd.get("qualified_demand_zones", 0))
+        t3.metric("Demand Zones Matched", zd.get("demand_zones_matched", 0))
+        t4.metric("No SMC Setup", zd.get("demand_zones_without_setup", 0))
+        t5.metric("Raw SMC Setups", diag.get("raw_setup_signals", 0))
+        t6.metric("7/7 Gate Passed", diag.get("filter_passed_signals", 0))
 
-        # Always display both key performance metrics; use an em dash when no trade sample exists.
         has_trades = not trade_rows.empty
         r1, r2, r3, r4, r5 = st.columns(5)
-        r1.metric("Win Rate", f'{trade_summary.get("win_rate_pct", 0):.1f}%' if has_trades else "—")
-        r2.metric("Profit Factor (PF)", f'{trade_summary.get("profit_factor", 0):.2f}' if has_trades else "—")
-        r3.metric("Net Strategy Return", f'{trade_summary.get("net_equity_return_pct", 0):.2f}%' if has_trades else "—")
-        r4.metric("Max Drawdown", f'{trade_summary.get("max_drawdown_pct", 0):.2f}%' if has_trades else "—")
-        r5.metric("Average R", f'{trade_summary.get("average_r", 0):.2f}' if has_trades else "—")
+        r1.metric("Executed Trades", trade_summary.get("trade_count", 0))
+        r2.metric("Win Rate", f'{trade_summary.get("win_rate_pct", 0):.1f}%' if has_trades else "—")
+        r3.metric("Profit Factor (PF)", f'{trade_summary.get("profit_factor", 0):.2f}' if has_trades else "—")
+        r4.metric("Net Strategy Return", f'{trade_summary.get("net_equity_return_pct", 0):.2f}%' if has_trades else "—")
+        r5.metric("Max Drawdown", f'{trade_summary.get("max_drawdown_pct", 0):.2f}%' if has_trades else "—")
         if has_trades:
             st.dataframe(trade_rows.sort_values("Entry Date", ascending=False), use_container_width=True, hide_index=True)
             st.download_button("Download 7/7-gated SMC Trade Log CSV", trade_rows.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_smc_7of7_trade_log.csv", mime="text/csv")
         else:
             st.warning(trade_summary.get("warning", "এই ডেটায় Formation-time 7/7 gate পাস করা কোনো SMC trade পাওয়া যায়নি।"))
-        st.caption("Backtest baseline: next-session-open entry; OB-low stop with existing buffer; 2R target; existing bearish-structure / max-holding exit; stop-first when SL and TP hit in the same daily candle; 0.40% fee per side; fixed 1% equity risk per trade. এটি research proxy, সম্পূর্ণ discretionary SMC execution নয়.")
-        st.warning("7/7 gate-এর score বর্তমান Universal SMC zone detector-এর formation score থেকে এসেছে। Gap Theory-এর পূর্ণ অনুমোদিত formula এখনো detector-এ সম্পূর্ণ যুক্ত নয়; তাই এই ফলাফলকে চূড়ান্ত Rule Book validation বলা যাবে না।")
+
+        zone_audit = trade_result.get("zone_audit", pd.DataFrame())
+        st.markdown("**7/7 Zone-by-Zone Entry Audit**")
+        if not zone_audit.empty:
+            st.dataframe(zone_audit.sort_values("Zone Date", ascending=False), use_container_width=True, hide_index=True)
+            st.download_button("Download 7/7 Zone Audit CSV", zone_audit.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_7of7_zone_entry_audit.csv", mime="text/csv")
+        else:
+            st.info("7/7 zone audit-এর জন্য কোনো zone পাওয়া যায়নি।")
+
+        st.caption("Standard SMC setup unchanged: bullish liquidity sweep + BOS/CHoCH + displacement + latest bearish OB; entry next session open; OB-low stop with existing buffer; 2R target; bearish structure / max-holding exit. The 7/7 gate uses formation-time qualified Demand Zones whose price range overlaps the selected OB candle. One setup/trade is counted once even if zones overlap.")
+        st.warning("7/7 score current Universal SMC zone detector's formation score থেকে এসেছে। Gap Theory-এর পূর্ণ অনুমোদিত formula এখনো detector-এ সম্পূর্ণ যুক্ত নয়; তাই ফলাফল গবেষণামূলক, চূড়ান্ত Rule Book validation নয়.")
 
     a1, a2, a3, a4, a5 = st.columns(5)
     a1.metric("Total Zones Tested", len(zones))
