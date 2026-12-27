@@ -750,9 +750,19 @@ data_col1, data_col2 = st.columns([2, 1])
 
 with data_col1:
 
-    history_symbol = st.text_input(
-        "Historical Data Trading Code",
-        value=selected_symbol,
+    _history_default = normalize_symbol(
+        st.session_state.get("history_symbol", selected_symbol)
+    )
+    if _history_default not in share_options:
+        share_options_for_history = [_history_default] + share_options
+    else:
+        share_options_for_history = share_options
+
+    history_symbol = st.selectbox(
+        "Select Share for Historical Data",
+        options=share_options_for_history,
+        index=share_options_for_history.index(_history_default),
+        help="তালিকা থেকে যে শেয়ারের Historical OHLCV Load করতে চান সেটি নির্বাচন করুন।",
         key="history_symbol"
     )
 
