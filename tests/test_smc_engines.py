@@ -115,7 +115,7 @@ def test_universal_core_handles_empty_input():
 def test_demand_zone_db_r_and_completed_test_lifecycle():
     data = pd.DataFrame({
         "Date": pd.bdate_range("2025-01-01", periods=9, tz="UTC"),
-        "Open":   [12.0, 10.0, 10.0, 12.0, 10.5, 10.0, 10.0, 10.5, 10.0],
+        "Open":   [12.0, 10.0, 10.0, 10.5, 10.5, 10.0, 10.0, 10.5, 10.0],
         "High":   [12.5, 11.0, 11.2, 12.5, 11.0, 11.5, 11.0, 11.0, 11.0],
         "Low":    [9.5, 9.5, 9.7, 9.8, 9.8, 10.1, 9.9, 9.8, 9.9],
         "Close":  [10.0, 10.2, 10.1, 12.0, 10.0, 10.0, 10.5, 10.0, 10.5],
@@ -136,7 +136,7 @@ def test_supply_zone_rbd_and_fresh_status():
     data = pd.DataFrame({
         "Date": pd.bdate_range("2025-02-01", periods=4, tz="UTC"),
         "Open":   [10.0, 12.0, 12.0, 10.0],
-        "High":   [10.5, 12.5, 12.2, 11.9],
+        "High":   [12.5, 12.5, 12.2, 11.9],
         "Low":    [9.5, 11.0, 10.0, 8.5],
         "Close":  [12.0, 12.2, 10.5, 9.0],
         "Volume": [1000] * 4,
