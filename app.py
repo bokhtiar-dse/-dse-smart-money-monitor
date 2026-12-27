@@ -259,35 +259,28 @@ else:
 st.divider()
 st.header("🔎 Share Search")
 
-search_col1, search_col2 = st.columns([3, 1])
+# Load the current DSE trading-code universe for a searchable dropdown.
+share_options = get_dse_current_trading_codes()
+if not share_options:
+    share_options = []
+share_options = sorted({
+    normalize_symbol(symbol)
+    for symbol in share_options
+    if normalize_symbol(symbol)
+})
+if st.session_state.selected_symbol not in share_options:
+    share_options.insert(0, st.session_state.selected_symbol)
 
-with search_col1:
-
-    search_symbol = st.text_input(
-        "Enter DSE Trading Code",
-        value=st.session_state.selected_symbol,
-        placeholder="Example: SQURPHARMA"
-    )
-
-with search_col2:
-
-    st.write("")
-    st.write("")
-
-    search_button = st.button(
-        "Search Share",
-        use_container_width=True
-    )
-
-if search_button:
-
-    st.session_state.selected_symbol = normalize_symbol(
-        search_symbol
-    )
-
-selected_symbol = normalize_symbol(
-    st.session_state.selected_symbol
+selected_choice = st.selectbox(
+    "Select DSE Share",
+    options=share_options,
+    index=share_options.index(st.session_state.selected_symbol),
+    help="তালিকা থেকে DSE Trading Code নির্বাচন করুন। তালিকাটি DSE-এর বর্তমান tradeable securities থেকে তৈরি।",
+    key="share_search_choice"
 )
+
+st.session_state.selected_symbol = normalize_symbol(selected_choice)
+selected_symbol = st.session_state.selected_symbol
 
 st.write(
     f"Selected Security: **{selected_symbol}**"
