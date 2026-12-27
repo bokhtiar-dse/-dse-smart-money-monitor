@@ -246,10 +246,10 @@ st.subheader("Share Selection")
 st.caption(f"DSE tradeable share list: {len(symbols):,} symbols.")
 all_selected=st.checkbox("Select All Shares",value=False,help="সব share একসঙ্গে load করলে সময় বেশি লাগবে।")
 selected=st.multiselect("Search and select shares",options=symbols,default=symbols[:1] if symbols else [],placeholder="Ticker লিখে খুঁজুন...")
-threshold=st.number_input("Proximity threshold (%)",min_value=0.5,max_value=20.0,value=5.0,step=0.5)
+threshold=5.0  # Workbook thresholds are fixed: 2% entry/alert, 5% watch/safe boundary.
 c1,c2=st.columns([1,3])
 with c1: refresh=st.button("🔄 Refresh Dashboard",type="primary",use_container_width=True)
-with c2: st.caption("DSE quote cache: 60 seconds | Supabase OHLCV cache: 15 minutes")
+with c2: st.caption("Excel proximity thresholds: 2% / 5% | DSE quote cache: 60 seconds | Supabase OHLCV cache: 15 minutes")
 if all_selected: selected=symbols
 if refresh:
     load_dse_quotes.clear(); load_symbol_history.clear(); st.rerun()
