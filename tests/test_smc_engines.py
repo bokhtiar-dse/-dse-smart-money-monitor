@@ -28,7 +28,7 @@ def test_universal_core_returns_all_diagnostic_groups():
     assert result["core_status"] == "EXECUTED"
     assert {"ohlcv", "structure", "fvg", "liquidity", "order_blocks", "premium_discount"} <= set(result)
     assert len(result["structure"]) == len(result["ohlcv"])
-    assert "Break Direction" in result["structure"].columns
+    assert {"Break Direction", "Structure Break"} <= set(result["structure"].columns)
 
 
 def test_confirmed_structure_does_not_repeat_a_consumed_break():
@@ -58,8 +58,8 @@ def test_order_block_side_uses_break_direction_not_break_candle_colour():
         "Volume": [1000] * 5,
     })
     structure = pd.DataFrame({
-        "BOS": [False, False, False, False, True],
-        "CHoCH": [False, False, False, False, False],
+        "BOS": [False, False, False, False, False],
+        "CHoCH": [False, False, False, False, True],
         "Break Direction": [None, None, None, None, "Bearish"],
         "Broken Level": [np.nan, np.nan, np.nan, np.nan, 10.5],
     })
@@ -67,6 +67,7 @@ def test_order_block_side_uses_break_direction_not_break_candle_colour():
     assert len(result) == 1
     assert result.iloc[0]["Side"] == "Bearish OB"
     assert result.iloc[0]["Date"] == data["Date"].iloc[3]
+    assert result.iloc[0]["Break Type"] == "CHoCH"
 
 
 def test_eqh_eql_finds_nearby_pairs_not_only_median_matches():
