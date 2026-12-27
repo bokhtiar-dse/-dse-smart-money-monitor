@@ -89,12 +89,14 @@ if result and meta.get("symbol") == symbol:
     obs = result["order_blocks"]
     pd_state = result["premium_discount"]
 
+    # Compact first-screen summary: run status, dataset, counts and Premium/Discount together.
     st.success(f"Universal SMC analysis completed for {symbol}.")
     st.caption(
         f"Source: {meta.get('source')} · Input rows: {meta.get('input_rows'):,} · "
         f"Validated core candles: {len(x):,} · {meta.get('first_date')} to {meta.get('last_date')}"
     )
 
+    st.subheader("Analysis Summary")
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Confirmed Structure Bars", len(structure))
     m2.metric("BOS Events", int(structure["BOS"].sum()) if not structure.empty else 0)
@@ -102,38 +104,39 @@ if result and meta.get("symbol") == symbol:
     m4.metric("FVGs", len(fvg))
     m5.metric("Order Blocks", len(obs))
 
-    st.subheader("Latest Market Structure")
+    st.markdown("**Premium / Discount**")
+    p1, p2, p3, p4 = st.columns(4)
+    p1.metric("Range High", f"{pd_state['Range High']:,.2f}" if pd_state["Range High"] is not None else "—")
+    p2.metric("Equilibrium", f"{pd_state['Equilibrium']:,.2f}" if pd_state["Equilibrium"] is not None else "—")
+    p3.metric("Range Low", f"{pd_state['Range Low']:,.2f}" if pd_state["Range Low"] is not None else "—")
+    p4.metric("Latest Location", pd_state["Location"])
+
+    st.divider()
+    st.subheader("1. Latest Market Structure")
     if not structure.empty:
         st.dataframe(structure.tail(100).sort_values("Date", ascending=False), use_container_width=True, hide_index=True)
     else:
         st.info("পর্যাপ্ত candle না থাকায় structure পাওয়া যায়নি।")
 
-    st.subheader("Fair Value Gaps")
+    st.subheader("2. Fair Value Gaps")
     if not fvg.empty:
         st.dataframe(fvg.sort_values("Date", ascending=False), use_container_width=True, hide_index=True)
     else:
         st.info("কোনো FVG শনাক্ত হয়নি।")
 
-    st.subheader("Liquidity Pools — EQH / EQL")
+    st.subheader("3. Liquidity Pools — EQH / EQL")
     if not liquidity.empty:
         st.dataframe(liquidity.sort_values("Date", ascending=False), use_container_width=True, hide_index=True)
     else:
         st.info("নির্বাচিত lookback ও tolerance-এ EQH/EQL pool পাওয়া যায়নি।")
 
-    st.subheader("Order Blocks")
+    st.subheader("4. Order Blocks")
     if not obs.empty:
         st.dataframe(obs.sort_values("Break Date", ascending=False), use_container_width=True, hide_index=True)
     else:
-        st.info("নির্বাচিত lookback-এ confirmed BOS-এর আগে বিপরীত রঙের candle পাওয়া যায়নি।")
+        st.info("নির্বাচিত lookback-এ confirmed structure break-এর আগে বিপরীত রঙের candle পাওয়া যায়নি।")
 
-    st.subheader("Premium / Discount")
-    p1, p2, p3 = st.columns(3)
-    p1.metric("Range High", f"{pd_state['Range High']:,.2f}" if pd_state["Range High"] is not None else "—")
-    p2.metric("Equilibrium", f"{pd_state['Equilibrium']:,.2f}" if pd_state["Equilibrium"] is not None else "—")
-    p3.metric("Range Low", f"{pd_state['Range Low']:,.2f}" if pd_state["Range Low"] is not None else "—")
-    st.write(f"**Latest location:** {pd_state['Location']}")
-
-    st.subheader("Close Price")
+    st.subheader("5. Close Price")
     if not x.empty:
         st.line_chart(x.set_index("Date")["Close"])
 
