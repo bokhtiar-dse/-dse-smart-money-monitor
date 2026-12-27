@@ -12,6 +12,9 @@ on:
       - "pages/5_LuxAlgo_SMC_Engine.py"
       - "tests/test_smc_engines.py"
       - "pages/4_SMC_Head_to_Head_Lab.py"
+      - "trend_momentum_liquidity_engine.py"
+      - "pages/6_Trend_Momentum_Liquidity_Lab.py"
+      - "tests/test_trend_momentum_liquidity.py"
       - ".github/workflows/smc-engine-tests.yml"
   pull_request:
     branches: [main]
@@ -26,7 +29,7 @@ jobs:
           python-version: "3.11"
       - name: Install test dependencies
         run: python -m pip install --upgrade pip pandas numpy pytest streamlit
-      - name: Compile active Universal SMC files
-        run: python -m compileall -q smc_core.py smc_luxalgo_engine.py smc_luxalgo_backtest.py pages/4_SMC_Head_to_Head_Lab.py pages/5_LuxAlgo_SMC_Engine.py
-      - name: Run Universal SMC regression tests
-        run: python -m pytest -q tests/test_smc_engines.py tests/test_smc_luxalgo_engine.py tests/test_smc_luxalgo_backtest.py
+      - name: Compile application and candidate strategy files
+        run: python -m compileall -q smc_core.py smc_luxalgo_engine.py smc_luxalgo_backtest.py trend_momentum_liquidity_engine.py pages/4_SMC_Head_to_Head_Lab.py pages/5_LuxAlgo_SMC_Engine.py pages/6_Trend_Momentum_Liquidity_Lab.py
+      - name: Run engine regression tests
+        run: python -m pytest -q tests/test_smc_engines.py tests/test_smc_luxalgo_engine.py tests/test_smc_luxalgo_backtest.py tests/test_trend_momentum_liquidity.py
