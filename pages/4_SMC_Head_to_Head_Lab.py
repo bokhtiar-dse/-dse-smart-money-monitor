@@ -87,6 +87,9 @@ if result and meta.get("symbol") == symbol:
     fvg = result["fvg"]
     liquidity = result["liquidity"]
     obs = result["order_blocks"]
+    zones = result["supply_demand_zones"]
+    demand_zones = zones.loc[zones["Zone Type"] == "Demand"] if not zones.empty else zones
+    supply_zones = zones.loc[zones["Zone Type"] == "Supply"] if not zones.empty else zones
     pd_state = result["premium_discount"]
 
     # Compact first-screen summary: run status, dataset, counts and Premium/Discount together.
@@ -103,6 +106,9 @@ if result and meta.get("symbol") == symbol:
     m3.metric("CHoCH Events", int(structure["CHoCH"].sum()) if not structure.empty else 0)
     m4.metric("FVGs", len(fvg))
     m5.metric("Order Blocks", len(obs))
+    z1, z2 = st.columns(2)
+    z1.metric("Demand Zones", len(demand_zones))
+    z2.metric("Supply Zones", len(supply_zones))
 
     st.markdown("**Premium / Discount**")
     p1, p2, p3, p4 = st.columns(4)
@@ -136,7 +142,19 @@ if result and meta.get("symbol") == symbol:
     else:
         st.info("নির্বাচিত lookback-এ confirmed structure break-এর আগে বিপরীত রঙের candle পাওয়া যায়নি।")
 
-    st.subheader("5. Close Price")
+    st.subheader("5. Demand Zones")
+    if not demand_zones.empty:
+        st.dataframe(demand_zones.sort_values("Zone Date", ascending=False), use_container_width=True, hide_index=True)
+    else:
+        st.info("এই ডেটায় অনুমোদিত DBR/RBR formation criteria অনুযায়ী কোনো Demand Zone পাওয়া যায়নি।")
+
+    st.subheader("6. Supply Zones")
+    if not supply_zones.empty:
+        st.dataframe(supply_zones.sort_values("Zone Date", ascending=False), use_container_width=True, hide_index=True)
+    else:
+        st.info("এই ডেটায় অনুমোদিত RBD/DBD formation criteria অনুযায়ী কোনো Supply Zone পাওয়া যায়নি।")
+
+    st.subheader("7. Close Price")
     if not x.empty:
         st.line_chart(x.set_index("Date")["Close"])
 
