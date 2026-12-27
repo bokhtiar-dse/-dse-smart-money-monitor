@@ -3190,289 +3190,6 @@ def run_advanced_smc_engine(
         liquidity
     )
 
-    # SIMPLE SMC OVERVIEW DASHBOARD
-    st.divider()
-    st.subheader("🧭 SMC Analysis Dashboard")
-    st.caption(f"{symbol} | Latest Close: {format_number(current_price)}")
-
-    _pd_summary = advanced_result.get("premium_discount", {}) or {}
-    _ob_summary = advanced_result.get("order_blocks", pd.DataFrame())
-    _active_ob_summary = (
-        _ob_summary[_ob_summary["Status"].isin(["Fresh", "Mitigated"])]
-        if not _ob_summary.empty and "Status" in _ob_summary.columns
-        else pd.DataFrame()
-    )
-    _buy_count = int((_active_ob_summary.get("Direction", pd.Series(dtype=str)) == "Bullish").sum())
-    _sell_count = int((_active_ob_summary.get("Direction", pd.Series(dtype=str)) == "Bearish").sum())
-
-    _dashboard_trade_setup = evaluate_trade_setup(
-        symbol=st.session_state.get("selected_symbol", "Selected Share"),
-        data=df,
-        order_blocks=_ob_summary,
-        structure_events=structure_result.get("external_events", pd.DataFrame()),
-        liquidity_sweeps=advanced_result.get("sweeps", pd.DataFrame()),
-        displacement=advanced_result.get("displacement", pd.DataFrame()),
-        mtf_results=mtf_results,
-        confluence=confluence,
-        data_as_of=current_bd_time(),
-        max_data_age_days=5
-    )
-    _dashboard_signal = {
-        "BUY_SETUP": "BUY SETUP",
-        "SELL_SETUP": "SELL SETUP",
-        "WAIT_CONFIRMATION": "WAIT",
-        "WAIT_DATA": "STALE DATA",
-        "INSUFFICIENT_DATA": "INSUFFICIENT DATA"
-    }.get(_dashboard_trade_setup.get("signal"), "WAIT")
-
-    dash_cols = st.columns(5)
-    with dash_cols[0]:
-        st.markdown("**🎯 Confluence**")
-        st.metric("Bias", confluence.get("Bias", "N/A"))
-        st.caption(f'Bullish {confluence.get("Bullish Score", 0)}/100 | Bearish {confluence.get("Bearish Score", 0)}/100')
-    with dash_cols[1]:
-        st.markdown("**📐 Premium / Discount**")
-        st.metric("Current Zone", _pd_summary.get("Current Zone", "Unavailable"))
-        st.caption(f'High {format_number(_pd_summary.get("Range High", np.nan))} | EQ {format_number(_pd_summary.get("Equilibrium", np.nan))} | Low {format_number(_pd_summary.get("Range Low", np.nan))}')
-    with dash_cols[2]:
-        st.markdown("**🕒 Multi-Timeframe**")
-        st.metric("Daily", mtf_results.get("Daily", {}).get("Trend", "N/A"))
-        st.caption(f'Weekly: {mtf_results.get("Weekly", {}).get("Trend", "N/A")} | Monthly: {mtf_results.get("Monthly", {}).get("Trend", "N/A")}')
-    with dash_cols[3]:
-        st.markdown("**🟩🟥 Order Blocks**")
-        st.metric("Active Zones", len(_active_ob_summary))
-        st.caption(f'Demand: {_buy_count} | Supply: {_sell_count}')
-    with dash_cols[4]:
-        st.markdown("**🎯 Trade Confirmation**")
-        st.metric("Signal", _dashboard_signal)
-        st.caption(f'Buy {_dashboard_trade_setup.get("buy_score", 0)}/100 | Sell {_dashboard_trade_setup.get("sell_score", 0)}/100')
-
-    st.caption("এটি সংক্ষিপ্ত overview; বিস্তারিত কারণ, zone analysis ও data tables নিচে দেখানো হয়েছে।")
-
-    # MAIN CHART
-
-    st.divider()
-
-    st.subheader(
-        "📈 Advanced SMC Chart"
-    )
-
-    # A horizontal radio selector behaves like tabs and directly controls the chart.
-    selected_chart_timeframe = st.radio(
-        "Chart timeframe",
-        ["Daily", "Weekly", "Monthly", "Quarterly"],
-        horizontal=True,
-        index=0,
-        key="selected_smc_chart_timeframe"
-    )
-
-    indicator_defaults = {
-        "BOS": False,
-        "CHoCH": False,
-        "Demand / Supply Zones": False,
-        "Swing High / Low": False,
-        "Fair Value Gaps (FVG)": False,
-        "Liquidity Sweeps": False,
-        "Volume": True
-    }
-    daily_defaults = {
-        "BOS": True,
-        "CHoCH": True,
-        "Demand / Supply Zones": True,
-        "Swing High / Low": False,
-        "Fair Value Gaps (FVG)": False,
-        "Liquidity Sweeps": False,
-        "Volume": True
-    }
-    defaults = daily_defaults if selected_chart_timeframe == "Daily" else indicator_defaults
-    st.markdown(f"**{selected_chart_timeframe} Indicators — ON / OFF**")
-    left, right = st.columns(2)
-    selected_indicators = {}
-    for index, (label, default_value) in enumerate(defaults.items()):
-        column = left if index < 4 else right
-        key_name = label.lower().replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
-        with column:
-            selected_indicators[label] = st.checkbox(
-                label,
-                value=default_value,
-                key=f"chart_{selected_chart_timeframe.lower()}_{key_name}"
-            )
-
-    chart_data_map = {
-        "Daily": df.copy(),
-        "Weekly": resample_ohlcv(df, "Weekly"),
-        "Monthly": resample_ohlcv(df, "Monthly"),
-        "Quarterly": resample_ohlcv(df, "Quarterly")
-    }
-    chart_df = chart_data_map[selected_chart_timeframe]
-    chart_bars = st.slider(
-        "Visible chart candles (display only)",
-        min_value=150, max_value=1500, value=600, step=50,
-        help="SMC calculations still use the full available history; this only limits chart rendering."
-    )
-
-    if chart_df is None or chart_df.empty or len(chart_df) < 15:
-        st.warning(
-            f"{selected_chart_timeframe} timeframe-এ SMC analysis-এর জন্য "
-            "পর্যাপ্ত candle নেই। অন্য timeframe নির্বাচন করুন।"
-        )
-        return
-
-    # Reuse the existing Daily engine results; independently calculate other
-    # timeframe structures and indicators from their own aggregated candles.
-    if selected_chart_timeframe == "Daily":
-        chart_structure_result = structure_result
-        chart_advanced_result = advanced_result
-    else:
-        with st.spinner(f"Calculating {selected_chart_timeframe} SMC indicators..."):
-            chart_structure_result = run_market_structure_engine(
-                chart_df,
-                external_left=5,
-                external_right=5,
-                internal_left=2,
-                internal_right=2,
-                break_method="Close",
-                displacement_multiplier=displacement_multiplier
-            )
-            chart_advanced_result = run_advanced_smc_engine(
-                chart_df,
-                chart_structure_result,
-                ob_lookback=ob_lookback,
-                ob_zone_method=ob_zone_method,
-                fvg_minimum_percent=fvg_minimum_percent,
-                equal_tolerance=equal_tolerance,
-                displacement_multiplier=displacement_multiplier
-            )
-
-    smc_chart_started = time.perf_counter()
-
-    fig = create_smc_chart(
-        chart_df,
-        symbol,
-        chart_structure_result,
-        chart_advanced_result,
-        show_swings=selected_indicators["Swing High / Low"],
-        show_structure=(
-            selected_indicators["BOS"] or selected_indicators["CHoCH"]
-        ),
-        show_bos=selected_indicators["BOS"],
-        show_choch_mss=selected_indicators["CHoCH"],
-        show_order_blocks=selected_indicators["Demand / Supply Zones"],
-        show_fvg=selected_indicators["Fair Value Gaps (FVG)"],
-        show_liquidity=selected_indicators["Liquidity Sweeps"],
-        show_volume=selected_indicators["Volume"],
-        htf_zones=None,
-        show_weekly_zones=False,
-        show_monthly_zones=False,
-        mtf_results=None,
-        show_weekly_structure=False,
-        show_monthly_structure=False,
-        chart_timeframe=selected_chart_timeframe,
-        chart_bars=chart_bars
-    )
-
-    smc_chart_seconds = time.perf_counter() - smc_chart_started
-
-    st.caption(
-        f"Performance: SMC Engines {smc_engine_seconds:.2f}s | "
-        f"Confluence {smc_confluence_seconds:.2f}s | "
-        f"Multi-timeframe {smc_mtf_seconds:.2f}s | "
-        f"Chart build {smc_chart_seconds:.2f}s"
-    )
-
-    if fig is not None:
-
-        st.plotly_chart(
-            fig,
-            use_container_width=True,
-            config={
-                "scrollZoom": True,
-                "displayModeBar": True,
-                "displaylogo": False,
-                "responsive": True,
-                "doubleClick": "reset",
-                "modeBarButtonsToAdd": ["zoomIn2d", "zoomOut2d", "autoScale2d"]
-            }
-        )
-
-    # CONFLUENCE
-
-    smc_confluence_started = time.perf_counter()
-
-    confluence = calculate_smc_confluence(
-        structure_result,
-        advanced_result,
-        current_price,
-        mtf_results=mtf_results,
-        data=df
-    )
-
-    smc_confluence_seconds = time.perf_counter() - smc_confluence_started
-
-    st.divider()
-
-    st.subheader(
-        "🎯 SMC Confluence Analysis"
-    )
-
-    score_col1, score_col2, score_col3 = st.columns(3)
-
-    score_col1.metric(
-        "Bullish Score",
-        f'{confluence["Bullish Score"]}/100'
-    )
-
-    score_col2.metric(
-        "Bearish Score",
-        f'{confluence["Bearish Score"]}/100'
-    )
-
-    score_col3.metric(
-        "Overall Bias",
-        confluence["Bias"]
-    )
-
-    st.caption(
-        "Confluence Score একটি rule-based analytical score; "
-        "এটি win probability বা profit guarantee নয়।"
-    )
-
-    reason_col1, reason_col2 = st.columns(2)
-
-    with reason_col1:
-
-        st.markdown(
-            "**Bullish Factors**"
-        )
-
-        if confluence["Bullish Reasons"]:
-
-            for reason in confluence["Bullish Reasons"]:
-                st.write("🟢", reason)
-
-        else:
-
-            st.caption(
-                "No bullish confluence condition detected."
-            )
-
-    with reason_col2:
-
-        st.markdown(
-            "**Bearish Factors**"
-        )
-
-        if confluence["Bearish Reasons"]:
-
-            for reason in confluence["Bearish Reasons"]:
-                st.write("🔴", reason)
-
-        else:
-
-            st.caption(
-                "No bearish confluence condition detected."
-            )
-
     # PREMIUM / DISCOUNT
 
     premium_discount = calculate_premium_discount(
@@ -4759,6 +4476,84 @@ def run_final_smc_dashboard(df, symbol):
     htf_zones = combine_higher_timeframe_zones(htf_zone_results)
     smc_mtf_seconds = time.perf_counter() - smc_mtf_started
 
+    # CONFLUENCE
+
+    smc_confluence_started = time.perf_counter()
+
+    confluence = calculate_smc_confluence(
+        structure_result,
+        advanced_result,
+        current_price,
+        mtf_results=mtf_results,
+        data=df
+    )
+
+    smc_confluence_seconds = time.perf_counter() - smc_confluence_started
+
+    st.divider()
+
+    st.subheader(
+        "🎯 SMC Confluence Analysis"
+    )
+
+    score_col1, score_col2, score_col3 = st.columns(3)
+
+    score_col1.metric(
+        "Bullish Score",
+        f'{confluence["Bullish Score"]}/100'
+    )
+
+    score_col2.metric(
+        "Bearish Score",
+        f'{confluence["Bearish Score"]}/100'
+    )
+
+    score_col3.metric(
+        "Overall Bias",
+        confluence["Bias"]
+    )
+
+    st.caption(
+        "Confluence Score একটি rule-based analytical score; "
+        "এটি win probability বা profit guarantee নয়।"
+    )
+
+    reason_col1, reason_col2 = st.columns(2)
+
+    with reason_col1:
+
+        st.markdown(
+            "**Bullish Factors**"
+        )
+
+        if confluence["Bullish Reasons"]:
+
+            for reason in confluence["Bullish Reasons"]:
+                st.write("🟢", reason)
+
+        else:
+
+            st.caption(
+                "No bullish confluence condition detected."
+            )
+
+    with reason_col2:
+
+        st.markdown(
+            "**Bearish Factors**"
+        )
+
+        if confluence["Bearish Reasons"]:
+
+            for reason in confluence["Bearish Reasons"]:
+                st.write("🔴", reason)
+
+        else:
+
+            st.caption(
+                "No bearish confluence condition detected."
+            )
+
     # PREMIUM / DISCOUNT
 
     st.divider()
@@ -4871,6 +4666,152 @@ def run_final_smc_dashboard(df, symbol):
         "The current incomplete calendar period is excluded. Dashed chart zones: "
         "Weekly = blue/pink; Monthly = purple/orange. These are rule-based Order Block zones."
     )
+
+    # MAIN CHART
+
+    st.divider()
+
+    st.subheader(
+        "📈 Advanced SMC Chart"
+    )
+
+    # A horizontal radio selector behaves like tabs and directly controls the chart.
+    selected_chart_timeframe = st.radio(
+        "Chart timeframe",
+        ["Daily", "Weekly", "Monthly", "Quarterly"],
+        horizontal=True,
+        index=0,
+        key="selected_smc_chart_timeframe"
+    )
+
+    indicator_defaults = {
+        "BOS": False,
+        "CHoCH": False,
+        "Demand / Supply Zones": False,
+        "Swing High / Low": False,
+        "Fair Value Gaps (FVG)": False,
+        "Liquidity Sweeps": False,
+        "Volume": True
+    }
+    daily_defaults = {
+        "BOS": True,
+        "CHoCH": True,
+        "Demand / Supply Zones": True,
+        "Swing High / Low": False,
+        "Fair Value Gaps (FVG)": False,
+        "Liquidity Sweeps": False,
+        "Volume": True
+    }
+    defaults = daily_defaults if selected_chart_timeframe == "Daily" else indicator_defaults
+    st.markdown(f"**{selected_chart_timeframe} Indicators — ON / OFF**")
+    left, right = st.columns(2)
+    selected_indicators = {}
+    for index, (label, default_value) in enumerate(defaults.items()):
+        column = left if index < 4 else right
+        key_name = label.lower().replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
+        with column:
+            selected_indicators[label] = st.checkbox(
+                label,
+                value=default_value,
+                key=f"chart_{selected_chart_timeframe.lower()}_{key_name}"
+            )
+
+    chart_data_map = {
+        "Daily": df.copy(),
+        "Weekly": resample_ohlcv(df, "Weekly"),
+        "Monthly": resample_ohlcv(df, "Monthly"),
+        "Quarterly": resample_ohlcv(df, "Quarterly")
+    }
+    chart_df = chart_data_map[selected_chart_timeframe]
+    chart_bars = st.slider(
+        "Visible chart candles (display only)",
+        min_value=150, max_value=1500, value=600, step=50,
+        help="SMC calculations still use the full available history; this only limits chart rendering."
+    )
+
+    if chart_df is None or chart_df.empty or len(chart_df) < 15:
+        st.warning(
+            f"{selected_chart_timeframe} timeframe-এ SMC analysis-এর জন্য "
+            "পর্যাপ্ত candle নেই। অন্য timeframe নির্বাচন করুন।"
+        )
+        return
+
+    # Reuse the existing Daily engine results; independently calculate other
+    # timeframe structures and indicators from their own aggregated candles.
+    if selected_chart_timeframe == "Daily":
+        chart_structure_result = structure_result
+        chart_advanced_result = advanced_result
+    else:
+        with st.spinner(f"Calculating {selected_chart_timeframe} SMC indicators..."):
+            chart_structure_result = run_market_structure_engine(
+                chart_df,
+                external_left=5,
+                external_right=5,
+                internal_left=2,
+                internal_right=2,
+                break_method="Close",
+                displacement_multiplier=displacement_multiplier
+            )
+            chart_advanced_result = run_advanced_smc_engine(
+                chart_df,
+                chart_structure_result,
+                ob_lookback=ob_lookback,
+                ob_zone_method=ob_zone_method,
+                fvg_minimum_percent=fvg_minimum_percent,
+                equal_tolerance=equal_tolerance,
+                displacement_multiplier=displacement_multiplier
+            )
+
+    smc_chart_started = time.perf_counter()
+
+    fig = create_smc_chart(
+        chart_df,
+        symbol,
+        chart_structure_result,
+        chart_advanced_result,
+        show_swings=selected_indicators["Swing High / Low"],
+        show_structure=(
+            selected_indicators["BOS"] or selected_indicators["CHoCH"]
+        ),
+        show_bos=selected_indicators["BOS"],
+        show_choch_mss=selected_indicators["CHoCH"],
+        show_order_blocks=selected_indicators["Demand / Supply Zones"],
+        show_fvg=selected_indicators["Fair Value Gaps (FVG)"],
+        show_liquidity=selected_indicators["Liquidity Sweeps"],
+        show_volume=selected_indicators["Volume"],
+        htf_zones=None,
+        show_weekly_zones=False,
+        show_monthly_zones=False,
+        mtf_results=None,
+        show_weekly_structure=False,
+        show_monthly_structure=False,
+        chart_timeframe=selected_chart_timeframe,
+        chart_bars=chart_bars
+    )
+
+    smc_chart_seconds = time.perf_counter() - smc_chart_started
+
+    st.caption(
+        f"Performance: SMC Engines {smc_engine_seconds:.2f}s | "
+        f"Confluence {smc_confluence_seconds:.2f}s | "
+        f"Multi-timeframe {smc_mtf_seconds:.2f}s | "
+        f"Chart build {smc_chart_seconds:.2f}s"
+    )
+
+    if fig is not None:
+
+        st.plotly_chart(
+            fig,
+            use_container_width=True,
+            config={
+                "scrollZoom": True,
+                "displayModeBar": True,
+                "displaylogo": False,
+                "responsive": True,
+                "doubleClick": "reset",
+                "modeBarButtonsToAdd": ["zoomIn2d", "zoomOut2d", "autoScale2d"]
+            }
+        )
 
     # ORDER BLOCK TABLE
 
@@ -5000,7 +4941,18 @@ def run_final_smc_dashboard(df, symbol):
         "liquidity sweep, displacement, multi-timeframe structure, and minimum 1:2 risk/reward."
     )
 
-    trade_setup = _dashboard_trade_setup
+    trade_setup = evaluate_trade_setup(
+        symbol=st.session_state.get("selected_symbol", "Selected Share"),
+        data=df,
+        order_blocks=advanced_result.get("order_blocks", pd.DataFrame()),
+        structure_events=structure_result.get("external_events", pd.DataFrame()),
+        liquidity_sweeps=advanced_result.get("sweeps", pd.DataFrame()),
+        displacement=advanced_result.get("displacement", pd.DataFrame()),
+        mtf_results=mtf_results,
+        confluence=confluence,
+        data_as_of=current_bd_time(),
+        max_data_age_days=5
+    )
 
     signal_label = {
         "BUY_SETUP": "BUY SETUP — Confirmation passed",
