@@ -3,6 +3,7 @@ import pandas as pd
 
 from smc_luxalgo_engine import EngineConfig, run_luxalgo_smc_engine
 from smc_core import identify_supply_demand_zones
+from smc_luxalgo_backtest import run_luxalgo_smc_backtest
 from storage import load_supabase_history, load_r2_history, get_active_share_symbols
 
 st.set_page_config(page_title="SMC Head-to-Head Lab", page_icon="🧭", layout="wide")
@@ -57,6 +58,16 @@ with st.expander("LuxAlgo-style SMC Engine settings", expanded=True):
     confluence = st.checkbox("Internal Confluence Filter", value=False)
     st.caption("এগুলো configurable research settings। Confluence Filter একটি transparent heuristic; proprietary LuxAlgo source-code parity নয়।")
 
+with st.expander("Causal SMC Backtest settings", expanded=True):
+    b1, b2, b3 = st.columns(3)
+    sweep_window = b1.number_input("Recent bullish sweep window", min_value=1, max_value=50, value=10, step=1)
+    displacement_multiple = b2.number_input("Displacement range multiple", min_value=0.5, max_value=5.0, value=1.25, step=0.05)
+    target_r = b3.number_input("Target (R multiple)", min_value=0.5, max_value=10.0, value=2.0, step=0.5)
+    b4, b5 = st.columns(2)
+    max_holding = b4.number_input("Maximum holding candles", min_value=1, max_value=200, value=30, step=1)
+    fee_pct_per_side = b5.number_input("Fee per side (%)", min_value=0.0, max_value=5.0, value=0.40, step=0.05)
+    st.caption("Long-only: confirmed bullish swing-liquidity sweep + bullish internal BOS/CHoCH + displacement + engine-linked bullish Internal OB. Entry next session open; stop below OB; target by selected R. Same entry/exit rules in both tests.")
+
 if st.button("Run LuxAlgo-style SMC Engine", type="primary"):
     with st.spinner(f"{symbol} historical candles load ও analyze করা হচ্ছে..."):
         raw, source, errors = load_symbol(symbol)
@@ -89,8 +100,17 @@ if st.button("Run LuxAlgo-style SMC Engine", type="primary"):
         # Custom Demand/Supply formation scoring remains a separate qualification
         # module; it does not generate BOS/CHoCH, OB, FVG or liquidity signals.
         zones = identify_supply_demand_zones(result["ohlcv"])
+        backtest = run_luxalgo_smc_backtest(
+            result["ohlcv"], result, zones,
+            sweep_window=int(sweep_window),
+            displacement_multiple=float(displacement_multiple),
+            target_r=float(target_r),
+            max_holding=int(max_holding),
+            fee_pct_per_side=float(fee_pct_per_side),
+        )
         st.session_state["luxalgo_lab_result"] = result
         st.session_state["luxalgo_lab_zones"] = zones
+        st.session_state["luxalgo_lab_backtest"] = backtest
         st.session_state["luxalgo_lab_meta"] = {
             "symbol": symbol, "source": source,
             "input_rows": len(data),
@@ -113,6 +133,7 @@ if result and meta.get("symbol") == symbol:
     sweeps = result["liquidity_sweeps"]
     previous_levels = result["previous_period_levels"]
     pd_state = result["premium_discount"]
+    backtest = st.session_state.get("luxalgo_lab_backtest", {})
 
     demand = zones.loc[zones["Zone Type"].eq("Demand")].copy() if not zones.empty else zones
     supply = zones.loc[zones["Zone Type"].eq("Supply")].copy() if not zones.empty else zones
@@ -150,11 +171,64 @@ if result and meta.get("symbol") == symbol:
         {"View": "Engine A — LuxAlgo-style SMC", "Structure Engine": "LuxAlgo-style SMC", "Demand selection": "All identified Demand Zones", "Supply selection": "All identified Supply Zones", "7/7 required": "No"},
         {"View": "Engine B — Same SMC + Demand 7/7 Gate", "Structure Engine": "Same LuxAlgo-style SMC", "Demand selection": "Only 7/7-qualified Demand Zones", "Supply selection": "All identified Supply Zones", "7/7 required": "Demand only"},
     ]), use_container_width=True, hide_index=True)
-    st.info(
-        "গুরুত্বপূর্ণ: এই সংস্করণে Engine A/B-এর structure source একই রাখা হয়েছে এবং Demand 7/7 filter আলাদা দেখানো হচ্ছে। "
-        "LuxAlgo engine-এর event/OB-ভিত্তিক causal Entry/Exit backtest adapter এখনো যুক্ত হয়নি। "
-        "তাই এখানে Win Rate, Profit Factor, Net Return বা Max Drawdown দেখানো হচ্ছে না—পুরোনো Proxy Backtest-এর ফল নতুন Engine-এর নামে দেখানো হবে না।"
-    )
+    baseline = backtest.get("baseline", {})
+    gated = backtest.get("gated", {})
+    base_summary = baseline.get("summary", {})
+    gate_summary = gated.get("summary", {})
+    base_trades = baseline.get("trades", pd.DataFrame())
+    gate_trades = gated.get("trades", pd.DataFrame())
+    base_diag = baseline.get("signal_diagnostics", {})
+    gate_diag = gated.get("signal_diagnostics", {})
+
+    st.markdown("**D. Same LuxAlgo-style SMC Setup — Traditional vs 7/7 Demand Gate**")
+    def _metric(summary, key, suffix="", digits=2):
+        value = summary.get(key)
+        if value is None:
+            return "—"
+        if isinstance(value, float) and pd.isna(value):
+            return "—"
+        if key == "profit_factor" and value == float("inf"):
+            return "∞"
+        return f"{value:.{digits}f}{suffix}" if isinstance(value, (int, float)) else str(value)
+
+    comparison = pd.DataFrame([
+        {"Performance": "Raw SMC Setup Signals", "Traditional SMC — All Setups": base_diag.get("raw_setup_signals", 0), "Same SMC + 7/7 Demand Gate": gate_diag.get("raw_setup_signals", 0)},
+        {"Performance": "Rejected by 7/7 Gate", "Traditional SMC — All Setups": "—", "Same SMC + 7/7 Demand Gate": gate_diag.get("filter_rejected_signals", 0)},
+        {"Performance": "Executed Trades", "Traditional SMC — All Setups": base_summary.get("trade_count", 0), "Same SMC + 7/7 Demand Gate": gate_summary.get("trade_count", 0)},
+        {"Performance": "Win Rate", "Traditional SMC — All Setups": _metric(base_summary, "win_rate_pct", "%", 1), "Same SMC + 7/7 Demand Gate": _metric(gate_summary, "win_rate_pct", "%", 1)},
+        {"Performance": "Profit Factor", "Traditional SMC — All Setups": _metric(base_summary, "profit_factor"), "Same SMC + 7/7 Demand Gate": _metric(gate_summary, "profit_factor")},
+        {"Performance": "Net Strategy Return", "Traditional SMC — All Setups": _metric(base_summary, "net_equity_return_pct", "%"), "Same SMC + 7/7 Demand Gate": _metric(gate_summary, "net_equity_return_pct", "%")},
+        {"Performance": "Maximum Drawdown", "Traditional SMC — All Setups": _metric(base_summary, "max_drawdown_pct", "%"), "Same SMC + 7/7 Demand Gate": _metric(gate_summary, "max_drawdown_pct", "%")},
+    ])
+    st.dataframe(comparison, use_container_width=True, hide_index=True)
+    st.caption("A এবং B একই confirmed SMC signals, OB, next-session entry, stop, target, holding limit, fees ও risk sizing ব্যবহার করে। শুধু B-তে signal date-এ আগে থেকে confirmed এবং OB-এর সঙ্গে price-overlap থাকা 7/7 Demand Zone বাধ্যতামূলক। Supply Zone এই long-only entry filter-এর অংশ নয় এবং Supply-এর 7/7 gate নেই।")
+
+    d1, d2, d3, d4 = st.columns(4)
+    d1.metric("Baseline Signals", base_diag.get("raw_setup_signals", 0))
+    d2.metric("7/7 Accepted", gate_diag.get("filter_passed_signals", 0))
+    d3.metric("7/7 Rejected", gate_diag.get("filter_rejected_signals", 0))
+    d4.metric("Demand 7/7 Zones", len(qualified_demand))
+
+    if not base_trades.empty:
+        st.markdown("**Traditional SMC — All Setup Trade Log**")
+        st.dataframe(base_trades.sort_values("Entry Date", ascending=False), use_container_width=True, hide_index=True)
+        st.download_button("Download Traditional SMC Trade Log", base_trades.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_luxalgo_smc_traditional_trades.csv", mime="text/csv")
+    else:
+        st.info("Traditional SMC baseline-এ এই sample/configuration-এ কোনো executable trade পাওয়া যায়নি।")
+    if not gate_trades.empty:
+        st.markdown("**Same SMC + 7/7 Demand Gate Trade Log**")
+        st.dataframe(gate_trades.sort_values("Entry Date", ascending=False), use_container_width=True, hide_index=True)
+        st.download_button("Download 7/7-Gated Trade Log", gate_trades.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_luxalgo_smc_7of7_trades.csv", mime="text/csv")
+    else:
+        st.info("7/7 Demand Gate পাস করে এই sample/configuration-এ কোনো executable trade পাওয়া যায়নি।")
+
+    signal_audit = backtest.get("zone_audit", pd.DataFrame())
+    if not signal_audit.empty:
+        with st.expander("SMC Signal-to-Demand Zone Matching Audit"):
+            st.dataframe(signal_audit, use_container_width=True, hide_index=True)
+            st.download_button("Download Signal / Zone Matching Audit", signal_audit.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_smc_signal_zone_audit.csv", mime="text/csv")
+
+    st.warning("Backtest limitations: long-only; bullish swing sweep + bullish internal BOS/CHoCH + displacement + internal bullish OB. OB-to-Demand matching uses price-range overlap and prior Zone Date; it is an explicit operational association, not proof that every OB and DBR/RBR zone are the same object. Entry next session open, stop below OB, fixed 1% equity risk, stop-first if stop/target hit in same candle. No shorts, slippage, circuit-lock/queue simulation or intraday fill path. Use as research result, not validated live performance.")
 
     st.markdown("**D. Premium / Discount**")
     st.json(pd_state)
