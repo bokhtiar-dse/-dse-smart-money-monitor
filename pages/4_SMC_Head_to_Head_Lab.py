@@ -122,7 +122,7 @@ if result and meta.get("symbol") == symbol:
     st.caption("এই অংশে সব শনাক্ত Zone-এর মধ্যে 7/7 at Formation Zone-গুলোর পরবর্তী price movement-এর গড় দেখানো হয়; এটি trade return বা Win Rate নয়।")
 
     st.markdown("**C1. Historical SMC Trade Backtest — Formation-time 7/7 Gate**")
-    st.caption("Standard SMC baseline-এর Entry/Exit setup অপরিবর্তিত। শুধু নির্বাচিত Bullish Order Block-টি যদি Formation-এর সময় 7/7 Demand Zone-এর Base-এর সঙ্গে মিলে, তবেই Entry অনুমোদিত হবে।")
+    st.caption("Standard SMC baseline-এর Entry/Exit setup অপরিবর্তিত। অতিরিক্ত একমাত্র শর্ত: SMC Signal তৈরি হওয়ার তারিখের মধ্যে অন্তত একটি Formation-time 7/7 Demand Zone তৈরি হয়ে থাকতে হবে। OB-এর সঙ্গে Zone-এর price overlap বাধ্যতামূলক নয়।")
     if st.button("Run Standard SMC + 7/7 Gate Backtest", type="primary"):
         qualified_zones = zones.loc[
             zones["Core Qualification"].astype(str).eq("7/7 Qualified")
@@ -235,7 +235,7 @@ if result and meta.get("symbol") == symbol:
                 matched = "Yes"
             elif any(key in trade_signal_keys for key in event_keys):
                 status = "Setup matched — shared zone"
-                reason = "The same Standard SMC setup overlaps another 7/7 zone; the trade is counted once and assigned to the newest matching zone."
+                reason = "A Standard SMC setup occurred after this zone formed, but the unique trade is attributed to the newest eligible 7/7 Demand Zone and counted once."
                 matched = "Yes"
             else:
                 status = "Setup matched — no fill"
