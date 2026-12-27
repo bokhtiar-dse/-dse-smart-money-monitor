@@ -288,13 +288,43 @@ def _equal_levels(x: pd.DataFrame, swing: pd.DataFrame, atr: pd.Series,
     return pd.DataFrame(rows, columns=cols)
 
 
+
+def _liquidity_sweeps(x: pd.DataFrame, swing: pd.DataFrame) -> pd.DataFrame:
+    """Detect wick-through-and-close-back events at already confirmed swing levels."""
+    cols = ["Date", "Type", "Level", "Reference Pivot Date", "Confirmation Index"]
+    if x.empty or swing.empty:
+        return pd.DataFrame(columns=cols)
+    rows = []
+    active_high = active_low = None
+    for i in range(len(x)):
+        ev = swing.iloc[i]
+        # The pivot is known only on its confirmation candle.
+        if ev["Pivot Type"] == "High" and pd.notna(ev["Pivot Price"]):
+            active_high = {"level": float(ev["Pivot Price"]), "date": ev["Pivot Date"], "swept": False}
+        elif ev["Pivot Type"] == "Low" and pd.notna(ev["Pivot Price"]):
+            active_low = {"level": float(ev["Pivot Price"]), "date": ev["Pivot Date"], "swept": False}
+        if active_low and not active_low["swept"]:
+            if float(x["Low"].iloc[i]) < active_low["level"] and float(x["Close"].iloc[i]) > active_low["level"]:
+                rows.append({"Date": x["Date"].iloc[i], "Type": "Bullish Liquidity Sweep",
+                             "Level": active_low["level"], "Reference Pivot Date": active_low["date"],
+                             "Confirmation Index": i})
+                active_low["swept"] = True
+        if active_high and not active_high["swept"]:
+            if float(x["High"].iloc[i]) > active_high["level"] and float(x["Close"].iloc[i]) < active_high["level"]:
+                rows.append({"Date": x["Date"].iloc[i], "Type": "Bearish Liquidity Sweep",
+                             "Level": active_high["level"], "Reference Pivot Date": active_high["date"],
+                             "Confirmation Index": i})
+                active_high["swept"] = True
+    return pd.DataFrame(rows, columns=cols)
+
+
 def _previous_period_levels(x: pd.DataFrame) -> pd.DataFrame:
     cols = ["Date", "Period", "Previous High", "Previous Low", "Source Period"]
     if x.empty:
         return pd.DataFrame(columns=cols)
     z = x.set_index("Date")
     frames = []
-    for period, rule in [("Daily", "D"), ("Weekly", "W-FRI"), ("Monthly", "ME")]:
+    for period, rule in [("Daily", "D"), ("Weekly", "W-FRI"), ("Monthly", "M")]:
         grouped = z.resample(rule).agg(High=("High", "max"), Low=("Low", "min"))
         prev = grouped.shift(1).dropna()
         if prev.empty:
@@ -333,7 +363,7 @@ def run_luxalgo_smc_engine(data: pd.DataFrame, config: Optional[EngineConfig] = 
         empty = pd.DataFrame()
         return {"ohlcv": x, "data_audit": audit, "internal_structure": empty,
                 "swing_structure": empty, "internal_order_blocks": empty,
-                "swing_order_blocks": empty, "fvg": empty, "equal_levels": empty,
+                "swing_order_blocks": empty, "fvg": empty, "equal_levels": empty, "liquidity_sweeps": empty,
                 "previous_period_levels": empty, "premium_discount": _premium_discount(x, empty),
                 "status": "INSUFFICIENT_VALID_DATA"}
     internal = _structure_stream(x, cfg.internal_length, "Internal", cfg.confluence_filter) if cfg.show_internal else pd.DataFrame()
@@ -349,6 +379,7 @@ def run_luxalgo_smc_engine(data: pd.DataFrame, config: Optional[EngineConfig] = 
         "fvg": _fvg(x, cfg.fvg_auto_threshold, cfg.fvg_atr_fraction),
         "equal_levels": _equal_levels(x, swing, atr, cfg.equal_level_atr_tolerance,
                                       cfg.equal_level_confirmation_bars),
+        "liquidity_sweeps": _liquidity_sweeps(x, swing),
         "previous_period_levels": _previous_period_levels(x),
         "premium_discount": _premium_discount(x, swing),
         "config": cfg,
@@ -357,7 +388,7 @@ def run_luxalgo_smc_engine(data: pd.DataFrame, config: Optional[EngineConfig] = 
             "Independent approximation of documented LuxAlgo SMC concepts; not source-code parity.",
             "Confluence Filter is a transparent candle-body heuristic, not claimed to match proprietary internals.",
             "DSE daily OHLCV supports daily/weekly/monthly previous-period levels; intraday MTF requires intraday data.",
-            "Liquidity sweep events and strong/weak high-low presentation are not yet a trade-entry system.",
+            "Liquidity sweeps are wick-through/close-back events at the latest confirmed swing level; strong/weak high-low display is not yet implemented as a chart layer.",
             "Custom Supply/Demand Rule Book and 7/7 Demand gate are deliberately separate.",
         ],
     }
