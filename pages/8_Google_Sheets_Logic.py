@@ -91,7 +91,7 @@ def zone_metrics(price, demand, supply, threshold):
         elif price >= sl: ss,sd,sp="🟢 Inside Supply Zone","🟢 Inside Zone","🟢 Inside Zone"
         else:
             pct=(sl-price)/sl*100
-            ss,sd,sp="⏳ Waiting",f"{-pct:.2f}% নিচে",("✅ Safe Zone (>5% নিচে)" if pct > threshold else "🟡 Near Supply")
+            ss,sd,sp="⏳ Waiting",f"{pct:.2f}% নিচে",("✅ Safe Zone (>5% নিচে)" if pct > threshold else "🟡 Near Supply")
     status = ds if "Breakdown" in ds else ss if "Breakout" in ss else ds if "Inside Demand" in ds else ss if "Inside Supply" in ss else ds
     return status,dd,dp,sd,sp
 
