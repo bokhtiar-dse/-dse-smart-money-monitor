@@ -1,7 +1,11 @@
 import numpy as np
 import pandas as pd
 
-from smc_core import run_standard_smc_core
+from smc_core import (
+    liquidity_pools,
+    order_blocks,
+    run_standard_smc_core,
+)
 
 
 def sample_ohlcv(n=180):
@@ -20,11 +24,67 @@ def sample_ohlcv(n=180):
 
 
 def test_universal_core_returns_all_diagnostic_groups():
-    data = sample_ohlcv()
-    result = run_standard_smc_core(data)
+    result = run_standard_smc_core(sample_ohlcv())
     assert result["core_status"] == "EXECUTED"
     assert {"ohlcv", "structure", "fvg", "liquidity", "order_blocks", "premium_discount"} <= set(result)
     assert len(result["structure"]) == len(result["ohlcv"])
+    assert "Break Direction" in result["structure"].columns
+
+
+def test_confirmed_structure_does_not_repeat_a_consumed_break():
+    data = pd.DataFrame({
+        "Date": pd.bdate_range("2024-01-01", periods=7, tz="UTC"),
+        "Open":   [9, 10, 11, 11, 15, 16, 13],
+        "High":   [10, 11, 15, 12, 17, 17, 14],
+        "Low":    [8, 9, 10, 9, 10, 11, 10],
+        "Close":  [9, 10, 11, 11, 16, 16.5, 13],
+        "Volume": [1000] * 7,
+    })
+    result = run_standard_smc_core(data, pivot_left=1, pivot_right=1)
+    breaks = result["structure"]
+    assert int(breaks["BOS"].sum()) == 1
+    event = breaks.loc[breaks["BOS"]].iloc[0]
+    assert event["Break Direction"] == "Bullish"
+    assert event["Broken Level"] == 15.0
+
+
+def test_order_block_side_uses_break_direction_not_break_candle_colour():
+    data = pd.DataFrame({
+        "Date": pd.bdate_range("2024-01-01", periods=5, tz="UTC"),
+        "Open": [10, 10, 12, 11, 12],
+        "High": [11, 13, 13, 14, 16],
+        "Low": [9, 9, 10, 10, 11],
+        "Close": [9.5, 12, 11, 13, 15],
+        "Volume": [1000] * 5,
+    })
+    structure = pd.DataFrame({
+        "BOS": [False, False, False, False, True],
+        "CHoCH": [False, False, False, False, False],
+        "Break Direction": [None, None, None, None, "Bearish"],
+        "Broken Level": [np.nan, np.nan, np.nan, np.nan, 10.5],
+    })
+    result = order_blocks(data, structure=structure, lookback=4)
+    assert len(result) == 1
+    assert result.iloc[0]["Side"] == "Bearish OB"
+    assert result.iloc[0]["Date"] == data["Date"].iloc[3]
+
+
+def test_eqh_eql_finds_nearby_pairs_not_only_median_matches():
+    data = pd.DataFrame({
+        "Date": pd.bdate_range("2024-01-01", periods=5, tz="UTC"),
+        "Open": [10, 20, 30, 40, 40],
+        "High": [10.00, 10.01, 20.0, 30.0, 40.0],
+        "Low": [5.00, 5.01, 15.0, 25.0, 35.0],
+        "Close": [9, 19, 29, 39, 39],
+        "Volume": [1000] * 5,
+    })
+    pools = liquidity_pools(data, lookback=4, tolerance_pct=0.15)
+    eqh = pools.loc[pools["Type"] == "EQH"]
+    eql = pools.loc[pools["Type"] == "EQL"]
+    assert not eqh.empty
+    assert not eql.empty
+    assert int(eqh.iloc[0]["Touches"]) == 2
+    assert int(eql.iloc[0]["Touches"]) == 2
 
 
 def test_universal_core_is_causal_for_confirmed_swings():
@@ -45,3 +105,5 @@ def test_universal_core_handles_empty_input():
     assert result["ohlcv"].empty
     assert result["structure"].empty
     assert result["fvg"].empty
+    assert result["liquidity"].empty
+    assert result["order_blocks"].empty
