@@ -6,7 +6,9 @@ on:
     paths:
       - "smc_core.py"
       - "smc_luxalgo_engine.py"
+      - "smc_luxalgo_backtest.py"
       - "tests/test_smc_luxalgo_engine.py"
+      - "tests/test_smc_luxalgo_backtest.py"
       - "pages/5_LuxAlgo_SMC_Engine.py"
       - "tests/test_smc_engines.py"
       - "pages/4_SMC_Head_to_Head_Lab.py"
@@ -25,6 +27,6 @@ jobs:
       - name: Install test dependencies
         run: python -m pip install --upgrade pip pandas numpy pytest streamlit
       - name: Compile active Universal SMC files
-        run: python -m compileall -q smc_core.py smc_luxalgo_engine.py pages/4_SMC_Head_to_Head_Lab.py pages/5_LuxAlgo_SMC_Engine.py
+        run: python -m compileall -q smc_core.py smc_luxalgo_engine.py smc_luxalgo_backtest.py pages/4_SMC_Head_to_Head_Lab.py pages/5_LuxAlgo_SMC_Engine.py
       - name: Run Universal SMC regression tests
-        run: python -m pytest -q tests/test_smc_engines.py tests/test_smc_luxalgo_engine.py
+        run: python -m pytest -q tests/test_smc_engines.py tests/test_smc_luxalgo_engine.py tests/test_smc_luxalgo_backtest.py
