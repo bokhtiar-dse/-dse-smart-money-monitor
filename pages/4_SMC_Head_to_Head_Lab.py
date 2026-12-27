@@ -127,6 +127,12 @@ if result and meta.get("symbol") == symbol:
         qualified_zones = zones.loc[
             zones["Core Qualification"].astype(str).eq("7/7 Qualified")
         ].copy() if not zones.empty else pd.DataFrame()
+        if not qualified_zones.empty:
+            qualified_zones = qualified_zones.reset_index(drop=True)
+            qualified_zones["_Zone ID"] = [
+                f"{str(row['Zone Date'])}|{row['Pattern']}|{float(row['Distal']):.6f}|{float(row['Proximal']):.6f}"
+                for _, row in qualified_zones.iterrows()
+            ]
         qualified_demand = qualified_zones.loc[
             qualified_zones["Zone Type"].eq("Demand")
         ].copy() if not qualified_zones.empty else pd.DataFrame()
@@ -136,13 +142,6 @@ if result and meta.get("symbol") == symbol:
         # be inside the historical base dates: an SMC OB may form later.
         zone_match_events = []
         zone_match_lookup = {}
-
-        if not qualified_demand.empty:
-            qualified_demand = qualified_demand.reset_index(drop=True)
-            qualified_demand["_Zone ID"] = [
-                f"{str(row['Zone Date'])}|{row['Pattern']}|{float(row['Distal']):.6f}|{float(row['Proximal']):.6f}"
-                for _, row in qualified_demand.iterrows()
-            ]
 
         def formation_7of7_gate(signal_i, ob_i, candles):
             signal_date = pd.to_datetime(candles["Date"].iloc[signal_i], utc=True)
