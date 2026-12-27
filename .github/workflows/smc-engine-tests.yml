@@ -1,13 +1,18 @@
-name: SMC engine smoke tests
+name: Universal SMC engine tests
 
 on:
   push:
-    branches: [feature/head-to-head-smc-engine-lab, feature/custom-smc-7of7-qualification, feature/custom-smc-engine-v2]
+    branches: [main]
+    paths:
+      - "smc_core.py"
+      - "tests/test_smc_engines.py"
+      - "pages/4_SMC_Head_to_Head_Lab.py"
+      - ".github/workflows/smc-engine-tests.yml"
   pull_request:
     branches: [main]
 
 jobs:
-  engine-smoke-tests:
+  engine-tests:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -15,8 +20,8 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install test dependencies
-        run: python -m pip install --upgrade pip pandas numpy pytest
-      - name: Compile engine modules
-        run: python -m compileall -q smc_core.py smc_backtest.py rule_validation_engine.py traditional_smc_engine.py custom_smc_engine.py custom_smc_engine_v2.py pages/4_SMC_Head_to_Head_Lab.py
-      - name: Run synthetic software smoke tests
+        run: python -m pip install --upgrade pip pandas numpy pytest streamlit
+      - name: Compile active Universal SMC files
+        run: python -m compileall -q smc_core.py pages/4_SMC_Head_to_Head_Lab.py
+      - name: Run Universal SMC regression tests
         run: python -m pytest -q tests/test_smc_engines.py
