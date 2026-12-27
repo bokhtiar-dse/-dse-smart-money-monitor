@@ -57,9 +57,11 @@ def make_period_history(history, timeframe):
     }).dropna(subset=["Open", "High", "Low", "Close"])
     today = pd.Timestamp.now(tz="Asia/Dhaka").date()
     grouped = grouped[grouped.index.date <= today]
-    if timeframe == "Monthly" and len(grouped):
+    if len(grouped):
         last = grouped.index[-1]
-        if last.year == today.year and last.month == today.month:
+        if timeframe == "Monthly" and last.year == today.year and last.month == today.month:
+            grouped = grouped.iloc[:-1]
+        elif timeframe == "Weekly" and last.isocalendar()[:2] == pd.Timestamp.now(tz="Asia/Dhaka").isocalendar()[:2]:
             grouped = grouped.iloc[:-1]
     return grouped.reset_index()
 
@@ -175,7 +177,7 @@ def build_dashboard(quotes, symbols, threshold):
         quote=qmap.get(symbol)
         price=np.nan if quote is None else quote["_price"]
         row={"Stock Ticker":symbol,"Current Price":price,
-             "Category":"Loading..." if quote is None or meta["Category"] is None else quote[meta["Category"]],
+             "Category":"N/A" if quote is None or meta["Category"] is None else quote[meta["Category"]],
              "Sector":"N/A" if quote is None or meta["Sector"] is None else quote[meta["Sector"]],
              "Company Status":workbook_company_status(symbol)}
         found={}
@@ -215,6 +217,16 @@ def build_dashboard(quotes, symbols, threshold):
         progress.progress((i+1)/max(len(symbols),1),text=f"{i+1}/{len(symbols)}: {symbol}")
     progress.empty()
     result=pd.DataFrame(rows)
+    ordered=["Stock Ticker","Current Price","Category","Sector","Company Status",
+             "Daily Demand Low","Daily Demand High","Daily Supply Low","Daily Supply High",
+             "Daily Live Status / Signal","Daily Distance % from Demand","Daily Demand Proximity",
+             "Daily Distance % from Supply","Daily Supply Proximity","Loss/Profit Analysis",
+             "Weekly Demand Low","Weekly Demand High","Weekly Supply Low","Weekly Supply High",
+             "Weekly Live Status / Signal","Weekly Distance % from Demand","Weekly Demand Proximity",
+             "Weekly Distance % from Supply","Weekly Supply Proximity",
+             "Monthly Demand Low","Monthly Demand High","Monthly Supply Low","Monthly Supply High",
+             "Monthly Live Status / Signal","Monthly Distance % from Demand","Monthly Distance % from Supply"]
+    result=result.reindex(columns=[col for col in ordered if col in result.columns])
     numeric=["Current Price"]+[f"{tf} {side} {bound}" for tf,_ in periods for side in ["Demand","Supply"] for bound in ["Low","High"]]
     for col in numeric:
         if col in result: result[col]=pd.to_numeric(result[col],errors="coerce").round(2)
@@ -244,7 +256,7 @@ if refresh:
 
 if selected:
     st.subheader("Live Market Dashboard — Daily / Weekly / Monthly")
-    st.caption("Weekly/Monthly zone-এ অসম্পূর্ণ চলতি candle বাদ। Excel-এর proximity thresholds ও Risk/Reward rule অনুসরণ করা হয়েছে; ভুল Weekly formula reference সংশোধিত। Loss/Profit হলো illustrative long Risk/Reward: Entry=Current Price, Stop=Daily Demand Distal, Target=Daily Supply Proximal; এটি trade signal নয়।")
+    st.caption("Weekly/Monthly zone-এ অসম্পূর্ণ চলতি candle বাদ। Excel-এর proximity thresholds ও Risk/Reward rule অনুসরণ করা হয়েছে; ভুল Weekly formula reference সংশোধিত। Loss/Profit হলো illustrative long Risk/Reward: Entry=Current Price, Stop=Daily Demand Low, Target=Daily Supply Low; এটি trade signal নয়।")
     if len(selected)>30: st.warning(f"{len(selected)}টি share নির্বাচিত; ছোট batch দ্রুত লোড হবে।")
     with st.spinner("Live quote ও তিন timeframe-এর zone হিসাব হচ্ছে..."):
         dashboard,warnings=build_dashboard(quotes,selected,threshold)
