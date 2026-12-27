@@ -701,17 +701,8 @@ def apply_verified_data_rules(df, symbol):
 
 
 
-# CLOUD STORAGE + PRIORITY SHARES
+# PRIORITY SHARES
 # ============================================================
-
-st.divider()
-st.header("☁️ Cloud Data Storage")
-_storage = storage_status()
-_sc1, _sc2 = st.columns(2)
-_sc1.metric("Backblaze B2 Archive", "Connected" if _storage["r2"] else "Not configured")
-_sc2.metric("Supabase Fast Store", "Connected" if _storage["supabase"] else "Not configured")
-if not (_storage["r2"] and _storage["supabase"]):
-    st.warning("Cloud storage চালু করতে Supabase SQL schema এবং Streamlit Secrets configure করতে হবে।")
 
 st.subheader("⭐ Priority Shares (সর্বোচ্চ ২০টি)")
 try:
