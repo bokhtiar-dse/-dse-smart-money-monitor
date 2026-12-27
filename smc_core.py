@@ -32,7 +32,7 @@ def confirmed_structure(data, left=3, right=3):
     """Confirm pivots after right bars; emit a break once on a close-through."""
     x = prepare_ohlcv(data)
     columns = ["Date", "Swing High", "Swing Low", "BOS", "CHoCH",
-               "Trend", "Broken Level", "Break Direction"]
+               "Structure Break", "Trend", "Broken Level", "Break Direction"]
     if x.empty:
         return pd.DataFrame(columns=columns)
 
@@ -56,24 +56,30 @@ def confirmed_structure(data, left=3, right=3):
 
         close = float(x.Close.iloc[i])
         previous_close = float(x.Close.iloc[i-1]) if i else np.nan
-        bos = choch = False
+        bos = choch = structure_break = False
         broken_level = np.nan
         direction = None
 
         # A break must occur on this candle's close, not merely remain beyond a level.
         if (np.isfinite(last_hi) and not hi_broken and close > last_hi
                 and (not np.isfinite(previous_close) or previous_close <= last_hi)):
-            bos, choch, broken_level, direction = True, trend < 0, last_hi, "Bullish"
+            structure_break = True
+            choch = trend < 0
+            bos = not choch
+            broken_level, direction = last_hi, "Bullish"
             hi_broken, trend = True, 1
         elif (np.isfinite(last_lo) and not lo_broken and close < last_lo
                 and (not np.isfinite(previous_close) or previous_close >= last_lo)):
-            bos, choch, broken_level, direction = True, trend > 0, last_lo, "Bearish"
+            structure_break = True
+            choch = trend > 0
+            bos = not choch
+            broken_level, direction = last_lo, "Bearish"
             lo_broken, trend = True, -1
 
         rows.append({
             "Date": x.Date.iloc[i], "Swing High": last_hi, "Swing Low": last_lo,
-            "BOS": bos, "CHoCH": choch, "Trend": trend,
-            "Broken Level": broken_level, "Break Direction": direction,
+            "BOS": bos, "CHoCH": choch, "Structure Break": structure_break,
+            "Trend": trend, "Broken Level": broken_level, "Break Direction": direction,
         })
     return pd.DataFrame(rows, columns=columns)
 
@@ -132,7 +138,7 @@ def order_blocks(data, structure=None, lookback=12):
     out = []
     lb = max(1, int(lookback))
     for i, row in s.iterrows():
-        if i >= len(x) or not bool(row.get("BOS", False)):
+        if i >= len(x) or not (bool(row.get("BOS", False)) or bool(row.get("CHoCH", False))):
             continue
         direction = row.get("Break Direction")
         if direction not in ("Bullish", "Bearish"):
