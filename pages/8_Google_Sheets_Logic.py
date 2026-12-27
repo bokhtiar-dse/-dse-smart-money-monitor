@@ -155,13 +155,13 @@ def fetch_market_category(symbol):
         )
         if response.status_code == 200:
             match = re.search(
-                r"Market Category\\s*</td>\\s*<td[^>]*>\\s*<b>([^<]+)</b>",
+                r"Market Category\s*</td>\s*<td[^>]*>\s*<b>([^<]+)</b>",
                 response.text,
                 flags=re.IGNORECASE,
             )
             if match:
                 return match.group(1).strip()
-            alt = re.search(r"Market Category[\\s\\S]*?<td>([\\s\\S]*?)</td>", response.text, flags=re.IGNORECASE)
+            alt = re.search(r"Market Category[\s\S]*?<td>([\s\S]*?)</td>", response.text, flags=re.IGNORECASE)
             if alt:
                 return re.sub(r"<[^>]*>", "", alt.group(1)).strip() or "N/A"
     except Exception:
