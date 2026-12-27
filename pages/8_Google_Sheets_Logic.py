@@ -585,7 +585,7 @@ else:
         },
     )
     if st.session_state.get("formula_run_smc_symbol"):
-        st.switch_page("app.py")
+        st.switch_page("pages/9_Complete_SMC_Dashboard.py")
     st.download_button(
         "⬇️ Download Market Dashboard CSV",
         dashboard.drop(columns=["Edit", "Run SMC"]).to_csv(index=False).encode("utf-8-sig"),
