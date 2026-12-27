@@ -5375,7 +5375,15 @@ def show_formula_result_smc_analysis(symbol):
                 st.dataframe(invalid_candles, use_container_width=True, hide_index=True)
 
         st.session_state.selected_symbol = symbol
-        run_final_smc_dashboard(analysis_history, symbol)
+        # The full SMC engine expects timezone-naive datetime64[ns].
+        # Keep the validated/audited source timestamps intact; normalize only
+        # this analysis copy immediately before handing it to the engine.
+        engine_history = analysis_history.copy()
+        engine_history["Date"] = (
+            pd.to_datetime(engine_history["Date"], errors="coerce", utc=True)
+            .dt.tz_localize(None)
+        )
+        run_final_smc_dashboard(engine_history, symbol)
     except Exception as analysis_error:
         st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
 
