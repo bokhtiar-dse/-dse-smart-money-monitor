@@ -137,7 +137,7 @@ def test_supply_zone_rbd_and_fresh_status():
         "Date": pd.bdate_range("2025-02-01", periods=4, tz="UTC"),
         "Open":   [10.0, 12.0, 12.0, 10.0],
         "High":   [10.5, 12.5, 12.2, 11.9],
-        "Low":    [9.5, 11.0, 10.0, 9.5],
+        "Low":    [9.5, 11.0, 10.0, 8.5],
         "Close":  [12.0, 12.2, 10.5, 9.0],
         "Volume": [1000] * 4,
     })
