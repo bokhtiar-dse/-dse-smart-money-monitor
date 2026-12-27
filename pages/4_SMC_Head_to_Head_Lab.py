@@ -117,6 +117,7 @@ if result and meta.get("symbol") == symbol:
     z4.metric("Non-7/7 Zones", len(non_7))
 
     st.markdown("**C. Historical 7/7 Backward–Forward Test Results**")
+    st.info("**Entry/Exit Logic:** Standard SMC Entry Setup তৈরি করবে এবং Standard SMC Exit Rule অনুসরণ করবে। তবে Entry নেওয়ার আগে Zone-কে অবশ্যই Formation-এর সময় 7/7 Core Qualification পেতে হবে। Zone 7/7 না হলে Entry নেওয়া যাবে না। 7/7 হলো বাধ্যতামূলক qualification gate—এটি নিজে Entry Signal নয়।")
     st.caption("এই অংশে সব শনাক্ত Zone-এর মধ্যে 7/7 at Formation Zone-গুলোর পরবর্তী price movement-এর গড় দেখানো হয়; এটি trade return বা Win Rate নয়।")
     a1, a2, a3, a4, a5 = st.columns(5)
     a1.metric("Total Zones Tested", len(zones))
