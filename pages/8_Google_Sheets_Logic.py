@@ -492,8 +492,7 @@ else:
     dashboard = pd.DataFrame(columns=ALL_COLUMNS)
 
 def _delete_formula_result_row():
-    # ButtonColumn invokes this callback before the page reruns.
-    # Use the exact symbol order stored alongside the displayed table.
+    # ButtonColumn asks for confirmation before the row is actually removed.
     click = st.session_state.get("formula_result_delete_click")
     row_symbols = st.session_state.get("formula_result_row_symbols", [])
     if click is None:
@@ -503,24 +502,52 @@ def _delete_formula_result_row():
     except (KeyError, TypeError, ValueError):
         return
     if 0 <= row_index < len(row_symbols):
-        target_symbol = row_symbols[row_index]
-        st.session_state["formula_result_symbols"] = [
-            item for item in st.session_state.get("formula_result_symbols", [])
-            if item != target_symbol
-        ]
-        # Remove it from the current selector too, so it does not immediately
-        # reappear; the user can search and select it again whenever desired.
-        st.session_state["share_selection"] = [
-            item for item in st.session_state.get("share_selection", [])
-            if item != target_symbol
-        ]
-        # Select All would otherwise re-add every ticker on the same rerun.
-        st.session_state["select_all_shares"] = False
+        st.session_state["pending_formula_delete"] = row_symbols[row_index]
 
 
 st.subheader("Formula Results — Daily / Weekly / Monthly")
+
+# Confirm a row deletion before changing Formula Results.
+pending_delete = st.session_state.get("pending_formula_delete")
+if pending_delete:
+    st.warning(
+        f"আপনি কি {pending_delete} শুধু Formula Results থেকে মুছতে চান? "
+        "এর Live/Raw Data ও Manual Zones মুছবে না।"
+    )
+    confirm_col, cancel_col = st.columns(2)
+    with confirm_col:
+        if st.button("হ্যাঁ, Formula Results থেকে মুছুন", type="primary", key="confirm_formula_delete"):
+            st.session_state["formula_result_symbols"] = [
+                item for item in st.session_state.get("formula_result_symbols", [])
+                if item != pending_delete
+            ]
+            st.session_state["share_selection"] = [
+                item for item in st.session_state.get("share_selection", [])
+                if item != pending_delete
+            ]
+            st.session_state["select_all_shares"] = False
+            st.session_state["last_deleted_formula_symbol"] = pending_delete
+            st.session_state.pop("pending_formula_delete", None)
+            st.rerun()
+    with cancel_col:
+        if st.button("বাতিল", key="cancel_formula_delete"):
+            st.session_state.pop("pending_formula_delete", None)
+            st.rerun()
+
+# Offer one-step undo after a confirmed deletion.
+last_deleted = st.session_state.get("last_deleted_formula_symbol")
+if last_deleted and last_deleted not in st.session_state.get("formula_result_symbols", []):
+    undo_col, note_col = st.columns([1, 3])
+    with undo_col:
+        if st.button(f"↶ Undo — {last_deleted}", key="undo_formula_delete"):
+            st.session_state["formula_result_symbols"].append(last_deleted)
+            st.session_state.pop("last_deleted_formula_symbol", None)
+            st.rerun()
+    with note_col:
+        st.caption("Undo করলে Share-টি Formula Results-এ ফিরবে; আগের Manual Zones অক্ষত থাকবে।")
+
 if dashboard.empty:
-    st.info("Formula Results তৈরি করতে অন্তত একটি Share নির্বাচন করুন।")
+    st.info("Formula Results তৈরি করতে অন্তত একটি Share নির্বাচন করুন। Search and select shares থেকে Share যোগ করুন।")
 else:
     # Keep a stable row-to-symbol map for the callback during the next rerun.
     st.session_state["formula_result_row_symbols"] = dashboard["Stock Ticker"].astype(str).tolist()
@@ -532,7 +559,7 @@ else:
         column_config={
             "Action": st.column_config.ButtonColumn(
                 "Action",
-                help="শুধু Formula Results থেকে এই Share বাদ দিন; Raw Data ও Manual Zones অক্ষত থাকবে।",
+                help="চাপলে confirmation আসবে; নিশ্চিত না করা পর্যন্ত Share মুছবে না।",
                 type="secondary",
                 on_click=_delete_formula_result_row,
                 key="formula_result_delete_click",
