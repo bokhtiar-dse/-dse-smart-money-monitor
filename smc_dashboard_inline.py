@@ -4591,3 +4591,157 @@ def render_inline_smc_dashboard(symbol):
         run_final_smc_dashboard(engine_history, symbol)
     except Exception as analysis_error:
         st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
+
+
+def render_advanced_smc_chart_only(symbol):
+    """Render only the Advanced SMC Chart; keep full analysis in Run SMC."""
+    symbol = normalize_symbol(symbol)
+    try:
+        storage = storage_status()
+        if not storage.get("supabase"):
+            st.error("Supabase connection পাওয়া যায়নি। Historical Data Load করা সম্ভব হয়নি।")
+            return
+        with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
+            stored_history = load_supabase_history(symbol)
+        if stored_history is None or stored_history.empty:
+            st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
+            return
+        stored_history = stored_history.copy()
+        if "Date" not in stored_history.columns:
+            st.error("Supabase Data-তে Date column নেই।")
+            return
+        stored_history["Date"] = pd.to_datetime(stored_history["Date"], utc=True, errors="coerce")
+        stored_history = stored_history.sort_values("Date").reset_index(drop=True)
+        valid_history, invalid_candles, separation_error = separate_invalid_ohlc_candles(stored_history)
+        if separation_error:
+            st.error(f"Historical Data validation failed: {separation_error}")
+            return
+        if valid_history.empty:
+            st.error("কোনো structurally valid OHLCV candle পাওয়া যায়নি।")
+            return
+        analysis_history, _, data_warning = apply_verified_data_rules(valid_history, symbol)
+        if data_warning:
+            st.warning(data_warning)
+        is_valid, validation_message = validate_ohlcv_data(analysis_history)
+        if not is_valid:
+            st.error(f"Analysis Data validation failed: {validation_message}")
+            return
+        st.success(
+            f"Supabase থেকে {len(analysis_history):,} valid candles Load হয়েছে | "
+            f"Source rows: {len(stored_history):,} | Invalid excluded: {len(invalid_candles):,}"
+        )
+        st.caption(f"Date range: {analysis_history['Date'].min().date()} to {analysis_history['Date'].max().date()}")
+        df = analysis_history.copy()
+        df["Date"] = pd.to_datetime(df["Date"], errors="coerce", utc=True).dt.tz_localize(None)
+
+        timeframe = st.radio(
+            "Chart timeframe", ["Daily", "Weekly", "Monthly", "Quarterly"],
+            horizontal=True, index=0, key="chart_only_timeframe"
+        )
+        defaults = {
+            "BOS": timeframe == "Daily",
+            "CHoCH": timeframe == "Daily",
+            "Demand / Supply Zones": timeframe == "Daily",
+            "Swing High / Low": False,
+            "Fair Value Gaps (FVG)": False,
+            "Liquidity Sweeps": False,
+            "Volume": True
+        }
+        st.markdown(f"**{timeframe} Indicators — ON / OFF**")
+        left, right = st.columns(2)
+        selected = {}
+        for i, (label, default) in enumerate(defaults.items()):
+            key_name = label.lower().replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
+            with (left if i < 4 else right):
+                selected[label] = st.checkbox(label, value=default, key=f"chart_only_{timeframe.lower()}_{key_name}")
+
+        chart_bars = st.slider(
+            "Visible chart candles (display only)", min_value=150, max_value=1500,
+            value=600, step=50,
+            help="SMC calculations use the full available history; this only limits chart rendering.",
+            key="chart_only_visible_candles"
+        )
+        chart_map = {
+            "Daily": df.copy(),
+            "Weekly": resample_ohlcv(df, "Weekly"),
+            "Monthly": resample_ohlcv(df, "Monthly"),
+            "Quarterly": resample_ohlcv(df, "Quarterly")
+        }
+        chart_df = chart_map[timeframe]
+        if chart_df is None or chart_df.empty or len(chart_df) < 15:
+            st.warning(f"{timeframe} timeframe-এ পর্যাপ্ত candle নেই। অন্য timeframe নির্বাচন করুন।")
+            return
+
+        engine_started = time.perf_counter()
+        with st.spinner("Calculating Smart Money Structure and chart indicators..."):
+            structure = run_market_structure_engine(
+                df, external_left=5, external_right=5, internal_left=2,
+                internal_right=2, break_method="Close", displacement_multiplier=1.5
+            )
+            advanced = run_advanced_smc_engine(
+                df, structure, ob_lookback=10, ob_zone_method="Full Candle",
+                fvg_minimum_percent=0.0, equal_tolerance=0.15,
+                displacement_multiplier=1.5
+            )
+        engine_seconds = time.perf_counter() - engine_started
+        mtf_started = time.perf_counter()
+        mtf_results = run_multi_timeframe_analysis(df)
+        mtf_seconds = time.perf_counter() - mtf_started
+        confluence_started = time.perf_counter()
+        calculate_smc_confluence(
+            structure, advanced, float(df.iloc[-1]["Close"]),
+            mtf_results=mtf_results, data=df
+        )
+        confluence_seconds = time.perf_counter() - confluence_started
+
+        chart_structure, chart_advanced = structure, advanced
+        if timeframe != "Daily":
+            with st.spinner(f"Calculating {timeframe} SMC indicators..."):
+                chart_structure = run_market_structure_engine(
+                    chart_df, external_left=5, external_right=5,
+                    internal_left=2, internal_right=2, break_method="Close",
+                    displacement_multiplier=1.5
+                )
+                chart_advanced = run_advanced_smc_engine(
+                    chart_df, chart_structure, ob_lookback=10,
+                    ob_zone_method="Full Candle", fvg_minimum_percent=0.0,
+                    equal_tolerance=0.15, displacement_multiplier=1.5
+                )
+
+        chart_started = time.perf_counter()
+        fig = create_smc_chart(
+            chart_df, symbol, chart_structure, chart_advanced,
+            show_swings=selected["Swing High / Low"],
+            show_structure=selected["BOS"] or selected["CHoCH"],
+            show_bos=selected["BOS"], show_choch_mss=selected["CHoCH"],
+            show_order_blocks=selected["Demand / Supply Zones"],
+            show_fvg=selected["Fair Value Gaps (FVG)"],
+            show_liquidity=selected["Liquidity Sweeps"],
+            show_volume=selected["Volume"], htf_zones=None,
+            show_weekly_zones=False, show_monthly_zones=False,
+            mtf_results=None, show_weekly_structure=False,
+            show_monthly_structure=False, chart_timeframe=timeframe,
+            chart_bars=chart_bars
+        )
+        chart_seconds = time.perf_counter() - chart_started
+        events = chart_structure.get("external_events", pd.DataFrame()) if chart_structure else pd.DataFrame()
+        bos_count = int(events["Event Type"].astype(str).str.upper().str.contains("BOS", regex=False).sum()) if not events.empty and "Event Type" in events.columns else 0
+        choch_count = int(events["Event Type"].astype(str).str.upper().str.contains("CHOCH|MSS", regex=True).sum()) if not events.empty and "Event Type" in events.columns else 0
+        st.caption(f"Structure events: {len(events):,} | BOS: {bos_count:,} | CHoCH: {choch_count:,}")
+        st.caption(
+            f"Performance: SMC Engines {engine_seconds:.2f}s | "
+            f"Confluence {confluence_seconds:.2f}s | "
+            f"Multi-timeframe {mtf_seconds:.2f}s | Chart build {chart_seconds:.2f}s"
+        )
+        if fig is not None:
+            st.plotly_chart(
+                fig, use_container_width=True,
+                config={
+                    "scrollZoom": True, "displayModeBar": True,
+                    "displaylogo": False, "responsive": True,
+                    "doubleClick": "reset",
+                    "modeBarButtonsToAdd": ["zoomIn2d", "zoomOut2d", "autoScale2d"]
+                }
+            )
+    except Exception as chart_error:
+        st.error(f"{symbol}: Advanced SMC Chart চালানো যায়নি — {chart_error}")
