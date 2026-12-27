@@ -2276,7 +2276,11 @@ def run_final_smc_dashboard(df, symbol):
 def render_inline_smc_dashboard(symbol):
     """Render the selected share's complete SMC dashboard inside the calling page."""
     symbol = str(symbol).strip().upper()
-    storage = storage_status()
+    try:
+        storage = storage_status()
+    except Exception as storage_error:
+        st.error(f"Cloud storage status check failed: {storage_error}")
+        return
     if not storage.get("supabase"):
         st.error("Supabase connection পাওয়া যায়নি। Historical Data সরাসরি Supabase থেকে Load করা সম্ভব হয়নি।")
         return
