@@ -6,13 +6,14 @@ from smc_backtest import run_smc_backtest
 from storage import load_supabase_history, load_r2_history, get_active_share_symbols
 
 st.set_page_config(page_title="Universal SMC Engine", page_icon="🧭", layout="wide")
-st.title("🧭 Universal SMC Engine")
-st.caption("একটি Standard SMC analysis core • Causal structure • Daily OHLCV")
+st.title("⚖️ Traditional SMC Proxy vs Custom 7/7 Demand Gate")
+st.caption("একই causal bullish SMC setup • একই Daily OHLCV • Long-only comparison")
 
 st.info(
-    "এই পেজে শুধু Universal SMC Core চালানো হবে। এখানে Custom SMC, Core 7/7 filter, "
-    "Traditional-vs-Custom comparison বা আলাদা position-sizing engine নেই। "
-    "Structure, FVG, Liquidity, Order Block এবং Premium/Discount আলাদাভাবে দেখানো হবে।"
+    "এই Lab-এ Short Selling নেই। Traditional SMC proxy-তে সব qualifying bullish setup পরীক্ষা হবে; "
+    "Custom gate-এ একই setup কেবল Formation-time 7/7 Demand Zone থাকলেই গ্রহণ হবে। "
+    "Supply Zone শনাক্ত ও দেখানো হবে, কিন্তু Supply-এর 7/7 score কোনো Entry gate নয়। "
+    "গুরুত্বপূর্ণ: বর্তমান setup একটি rule-based causal SMC proxy; পূর্ণ Traditional SMC engine নয়।"
 )
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -91,8 +92,14 @@ if result and meta.get("symbol") == symbol:
     zones = result["supply_demand_zones"]
     demand_zones = zones.loc[zones["Zone Type"] == "Demand"] if not zones.empty else zones
     supply_zones = zones.loc[zones["Zone Type"] == "Supply"] if not zones.empty else zones
-    qualified_7 = zones.loc[zones["Core Qualification"] == "7/7 Qualified"] if not zones.empty and "Core Qualification" in zones.columns else zones
-    non_7 = zones.loc[zones["Core Qualification"] != "7/7 Qualified"] if not zones.empty and "Core Qualification" in zones.columns else zones
+    qualified_7 = zones.loc[
+        (zones["Zone Type"] == "Demand") &
+        (zones["Core Qualification"] == "7/7 Qualified")
+    ] if not zones.empty and "Core Qualification" in zones.columns else zones.iloc[0:0]
+    non_7 = zones.loc[
+        (zones["Zone Type"] == "Demand") &
+        (zones["Core Qualification"] != "7/7 Qualified")
+    ] if not zones.empty and "Core Qualification" in zones.columns else zones.iloc[0:0]
     pd_state = result["premium_discount"]
 
     # Compact first-screen summary: run status, dataset, counts and Premium/Discount together.
@@ -110,19 +117,20 @@ if result and meta.get("symbol") == symbol:
     m3.metric("CHoCH Events", int(structure["CHoCH"].sum()) if not structure.empty else 0)
     m4.metric("FVGs", len(fvg))
     m5.metric("Order Blocks", len(obs))
-    st.markdown("**B. Demand/Supply Zone Detection & 7/7 Qualification**")
+    st.markdown("**B. Demand/Supply Zone Detection & Demand-only 7/7 Qualification**")
     z1, z2, z3, z4 = st.columns(4)
-    z1.metric("Demand Zones", len(demand_zones))
-    z2.metric("Supply Zones", len(supply_zones))
-    z3.metric("7/7 Qualified Zones", len(qualified_7))
-    z4.metric("Non-7/7 Zones", len(non_7))
+    z1.metric("All Demand Zones", len(demand_zones))
+    z2.metric("All Supply Zones", len(supply_zones))
+    z3.metric("7/7 Demand Zones", len(qualified_7))
+    z4.metric("Non-7/7 Demand Zones", len(non_7))
+    st.caption("7/7 বাধ্যতামূলক শুধু Demand Zone-এর জন্য। Supply Zone শনাক্ত হবে, কিন্তু Supply-এর 7/7 qualification দিয়ে কোনো trade নেওয়া/বাদ দেওয়া হবে না।")
 
     st.markdown("**C. Historical 7/7 Backward–Forward Test Results**")
     st.info("**Entry/Exit Logic:** Standard SMC Entry Setup তৈরি করবে এবং Standard SMC Exit Rule অনুসরণ করবে। তবে Entry নেওয়ার আগে Zone-কে অবশ্যই Formation-এর সময় 7/7 Core Qualification পেতে হবে। Zone 7/7 না হলে Entry নেওয়া যাবে না। 7/7 হলো বাধ্যতামূলক qualification gate—এটি নিজে Entry Signal নয়।")
     st.caption("এই অংশে সব শনাক্ত Zone-এর মধ্যে 7/7 at Formation Zone-গুলোর পরবর্তী price movement-এর গড় দেখানো হয়; এটি trade return বা Win Rate নয়।")
 
-    st.markdown("**C1. Historical SMC Trade Backtest — Formation-time 7/7 Gate**")
-    st.caption("Standard SMC baseline-এর Entry/Exit setup অপরিবর্তিত। অতিরিক্ত একমাত্র শর্ত: SMC Signal তৈরি হওয়ার তারিখের মধ্যে অন্তত একটি Formation-time 7/7 Demand Zone তৈরি হয়ে থাকতে হবে। OB-এর সঙ্গে Zone-এর price overlap বাধ্যতামূলক নয়।")
+    st.markdown("**C1. Long-only SMC Trade Backtest — All Demand vs Formation-time 7/7 Demand**")
+    st.caption("দুই পাশেই একই bullish SMC Entry/Exit setup থাকবে। Baseline-এ সব qualifying bullish setup; Custom-এ Signal Date-এর আগে তৈরি হওয়া সর্বশেষ Formation-time 7/7 Demand Zone-টিই gate হিসেবে বিবেচিত হবে। Supply Zone কোনো short trade বা 7/7 gate তৈরি করবে না।")
     if st.button("Run Standard SMC + 7/7 Gate Backtest", type="primary"):
         qualified_zones = zones.loc[
             zones["Core Qualification"].astype(str).eq("7/7 Qualified")
@@ -153,10 +161,15 @@ if result and meta.get("symbol") == symbol:
             if eligible.empty:
                 return False
 
+            # Bind each accepted setup to exactly one eligible zone: the
+            # latest 7/7 Demand Zone already confirmed by the signal close.
+            eligible = eligible.sort_values("Zone Date")
+            matched_zone = eligible.iloc[-1]
+
             event = {
                 "Signal Date": signal_date,
                 "OB Date": pd.to_datetime(candles["Date"].iloc[ob_i], utc=True),
-                "Matched Zone IDs": eligible["_Zone ID"].tolist(),
+                "Matched Zone IDs": [matched_zone["_Zone ID"]],
             }
             zone_match_events.append(event)
             for zid in event["Matched Zone IDs"]:
@@ -227,18 +240,7 @@ if result and meta.get("symbol") == symbol:
                 for _, row in trade_rows.iterrows()
             }
 
-        for _, zone in qualified_zones.iterrows():
-            if zone["Zone Type"] != "Demand":
-                zone_audit_rows.append({
-                    "Zone Date": zone["Zone Date"], "Zone Type": zone["Zone Type"],
-                    "Pattern": zone["Pattern"], "Core Score": zone["Core Score"],
-                    "Distal": zone["Distal"], "Proximal": zone["Proximal"],
-                    "SMC Setup Match": "Not evaluated — long-only baseline",
-                    "Entry Status": "Not eligible in bullish-only test",
-                    "Reason": "Current Standard SMC backtest supports bullish/long setups only."
-                })
-                continue
-
+        for _, zone in qualified_demand.iterrows():
             zid = zone["_Zone ID"] if "_Zone ID" in zone.index else None
             events = zone_match_lookup.get(zid, [])
             event_keys = {(ev["Signal Date"], ev["OB Date"]) for ev in events}
@@ -269,9 +271,9 @@ if result and meta.get("symbol") == symbol:
         zone_audit = pd.DataFrame(zone_audit_rows)
         trade_result["zone_audit"] = zone_audit
         trade_result["zone_diagnostics"] = {
-            "qualified_zones_total": int(len(qualified_zones)),
+            "qualified_zones_total": int(len(qualified_demand)),
             "qualified_demand_zones": int(len(qualified_demand)),
-            "qualified_supply_zones": int((qualified_zones["Zone Type"] == "Supply").sum()) if not qualified_zones.empty else 0,
+            "qualified_supply_zones": 0,
             "demand_zones_matched": int(zone_audit.loc[(zone_audit["Zone Type"] == "Demand") & (zone_audit["SMC Setup Match"] == "Yes")].shape[0]) if not zone_audit.empty else 0,
             "demand_zones_without_setup": int(zone_audit.loc[(zone_audit["Zone Type"] == "Demand") & (zone_audit["SMC Setup Match"] == "No")].shape[0]) if not zone_audit.empty else 0,
             "demand_zones_traded": int(len(executed_ids)),
@@ -286,7 +288,7 @@ if result and meta.get("symbol") == symbol:
         diag = trade_result.get("signal_diagnostics", {})
         zd = trade_result.get("zone_diagnostics", {})
         t1, t2, t3, t4, t5, t6, t7 = st.columns(7)
-        t1.metric("7/7 Zones Total", zd.get("qualified_zones_total", 0))
+        t1.metric("7/7 Demand Total", zd.get("qualified_zones_total", 0))
         t2.metric("7/7 Demand Zones", zd.get("qualified_demand_zones", 0))
         t3.metric("Demand Zones Matched", zd.get("demand_zones_matched", 0))
         t4.metric("Demand Zones Traded", zd.get("demand_zones_traded", 0))
@@ -306,8 +308,8 @@ if result and meta.get("symbol") == symbol:
 
         zone_audit = trade_result.get("zone_audit", pd.DataFrame())
 
-        st.caption("Standard SMC setup unchanged: bullish liquidity sweep + BOS/CHoCH + displacement + latest bearish OB; entry next session open; OB-low stop with existing buffer; 2R target; bearish structure / max-holding exit. The only added gate is that a 7/7 Qualified Demand Zone must have formed by the SMC signal date. No OB–Zone price-overlap condition is applied. Each setup/trade is counted once.")
-        st.warning("7/7 score current Universal SMC zone detector's formation score থেকে এসেছে। Gap Theory-এর পূর্ণ অনুমোদিত formula এখনো detector-এ সম্পূর্ণ যুক্ত নয়; তাই ফলাফল গবেষণামূলক, চূড়ান্ত Rule Book validation নয়.")
+        st.caption("Long-only setup: bullish liquidity sweep + BOS/CHoCH + displacement + latest bearish OB; entry next session open; OB-low stop with existing buffer; 2R target; bearish structure / max-holding exit. Custom gate: exactly one latest 7/7 Demand Zone formed by the signal date is assigned to each accepted setup. No Supply Zone short trade is run. Each executed trade is counted once.")
+        st.warning("এটি এখনো পূর্ণ Traditional SMC Engine নয়; বর্তমান causal SMC proxy ও বর্তমান Universal Zone Detector দিয়ে গবেষণামূলক তুলনা। Gap Theory-এর পূর্ণ অনুমোদিত formula detector-এ সম্পূর্ণ যুক্ত না হওয়ায় 7/7 ফলাফল চূড়ান্ত Rule Book validation নয়.")
 
     a1, a2, a3, a4, a5 = st.columns(5)
     a1.metric("Total Zones Tested", len(zones))
@@ -339,7 +341,7 @@ if result and meta.get("symbol") == symbol:
             {"Performance": "Net Return", "Standard SMC Proxy — No 7/7": f'{base_summary.get("net_equity_return_pct", 0):.2f}%' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("net_equity_return_pct", 0):.2f}%' if gate_has else "—"},
             {"Performance": "Max Drawdown", "Standard SMC Proxy — No 7/7": f'{base_summary.get("max_drawdown_pct", 0):.2f}%' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("max_drawdown_pct", 0):.2f}%' if gate_has else "—"},
         ])
-        st.markdown("**C2. Same-Data Backtest Comparison — Gate Effect**")
+        st.markdown("**C2. Same-Data Long-only Comparison — All Setups vs 7/7 Demand Gate**")
         st.dataframe(comparison, use_container_width=True, hide_index=True)
         st.caption("এটি একই causal Standard SMC proxy-এর ungated বনাম 7/7-gated তুলনা; এটিকে আলাদা Traditional SMC বনাম Universal SMC engine comparison বলা যাবে না।")
 
