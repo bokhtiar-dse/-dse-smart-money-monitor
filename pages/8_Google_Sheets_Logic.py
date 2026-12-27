@@ -369,45 +369,52 @@ if code_col and price_col:
 
 if selected:
     st.subheader("Live Data & Manual Zone Entry")
-    st.caption("এখানে নির্বাচিত Share-গুলোর Live Data ও Manual Zone সম্পাদনা করবেন। Unselect করলেও Formula Results থেকে Share বাদ যাবে না।")
-    for symbol in selected:
-        with st.expander(f"{symbol} — Zone Entry", expanded=(len(selected) == 1)):
-            for timeframe in TIMEFRAMES:
-                st.markdown(f"**{timeframe} Zones**")
-                demand_col, supply_col = st.columns(2)
-                for side, target_col in [("Demand", demand_col), ("Supply", supply_col)]:
-                    with target_col:
-                        st.markdown(f"**{side} Zone**")
-                        state_key, zones = zone_list_state(symbol, timeframe, side)
-                        add_col, count_col = st.columns([1, 3])
-                        with add_col:
-                            if st.button("＋ Add", key=f"add::{symbol}::{timeframe}::{side}", use_container_width=True):
-                                st.session_state[state_key].append({"low": None, "high": None})
+    st.caption("নির্বাচিত Share-গুলোর মধ্যে একটি Share বেছে নিয়ে শুধু সেটির Live Data ও Manual Zone সম্পাদনা করুন। অন্য Share-গুলো এখানে একসঙ্গে দেখানো হবে না; Unselect করলেও Formula Results থেকে বাদ যাবে না।")
+    editor_symbol = st.selectbox(
+        "যে Share-এর Zone Edit / Add করবেন",
+        options=selected,
+        index=0,
+        key="manual_zone_editor_symbol",
+    )
+    symbol = editor_symbol
+    with st.container(border=True):
+        st.markdown(f"**{symbol} — Zone Entry**")
+        for timeframe in TIMEFRAMES:
+            st.markdown(f"**{timeframe} Zones**")
+            demand_col, supply_col = st.columns(2)
+            for side, target_col in [("Demand", demand_col), ("Supply", supply_col)]:
+                with target_col:
+                    st.markdown(f"**{side} Zone**")
+                    state_key, zones = zone_list_state(symbol, timeframe, side)
+                    add_col, count_col = st.columns([1, 3])
+                    with add_col:
+                        if st.button("＋ Add", key=f"add::{symbol}::{timeframe}::{side}", use_container_width=True):
+                            st.session_state[state_key].append({"low": None, "high": None})
+                            st.rerun()
+                    with count_col:
+                        st.caption(f"{len(zones)} zone slot(s)")
+                    for idx, zone in enumerate(zones):
+                        st.caption(f"{side} #{idx + 1}")
+                        low_col, high_col, remove_col = st.columns([2, 2, 1])
+                        with low_col:
+                            zone["low"] = st.number_input(
+                                "Low", min_value=0.0, value=float(zone["low"] or 0.0),
+                                step=0.05, format="%.2f",
+                                key=f"zone::{symbol}::{timeframe}::{side}::{idx}::low",
+                            )
+                        with high_col:
+                            zone["high"] = st.number_input(
+                                "High", min_value=0.0, value=float(zone["high"] or 0.0),
+                                step=0.05, format="%.2f",
+                                key=f"zone::{symbol}::{timeframe}::{side}::{idx}::high",
+                            )
+                        with remove_col:
+                            st.write("")
+                            if st.button("−", key=f"remove::{symbol}::{timeframe}::{side}::{idx}", help="এই Zone মুছুন"):
+                                st.session_state[state_key].pop(idx)
+                                if not st.session_state[state_key]:
+                                    st.session_state[state_key].append({"low": None, "high": None})
                                 st.rerun()
-                        with count_col:
-                            st.caption(f"{len(zones)} zone slot(s)")
-                        for idx, zone in enumerate(zones):
-                            st.caption(f"{side} #{idx + 1}")
-                            low_col, high_col, remove_col = st.columns([2, 2, 1])
-                            with low_col:
-                                zone["low"] = st.number_input(
-                                    "Low", min_value=0.0, value=float(zone["low"] or 0.0),
-                                    step=0.05, format="%.2f",
-                                    key=f"zone::{symbol}::{timeframe}::{side}::{idx}::low",
-                                )
-                            with high_col:
-                                zone["high"] = st.number_input(
-                                    "High", min_value=0.0, value=float(zone["high"] or 0.0),
-                                    step=0.05, format="%.2f",
-                                    key=f"zone::{symbol}::{timeframe}::{side}::{idx}::high",
-                                )
-                            with remove_col:
-                                st.write("")
-                                if st.button("−", key=f"remove::{symbol}::{timeframe}::{side}::{idx}", help="এই Zone মুছুন"):
-                                    st.session_state[state_key].pop(idx)
-                                    if not st.session_state[state_key]:
-                                        st.session_state[state_key].append({"low": None, "high": None})
-                                    st.rerun()
 
 # Formula Results includes all shares selected earlier in this session, not just
 # the currently selected editor tickers. Rebuild each row with the latest quote
