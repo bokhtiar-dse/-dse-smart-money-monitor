@@ -15,14 +15,161 @@ st.caption(
     "একই setup ও একই entry/exit logic দিয়ে পাশাপাশি পরীক্ষা।"
 )
 
+# Standalone historical-data loader: the Lab can load a stored share without
+# requiring the user to visit the main dashboard first.
+from storage import (
+    storage_status,
+    get_symbols_with_history,
+    load_supabase_history,
+    load_r2_history,
+)
+from data_quality import prepare_analysis_data
+from corporate_action_engine import adjust_ohlcv
+
+_current_df = st.session_state.get("historical_data")
+if not isinstance(_current_df, pd.DataFrame):
+    _current_df = pd.DataFrame()
+_current_symbol = str(st.session_state.get("selected_symbol", "") or "")
+
+st.subheader("📥 Load Share Historical Data")
+st.caption(
+    "এই Lab থেকেই Supabase / Backblaze B2-তে সংরক্ষিত শেয়ারের Historical Data "
+    "নির্বাচন করে Load করতে পারবেন। Main Dashboard-এ যাওয়ার প্রয়োজন নেই।"
+)
+
+try:
+    _storage_status = storage_status()
+    _stored_symbols = sorted(set(get_symbols_with_history())) if _storage_status.get("supabase") else []
+    if not _stored_symbols and _storage_status.get("r2"):
+        st.info("Supabase-এ stored-symbol তালিকা পাওয়া যায়নি। Backblaze B2 থেকে load করতে Trading Code লিখুন।")
+except Exception as _list_error:
+    _stored_symbols = []
+    st.warning(f"Stored share list load করা যায়নি: {_list_error}")
+
+if _current_symbol and _current_symbol not in _stored_symbols:
+    _stored_symbols = sorted(set(_stored_symbols + [_current_symbol]))
+
+_load_col1, _load_col2 = st.columns([2, 1])
+with _load_col1:
+    if _stored_symbols:
+        _default_index = _stored_symbols.index(_current_symbol) if _current_symbol in _stored_symbols else 0
+        _lab_symbol_choice = st.selectbox(
+            "Share / Trading Code",
+            _stored_symbols,
+            index=_default_index,
+            key="bos_lab_share_selector",
+        )
+    else:
+        _lab_symbol_choice = st.text_input(
+            "Share / Trading Code",
+            value=_current_symbol or "1JANATAMF",
+            key="bos_lab_share_manual",
+        ).strip().upper()
+with _load_col2:
+    st.write("")
+    _load_lab_history = st.button(
+        "📥 Load Historical Data",
+        type="primary",
+        use_container_width=True,
+        key="bos_lab_load_history",
+    )
+
+if _load_lab_history:
+    _requested_symbol = str(_lab_symbol_choice).strip().upper()
+    if not _requested_symbol:
+        st.error("একটি Share Trading Code নির্বাচন / লিখুন।")
+    else:
+        try:
+            with st.spinner(f"{_requested_symbol}: stored Historical Data load হচ্ছে..."):
+                _history = pd.DataFrame()
+                _loaded_source = None
+                if _storage_status.get("supabase"):
+                    _history = load_supabase_history(_requested_symbol)
+                    if not _history.empty:
+                        _loaded_source = "Supabase"
+                if _history.empty and _storage_status.get("r2"):
+                    _history = load_r2_history(_requested_symbol)
+                    if not _history.empty:
+                        _loaded_source = "Backblaze B2"
+
+                if _history.empty:
+                    st.error(
+                        f"{_requested_symbol}: Supabase / Backblaze B2-তে Historical Data পাওয়া যায়নি। "
+                        "এই Lab loader বর্তমানে StockNow থেকে নতুন করে download করে না।"
+                    )
+                else:
+                    _history = _history.copy()
+                    _history["Date"] = pd.to_datetime(_history["Date"], utc=True, errors="coerce")
+                    for _column in ["Open", "High", "Low", "Close", "Volume"]:
+                        _history[_column] = pd.to_numeric(_history[_column], errors="coerce")
+
+                    _required = ["Date", "Open", "High", "Low", "Close", "Volume"]
+                    if _history[_required].isna().any().any():
+                        raise ValueError("Stored data-তে missing / non-numeric OHLCV value আছে; data silently বাদ বা সংশোধন করা হয়নি।")
+                    if _history["Date"].duplicated().any():
+                        raise ValueError("Stored data-তে duplicate Date পাওয়া গেছে; আগে audit প্রয়োজন।")
+                    _history = _history.sort_values("Date").reset_index(drop=True)
+                    if (_history["Volume"] < 0).any():
+                        raise ValueError("Stored data-তে negative Volume পাওয়া গেছে।")
+
+                    _invalid_mask = (
+                        (_history["High"] < _history[["Open", "Low", "Close"]].max(axis=1))
+                        | (_history["Low"] > _history[["Open", "High", "Close"]].min(axis=1))
+                        | (_history["High"] < _history["Low"])
+                        | (_history[["Open", "High", "Low", "Close"]] <= 0).any(axis=1)
+                    )
+                    _invalid_rows = _history.loc[_invalid_mask].copy().reset_index(drop=True)
+                    _valid_history = _history.loc[~_invalid_mask].copy().reset_index(drop=True)
+                    if _valid_history.empty:
+                        raise ValueError("কোনো structurally valid OHLCV candle পাওয়া যায়নি।")
+
+                    _valid_history, _metadata_audit = prepare_analysis_data(
+                        _valid_history,
+                        _requested_symbol,
+                        corporate_actions=None,
+                        suspensions="data/suspensions.csv",
+                        date_col="Date",
+                    )
+                    _valid_history, _corporate_audit = adjust_ohlcv(
+                        _valid_history,
+                        _requested_symbol,
+                        events="data/corporate_action_events.csv",
+                        date_col="Date",
+                        close_col="Close",
+                    )
+                    if _valid_history.empty:
+                        raise ValueError("Verified metadata rules প্রয়োগের পর কোনো valid candle অবশিষ্ট নেই।")
+
+                    st.session_state.raw_historical_data = _history.copy()
+                    st.session_state.historical_data = _valid_history.copy()
+                    st.session_state.invalid_ohlc_data = _invalid_rows
+                    st.session_state.selected_symbol = _requested_symbol
+                    st.session_state.pop("bos_choch_lab_result", None)
+                    st.session_state.pop("bos_choch_lab_symbol", None)
+                    st.success(
+                        f"{_requested_symbol}: {_loaded_source} থেকে "
+                        f"{len(_valid_history):,} valid candles load হয়েছে।"
+                    )
+                    st.caption(
+                        f"Source rows: {len(_history):,} | "
+                        f"Structurally invalid rows excluded: {len(_invalid_rows):,} | "
+                        f"Date range: {_valid_history['Date'].min().date()} to {_valid_history['Date'].max().date()}"
+                    )
+                    if not _invalid_rows.empty:
+                        st.warning(
+                            f"{len(_invalid_rows):,}টি invalid source candle সংশোধন করা হয়নি; "
+                            "শুধু analysis থেকে বাদ রাখা হয়েছে। নিচে audit দেখুন।"
+                        )
+                        with st.expander("Excluded invalid source candles", expanded=False):
+                            st.dataframe(_invalid_rows, use_container_width=True, hide_index=True)
+        except Exception as _load_error:
+            st.error(f"Historical Data load failed: {_load_error}")
+
 df = st.session_state.get("historical_data")
 symbol = str(st.session_state.get("selected_symbol", "DSE"))
 
 if df is None or not isinstance(df, pd.DataFrame) or df.empty:
-    st.warning(
-        "এই Lab চালাতে আগে মূল DSE Smart Money Monitor পেজে গিয়ে "
-        "একটি Share-এর Historical Data Load করুন। তারপর এই পেজে ফিরে আসুন।"
-    )
+    st.info("উপরের Share নির্বাচন করে **Load Historical Data** চাপুন।")
     st.stop()
 
 st.subheader(f"Selected Share: {symbol}")
