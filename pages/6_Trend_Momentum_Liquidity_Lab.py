@@ -159,13 +159,13 @@ if st.button("▶ Run Trend + Momentum + Liquidity Test", type="primary", key="t
                 atr_stop_multiple=float(atr_mult), risk_pct_per_trade=float(risk_pct)
             )
         st.session_state.tml_result = result
-        st.session_state.tml_symbol = symbol
+        st.session_state.tml_result_symbol = symbol
         st.success("Backtest calculation সম্পন্ন হয়েছে।")
     except Exception as exc:
         st.exception(exc)
 
 result = st.session_state.get("tml_result")
-if result is not None and st.session_state.get("tml_symbol") == symbol:
+if result is not None and st.session_state.get("tml_result_symbol") == symbol:
     s = result["summary"]
     st.subheader("📊 Backtest Performance")
     metrics = pd.DataFrame([
