@@ -529,7 +529,8 @@ if dashboard.empty:
 else:
     # Keep a stable row-to-symbol map for the Edit button callback.
     st.session_state["formula_result_row_symbols"] = dashboard["Stock Ticker"].astype(str).tolist()
-    dashboard["Edit"] = "✏️ Edit"
+    # Keep the Edit action permanently beside the ticker, as requested.
+    dashboard.insert(1, "Edit", "✏️ Edit")
     st.dataframe(
         dashboard,
         use_container_width=True,
