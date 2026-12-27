@@ -9,9 +9,10 @@ confirmed internal BOS/CHoCH events and the engine-linked internal order blocks.
 All zone freshness decisions are recomputed from candles available before entry;
 full-sample Forward* fields are deliberately ignored.
 
-Execution defaults preserve the existing adapter's long-only-style risk model
-but support both bullish and bearish BOS/CHoCH: next session open, OB boundary
-stop with 0.2% buffer, 2R target, 30-bar maximum hold, 0.40% fee per side.
+Execution is long-only: bullish Demand setups buy at the next session open; a
+subsequent bearish Supply setup sells held shares at the next session open.
+The OB stop remains active; there is no fixed R-multiple profit target. A maximum
+holding limit remains as a safety exit.
 """
 from __future__ import annotations
 
@@ -227,14 +228,17 @@ def _prepare_setups(data, engine_result, zones):
     return x, setups, diag, pd.DataFrame(audit)
 
 
-def _execute(data, setups, gate_demand_7of7, target_r, max_holding, fee_pct_per_side):
+def _execute(data, setups, gate_demand_7of7, max_holding, fee_pct_per_side):
     trades, equity_rows = [], []
     equity, peak, next_free = 100.0, 100.0, -1
     skipped_gate = skipped_overlap = skipped_risk = 0
     fee = max(0.0, float(fee_pct_per_side)) * 2.0 / 100.0
+    # Supply bearish setups are exit signals only; they never open short trades.
+    supply_exit_indices = sorted({int(s["entry_i"]) for s in setups if s["direction"] == "Bearish"})
+    demand_setups = [s for s in setups if s["direction"] == "Bullish"]
 
-    for setup in setups:
-        if gate_demand_7of7 and setup["direction"] == "Bullish" and not setup["demand_7of7_at_entry"]:
+    for setup in demand_setups:
+        if gate_demand_7of7 and not setup["demand_7of7_at_entry"]:
             skipped_gate += 1
             continue
         entry_i = setup["entry_i"]
@@ -242,53 +246,34 @@ def _execute(data, setups, gate_demand_7of7, target_r, max_holding, fee_pct_per_
             skipped_overlap += 1
             continue
         entry = float(data["Open"].iloc[entry_i])
-        if setup["direction"] == "Bullish":
-            stop = setup["ob_low"] * 0.998
-            risk = entry - stop
-            target = entry + float(target_r) * risk
-        else:
-            stop = setup["ob_high"] * 1.002
-            risk = stop - entry
-            target = entry - float(target_r) * risk
-        if not np.isfinite([entry, stop, target, risk]).all() or risk <= 0:
+        stop = setup["ob_low"] * 0.998
+        risk = entry - stop
+        if not np.isfinite([entry, stop, risk]).all() or risk <= 0:
             skipped_risk += 1
             continue
 
         last_i = min(len(data) - 1, entry_i + max(1, int(max_holding)) - 1)
+        next_supply_exit = next((i for i in supply_exit_indices if entry_i < i <= last_i), None)
         exit_i = exit_price = None
         reason = None
         for j in range(entry_i, last_i + 1):
             bar = data.iloc[j]
             op, hi, lo = float(bar["Open"]), float(bar["High"]), float(bar["Low"])
-            if setup["direction"] == "Bullish":
-                if op <= stop:
-                    exit_i, exit_price, reason = j, op, "Gap below OB stop"
-                    break
-                if op >= target:
-                    exit_i, exit_price, reason = j, target, "Target gap"
-                    break
-                hit_stop, hit_target = lo <= stop, hi >= target
-            else:
-                if op >= stop:
-                    exit_i, exit_price, reason = j, op, "Gap above OB stop"
-                    break
-                if op <= target:
-                    exit_i, exit_price, reason = j, target, "Target gap"
-                    break
-                hit_stop, hit_target = hi >= stop, lo <= target
-            if hit_stop and hit_target:
-                exit_i, exit_price, reason = j, stop, "Stop and target same candle (stop-first)"
+            # A gap through stop has priority. Otherwise Supply exits at open
+            # before intraday movement on the session after the bearish signal.
+            if op <= stop:
+                exit_i, exit_price, reason = j, op, "Gap below OB stop"
                 break
-            if hit_stop:
+            if next_supply_exit is not None and j == next_supply_exit:
+                exit_i, exit_price, reason = j, op, "Supply Sell Signal"
+                break
+            if lo <= stop:
                 exit_i, exit_price, reason = j, stop, "OB stop"
-                break
-            if hit_target:
-                exit_i, exit_price, reason = j, target, "R-multiple target"
                 break
         if exit_i is None:
             exit_i, exit_price, reason = last_i, float(data["Close"].iloc[last_i]), "Max holding / end of data"
 
-        gross = (exit_price / entry - 1.0) if setup["direction"] == "Bullish" else (entry / exit_price - 1.0)
+        gross = exit_price / entry - 1.0
         net = gross - fee
         r_mult = net / (risk / entry)
         equity *= 1.0 + 0.01 * r_mult
@@ -298,13 +283,13 @@ def _execute(data, setups, gate_demand_7of7, target_r, max_holding, fee_pct_per_
             "Signal Date": data["Date"].iloc[setup["signal_i"]],
             "Entry Date": data["Date"].iloc[entry_i],
             "Exit Date": data["Date"].iloc[exit_i],
-            "Direction": setup["direction"],
+            "Direction": "Bullish",
             "Structure": setup["structure"],
             "Zone Type": setup["zone_type"],
             "Zone Date": setup["zone_date"],
             "Demand 7/7 at Entry": setup["demand_7of7_at_entry"],
             "Demand Score at Entry": setup["demand_score_at_entry"],
-            "Entry": entry, "Stop": stop, "Target": target, "Exit": exit_price,
+            "Entry": entry, "Stop": stop, "Target": None, "Exit": exit_price,
             "Gross Return %": gross * 100.0, "Net Return %": net * 100.0,
             "R Multiple": r_mult, "Exit Reason": reason,
             "Holding Candles": exit_i - entry_i + 1,
@@ -331,15 +316,15 @@ def _execute(data, setups, gate_demand_7of7, target_r, max_holding, fee_pct_per_
     return {
         "trades": td, "equity": pd.DataFrame(equity_rows), "summary": summary,
         "diagnostics": {
-            "setup_signals": int(len(setups)),
+            "setup_signals": int(len(demand_setups)),
+            "supply_exit_signals": int(len(supply_exit_indices)),
             "skipped_7of7_gate": int(skipped_gate),
             "skipped_open_position": int(skipped_overlap),
             "skipped_invalid_risk": int(skipped_risk),
         },
     }
 
-
-def run_bos_choch_head_to_head(data, engine_result, zones, *, target_r=2.0,
+def run_bos_choch_head_to_head(data, engine_result, zones, *,
                                max_holding=30, fee_pct_per_side=0.40):
     """Run identical BOS/CHoCH trades through all-zone and Demand-7/7 engines."""
     x, setups, diagnostics, audit = _prepare_setups(data, engine_result, zones)
@@ -350,7 +335,7 @@ def run_bos_choch_head_to_head(data, engine_result, zones, *, target_r=2.0,
                 "diagnostics": diagnostics, "setup_audit": audit}
 
     common = {
-        "target_r": target_r, "max_holding": max_holding,
+        "max_holding": max_holding,
         "fee_pct_per_side": fee_pct_per_side,
     }
     traditional = _execute(x, setups, gate_demand_7of7=False, **common)
