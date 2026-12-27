@@ -634,8 +634,7 @@ else:
             ),
         },
     )
-    if st.session_state.get("formula_run_smc_symbol"):
-        st.switch_page("pages/9_Complete_SMC_Dashboard.py")
+    # The selected SMC dashboard is rendered inline at the bottom of this page.
     st.download_button(
         "⬇️ Download Market Dashboard CSV",
         dashboard.drop(columns=["Edit", "Run SMC"]).to_csv(index=False).encode("utf-8-sig"),
@@ -657,3 +656,17 @@ with st.expander("Original Google Sheets Script Logic Reference"):
     ]
     st.dataframe(pd.DataFrame(reference), use_container_width=True, hide_index=True)
 
+# ============================================================
+# INLINE COMPLETE SMC DASHBOARD — RENDERED BELOW THE MAIN APP
+# ============================================================
+_inline_smc_symbol = st.session_state.get("formula_run_smc_symbol")
+if _inline_smc_symbol:
+    st.divider()
+    st.header(f"🧠 {_inline_smc_symbol} — Complete Smart Money Concepts Dashboard")
+    st.caption("এই Dashboard একই Main App-এর নিচে দেখানো হচ্ছে; আলাদা Page-এ যাওয়া হবে না।")
+    from smc_dashboard_inline import render_inline_smc_dashboard
+    render_inline_smc_dashboard(_inline_smc_symbol)
+
+    if st.button("✖ Close SMC Dashboard", key="close_inline_smc_dashboard"):
+        st.session_state.pop("formula_run_smc_symbol", None)
+        st.rerun()
