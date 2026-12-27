@@ -324,32 +324,16 @@ if not symbols and not quotes.empty:
     if code_col:
         symbols = sorted(quotes[code_col].dropna().astype(str).str.strip().str.upper().unique().tolist())
 
-st.subheader("Share Selection")
-st.caption(f"DSE tradeable share list: {len(symbols):,} symbols.")
-if "select_all_shares" not in st.session_state:
-    st.session_state["select_all_shares"] = False
-if "share_selection" not in st.session_state:
-    st.session_state["share_selection"] = symbols[:1] if symbols else []
-
-all_selected = st.checkbox(
-    "Select All Shares",
-    help="সব share একসঙ্গে load করলে সময় বেশি লাগবে।",
-    key="select_all_shares",
-)
-selected = st.multiselect(
-    "Search and select shares",
-    options=symbols,
-    placeholder="Ticker লিখে খুঁজুন...",
-    key="share_selection",
-)
-if all_selected:
-    selected = symbols
+# Formula Results is the primary workspace. Zone Entry opens only on demand
+# from a row's Edit button, so no separate editor panel remains above the table.
+if "formula_result_symbols" not in st.session_state:
+    st.session_state["formula_result_symbols"] = []
 
 c1, c2 = st.columns([1, 3])
 with c1:
     refresh = st.button("🔄 Refresh Live Data", type="primary", use_container_width=True)
 with c2:
-    st.caption("Live quote cache: 60 seconds | Zone values: user-entered and retained in this session")
+    st.caption("Live quote cache: 60 seconds | Manual Zone values are retained in this session")
 if refresh:
     load_dse_quotes.clear()
     load_dse_symbols.clear()
@@ -357,88 +341,7 @@ if refresh:
     fetch_market_sector.clear()
     st.rerun()
 
-# Keep every share ever selected in this Streamlit session in Formula Results.
-# Removing a ticker from the editor selection must not remove its result row.
-if "formula_result_symbols" not in st.session_state:
-    st.session_state["formula_result_symbols"] = []
-for _symbol in selected:
-    if _symbol not in st.session_state["formula_result_symbols"]:
-        st.session_state["formula_result_symbols"].append(_symbol)
-
 formula_symbols = list(st.session_state["formula_result_symbols"])
-
-
-code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code"]) if not quotes.empty else None
-price_col = find_col(quotes, ["LTP", "Last Traded Price", "Close", "Current Price"]) if not quotes.empty else None
-category_col = find_col(quotes, ["Category", "Market Category"]) if not quotes.empty else None
-sector_col = find_col(quotes, ["Sector", "Sector Name"]) if not quotes.empty else None
-quote_map = {}
-if code_col and price_col:
-    q = quotes.copy()
-    q["_symbol"] = q[code_col].astype(str).str.strip().str.upper()
-    quote_map = {row["_symbol"]: row for _, row in q.iterrows()}
-
-if selected:
-    st.subheader("Live Data & Manual Zone Entry")
-    st.caption("নির্বাচিত Share-গুলোর মধ্যে একটি Share বেছে নিয়ে শুধু সেটির Live Data ও Manual Zone সম্পাদনা করুন। অন্য Share-গুলো এখানে একসঙ্গে দেখানো হবে না; Unselect করলেও Formula Results থেকে বাদ যাবে না।")
-    remove_editor_col, editor_hint_col = st.columns([1, 3])
-    with remove_editor_col:
-        if st.button("✖ Remove this Share", key="remove_editor_share"):
-            current_editor = st.session_state.get("manual_zone_editor_symbol", selected[0])
-            st.session_state["share_selection"] = [
-                item for item in st.session_state.get("share_selection", [])
-                if item != current_editor
-            ]
-            st.session_state["select_all_shares"] = False
-            st.session_state.pop("manual_zone_editor_symbol", None)
-            st.rerun()
-    with editor_hint_col:
-        st.caption("এটি শুধু Editor-এর নির্বাচিত তালিকা থেকে Share সরাবে; Formula Results ও Manual Zones অক্ষত থাকবে।")
-    editor_symbol = st.selectbox(
-        "যে Share-এর Zone Edit / Add করবেন",
-        options=selected,
-        index=0,
-        key="manual_zone_editor_symbol",
-    )
-    symbol = editor_symbol
-    with st.container(border=True):
-        st.markdown(f"**{symbol} — Zone Entry**")
-        for timeframe in TIMEFRAMES:
-            st.markdown(f"**{timeframe} Zones**")
-            demand_col, supply_col = st.columns(2)
-            for side, target_col in [("Demand", demand_col), ("Supply", supply_col)]:
-                with target_col:
-                    st.markdown(f"**{side} Zone**")
-                    state_key, zones = zone_list_state(symbol, timeframe, side)
-                    add_col, count_col = st.columns([1, 3])
-                    with add_col:
-                        if st.button("＋ Add", key=f"add::{symbol}::{timeframe}::{side}", use_container_width=True):
-                            st.session_state[state_key].append({"low": None, "high": None})
-                            st.rerun()
-                    with count_col:
-                        st.caption(f"{len(zones)} zone slot(s)")
-                    for idx, zone in enumerate(zones):
-                        st.caption(f"{side} #{idx + 1}")
-                        low_col, high_col, remove_col = st.columns([2, 2, 1])
-                        with low_col:
-                            zone["low"] = st.number_input(
-                                "Low", min_value=0.0, value=float(zone["low"] or 0.0),
-                                step=0.05, format="%.2f",
-                                key=f"zone::{symbol}::{timeframe}::{side}::{idx}::low",
-                            )
-                        with high_col:
-                            zone["high"] = st.number_input(
-                                "High", min_value=0.0, value=float(zone["high"] or 0.0),
-                                step=0.05, format="%.2f",
-                                key=f"zone::{symbol}::{timeframe}::{side}::{idx}::high",
-                            )
-                        with remove_col:
-                            st.write("")
-                            if st.button("−", key=f"remove::{symbol}::{timeframe}::{side}::{idx}", help="এই Zone মুছুন"):
-                                st.session_state[state_key].pop(idx)
-                                if not st.session_state[state_key]:
-                                    st.session_state[state_key].append({"low": None, "high": None})
-                                st.rerun()
 
 # Formula Results includes all shares selected earlier in this session, not just
 # the currently selected editor tickers. Rebuild each row with the latest quote
@@ -505,7 +408,6 @@ else:
     dashboard = pd.DataFrame(columns=ALL_COLUMNS)
 
 def _edit_formula_result_row():
-    # Open the existing editor with only the clicked ticker selected.
     click = st.session_state.get("formula_result_edit_click")
     row_symbols = st.session_state.get("formula_result_row_symbols", [])
     if click is None:
@@ -515,12 +417,78 @@ def _edit_formula_result_row():
     except (KeyError, TypeError, ValueError):
         return
     if 0 <= row_index < len(row_symbols):
-        target_symbol = row_symbols[row_index]
-        st.session_state["share_selection"] = [target_symbol]
-        st.session_state["manual_zone_editor_symbol"] = target_symbol
+        st.session_state["zone_entry_symbol"] = row_symbols[row_index]
+
+
+@st.dialog("Zone Entry", width="large")
+def show_zone_entry(symbol):
+    st.markdown(f"### {symbol} — Zone Entry")
+    st.caption("এই Share-এর Daily, Weekly ও Monthly Demand/Supply Zone এখানে সম্পাদনা করুন।")
+    quote = quote_map.get(symbol)
+    current_price = np.nan if quote is None or price_col is None else as_number(quote[price_col])
+    if pd.notna(current_price):
+        st.metric("Current Price", f"{current_price:g}")
+    else:
+        st.info("এই মুহূর্তে Live Price পাওয়া যায়নি।")
+    for timeframe in TIMEFRAMES:
+        st.markdown(f"**{timeframe} Zones**")
+        demand_col, supply_col = st.columns(2)
+        for side, target_col in [("Demand", demand_col), ("Supply", supply_col)]:
+            with target_col:
+                st.markdown(f"**{side} Zone**")
+                state_key, zones = zone_list_state(symbol, timeframe, side)
+                add_col, count_col = st.columns([1, 3])
+                with add_col:
+                    if st.button("＋ Add", key=f"dialog_add::{symbol}::{timeframe}::{side}", use_container_width=True):
+                        st.session_state[state_key].append({"low": None, "high": None})
+                        st.rerun()
+                with count_col:
+                    st.caption(f"{len(zones)} zone slot(s)")
+                for idx, zone in enumerate(zones):
+                    st.caption(f"{side} #{idx + 1}")
+                    low_col, high_col, remove_col = st.columns([2, 2, 1])
+                    with low_col:
+                        zone["low"] = st.number_input(
+                            "Low", min_value=0.0, value=float(zone["low"] or 0.0),
+                            step=0.05, format="%.2f",
+                            key=f"dialog_zone::{symbol}::{timeframe}::{side}::{idx}::low",
+                        )
+                    with high_col:
+                        zone["high"] = st.number_input(
+                            "High", min_value=0.0, value=float(zone["high"] or 0.0),
+                            step=0.05, format="%.2f",
+                            key=f"dialog_zone::{symbol}::{timeframe}::{side}::{idx}::high",
+                        )
+                    with remove_col:
+                        st.write("")
+                        if st.button("−", key=f"dialog_remove::{symbol}::{timeframe}::{side}::{idx}", help="এই Zone মুছুন"):
+                            st.session_state[state_key].pop(idx)
+                            if not st.session_state[state_key]:
+                                st.session_state[state_key].append({"low": None, "high": None})
+                            st.rerun()
+    st.divider()
+    remove_col, close_col = st.columns(2)
+    with remove_col:
+        if st.button("✖ Remove Share from Formula Results", type="secondary", key=f"dialog_remove_share::{symbol}"):
+            st.session_state["formula_result_symbols"] = [
+                item for item in st.session_state.get("formula_result_symbols", [])
+                if item != symbol
+            ]
+            st.session_state.pop("zone_entry_symbol", None)
+            st.rerun()
+    with close_col:
+        if st.button("Close", key=f"dialog_close::{symbol}"):
+            st.session_state.pop("zone_entry_symbol", None)
+            st.rerun()
 
 
 st.subheader("Formula Results — Daily / Weekly / Monthly")
+
+# Open Zone Entry only after a row-level Edit action.
+active_zone_symbol = st.session_state.get("zone_entry_symbol")
+if active_zone_symbol:
+    show_zone_entry(active_zone_symbol)
+
 
 # Add a ticker directly to Formula Results without changing the editor selection.
 add_search_col, add_button_col = st.columns([4, 1])
