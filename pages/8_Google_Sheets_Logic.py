@@ -484,21 +484,30 @@ else:
 
 st.subheader("Formula Results — Daily / Weekly / Monthly")
 if not dashboard.empty:
-    st.caption("প্রতিটি Share-এর একই সারিতে Delete বাটন আছে। Delete করলে শুধু Formula Results থেকে বাদ যাবে; Raw Data, Live Data ও Manual Zones অক্ষত থাকবে।")
-    header = st.columns([2, 1, 1, 2, 2, 1], vertical_alignment="center")
-    for col, label in zip(header, ["Stock Ticker", "Current Price", "Category", "Sector", "Daily Demand Zones", "Action"]):
-        col.markdown(f"**{label}**")
-    for _, result_row in dashboard.iterrows():
-        symbol = str(result_row["Stock Ticker"])
-        cells = st.columns([2, 1, 1, 2, 2, 1], vertical_alignment="center")
-        cells[0].write(symbol)
-        cells[1].write("" if pd.isna(result_row["Current Price"]) else result_row["Current Price"])
-        cells[2].write(result_row["Category"])
-        cells[3].write(result_row["Sector"])
-        cells[4].write(result_row["Daily Demand Zones"])
-        if cells[5].button("🗑️ Delete", key=f"remove_formula_result::{symbol}", use_container_width=True):
+    st.caption("টেবিলের Action কলামের Delete বাটনে চাপলে শুধু Formula Results থেকে ওই Share বাদ যাবে; Raw Data, Live Data ও Manual Zones অক্ষত থাকবে।")
+    _formula_table = dashboard.copy()
+    _formula_table["Action"] = ":material/delete: Delete"
+    st.dataframe(
+        _formula_table,
+        use_container_width=True,
+        hide_index=True,
+        column_config={
+            "Action": st.column_config.ButtonColumn(
+                "Action",
+                help="শুধু Formula Results থেকে এই Share বাদ দিন",
+                type="secondary",
+                key="formula_result_delete_click",
+            )
+        },
+    )
+    _delete_click = st.session_state.get("formula_result_delete_click")
+    if _delete_click is not None:
+        _clicked_row = int(_delete_click.row)
+        if 0 <= _clicked_row < len(_formula_table):
+            _delete_symbol = str(_formula_table.iloc[_clicked_row]["Stock Ticker"])
             st.session_state["formula_result_symbols"] = [
-                item for item in st.session_state["formula_result_symbols"] if item != symbol
+                item for item in st.session_state["formula_result_symbols"]
+                if item != _delete_symbol
             ]
             st.rerun()
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে।")
