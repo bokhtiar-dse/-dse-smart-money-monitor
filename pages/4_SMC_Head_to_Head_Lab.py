@@ -177,6 +177,23 @@ if result and meta.get("symbol") == symbol:
                 entry_allowed=formation_7of7_gate,
             )
 
+        # Run the identical Standard SMC proxy without the 7/7 gate on the same candles/settings.
+        with st.spinner("একই AAMRATECH candles-এ 7/7 ছাড়া Standard SMC baseline গণনা হচ্ছে..."):
+            baseline_result = run_smc_backtest(
+                x,
+                pivot_left=int(pivot_left),
+                pivot_right=int(pivot_right),
+                ob_lookback=int(ob_lookback),
+                sweep_window=10,
+                displacement_multiple=1.25,
+                target_r=2.0,
+                max_holding=30,
+                fee_pct_per_side=0.40,
+                entry_allowed=None,
+            )
+        st.session_state["standard_smc_baseline_result"] = baseline_result
+        st.session_state["standard_smc_baseline_symbol"] = symbol
+
         trade_rows = trade_result.get("trades", pd.DataFrame()).copy()
         # Assign each unique executed trade to the most recently formed
         # matching zone. A setup shared by overlapping zones is still one trade.
@@ -305,6 +322,26 @@ if result and meta.get("symbol") == symbol:
     p2.metric("Equilibrium", f"{pd_state['Equilibrium']:,.2f}" if pd_state["Equilibrium"] is not None else "—")
     p3.metric("Range Low", f"{pd_state['Range Low']:,.2f}" if pd_state["Range Low"] is not None else "—")
     p4.metric("Latest Location", pd_state["Location"])
+
+    # Same-engine baseline comparison: isolates the effect of the 7/7 gate only.
+    baseline_result = st.session_state.get("standard_smc_baseline_result")
+    baseline_symbol = st.session_state.get("standard_smc_baseline_symbol")
+    gated_result_for_compare = st.session_state.get("universal_smc_7of7_trade_result")
+    if baseline_result and baseline_symbol == symbol and gated_result_for_compare and st.session_state.get("universal_smc_7of7_trade_symbol") == symbol:
+        base_summary = baseline_result.get("summary", {})
+        gate_summary = gated_result_for_compare.get("summary", {})
+        base_has = not baseline_result.get("trades", pd.DataFrame()).empty
+        gate_has = not gated_result_for_compare.get("trades", pd.DataFrame()).empty
+        comparison = pd.DataFrame([
+            {"Performance": "Total Trades", "Standard SMC Proxy — No 7/7": base_summary.get("trade_count", 0), "Same Proxy + 7/7 Gate": gate_summary.get("trade_count", 0)},
+            {"Performance": "Win Rate", "Standard SMC Proxy — No 7/7": f'{base_summary.get("win_rate_pct", 0):.1f}%' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("win_rate_pct", 0):.1f}%' if gate_has else "—"},
+            {"Performance": "Profit Factor", "Standard SMC Proxy — No 7/7": f'{base_summary.get("profit_factor", 0):.2f}' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("profit_factor", 0):.2f}' if gate_has else "—"},
+            {"Performance": "Net Return", "Standard SMC Proxy — No 7/7": f'{base_summary.get("net_equity_return_pct", 0):.2f}%' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("net_equity_return_pct", 0):.2f}%' if gate_has else "—"},
+            {"Performance": "Max Drawdown", "Standard SMC Proxy — No 7/7": f'{base_summary.get("max_drawdown_pct", 0):.2f}%' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("max_drawdown_pct", 0):.2f}%' if gate_has else "—"},
+        ])
+        st.markdown("**C2. Same-Data Backtest Comparison — Gate Effect**")
+        st.dataframe(comparison, use_container_width=True, hide_index=True)
+        st.caption("এটি একই causal Standard SMC proxy-এর ungated বনাম 7/7-gated তুলনা; এটিকে আলাদা Traditional SMC বনাম Universal SMC engine comparison বলা যাবে না।")
 
     # Keep every result table after all Analysis Summary metrics.
     if trade_result and st.session_state.get("universal_smc_7of7_trade_symbol") == symbol:
