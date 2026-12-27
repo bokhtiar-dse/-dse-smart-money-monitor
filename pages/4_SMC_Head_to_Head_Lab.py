@@ -161,18 +161,21 @@ if result and meta.get("symbol") == symbol:
         trade_summary = trade_result.get("summary", {})
         trade_rows = trade_result.get("trades", pd.DataFrame())
         diag = trade_result.get("signal_diagnostics", {})
-        t1, t2, t3, t4, t5 = st.columns(5)
+        t1, t2, t3, t4 = st.columns(4)
         t1.metric("Raw SMC Setups", diag.get("raw_setup_signals", 0))
         t2.metric("Rejected: Not 7/7", diag.get("filter_rejected_signals", 0))
         t3.metric("7/7 Gate Passed", diag.get("filter_passed_signals", 0))
         t4.metric("Executed Trades", trade_summary.get("trade_count", 0))
-        t5.metric("Win Rate", f'{trade_summary.get("win_rate_pct", 0):.1f}%' if trade_summary.get("trade_count", 0) else "—")
-        if not trade_rows.empty:
-            r1, r2, r3, r4 = st.columns(4)
-            r1.metric("Profit Factor", f'{trade_summary.get("profit_factor", 0):.2f}')
-            r2.metric("Net Strategy Return", f'{trade_summary.get("net_equity_return_pct", 0):.2f}%')
-            r3.metric("Max Drawdown", f'{trade_summary.get("max_drawdown_pct", 0):.2f}%')
-            r4.metric("Average R", f'{trade_summary.get("average_r", 0):.2f}')
+
+        # Always display both key performance metrics; use an em dash when no trade sample exists.
+        has_trades = not trade_rows.empty
+        r1, r2, r3, r4, r5 = st.columns(5)
+        r1.metric("Win Rate", f'{trade_summary.get("win_rate_pct", 0):.1f}%' if has_trades else "—")
+        r2.metric("Profit Factor (PF)", f'{trade_summary.get("profit_factor", 0):.2f}' if has_trades else "—")
+        r3.metric("Net Strategy Return", f'{trade_summary.get("net_equity_return_pct", 0):.2f}%' if has_trades else "—")
+        r4.metric("Max Drawdown", f'{trade_summary.get("max_drawdown_pct", 0):.2f}%' if has_trades else "—")
+        r5.metric("Average R", f'{trade_summary.get("average_r", 0):.2f}' if has_trades else "—")
+        if has_trades:
             st.dataframe(trade_rows.sort_values("Entry Date", ascending=False), use_container_width=True, hide_index=True)
             st.download_button("Download 7/7-gated SMC Trade Log CSV", trade_rows.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_smc_7of7_trade_log.csv", mime="text/csv")
         else:
@@ -249,7 +252,7 @@ if result and meta.get("symbol") == symbol:
         file_name=f"{symbol}_universal_smc_structure.csv", mime="text/csv"
     )
     st.caption(
-        "7/7 গবেষণার সীমাবদ্ধতা: Freshness 3/3 এবং Time-at-Base score প্রয়োগ করা হয়েছে; Strength 2/2 পেতে base-এর পরপর দুইটি একই দিকের exciting candle দিয়ে confirmation ধরা হয়েছে। Gap-ভিত্তিক Strength 2/2 এখনো বাদ, কারণ Gap Theory start formula আলাদাভাবে সম্পূর্ণভাবে যুক্ত হয়নি। অতএব এটি পূর্ণ Rule Book-এর চূড়ান্ত validation নয়। Forward test এখনো zone retest behaviour; কোনো entry/exit rule অনুমোদিত না থাকায় Win Rate/PF হিসাব করা হচ্ছে না.\n\nগুরুত্বপূর্ণ সীমাবদ্ধতা: এটি Standard SMC diagnostic core। EQH/EQL ও Premium/Discount-এর "
+        "7/7 গবেষণার সীমাবদ্ধতা: Freshness 3/3 এবং Time-at-Base score প্রয়োগ করা হয়েছে; Strength 2/2 পেতে base-এর পরপর দুইটি একই দিকের exciting candle দিয়ে confirmation ধরা হয়েছে। Gap-ভিত্তিক Strength 2/2 এখনো বাদ, কারণ Gap Theory start formula আলাদাভাবে সম্পূর্ণভাবে যুক্ত হয়নি। অতএব এটি পূর্ণ Rule Book-এর চূড়ান্ত validation নয়। Forward test এখনো zone retest behaviour; Trade Win Rate/PF কেবল C1 Historical SMC Trade Backtest চালানোর পর গণনা করা হয়; Zone Forward Movement থেকে Win Rate/PF গণনা করা হয় না.\n\nগুরুত্বপূর্ণ সীমাবদ্ধতা: এটি Standard SMC diagnostic core। EQH/EQL ও Premium/Discount-এর "
         "কিছু threshold গবেষণামূলক parameter। এটি নিজে থেকে validated buy/sell signal বা লাভের নিশ্চয়তা দেয় না।"
     )
 else:
