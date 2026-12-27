@@ -137,29 +137,19 @@ if result and meta.get("symbol") == symbol:
             qualified_zones["Zone Type"].eq("Demand")
         ].copy() if not qualified_zones.empty else pd.DataFrame()
 
-        # Match the Standard SMC-selected OB candle to the price range of each
-        # already-formed 7/7 Demand Zone. Do not require the OB candle date to
-        # be inside the historical base dates: an SMC OB may form later.
+        # The only added condition is that at least one 7/7 Demand Zone
+        # must already have formed by the Standard SMC signal date.
+        # Do not add an OB-price-overlap, OB-date-in-base, or new entry condition.
         zone_match_events = []
         zone_match_lookup = {}
 
         def formation_7of7_gate(signal_i, ob_i, candles):
             signal_date = pd.to_datetime(candles["Date"].iloc[signal_i], utc=True)
-            ob_low = float(candles["Low"].iloc[ob_i])
-            ob_high = float(candles["High"].iloc[ob_i])
             if qualified_demand.empty:
                 return False
 
             zone_dates = pd.to_datetime(qualified_demand["Zone Date"], utc=True)
-            distal = pd.to_numeric(qualified_demand["Distal"], errors="coerce")
-            proximal = pd.to_numeric(qualified_demand["Proximal"], errors="coerce")
-            # The zone must have been confirmed by the signal close, and the
-            # selected bullish OB candle's price range must overlap its zone.
-            eligible = qualified_demand.loc[
-                (zone_dates <= signal_date) &
-                (distal <= ob_high) &
-                (proximal >= ob_low)
-            ].copy()
+            eligible = qualified_demand.loc[zone_dates <= signal_date].copy()
             if eligible.empty:
                 return False
 
@@ -237,7 +227,7 @@ if result and meta.get("symbol") == symbol:
             event_keys = {(ev["Signal Date"], ev["OB Date"]) for ev in events}
             if not events:
                 status = "No matching SMC setup"
-                reason = "No causal bullish sweep + BOS/CHoCH + displacement setup with an OB candle overlapping this zone's price range after zone formation."
+                reason = "No Standard SMC bullish setup (liquidity sweep + BOS/CHoCH + displacement + OB) occurred after this zone formed."
                 matched = "No"
             elif zid in executed_ids:
                 status = "Trade executed"
@@ -294,21 +284,12 @@ if result and meta.get("symbol") == symbol:
         r3.metric("Profit Factor (PF)", f'{trade_summary.get("profit_factor", 0):.2f}' if has_trades else "—")
         r4.metric("Net Strategy Return", f'{trade_summary.get("net_equity_return_pct", 0):.2f}%' if has_trades else "—")
         r5.metric("Max Drawdown", f'{trade_summary.get("max_drawdown_pct", 0):.2f}%' if has_trades else "—")
-        if has_trades:
-            st.dataframe(trade_rows.sort_values("Entry Date", ascending=False), use_container_width=True, hide_index=True)
-            st.download_button("Download 7/7-gated SMC Trade Log CSV", trade_rows.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_smc_7of7_trade_log.csv", mime="text/csv")
-        else:
+        if not has_trades:
             st.warning(trade_summary.get("warning", "এই ডেটায় Formation-time 7/7 gate পাস করা কোনো SMC trade পাওয়া যায়নি।"))
 
         zone_audit = trade_result.get("zone_audit", pd.DataFrame())
-        st.markdown("**7/7 Zone-by-Zone Entry Audit**")
-        if not zone_audit.empty:
-            st.dataframe(zone_audit.sort_values("Zone Date", ascending=False), use_container_width=True, hide_index=True)
-            st.download_button("Download 7/7 Zone Audit CSV", zone_audit.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_7of7_zone_entry_audit.csv", mime="text/csv")
-        else:
-            st.info("7/7 zone audit-এর জন্য কোনো zone পাওয়া যায়নি।")
 
-        st.caption("Standard SMC setup unchanged: bullish liquidity sweep + BOS/CHoCH + displacement + latest bearish OB; entry next session open; OB-low stop with existing buffer; 2R target; bearish structure / max-holding exit. The 7/7 gate uses formation-time qualified Demand Zones whose price range overlaps the selected OB candle. One setup/trade is counted once even if zones overlap.")
+        st.caption("Standard SMC setup unchanged: bullish liquidity sweep + BOS/CHoCH + displacement + latest bearish OB; entry next session open; OB-low stop with existing buffer; 2R target; bearish structure / max-holding exit. The only added gate is that a 7/7 Qualified Demand Zone must have formed by the SMC signal date. No OB–Zone price-overlap condition is applied. Each setup/trade is counted once.")
         st.warning("7/7 score current Universal SMC zone detector's formation score থেকে এসেছে। Gap Theory-এর পূর্ণ অনুমোদিত formula এখনো detector-এ সম্পূর্ণ যুক্ত নয়; তাই ফলাফল গবেষণামূলক, চূড়ান্ত Rule Book validation নয়.")
 
     a1, a2, a3, a4, a5 = st.columns(5)
@@ -324,6 +305,21 @@ if result and meta.get("symbol") == symbol:
     p2.metric("Equilibrium", f"{pd_state['Equilibrium']:,.2f}" if pd_state["Equilibrium"] is not None else "—")
     p3.metric("Range Low", f"{pd_state['Range Low']:,.2f}" if pd_state["Range Low"] is not None else "—")
     p4.metric("Latest Location", pd_state["Location"])
+
+    # Keep every result table after all Analysis Summary metrics.
+    if trade_result and st.session_state.get("universal_smc_7of7_trade_symbol") == symbol:
+        trade_rows_for_display = trade_result.get("trades", pd.DataFrame())
+        zone_audit_for_display = trade_result.get("zone_audit", pd.DataFrame())
+        if not trade_rows_for_display.empty:
+            st.markdown("**7/7-Gated Standard SMC Trade Log**")
+            st.dataframe(trade_rows_for_display.sort_values("Entry Date", ascending=False), use_container_width=True, hide_index=True)
+            st.download_button("Download 7/7-gated SMC Trade Log CSV", trade_rows_for_display.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_smc_7of7_trade_log.csv", mime="text/csv")
+        st.markdown("**7/7 Zone-by-Zone Entry Audit**")
+        if not zone_audit_for_display.empty:
+            st.dataframe(zone_audit_for_display.sort_values("Zone Date", ascending=False), use_container_width=True, hide_index=True)
+            st.download_button("Download 7/7 Zone Audit CSV", zone_audit_for_display.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_7of7_zone_entry_audit.csv", mime="text/csv")
+        else:
+            st.info("7/7 zone audit-এর জন্য কোনো zone পাওয়া যায়নি।")
 
     st.divider()
     st.subheader("1. Latest Market Structure")
