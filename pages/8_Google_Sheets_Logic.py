@@ -348,29 +348,29 @@ if refresh:
     fetch_market_sector.clear()
     st.rerun()
 
+# Keep every share ever selected in this Streamlit session in Formula Results.
+# Removing a ticker from the editor selection must not remove its result row.
+if "formula_result_symbols" not in st.session_state:
+    st.session_state["formula_result_symbols"] = []
+for _symbol in selected:
+    if _symbol not in st.session_state["formula_result_symbols"]:
+        st.session_state["formula_result_symbols"].append(_symbol)
+
+formula_symbols = list(st.session_state["formula_result_symbols"])
+code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code"]) if not quotes.empty else None
+price_col = find_col(quotes, ["LTP", "Last Traded Price", "Close", "Current Price"]) if not quotes.empty else None
+category_col = find_col(quotes, ["Category", "Market Category"]) if not quotes.empty else None
+sector_col = find_col(quotes, ["Sector", "Sector Name"]) if not quotes.empty else None
+quote_map = {}
+if code_col and price_col:
+    q = quotes.copy()
+    q["_symbol"] = q[code_col].astype(str).str.strip().str.upper()
+    quote_map = {row["_symbol"]: row for _, row in q.iterrows()}
+
 if selected:
-    code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code"]) if not quotes.empty else None
-    price_col = find_col(quotes, ["LTP", "Last Traded Price", "Close", "Current Price"]) if not quotes.empty else None
-    category_col = find_col(quotes, ["Category", "Market Category"]) if not quotes.empty else None
-    sector_col = find_col(quotes, ["Sector", "Sector Name"]) if not quotes.empty else None
-    quote_map = {}
-    if code_col and price_col:
-        q = quotes.copy()
-        q["_symbol"] = q[code_col].astype(str).str.strip().str.upper()
-        quote_map = {row["_symbol"]: row for _, row in q.iterrows()}
-
     st.subheader("Live Data & Manual Zone Entry")
-    st.caption("Current Price, Category ও Sector live/source data। Daily / Weekly / Monthly Demand ও Supply Zone আপনি হাতে যোগ করবেন। প্রতিটি + চাপলে নতুন Low/High input এবং তার calculation logic স্বয়ংক্রিয়ভাবে যুক্ত হবে। কোনো SMC/Supabase Zone এখানে আনা হয় না।")
-
-    live_rows = []
-    all_zone_data = {}
+    st.caption("এখানে নির্বাচিত Share-গুলোর Live Data ও Manual Zone সম্পাদনা করবেন। Unselect করলেও Formula Results থেকে Share বাদ যাবে না।")
     for symbol in selected:
-        quote = quote_map.get(symbol)
-        price = np.nan if quote is None or price_col is None else as_number(quote[price_col])
-        category = quote[category_col] if quote is not None and category_col is not None else fetch_market_category(symbol)
-        sector = quote[sector_col] if quote is not None and sector_col is not None else fetch_market_sector(symbol)
-        live_rows.append({"Stock Ticker": symbol, "Current Price": price, "Category": category, "Sector": sector})
-
         with st.expander(f"{symbol} — Zone Entry", expanded=(len(selected) == 1)):
             for timeframe in TIMEFRAMES:
                 st.markdown(f"**{timeframe} Zones**")
@@ -408,13 +408,28 @@ if selected:
                                     if not st.session_state[state_key]:
                                         st.session_state[state_key].append({"low": None, "high": None})
                                     st.rerun()
-                all_zone_data[(symbol, timeframe)] = {
-                    "demand": valid_zones(st.session_state[f"manual_zones::{symbol}::{timeframe}::Demand"]),
-                    "supply": valid_zones(st.session_state[f"manual_zones::{symbol}::{timeframe}::Supply"]),
-                }
 
-    live_frame = pd.DataFrame(live_rows, columns=EDITOR_COLUMNS)
-    st.dataframe(live_frame, use_container_width=True, hide_index=True)
+# Formula Results includes all shares selected earlier in this session, not just
+# the currently selected editor tickers. Rebuild each row with the latest quote
+# available from the current DSE quote response.
+live_rows = []
+all_zone_data = {}
+for symbol in formula_symbols:
+    quote = quote_map.get(symbol)
+    price = np.nan if quote is None or price_col is None else as_number(quote[price_col])
+    category = quote[category_col] if quote is not None and category_col is not None else fetch_market_category(symbol)
+    sector = quote[sector_col] if quote is not None and sector_col is not None else fetch_market_sector(symbol)
+    live_rows.append({"Stock Ticker": symbol, "Current Price": price, "Category": category, "Sector": sector})
+    for timeframe in TIMEFRAMES:
+        _, demand_state = zone_list_state(symbol, timeframe, "Demand")
+        _, supply_state = zone_list_state(symbol, timeframe, "Supply")
+        all_zone_data[(symbol, timeframe)] = {
+            "demand": valid_zones(demand_state),
+            "supply": valid_zones(supply_state),
+        }
+
+live_frame = pd.DataFrame(live_rows, columns=EDITOR_COLUMNS)
+if not live_frame.empty:
     output_rows = []
     for _, live_row in live_frame.iterrows():
         symbol = live_row["Stock Ticker"]
@@ -435,109 +450,29 @@ if selected:
                         "Supply Proximity": "No Data",
                         "Loss/Profit Analysis": "No Data",
                     })
-                elif timeframe == "Weekly":
-                    out.update({
-                        "Live Status / Signal Weekly": "No Data",
-                        "Distance % from Demand Weekly": "No Data",
-                        "Demand Proximity Weekly": "No Data",
-                        "Distance % from Supply Weekly": "No Data",
-                        "Supply Proximity Weekly": "No Data",
-                    })
-                else:
-                    out.update({
-                        "Live Status / Signal Monthly": "No Data",
-                        "Distance % from Demand Monthly": "No Data",
-                        "Distance % from Supply Monthly": "No Data",
-                    })
                 continue
-
             demand_distance = nearest_demand_distance(price, demand_zones)
             supply_distance = nearest_supply_distance(price, supply_zones)
-            status = multi_zone_status(price, demand_zones, supply_zones)
+            out[f"Live Status / Signal {timeframe}"] = multi_zone_status(price, demand_zones, supply_zones)
             if timeframe == "Daily":
-                out.update({
-                    "Live Status / Signal Daily": status,
-                    "Distance % from Demand": demand_distance,
-                    "Demand Proximity": demand_proximity(demand_distance),
-                    "Distance % from Supply": supply_distance,
-                    "Supply Proximity": supply_proximity(supply_distance),
-                    "Loss/Profit Analysis": multi_zone_loss_profit(price, demand_zones, supply_zones),
-                })
+                out["Distance % from Demand"] = demand_distance
+                out["Demand Proximity"] = demand_proximity(demand_distance)
+                out["Distance % from Supply"] = supply_distance
+                out["Supply Proximity"] = supply_proximity(supply_distance)
+                out["Loss/Profit Analysis"] = multi_zone_loss_profit(price, demand_zones, supply_zones)
             elif timeframe == "Weekly":
-                out.update({
-                    "Live Status / Signal Weekly": status,
-                    "Distance % from Demand Weekly": demand_distance,
-                    "Demand Proximity Weekly": demand_proximity(demand_distance),
-                    "Distance % from Supply Weekly": supply_distance,
-                    "Supply Proximity Weekly": supply_proximity(supply_distance),
-                })
-            else:
-                out.update({
-                    "Live Status / Signal Monthly": status,
-                    "Distance % from Demand Monthly": demand_distance,
-                    "Distance % from Supply Monthly": supply_distance,
-                })
+                out["Distance % from Demand Weekly"] = demand_distance
+                out["Demand Proximity Weekly"] = demand_proximity(demand_distance)
+                out["Distance % from Supply Weekly"] = supply_distance
+                out["Supply Proximity Weekly"] = supply_proximity(supply_distance)
+            elif timeframe == "Monthly":
+                out["Distance % from Demand Monthly"] = demand_distance
+                out["Distance % from Supply Monthly"] = supply_distance
         output_rows.append(out)
 
     dashboard = pd.DataFrame(output_rows, columns=ALL_COLUMNS)
-    # ------------------------------------------------------------------
-    # PERMANENT-STYLE SUMMARY VIEW (currently reflects loaded/manual zones)
-    # ------------------------------------------------------------------
-    st.subheader("📊 Zone & Market Summary Dashboard")
-    summary_options = ["All Shares"] + sorted(dashboard["Stock Ticker"].dropna().astype(str).unique().tolist())
-    summary_choice = st.selectbox(
-        "Summary Share Filter",
-        options=summary_options,
-        index=0,
-        help="একটি Share নির্বাচন করলে শুধু তার বিশ্লেষণ; All Shares হলে বর্তমানে Formula Results-এ থাকা সব Share-এর মোট হিসাব।",
-        key="zone_summary_share_filter",
-    )
-    summary_frame = dashboard.copy()
-    if summary_choice != "All Shares":
-        summary_frame = summary_frame[summary_frame["Stock Ticker"] == summary_choice]
-
-    summary_counts = {"Demand": 0, "Supply": 0, "Demand Broken": 0, "Supply Broken": 0,
-                      "Inside Demand": 0, "Inside Supply": 0}
-    timeframe_rows = []
-    for tf in TIMEFRAMES:
-        tf_demand = tf_supply = tf_demand_broken = tf_supply_broken = 0
-        for _, row in summary_frame.iterrows():
-            sym = row["Stock Ticker"]
-            zdata = all_zone_data.get((sym, tf), {"demand": [], "supply": []})
-            dz, sz = zdata["demand"], zdata["supply"]
-            tf_demand += len(dz)
-            tf_supply += len(sz)
-            price_now = as_number(row["Current Price"])
-            if not pd.isna(price_now) and price_now > 0:
-                # Current boundary-crossing is a live indicator, not a persisted break event.
-                if dz and price_now < min(z["low"] for z in dz):
-                    tf_demand_broken += 1
-                if sz and price_now > max(z["high"] for z in sz):
-                    tf_supply_broken += 1
-                if any(z["low"] <= price_now <= z["high"] for z in dz):
-                    summary_counts["Inside Demand"] += 1
-                if any(z["low"] <= price_now <= z["high"] for z in sz):
-                    summary_counts["Inside Supply"] += 1
-        summary_counts["Demand"] += tf_demand
-        summary_counts["Supply"] += tf_supply
-        summary_counts["Demand Broken"] += tf_demand_broken
-        summary_counts["Supply Broken"] += tf_supply_broken
-        timeframe_rows.append({
-            "Timeframe": tf, "Demand Zones": tf_demand, "Supply Zones": tf_supply,
-            "Demand Below-Boundary": tf_demand_broken, "Supply Above-Boundary": tf_supply_broken,
-        })
-
-    metric_cols = st.columns(4)
-    metric_cols[0].metric("Total Demand Zones", f'{summary_counts["Demand"]:,}')
-    metric_cols[1].metric("Total Supply Zones", f'{summary_counts["Supply"]:,}')
-    metric_cols[2].metric("Demand Below Boundary", f'{summary_counts["Demand Broken"]:,}')
-    metric_cols[3].metric("Supply Above Boundary", f'{summary_counts["Supply Broken"]:,}')
-    st.dataframe(pd.DataFrame(timeframe_rows), use_container_width=True, hide_index=True)
-    st.caption(
-        "নোট: Below/Above Boundary হলো বর্তমান Live Price-এর সঙ্গে zone boundary তুলনা। "
-        "এটি এখনো স্থায়ী Broken Event নয়; আপনার নির্দিষ্ট Break Point, Supabase persistence "
-        "এবং Trend-at-break সংরক্ষণ যুক্ত হলে প্রকৃত Broken History দেখাবে।"
-    )
+else:
+    dashboard = pd.DataFrame(columns=ALL_COLUMNS)
 
     st.subheader("Formula Results — Daily / Weekly / Monthly")
     st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে।")
