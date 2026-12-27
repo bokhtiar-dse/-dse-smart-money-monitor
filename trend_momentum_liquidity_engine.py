@@ -180,7 +180,7 @@ def run_trend_momentum_liquidity(
                 break
 
             # Completed candle's exit signal is executed at the next session open.
-            if bool(x.at[j, "Exit Signal"]) and j + 1 < len(x):
+            if bool(x.at[j, "Exit Signal"]) and j + 1 <= last_i:
                 exit_i, exit_price, exit_reason = j + 1, float(x.at[j + 1, "Open"]), "Trend/Momentum Exit"
                 break
 
