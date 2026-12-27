@@ -342,7 +342,26 @@ if not symbols and not quotes.empty:
 # Formula Results is the primary workspace. Zone Entry opens only on demand
 # from a row's Edit button, so no separate editor panel remains above the table.
 if "formula_result_symbols" not in st.session_state:
-    st.session_state["formula_result_symbols"] = []
+    # First load: all currently available DSE shares appear in Formula Results.
+    st.session_state["formula_result_symbols"] = list(symbols)
+
+# Share Selection is a collapsed add-back panel; it does not control or filter
+# the Formula Results table. All DSE shares are preselected in its picker.
+if "share_add_selection" not in st.session_state:
+    st.session_state["share_add_selection"] = list(symbols)
+
+with st.expander("➕ Share Selection — Add Shares", expanded=False):
+    st.multiselect(
+        "DSE Share List (সব Share প্রাথমিকভাবে Selected)",
+        options=symbols,
+        key="share_add_selection",
+        help="Formula Results থেকে কোনো Share সরালে এখান থেকে আবার নির্বাচন করে Add করুন।",
+    )
+    if st.button("＋ Add Selected Shares to Formula Results", key="add_selected_shares_panel"):
+        selected_to_add = st.session_state.get("share_add_selection", [])
+        existing = st.session_state.get("formula_result_symbols", [])
+        st.session_state["formula_result_symbols"] = list(dict.fromkeys(existing + selected_to_add))
+        st.rerun()
 
 c1, c2 = st.columns([1, 3])
 with c1:
