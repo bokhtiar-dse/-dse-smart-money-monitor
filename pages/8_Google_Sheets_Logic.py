@@ -483,15 +483,21 @@ else:
     dashboard = pd.DataFrame(columns=ALL_COLUMNS)
 
 def _delete_formula_result_row():
+    # ButtonColumn invokes this callback before the page reruns.
+    # Use the exact symbol order stored alongside the displayed table.
     click = st.session_state.get("formula_result_delete_click")
+    row_symbols = st.session_state.get("formula_result_row_symbols", [])
     if click is None:
         return
-    row_index = int(click.row)
-    current_symbols = list(st.session_state.get("formula_result_symbols", []))
-    if 0 <= row_index < len(current_symbols):
-        target_symbol = current_symbols[row_index]
+    try:
+        row_index = int(click["row"])
+    except (KeyError, TypeError, ValueError):
+        return
+    if 0 <= row_index < len(row_symbols):
+        target_symbol = row_symbols[row_index]
         st.session_state["formula_result_symbols"] = [
-            item for item in current_symbols if item != target_symbol
+            item for item in st.session_state.get("formula_result_symbols", [])
+            if item != target_symbol
         ]
 
 
@@ -499,8 +505,8 @@ st.subheader("Formula Results — Daily / Weekly / Monthly")
 if dashboard.empty:
     st.info("Formula Results তৈরি করতে অন্তত একটি Share নির্বাচন করুন।")
 else:
-    # Action is appended to the existing Formula Results dataframe itself.
-    # No second table or separate row list is rendered.
+    # Keep a stable row-to-symbol map for the callback during the next rerun.
+    st.session_state["formula_result_row_symbols"] = dashboard["Stock Ticker"].astype(str).tolist()
     dashboard["Action"] = ":material/delete: Delete"
     st.dataframe(
         dashboard,
@@ -522,6 +528,7 @@ else:
         "dse_market_dashboard.csv",
         "text/csv",
     )
+
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে。")
 
 st.divider()
