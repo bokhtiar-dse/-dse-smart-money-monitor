@@ -23,7 +23,6 @@ from smc_backtest import run_smc_backtest, audit_ohlcv_integrity, causal_smc_tre
 from smc_scoring import score_smc_trades
 from indicator_engines import run_indicator_engine_suite
 from market_universe import extract_symbols, quote_lookup
-from news_intelligence import get_symbol_news
 from smc_luxalgo_engine import EngineConfig, run_luxalgo_smc_engine
 from smc_core import identify_supply_demand_zones
 from smc_bos_choch_head_to_head import run_bos_choch_head_to_head
@@ -5349,65 +5348,7 @@ else:
     )
 
 
-# ============================================================
-# NEWS INTELLIGENCE
-# ============================================================
-
-st.divider()
-st.header("📰 DSE News Intelligence")
-st.markdown("[Official DSE PSI & Material Information](https://www.dse.com.bd/filings/psi) · [DSE News & Disclosures](https://www.dse.com.bd/news) · [BSEC Press Releases](https://sec.gov.bd/press-release)")
-st.caption(
-    "Symbol-specific and Bangladesh market news from Google News RSS. "
-    "This is a news discovery feed, not a verified official DSE disclosure terminal. "
-    "Open the original source before acting on any item."
-)
-
-@st.cache_data(ttl=900, show_spinner=False)
-def _cached_symbol_news(symbol):
-    return get_symbol_news(symbol, limit=30)
-
-_news_symbol = st.text_input(
-    "News for trading code",
-    value=st.session_state.get("selected_symbol", DEFAULT_SYMBOL),
-    key="news_symbol_input"
-).strip().upper()
-_news_refresh = st.button("🔄 Refresh News", key="refresh_symbol_news")
-if _news_refresh:
-    _cached_symbol_news.clear()
-try:
-    with st.spinner("Collecting recent market and company news..."):
-        _news_df = _cached_symbol_news(_news_symbol)
-    if _news_df is None or _news_df.empty:
-        st.info("এই symbol-এর জন্য বর্তমানে কোনো news item পাওয়া যায়নি। পরে আবার চেষ্টা করুন।")
-    else:
-        _news_metrics = st.columns(3)
-        _news_metrics[0].metric("News Items", len(_news_df))
-        _news_metrics[1].metric("Positive", int((_news_df["Sentiment"] == "Positive").sum()))
-        _news_metrics[2].metric("Negative", int((_news_df["Sentiment"] == "Negative").sum()))
-        for _, _news_row in _news_df.head(20).iterrows():
-            _news_title = str(_news_row.get("Title", "Untitled"))
-            _news_url = str(_news_row.get("URL", ""))
-            _news_source = str(_news_row.get("Source", "Unknown source"))
-            _news_date = str(_news_row.get("Published", "Date unavailable"))
-            _news_sentiment = str(_news_row.get("Sentiment", "Neutral"))
-            _news_category = str(_news_row.get("Category", "General"))
-            if _news_url.startswith("https://"):
-                st.markdown(f"**[{_news_title}]({_news_url})**")
-            else:
-                st.markdown(f"**{_news_title}**")
-            _news_source_type = str(_news_row.get("Source Type", "Media / Aggregator"))
-            _news_relevance = str(_news_row.get("Potential Price Relevance", "No directional inference"))
-            st.caption(f"{_news_source} | {_news_date} | {_news_category} | {_news_source_type} | Sentiment: {_news_sentiment}")
-            st.caption(_news_relevance)
-        st.caption(
-            "Sentiment is keyword-based and may be wrong in context. "
-            "News sentiment is not a price target or a prediction of market impact."
-        )
-except Exception as _news_error:
-    st.warning(f"News feed unavailable: {str(_news_error)[:220]}")
-
-
-# ============================================================
+===================
 # APPLICATION FOOTER
 # ============================================================
 
