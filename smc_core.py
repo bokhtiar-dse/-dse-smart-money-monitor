@@ -208,6 +208,7 @@ def identify_supply_demand_zones(data):
         "Distal", "Leg-out Price Achievement", "Test Count",
         "Test Status", "Last Test Date", "Freshness Score", "Strength Score",
         "Time at Base Score", "Core Score", "Core Qualification", "Forward Test Count",
+        "Forward Max Favorable Move %", "Forward Max Adverse Move %",
     ]
     if len(x) < 3:
         return pd.DataFrame(columns=columns)
@@ -313,6 +314,17 @@ def identify_supply_demand_zones(data):
         else:
             test_status = "Repeatedly Tested"
 
+        forward = x.iloc[zone_confirm_idx + 1:]
+        if forward.empty:
+            forward_favorable_pct = None
+            forward_adverse_pct = None
+        elif zone_type == "Demand":
+            forward_favorable_pct = max(0.0, (float(forward.High.max()) - proximal) / abs(proximal) * 100.0)
+            forward_adverse_pct = max(0.0, (proximal - float(forward.Low.min())) / abs(proximal) * 100.0)
+        else:
+            forward_favorable_pct = max(0.0, (proximal - float(forward.Low.min())) / abs(proximal) * 100.0)
+            forward_adverse_pct = max(0.0, (float(forward.High.max()) - proximal) / abs(proximal) * 100.0)
+
         zones.append({
             "Zone Type": zone_type,
             "Pattern": pattern,
@@ -334,6 +346,8 @@ def identify_supply_demand_zones(data):
             "Core Score": core_score,
             "Core Qualification": core_qualification,
             "Forward Test Count": test_count,
+            "Forward Max Favorable Move %": forward_favorable_pct,
+            "Forward Max Adverse Move %": forward_adverse_pct,
         })
         i = base_end + 1
 
