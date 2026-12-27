@@ -1,4 +1,3 @@
-
 import streamlit as st
 import pandas as pd
 import numpy as np
@@ -28,37 +27,11 @@ from smc_core import identify_supply_demand_zones
 from smc_bos_choch_head_to_head import run_bos_choch_head_to_head
 
 
-# ============================================================
-# DSE SMART MONEY MONITOR
-# VERSION 6.7
-# PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
-# ============================================================
-
-st.set_page_config(
-    page_title="DSE Smart Money Monitor",
-    page_icon="📈",
-    layout="wide"
-)
-
-st.title("🇧🇩 DSE Smart Money Monitor")
-st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.7")
-
-st.info(
-    "Data Source: DSE market data and StockNow historical OHLCV. "
-    "Data availability and publication delay depend on the source."
-)
-
-
-# ============================================================
-# GLOBAL SETTINGS
-# ============================================================
-
 
 BANGLADESH_TZ = timezone(timedelta(hours=6))
 DEFAULT_SYMBOL = "SQURPHARMA"
 STOCKNOW_BASE_URL = "https://stocknow.com.bd/api/v1/instruments"
 REQUEST_TIMEOUT = 25
-
 SMC_DEFAULT_SETTINGS = {
     "external_left": 5,
     "external_right": 5,
@@ -4559,7 +4532,6 @@ def show_formula_result_smc_analysis(symbol):
         run_final_smc_dashboard(engine_history, symbol)
     except Exception as analysis_error:
         st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
-
 def render_inline_smc_dashboard(symbol):
     """Render the selected share's complete SMC dashboard inside the calling page."""
     symbol = str(symbol).strip().upper()
