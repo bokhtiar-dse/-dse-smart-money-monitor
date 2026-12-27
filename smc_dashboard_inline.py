@@ -1,8 +1,10 @@
+
 import streamlit as st
 import pandas as pd
 import numpy as np
 import requests
 import plotly.graph_objects as go
+
 from plotly.subplots import make_subplots
 from datetime import datetime, date, timedelta, timezone
 from functools import lru_cache
@@ -10,7 +12,7 @@ import json
 import time
 import uuid
 
-from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats, get_symbols_with_history)
+from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats, get_symbols_with_history)
 from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
 from strategy_engine import evaluate_symbol, rank_opportunities
@@ -24,6 +26,33 @@ from market_universe import extract_symbols, quote_lookup
 from smc_luxalgo_engine import EngineConfig, run_luxalgo_smc_engine
 from smc_core import identify_supply_demand_zones
 from smc_bos_choch_head_to_head import run_bos_choch_head_to_head
+
+
+# ============================================================
+# DSE SMART MONEY MONITOR
+# VERSION 6.7
+# PART 1: APP SETUP + DSE DATA + STOCKNOW DATA ENGINE
+# ============================================================
+
+st.set_page_config(
+    page_title="DSE Smart Money Monitor",
+    page_icon="📈",
+    layout="wide"
+)
+
+st.title("🇧🇩 DSE Smart Money Monitor")
+st.caption("Advanced Smart Money Concepts & Market Structure Analysis | Version 6.7")
+
+st.info(
+    "Data Source: DSE market data and StockNow historical OHLCV. "
+    "Data availability and publication delay depend on the source."
+)
+
+
+# ============================================================
+# GLOBAL SETTINGS
+# ============================================================
+
 
 BANGLADESH_TZ = timezone(timedelta(hours=6))
 DEFAULT_SYMBOL = "SQURPHARMA"
@@ -46,7 +75,6 @@ def current_bd_time():
 
     return datetime.now(BANGLADESH_TZ)
 
-
 def safe_float(value, default=np.nan):
 
     try:
@@ -54,11 +82,9 @@ def safe_float(value, default=np.nan):
     except (TypeError, ValueError):
         return default
 
-
 def normalize_symbol(symbol):
 
     return str(symbol).strip().upper()
-
 
 def format_number(value):
 
@@ -70,8 +96,6 @@ def format_number(value):
 
     except (TypeError, ValueError):
         return "N/A"
-
-
 
 @st.cache_data(ttl=60, show_spinner=False)
 def get_current_trade_data():
@@ -94,8 +118,6 @@ def get_current_trade_data():
 
         return pd.DataFrame()
 
-
-
 @st.cache_data(ttl=3600, show_spinner=False)
 def get_dse_current_trading_codes():
     """Fetch the exchange's current tradeable instrument-code list."""
@@ -110,8 +132,6 @@ def get_dse_current_trading_codes():
     except Exception:
         return []
 
-
-
 @st.cache_data(ttl=60, show_spinner=False)
 def get_market_status():
 
@@ -124,8 +144,6 @@ def get_market_status():
     except Exception:
 
         return None
-
-
 
 def fetch_stocknow_raw_json(symbol=DEFAULT_SYMBOL, skip=0, limit=400):
 
@@ -158,8 +176,6 @@ def fetch_stocknow_raw_json(symbol=DEFAULT_SYMBOL, skip=0, limit=400):
 
     return response.json()
 
-
-
 def flatten_numeric_column(values):
 
     if values is None:
@@ -186,8 +202,6 @@ def flatten_numeric_column(values):
             result.append(value)
 
     return result
-
-
 
 def extract_stocknow_columns(raw):
     """
@@ -252,13 +266,115 @@ def extract_stocknow_columns(raw):
 
     raise ValueError("StockNow response format is not recognized.")
 
-
-
 @st.cache_data(ttl=900, show_spinner=False)
 def fetch_stocknow_history(
     symbol=DEFAULT_SYMBOL,
     batch_size=400,
     max_batches=50
+):
+
+    symbol = normalize_symbol(symbol)
+
+    all_records = []
+
+    for batch in range(max_batches):
+
+        skip = batch * batch_size
+
+        raw = fetch_stocknow_raw_json(
+            symbol=symbol,
+            skip=skip,
+            limit=batch_size
+        )
+
+        columns = extract_stocknow_columns(raw)
+
+        lengths = [
+            len(columns[key])
+            for key in [
+                "open",
+                "high",
+                "low",
+                "close",
+                "volume",
+                "time"
+            ]
+        ]
+
+        if not lengths or min(lengths) == 0:
+            break
+
+        count = min(lengths)
+
+        for index in range(count):
+
+            try:
+
+                timestamp = float(
+                    columns["time"][index]
+                )
+
+                if timestamp > 10**12:
+                    timestamp = timestamp / 1000
+
+                candle_time = pd.to_datetime(
+                    timestamp,
+                    unit="s",
+                    utc=True
+                )
+
+                record = {
+                    "Date": candle_time,
+                    "Open": safe_float(columns["open"][index]),
+                    "High": safe_float(columns["high"][index]),
+                    "Low": safe_float(columns["low"][index]),
+                    "Close": safe_float(columns["close"][index]),
+                    "Volume": safe_float(columns["volume"][index])
+                }
+
+                all_records.append(record)
+
+            except (TypeError, ValueError, IndexError):
+                continue
+
+        if count < batch_size:
+            break
+
+    if not all_records:
+
+        return pd.DataFrame(
+            columns=[
+                "Date",
+                "Open",
+                "High",
+                "Low",
+                "Close",
+                "Volume"
+            ]
+        )
+
+    df = pd.DataFrame(all_records)
+
+    df = df.dropna(
+        subset=[
+            "Date",
+            "Open",
+            "High",
+            "Low",
+            "Close"
+        ]
+    )
+
+    df = df.drop_duplicates(
+        subset=["Date"],
+        keep="last"
+    )
+
+    df = df.sort_values("Date")
+
+    df = df.reset_index(drop=True)
+
+    return df
 
 def separate_invalid_ohlc_candles(df):
     """Keep source values unchanged and quarantine structurally invalid candles."""
@@ -296,7 +412,6 @@ def separate_invalid_ohlc_candles(df):
     valid = data.loc[~invalid_mask].copy().reset_index(drop=True)
     return valid, invalid, None
 
-
 def validate_ohlcv_data(df):
     if df is None or df.empty:
         return False, "No valid historical OHLCV candles available."
@@ -318,7 +433,6 @@ def validate_ohlcv_data(df):
     if (data["Volume"] < 0).any():
         return False, "Negative volume found."
     return True, "OHLCV validation successful."
-
 
 def build_missing_session_report(df):
     """Flag possible missing Bangladesh market weekdays; not a verified holiday calendar."""
@@ -346,7 +460,6 @@ def build_missing_session_report(df):
                     "Gap Calendar Days": (next_date - prev_date).days
                 })
     return pd.DataFrame(rows, columns=columns)
-
 
 def apply_verified_data_rules(df, symbol):
     """Apply verified corporate actions to an analysis copy; raw archive is immutable."""
@@ -378,10 +491,6 @@ def apply_verified_data_rules(df, symbol):
     except Exception as error:
         return df.copy(), {}, f"Corporate-action adjustment skipped safely: {error}"
 
-
-
-
-
 def calculate_atr(df, period=14):
 
     data = df.copy()
@@ -408,18 +517,134 @@ def calculate_atr(df, period=14):
         min_periods=1
     ).mean()
 
-
-
 def detect_swing_points(
     df,
     left=5,
     right=5,
     structure_type="External"
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    data["ATR"] = calculate_atr(data)
+
+    swings = []
+
+    if len(data) < left + right + 1:
+        return pd.DataFrame()
+
+    for i in range(left, len(data) - right):
+
+        current_high = data.loc[i, "High"]
+        current_low = data.loc[i, "Low"]
+
+        left_highs = data.loc[
+            i-left:i-1,
+            "High"
+        ]
+
+        right_highs = data.loc[
+            i+1:i+right,
+            "High"
+        ]
+
+        left_lows = data.loc[
+            i-left:i-1,
+            "Low"
+        ]
+
+        right_lows = data.loc[
+            i+1:i+right,
+            "Low"
+        ]
+
+        is_swing_high = (
+            current_high > left_highs.max()
+            and current_high >= right_highs.max()
+        )
+
+        is_swing_low = (
+            current_low < left_lows.min()
+            and current_low <= right_lows.min()
+        )
+
+        confirmation_index = i + right
+
+        confirmation_time = data.loc[
+            confirmation_index,
+            "Date"
+        ]
+
+        if is_swing_high:
+
+            swings.append({
+                "Index": i,
+                "Date": data.loc[i, "Date"],
+                "Confirmation Date": confirmation_time,
+                "Price": current_high,
+                "Type": "Swing High",
+                "Structure": structure_type,
+                "Status": "Confirmed"
+            })
+
+        if is_swing_low:
+
+            swings.append({
+                "Index": i,
+                "Date": data.loc[i, "Date"],
+                "Confirmation Date": confirmation_time,
+                "Price": current_low,
+                "Type": "Swing Low",
+                "Structure": structure_type,
+                "Status": "Confirmed"
+            })
+
+    return pd.DataFrame(swings)
 
 def detect_provisional_swings(
     df,
     left=5,
     structure_type="External"
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    provisional = []
+
+    if len(data) < left + 1:
+        return pd.DataFrame()
+
+    i = len(data) - 1
+
+    previous = data.iloc[i-left:i]
+
+    current = data.iloc[i]
+
+    if current["High"] > previous["High"].max():
+
+        provisional.append({
+            "Index": i,
+            "Date": current["Date"],
+            "Confirmation Date": None,
+            "Price": current["High"],
+            "Type": "Swing High",
+            "Structure": structure_type,
+            "Status": "Provisional"
+        })
+
+    if current["Low"] < previous["Low"].min():
+
+        provisional.append({
+            "Index": i,
+            "Date": current["Date"],
+            "Confirmation Date": None,
+            "Price": current["Low"],
+            "Type": "Swing Low",
+            "Structure": structure_type,
+            "Status": "Provisional"
+        })
+
+    return pd.DataFrame(provisional)
 
 def classify_swing_points(swings):
 
@@ -484,13 +709,48 @@ def classify_swing_points(swings):
 
     return data
 
-
-
 def detect_displacement(
     df,
     index,
     multiplier=1.5,
     atr_period=14
+):
+
+    if index < 0 or index >= len(df):
+        return False
+
+    atr = calculate_atr(
+        df,
+        period=atr_period
+    )
+
+    candle = df.iloc[index]
+
+    candle_body = abs(
+        candle["Close"] - candle["Open"]
+    )
+
+    candle_range = (
+        candle["High"] - candle["Low"]
+    )
+
+    if pd.isna(atr.iloc[index]):
+        return False
+
+    if atr.iloc[index] <= 0:
+        return False
+
+    body_displacement = (
+        candle_body >= atr.iloc[index] * multiplier
+    )
+
+    range_displacement = (
+        candle_range >= atr.iloc[index] * multiplier
+    )
+
+    return bool(
+        body_displacement and range_displacement
+    )
 
 def detect_structure_breaks(
     df,
@@ -499,6 +759,234 @@ def detect_structure_breaks(
     structure_type="External",
     displacement_multiplier=1.5,
     require_displacement=False
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    events = []
+
+    if swings is None or swings.empty:
+        return pd.DataFrame()
+
+    swing_data = swings.copy()
+
+    if "Confirmation Date" not in swing_data.columns:
+        return pd.DataFrame()
+
+    swing_data = swing_data.sort_values(
+        "Index"
+    ).reset_index(drop=True)
+
+    broken_highs = set()
+    broken_lows = set()
+
+    trend = "Neutral"
+
+    protected_high = None
+    protected_low = None
+
+    for i in range(len(data)):
+
+        candle = data.iloc[i]
+
+        available_swings = swing_data[
+            swing_data["Confirmation Date"] < candle["Date"]
+        ]
+
+        available_highs = available_swings[
+            available_swings["Type"] == "Swing High"
+        ]
+
+        available_lows = available_swings[
+            available_swings["Type"] == "Swing Low"
+        ]
+
+        current_high = None
+        current_low = None
+
+        if not available_highs.empty:
+
+            current_high = available_highs.iloc[-1]
+
+        if not available_lows.empty:
+
+            current_low = available_lows.iloc[-1]
+
+        bullish_break = False
+        bearish_break = False
+
+        break_price = None
+        break_start_date = None
+        break_start_index = None
+
+        if current_high is not None:
+
+            high_index = int(current_high["Index"])
+
+            if high_index not in broken_highs:
+
+                if break_method == "Close":
+
+                    bullish_break = (
+                        candle["Close"] > current_high["Price"]
+                    )
+
+                else:
+
+                    bullish_break = (
+                        candle["High"] > current_high["Price"]
+                    )
+
+                if bullish_break:
+
+                    break_price = current_high["Price"]
+                    break_start_date = current_high["Date"]
+                    break_start_index = high_index
+
+        if current_low is not None:
+
+            low_index = int(current_low["Index"])
+
+            if low_index not in broken_lows:
+
+                if break_method == "Close":
+
+                    bearish_break = (
+                        candle["Close"] < current_low["Price"]
+                    )
+
+                else:
+
+                    bearish_break = (
+                        candle["Low"] < current_low["Price"]
+                    )
+
+                if bearish_break:
+
+                    break_price = current_low["Price"]
+                    break_start_date = current_low["Date"]
+                    break_start_index = low_index
+
+        if not bullish_break and not bearish_break:
+            continue
+
+        if bullish_break and bearish_break:
+
+            continue
+
+        direction = (
+            "Bullish"
+            if bullish_break
+            else "Bearish"
+        )
+
+        index = i
+
+        displacement = detect_displacement(
+            data,
+            index,
+            multiplier=displacement_multiplier
+        )
+
+        if require_displacement and not displacement:
+            continue
+
+        # Mark a level as broken only after the event is accepted. If one
+        # candle crosses both sides, keep both levels eligible for later bars.
+        if bullish_break and current_high is not None:
+            broken_highs.add(int(current_high["Index"]))
+        if bearish_break and current_low is not None:
+            broken_lows.add(int(current_low["Index"]))
+
+        previous_trend = trend
+
+        if previous_trend == "Neutral":
+
+            event_type = "BOS"
+
+        elif previous_trend == direction:
+
+            event_type = "BOS"
+
+        else:
+
+            event_type = "CHoCH"
+
+        if event_type == "CHoCH" and displacement:
+
+            event_type = "MSS"
+
+        if direction == "Bullish":
+
+            protected_low = (
+                current_low["Price"]
+                if current_low is not None
+                else protected_low
+            )
+
+            protected_high = None
+
+            trend = "Bullish"
+
+        else:
+
+            protected_high = (
+                current_high["Price"]
+                if current_high is not None
+                else protected_high
+            )
+
+            protected_low = None
+
+            trend = "Bearish"
+
+        events.append({
+
+            "Event ID": str(uuid.uuid4())[:8],
+
+            "Date": candle["Date"],
+
+            "Index": index,
+
+            "Event Type": event_type,
+
+            "Direction": direction,
+
+            "Structure": structure_type,
+
+            "Break Level": break_price,
+
+            "Break Start Date": break_start_date,
+
+            "Break Start Index": break_start_index,
+
+            "Break Price": (
+                candle["Close"]
+                if break_method == "Close"
+                else (
+                    candle["High"]
+                    if direction == "Bullish"
+                    else candle["Low"]
+                )
+            ),
+
+            "Previous Trend": previous_trend,
+
+            "New Trend": trend,
+
+            "Displacement": displacement,
+
+            "Protected High": protected_high,
+
+            "Protected Low": protected_low,
+
+            "Confirmation Status": "Confirmed",
+
+            "Break Method": break_method
+
+        })
+
+    return pd.DataFrame(events)
 
 @st.cache_data(show_spinner=False)
 def run_market_structure_engine(
@@ -509,6 +997,89 @@ def run_market_structure_engine(
     internal_right=2,
     break_method="Close",
     displacement_multiplier=1.5
+):
+
+    result = {}
+
+    if df is None or df.empty:
+
+        return result
+
+    data = df.copy()
+
+    data = data.sort_values(
+        "Date"
+    ).reset_index(drop=True)
+
+    # EXTERNAL STRUCTURE
+
+    external_swings = detect_swing_points(
+        data,
+        left=external_left,
+        right=external_right,
+        structure_type="External"
+    )
+
+    external_swings = classify_swing_points(
+        external_swings
+    )
+
+    external_events = detect_structure_breaks(
+        data,
+        external_swings,
+        break_method=break_method,
+        structure_type="External",
+        displacement_multiplier=displacement_multiplier
+    )
+
+    # INTERNAL STRUCTURE
+
+    internal_swings = detect_swing_points(
+        data,
+        left=internal_left,
+        right=internal_right,
+        structure_type="Internal"
+    )
+
+    internal_swings = classify_swing_points(
+        internal_swings
+    )
+
+    internal_events = detect_structure_breaks(
+        data,
+        internal_swings,
+        break_method=break_method,
+        structure_type="Internal",
+        displacement_multiplier=displacement_multiplier
+    )
+
+    # PROVISIONAL SWINGS
+
+    provisional_external = detect_provisional_swings(
+        data,
+        left=external_left,
+        structure_type="External"
+    )
+
+    provisional_internal = detect_provisional_swings(
+        data,
+        left=internal_left,
+        structure_type="Internal"
+    )
+
+    result["external_swings"] = external_swings
+
+    result["external_events"] = external_events
+
+    result["internal_swings"] = internal_swings
+
+    result["internal_events"] = internal_events
+
+    result["provisional_external"] = provisional_external
+
+    result["provisional_internal"] = provisional_internal
+
+    return result
 
 def get_protected_levels(events):
 
@@ -540,8 +1111,6 @@ def get_protected_levels(events):
         )
 
     }
-
-
 
 def display_structure_analysis(df):
 
@@ -764,17 +1333,171 @@ def display_structure_analysis(df):
 
     return result
 
-
-
 def detect_order_blocks(
     df,
     structure_events,
     lookback=10,
     zone_method="Full Candle"
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    order_blocks = []
+
+    if data.empty or structure_events is None:
+        return pd.DataFrame()
+
+    if structure_events.empty:
+        return pd.DataFrame()
+
+    for _, event in structure_events.iterrows():
+
+        event_index = int(event["Index"])
+
+        direction = event["Direction"]
+
+        search_start = max(
+            0,
+            event_index - lookback
+        )
+
+        candidates = []
+
+        for j in range(search_start, event_index):
+
+            candle = data.iloc[j]
+
+            if direction == "Bullish":
+
+                if candle["Close"] < candle["Open"]:
+                    candidates.append(j)
+
+            elif direction == "Bearish":
+
+                if candle["Close"] > candle["Open"]:
+                    candidates.append(j)
+
+        if not candidates:
+            continue
+
+        ob_index = candidates[-1]
+
+        ob_candle = data.iloc[ob_index]
+
+        if zone_method == "Body Only":
+
+            zone_high = max(
+                ob_candle["Open"],
+                ob_candle["Close"]
+            )
+
+            zone_low = min(
+                ob_candle["Open"],
+                ob_candle["Close"]
+            )
+
+        else:
+
+            zone_high = ob_candle["High"]
+
+            zone_low = ob_candle["Low"]
+
+        if zone_high <= zone_low:
+            continue
+
+        order_blocks.append({
+
+            "OB ID": str(uuid.uuid4())[:8],
+
+            "Date": ob_candle["Date"],
+
+            "Index": ob_index,
+
+            "Direction": direction,
+
+            "Zone High": zone_high,
+
+            "Zone Low": zone_low,
+
+            "Midpoint": (
+                zone_high + zone_low
+            ) / 2,
+
+            "Related Event": event["Event Type"],
+
+            "Structure": event["Structure"],
+
+            "Break Date": event["Date"],
+
+            "Break Index": event_index,
+
+            "Displacement Confirmed": bool(event.get("Displacement", False)),
+
+            "Status": "Fresh"
+
+        })
+
+    return pd.DataFrame(order_blocks)
 
 def update_order_block_status(
     df,
     order_blocks
+):
+
+    if order_blocks is None or order_blocks.empty:
+        return pd.DataFrame()
+
+    data = df.copy().reset_index(drop=True)
+
+    result = order_blocks.copy()
+
+    for idx, ob in result.iterrows():
+
+        # An Order Block becomes actionable only after its structure break.
+        # Pre-break retests must not mark a not-yet-confirmed block mitigated.
+        start_index = int(ob.get("Break Index", ob["Index"])) + 1
+
+        direction = ob["Direction"]
+
+        zone_high = float(ob["Zone High"])
+
+        zone_low = float(ob["Zone Low"])
+
+        status = "Fresh"
+        end_date = pd.NaT
+
+        for i in range(start_index, len(data)):
+
+            candle = data.iloc[i]
+
+            if direction == "Bullish":
+
+                if candle["Close"] < zone_low:
+                    status = "Invalidated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["Low"] <= zone_high:
+                    status = "Mitigated"
+                    end_date = candle["Date"]
+                    break
+
+            else:
+
+                if candle["Close"] > zone_high:
+                    status = "Invalidated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["High"] >= zone_low:
+                    status = "Mitigated"
+                    end_date = candle["Date"]
+                    break
+
+        result.loc[idx, "Status"] = status
+        result.loc[idx, "End Date"] = end_date
+
+    return result
 
 def score_zone_technical_points(df, order_blocks, mtf_results=None):
     """Calculate the user's separate 0-12 zone score.
@@ -899,8 +1622,6 @@ def score_zone_technical_points(df, order_blocks, mtf_results=None):
 
     return pd.concat([result, pd.DataFrame(points_rows, index=result.index)], axis=1)
 
-
-
 def score_order_blocks(df, order_blocks):
     """Rank OB quality using confirmed structure, displacement, freshness,
     recency, zone width and current-price proximity. This is not a probability.
@@ -982,37 +1703,632 @@ def score_order_blocks(df, order_blocks):
     score_df = pd.DataFrame(scores, index=result.index)
     return pd.concat([result, score_df], axis=1)
 
-
-
-
 def detect_fair_value_gaps(
     df,
     minimum_gap_percent=0.0
+):
+
+    data = df.copy().reset_index(drop=True)
+
+    gaps = []
+
+    if len(data) < 3:
+        return pd.DataFrame()
+
+    for i in range(2, len(data)):
+
+        first = data.iloc[i - 2]
+
+        middle = data.iloc[i - 1]
+
+        third = data.iloc[i]
+
+        # BULLISH FVG
+
+        if first["High"] < third["Low"]:
+
+            gap_low = first["High"]
+
+            gap_high = third["Low"]
+
+            gap_size = gap_high - gap_low
+
+            reference_price = abs(
+                middle["Close"]
+            )
+
+            gap_percent = (
+                gap_size / reference_price * 100
+                if reference_price > 0
+                else 0
+            )
+
+            if gap_percent >= minimum_gap_percent:
+
+                gaps.append({
+
+                    "FVG ID": str(uuid.uuid4())[:8],
+
+                    "Date": third["Date"],
+
+                    "Index": i,
+
+                    "Direction": "Bullish",
+
+                    "Zone High": gap_high,
+
+                    "Zone Low": gap_low,
+
+                    "Gap Size": gap_size,
+
+                    "Gap Percent": gap_percent,
+
+                    "Middle Candle Date": middle["Date"],
+
+                    "Status": "Fresh"
+
+                })
+
+        # BEARISH FVG
+
+        if first["Low"] > third["High"]:
+
+            gap_high = first["Low"]
+
+            gap_low = third["High"]
+
+            gap_size = gap_high - gap_low
+
+            reference_price = abs(
+                middle["Close"]
+            )
+
+            gap_percent = (
+                gap_size / reference_price * 100
+                if reference_price > 0
+                else 0
+            )
+
+            if gap_percent >= minimum_gap_percent:
+
+                gaps.append({
+
+                    "FVG ID": str(uuid.uuid4())[:8],
+
+                    "Date": third["Date"],
+
+                    "Index": i,
+
+                    "Direction": "Bearish",
+
+                    "Zone High": gap_high,
+
+                    "Zone Low": gap_low,
+
+                    "Gap Size": gap_size,
+
+                    "Gap Percent": gap_percent,
+
+                    "Middle Candle Date": middle["Date"],
+
+                    "Status": "Fresh"
+
+                })
+
+    return pd.DataFrame(gaps)
 
 def update_fvg_status(
     df,
     fvgs
+):
+
+    if fvgs is None or fvgs.empty:
+        return pd.DataFrame()
+
+    data = df.copy().reset_index(drop=True)
+
+    result = fvgs.copy()
+
+    for idx, fvg in result.iterrows():
+
+        start_index = int(fvg["Index"]) + 1
+
+        direction = fvg["Direction"]
+
+        zone_high = float(fvg["Zone High"])
+
+        zone_low = float(fvg["Zone Low"])
+
+        status = "Fresh"
+        end_date = pd.NaT
+
+        for i in range(start_index, len(data)):
+
+            candle = data.iloc[i]
+
+            if direction == "Bullish":
+
+                if candle["Close"] < zone_low:
+                    status = "Invalidated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["Low"] <= zone_low:
+                    status = "Fully Mitigated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["Low"] <= zone_high:
+                    status = "Partially Mitigated"
+
+            else:
+
+                if candle["Close"] > zone_high:
+                    status = "Invalidated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["High"] >= zone_high:
+                    status = "Fully Mitigated"
+                    end_date = candle["Date"]
+                    break
+
+                if candle["High"] >= zone_low:
+                    status = "Partially Mitigated"
+
+        result.loc[idx, "Status"] = status
+        result.loc[idx, "End Date"] = end_date
+
+    return result
 
 def detect_equal_highs_lows(
     swings,
     tolerance_percent=0.15
+):
+
+    if swings is None or swings.empty:
+        return pd.DataFrame()
+
+    data = swings.copy()
+
+    results = []
+
+    highs = data[
+        data["Type"] == "Swing High"
+    ].sort_values("Index")
+
+    lows = data[
+        data["Type"] == "Swing Low"
+    ].sort_values("Index")
+
+    # EQUAL HIGHS
+
+    high_records = highs.to_dict("records")
+
+    for i in range(len(high_records)):
+
+        first = high_records[i]
+
+        for j in range(i + 1, len(high_records)):
+
+            second = high_records[j]
+
+            base = abs(first["Price"])
+
+            if base == 0:
+                continue
+
+            difference = abs(
+                first["Price"] - second["Price"]
+            )
+
+            tolerance = (
+                base * tolerance_percent / 100
+            )
+
+            if difference <= tolerance:
+
+                results.append({
+
+                    "Type": "Equal High",
+
+                    "Direction": "BSL",
+
+                    "First Date": first["Date"],
+
+                    "Second Date": second["Date"],
+
+                    "Confirmation Date": max(
+                        pd.to_datetime(first.get("Confirmation Date", first["Date"])),
+                        pd.to_datetime(second.get("Confirmation Date", second["Date"]))
+                    ),
+
+                    "First Price": first["Price"],
+
+                    "Second Price": second["Price"],
+
+                    "Level": (
+                        first["Price"] + second["Price"]
+                    ) / 2,
+
+                    "Tolerance %": tolerance_percent
+
+                })
+
+                break
+
+    # EQUAL LOWS
+
+    low_records = lows.to_dict("records")
+
+    for i in range(len(low_records)):
+
+        first = low_records[i]
+
+        for j in range(i + 1, len(low_records)):
+
+            second = low_records[j]
+
+            base = abs(first["Price"])
+
+            if base == 0:
+                continue
+
+            difference = abs(
+                first["Price"] - second["Price"]
+            )
+
+            tolerance = (
+                base * tolerance_percent / 100
+            )
+
+            if difference <= tolerance:
+
+                results.append({
+
+                    "Type": "Equal Low",
+
+                    "Direction": "SSL",
+
+                    "First Date": first["Date"],
+
+                    "Second Date": second["Date"],
+
+                    "Confirmation Date": max(
+                        pd.to_datetime(first.get("Confirmation Date", first["Date"])),
+                        pd.to_datetime(second.get("Confirmation Date", second["Date"]))
+                    ),
+
+                    "First Price": first["Price"],
+
+                    "Second Price": second["Price"],
+
+                    "Level": (
+                        first["Price"] + second["Price"]
+                    ) / 2,
+
+                    "Tolerance %": tolerance_percent
+
+                })
+
+                break
+
+    return pd.DataFrame(results)
 
 def detect_liquidity_pools(
     swings,
     tolerance_percent=0.15
+):
+
+    if swings is None or swings.empty:
+        return pd.DataFrame()
+
+    equal_levels = detect_equal_highs_lows(
+        swings,
+        tolerance_percent
+    )
+
+    pools = []
+
+    if not equal_levels.empty:
+
+        for _, row in equal_levels.iterrows():
+
+            pools.append({
+
+                "Pool ID": str(uuid.uuid4())[:8],
+
+                "Date": row["Second Date"],
+
+                "Confirmation Date": row.get("Confirmation Date", row["Second Date"]),
+
+                "Liquidity Type": row["Direction"],
+
+                "Pool Type": row["Type"],
+
+                "Level": row["Level"],
+
+                "Status": "Potential Liquidity",
+
+                "Source": "Equal High / Equal Low"
+
+            })
+
+    # INDIVIDUAL SWING LIQUIDITY
+
+    for _, swing in swings.iterrows():
+
+        if swing["Type"] == "Swing High":
+
+            liquidity_type = "BSL"
+
+        else:
+
+            liquidity_type = "SSL"
+
+        pools.append({
+
+            "Pool ID": str(uuid.uuid4())[:8],
+
+            "Date": swing["Date"],
+
+            "Confirmation Date": swing.get("Confirmation Date", swing["Date"]),
+
+            "Liquidity Type": liquidity_type,
+
+            "Pool Type": swing["Type"],
+
+            "Level": swing["Price"],
+
+            "Status": "Potential Liquidity",
+
+            "Source": "Confirmed Swing"
+
+        })
+
+    return pd.DataFrame(pools)
 
 def detect_liquidity_sweeps(
     df,
     liquidity_pools
+):
+
+    if (
+        df is None
+        or df.empty
+        or liquidity_pools is None
+        or liquidity_pools.empty
+    ):
+
+        return pd.DataFrame()
+
+    data = df.copy().reset_index(drop=True)
+
+    sweeps = []
+
+    for _, pool in liquidity_pools.iterrows():
+
+        level = float(pool["Level"])
+
+        liquidity_type = pool["Liquidity Type"]
+
+        pool_date = pool.get("Confirmation Date", pool["Date"])
+
+        for i in range(len(data)):
+
+            candle = data.iloc[i]
+
+            if candle["Date"] <= pool_date:
+                continue
+
+            if liquidity_type == "BSL":
+
+                swept = (
+                    candle["High"] > level
+                    and candle["Close"] < level
+                )
+
+                if swept:
+
+                    sweeps.append({
+
+                        "Date": candle["Date"],
+
+                        "Index": i,
+
+                        "Liquidity Type": "BSL",
+
+                        "Direction": "Bearish",
+
+                        "Swept Level": level,
+
+                        "Sweep Price": candle["High"],
+
+                        "Close Price": candle["Close"],
+
+                        "Confirmation": "Wick Sweep + Close Back"
+
+                    })
+
+                    break
+
+            elif liquidity_type == "SSL":
+
+                swept = (
+                    candle["Low"] < level
+                    and candle["Close"] > level
+                )
+
+                if swept:
+
+                    sweeps.append({
+
+                        "Date": candle["Date"],
+
+                        "Index": i,
+
+                        "Liquidity Type": "SSL",
+
+                        "Direction": "Bullish",
+
+                        "Swept Level": level,
+
+                        "Sweep Price": candle["Low"],
+
+                        "Close Price": candle["Close"],
+
+                        "Confirmation": "Wick Sweep + Close Back"
+
+                    })
+
+                    break
+
+    if not sweeps:
+        return pd.DataFrame()
+
+    # Keep chronological order so downstream "recent sweeps" means recent in time.
+    return pd.DataFrame(sweeps).sort_values("Date").reset_index(drop=True)
 
 def calculate_premium_discount(
     df,
     swings
+):
+    """Use the latest confirmed opposing swing pair as one coherent dealing range."""
+
+    if df is None or df.empty or swings is None or swings.empty:
+        return {}
+
+    data = swings.copy()
+    if "Confirmation Date" in data.columns:
+        latest_date = pd.to_datetime(df.iloc[-1]["Date"])
+        data["Confirmation Date"] = pd.to_datetime(data["Confirmation Date"])
+        data = data[data["Confirmation Date"] <= latest_date]
+
+    data = data.sort_values(["Index", "Date"]).reset_index(drop=True)
+    if len(data) < 2:
+        return {}
+
+    # Find the most recent consecutive opposing swing pair. Do not combine
+    # an unrelated latest high and latest low from different market legs.
+    pair = None
+    for i in range(len(data) - 1, 0, -1):
+        newer = data.iloc[i]
+        older = data.iloc[i - 1]
+        if newer["Type"] != older["Type"]:
+            pair = (older, newer)
+            break
+
+    if pair is None:
+        return {}
+
+    first, second = pair
+    high_row = first if first["Type"] == "Swing High" else second
+    low_row = first if first["Type"] == "Swing Low" else second
+
+    range_high = float(high_row["Price"])
+    range_low = float(low_row["Price"])
+    if not np.isfinite(range_high) or not np.isfinite(range_low) or range_high <= range_low:
+        return {}
+
+    equilibrium = (range_high + range_low) / 2
+    current_price = float(df.iloc[-1]["Close"])
+    zone = "Premium" if current_price > equilibrium else (
+        "Discount" if current_price < equilibrium else "Equilibrium"
+    )
+
+    return {
+        "Range High": range_high,
+        "Range Low": range_low,
+        "Equilibrium": equilibrium,
+        "Current Price": current_price,
+        "Current Zone": zone,
+        "Range Size": range_high - range_low,
+        "Range High Date": high_row["Date"],
+        "Range Low Date": low_row["Date"],
+        "Range Method": "Latest confirmed opposing swing pair"
+    }
 
 def build_displacement_history(
     df,
     multiplier=1.5,
     atr_period=14
+):
+
+    if df is None or df.empty:
+        return pd.DataFrame()
+
+    data = df.copy().reset_index(drop=True)
+
+    atr = calculate_atr(
+        data,
+        period=atr_period
+    )
+
+    records = []
+
+    for i in range(len(data)):
+
+        candle = data.iloc[i]
+
+        body = abs(
+            candle["Close"] - candle["Open"]
+        )
+
+        candle_range = (
+            candle["High"] - candle["Low"]
+        )
+
+        current_atr = atr.iloc[i]
+
+        if pd.isna(current_atr) or current_atr <= 0:
+            continue
+
+        if (
+            body >= current_atr * multiplier
+            and candle_range >= current_atr * multiplier
+        ):
+
+            if candle["Close"] > candle["Open"]:
+
+                direction = "Bullish"
+
+            elif candle["Close"] < candle["Open"]:
+
+                direction = "Bearish"
+
+            else:
+
+                direction = "Neutral"
+
+            records.append({
+
+                "Date": candle["Date"],
+
+                "Index": i,
+
+                "Direction": direction,
+
+                "Open": candle["Open"],
+
+                "High": candle["High"],
+
+                "Low": candle["Low"],
+
+                "Close": candle["Close"],
+
+                "Body Size": body,
+
+                "Candle Range": candle_range,
+
+                "ATR": current_atr,
+
+                "Displacement Ratio": (
+                    body / current_atr
+                )
+
+            })
+
+    return pd.DataFrame(records)
 
 @st.cache_data(show_spinner=False)
 def run_advanced_smc_engine(
@@ -1023,6 +2339,107 @@ def run_advanced_smc_engine(
     fvg_minimum_percent=0.0,
     equal_tolerance=0.15,
     displacement_multiplier=1.5
+):
+
+    result = {}
+
+    if df is None or df.empty:
+        return result
+
+    if not structure_result:
+        return result
+
+    external_swings = structure_result.get(
+        "external_swings",
+        pd.DataFrame()
+    )
+
+    external_events = structure_result.get(
+        "external_events",
+        pd.DataFrame()
+    )
+
+    # ORDER BLOCKS
+
+    obs = detect_order_blocks(
+        df,
+        external_events,
+        lookback=ob_lookback,
+        zone_method=ob_zone_method
+    )
+
+    obs = update_order_block_status(
+        df,
+        obs
+    )
+
+    obs = score_order_blocks(
+        df,
+        obs
+    )
+
+    # FAIR VALUE GAPS
+
+    fvgs = detect_fair_value_gaps(
+        df,
+        minimum_gap_percent=fvg_minimum_percent
+    )
+
+    fvgs = update_fvg_status(
+        df,
+        fvgs
+    )
+
+    # EQUAL HIGHS / LOWS
+
+    equal_levels = detect_equal_highs_lows(
+        external_swings,
+        tolerance_percent=equal_tolerance
+    )
+
+    # LIQUIDITY POOLS
+
+    liquidity = detect_liquidity_pools(
+        external_swings,
+        tolerance_percent=equal_tolerance
+    )
+
+    # LIQUIDITY SWEEPS
+
+    sweeps = detect_liquidity_sweeps(
+        df,
+        liquidity
+    )
+
+    # PREMIUM / DISCOUNT
+
+    premium_discount = calculate_premium_discount(
+        df,
+        external_swings
+    )
+
+    # DISPLACEMENT
+
+    displacement = build_displacement_history(
+        df,
+        multiplier=displacement_multiplier
+    )
+
+    result["order_blocks"] = obs
+
+    result["fvgs"] = fvgs
+
+    result["equal_levels"] = equal_levels
+
+    result["liquidity"] = liquidity
+
+    result["sweeps"] = sweeps
+
+    result["premium_discount"] = premium_discount
+
+    result["displacement"] = displacement
+
+    return result
 
 def resample_ohlcv(df, timeframe="Weekly"):
 
@@ -1092,8 +2509,6 @@ def resample_ohlcv(df, timeframe="Weekly"):
     result = result.reset_index()
 
     return result
-
-
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def run_multi_timeframe_analysis(df):
@@ -1178,8 +2593,6 @@ def run_multi_timeframe_analysis(df):
 
     return results
 
-
-
 @st.cache_data(ttl=3600, show_spinner=False)
 def run_higher_timeframe_zone_analysis(df, ob_lookback=10, ob_zone_method="Full Candle"): 
     """Build independent confirmed Weekly and Monthly OB zones.
@@ -1242,7 +2655,6 @@ def run_higher_timeframe_zone_analysis(df, ob_lookback=10, ob_zone_method="Full 
 
     return output
 
-
 def combine_higher_timeframe_zones(htf_zone_results):
     frames = [
         frame for frame in (htf_zone_results or {}).values()
@@ -1252,19 +2664,470 @@ def combine_higher_timeframe_zones(htf_zone_results):
         return pd.DataFrame()
     return pd.concat(frames, ignore_index=True)
 
-
-
 def calculate_smc_confluence(
     structure_result,
     advanced_result,
     current_price,
     mtf_results=None,
     data=None
+):
+
+    bullish_score = 0
+    bearish_score = 0
+
+    bullish_reasons = []
+    bearish_reasons = []
+
+    if not structure_result or not advanced_result:
+
+        return {
+
+            "Bullish Score": 0,
+            "Bearish Score": 0,
+            "Bias": "Insufficient Data",
+            "Bullish Reasons": [],
+            "Bearish Reasons": []
+
+        }
+
+    external_events = structure_result.get(
+        "external_events",
+        pd.DataFrame()
+    )
+
+    order_blocks = advanced_result.get(
+        "order_blocks",
+        pd.DataFrame()
+    )
+
+    fvgs = advanced_result.get(
+        "fvgs",
+        pd.DataFrame()
+    )
+
+    sweeps = advanced_result.get(
+        "sweeps",
+        pd.DataFrame()
+    )
+
+    premium_discount = advanced_result.get(
+        "premium_discount",
+        {}
+    )
+
+    # EXTERNAL STRUCTURE
+
+    if not external_events.empty:
+
+        latest_event = external_events.iloc[-1]
+
+        if latest_event["Direction"] == "Bullish":
+
+            bullish_score += 25
+
+            bullish_reasons.append(
+                "Latest external structure is bullish."
+            )
+
+        elif latest_event["Direction"] == "Bearish":
+
+            bearish_score += 25
+
+            bearish_reasons.append(
+                "Latest external structure is bearish."
+            )
+
+    # ORDER BLOCKS
+
+    if not order_blocks.empty:
+
+        active_obs = order_blocks[
+            order_blocks["Status"].isin(
+                ["Fresh", "Mitigated"]
+            )
+        ]
+
+        if not active_obs.empty:
+
+            nearby_bullish = active_obs[
+                (active_obs["Direction"] == "Bullish")
+                & (current_price >= active_obs["Zone Low"])
+                & (current_price <= active_obs["Zone High"])
+            ]
+
+            nearby_bearish = active_obs[
+                (active_obs["Direction"] == "Bearish")
+                & (current_price >= active_obs["Zone Low"])
+                & (current_price <= active_obs["Zone High"])
+            ]
+
+            if not nearby_bullish.empty:
+
+                bullish_score += 20
+
+                bullish_reasons.append(
+                    "Price is inside a bullish Order Block."
+                )
+
+            if not nearby_bearish.empty:
+
+                bearish_score += 20
+
+                bearish_reasons.append(
+                    "Price is inside a bearish Order Block."
+                )
+
+    # FAIR VALUE GAP
+
+    if not fvgs.empty:
+
+        active_fvgs = fvgs[
+            fvgs["Status"].isin(
+                ["Fresh", "Partially Mitigated"]
+            )
+        ]
+
+        bullish_fvgs = active_fvgs[
+            (active_fvgs["Direction"] == "Bullish")
+            & (current_price >= active_fvgs["Zone Low"])
+            & (current_price <= active_fvgs["Zone High"])
+        ]
+
+        bearish_fvgs = active_fvgs[
+            (active_fvgs["Direction"] == "Bearish")
+            & (current_price >= active_fvgs["Zone Low"])
+            & (current_price <= active_fvgs["Zone High"])
+        ]
+
+        if not bullish_fvgs.empty:
+
+            bullish_score += 15
+
+            bullish_reasons.append(
+                "Price is inside a bullish FVG."
+            )
+
+        if not bearish_fvgs.empty:
+
+            bearish_score += 15
+
+            bearish_reasons.append(
+                "Price is inside a bearish FVG."
+            )
+
+    # LIQUIDITY SWEEPS
+
+    if not sweeps.empty:
+
+        recent_sweeps = filter_events_by_candles(
+            sweeps, data, get_lookbacks("Daily")["sweep"]
+        ) if data is not None else sweeps.tail(15)
+
+        if (
+            recent_sweeps["Direction"] == "Bullish"
+        ).any():
+
+            bullish_score += 20
+
+            bullish_reasons.append(
+                "Recent bullish liquidity sweep detected."
+            )
+
+        if (
+            recent_sweeps["Direction"] == "Bearish"
+        ).any():
+
+            bearish_score += 20
+
+            bearish_reasons.append(
+                "Recent bearish liquidity sweep detected."
+            )
+
+    # MULTI-TIMEFRAME ALIGNMENT (context confirmation, not a prediction)
+    if mtf_results:
+        for timeframe, weight in (("Weekly", 7), ("Monthly", 8)):
+            tf_result = mtf_results.get(timeframe, {})
+            tf_trend = tf_result.get("Trend", "Neutral")
+            if tf_result.get("Status") != "Available":
+                continue
+            if tf_trend == "Bullish":
+                bullish_score += weight
+                bullish_reasons.append(f"{timeframe} structure confirms bullish direction.")
+            elif tf_trend == "Bearish":
+                bearish_score += weight
+                bearish_reasons.append(f"{timeframe} structure confirms bearish direction.")
+
+    # PREMIUM / DISCOUNT
+
+    if premium_discount:
+
+        current_zone = premium_discount.get(
+            "Current Zone"
+        )
+
+        if current_zone == "Discount":
+
+            bullish_score += 10
+
+            bullish_reasons.append(
+                "Price is in the calculated Discount zone."
+            )
+
+        elif current_zone == "Premium":
+
+            bearish_score += 10
+
+            bearish_reasons.append(
+                "Price is in the calculated Premium zone."
+            )
+
+    bullish_score = min(
+        bullish_score,
+        100
+    )
+
+    bearish_score = min(
+        bearish_score,
+        100
+    )
+
+    if bullish_score > bearish_score:
+
+        bias = "Bullish"
+
+    elif bearish_score > bullish_score:
+
+        bias = "Bearish"
+
+    else:
+
+        bias = "Neutral / Conflicting"
+
+    return {
+
+        "Bullish Score": bullish_score,
+
+        "Bearish Score": bearish_score,
+
+        "Bias": bias,
+
+        "Bullish Reasons": bullish_reasons,
+
+        "Bearish Reasons": bearish_reasons
+
+    }
 
 def build_smc_event_history(
     symbol,
     structure_result,
     advanced_result
+):
+
+    records = []
+
+    if structure_result:
+
+        for structure_name in [
+            "external_events",
+            "internal_events"
+        ]:
+
+            events = structure_result.get(
+                structure_name,
+                pd.DataFrame()
+            )
+
+            if events is not None and not events.empty:
+
+                for _, event in events.iterrows():
+
+                    records.append({
+
+                        "Event ID": event.get(
+                            "Event ID",
+                            str(uuid.uuid4())[:8]
+                        ),
+
+                        "Symbol": symbol,
+
+                        "Timeframe": "Daily",
+
+                        "Event Type": event.get(
+                            "Event Type",
+                            "Structure Event"
+                        ),
+
+                        "Direction": event.get(
+                            "Direction",
+                            "Unknown"
+                        ),
+
+                        "Date": event.get(
+                            "Date",
+                            None
+                        ),
+
+                        "Price": event.get(
+                            "Break Price",
+                            None
+                        ),
+
+                        "Zone High": None,
+
+                        "Zone Low": None,
+
+                        "Confirmation": event.get(
+                            "Confirmation Status",
+                            "Confirmed"
+                        ),
+
+                        "Status": "Historical",
+
+                        "Structure": event.get(
+                            "Structure",
+                            "Unknown"
+                        )
+
+                    })
+
+    if advanced_result:
+
+        # ORDER BLOCK EVENTS
+
+        obs = advanced_result.get(
+            "order_blocks",
+            pd.DataFrame()
+        )
+
+        if obs is not None and not obs.empty:
+
+            for _, ob in obs.iterrows():
+
+                records.append({
+
+                    "Event ID": ob.get(
+                        "OB ID",
+                        str(uuid.uuid4())[:8]
+                    ),
+
+                    "Symbol": symbol,
+
+                    "Timeframe": "Daily",
+
+                    "Event Type": "Order Block",
+
+                    "Direction": ob["Direction"],
+
+                    "Date": ob["Date"],
+
+                    "Price": ob["Midpoint"],
+
+                    "Zone High": ob["Zone High"],
+
+                    "Zone Low": ob["Zone Low"],
+
+                    "Confirmation": "Confirmed",
+
+                    "Status": ob["Status"],
+
+                    "Structure": ob["Structure"]
+
+                })
+
+        # FVG EVENTS
+
+        fvgs = advanced_result.get(
+            "fvgs",
+            pd.DataFrame()
+        )
+
+        if fvgs is not None and not fvgs.empty:
+
+            for _, fvg in fvgs.iterrows():
+
+                records.append({
+
+                    "Event ID": fvg.get(
+                        "FVG ID",
+                        str(uuid.uuid4())[:8]
+                    ),
+
+                    "Symbol": symbol,
+
+                    "Timeframe": "Daily",
+
+                    "Event Type": "FVG",
+
+                    "Direction": fvg["Direction"],
+
+                    "Date": fvg["Date"],
+
+                    "Price": (
+                        fvg["Zone High"] + fvg["Zone Low"]
+                    ) / 2,
+
+                    "Zone High": fvg["Zone High"],
+
+                    "Zone Low": fvg["Zone Low"],
+
+                    "Confirmation": "Confirmed",
+
+                    "Status": fvg["Status"],
+
+                    "Structure": "Price Imbalance"
+
+                })
+
+        # LIQUIDITY SWEEPS
+
+        sweeps = advanced_result.get(
+            "sweeps",
+            pd.DataFrame()
+        )
+
+        if sweeps is not None and not sweeps.empty:
+
+            for _, sweep in sweeps.iterrows():
+
+                records.append({
+
+                    "Event ID": str(uuid.uuid4())[:8],
+
+                    "Symbol": symbol,
+
+                    "Timeframe": "Daily",
+
+                    "Event Type": "Liquidity Sweep",
+
+                    "Direction": sweep["Direction"],
+
+                    "Date": sweep["Date"],
+
+                    "Price": sweep["Sweep Price"],
+
+                    "Zone High": None,
+
+                    "Zone Low": None,
+
+                    "Confirmation": "Confirmed",
+
+                    "Status": "Historical",
+
+                    "Structure": sweep["Liquidity Type"]
+
+                })
+
+    if not records:
+        return pd.DataFrame()
+
+    result = pd.DataFrame(records)
+
+    result = result.sort_values(
+        "Date",
+        ascending=False
+    )
+
+    return result.reset_index(drop=True)
 
 def create_smc_chart(
     df,
@@ -1287,6 +3150,367 @@ def create_smc_chart(
     show_monthly_structure=False,
     chart_timeframe="Daily",
     chart_bars=None
+):
+    """Render a readable chart; calculations still use the full history."""
+    if df is None or df.empty:
+        return None
+
+    full_data = df.copy().sort_values("Date").reset_index(drop=True)
+    data = full_data.tail(int(chart_bars)).copy() if chart_bars else full_data.copy()
+    start_date = data["Date"].iloc[0]
+    end_date = data["Date"].iloc[-1]
+
+    rows = 2 if show_volume else 1
+    fig = make_subplots(
+        rows=rows,
+        cols=1,
+        shared_xaxes=True,
+        vertical_spacing=0.035,
+        row_heights=[0.78, 0.22] if show_volume else [1.0]
+    )
+
+    fig.add_trace(
+        go.Candlestick(
+            x=data["Date"], open=data["Open"], high=data["High"],
+            low=data["Low"], close=data["Close"], name="Price",
+            increasing_line_color="#008F68",
+            decreasing_line_color="#C62828",
+            increasing_fillcolor="#00A878",
+            decreasing_fillcolor="#D32F2F",
+            whiskerwidth=0
+        ),
+        row=1, col=1
+    )
+
+    if show_volume:
+        volume_colors = [
+            "#00B386" if c >= o else "#EF5350"
+            for o, c in zip(data["Open"], data["Close"])
+        ]
+        fig.add_trace(
+            go.Bar(
+                x=data["Date"], y=data["Volume"], name="Volume",
+                marker_color=volume_colors, opacity=0.55,
+                showlegend=True
+            ),
+            row=2, col=1
+        )
+
+    if show_swings and structure_result:
+        swings = structure_result.get("external_swings", pd.DataFrame())
+        if not swings.empty:
+            visible = swings[swings["Date"].between(start_date, end_date)]
+            highs = visible[visible["Type"] == "Swing High"]
+            lows = visible[visible["Type"] == "Swing Low"]
+            if not highs.empty:
+                fig.add_trace(go.Scatter(
+                    x=highs["Date"], y=highs["Price"], mode="markers",
+                    name="Swing High", showlegend=True,
+                    marker=dict(symbol="triangle-down", size=7, color="#FF7043"),
+                    hovertemplate="Swing High<br>%{x|%d %b %Y}<br>Price: %{y:.2f}<extra></extra>"
+                ), row=1, col=1)
+            if not lows.empty:
+                fig.add_trace(go.Scatter(
+                    x=lows["Date"], y=lows["Price"], mode="markers",
+                    name="Swing Low", showlegend=True,
+                    marker=dict(symbol="triangle-up", size=7, color="#29B6F6"),
+                    hovertemplate="Swing Low<br>%{x|%d %b %Y}<br>Price: %{y:.2f}<extra></extra>"
+                ), row=1, col=1)
+
+    if show_structure and structure_result:
+        events = structure_result.get("external_events", pd.DataFrame())
+        if not events.empty:
+            # Draw from the event's stored swing date to its actual break date.
+            # Normalize all dates consistently; do not require exact date-map matches.
+            def _chart_naive_date(value):
+                parsed = pd.to_datetime(value, errors="coerce")
+                if pd.isna(parsed):
+                    return pd.NaT
+                if getattr(parsed, "tzinfo", None) is not None:
+                    parsed = parsed.tz_localize(None)
+                return pd.Timestamp(parsed)
+
+            chart_start = _chart_naive_date(start_date)
+            chart_end = _chart_naive_date(end_date)
+
+            for _, event in events.iterrows():
+                event_type = str(event.get("Event Type", "")).upper()
+                is_choch = ("CHOCH" in event_type) or ("MSS" in event_type)
+                is_bos = ("BOS" in event_type) and not is_choch
+                if not (is_bos or is_choch):
+                    continue
+                if (is_bos and not show_bos) or (is_choch and not show_choch_mss):
+                    continue
+
+                level = pd.to_numeric(
+                    pd.Series([event.get("Break Level", event.get("Break Price"))]),
+                    errors="coerce"
+                ).iloc[0]
+                swing_date = _chart_naive_date(event.get("Break Start Date"))
+                break_date = _chart_naive_date(event.get("Date"))
+                if pd.isna(level) or pd.isna(swing_date) or pd.isna(break_date):
+                    continue
+                if break_date <= swing_date:
+                    continue
+                if break_date < chart_start or swing_date > chart_end:
+                    continue
+
+                visible_start = max(swing_date, chart_start)
+                visible_end = min(break_date, chart_end)
+                if visible_end <= visible_start:
+                    continue
+
+                event_label = "CHoCH" if is_choch else "BOS"
+                line_color = "#F59E0B" if is_choch else "#38BDF8"
+                line_dash = "dash" if is_choch else "solid"
+
+                # Use a scatter trace on the chart's date axis; this is robust
+                # across Plotly subplot axis references.
+                fig.add_trace(
+                    go.Scatter(
+                        x=[visible_start, visible_end],
+                        y=[float(level), float(level)],
+                        mode="lines",
+                        line=dict(color=line_color, width=3, dash=line_dash),
+                        name=event_label,
+                        showlegend=False,
+                        connectgaps=False,
+                        hovertemplate=(
+                            event_label + "<br>Level: %{y:.2f}<extra></extra>"
+                        )
+                    ),
+                    row=1,
+                    col=1
+                )
+                fig.add_annotation(
+                    x=visible_end,
+                    y=float(level),
+                    text=event_label,
+                    showarrow=False,
+                    xanchor="left",
+                    yanchor="bottom",
+                    font=dict(color=line_color, size=10),
+                    row=1,
+                    col=1
+                )
+
+            st.caption(
+                f"Structure events found: {len(events)} | "
+                f"BOS: {(events['Event Type'].astype(str).str.upper().str.contains('BOS')).sum()} | "
+                f"CHoCH: {(events['Event Type'].astype(str).str.upper().str.contains('CHOCH|MSS', regex=True)).sum()}"
+            )
+
+    # Optional higher-timeframe structure overlays (their own confirmed TF events).
+    for timeframe, enabled in (("Weekly", show_weekly_structure), ("Monthly", show_monthly_structure)):
+        if not enabled or not mtf_results:
+            continue
+        tf_events = mtf_results.get(timeframe, {}).get("Events", pd.DataFrame())
+        if tf_events is None or tf_events.empty:
+            continue
+        for _, event in tf_events.iterrows():
+            event_type = str(event.get("Event Type", "")).upper()
+            is_choch = ("CHOCH" in event_type) or ("MSS" in event_type)
+            is_bos = ("BOS" in event_type) and not is_choch
+            if not (is_bos or is_choch):
+                continue
+            if (is_bos and not show_bos) or (is_choch and not show_choch_mss):
+                continue
+            level = pd.to_numeric(pd.Series([event.get("Break Level", event.get("Break Price"))]), errors="coerce").iloc[0]
+            event_date = pd.to_datetime(event.get("Date"), errors="coerce")
+            if pd.isna(level) or pd.isna(event_date):
+                continue
+            if getattr(event_date, "tzinfo", None) is not None:
+                event_date = event_date.tz_localize(None)
+            if event_date < pd.to_datetime(start_date) or event_date > pd.to_datetime(end_date):
+                continue
+            color = "#60A5FA" if timeframe == "Weekly" else "#C084FC"
+            label = f"{timeframe} {'CHoCH' if is_choch else 'BOS'}"
+            fig.add_trace(go.Scatter(
+                x=[event_date], y=[float(level)], mode="markers+text",
+                text=[label], textposition="top center",
+                marker=dict(symbol="diamond", size=9, color=color),
+                name=label, showlegend=False,
+                hovertemplate=label + "<br>Level: %{y:.2f}<extra></extra>"
+            ), row=1, col=1)
+
+    if show_order_blocks and advanced_result:
+        obs = advanced_result.get("order_blocks", pd.DataFrame())
+        if not obs.empty:
+            visible_obs = obs[
+                obs["Date"].between(start_date, end_date)
+                & (obs["Status"] != "Invalidated")
+            ].tail(12)
+            for _, ob in visible_obs.iterrows():
+                bullish = ob["Direction"] == "Bullish"
+                zone_color = "#22C55E" if bullish else "#EF4444"
+                zone_fill = "rgba(34,197,94,0.16)" if bullish else "rgba(239,68,68,0.16)"
+                zone_end = ob.get("End Date")
+                if pd.isna(zone_end):
+                    zone_end = end_date
+                zone_end = min(pd.to_datetime(zone_end), pd.to_datetime(end_date))
+                fig.add_shape(
+                    type="rect", x0=ob["Date"], x1=zone_end,
+                    y0=ob["Zone Low"], y1=ob["Zone High"],
+                    fillcolor=zone_fill,
+                    line=dict(color=zone_color, width=1.5),
+                    layer="below", row=1, col=1
+                )
+                fig.add_annotation(
+                    x=ob["Date"], y=(float(ob["Zone High"]) + float(ob["Zone Low"])) / 2,
+                    text="DEMAND" if bullish else "SUPPLY",
+                    showarrow=False, xanchor="left", yanchor="middle",
+                    font=dict(color=zone_color, size=9),
+                    bgcolor="rgba(15,23,42,0.82)",
+                    bordercolor=zone_color, borderwidth=1, borderpad=2,
+                    row=1, col=1
+                )
+
+    # Independent Weekly / Monthly zones are overlaid on the Daily chart.
+    if htf_zones is not None and not htf_zones.empty:
+        visible_htf = htf_zones[htf_zones["Status"].isin(["Fresh", "Mitigated"])]
+        visible_htf = visible_htf[
+            ((visible_htf["Timeframe"] == "Weekly") & bool(show_weekly_zones))
+            | ((visible_htf["Timeframe"] == "Monthly") & bool(show_monthly_zones))
+        ]
+        for _, zone in visible_htf.iterrows():
+            bullish = zone["Direction"] == "Bullish"
+            timeframe = str(zone.get("Timeframe", "HTF"))
+            zone_color = (
+                "#60A5FA" if timeframe == "Weekly" and bullish else
+                "#F472B6" if timeframe == "Weekly" else
+                "#A78BFA" if bullish else "#FB923C"
+            )
+            zone_fill = (
+                "rgba(96,165,250,0.10)" if timeframe == "Weekly" and bullish else
+                "rgba(244,114,182,0.10)" if timeframe == "Weekly" else
+                "rgba(167,139,250,0.10)" if bullish else "rgba(251,146,60,0.10)"
+            )
+            zone_start = pd.to_datetime(zone["Date"])
+            zone_end = end_date
+            fig.add_shape(
+                type="rect", x0=max(zone_start, pd.to_datetime(start_date)), x1=zone_end,
+                y0=float(zone["Zone Low"]), y1=float(zone["Zone High"]),
+                fillcolor=zone_fill,
+                line=dict(color=zone_color, width=1.8, dash="dash"),
+                layer="below", row=1, col=1
+            )
+            fig.add_annotation(
+                x=max(zone_start, pd.to_datetime(start_date)),
+                y=(float(zone["Zone High"]) + float(zone["Zone Low"])) / 2,
+                text=f"{timeframe} {'DEMAND' if bullish else 'SUPPLY'}",
+                showarrow=False, xanchor="left", yanchor="middle",
+                font=dict(color=zone_color, size=9),
+                bgcolor="rgba(15,23,42,0.88)",
+                bordercolor=zone_color, borderwidth=1, borderpad=2,
+                row=1, col=1
+            )
+
+    if show_fvg and advanced_result:
+        fvgs = advanced_result.get("fvgs", pd.DataFrame())
+        if not fvgs.empty:
+            visible_fvgs = fvgs[
+                fvgs["Date"].between(start_date, end_date)
+                & (fvgs["Status"] != "Invalidated")
+            ].tail(12)
+            for _, fvg in visible_fvgs.iterrows():
+                bullish = fvg["Direction"] == "Bullish"
+                zone_end = fvg.get("End Date")
+                if pd.isna(zone_end):
+                    zone_end = end_date
+                zone_end = min(pd.to_datetime(zone_end), pd.to_datetime(end_date))
+                fig.add_shape(
+                    type="rect", x0=fvg["Date"], x1=zone_end,
+                    y0=fvg["Zone Low"], y1=fvg["Zone High"],
+                    fillcolor="rgba(41,182,246,0.13)" if bullish else "rgba(255,167,38,0.13)",
+                    line=dict(color="rgba(41,182,246,0.65)" if bullish else "rgba(255,167,38,0.65)", width=1),
+                    layer="below", row=1, col=1
+                )
+
+    # One combined trace prevents hundreds of repeated legend entries and text labels.
+    if show_liquidity and advanced_result:
+        sweeps = advanced_result.get("sweeps", pd.DataFrame())
+        if not sweeps.empty:
+            visible_sweeps = sweeps[sweeps["Date"].between(start_date, end_date)]
+            if not visible_sweeps.empty:
+                sweep_colors = [
+                    "#00B386" if direction == "Bullish" else "#EF5350"
+                    for direction in visible_sweeps["Direction"]
+                ]
+                fig.add_trace(go.Scatter(
+                    x=visible_sweeps["Date"],
+                    y=visible_sweeps["Sweep Price"],
+                    mode="markers",
+                    name="Liquidity Sweep",
+                    showlegend=True,
+                    marker=dict(symbol="diamond", size=8, color=sweep_colors,
+                                line=dict(width=0.6, color="#FFFFFF")),
+                    customdata=visible_sweeps["Direction"],
+                    hovertemplate="Liquidity Sweep<br>%{x|%d %b %Y}<br>Price: %{y:.2f}<br>Direction: %{customdata}<extra></extra>"
+                ), row=1, col=1)
+
+    fig.update_layout(
+        title=f"{symbol} — {chart_timeframe} Smart Money Concepts",
+        template="plotly_dark",
+        height=600,
+        dragmode="zoom",
+        xaxis_rangeslider_visible=False,
+        hovermode="x unified",
+        showlegend=True,
+        legend=dict(
+            orientation="h", yanchor="bottom", y=1.02,
+            xanchor="left", x=0, groupclick="togglegroup"
+        ),
+        margin=dict(l=55, r=30, t=95, b=45),
+        uirevision=f"{symbol}-smc-chart"
+    )
+    # Fit the initial visible price action tightly; avoid large empty space.
+    price_values = pd.concat(
+        [data["High"], data["Low"]], ignore_index=True
+    ).dropna()
+    if not price_values.empty:
+        price_min = float(price_values.min())
+        price_max = float(price_values.max())
+        price_span = max(price_max - price_min, abs(price_max) * 0.005, 0.01)
+        price_padding = price_span * 0.045
+        price_range = [price_min - price_padding, price_max + price_padding]
+    else:
+        price_range = None
+
+    fig.update_yaxes(
+        title_text="Price",
+        row=1, col=1,
+        automargin=True,
+        autorange=True,
+        rangemode="normal",
+        fixedrange=False,
+        zeroline=False
+    )
+    if price_range is not None:
+        fig.update_yaxes(range=price_range, row=1, col=1)
+    if show_volume:
+        fig.update_yaxes(title_text="Volume", row=2, col=1, automargin=True, rangemode="tozero")
+    # Compress every date without an actual candle so available candles sit
+    # next to each other on the time axis. OHLC values are never fabricated.
+    _chart_dates = pd.to_datetime(data["Date"], errors="coerce", utc=True).dt.strftime("%Y-%m-%d")
+    _present_dates = set(_chart_dates.dropna().tolist())
+    _start_day = pd.to_datetime(start_date, errors="coerce", utc=True).normalize()
+    _end_day = pd.to_datetime(end_date, errors="coerce", utc=True).normalize()
+    _all_days = pd.date_range(_start_day, _end_day, freq="D", tz="UTC")
+    _missing_days = [
+        day.strftime("%Y-%m-%d")
+        for day in _all_days
+        if day.strftime("%Y-%m-%d") not in _present_dates
+    ]
+    _compact_breaks = [dict(values=_missing_days, dvalue=86400000)] if _missing_days else []
+
+    fig.update_xaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)",
+                     rangebreaks=_compact_breaks, row=1, col=1)
+    fig.update_yaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)")
+    if show_volume:
+        fig.update_xaxes(showgrid=True, gridcolor="rgba(150,150,150,0.12)",
+                         rangebreaks=_compact_breaks, row=2, col=1)
+    fig.update_xaxes(range=[start_date, end_date], row=1, col=1)
+    return fig
 
 def run_final_smc_dashboard(df, symbol):
 
@@ -2271,7 +4495,70 @@ def run_final_smc_dashboard(df, symbol):
         "future price direction, or trading profitability."
     )
 
+@st.dialog("🚀 Run Complete SMC Analysis", width="large")
+def show_formula_result_smc_analysis(symbol):
+    """Load this ticker's stored Supabase OHLCV and run the existing full SMC dashboard."""
+    st.markdown(f"### {symbol} — Complete SMC Analysis")
+    if not _storage.get("supabase"):
+        st.error("Supabase connection পাওয়া যায়নি। Historical Data সরাসরি Supabase থেকে Load করা সম্ভব হয়নি।")
+        return
 
+    try:
+        with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
+            stored_history = load_supabase_history(symbol)
+        if stored_history is None or stored_history.empty:
+            st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
+            return
+
+        stored_history = stored_history.copy()
+        if "Date" not in stored_history.columns:
+            st.error("Supabase Data-তে Date column নেই; SMC Analysis বন্ধ রাখা হয়েছে।")
+            return
+        stored_history["Date"] = pd.to_datetime(stored_history["Date"], utc=True, errors="coerce")
+        stored_history = stored_history.sort_values("Date").reset_index(drop=True)
+
+        valid_history, invalid_candles, separation_error = separate_invalid_ohlc_candles(stored_history)
+        if separation_error:
+            st.error(f"Historical Data validation failed: {separation_error}")
+            return
+        if valid_history.empty:
+            st.error("কোনো structurally valid OHLCV candle পাওয়া যায়নি।")
+            return
+
+        analysis_history, data_audit, data_warning = apply_verified_data_rules(valid_history, symbol)
+        if data_warning:
+            st.warning(data_warning)
+        is_valid, validation_message = validate_ohlcv_data(analysis_history)
+        if not is_valid:
+            st.error(f"Analysis Data validation failed: {validation_message}")
+            return
+        if len(analysis_history) < 60:
+            st.warning(f"এই Share-এ মাত্র {len(analysis_history)}টি valid candle আছে; SMC Analysis-এর ফল সীমিত হতে পারে.")
+
+        st.success(
+            f"Supabase থেকে {len(analysis_history):,} valid candles Load হয়েছে | "
+            f"Source rows: {len(stored_history):,} | Invalid excluded: {len(invalid_candles):,}"
+        )
+        st.caption(
+            f"Date range: {analysis_history['Date'].min().date()} to "
+            f"{analysis_history['Date'].max().date()}"
+        )
+        if not invalid_candles.empty:
+            with st.expander("Excluded invalid source candles", expanded=False):
+                st.dataframe(invalid_candles, use_container_width=True, hide_index=True)
+
+        st.session_state.selected_symbol = symbol
+        # The full SMC engine expects timezone-naive datetime64[ns].
+        # Keep the validated/audited source timestamps intact; normalize only
+        # this analysis copy immediately before handing it to the engine.
+        engine_history = analysis_history.copy()
+        engine_history["Date"] = (
+            pd.to_datetime(engine_history["Date"], errors="coerce", utc=True)
+            .dt.tz_localize(None)
+        )
+        run_final_smc_dashboard(engine_history, symbol)
+    except Exception as analysis_error:
+        st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
 
 def render_inline_smc_dashboard(symbol):
     """Render the selected share's complete SMC dashboard inside the calling page."""
