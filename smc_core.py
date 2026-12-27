@@ -181,6 +181,138 @@ def premium_discount(data, lookback=50):
     }
 
 
+
+def _is_base_candle(row):
+    body = abs(float(row.Close) - float(row.Open))
+    upper = float(row.High) - max(float(row.Open), float(row.Close))
+    lower = min(float(row.Open), float(row.Close)) - float(row.Low)
+    return body < (upper + lower)
+
+
+def _is_exciting_candle(row):
+    candle_range = float(row.High) - float(row.Low)
+    body = abs(float(row.Close) - float(row.Open))
+    return candle_range > 0 and body > candle_range / 2
+
+
+def identify_supply_demand_zones(data):
+    """Identify DBR/RBR demand and RBD/DBD supply candidates and test lifecycle.
+
+    Zone creation is causal: only a completed leg-in, base and leg-out are used.
+    Test state is evaluated from candles after the leg-out through the dataset end.
+    """
+    x = prepare_ohlcv(data)
+    columns = [
+        "Zone Type", "Pattern", "Base Start", "Base End", "Leg-in Date",
+        "Leg-out Date", "Zone Date", "Base Candle Count", "Proximal",
+        "Distal", "Leg-out Price Achievement", "Test Count",
+        "Test Status", "Last Test Date",
+    ]
+    if len(x) < 3:
+        return pd.DataFrame(columns=columns)
+
+    zones = []
+    i = 1
+    while i < len(x) - 1:
+        if not _is_base_candle(x.iloc[i]):
+            i += 1
+            continue
+
+        base_start = i
+        base_end = i
+        while base_end + 1 < len(x) - 1 and _is_base_candle(x.iloc[base_end + 1]):
+            base_end += 1
+        base_count = base_end - base_start + 1
+        leg_in_idx = base_start - 1
+        leg_out_idx = base_end + 1
+
+        # The current approved time-at-base framework distinguishes 1-3 and 4-5;
+        # longer bases are retained as research candidates but not zone-qualified.
+        if base_count > 5:
+            i = base_end + 1
+            continue
+
+        leg_in = x.iloc[leg_in_idx]
+        leg_out = x.iloc[leg_out_idx]
+        base = x.iloc[base_start:base_end + 1]
+        if not _is_exciting_candle(leg_out):
+            i = base_end + 1
+            continue
+
+        leg_in_up = float(leg_in.Close) > float(leg_in.Open)
+        leg_in_down = float(leg_in.Close) < float(leg_in.Open)
+        leg_out_up = float(leg_out.Close) > float(leg_out.Open)
+        leg_out_down = float(leg_out.Close) < float(leg_out.Open)
+        base_high = float(base.High.max())
+        base_low = float(base.Low.min())
+
+        zone_type = pattern = None
+        if leg_out_up and float(leg_out.Close) > base_high and (leg_in_down or leg_in_up):
+            zone_type = "Demand"
+            pattern = "DBR" if leg_in_down else "RBR"
+            proximal = float(base[["Open", "Close"]].max(axis=1).max())
+            distal = base_low
+        elif leg_out_down and float(leg_out.Close) < base_low and (leg_in_up or leg_in_down):
+            zone_type = "Supply"
+            pattern = "RBD" if leg_in_up else "DBD"
+            proximal = float(base[["Open", "Close"]].min(axis=1).min())
+            distal = float(base.High.max())
+
+        if zone_type is None:
+            i = base_end + 1
+            continue
+
+        # Count completed tests: proximal touched, then a later close exits away
+        # from the zone. Merely entering the zone is not a completed test.
+        test_count = 0
+        pending_touch = False
+        last_test_date = None
+        for k in range(leg_out_idx + 1, len(x)):
+            candle = x.iloc[k]
+            if zone_type == "Demand":
+                if float(candle.Low) <= proximal:
+                    pending_touch = True
+                if pending_touch and float(candle.Close) > proximal:
+                    test_count += 1
+                    pending_touch = False
+                    last_test_date = candle.Date
+            else:
+                if float(candle.High) >= proximal:
+                    pending_touch = True
+                if pending_touch and float(candle.Close) < proximal:
+                    test_count += 1
+                    pending_touch = False
+                    last_test_date = candle.Date
+
+        if test_count == 0 and pending_touch:
+            test_status = "Pending Test"
+        elif test_count == 0:
+            test_status = "Fresh"
+        elif test_count == 1:
+            test_status = "Tested Once"
+        else:
+            test_status = "Repeatedly Tested"
+
+        zones.append({
+            "Zone Type": zone_type,
+            "Pattern": pattern,
+            "Base Start": x.Date.iloc[base_start],
+            "Base End": x.Date.iloc[base_end],
+            "Leg-in Date": leg_in.Date,
+            "Leg-out Date": leg_out.Date,
+            "Zone Date": leg_out.Date,
+            "Base Candle Count": base_count,
+            "Proximal": proximal,
+            "Distal": distal,
+            "Leg-out Price Achievement": "Close beyond base range",
+            "Test Count": test_count,
+            "Test Status": test_status,
+            "Last Test Date": last_test_date,
+        })
+        i = base_end + 1
+
+    return pd.DataFrame(zones, columns=columns)
+
 def run_standard_smc_core(data, *, pivot_left=3, pivot_right=3,
                           liquidity_lookback=20, equal_level_tolerance_pct=0.15,
                           ob_lookback=12, dealing_range_lookback=50):
@@ -190,6 +322,7 @@ def run_standard_smc_core(data, *, pivot_left=3, pivot_right=3,
         "ohlcv": x, "structure": structure, "fvg": fair_value_gaps(x),
         "liquidity": liquidity_pools(x, liquidity_lookback, equal_level_tolerance_pct),
         "order_blocks": order_blocks(x, structure, ob_lookback),
+        "supply_demand_zones": identify_supply_demand_zones(x),
         "premium_discount": premium_discount(x, dealing_range_lookback),
         "core_status": "EXECUTED",
         "experimental_assumptions": {
