@@ -25,6 +25,48 @@ from storage import (
 )
 from data_quality import prepare_analysis_data
 from corporate_action_engine import adjust_ohlcv
+import json
+import streamlit.components.v1 as components
+
+
+def render_table_copy_button(dataframe, key):
+    """Render a per-table CSV copy button below a displayed result table."""
+    if dataframe is None or dataframe.empty:
+        return
+    csv_text = dataframe.to_csv(index=False)
+    payload = json.dumps(csv_text)
+    html = f"""
+    <div style="display:flex;justify-content:flex-start;margin:2px 0 8px 0;">
+      <button id="copy-{key}" style="padding:6px 14px;border:1px solid #888;border-radius:6px;background:transparent;cursor:pointer;font-size:14px;">
+        📋 Copy table
+      </button>
+      <span id="status-{key}" style="margin-left:10px;font-size:13px;align-self:center;"></span>
+    </div>
+    <script>
+    const csv = {payload};
+    const btn = document.getElementById("copy-{key}");
+    const status = document.getElementById("status-{key}");
+    btn.addEventListener("click", async () => {{
+      try {{
+        if (navigator.clipboard && window.isSecureContext) {{
+          await navigator.clipboard.writeText(csv);
+        }} else {{
+          const area = document.createElement("textarea");
+          area.value = csv;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          const copied = document.execCommand("copy");
+          area.remove();
+          if (!copied) throw new Error("copy command unavailable");
+        }}
+        status.textContent = "Copied!";
+      }} catch (err) {{ status.textContent = "Copy failed — browser permission needed."; }}
+    }});
+    </script>
+    """
+    components.html(html, height=42)
 
 _current_df = st.session_state.get("historical_data")
 if not isinstance(_current_df, pd.DataFrame):
@@ -266,6 +308,7 @@ if lab_result is not None and lab_result_symbol == str(symbol):
          "SMC + Demand 7/7": gate_summary.get("average_r")},
     ])
     st.dataframe(comparison, use_container_width=True, hide_index=True)
+    render_table_copy_button(comparison, "performance-comparison")
 
     diag = lab_result.get("diagnostics", {})
     st.subheader("🔍 Setup & 7/7 Audit")
@@ -285,6 +328,7 @@ if lab_result is not None and lab_result_symbol == str(symbol):
         pd.DataFrame(diag_rows, columns=["Audit Item", "Count"]),
         use_container_width=True, hide_index=True
     )
+    render_table_copy_button(pd.DataFrame(diag_rows, columns=["Audit Item", "Count"]), "setup-audit-summary")
 
     for label, result_set in (
         ("Traditional SMC — All Zones", traditional),
@@ -300,6 +344,7 @@ if lab_result is not None and lab_result_symbol == str(symbol):
         trades = result_set.get("trades", pd.DataFrame())
         if trades is not None and not trades.empty:
             st.dataframe(trades, use_container_width=True, hide_index=True)
+            render_table_copy_button(trades, f"trades-{suffix if (suffix := ("traditional" if label.startswith("Traditional") else "demand_7of7")) else "trades"}-{symbol}")
             suffix = "traditional" if label.startswith("Traditional") else "demand_7of7"
             st.download_button(
                 f"Download {label} Trades CSV",
@@ -315,6 +360,7 @@ if lab_result is not None and lab_result_symbol == str(symbol):
     with st.expander("All matched BOS/CHoCH setup audit", expanded=False):
         if setup_audit is not None and not setup_audit.empty:
             st.dataframe(setup_audit, use_container_width=True, hide_index=True)
+            render_table_copy_button(setup_audit, f"setup-audit-{symbol}")
             st.download_button(
                 "Download Setup Audit CSV",
                 setup_audit.to_csv(index=False).encode("utf-8"),
