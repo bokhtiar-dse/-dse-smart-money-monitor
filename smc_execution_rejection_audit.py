@@ -1,4 +1,5 @@
 """Execution-stage rejection reasons matching the current long-only simulator."""
+import numpy as np
 import pandas as pd
 
 
@@ -33,7 +34,7 @@ def classify_execution_rejections(engine_result, event_audit, target_r=2.0,
         entry = float(x["Open"].iloc[entry_i])
         stop = float(row["OB Low"]) * 0.998
         risk = entry - stop
-        if not pd.notna(entry) or risk <= 0:
+        if not np.isfinite(entry) or not np.isfinite(risk) or risk <= 0:
             invalid += 1
             continue
 
