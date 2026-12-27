@@ -229,7 +229,17 @@ OUTPUT_COLUMNS = [
     "Distance % from Supply Weekly", "Supply Proximity Weekly",
     "Live Status / Signal Monthly", "Distance % from Demand Monthly", "Distance % from Supply Monthly",
 ]
-ALL_COLUMNS = EDITOR_COLUMNS + OUTPUT_COLUMNS
+ALL_COLUMNS = [
+    "Stock Ticker", "Current Price", "Category", "Sector",
+    "Daily Demand Low", "Daily Demand High", "Daily Supply Low", "Daily Supply High",
+    "Live Status / Signal Daily", "Distance % from Demand", "Demand Proximity",
+    "Distance % from Supply", "Supply Proximity", "Loss/Profit Analysis",
+    "Weekly Demand Low", "Weekly Demand High", "Weekly Supply Low", "Weekly Supply High",
+    "Live Status / Signal Weekly", "Distance % from Demand Weekly", "Demand Proximity Weekly",
+    "Distance % from Supply Weekly", "Supply Proximity Weekly",
+    "Monthly Demand Low", "Monthly Demand High", "Monthly Supply Low", "Monthly Supply High",
+    "Live Status / Signal Monthly", "Distance % from Demand Monthly", "Distance % from Supply Monthly",
+]
 
 try:
     symbols = load_dse_symbols()
