@@ -102,19 +102,22 @@ if result and meta.get("symbol") == symbol:
     )
 
     st.subheader("Analysis Summary")
+    st.markdown("**A. Market Structure & SMC Components**")
     m1, m2, m3, m4, m5 = st.columns(5)
     m1.metric("Confirmed Structure Bars", len(structure))
     m2.metric("BOS Events", int(structure["BOS"].sum()) if not structure.empty else 0)
     m3.metric("CHoCH Events", int(structure["CHoCH"].sum()) if not structure.empty else 0)
     m4.metric("FVGs", len(fvg))
     m5.metric("Order Blocks", len(obs))
+    st.markdown("**B. Demand/Supply Zone Detection & 7/7 Qualification**")
     z1, z2, z3, z4 = st.columns(4)
     z1.metric("Demand Zones", len(demand_zones))
     z2.metric("Supply Zones", len(supply_zones))
     z3.metric("7/7 Qualified Zones", len(qualified_7))
     z4.metric("Non-7/7 Zones", len(non_7))
 
-    # Historical backward-forward 7/7 outcome metrics belong in the main summary.
+    st.markdown("**C. Historical 7/7 Backward–Forward Test Results**")
+    st.caption("এই অংশে সব শনাক্ত Zone-এর মধ্যে 7/7 at Formation Zone-গুলোর পরবর্তী price movement-এর গড় দেখানো হয়; এটি trade return বা Win Rate নয়।")
     a1, a2, a3, a4, a5 = st.columns(5)
     a1.metric("Total Zones Tested", len(zones))
     a2.metric("7/7 at Formation", len(qualified_7))
