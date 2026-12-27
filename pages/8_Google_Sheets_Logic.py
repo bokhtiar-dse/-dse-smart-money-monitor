@@ -469,13 +469,15 @@ if not live_frame.empty:
                 out["Distance % from Demand Monthly"] = demand_distance
                 out["Distance % from Supply Monthly"] = supply_distance
         output_rows.append(out)
-
     dashboard = pd.DataFrame(output_rows, columns=ALL_COLUMNS)
 else:
     dashboard = pd.DataFrame(columns=ALL_COLUMNS)
 
-    st.subheader("Formula Results — Daily / Weekly / Monthly")
-    st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে।")
+st.subheader("Formula Results — Daily / Weekly / Monthly")
+st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে।")
+if dashboard.empty:
+    st.info("Formula Results তৈরি করতে অন্তত একটি Share নির্বাচন করুন।")
+else:
     st.dataframe(dashboard, use_container_width=True, hide_index=True)
     st.download_button(
         "⬇️ Download Market Dashboard CSV",
@@ -483,9 +485,6 @@ else:
         "dse_market_dashboard.csv",
         "text/csv",
     )
-
-else:
-    st.info("Dashboard দেখতে অন্তত একটি Share নির্বাচন করুন।")
 
 st.divider()
 with st.expander("Original Google Sheets Script Logic Reference"):
