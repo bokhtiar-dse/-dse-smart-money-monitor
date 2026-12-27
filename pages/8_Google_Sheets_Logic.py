@@ -357,6 +357,20 @@ for _symbol in selected:
         st.session_state["formula_result_symbols"].append(_symbol)
 
 formula_symbols = list(st.session_state["formula_result_symbols"])
+
+if formula_symbols:
+    with st.expander("🗑️ Formula Results থেকে Share Remove করুন"):
+        remove_symbol = st.selectbox(
+            "যে Share-টি Formula Results list থেকে বাদ দেবেন",
+            options=formula_symbols,
+            key="formula_result_remove_symbol",
+        )
+        if st.button("Remove from Formula Results", key="remove_formula_result_symbol"):
+            st.session_state["formula_result_symbols"] = [
+                item for item in st.session_state["formula_result_symbols"]
+                if item != remove_symbol
+            ]
+            st.rerun()
 code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code"]) if not quotes.empty else None
 price_col = find_col(quotes, ["LTP", "Last Traded Price", "Close", "Current Price"]) if not quotes.empty else None
 category_col = find_col(quotes, ["Category", "Market Category"]) if not quotes.empty else None
