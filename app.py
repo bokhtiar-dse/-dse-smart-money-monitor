@@ -81,6 +81,13 @@ if "selected_symbol" not in st.session_state:
 if "smc_events" not in st.session_state:
     st.session_state.smc_events = pd.DataFrame()
 
+# Resolve cloud-storage availability once per Streamlit rerun before any UI uses it.
+try:
+    _storage = storage_status()
+except Exception as _storage_error:
+    _storage = {"supabase": False, "r2": False}
+    st.warning(f"Cloud storage status check failed: {_storage_error}")
+
 
 # ============================================================
 # HELPER FUNCTIONS
