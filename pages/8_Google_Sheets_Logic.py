@@ -358,19 +358,7 @@ for _symbol in selected:
 
 formula_symbols = list(st.session_state["formula_result_symbols"])
 
-if formula_symbols:
-    with st.expander("🗑️ Formula Results থেকে Share Remove করুন"):
-        remove_symbol = st.selectbox(
-            "যে Share-টি Formula Results list থেকে বাদ দেবেন",
-            options=formula_symbols,
-            key="formula_result_remove_symbol",
-        )
-        if st.button("Remove from Formula Results", key="remove_formula_result_symbol"):
-            st.session_state["formula_result_symbols"] = [
-                item for item in st.session_state["formula_result_symbols"]
-                if item != remove_symbol
-            ]
-            st.rerun()
+
 code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code"]) if not quotes.empty else None
 price_col = find_col(quotes, ["LTP", "Last Traded Price", "Close", "Current Price"]) if not quotes.empty else None
 category_col = find_col(quotes, ["Category", "Market Category"]) if not quotes.empty else None
@@ -494,7 +482,23 @@ if not live_frame.empty:
 else:
     dashboard = pd.DataFrame(columns=ALL_COLUMNS)
 
-st.subheader("Formula Results — Daily / Weekly / Monthly")
+formula_header_col, formula_remove_col = st.columns([5, 2], vertical_alignment="center")
+with formula_header_col:
+    st.subheader("Formula Results — Daily / Weekly / Monthly")
+with formula_remove_col:
+    if formula_symbols:
+        remove_col_symbol = st.selectbox(
+            "Share Remove",
+            options=formula_symbols,
+            key="formula_result_remove_symbol",
+            label_visibility="collapsed",
+        )
+        if st.button("🗑️ Remove", key="remove_formula_result_symbol", use_container_width=True):
+            st.session_state["formula_result_symbols"] = [
+                item for item in st.session_state["formula_result_symbols"]
+                if item != remove_col_symbol
+            ]
+            st.rerun()
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে।")
 if dashboard.empty:
     st.info("Formula Results তৈরি করতে অন্তত একটি Share নির্বাচন করুন।")
