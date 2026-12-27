@@ -482,45 +482,47 @@ if not live_frame.empty:
 else:
     dashboard = pd.DataFrame(columns=ALL_COLUMNS)
 
+def _delete_formula_result_row():
+    click = st.session_state.get("formula_result_delete_click")
+    if click is None:
+        return
+    row_index = int(click.row)
+    current_symbols = list(st.session_state.get("formula_result_symbols", []))
+    if 0 <= row_index < len(current_symbols):
+        target_symbol = current_symbols[row_index]
+        st.session_state["formula_result_symbols"] = [
+            item for item in current_symbols if item != target_symbol
+        ]
+
+
 st.subheader("Formula Results — Daily / Weekly / Monthly")
-if not dashboard.empty:
-    st.caption("টেবিলের Action কলামের Delete বাটনে চাপলে শুধু Formula Results থেকে ওই Share বাদ যাবে; Raw Data, Live Data ও Manual Zones অক্ষত থাকবে।")
-    _formula_table = dashboard.copy()
-    _formula_table["Action"] = ":material/delete: Delete"
+if dashboard.empty:
+    st.info("Formula Results তৈরি করতে অন্তত একটি Share নির্বাচন করুন।")
+else:
+    # Action is appended to the existing Formula Results dataframe itself.
+    # No second table or separate row list is rendered.
+    dashboard["Action"] = ":material/delete: Delete"
     st.dataframe(
-        _formula_table,
+        dashboard,
         use_container_width=True,
         hide_index=True,
         column_config={
             "Action": st.column_config.ButtonColumn(
                 "Action",
-                help="শুধু Formula Results থেকে এই Share বাদ দিন",
+                help="শুধু Formula Results থেকে এই Share বাদ দিন; Raw Data ও Manual Zones অক্ষত থাকবে।",
                 type="secondary",
+                on_click=_delete_formula_result_row,
                 key="formula_result_delete_click",
             )
         },
     )
-    _delete_click = st.session_state.get("formula_result_delete_click")
-    if _delete_click is not None:
-        _clicked_row = int(_delete_click.row)
-        if 0 <= _clicked_row < len(_formula_table):
-            _delete_symbol = str(_formula_table.iloc[_clicked_row]["Stock Ticker"])
-            st.session_state["formula_result_symbols"] = [
-                item for item in st.session_state["formula_result_symbols"]
-                if item != _delete_symbol
-            ]
-            st.rerun()
-st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে।")
-if dashboard.empty:
-    st.info("Formula Results তৈরি করতে অন্তত একটি Share নির্বাচন করুন।")
-else:
-    st.dataframe(dashboard, use_container_width=True, hide_index=True)
     st.download_button(
         "⬇️ Download Market Dashboard CSV",
-        dashboard.to_csv(index=False).encode("utf-8-sig"),
+        dashboard.drop(columns=["Action"]).to_csv(index=False).encode("utf-8-sig"),
         "dse_market_dashboard.csv",
         "text/csv",
     )
+st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে。")
 
 st.divider()
 with st.expander("Original Google Sheets Script Logic Reference"):
