@@ -167,8 +167,8 @@ if result and meta.get("symbol") == symbol:
         b1.metric("Total Zones Tested", len(zones))
         b2.metric("7/7 at Formation", len(qualified_7))
         b3.metric("7/7 Share", f"{(len(qualified_7) / len(zones) * 100):.1f}%" if len(zones) else "—")
-        b4.metric("7/7 Avg. Favorable Move", f"{qualified_7[\"Forward Max Favorable Move %\"].mean():.2f}%" if not qualified_7.empty and qualified_7[\"Forward Max Favorable Move %\"].notna().any() else "—")
-        b5.metric("7/7 Avg. Adverse Move", f"{qualified_7[\"Forward Max Adverse Move %\"].mean():.2f}%" if not qualified_7.empty and qualified_7[\"Forward Max Adverse Move %\"].notna().any() else "—")
+        b4.metric("7/7 Avg. Favorable Move", f'{qualified_7["Forward Max Favorable Move %"].mean():.2f}%' if not qualified_7.empty and qualified_7[\"Forward Max Favorable Move %\"].notna().any() else "—")
+        b5.metric("7/7 Avg. Adverse Move", f'{qualified_7["Forward Max Adverse Move %"].mean():.2f}%' if not qualified_7.empty and qualified_7[\"Forward Max Adverse Move %\"].notna().any() else "—")
         st.download_button("Download Backward–Forward Zone Test CSV", zones[score_cols].to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_zone_7of7_backward_forward.csv", mime="text/csv")
     else:
         st.info("এই শেয়ারে পরীক্ষার জন্য কোনো Demand/Supply Zone পাওয়া যায়নি।")
