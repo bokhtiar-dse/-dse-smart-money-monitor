@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 import numpy as np
 import re
+import requests
 
 st.set_page_config(page_title="DSE Live Market Dashboard", page_icon="📊", layout="wide")
 st.title("📊 DSE Live Market Dashboard")
@@ -126,6 +127,95 @@ def loss_profit(price, demand_low, supply_low):
     verdict = "Avoid" if gain_pct < 2 or rr < 2 else "Perfect"
     return f"{verdict} [1 : {rr:.1f} | L: {loss_pct:.1f}% | G: {gain_pct:.1f}%]"
 
+
+@st.cache_data(ttl=21600, show_spinner=False)
+def fetch_market_category(symbol):
+    """Resolve category from the original Apps Script sources: AmarStock, then DSE company page."""
+    symbol = str(symbol).strip().upper()
+    if not symbol:
+        return "N/A"
+    try:
+        response = requests.get(
+            "https://cloud.amarstock.com/api/share/" + symbol,
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=12,
+        )
+        if response.status_code == 200:
+            value = response.json().get("MarketClass")
+            if value is not None and str(value).strip():
+                return str(value).strip()
+    except Exception:
+        pass
+    try:
+        response = requests.get(
+            "https://dsebd.org/displayCompany.php",
+            params={"name": symbol},
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=12,
+        )
+        if response.status_code == 200:
+            match = re.search(
+                r"Market Category\\s*</td>\\s*<td[^>]*>\\s*<b>([^<]+)</b>",
+                response.text,
+                flags=re.IGNORECASE,
+            )
+            if match:
+                return match.group(1).strip()
+            alt = re.search(r"Market Category[\\s\\S]*?<td>([\\s\\S]*?)</td>", response.text, flags=re.IGNORECASE)
+            if alt:
+                return re.sub(r"<[^>]*>", "", alt.group(1)).strip() or "N/A"
+    except Exception:
+        pass
+    return "N/A"
+
+
+SECTOR_MAP = {
+    "Bank": "ABBANK ALARABANK BANKASIA BRACBANK CITYBANK DHAKABANK DUTCHBANGL EBL EXIMBANK FIRSTSBANK GIB ICIBANK IFIC ISLAMIBANK JAMUNABANK MERCANBANK MIDLANDBNK MTB NBL NCCBANK NRBBANK NRBCBANK ONEBANKPLC PREMIERBAN PRIMEBANK PUBALIBANK RUPALIBANK SBACBANK SHAHJABANK SIBL SOUTHEASTB STANDBANKL TRUSTBANK UCB UNIONBANK UTTARABANK",
+    "Financial Institutions": "BAYLEASING BDFINANCE BIFC DBH FAREASTFIN FASFIN FIRSTFIN GSPFINANCE ICB IDLC ILFSL IPDC ISLAMICFIN LANKABAFIN MIDASFIN NHFIL PHOENIXFIN PLFSL PREMIERLEA PRIMEFIN UNIONCAP UNITEDFIN UTTARAFIN",
+    "Food & Allied": "AMCL(PRAN) APEXFOODS BANGAS BATBC BDTHAIFOOD BEACHHATCH EMERALDOIL FINEFOODS FUWANGFOOD GEMINISEA GHAIL LOVELLO MEGCONMILK MEGHNAPET NTC OLYMPIC RAHIMAFOOD RDFOOD SHYAMPSUG UNILEVERCL ZEALBANGLA",
+    "Fuel & Power": "AOL BARKAPOWER BDWELDING BPPL CVOPRL DESCO DOREENPWR EASTRNLUB EPGL GBBPOWER INTRACO JAMUNAOIL KPCL LINDEBD LRBDL MJLBD MPETROLEUM PADMAOIL POWERGRID SPCL SUMITPOWER TITASGAS UPGDCL",
+    "IT Sector": "AAMRANET AAMRATECH ADNTEL AGNISYSL BDCOM DAFODILCOM EGEN GENEXIL INTECH ISNLTD ITC",
+    "Insurance": "AGRANINS ASIAINS ASIAPACINS BGIC BNICL CENTRALINS CITYGENINS CLICL CONTININS CRYSTALINS DELTALIFE DGIC DHAKAINS EASTERNINS EASTLAND EIL FAREASTLIF FEDERALINS GLOBALINS GREENDELT ICICL ISLAMIINS JANATAINS KARNAPHULI MEGHNAINS MEGHNALIFE MERCINS NATLIFEINS NITOLINS NORTHRNINS PADMALIFE PARAMOUNT PEOPLESINS PHENIXINS PIONEERINS POPULARLIF PRAGATIINS PRAGATILIF PRIMEINSUR PRIMELIFE PROGRESLIF PROVATIINS PURABIGEN RELIANCINS REPUBLIC RUPALIINS RUPALILIFE SANDHANINS SICL SIPLC SONALILIFE SONARBAINS STANDARINS SUNLIFEINS TAKAFULINS TILIL UNIONINS UNITEDINS",
+    "Jute": "JUTESPINN NORTHERN SONALIANSH",
+    "Miscellaneous": "AMANFEED ARAMIT BERGERPBL BEXIMCO BSC GQBALLPEN HAMI INDEXAGRO KBPPWBIL MIRACLEIND NFML SAVAREFR SINOBANGLA SKTRIMS USMANIAGL",
+    "Mutual Funds": "1JANATAMF 1STPRIMFMF ABB1STMF AIBL1STIMF CAPITECGBF CAPMBDBLMF CAPMIBBLMF DBH1STMF EBL1STMF EBLNRBMF EXIM1STMF FBFIF GLDNJMF GRAMEENS2 GREENDELMF ICB3RDNRB ICBAGRANI1 ICBAMCL2ND ICBEPMF1S1 ICBSONALI1 IFIC1STMF IFILISLMF1 LRGLOBMF1 MBL1STMF NCCBLMF1 PF1STMF PHPMF1 POPULAR1MF PRIME1ICBA RELIANCE1 SEMLFBSLGF SEMLIBBLSF SEMLLECMF TRUSTB1MF VAMLBDMF1 VAMLRBBF",
+    "Paper & Printing": "BPML HAKKANIPUL KPPL MAGURAPLEX MONOSPOOL SONALIPAPR",
+    "Pharmaceuticals & Chemicals": "ACI ACIFORMULA ACMELAB ACMEPL ACTIVEFINE ADVENT AFCAGRO AMBEEPHA ASIATICLAB BEACONPHAR BXPHARMA CENTRALPHL FARCHEM GHCL IBNSINA IBP JHRML JMISMDL KEYACOSMET KOHINOOR LIBRAINFU MARICO NAVANAPHAR ORIONINFU ORIONPHARM PHARMAID RECKITTBEN RENATA SALVO SILCOPHL SILVAPHL SQURPHARMA TECHNODRUG WATACHEM",
+    "Services & Real Estate": "EHL SAIFPOWER SAMORITA SAPORTL",
+    "Tannery Industries": "APEXFOOT APEXTANRY BATASHOE FORTUNE LEGACYFOOT SAMATALETH",
+    "Telecommunication": "BSCPLC GP ROBI",
+    "Textile": "ACFL AIL AL-HAJTEX ALIF ALLTEX ANLIMAYARN APEXSPINN ARGONDENIM CNATEX DACCADYE DELTASPINN DSHGARME DSSL DULAMIACOT ENVOYTEX ESQUIRENIT ETL FAMILYTEX FEKDIL GENNEXT HFL HRTEX HWAWELLTEX KTL MAKSONSPIN MALEKSPIN MATINSPINN METROSPIN MHSML MITHUNKNIT MLDYEING MONNOFABR NEWLINE NURANI PDL PRIMETEX PTL QUEENSOUTH RAHIMTEXT REGENTTEX RINGSHINE SAFKOSPINN SAIHAMCOT SAIHAMTEX SHARPIND SHASHADNIM SHEPHERD SIMTEX SONARGAON SQUARETEXT STYLECRAFT TALLUSPIN TAMIJTEX TOSRIFA TUNGHAI VFSTDL ZAHEENSPIN ZAHINTEX",
+    "Travel & Leisure": "BDSERVICE BESTHLDNG PENINSULA SEAPEARL UNIQUEHRL",
+    "Engineering": "AFTABAUTO ANWARGALV APOLOISPAT ATLASBANG AZIZPIPES BBS BBSCABLES BDAUTOCA BDLAMPS BDTHAI BENGALWTL BSRMLTD BSRMSTEEL COPPERTECH DESHBANDHU DOMINAGE ECABLES GOLDENSON GPHISPAT IFADAUTOS KAY&QUE KDSALTD MIRAKHTER MONNOAGML NAHEEACP NAVANACNG NPOLYMER NTLTUBES OAL OIMEX QUASEMIND RANFOUNDRY RENWICKJA RSRMSTEEL RUNNERAUTO SALAMCRST SHURWID SINGERBD SSSTEEL WALTONHIL WMSHIPYARD YPL",
+    "Cement": "ARAMITCEM CONFIDCEM CROWNCEMNT HEIDELBCEM LHB MEGHNACEM PREMIERCEM",
+    "Ceramics Sector": "MONNOCERA SPCERA FUWANGCER RAAKCERAM RAKCERAMIC",
+}
+SECTOR_LOOKUP = {ticker: sector for sector, tickers in SECTOR_MAP.items() for ticker in tickers.split()}
+
+@st.cache_data(ttl=21600, show_spinner=False)
+def fetch_market_sector(symbol):
+    """Use the user's original Apps Script sector map, then AmarStock as fallback."""
+    symbol = str(symbol).strip().upper()
+    if not symbol:
+        return "N/A"
+    if symbol in SECTOR_LOOKUP:
+        return SECTOR_LOOKUP[symbol]
+    try:
+        response = requests.get(
+            "https://api.amarstock.com/api/share/LatestPrice",
+            params={"symbol": symbol},
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=12,
+        )
+        if response.status_code == 200:
+            value = response.json().get("SectorName")
+            if value and str(value).strip():
+                value = str(value).strip()
+                return "Bank" if value.lower() == "banking" else value
+    except Exception:
+        pass
+    return "N/A"
+
 ZONE_COLUMNS = [
     "Daily Demand Low", "Daily Demand High", "Daily Supply Low", "Daily Supply High",
     "Weekly Demand Low", "Weekly Demand High", "Weekly Supply Low", "Weekly Supply High",
@@ -196,8 +286,14 @@ if selected:
     for symbol in selected:
         quote = quote_map.get(symbol)
         price = np.nan if quote is None or price_col is None else as_number(quote[price_col])
-        category = "N/A" if quote is None or category_col is None else quote[category_col]
-        sector = "N/A" if quote is None or sector_col is None else quote[sector_col]
+        category = (
+            quote[category_col] if quote is not None and category_col is not None
+            else fetch_market_category(symbol)
+        )
+        sector = (
+            quote[sector_col] if quote is not None and sector_col is not None
+            else fetch_market_sector(symbol)
+        )
         previous = saved_zones.get(symbol, {})
         row = {"Stock Ticker": symbol, "Current Price": price, "Category": category, "Sector": sector}
         for column in ZONE_COLUMNS:
