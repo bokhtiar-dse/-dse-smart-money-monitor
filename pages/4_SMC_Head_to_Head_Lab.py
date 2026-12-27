@@ -210,13 +210,13 @@ if result and meta.get("symbol") == symbol:
                     "Reason": freshness_reason,
                 })
 
+            for item in rejected:
+                zone_rejection_lookup.setdefault(item["Zone ID"], []).append({
+                    "Signal Date": signal_date,
+                    "OB Date": pd.to_datetime(candles["Date"].iloc[ob_i], utc=True),
+                    "Reason": item["Reason"],
+                })
             if matched_zone is None:
-                for item in rejected:
-                    zone_rejection_lookup.setdefault(item["Zone ID"], []).append({
-                        "Signal Date": signal_date,
-                        "OB Date": pd.to_datetime(candles["Date"].iloc[ob_i], utc=True),
-                        "Reason": item["Reason"],
-                    })
                 return False
 
             event = {
@@ -393,16 +393,27 @@ if result and meta.get("symbol") == symbol:
         gate_summary = gated_result_for_compare.get("summary", {})
         base_has = not baseline_result.get("trades", pd.DataFrame()).empty
         gate_has = not gated_result_for_compare.get("trades", pd.DataFrame()).empty
+        base_trades = baseline_result.get("trades", pd.DataFrame())
+        gate_trades = gated_result_for_compare.get("trades", pd.DataFrame())
+        base_wins = int((base_trades["Net Return %"] > 0).sum()) if not base_trades.empty else 0
+        base_losses = int((base_trades["Net Return %"] <= 0).sum()) if not base_trades.empty else 0
+        gate_wins = int((gate_trades["Net Return %"] > 0).sum()) if not gate_trades.empty else 0
+        gate_losses = int((gate_trades["Net Return %"] <= 0).sum()) if not gate_trades.empty else 0
         comparison = pd.DataFrame([
-            {"Performance": "Total Trades", "Standard SMC Proxy — No 7/7": base_summary.get("trade_count", 0), "Same Proxy + 7/7 Gate": gate_summary.get("trade_count", 0)},
-            {"Performance": "Win Rate", "Standard SMC Proxy — No 7/7": f'{base_summary.get("win_rate_pct", 0):.1f}%' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("win_rate_pct", 0):.1f}%' if gate_has else "—"},
-            {"Performance": "Profit Factor", "Standard SMC Proxy — No 7/7": f'{base_summary.get("profit_factor", 0):.2f}' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("profit_factor", 0):.2f}' if gate_has else "—"},
-            {"Performance": "Net Return", "Standard SMC Proxy — No 7/7": f'{base_summary.get("net_equity_return_pct", 0):.2f}%' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("net_equity_return_pct", 0):.2f}%' if gate_has else "—"},
-            {"Performance": "Max Drawdown", "Standard SMC Proxy — No 7/7": f'{base_summary.get("max_drawdown_pct", 0):.2f}%' if base_has else "—", "Same Proxy + 7/7 Gate": f'{gate_summary.get("max_drawdown_pct", 0):.2f}%' if gate_has else "—"},
+            {"Performance": "Total Identified Zones", "Standard SMC Proxy — All Zones": len(zones), "Same Proxy + 7/7 Demand Gate": len(zones)},
+            {"Performance": "Demand Zones", "Standard SMC Proxy — All Zones": len(demand_zones), "Same Proxy + 7/7 Demand Gate": len(qualified_demand)},
+            {"Performance": "Supply Zones (identified; no 7/7)", "Standard SMC Proxy — All Zones": len(supply_zones), "Same Proxy + 7/7 Demand Gate": len(supply_zones)},
+            {"Performance": "Total Trades", "Standard SMC Proxy — All Zones": base_summary.get("trade_count", 0), "Same Proxy + 7/7 Demand Gate": gate_summary.get("trade_count", 0)},
+            {"Performance": "Winning Trades", "Standard SMC Proxy — All Zones": base_wins, "Same Proxy + 7/7 Demand Gate": gate_wins},
+            {"Performance": "Losing Trades", "Standard SMC Proxy — All Zones": base_losses, "Same Proxy + 7/7 Demand Gate": gate_losses},
+            {"Performance": "Win Rate", "Standard SMC Proxy — All Zones": f'{base_summary.get("win_rate_pct", 0):.1f}%' if base_has else "—", "Same Proxy + 7/7 Demand Gate": f'{gate_summary.get("win_rate_pct", 0):.1f}%' if gate_has else "—"},
+            {"Performance": "Profit Factor", "Standard SMC Proxy — All Zones": f'{base_summary.get("profit_factor", 0):.2f}' if base_has else "—", "Same Proxy + 7/7 Demand Gate": f'{gate_summary.get("profit_factor", 0):.2f}' if gate_has else "—"},
+            {"Performance": "Net Return", "Standard SMC Proxy — All Zones": f'{base_summary.get("net_equity_return_pct", 0):.2f}%' if base_has else "—", "Same Proxy + 7/7 Demand Gate": f'{gate_summary.get("net_equity_return_pct", 0):.2f}%' if gate_has else "—"},
+            {"Performance": "Max Drawdown", "Standard SMC Proxy — All Zones": f'{base_summary.get("max_drawdown_pct", 0):.2f}%' if base_has else "—", "Same Proxy + 7/7 Demand Gate": f'{gate_summary.get("max_drawdown_pct", 0):.2f}%' if gate_has else "—"},
         ])
-        st.markdown("**C2. Same-Data Long-only Comparison — All Setups vs 7/7 Demand Gate**")
+        st.markdown("**C2. Same-Data Long-only Comparison — All Zones vs 7/7 Demand Selection**")
         st.dataframe(comparison, use_container_width=True, hide_index=True)
-        st.caption("এটি একই causal Standard SMC proxy-এর ungated বনাম 7/7-gated তুলনা; এটিকে আলাদা Traditional SMC বনাম Universal SMC engine comparison বলা যাবে না।")
+        st.caption("Supply Zone উভয় পাশে Traditional SMC detector দিয়ে শনাক্ত ও গণনা করা হয়েছে; Supply-এর 7/7 gate নেই। নির্বাচিত Demand-এর সঙ্গে Supply-এর পূর্ণ BOS/CHoCH association এই proxy-তে এখনো বাস্তবায়িত নয়। তাই এই টেবিলটি একই causal SMC proxy-তে Demand 7/7 gate-এর প্রভাব দেখায়—পূর্ণ Traditional SMC Engine comparison নয়।")
 
     # Keep every result table after all Analysis Summary metrics.
     if trade_result and st.session_state.get("universal_smc_7of7_trade_symbol") == symbol:
