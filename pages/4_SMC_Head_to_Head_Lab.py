@@ -180,7 +180,7 @@ if result and meta.get("symbol") == symbol:
     base_diag = baseline.get("signal_diagnostics", {})
     gate_diag = gated.get("signal_diagnostics", {})
 
-    st.markdown("**D. Same LuxAlgo-style SMC Setup — Traditional vs 7/7 Demand Gate**")
+    st.markdown("**D. Final Performance Comparison — All Zones vs Demand 7/7 Qualification**")
     def _metric(summary, key, suffix="", digits=2):
         value = summary.get(key)
         if value is None:
@@ -191,17 +191,29 @@ if result and meta.get("symbol") == symbol:
             return "∞"
         return f"{value:.{digits}f}{suffix}" if isinstance(value, (int, float)) else str(value)
 
+    def _win_loss_counts(trades):
+        if trades is None or trades.empty or "Net Return %" not in trades.columns:
+            return 0, 0
+        returns = pd.to_numeric(trades["Net Return %"], errors="coerce").dropna()
+        return int((returns > 0).sum()), int((returns <= 0).sum())
+
+    base_wins, base_losses = _win_loss_counts(base_trades)
+    gate_wins, gate_losses = _win_loss_counts(gate_trades)
+    total_zones = int(len(zones))
     comparison = pd.DataFrame([
-        {"Performance": "Raw SMC Setup Signals", "Traditional SMC — All Setups": base_diag.get("raw_setup_signals", 0), "Same SMC + 7/7 Demand Gate": gate_diag.get("raw_setup_signals", 0)},
-        {"Performance": "Rejected by 7/7 Gate", "Traditional SMC — All Setups": "—", "Same SMC + 7/7 Demand Gate": gate_diag.get("filter_rejected_signals", 0)},
-        {"Performance": "Executed Trades", "Traditional SMC — All Setups": base_summary.get("trade_count", 0), "Same SMC + 7/7 Demand Gate": gate_summary.get("trade_count", 0)},
-        {"Performance": "Win Rate", "Traditional SMC — All Setups": _metric(base_summary, "win_rate_pct", "%", 1), "Same SMC + 7/7 Demand Gate": _metric(gate_summary, "win_rate_pct", "%", 1)},
-        {"Performance": "Profit Factor", "Traditional SMC — All Setups": _metric(base_summary, "profit_factor"), "Same SMC + 7/7 Demand Gate": _metric(gate_summary, "profit_factor")},
-        {"Performance": "Net Strategy Return", "Traditional SMC — All Setups": _metric(base_summary, "net_equity_return_pct", "%"), "Same SMC + 7/7 Demand Gate": _metric(gate_summary, "net_equity_return_pct", "%")},
-        {"Performance": "Maximum Drawdown", "Traditional SMC — All Setups": _metric(base_summary, "max_drawdown_pct", "%"), "Same SMC + 7/7 Demand Gate": _metric(gate_summary, "max_drawdown_pct", "%")},
+        {"Performance": "Total Identified Zones", "LuxAlgo-style SMC Engine": total_zones, "LuxAlgo-style SMC + Demand 7/7": total_zones},
+        {"Performance": "Demand Zones Selected", "LuxAlgo-style SMC Engine": int(len(demand)), "LuxAlgo-style SMC + Demand 7/7": int(len(qualified_demand))},
+        {"Performance": "Supply Zones Selected", "LuxAlgo-style SMC Engine": int(len(supply)), "LuxAlgo-style SMC + Demand 7/7": int(len(supply))},
+        {"Performance": "Total Trades", "LuxAlgo-style SMC Engine": int(base_summary.get("trade_count", len(base_trades))), "LuxAlgo-style SMC + Demand 7/7": int(gate_summary.get("trade_count", len(gate_trades)))},
+        {"Performance": "Winning Trades", "LuxAlgo-style SMC Engine": base_wins, "LuxAlgo-style SMC + Demand 7/7": gate_wins},
+        {"Performance": "Losing Trades", "LuxAlgo-style SMC Engine": base_losses, "LuxAlgo-style SMC + Demand 7/7": gate_losses},
+        {"Performance": "Win Rate", "LuxAlgo-style SMC Engine": _metric(base_summary, "win_rate_pct", "%", 1), "LuxAlgo-style SMC + Demand 7/7": _metric(gate_summary, "win_rate_pct", "%", 1)},
+        {"Performance": "Profit Factor", "LuxAlgo-style SMC Engine": _metric(base_summary, "profit_factor"), "LuxAlgo-style SMC + Demand 7/7": _metric(gate_summary, "profit_factor")},
+        {"Performance": "Net Return", "LuxAlgo-style SMC Engine": _metric(base_summary, "net_equity_return_pct", "%"), "LuxAlgo-style SMC + Demand 7/7": _metric(gate_summary, "net_equity_return_pct", "%")},
+        {"Performance": "Max Drawdown", "LuxAlgo-style SMC Engine": _metric(base_summary, "max_drawdown_pct", "%"), "LuxAlgo-style SMC + Demand 7/7": _metric(gate_summary, "max_drawdown_pct", "%")},
     ])
     st.dataframe(comparison, use_container_width=True, hide_index=True)
-    st.caption("A এবং B একই confirmed SMC signals, OB, next-session entry, stop, target, holding limit, fees ও risk sizing ব্যবহার করে। শুধু B-তে signal date-এ আগে থেকে confirmed এবং OB-এর সঙ্গে price-overlap থাকা 7/7 Demand Zone বাধ্যতামূলক। Supply Zone এই long-only entry filter-এর অংশ নয় এবং Supply-এর 7/7 gate নেই।")
+    st.caption("দুই কলামেই Total Identified Zones একই: সব শনাক্ত Demand + Supply Zone। Engine B-তে Demand selection শুধু 7/7 Qualified; Supply selection Engine A-এর মতোই সব Supply Zone—Supply-এর জন্য 7/7 বাধ্যতামূলক নয়। Trade execution-এ একই confirmed SMC signals, OB, next-session entry, stop, target, holding limit, fees ও risk sizing ব্যবহৃত হয়; 7/7 gate কেবল Demand-linked setup-এ প্রযোজ্য। Winning/Losing Trades Net Return % থেকে গণনা করা হয়েছে।")
 
     d1, d2, d3, d4 = st.columns(4)
     d1.metric("Baseline Signals", base_diag.get("raw_setup_signals", 0))
