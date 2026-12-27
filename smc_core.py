@@ -207,8 +207,8 @@ def identify_supply_demand_zones(data):
         "Leg-out Date", "Zone Date", "Base Candle Count", "Proximal",
         "Distal", "Leg-out Price Achievement", "Test Count",
         "Test Status", "Last Test Date", "Freshness Score", "Strength Score",
-        "Time at Base Score", "Core Score", "Core Qualification", "Forward Test Count",
-        "Forward Max Favorable Move %", "Forward Max Adverse Move %",
+        "Time at Base Score", "Core Score", "Core Qualification", "Forward Test Count", "Forward Freshness Score", "Forward Core Score",
+        "Forward Core Qualification", "Forward Max Favorable Move %", "Forward Max Adverse Move %",
     ]
     if len(x) < 3:
         return pd.DataFrame(columns=columns)
@@ -227,12 +227,6 @@ def identify_supply_demand_zones(data):
         base_count = base_end - base_start + 1
         leg_in_idx = base_start - 1
         leg_out_idx = base_end + 1
-
-        # The current approved time-at-base framework distinguishes 1-3 and 4-5;
-        # longer bases are retained as research candidates but not zone-qualified.
-        if base_count > 5:
-            i = base_end + 1
-            continue
 
         leg_in = x.iloc[leg_in_idx]
         leg_out = x.iloc[leg_out_idx]
@@ -264,17 +258,24 @@ def identify_supply_demand_zones(data):
             i = base_end + 1
             continue
 
-        # Causal Core score at zone formation; the gap-based strength route is
-        # excluded until the approved Gap Theory formula is implemented.
+        # Score at formation uses only candles available at confirmation.
+        # A gap-out is a leg-out candle opening beyond the complete base range.
         freshness_score = 3
-        strength_score = 1
+        gap_out = (
+            (zone_type == "Demand" and float(leg_out.Open) > base_high)
+            or (zone_type == "Supply" and float(leg_out.Open) < base_low)
+        )
+        strength_score = 2 if gap_out else 1
         next_idx = leg_out_idx + 1
-        if next_idx < len(x):
+        if not gap_out and next_idx < len(x):
             next_candle = x.iloc[next_idx]
-            same_direction = ((zone_type == "Demand" and float(next_candle.Close) > float(next_candle.Open)) or (zone_type == "Supply" and float(next_candle.Close) < float(next_candle.Open)))
+            same_direction = (
+                (zone_type == "Demand" and float(next_candle.Close) > float(next_candle.Open))
+                or (zone_type == "Supply" and float(next_candle.Close) < float(next_candle.Open))
+            )
             if same_direction and _is_exciting_candle(next_candle):
                 strength_score = 2
-        time_at_base_score = 2 if base_count <= 3 else 1
+        time_at_base_score = 2 if base_count <= 3 else (1 if base_count <= 5 else 0)
         core_score = freshness_score + strength_score + time_at_base_score
         core_qualification = "7/7 Qualified" if core_score == 7 else "Not 7/7"
         zone_confirm_idx = next_idx if strength_score == 2 else leg_out_idx
@@ -314,6 +315,10 @@ def identify_supply_demand_zones(data):
         else:
             test_status = "Repeatedly Tested"
 
+        forward_freshness_score = 3 if test_count == 0 else (1.5 if test_count == 1 else 0)
+        forward_core_score = forward_freshness_score + strength_score + time_at_base_score
+        forward_core_qualification = "7/7 Qualified" if forward_core_score == 7 else "Not 7/7"
+
         forward = x.iloc[zone_confirm_idx + 1:]
         if forward.empty:
             forward_favorable_pct = None
@@ -346,6 +351,9 @@ def identify_supply_demand_zones(data):
             "Core Score": core_score,
             "Core Qualification": core_qualification,
             "Forward Test Count": test_count,
+            "Forward Freshness Score": forward_freshness_score,
+            "Forward Core Score": forward_core_score,
+            "Forward Core Qualification": forward_core_qualification,
             "Forward Max Favorable Move %": forward_favorable_pct,
             "Forward Max Adverse Move %": forward_adverse_pct,
         })
