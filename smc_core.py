@@ -270,19 +270,23 @@ def identify_supply_demand_zones(data):
         for k in range(leg_out_idx + 1, len(x)):
             candle = x.iloc[k]
             if zone_type == "Demand":
+                if pending_touch:
+                    if float(candle.Close) > proximal:
+                        test_count += 1
+                        pending_touch = False
+                        last_test_date = candle.Date
+                    continue
                 if float(candle.Low) <= proximal:
                     pending_touch = True
-                if pending_touch and float(candle.Close) > proximal:
-                    test_count += 1
-                    pending_touch = False
-                    last_test_date = candle.Date
             else:
+                if pending_touch:
+                    if float(candle.Close) < proximal:
+                        test_count += 1
+                        pending_touch = False
+                        last_test_date = candle.Date
+                    continue
                 if float(candle.High) >= proximal:
                     pending_touch = True
-                if pending_touch and float(candle.Close) < proximal:
-                    test_count += 1
-                    pending_touch = False
-                    last_test_date = candle.Date
 
         if test_count == 0 and pending_touch:
             test_status = "Pending Test"
