@@ -5322,13 +5322,74 @@ def run_final_smc_dashboard(df, symbol):
 # 7. FINAL APP EXECUTION
 # ============================================================
 
+@st.dialog("🚀 Run Complete SMC Analysis", width="large")
+def show_formula_result_smc_analysis(symbol):
+    """Load this ticker's stored Supabase OHLCV and run the existing full SMC dashboard."""
+    st.markdown(f"### {symbol} — Complete SMC Analysis")
+    if not _storage.get("supabase"):
+        st.error("Supabase connection পাওয়া যায়নি। Historical Data সরাসরি Supabase থেকে Load করা সম্ভব হয়নি।")
+        return
+
+    try:
+        with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
+            stored_history = load_supabase_history(symbol)
+        if stored_history is None or stored_history.empty:
+            st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
+            return
+
+        stored_history = stored_history.copy()
+        if "Date" not in stored_history.columns:
+            st.error("Supabase Data-তে Date column নেই; SMC Analysis বন্ধ রাখা হয়েছে।")
+            return
+        stored_history["Date"] = pd.to_datetime(stored_history["Date"], utc=True, errors="coerce")
+        stored_history = stored_history.sort_values("Date").reset_index(drop=True)
+
+        valid_history, invalid_candles, separation_error = separate_invalid_ohlc_candles(stored_history)
+        if separation_error:
+            st.error(f"Historical Data validation failed: {separation_error}")
+            return
+        if valid_history.empty:
+            st.error("কোনো structurally valid OHLCV candle পাওয়া যায়নি।")
+            return
+
+        analysis_history, data_audit, data_warning = apply_verified_data_rules(valid_history, symbol)
+        if data_warning:
+            st.warning(data_warning)
+        is_valid, validation_message = validate_ohlcv_data(analysis_history)
+        if not is_valid:
+            st.error(f"Analysis Data validation failed: {validation_message}")
+            return
+        if len(analysis_history) < 60:
+            st.warning(f"এই Share-এ মাত্র {len(analysis_history)}টি valid candle আছে; SMC Analysis-এর ফল সীমিত হতে পারে.")
+
+        st.success(
+            f"Supabase থেকে {len(analysis_history):,} valid candles Load হয়েছে | "
+            f"Source rows: {len(stored_history):,} | Invalid excluded: {len(invalid_candles):,}"
+        )
+        st.caption(
+            f"Date range: {analysis_history['Date'].min().date()} to "
+            f"{analysis_history['Date'].max().date()}"
+        )
+        if not invalid_candles.empty:
+            with st.expander("Excluded invalid source candles", expanded=False):
+                st.dataframe(invalid_candles, use_container_width=True, hide_index=True)
+
+        st.session_state.selected_symbol = symbol
+        run_final_smc_dashboard(analysis_history, symbol)
+    except Exception as analysis_error:
+        st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
+
+
 st.divider()
 
 st.header(
     "🚀 Run Complete SMC Analysis"
 )
 
-if not st.session_state.historical_data.empty:
+_pending_formula_smc_symbol = st.session_state.pop("formula_run_smc_symbol", None)
+if _pending_formula_smc_symbol:
+    show_formula_result_smc_analysis(str(_pending_formula_smc_symbol).strip().upper())
+elif not st.session_state.historical_data.empty:
 
     final_symbol = st.session_state.selected_symbol
 
