@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 
 from smc_core import run_standard_smc_core
+from smc_backtest import run_smc_backtest
 from storage import load_supabase_history, load_r2_history, get_active_share_symbols
 
 st.set_page_config(page_title="Universal SMC Engine", page_icon="🧭", layout="wide")
@@ -119,6 +120,66 @@ if result and meta.get("symbol") == symbol:
     st.markdown("**C. Historical 7/7 Backward–Forward Test Results**")
     st.info("**Entry/Exit Logic:** Standard SMC Entry Setup তৈরি করবে এবং Standard SMC Exit Rule অনুসরণ করবে। তবে Entry নেওয়ার আগে Zone-কে অবশ্যই Formation-এর সময় 7/7 Core Qualification পেতে হবে। Zone 7/7 না হলে Entry নেওয়া যাবে না। 7/7 হলো বাধ্যতামূলক qualification gate—এটি নিজে Entry Signal নয়।")
     st.caption("এই অংশে সব শনাক্ত Zone-এর মধ্যে 7/7 at Formation Zone-গুলোর পরবর্তী price movement-এর গড় দেখানো হয়; এটি trade return বা Win Rate নয়।")
+
+    st.markdown("**C1. Historical SMC Trade Backtest — Formation-time 7/7 Gate**")
+    st.caption("Standard SMC baseline-এর Entry/Exit setup অপরিবর্তিত। শুধু নির্বাচিত Bullish Order Block-টি যদি Formation-এর সময় 7/7 Demand Zone-এর Base-এর সঙ্গে মিলে, তবেই Entry অনুমোদিত হবে।")
+    if st.button("Run Standard SMC + 7/7 Gate Backtest", type="primary"):
+        qualified_demand = zones.loc[
+            (zones["Zone Type"] == "Demand") &
+            (pd.to_numeric(zones["Core Score"], errors="coerce") == 7)
+        ].copy() if not zones.empty else pd.DataFrame()
+
+        def formation_7of7_gate(signal_i, ob_i, candles):
+            # Only zones already confirmed by the signal candle are eligible.
+            signal_date = pd.Timestamp(candles["Date"].iloc[signal_i])
+            ob_date = pd.Timestamp(candles["Date"].iloc[ob_i])
+            eligible = qualified_demand[
+                (pd.to_datetime(qualified_demand["Zone Date"], utc=True) <= signal_date) &
+                (pd.to_datetime(qualified_demand["Base Start"], utc=True) <= ob_date) &
+                (pd.to_datetime(qualified_demand["Base End"], utc=True) >= ob_date)
+            ]
+            return not eligible.empty
+
+        with st.spinner("Standard SMC setup অপরিবর্তিত রেখে Formation-time 7/7 gate-সহ historical trade test চলছে..."):
+            trade_result = run_smc_backtest(
+                x,
+                pivot_left=int(pivot_left),
+                pivot_right=int(pivot_right),
+                ob_lookback=int(ob_lookback),
+                sweep_window=10,
+                displacement_multiple=1.25,
+                target_r=2.0,
+                max_holding=30,
+                fee_pct_per_side=0.40,
+                entry_allowed=formation_7of7_gate,
+            )
+        st.session_state["universal_smc_7of7_trade_result"] = trade_result
+        st.session_state["universal_smc_7of7_trade_symbol"] = symbol
+
+    trade_result = st.session_state.get("universal_smc_7of7_trade_result")
+    if trade_result and st.session_state.get("universal_smc_7of7_trade_symbol") == symbol:
+        trade_summary = trade_result.get("summary", {})
+        trade_rows = trade_result.get("trades", pd.DataFrame())
+        diag = trade_result.get("signal_diagnostics", {})
+        t1, t2, t3, t4, t5 = st.columns(5)
+        t1.metric("Raw SMC Setups", diag.get("raw_setup_signals", 0))
+        t2.metric("Rejected: Not 7/7", diag.get("filter_rejected_signals", 0))
+        t3.metric("7/7 Gate Passed", diag.get("filter_passed_signals", 0))
+        t4.metric("Executed Trades", trade_summary.get("trade_count", 0))
+        t5.metric("Win Rate", f'{trade_summary.get("win_rate_pct", 0):.1f}%' if trade_summary.get("trade_count", 0) else "—")
+        if not trade_rows.empty:
+            r1, r2, r3, r4 = st.columns(4)
+            r1.metric("Profit Factor", f'{trade_summary.get("profit_factor", 0):.2f}')
+            r2.metric("Net Strategy Return", f'{trade_summary.get("net_equity_return_pct", 0):.2f}%')
+            r3.metric("Max Drawdown", f'{trade_summary.get("max_drawdown_pct", 0):.2f}%')
+            r4.metric("Average R", f'{trade_summary.get("average_r", 0):.2f}')
+            st.dataframe(trade_rows.sort_values("Entry Date", ascending=False), use_container_width=True, hide_index=True)
+            st.download_button("Download 7/7-gated SMC Trade Log CSV", trade_rows.to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_smc_7of7_trade_log.csv", mime="text/csv")
+        else:
+            st.warning(trade_summary.get("warning", "এই ডেটায় Formation-time 7/7 gate পাস করা কোনো SMC trade পাওয়া যায়নি।"))
+        st.caption("Backtest baseline: next-session-open entry; OB-low stop with existing buffer; 2R target; existing bearish-structure / max-holding exit; stop-first when SL and TP hit in the same daily candle; 0.40% fee per side; fixed 1% equity risk per trade. এটি research proxy, সম্পূর্ণ discretionary SMC execution নয়.")
+        st.warning("7/7 gate-এর score বর্তমান Universal SMC zone detector-এর formation score থেকে এসেছে। Gap Theory-এর পূর্ণ অনুমোদিত formula এখনো detector-এ সম্পূর্ণ যুক্ত নয়; তাই এই ফলাফলকে চূড়ান্ত Rule Book validation বলা যাবে না।")
+
     a1, a2, a3, a4, a5 = st.columns(5)
     a1.metric("Total Zones Tested", len(zones))
     a2.metric("7/7 at Formation", len(qualified_7))
