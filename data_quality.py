@@ -24,7 +24,9 @@ def _date_column(df: pd.DataFrame, date_col: str | None = None) -> str:
 
 def _load_metadata(metadata, required_columns):
     if metadata is None:
-        return pd.DataFrame(columns=required_columns)
+        # pandas requires an ordered sequence for the columns argument; callers
+        # intentionally pass sets for membership validation.
+        return pd.DataFrame(columns=sorted(required_columns))
     if isinstance(metadata, pd.DataFrame):
         frame = metadata.copy()
     else:
