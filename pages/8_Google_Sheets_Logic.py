@@ -482,23 +482,20 @@ if not live_frame.empty:
 else:
     dashboard = pd.DataFrame(columns=ALL_COLUMNS)
 
-formula_header_col, formula_remove_col = st.columns([5, 2], vertical_alignment="center")
-with formula_header_col:
-    st.subheader("Formula Results — Daily / Weekly / Monthly")
-with formula_remove_col:
-    if formula_symbols:
-        remove_col_symbol = st.selectbox(
-            "Share Remove",
-            options=formula_symbols,
-            key="formula_result_remove_symbol",
-            label_visibility="collapsed",
-        )
-        if st.button("🗑️ Remove", key="remove_formula_result_symbol", use_container_width=True):
-            st.session_state["formula_result_symbols"] = [
-                item for item in st.session_state["formula_result_symbols"]
-                if item != remove_col_symbol
-            ]
-            st.rerun()
+st.subheader("Formula Results — Daily / Weekly / Monthly")
+if formula_symbols:
+    st.caption("যে Share বাদ দিতে চান, সেই Share-এর পাশের Remove বাটনে চাপুন।")
+    for _remove_symbol in formula_symbols:
+        ticker_col, action_col = st.columns([5, 1], vertical_alignment="center")
+        with ticker_col:
+            st.write(f"**{_remove_symbol}**")
+        with action_col:
+            if st.button("🗑️ Remove", key=f"remove_formula_result::{_remove_symbol}", use_container_width=True):
+                st.session_state["formula_result_symbols"] = [
+                    item for item in st.session_state["formula_result_symbols"]
+                    if item != _remove_symbol
+                ]
+                st.rerun()
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে।")
 if dashboard.empty:
     st.info("Formula Results তৈরি করতে অন্তত একটি Share নির্বাচন করুন।")
