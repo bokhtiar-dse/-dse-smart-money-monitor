@@ -161,12 +161,14 @@ if result and meta.get("symbol") == symbol:
     st.subheader("7. Historical Backward–Forward 7/7 Test")
     st.caption("Backward score is calculated at each zone confirmation date using only information available by that close. Forward columns count completed proximal-touch-and-exit tests after confirmation; they are zone-behaviour observations, not trade Win Rate or Profit Factor.")
     if not zones.empty:
-        score_cols = ["Zone Type", "Pattern", "Zone Date", "Base Candle Count", "Freshness Score", "Strength Score", "Time at Base Score", "Core Score", "Core Qualification", "Forward Test Count", "Test Status", "Last Test Date"]
+        score_cols = ["Zone Type", "Pattern", "Zone Date", "Base Candle Count", "Freshness Score", "Strength Score", "Time at Base Score", "Core Score", "Core Qualification", "Forward Test Count", "Test Status", "Forward Max Favorable Move %", "Forward Max Adverse Move %", "Last Test Date"]
         st.dataframe(zones[score_cols].sort_values("Zone Date", ascending=False), use_container_width=True, hide_index=True)
-        b1, b2, b3 = st.columns(3)
+        b1, b2, b3, b4, b5 = st.columns(5)
         b1.metric("Total Zones Tested", len(zones))
         b2.metric("7/7 at Formation", len(qualified_7))
         b3.metric("7/7 Share", f"{(len(qualified_7) / len(zones) * 100):.1f}%" if len(zones) else "—")
+        b4.metric("7/7 Avg. Favorable Move", f"{qualified_7[\"Forward Max Favorable Move %\"].mean():.2f}%" if not qualified_7.empty and qualified_7[\"Forward Max Favorable Move %\"].notna().any() else "—")
+        b5.metric("7/7 Avg. Adverse Move", f"{qualified_7[\"Forward Max Adverse Move %\"].mean():.2f}%" if not qualified_7.empty and qualified_7[\"Forward Max Adverse Move %\"].notna().any() else "—")
         st.download_button("Download Backward–Forward Zone Test CSV", zones[score_cols].to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_zone_7of7_backward_forward.csv", mime="text/csv")
     else:
         st.info("এই শেয়ারে পরীক্ষার জন্য কোনো Demand/Supply Zone পাওয়া যায়নি।")
