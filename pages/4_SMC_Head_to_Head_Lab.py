@@ -11,8 +11,7 @@ from smc_bos_choch_head_to_head import run_bos_choch_head_to_head
 
 st.title("🧪 SMC_Head_to_Head_Lab")
 st.caption(
-    "Traditional BOS/CHoCH SMC বনাম BOS/CHoCH SMC + Demand 7/7 — "
-    "একই setup ও একই entry/exit logic দিয়ে পাশাপাশি পরীক্ষা।"
+    "Demand 7/7 Buy filter এবং Supply Sell Signal-ভিত্তিক long-only exit দিয়ে পাশাপাশি পরীক্ষা।"
 )
 
 # Standalone historical-data loader: the Lab can load a stored share without
@@ -219,7 +218,8 @@ st.caption(
     "Engine A: সব valid Demand + সব Supply setup। "
     "Engine B: Demand কেবল Entry-এর সময় ঠিক 7/7 হলে; Supply unfiltered। "
     "দুই Engine-এ confirmed BOS/CHoCH + linked Order Block logic একই। "
-    "Displacement বা Liquidity Sweep বাধ্যতামূলক filter নয়।"
+    "Demand 7/7 gate শুধু Buy-এর জন্য; Supply Bearish setup শুধু held share Sell/Close করবে। "
+    "Short Selling নেই; fixed 2R target নেই; OB stop-loss ও maximum holding safety exit বহাল।"
 )
 
 lab_col1, lab_col2, lab_col3, lab_col4 = st.columns(4)
@@ -234,10 +234,7 @@ with lab_col2:
         key="bos_lab_ob_lookback"
     )
 with lab_col3:
-    lab_target_r = st.number_input(
-        "Target R Multiple", min_value=1.0, max_value=5.0, value=2.0, step=0.25,
-        key="bos_lab_target_r"
-    )
+    st.metric("Profit Target", "Supply Sell Signal")
 with lab_col4:
     lab_max_holding = st.number_input(
         "Maximum Holding Sessions", min_value=1, max_value=120, value=30, step=1,
@@ -267,7 +264,6 @@ if st.button("▶ Run BOS/CHoCH Head-to-Head Test", key="run_bos_choch_head_to_h
             lab_zones = identify_supply_demand_zones(df)
             lab_result = run_bos_choch_head_to_head(
                 df, lab_engine, lab_zones,
-                target_r=float(lab_target_r),
                 max_holding=int(lab_max_holding),
                 fee_pct_per_side=float(lab_fee),
             )
