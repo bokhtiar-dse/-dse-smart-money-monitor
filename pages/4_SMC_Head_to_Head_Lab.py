@@ -150,6 +150,38 @@ if result and meta.get("symbol") == symbol:
         # Do not add an OB-price-overlap, OB-date-in-base, or new entry condition.
         zone_match_events = []
         zone_match_lookup = {}
+        zone_rejection_lookup = {}
+
+        def demand_zone_fresh_at_entry(zone, signal_i, candles):
+            """Check freshness using only candles known before the next-open entry."""
+            zone_date = pd.to_datetime(zone["Zone Date"], utc=True)
+            signal_date = pd.to_datetime(candles["Date"].iloc[signal_i], utc=True)
+            entry_i = signal_i + 1
+            if zone_date > signal_date or entry_i >= len(candles):
+                return False, "Zone was not confirmed before entry."
+
+            proximal = float(zone["Proximal"])
+            zone_pos = int(candles["Date"].searchsorted(zone_date, side="left"))
+            pending_touch = False
+
+            # Match the approved completed-test definition: proximal touch,
+            # followed by a later close back above the Demand proximal line.
+            for k in range(zone_pos + 1, signal_i + 1):
+                candle = candles.iloc[k]
+                if pending_touch:
+                    if float(candle["Close"]) > proximal:
+                        return False, "Demand Zone completed a test before entry."
+                    continue
+                if float(candle["Low"]) <= proximal:
+                    pending_touch = True
+
+            # The next session Open is the actual entry price. If it opens at
+            # or below the proximal line, the Demand Zone is no longer fresh
+            # at the instant the entry would be placed.
+            entry_open = float(candles["Open"].iloc[entry_i])
+            if entry_open <= proximal:
+                return False, "Entry-session Open already touched/entered the Demand Zone."
+            return True, "Fresh at entry."
 
         def formation_7of7_gate(signal_i, ob_i, candles):
             signal_date = pd.to_datetime(candles["Date"].iloc[signal_i], utc=True)
@@ -161,15 +193,37 @@ if result and meta.get("symbol") == symbol:
             if eligible.empty:
                 return False
 
-            # Bind each accepted setup to exactly one eligible zone: the
-            # latest 7/7 Demand Zone already confirmed by the signal close.
-            eligible = eligible.sort_values("Zone Date")
-            matched_zone = eligible.iloc[-1]
+            # Select the newest 7/7 Demand Zone that is still Fresh at the
+            # actual next-session entry point. No Supply 7/7 check is applied.
+            eligible = eligible.sort_values("Zone Date", ascending=False)
+            matched_zone = None
+            rejected = []
+            for _, candidate in eligible.iterrows():
+                is_fresh, freshness_reason = demand_zone_fresh_at_entry(
+                    candidate, signal_i, candles
+                )
+                if is_fresh:
+                    matched_zone = candidate
+                    break
+                rejected.append({
+                    "Zone ID": candidate["_Zone ID"],
+                    "Reason": freshness_reason,
+                })
+
+            if matched_zone is None:
+                for item in rejected:
+                    zone_rejection_lookup.setdefault(item["Zone ID"], []).append({
+                        "Signal Date": signal_date,
+                        "OB Date": pd.to_datetime(candles["Date"].iloc[ob_i], utc=True),
+                        "Reason": item["Reason"],
+                    })
+                return False
 
             event = {
                 "Signal Date": signal_date,
                 "OB Date": pd.to_datetime(candles["Date"].iloc[ob_i], utc=True),
                 "Matched Zone IDs": [matched_zone["_Zone ID"]],
+                "Entry Freshness": "Fresh",
             }
             zone_match_events.append(event)
             for zid in event["Matched Zone IDs"]:
@@ -243,8 +297,13 @@ if result and meta.get("symbol") == symbol:
         for _, zone in qualified_demand.iterrows():
             zid = zone["_Zone ID"] if "_Zone ID" in zone.index else None
             events = zone_match_lookup.get(zid, [])
+            rejected_events = zone_rejection_lookup.get(zid, [])
             event_keys = {(ev["Signal Date"], ev["OB Date"]) for ev in events}
-            if not events:
+            if not events and rejected_events:
+                status = "Rejected — Demand not Fresh"
+                reason = "; ".join(sorted(set(ev["Reason"] for ev in rejected_events)))
+                matched = "No"
+            elif not events:
                 status = "No matching SMC setup"
                 reason = "No Standard SMC bullish setup (liquidity sweep + BOS/CHoCH + displacement + OB) occurred after this zone formed."
                 matched = "No"
