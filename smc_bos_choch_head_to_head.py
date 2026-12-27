@@ -86,7 +86,15 @@ def _prepare_zone_records(data, zones):
         if not np.isfinite([proximal, distal, strength, time_base]).all():
             continue
         item = row.to_dict()
-        item["_confirm_i"] = int(zi)
+        # The current zone builder checks the following candle to decide whether
+        # a second exciting candle raises Strength from 1 to 2. When Strength=1,
+        # that following candle must also be completed before the zone is known.
+        # Move the causal confirmation forward one bar so an entry at that bar's
+        # open cannot use its not-yet-known OHLC values.
+        confirm_i = int(zi)
+        if strength == 1.0 and confirm_i + 1 < len(data):
+            confirm_i += 1
+        item["_confirm_i"] = confirm_i
         item["_low"] = min(proximal, distal)
         item["_high"] = max(proximal, distal)
         records.append(item)
