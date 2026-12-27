@@ -278,13 +278,14 @@ if result and meta.get("symbol") == symbol:
         trade_rows = trade_result.get("trades", pd.DataFrame())
         diag = trade_result.get("signal_diagnostics", {})
         zd = trade_result.get("zone_diagnostics", {})
-        t1, t2, t3, t4, t5, t6 = st.columns(6)
+        t1, t2, t3, t4, t5, t6, t7 = st.columns(7)
         t1.metric("7/7 Zones Total", zd.get("qualified_zones_total", 0))
         t2.metric("7/7 Demand Zones", zd.get("qualified_demand_zones", 0))
         t3.metric("Demand Zones Matched", zd.get("demand_zones_matched", 0))
-        t4.metric("No SMC Setup", zd.get("demand_zones_without_setup", 0))
-        t5.metric("Raw SMC Setups", diag.get("raw_setup_signals", 0))
-        t6.metric("7/7 Gate Passed", diag.get("filter_passed_signals", 0))
+        t4.metric("Demand Zones Traded", zd.get("demand_zones_traded", 0))
+        t5.metric("No SMC Setup", zd.get("demand_zones_without_setup", 0))
+        t6.metric("Raw SMC Setups", diag.get("raw_setup_signals", 0))
+        t7.metric("7/7 Gate Passed", diag.get("filter_passed_signals", 0))
 
         has_trades = not trade_rows.empty
         r1, r2, r3, r4, r5 = st.columns(5)
