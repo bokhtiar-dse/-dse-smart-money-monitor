@@ -319,6 +319,21 @@ except Exception as exc:
     quotes = pd.DataFrame()
     st.error(f"DSE live quote load failed: {str(exc)[:250]}")
 
+# Build a normalized ticker-to-live-quote lookup used by Formula Results and Zone Entry.
+code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code", "TradingCode"])
+price_col = find_col(quotes, ["LTP", "Last Traded Price", "Last Price", "Close", "Closing Price"])
+category_col = find_col(quotes, ["Category", "Market Category", "MarketClass"])
+sector_col = find_col(quotes, ["Sector", "Sector Name", "SectorName"])
+quote_map = {}
+if code_col is not None and not quotes.empty:
+    quote_frame = quotes.copy()
+    quote_frame[code_col] = quote_frame[code_col].astype(str).str.strip().str.upper()
+    quote_map = {
+        row[code_col]: row
+        for _, row in quote_frame.iterrows()
+        if row[code_col] and row[code_col] != "NAN"
+    }
+
 if not symbols and not quotes.empty:
     code_col = find_col(quotes, ["Trading Code", "Trading_Code", "Symbol", "Code"])
     if code_col:
