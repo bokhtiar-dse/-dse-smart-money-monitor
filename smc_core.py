@@ -206,7 +206,8 @@ def identify_supply_demand_zones(data):
         "Zone Type", "Pattern", "Base Start", "Base End", "Leg-in Date",
         "Leg-out Date", "Zone Date", "Base Candle Count", "Proximal",
         "Distal", "Leg-out Price Achievement", "Test Count",
-        "Test Status", "Last Test Date",
+        "Test Status", "Last Test Date", "Freshness Score", "Strength Score",
+        "Time at Base Score", "Core Score", "Core Qualification", "Forward Test Count",
     ]
     if len(x) < 3:
         return pd.DataFrame(columns=columns)
@@ -262,6 +263,20 @@ def identify_supply_demand_zones(data):
             i = base_end + 1
             continue
 
+        # Causal Core score at zone formation; the gap-based strength route is
+        # excluded until the approved Gap Theory formula is implemented.
+        freshness_score = 3
+        strength_score = 1
+        next_idx = leg_out_idx + 1
+        if next_idx < len(x):
+            next_candle = x.iloc[next_idx]
+            same_direction = ((zone_type == "Demand" and float(next_candle.Close) > float(next_candle.Open)) or (zone_type == "Supply" and float(next_candle.Close) < float(next_candle.Open)))
+            if same_direction and _is_exciting_candle(next_candle):
+                strength_score = 2
+        time_at_base_score = 2 if base_count <= 3 else 1
+        core_score = freshness_score + strength_score + time_at_base_score
+        core_qualification = "7/7 Qualified" if core_score == 7 else "Not 7/7"
+
         # Count completed tests: proximal touched, then a later close exits away
         # from the zone. Merely entering the zone is not a completed test.
         test_count = 0
@@ -312,6 +327,12 @@ def identify_supply_demand_zones(data):
             "Test Count": test_count,
             "Test Status": test_status,
             "Last Test Date": last_test_date,
+            "Freshness Score": freshness_score,
+            "Strength Score": strength_score,
+            "Time at Base Score": time_at_base_score,
+            "Core Score": core_score,
+            "Core Qualification": core_qualification,
+            "Forward Test Count": test_count,
         })
         i = base_end + 1
 
