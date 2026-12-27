@@ -4,6 +4,7 @@ import pandas as pd
 from smc_core import (
     liquidity_pools,
     order_blocks,
+    identify_supply_demand_zones,
     run_standard_smc_core,
 )
 
@@ -108,3 +109,49 @@ def test_universal_core_handles_empty_input():
     assert result["fvg"].empty
     assert result["liquidity"].empty
     assert result["order_blocks"].empty
+
+
+
+def test_demand_zone_db_r_and_completed_test_lifecycle():
+    data = pd.DataFrame({
+        "Date": pd.bdate_range("2025-01-01", periods=7, tz="UTC"),
+        "Open":   [12.0, 10.0, 10.0, 12.0, 10.5, 10.0, 10.0],
+        "High":   [12.5, 11.0, 11.2, 12.5, 11.0, 11.5, 11.0],
+        "Low":    [9.5, 9.5, 9.7, 9.8, 9.8, 10.1, 9.9],
+        "Close":  [10.0, 10.2, 10.1, 12.0, 10.0, 10.0, 10.5],
+        "Volume": [1000] * 7,
+    })
+    zones = identify_supply_demand_zones(data)
+    demand = zones.loc[zones["Zone Type"] == "Demand"]
+    assert len(demand) == 1
+    zone = demand.iloc[0]
+    assert zone["Pattern"] == "DBR"
+    assert zone["Proximal"] == 10.2
+    assert zone["Distal"] == 9.5
+    assert zone["Test Count"] == 2
+    assert zone["Test Status"] == "Repeatedly Tested"
+
+
+def test_supply_zone_rbd_and_fresh_status():
+    data = pd.DataFrame({
+        "Date": pd.bdate_range("2025-02-01", periods=4, tz="UTC"),
+        "Open":   [10.0, 12.0, 12.0, 10.0],
+        "High":   [10.5, 12.5, 12.2, 12.1],
+        "Low":    [9.5, 11.0, 10.8, 9.5],
+        "Close":  [12.0, 12.2, 12.1, 9.0],
+        "Volume": [1000] * 4,
+    })
+    zones = identify_supply_demand_zones(data)
+    supply = zones.loc[zones["Zone Type"] == "Supply"]
+    assert len(supply) == 1
+    zone = supply.iloc[0]
+    assert zone["Pattern"] == "RBD"
+    assert zone["Proximal"] == 12.0
+    assert zone["Distal"] == 12.5
+    assert zone["Test Count"] == 0
+    assert zone["Test Status"] == "Fresh"
+
+
+def test_zone_detection_handles_empty_and_short_data():
+    assert identify_supply_demand_zones(pd.DataFrame()).empty
+    assert identify_supply_demand_zones(sample_ohlcv(2)).empty
