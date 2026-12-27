@@ -344,8 +344,8 @@ if lab_result is not None and lab_result_symbol == str(symbol):
         trades = result_set.get("trades", pd.DataFrame())
         if trades is not None and not trades.empty:
             st.dataframe(trades, use_container_width=True, hide_index=True)
-            render_table_copy_button(trades, f"trades-{suffix if (suffix := ("traditional" if label.startswith("Traditional") else "demand_7of7")) else "trades"}-{symbol}")
             suffix = "traditional" if label.startswith("Traditional") else "demand_7of7"
+            render_table_copy_button(trades, f"trades-{suffix}-{symbol}")
             st.download_button(
                 f"Download {label} Trades CSV",
                 trades.to_csv(index=False).encode("utf-8"),
