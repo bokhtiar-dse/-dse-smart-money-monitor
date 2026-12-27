@@ -90,6 +90,8 @@ if result and meta.get("symbol") == symbol:
     zones = result["supply_demand_zones"]
     demand_zones = zones.loc[zones["Zone Type"] == "Demand"] if not zones.empty else zones
     supply_zones = zones.loc[zones["Zone Type"] == "Supply"] if not zones.empty else zones
+    qualified_7 = zones.loc[zones["Core Qualification"] == "7/7 Qualified"] if not zones.empty and "Core Qualification" in zones.columns else zones
+    non_7 = zones.loc[zones["Core Qualification"] != "7/7 Qualified"] if not zones.empty and "Core Qualification" in zones.columns else zones
     pd_state = result["premium_discount"]
 
     # Compact first-screen summary: run status, dataset, counts and Premium/Discount together.
@@ -106,9 +108,11 @@ if result and meta.get("symbol") == symbol:
     m3.metric("CHoCH Events", int(structure["CHoCH"].sum()) if not structure.empty else 0)
     m4.metric("FVGs", len(fvg))
     m5.metric("Order Blocks", len(obs))
-    z1, z2 = st.columns(2)
+    z1, z2, z3, z4 = st.columns(4)
     z1.metric("Demand Zones", len(demand_zones))
     z2.metric("Supply Zones", len(supply_zones))
+    z3.metric("7/7 Qualified Zones", len(qualified_7))
+    z4.metric("Non-7/7 Zones", len(non_7))
 
     st.markdown("**Premium / Discount**")
     p1, p2, p3, p4 = st.columns(4)
@@ -154,7 +158,20 @@ if result and meta.get("symbol") == symbol:
     else:
         st.info("এই ডেটায় অনুমোদিত RBD/DBD formation criteria অনুযায়ী কোনো Supply Zone পাওয়া যায়নি।")
 
-    st.subheader("7. Close Price")
+    st.subheader("7. Historical Backward–Forward 7/7 Test")
+    st.caption("Backward score is calculated at each zone confirmation date using only information available by that close. Forward columns count completed proximal-touch-and-exit tests after confirmation; they are zone-behaviour observations, not trade Win Rate or Profit Factor.")
+    if not zones.empty:
+        score_cols = ["Zone Type", "Pattern", "Zone Date", "Base Candle Count", "Freshness Score", "Strength Score", "Time at Base Score", "Core Score", "Core Qualification", "Forward Test Count", "Test Status", "Last Test Date"]
+        st.dataframe(zones[score_cols].sort_values("Zone Date", ascending=False), use_container_width=True, hide_index=True)
+        b1, b2, b3 = st.columns(3)
+        b1.metric("Total Zones Tested", len(zones))
+        b2.metric("7/7 at Formation", len(qualified_7))
+        b3.metric("7/7 Share", f"{(len(qualified_7) / len(zones) * 100):.1f}%" if len(zones) else "—")
+        st.download_button("Download Backward–Forward Zone Test CSV", zones[score_cols].to_csv(index=False).encode("utf-8"), file_name=f"{symbol}_zone_7of7_backward_forward.csv", mime="text/csv")
+    else:
+        st.info("এই শেয়ারে পরীক্ষার জন্য কোনো Demand/Supply Zone পাওয়া যায়নি।")
+
+    st.subheader("8. Close Price")
     if not x.empty:
         st.line_chart(x.set_index("Date")["Close"])
 
@@ -163,7 +180,7 @@ if result and meta.get("symbol") == symbol:
         file_name=f"{symbol}_universal_smc_structure.csv", mime="text/csv"
     )
     st.caption(
-        "গুরুত্বপূর্ণ সীমাবদ্ধতা: এটি Standard SMC diagnostic core। EQH/EQL ও Premium/Discount-এর "
+        "7/7 গবেষণার সীমাবদ্ধতা: Freshness 3/3 এবং Time-at-Base score প্রয়োগ করা হয়েছে; Strength 2/2 পেতে base-এর পরপর দুইটি একই দিকের exciting candle দিয়ে confirmation ধরা হয়েছে। Gap-ভিত্তিক Strength 2/2 এখনো বাদ, কারণ Gap Theory start formula আলাদাভাবে সম্পূর্ণভাবে যুক্ত হয়নি। অতএব এটি পূর্ণ Rule Book-এর চূড়ান্ত validation নয়। Forward test এখনো zone retest behaviour; কোনো entry/exit rule অনুমোদিত না থাকায় Win Rate/PF হিসাব করা হচ্ছে না.\n\nগুরুত্বপূর্ণ সীমাবদ্ধতা: এটি Standard SMC diagnostic core। EQH/EQL ও Premium/Discount-এর "
         "কিছু threshold গবেষণামূলক parameter। এটি নিজে থেকে validated buy/sell signal বা লাভের নিশ্চয়তা দেয় না।"
     )
 else:
