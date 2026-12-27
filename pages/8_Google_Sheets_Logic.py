@@ -480,6 +480,65 @@ if selected:
         output_rows.append(out)
 
     dashboard = pd.DataFrame(output_rows, columns=ALL_COLUMNS)
+    # ------------------------------------------------------------------
+    # PERMANENT-STYLE SUMMARY VIEW (currently reflects loaded/manual zones)
+    # ------------------------------------------------------------------
+    st.subheader("📊 Zone & Market Summary Dashboard")
+    summary_options = ["All Shares"] + sorted(dashboard["Stock Ticker"].dropna().astype(str).unique().tolist())
+    summary_choice = st.selectbox(
+        "Summary Share Filter",
+        options=summary_options,
+        index=0,
+        help="একটি Share নির্বাচন করলে শুধু তার বিশ্লেষণ; All Shares হলে বর্তমানে Formula Results-এ থাকা সব Share-এর মোট হিসাব।",
+        key="zone_summary_share_filter",
+    )
+    summary_frame = dashboard.copy()
+    if summary_choice != "All Shares":
+        summary_frame = summary_frame[summary_frame["Stock Ticker"] == summary_choice]
+
+    summary_counts = {"Demand": 0, "Supply": 0, "Demand Broken": 0, "Supply Broken": 0,
+                      "Inside Demand": 0, "Inside Supply": 0}
+    timeframe_rows = []
+    for tf in TIMEFRAMES:
+        tf_demand = tf_supply = tf_demand_broken = tf_supply_broken = 0
+        for _, row in summary_frame.iterrows():
+            sym = row["Stock Ticker"]
+            zdata = all_zone_data.get((sym, tf), {"demand": [], "supply": []})
+            dz, sz = zdata["demand"], zdata["supply"]
+            tf_demand += len(dz)
+            tf_supply += len(sz)
+            price_now = as_number(row["Current Price"])
+            if not pd.isna(price_now) and price_now > 0:
+                # Current boundary-crossing is a live indicator, not a persisted break event.
+                if dz and price_now < min(z["low"] for z in dz):
+                    tf_demand_broken += 1
+                if sz and price_now > max(z["high"] for z in sz):
+                    tf_supply_broken += 1
+                if any(z["low"] <= price_now <= z["high"] for z in dz):
+                    summary_counts["Inside Demand"] += 1
+                if any(z["low"] <= price_now <= z["high"] for z in sz):
+                    summary_counts["Inside Supply"] += 1
+        summary_counts["Demand"] += tf_demand
+        summary_counts["Supply"] += tf_supply
+        summary_counts["Demand Broken"] += tf_demand_broken
+        summary_counts["Supply Broken"] += tf_supply_broken
+        timeframe_rows.append({
+            "Timeframe": tf, "Demand Zones": tf_demand, "Supply Zones": tf_supply,
+            "Demand Below-Boundary": tf_demand_broken, "Supply Above-Boundary": tf_supply_broken,
+        })
+
+    metric_cols = st.columns(4)
+    metric_cols[0].metric("Total Demand Zones", f'{summary_counts["Demand"]:,}')
+    metric_cols[1].metric("Total Supply Zones", f'{summary_counts["Supply"]:,}')
+    metric_cols[2].metric("Demand Below Boundary", f'{summary_counts["Demand Broken"]:,}')
+    metric_cols[3].metric("Supply Above Boundary", f'{summary_counts["Supply Broken"]:,}')
+    st.dataframe(pd.DataFrame(timeframe_rows), use_container_width=True, hide_index=True)
+    st.caption(
+        "নোট: Below/Above Boundary হলো বর্তমান Live Price-এর সঙ্গে zone boundary তুলনা। "
+        "এটি এখনো স্থায়ী Broken Event নয়; আপনার নির্দিষ্ট Break Point, Supabase persistence "
+        "এবং Trend-at-break সংরক্ষণ যুক্ত হলে প্রকৃত Broken History দেখাবে।"
+    )
+
     st.subheader("Formula Results — Daily / Weekly / Monthly")
     st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে।")
     st.dataframe(dashboard, use_container_width=True, hide_index=True)
