@@ -58,7 +58,7 @@ def as_number(value):
         return np.nan
 
 def zone_label(price, demand, supply, threshold):
-    if pd.notna(demand):
+    if demand is not None:
         p, d = float(demand["Proximal"]), float(demand["Distal"])
         upper, lower = max(p, d), min(p, d)
         if lower <= price <= upper:
@@ -71,7 +71,7 @@ def zone_label(price, demand, supply, threshold):
     else:
         demand_status = "Demand Zone N/A"
 
-    if pd.notna(supply):
+    if supply is not None:
         p, d = float(supply["Proximal"]), float(supply["Distal"])
         upper, lower = max(p, d), min(p, d)
         if price > upper:
