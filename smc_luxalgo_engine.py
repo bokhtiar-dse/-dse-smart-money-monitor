@@ -324,7 +324,7 @@ def _previous_period_levels(x: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame(columns=cols)
     z = x.set_index("Date")
     frames = []
-    for period, rule in [("Daily", "D"), ("Weekly", "W-FRI"), ("Monthly", "M")]:
+    for period, rule in [("Daily", "D"), ("Weekly", "W-FRI"), ("Monthly", "ME")]:
         grouped = z.resample(rule).agg(High=("High", "max"), Low=("Low", "min"))
         prev = grouped.shift(1).dropna()
         if prev.empty:
