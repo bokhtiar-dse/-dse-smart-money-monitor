@@ -453,6 +453,18 @@ def _edit_formula_result_row():
     if 0 <= row_index < len(row_symbols):
         st.session_state["zone_entry_symbol"] = row_symbols[row_index]
 
+def _run_formula_result_smc_row():
+    click = st.session_state.get("formula_result_run_smc_click")
+    row_symbols = st.session_state.get("formula_result_row_symbols", [])
+    if click is None:
+        return
+    try:
+        row_index = int(click["row"])
+    except (KeyError, TypeError, ValueError):
+        return
+    if 0 <= row_index < len(row_symbols):
+        st.session_state["formula_run_smc_symbol"] = row_symbols[row_index]
+
 
 @st.dialog("Zone Entry", width="large")
 def show_zone_entry(symbol):
@@ -548,8 +560,9 @@ if dashboard.empty:
 else:
     # Keep a stable row-to-symbol map for the Edit button callback.
     st.session_state["formula_result_row_symbols"] = dashboard["Stock Ticker"].astype(str).tolist()
-    # Keep the Edit action permanently beside the ticker, as requested.
+    # Keep Edit immediately beside the ticker and add a per-share SMC runner.
     dashboard.insert(1, "Edit", "✏️ Edit")
+    dashboard.insert(2, "Run SMC", "🚀 Run SMC")
     st.dataframe(
         dashboard,
         use_container_width=True,
@@ -561,12 +574,21 @@ else:
                 type="secondary",
                 on_click=_edit_formula_result_row,
                 key="formula_result_edit_click",
-            )
+            ),
+            "Run SMC": st.column_config.ButtonColumn(
+                "Run SMC",
+                help="Supabase-এর সংরক্ষিত Historical Data দিয়ে এই Share-এর Complete SMC Analysis চালান।",
+                type="primary",
+                on_click=_run_formula_result_smc_row,
+                key="formula_result_run_smc_click",
+            ),
         },
     )
+    if st.session_state.get("formula_run_smc_symbol"):
+        st.switch_page("app.py")
     st.download_button(
         "⬇️ Download Market Dashboard CSV",
-        dashboard.drop(columns=["Edit"]).to_csv(index=False).encode("utf-8-sig"),
+        dashboard.drop(columns=["Edit", "Run SMC"]).to_csv(index=False).encode("utf-8-sig"),
         "dse_market_dashboard.csv",
         "text/csv",
     )
