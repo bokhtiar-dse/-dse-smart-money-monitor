@@ -268,6 +268,8 @@ with c2:
 if refresh:
     load_dse_quotes.clear()
     load_dse_symbols.clear()
+    fetch_market_category.clear()
+    fetch_market_sector.clear()
     st.rerun()
 
 if selected:
