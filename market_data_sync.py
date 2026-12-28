@@ -91,7 +91,9 @@ def _get_verified_same_day_open(symbol, trade_date):
     history = normalize_dse_history(history_raw, default_symbol=symbol)
     history = history[history["Date"].eq(trade_date)]
     if history.empty:
-        return None
+        # lru_cache does not retain exceptions, so a later poll can retry once
+        # DSE publishes the same-day historical Open.
+        raise LookupError(f"No verified same-day Open for {symbol} on {trade_date}")
     return float(history.iloc[-1]["Open"])
 
 
@@ -167,8 +169,9 @@ def get_live_daily_candle(symbol):
     # this exact date and symbol. Never infer Open from LTP or yesterday's close.
     opening = number("open", "day_open", "opening_price")
     if opening is None:
-        opening = _get_verified_same_day_open(symbol, today.isoformat())
-        if opening is None:
+        try:
+            opening = _get_verified_same_day_open(symbol, today.isoformat())
+        except LookupError:
             return empty
 
     if any(value is None for value in (opening, ltp, high, low, volume)):
