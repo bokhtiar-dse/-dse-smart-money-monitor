@@ -2,6 +2,7 @@ import base64
 import json
 import os
 import numpy as np
+import pandas as pd
 import streamlit.components.v1 as components
 from plotly.utils import PlotlyJSONEncoder
 
@@ -13,7 +14,10 @@ _chart_component = components.declare_component(
 _HTML = r"""
 <div id="lwc" style="background:#ffffff;color:#222;height:100%">
 <style>
-#lwc{font-family:Arial,sans-serif;box-sizing:border-box}\n#lwc #chart-toolbar{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:30;width:100%;min-height:44px;box-sizing:border-box;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;background:#fff;border-bottom:1px solid #d1d5db;overflow:visible}\n#lwc #chart-toolbar select,#lwc #chart-toolbar button{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto}\n#lwc #chart-toolbar optgroup{font-weight:700}
+#lwc{font-family:Arial,sans-serif;box-sizing:border-box}
+#lwc #chart-toolbar{display:flex!important;visibility:visible!important;opacity:1!important;position:relative;z-index:30;width:100%;min-height:44px;box-sizing:border-box;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;background:#fff;border-bottom:1px solid #d1d5db;overflow:visible}
+#lwc #chart-toolbar select,#lwc #chart-toolbar button{display:inline-flex!important;visibility:visible!important;opacity:1!important;flex:0 0 auto}
+#lwc #chart-toolbar optgroup{font-weight:700}
 #lwc button{background:#202631;color:#eee;border:1px solid #465164;border-radius:4px;padding:6px 9px;cursor:pointer}
 #lwc button.tf.active{background:#2563eb;border-color:#60a5fa}
 #lwc:fullscreen{padding:8px;box-sizing:border-box;width:100vw;height:100vh;overflow:hidden}
