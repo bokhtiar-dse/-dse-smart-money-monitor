@@ -478,18 +478,18 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
                 "rgb(128,0,128)", "rgba(128,0,128"
             )
         )
-        is_zone = group_name == "Demand / Supply Zones" or bool(zone_label) or is_purple_zone or (
-            shape.get("type") == "rect" and (
-                "34,197,94" in color_hint or "239,68,68" in color_hint
-                or "#22c55e" in color_hint or "#ef4444" in color_hint
-            )
-        )
+        # All source chart rectangles in this SMC chart are zone rectangles.
+        # Route every rectangle to the translucent canvas renderer; never pass
+        # the original Plotly rectangle to DrawingManager (which paints purple).
+        is_zone = shape.get("type") == "rect" or group_name == "Demand / Supply Zones" or bool(zone_label)
         is_fvg = group_name == "Fair Value Gaps (FVG)"
         if is_zone:
             if None not in (x0, x1, y0, y1):
                 is_supply = zone_label == "SUPPLY" or (
-                    "239,68,68" in color_hint or "#ef4444" in color_hint
-                    or "255,0,0" in color_hint
+                    not zone_label and any(token in color_hint for token in (
+                        "239,68,68", "#ef4444", "255,0,0", "128,0,128",
+                        "purple", "#800080", "147,51,234", "#9333ea"
+                    ))
                 )
                 zone_rectangles.append({
                     "x0": x0, "x1": x1, "y0": y0, "y1": y1,
