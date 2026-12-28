@@ -813,7 +813,11 @@ else:
         ) if not _quote_frame.empty else None
         _change_col = find_col(
             _quote_frame,
-            ["Change", "Ch%", "Change %", "Percent Change", "Change Percent"],
+            ["Ch%", "Change %", "Percent Change", "Change Percent"],
+        ) if not _quote_frame.empty else None
+        _ycp_col = find_col(
+            _quote_frame,
+            ["YCP", "Yesterday Close", "Previous Close"],
         ) if not _quote_frame.empty else None
 
         _quote_lookup = {}
@@ -823,10 +827,16 @@ else:
                 if not _quote_code:
                     continue
                 _last_value = _quote_row.get(_last_col) if _last_col else None
+                _last_number = as_number(_last_value) if _last_value is not None else np.nan
                 _change_value = _quote_row.get(_change_col) if _change_col else None
+                _change_number = as_number(_change_value) if _change_value is not None else np.nan
+                if pd.isna(_change_number) and _ycp_col and not pd.isna(_last_number):
+                    _ycp_number = as_number(_quote_row.get(_ycp_col))
+                    if not pd.isna(_ycp_number) and _ycp_number > 0:
+                        _change_number = (_last_number - _ycp_number) / _ycp_number * 100
                 _quote_lookup[_quote_code] = {
-                    "Last": as_number(_last_value) if _last_value is not None else np.nan,
-                    "Ch%": as_number(_change_value) if _change_value is not None else np.nan,
+                    "Last": _last_number,
+                    "Ch%": _change_number,
                 }
 
         _watch_rows = []
