@@ -105,30 +105,42 @@ def get_live_daily_candle(symbol):
     today = datetime.now(timezone.utc).astimezone(
         __import__("zoneinfo").ZoneInfo("Asia/Dhaka")
     ).date()
-    history_raw = get_historical_data(today.isoformat(), today.isoformat(), symbol)
-    history = normalize_dse_history(history_raw, default_symbol=symbol)
-    history = history[history["Date"].eq(today.isoformat())]
-    if history.empty:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
-
     quote = quote_frame.copy() if isinstance(quote_frame, pd.DataFrame) else pd.DataFrame(quote_frame)
     quote.columns = [str(column).strip().lower() for column in quote.columns]
-    if "symbol" in quote.columns:
-        quote = quote[quote["symbol"].astype(str).str.upper().eq(symbol)]
+    symbol_column = next((name for name in ("symbol", "code", "trading_code") if name in quote.columns), None)
+    if symbol_column:
+        quote = quote[quote[symbol_column].astype(str).str.strip().str.upper().eq(symbol)]
     if quote.empty:
         return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
     q = quote.iloc[0]
 
-    def number(name):
-        try:
-            value = float(q[name])
-            return value if math.isfinite(value) else None
-        except (KeyError, TypeError, ValueError):
-            return None
+    def number(*names):
+        for name in names:
+            try:
+                value = float(q[name])
+                if math.isfinite(value):
+                    return value
+            except (KeyError, TypeError, ValueError):
+                continue
+        return None
 
-    ltp, high, low, volume = (number(key) for key in ("ltp", "high", "low", "volume"))
-    opening = float(history.iloc[-1]["Open"])
-    if any(value is None for value in (ltp, high, low, volume)):
+    ltp = number("ltp", "last_price", "last")
+    high = number("high", "day_high")
+    low = number("low", "day_low")
+    volume = number("volume", "vol", "total_volume")
+    opening = number("open", "day_open")
+
+    # Some live quote payloads omit Open. In that case, use only the
+    # exchange's same-day historical Open; never substitute YCP or infer it.
+    if opening is None:
+        history_raw = get_historical_data(today.isoformat(), today.isoformat(), symbol)
+        history = normalize_dse_history(history_raw, default_symbol=symbol)
+        history = history[history["Date"].eq(today.isoformat())]
+        if history.empty:
+            return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+        opening = float(history.iloc[-1]["Open"])
+
+    if any(value is None for value in (opening, ltp, high, low, volume)):
         return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
     if opening <= 0 or ltp <= 0 or high < max(opening, ltp) or low > min(opening, ltp) or high < low or volume < 0:
         return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
