@@ -3294,16 +3294,22 @@ def create_smc_chart(
     if show_supply_demand_zones:
         core_zones = identify_supply_demand_zones(full_data)
         if core_zones is not None and not core_zones.empty:
+            # Normalize detector dates to timezone-naive UTC before comparing
+            # them with the chart's (timezone-naive) candle dates.
+            chart_start_utc = pd.to_datetime(start_date, utc=True).tz_convert(None)
+            chart_end_utc = pd.to_datetime(end_date, utc=True).tz_convert(None)
+            zone_dates_utc = pd.to_datetime(
+                core_zones["Zone Date"], utc=True
+            ).dt.tz_convert(None)
             visible_core_zones = core_zones[
-                pd.to_datetime(core_zones["Zone Date"]).between(
-                    pd.to_datetime(start_date), pd.to_datetime(end_date)
-                )
+                zone_dates_utc.between(chart_start_utc, chart_end_utc)
             ].tail(20)
             for _, zone in visible_core_zones.iterrows():
                 is_demand = str(zone["Zone Type"]).strip().lower() == "demand"
                 zone_color = "#2E8B57" if is_demand else "#C62828"
                 zone_fill = "rgba(144,238,144,0.16)" if is_demand else "rgba(255,160,160,0.16)"
-                zone_start = max(pd.to_datetime(zone["Base Start"]), pd.to_datetime(start_date))
+                base_start_utc = pd.to_datetime(zone["Base Start"], utc=True).tz_convert(None)
+                zone_start = max(base_start_utc, chart_start_utc)
                 zone_low = min(float(zone["Proximal"]), float(zone["Distal"]))
                 zone_high = max(float(zone["Proximal"]), float(zone["Distal"]))
                 fig.add_shape(
