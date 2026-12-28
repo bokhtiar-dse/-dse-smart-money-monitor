@@ -238,16 +238,18 @@ function drawOverlayLabels(){
    const x=chart.timeScale().timeToCoordinate(item.time),y=candle.priceToCoordinate(item.price);
    if(x==null||y==null||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>rect.width||y<0||y>rect.height)continue;
    const txt=item.text.slice(0,30);
-   const left=Math.min(Math.max(2,x+5),Math.max(2,rect.width-labelCtx.measureText(txt).width-2));
-   const top=Math.min(Math.max(12,y-8),Math.max(12,rect.height-4));
-   // Text only: no filled badge or border, so candles remain unobstructed.
+   const isStructureLabel=item.group==="BOS"||item.group==="CHoCH";
+   const labelX=isStructureLabel?x:Math.min(Math.max(2,x+5),Math.max(2,rect.width-labelCtx.measureText(txt).width-2));
+   const labelY=Math.min(Math.max(12,y-(isStructureLabel?10:8)),Math.max(12,rect.height-4));
+   // Center BOS/CHoCH text directly over its own break-point marking.
    labelCtx.save();
    labelCtx.font="bold 13px Arial";
    labelCtx.textBaseline="middle";
+   labelCtx.textAlign=isStructureLabel?"center":"left";
    labelCtx.shadowColor="rgba(255,255,255,.9)";
    labelCtx.shadowBlur=2;
    labelCtx.fillStyle=item.color||"#F59E0B";
-   labelCtx.fillText(txt,left,top);
+   labelCtx.fillText(txt,labelX,labelY);
    labelCtx.restore();
   }
  });
