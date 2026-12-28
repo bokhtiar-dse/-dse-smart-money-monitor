@@ -786,8 +786,34 @@ else:
             timeframe=_chart_timeframe,
         )
 
+    st.markdown(
+        """
+        <style>
+        /* Keep the All Shares watchlist pinned beside the chart while scrolling. */
+        div.st-key-main_app_advanced_smc_sidebar {
+            position: sticky;
+            top: 3.75rem;
+            align-self: flex-start;
+            height: calc(100vh - 4.5rem);
+            overflow-y: auto;
+            overflow-x: hidden;
+            z-index: 20;
+            background: var(--secondary-background-color);
+            border: 1px solid rgba(128, 128, 128, 0.28);
+            border-radius: 8px;
+            padding: 0.55rem;
+        }
+        div.st-key-main_app_advanced_smc_sidebar [data-testid="stDataFrame"] {
+            width: 100%;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+
     with _chart_right:
-        st.markdown("### All Shares")
+        with st.container(key="main_app_advanced_smc_sidebar"):
+            st.markdown("### All Shares")
         st.selectbox(
             "Market",
             options=["All"],
