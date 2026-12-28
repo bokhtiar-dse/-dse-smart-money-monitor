@@ -21,7 +21,7 @@ _HTML = r"""
 #lwc #chart-wrap{flex:1;min-width:0;height:100%}
 #lwc #chart{height:100%;width:100%}
 #lwc .workspace{position:relative}
-#lwc #performance-panel{display:none;position:absolute;z-index:12;top:8px;right:8px;width:270px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
+#lwc #performance-panel{display:none;position:absolute;z-index:12;top:8px;right:8px;width:270px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);color:#f3f4f6;border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
 #lwc #indicators-panel{display:none;position:absolute;z-index:13;top:8px;left:8px;width:245px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
 #lwc #indicators-panel.open{display:block}
 #lwc #indicators-panel header{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
@@ -32,7 +32,7 @@ _HTML = r"""
 #lwc .perf-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #303a49}
 #lwc .perf-row span:last-child{font-variant-numeric:tabular-nums;color:#dbeafe;text-align:right}
 #lwc .perf-note{color:#9ca3af;font-size:10px;margin-top:7px;line-height:1.4}
-#lwc #shares-panel{display:none;flex:0 0 285px;min-width:220px;max-width:36vw;box-sizing:border-box;background:#151b25;border:1px solid #394456;border-radius:6px;margin-left:8px;overflow:hidden;flex-direction:column}
+#lwc #shares-panel{display:none;flex:0 0 285px;min-width:220px;max-width:36vw;box-sizing:border-box;background:#151b25;color:#f3f4f6;border:1px solid #394456;border-radius:6px;margin-left:8px;overflow:hidden;flex-direction:column}
 #lwc #shares-panel.open{display:flex}
 #lwc #shares-panel header{padding:10px;border-bottom:1px solid #394456;font-weight:700}
 #lwc #share-search{box-sizing:border-box;width:calc(100% - 16px);margin:8px;padding:7px;background:#0e1117;color:#eee;border:1px solid #465164;border-radius:4px}
