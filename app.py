@@ -748,15 +748,27 @@ else:
     _chart_timeframe = "Daily"
 
     if "main_app_advanced_smc_sidebar_open" not in st.session_state:
-        st.session_state["main_app_advanced_smc_sidebar_open"] = False
+        st.session_state["main_app_advanced_smc_sidebar_open"] = True
 
-    if st.session_state["main_app_advanced_smc_fullscreen"]:
-        if st.session_state["main_app_advanced_smc_sidebar_open"]:
-            _chart_left, _chart_right = st.columns([5.2, 1.25], gap="small")
-        else:
-            _chart_left, _chart_right = st.columns([6.1, 0.35], gap="small")
-    else:
+    # Hidden Streamlit event target controlled by the chart-toolbar button.
+    st.button("Toggle All Shares", key="main_app_advanced_smc_toolbar_toggle", help="Chart Toolbar থেকে All Shares খুলুন/বন্ধ করুন")
+    st.markdown(
+        """
+        <style>
+        div.st-key-main_app_advanced_smc_toolbar_toggle {
+            position: absolute !important;
+            width: 1px !important; height: 1px !important;
+            opacity: 0 !important; overflow: hidden !important;
+            pointer-events: none !important; z-index: -1 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    if st.session_state["main_app_advanced_smc_sidebar_open"]:
         _chart_left, _chart_right = st.columns([5.2, 1.25], gap="small")
+    else:
+        _chart_left, _chart_right = st.columns([6.1, 0.35], gap="small")
 
     with _chart_left:
         # Initial data is Daily; D/W/M/6M switching is handled inside the chart toolbar.
@@ -784,7 +796,7 @@ else:
             timeframe=_chart_timeframe,
         )
 
-    if (not st.session_state["main_app_advanced_smc_fullscreen"]) or st.session_state["main_app_advanced_smc_sidebar_open"]:
+    if st.session_state["main_app_advanced_smc_sidebar_open"]:
         st.markdown(
             """
             <style>
@@ -811,15 +823,11 @@ else:
         )
 
     with _chart_right:
-        if st.session_state["main_app_advanced_smc_fullscreen"] and not st.session_state["main_app_advanced_smc_sidebar_open"]:
+        if not st.session_state["main_app_advanced_smc_sidebar_open"]:
             if st.button("‹", key="main_app_advanced_smc_open_sidebar", help="All Shares খুলুন"):
                 st.session_state["main_app_advanced_smc_sidebar_open"] = True
                 st.rerun()
         else:
-            if st.session_state["main_app_advanced_smc_fullscreen"]:
-                if st.button("›", key="main_app_advanced_smc_close_sidebar", help="All Shares লুকান"):
-                    st.session_state["main_app_advanced_smc_sidebar_open"] = False
-                    st.rerun()
             with st.container(key="main_app_advanced_smc_sidebar"):
                 st.markdown("### All Shares")
                 st.selectbox(
