@@ -450,24 +450,35 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
                 label = str(annotation.get("text") or "").strip().upper()
                 if label not in ("DEMAND", "SUPPLY"):
                     continue
-                same_start = str(annotation.get("x")) == str(x0)
                 try:
-                    same_start = same_start or (
-                        pd.to_datetime(annotation.get("x")) == pd.to_datetime(x0)
+                    ax = pd.to_datetime(annotation.get("x"))
+                    sx0, sx1 = sorted((pd.to_datetime(x0), pd.to_datetime(x1)))
+                    annotation_in_time = sx0 <= ax <= sx1
+                except (TypeError, ValueError):
+                    annotation_in_time = str(annotation.get("x")) == str(x0)
+                try:
+                    ay = float(annotation.get("y"))
+                    low_y, high_y = sorted((float(y0), float(y1)))
+                    annotation_in_zone = low_y <= ay <= high_y
+                    near_mid = abs(ay - mid_y) <= max(
+                        abs(high_y - low_y) * 0.35, 0.000001
                     )
                 except (TypeError, ValueError):
-                    pass
-                try:
-                    near_mid = abs(float(annotation.get("y")) - mid_y) <= max(
-                        abs(float(y1) - float(y0)) * 0.15, 0.000001
-                    )
-                except (TypeError, ValueError):
+                    annotation_in_zone = False
                     near_mid = False
-                if same_start and near_mid:
+                if (annotation_in_time and (annotation_in_zone or near_mid)) or (
+                    str(annotation.get("x")) == str(x0) and near_mid
+                ):
                     zone_label = label
                     break
         color_hint = fill + " " + line_color
-        is_zone = group_name == "Demand / Supply Zones" or bool(zone_label) or (
+        is_purple_zone = shape.get("type") == "rect" and any(
+            token in color_hint for token in (
+                "128,0,128", "128, 0, 128", "#800080", "purple",
+                "rgb(128,0,128)", "rgba(128,0,128"
+            )
+        )
+        is_zone = group_name == "Demand / Supply Zones" or bool(zone_label) or is_purple_zone or (
             shape.get("type") == "rect" and (
                 "34,197,94" in color_hint or "239,68,68" in color_hint
                 or "#22c55e" in color_hint or "#ef4444" in color_hint
