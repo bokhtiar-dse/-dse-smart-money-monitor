@@ -191,6 +191,7 @@ function drawOverlayLabels(){
   labelCtx.setTransform(dpr,0,0,dpr,0,0);labelCtx.clearRect(0,0,rect.width,rect.height);
   labelCtx.font="bold 11px Arial";labelCtx.textBaseline="middle";
   for(const item of overlayLabels){
+   if(item.group){const toggle=document.querySelector(`[data-indicator="${item.group}"]`);if(toggle&&!toggle.checked)continue}
    const x=chart.timeScale().timeToCoordinate(item.time),y=candle.priceToCoordinate(item.price);
    if(x==null||y==null||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>rect.width||y<0||y>rect.height)continue;
    const txt=item.text.slice(0,30),pad=5,boxH=18,boxW=labelCtx.measureText(txt).width+pad*2;
@@ -254,6 +255,7 @@ document.querySelectorAll("[data-indicator]").forEach(input=>input.addEventListe
  if(key==="volume"){vol.applyOptions({visible});chart.priceScale("volume").applyOptions({visible});return}
  (indicatorSeries[key]||[]).forEach(series=>series.applyOptions({visible}));
  if(markerApi)markerApi.setMarkers(marks.filter(m=>!m.__group||m.__group===key).map(({__group,...m})=>m));
+ drawOverlayLabels();
 }));
 
 const allSharesBtn=document.getElementById("all-shares");
