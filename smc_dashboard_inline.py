@@ -3823,7 +3823,7 @@ def run_final_smc_dashboard(df, symbol):
     indicator_defaults = {
         "BOS": False,
         "CHoCH": False,
-        "Demand / Supply Zones": False,
+        "Order Blocks": False,
         "Swing High / Low": False,
         "Fair Value Gaps (FVG)": False,
         "Liquidity Sweeps": False,
@@ -3911,7 +3911,7 @@ def run_final_smc_dashboard(df, symbol):
         ),
         show_bos=selected_indicators["BOS"],
         show_choch_mss=selected_indicators["CHoCH"],
-        show_order_blocks=selected_indicators["Demand / Supply Zones"],
+        show_order_blocks=selected_indicators["Order Blocks"],
         show_fvg=selected_indicators["Fair Value Gaps (FVG)"],
         show_liquidity=selected_indicators["Liquidity Sweeps"],
         show_volume=selected_indicators["Volume"],
