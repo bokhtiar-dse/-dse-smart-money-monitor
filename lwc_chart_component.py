@@ -1,12 +1,38 @@
 import base64
 import json
+import os
 import numpy as np
 import streamlit.components.v1 as components
 from plotly.utils import PlotlyJSONEncoder
 
+_chart_component = components.declare_component(
+    "dse_smc_lightweight_chart",
+    path=os.path.join(os.path.dirname(__file__), "lwc_chart_frontend"),
+)
+
 _HTML = r"""
-<div id="lwc" style="background:#0e1117;color:#ddd">
-<style>#lwc button{background:#202631;color:#eee;border:1px solid #465164;border-radius:4px;padding:6px 9px;cursor:pointer}#lwc button.tf.active{background:#2563eb;border-color:#60a5fa}#lwc:fullscreen{padding:8px;box-sizing:border-box}#lwc:fullscreen #chart{height:calc(100vh - 95px)!important}</style>
+<div id="lwc" style="background:#0e1117;color:#ddd;height:100%">
+<style>
+#lwc{font-family:Arial,sans-serif;box-sizing:border-box}
+#lwc button{background:#202631;color:#eee;border:1px solid #465164;border-radius:4px;padding:6px 9px;cursor:pointer}
+#lwc button.tf.active{background:#2563eb;border-color:#60a5fa}
+#lwc:fullscreen{padding:8px;box-sizing:border-box;width:100vw;height:100vh;overflow:hidden}
+#lwc .workspace{display:flex;min-width:0;width:100%;height:560px}
+#lwc #chart-wrap{flex:1;min-width:0;height:100%}
+#lwc #chart{height:100%;width:100%}
+#lwc #shares-panel{display:none;flex:0 0 285px;min-width:220px;max-width:36vw;box-sizing:border-box;background:#151b25;border:1px solid #394456;border-radius:6px;margin-left:8px;overflow:hidden;flex-direction:column}
+#lwc #shares-panel.open{display:flex}
+#lwc #shares-panel header{padding:10px;border-bottom:1px solid #394456;font-weight:700}
+#lwc #share-search{box-sizing:border-box;width:calc(100% - 16px);margin:8px;padding:7px;background:#0e1117;color:#eee;border:1px solid #465164;border-radius:4px}
+#lwc #share-list{overflow:auto;min-height:0;flex:1}
+#lwc .share-row{display:grid;grid-template-columns:minmax(75px,1fr) 62px 58px;gap:5px;width:100%;text-align:right;border:0;border-bottom:1px solid #293241;border-radius:0;padding:9px 8px;background:transparent;font-size:12px}
+#lwc .share-row span:first-child{text-align:left;font-weight:700}
+#lwc .share-row:hover{background:#263244}
+#lwc .share-positive{color:#22c55e}#lwc .share-negative{color:#f87171}
+#lwc:fullscreen .workspace{height:calc(100vh - 64px)}
+#lwc:fullscreen #chart{height:100%!important}
+@media(max-width:700px){#lwc #shares-panel{flex-basis:220px;min-width:190px}#lwc .workspace{height:520px}}
+</style>
 <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px">
 <select id="tool" style="background:#202631;color:#eee;padding:6px"><option value="">Cursor / Pan</option><optgroup label="Trend / Lines"><option value="trend-line">Trendline</option><option value="ray">Ray</option><option value="info-line">Info line</option><option value="extended-line">Extended line</option><option value="trend-angle">Trend angle</option><option value="horizontal-line">Horizontal line</option><option value="horizontal-ray">Horizontal ray</option><option value="vertical-line">Vertical line</option><option value="cross-line">Crossline</option></optgroup><optgroup label="Trend / Channels"><option value="parallel-channel">Parallel channel</option><option value="regression-trend">Regression trend</option><option value="flat-top-bottom">Flat top / bottom</option><option value="disjoint-channel">Disjoint channel</option></optgroup><optgroup label="Trend / Pitchforks"><option value="pitchfork">Pitchfork</option><option value="schiff-pitchfork">Schiff pitchfork</option><option value="modified-schiff-pitchfork">Modified Schiff pitchfork</option><option value="inside-pitchfork">Inside pitchfork</option></optgroup><optgroup label="Fibonacci"><option value="fib-retracement">Fib retracement</option><option value="trend-based-fib-extension">Trend-based fib extension</option><option value="fib-channel">Fib channel</option><option value="fib-time-zone">Fib time zone</option><option value="fib-speed-resistance-fan">Fib speed resistance fan</option><option value="trend-based-fib-time">Trend-based fib time</option><option value="fib-circles">Fib circles</option><option value="fib-spiral">Fib spiral</option><option value="fib-speed-resistance-arcs">Fib speed resistance arcs</option><option value="fib-wedge">Fib wedge</option><option value="pitchfan">Pitchfan</option></optgroup><optgroup label="Gann"><option value="gann-box">Gann box</option><option value="gann-square-fixed">Gann square fixed</option><option value="gann-square">Gann square</option><option value="gann-fan">Gann fan</option></optgroup><optgroup label="Chart patterns"><option value="xabcd-pattern">XABCD pattern</option><option value="cypher-pattern">Cypher pattern</option><option value="head-and-shoulders">Head and shoulders</option><option value="abcd-pattern">ABCD pattern</option><option value="triangle-pattern">Triangle pattern</option><option value="three-drives-pattern">Three drives pattern</option></optgroup><optgroup label="Elliott waves"><option value="elliott-impulse">Elliott impulse</option><option value="elliott-correction">Elliott correction</option><option value="elliott-triangle">Elliott triangle</option><option value="elliott-double-combo">Elliott double combination</option><option value="elliott-triple-combo">Elliott triple combination</option></optgroup><optgroup label="Cycles"><option value="cyclic-lines">Cyclic lines</option><option value="time-cycles">Time cycles</option><option value="sine-line">Sine line</option></optgroup><optgroup label="Forecasting"><option value="long-position">Long position</option><option value="short-position">Short position</option><option value="position-forecast">Position forecast</option><option value="bar-pattern">Bars pattern</option><option value="ghost-feed">Ghost feed</option><option value="sector">Sector</option></optgroup><optgroup label="Volume tools"><option value="anchored-vwap">Anchored VWAP</option><option value="fixed-range-volume-profile">Fixed range volume profile</option><option value="anchored-volume-profile">Anchored volume profile</option></optgroup><optgroup label="Measurements"><option value="price-range">Price range</option><option value="date-range">Date range</option><option value="date-and-price-range">Date and price range</option></optgroup><optgroup label="Brushes"><option value="brush">Brush</option><option value="highlighter">Highlighter</option></optgroup><optgroup label="Arrows"><option value="arrow-marker">Arrow marker</option><option value="arrow">Arrow</option><option value="arrow-mark-up">Arrow mark up</option><option value="arrow-mark-down">Arrow mark down</option></optgroup><optgroup label="Shapes"><option value="rectangle">Rectangle</option><option value="rotated-rectangle">Rotated rectangle</option><option value="path">Path</option><option value="circle">Circle</option><option value="ellipse">Ellipse</option><option value="polyline">Polyline</option><option value="triangle">Triangle</option><option value="arc">Arc</option><option value="curve">Curve</option><option value="double-curve">Double curve</option></optgroup><optgroup label="Text / Annotations"><option value="text">Text</option><option value="note">Note</option><option value="price-note">Price note</option><option value="pin">Pin</option><option value="table">Table</option><option value="callout">Callout</option><option value="comment">Comment</option><option value="price-label">Price label</option><option value="signpost">Signpost</option><option value="flag-mark">Flag mark</option></optgroup><optgroup label="Content"><option value="image">Image</option><option value="font-icon">Font icon</option></optgroup></select>
 <span id="timeframe-tools" style="display:inline-flex;gap:3px;align-items:center;border-left:1px solid #596273;padding-left:7px">
@@ -17,12 +43,25 @@ _HTML = r"""
 <select id="magnet"><option value="off">Magnet off</option><option value="weak" selected>Magnet weak</option><option value="strong">Magnet strong</option></select>
 <button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden>
 <button data-i="sma">SMA 20</button><button data-i="ema">EMA 20</button><button data-i="rsi">RSI 14</button><button data-i="macd">MACD</button><input id="ind-search" placeholder="Search 1,869 indicators" style="width:170px;padding:6px"><select id="ind-list" style="max-width:230px;padding:6px"><option value="">Load indicator catalogue</option></select><button id="ind-load">Add selected</button>
-</div><div id="chart" style="height:560px"></div><small id="status">Loading…</small></div>
+</div>
+<div class="workspace" id="workspace">
+  <div id="chart-wrap"><div id="chart"></div></div>
+  <aside id="shares-panel">
+    <header>All Shares <span id="share-count" style="float:right;color:#9ca3af;font-weight:400"></span></header>
+    <input id="share-search" type="search" placeholder="Search share code…">
+    <div id="share-list"></div>
+  </aside>
+</div>
+<small id="status">Loading…</small></div>
 <script type="importmap">{"imports":{"lightweight-charts":"https://esm.sh/lightweight-charts@5.2.1","lightweight-charts-drawing":"https://esm.sh/lightweight-charts-drawing@0.12.2?external=lightweight-charts","lightweight-charts-indicators":"https://esm.sh/lightweight-charts-indicators@0.30.0?external=lightweight-charts,oakscriptjs","lightweight-charts-indicators/render":"https://esm.sh/lightweight-charts-indicators@0.30.0/render?external=lightweight-charts,oakscriptjs","oakscriptjs":"https://esm.sh/oakscriptjs@0.17.0","oakscriptjs/script":"https://esm.sh/oakscriptjs@0.17.0/script"}}</script>
 <script type="module">
 import {createChart,ColorType,CandlestickSeries,HistogramSeries,LineSeries,createSeriesMarkers} from "lightweight-charts";
 import {DrawingManager} from "lightweight-charts-drawing";
 const p=__PAYLOAD__, el=document.getElementById("chart"), status=document.getElementById("status");
+const shareRows=Array.isArray(p.shares)?p.shares:[];
+function sendShareSelection(symbol){
+ window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:setComponentValue",value:{type:"select_share",symbol:String(symbol)},dataType:"json"},"*");
+}
 const time=v=>typeof v==="number"?Math.floor(v):Math.floor(new Date(String(v).slice(0,10)+"T00:00:00Z").getTime()/1000);
 const baseBars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0})).filter(b=>[b.open,b.high,b.low,b.close].every(Number.isFinite));
 let bars=baseBars;
@@ -108,19 +147,39 @@ function setTimeframe(tf){
 }
 document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>setTimeframe(b.dataset.tf));
 const allSharesBtn=document.getElementById("all-shares");
+const sharesPanel=document.getElementById("shares-panel");
+const shareList=document.getElementById("share-list");
+const shareSearch=document.getElementById("share-search");
+document.getElementById("share-count").textContent=shareRows.length.toLocaleString();
+function renderShareRows(query=""){
+ const q=query.trim().toUpperCase();
+ const matches=shareRows.filter(s=>String(s.code||"").toUpperCase().includes(q));
+ shareList.innerHTML="";
+ matches.forEach(s=>{
+  const row=document.createElement("button");
+  row.type="button";row.className="share-row";
+  const code=document.createElement("span");code.textContent=String(s.code||"");
+  const last=document.createElement("span");last.textContent=Number.isFinite(Number(s.last))?Number(s.last).toFixed(2):"—";
+  const change=document.createElement("span");
+  const ch=Number(s.change);change.textContent=Number.isFinite(ch)?((ch>0?"+":"")+ch.toFixed(2)+"%"):"—";
+  change.className=Number.isFinite(ch)?(ch>=0?"share-positive":"share-negative"):"";
+  row.append(code,last,change);
+  row.onclick=()=>{status.textContent="Loading "+s.code+"…";sendShareSelection(s.code)};
+  shareList.appendChild(row);
+ });
+ if(!matches.length){const empty=document.createElement("div");empty.style.padding="12px";empty.style.color="#9ca3af";empty.textContent="No matching shares";shareList.appendChild(empty)}
+}
+renderShareRows();
+shareSearch.addEventListener("input",()=>renderShareRows(shareSearch.value));
 allSharesBtn.onclick=()=>{
- try{
-  const parentDoc=window.parent.document;
-  const bridge=parentDoc.querySelector('div.st-key-main_app_advanced_smc_toolbar_toggle button')
-    || [...parentDoc.querySelectorAll("button")].find(b=>(b.innerText||"").trim()==="Toggle All Shares");
-  if(!bridge)throw Error("Streamlit event button not found in parent page");
-  bridge.click();
-  status.textContent="All Shares toggle requested";
- }catch(e){status.textContent="All Shares control unavailable: "+e.message}
+ const open=!sharesPanel.classList.contains("open");
+ sharesPanel.classList.toggle("open",open);
+ allSharesBtn.textContent=open?"☷ Hide Shares":"☷ All Shares";
+ requestAnimationFrame(()=>chart.applyOptions({width:Math.floor(el.clientWidth)}));
 };
 const fullBtn=document.getElementById("fullscreen"), root=document.getElementById("lwc");
 fullBtn.onclick=async()=>{try{if(!document.fullscreenElement){await root.requestFullscreen();fullBtn.textContent="↙ Exit Full Screen"}else{await document.exitFullscreen();fullBtn.textContent="⛶ Full Screen"}}catch(e){status.textContent="Full Screen unavailable: "+e.message}};
-document.addEventListener("fullscreenchange",()=>{const on=!!document.fullscreenElement;fullBtn.textContent=on?"↙ Exit Full Screen":"⛶ Full Screen";root.style.height=on?"100vh":"";el.style.height=on?"calc(100vh - 95px)":"560px";chart.applyOptions({height:on?Math.max(420,window.innerHeight-115):560});});
+document.addEventListener("fullscreenchange",()=>{const on=!!document.fullscreenElement;fullBtn.textContent=on?"↙ Exit Full Screen":"⛶ Full Screen";root.style.height=on?"100vh":"";document.getElementById("workspace").style.height=on?"calc(100vh - 64px)":"560px";el.style.height="100%";chart.applyOptions({width:Math.floor(el.clientWidth),height:on?Math.max(420,window.innerHeight-64):560});});
 setTimeframe("D");chart.timeScale().fitContent();status.textContent=p.symbol+" · D · "+bars.length+" candles · Lightweight Charts v5";
 </script>
 """
@@ -155,7 +214,7 @@ def _as_values(value):
     return list(value)
 
 
-def render_lightweight_chart(fig, symbol, timeframe, height=680):
+def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None):
     if fig is None:
         return
 
@@ -222,12 +281,15 @@ def render_lightweight_chart(fig, symbol, timeframe, height=680):
         "traces": [t for t in traces if t.get("type") == "scatter"],
         "shapes": spec.get("layout", {}).get("shapes", []),
         "annotations": spec.get("layout", {}).get("annotations", []),
+        "shares": share_rows or [],
     }
-    components.html(
-        _HTML.replace(
-            "__PAYLOAD__",
-            json.dumps(payload, cls=PlotlyJSONEncoder, separators=(",", ":")),
-        ),
+    html = _HTML.replace(
+        "__PAYLOAD__",
+        json.dumps(payload, cls=PlotlyJSONEncoder, separators=(",", ":")),
+    )
+    return _chart_component(
+        html=html,
         height=height,
-        scrolling=False,
+        key=f"advanced-smc-chart-{str(symbol).upper()}",
+        default=None,
     )
