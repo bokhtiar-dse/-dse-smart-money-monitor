@@ -11,7 +11,7 @@ _chart_component = components.declare_component(
 )
 
 _HTML = r"""
-<div id="lwc" style="background:#0e1117;color:#ddd;height:100%">
+<div id="lwc" style="background:#ffffff;color:#222;height:100%">
 <style>
 #lwc{font-family:Arial,sans-serif;box-sizing:border-box}
 #lwc button{background:#202631;color:#eee;border:1px solid #465164;border-radius:4px;padding:6px 9px;cursor:pointer}
@@ -133,7 +133,7 @@ const time=v=>typeof v==="number"?Math.floor(v):Math.floor(new Date(String(v).sl
 const baseBars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0})).filter(b=>[b.open,b.high,b.low,b.close].every(Number.isFinite));
 let bars=baseBars;
 if(!bars.length)throw Error("No OHLC data");
-const chart=createChart(el,{width:el.clientWidth,height:560,layout:{background:{type:ColorType.Solid,color:"#0e1117"},textColor:"#d1d4dc"},grid:{vertLines:{color:"rgba(150,150,150,.1)"},horzLines:{color:"rgba(150,150,150,.1)"}},rightPriceScale:{visible:true,scaleMargins:{top:.06,bottom:.22}},leftPriceScale:{visible:false},timeScale:{timeVisible:false,rightOffset:8},localization:{priceFormatter:v=>Number(v).toFixed(2)}});
+const chart=createChart(el,{width:el.clientWidth,height:560,layout:{background:{type:ColorType.Solid,color:"#ffffff"},textColor:"#222222"},grid:{vertLines:{color:"rgba(0,0,0,.08)"},horzLines:{color:"rgba(0,0,0,.08)"}},rightPriceScale:{visible:true,scaleMargins:{top:.06,bottom:.22}},leftPriceScale:{visible:false},timeScale:{timeVisible:false,rightOffset:8},localization:{priceFormatter:v=>Number(v).toFixed(2)}});
 const candle=chart.addSeries(CandlestickSeries,{upColor:"#00A878",downColor:"#D32F2F",borderUpColor:"#008F68",borderDownColor:"#C62828",wickUpColor:"#008F68",wickDownColor:"#C62828"});
 candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
 const vol=chart.addSeries(HistogramSeries,{priceScaleId:"volume",priceFormat:{type:"volume"},lastValueVisible:false,priceLineVisible:false});
