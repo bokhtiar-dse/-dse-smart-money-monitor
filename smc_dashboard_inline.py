@@ -3297,26 +3297,28 @@ def create_smc_chart(
             ].tail(12)
             for _, ob in visible_obs.iterrows():
                 bullish = ob["Direction"] == "Bullish"
-                zone_color = "#22C55E" if bullish else "#EF4444"
-                zone_fill = "rgba(34,197,94,0.16)" if bullish else "rgba(239,68,68,0.16)"
+                # Keep Core SMC Order Blocks visually distinct from any Demand/Supply zones.
+                # Bullish OB = blue; Bearish OB = orange.
+                zone_color = "#2563EB" if bullish else "#F97316"
+                zone_fill = "rgba(37,99,235,0.14)" if bullish else "rgba(249,115,22,0.14)"
                 zone_end = ob.get("End Date")
                 if pd.isna(zone_end):
                     zone_end = end_date
                 zone_end = min(pd.to_datetime(zone_end), pd.to_datetime(end_date))
                 fig.add_shape(
-                    type="rect", name="Demand / Supply Zones",
+                    type="rect", name="Order Blocks",
                     x0=ob["Date"], x1=zone_end,
                     y0=ob["Zone Low"], y1=ob["Zone High"],
                     fillcolor=zone_fill,
-                    line=dict(color=zone_color, width=1.5),
+                    line=dict(color=zone_color, width=1.6),
                     layer="below", row=1, col=1
                 )
                 fig.add_annotation(
                     x=ob["Date"], y=(float(ob["Zone High"]) + float(ob["Zone Low"])) / 2,
-                    text="DEMAND" if bullish else "SUPPLY",
+                    text="BULLISH OB" if bullish else "BEARISH OB",
                     showarrow=False, xanchor="left", yanchor="middle",
                     font=dict(color=zone_color, size=9),
-                    bgcolor="rgba(15,23,42,0.82)",
+                    bgcolor="rgba(255,255,255,0.90)",
                     bordercolor=zone_color, borderwidth=1, borderpad=2,
                     row=1, col=1
                 )
