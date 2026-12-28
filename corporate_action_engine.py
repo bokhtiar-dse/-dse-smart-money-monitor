@@ -52,6 +52,14 @@ def adjust_ohlcv(raw_df: pd.DataFrame, symbol: str, events,
     event_frame = event_frame[(event_frame.symbol == str(symbol).strip().upper())].copy()
     event_frame = event_frame.sort_values("ex_date", ascending=False)
 
+    # Corporate-action factors are fractional. Keep the adjusted working copy
+    # in float dtype so assigning scaled NumPy arrays never targets int64
+    # columns (which raises on recent pandas versions). The caller's raw_df
+    # remains untouched because out is an independent copy.
+    for col in (*PRICE_COLUMNS, *VOLUME_COLUMNS):
+        if col in out.columns:
+            out[col] = pd.to_numeric(out[col], errors="coerce").astype("float64")
+
     audit = []
     for _, event in event_frame.iterrows():
         ex_date = event.ex_date
