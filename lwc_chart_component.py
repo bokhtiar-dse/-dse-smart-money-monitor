@@ -201,11 +201,18 @@ function drawOverlayLabels(){
    if(item.group){const toggle=document.querySelector(`[data-indicator="${item.group}"]`);if(toggle&&!toggle.checked)continue}
    const x=chart.timeScale().timeToCoordinate(item.time),y=candle.priceToCoordinate(item.price);
    if(x==null||y==null||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>rect.width||y<0||y>rect.height)continue;
-   const txt=item.text.slice(0,30),pad=7,boxH=22,boxW=labelCtx.measureText(txt).width+pad*2;
-   const left=Math.min(Math.max(2,x+5),Math.max(2,rect.width-boxW-2)),top=Math.min(Math.max(2,y-boxH-3),Math.max(2,rect.height-boxH-2));
-   labelCtx.fillStyle="rgba(15,23,42,.92)";labelCtx.strokeStyle=item.color||"#F59E0B";labelCtx.lineWidth=1;
-   labelCtx.fillRect(left,top,boxW,boxH);labelCtx.strokeRect(left,top,boxW,boxH);
-   labelCtx.fillStyle=item.color||"#F59E0B";labelCtx.fillText(txt,left+pad,top+boxH/2);
+   const txt=item.text.slice(0,30);
+   const left=Math.min(Math.max(2,x+5),Math.max(2,rect.width-labelCtx.measureText(txt).width-2));
+   const top=Math.min(Math.max(12,y-8),Math.max(12,rect.height-4));
+   // Text only: no filled badge or border, so candles remain unobstructed.
+   labelCtx.save();
+   labelCtx.font="bold 13px Arial";
+   labelCtx.textBaseline="middle";
+   labelCtx.shadowColor="rgba(255,255,255,.9)";
+   labelCtx.shadowBlur=2;
+   labelCtx.fillStyle=item.color||"#F59E0B";
+   labelCtx.fillText(txt,left,top);
+   labelCtx.restore();
   }
  });
 }
