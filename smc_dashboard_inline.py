@@ -25,6 +25,7 @@ from market_universe import extract_symbols, quote_lookup
 from smc_luxalgo_engine import EngineConfig, run_luxalgo_smc_engine
 from smc_core import identify_supply_demand_zones
 from smc_bos_choch_head_to_head import run_bos_choch_head_to_head
+from market_data_sync import get_live_daily_candle
 
 
 
@@ -4479,6 +4480,22 @@ def show_formula_result_smc_analysis(symbol):
     try:
         with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
             stored_history = load_supabase_history(symbol)
+            # Add a provisional current-session candle to this chart render only.
+            # It is never persisted here; the scheduled EOD job handles Supabase.
+            try:
+                live_candle = get_live_daily_candle(symbol)
+                if live_candle is not None and not live_candle.empty:
+                    stored_history = pd.concat(
+                        [stored_history, live_candle], ignore_index=True
+                    )
+                    stored_history = (
+                        stored_history.drop_duplicates(subset=["Date"], keep="last")
+                        .sort_values("Date")
+                        .reset_index(drop=True)
+                    )
+            except Exception:
+                # A missing/stale/partial live feed must not damage historical candles.
+                pass
         if stored_history is None or stored_history.empty:
             st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
             return
