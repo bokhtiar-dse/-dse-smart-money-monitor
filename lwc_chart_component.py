@@ -158,6 +158,19 @@ chart.priceScale("volume").applyOptions({scaleMargins:{top:.82,bottom:0}});
 const dm=new DrawingManager(chart,candle,{bars,magnet:"weak",touchHitTolerance:18});
 const key="dse-smc-drawings:"+p.symbol+":"+p.timeframe;
 try{dm.importJSON(localStorage.getItem(key)||"[]")}catch(e){}
+// Older builds stored auto-generated SMC zone rectangles as manual drawings.
+// Remove only rectangles matching current zone coordinates; keep user drawings.
+try{
+ const samePoint=(a,b)=>a&&b&&Math.abs(Number(a.time)-Number(b.time))<=86400&&Math.abs(Number(a.price)-Number(b.price))<=1e-6;
+ const matchesZone=(d,z)=>{
+  if(!d||d.kind!=="rectangle"||!Array.isArray(d.points)||d.points.length<2)return false;
+  const a=d.points[0],b=d.points[1],z1={time:time(z.x0),price:Number(z.y0)},z2={time:time(z.x1),price:Number(z.y1)};
+  return (samePoint(a,z1)&&samePoint(b,z2))||(samePoint(a,z2)&&samePoint(b,z1));
+ };
+ const stale=dm.drawings().filter(d=>(p.zones||[]).some(z=>matchesZone(d,z)));
+ stale.forEach(d=>dm.remove(d.id));
+ if(stale.length)localStorage.setItem(key,dm.exportJSON());
+}catch(e){}
 dm.on("change",()=>{try{localStorage.setItem(key,dm.exportJSON())}catch(e){}});
 document.getElementById("tool").onchange=e=>dm.setTool(e.target.value||null);
 document.getElementById("magnet").onchange=e=>dm.setMagnet(e.target.value);
