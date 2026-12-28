@@ -68,7 +68,9 @@ else:
     timeframe_map = {"D": "Daily", "W": "Weekly", "M": "Monthly", "6M": "Half-Yearly"}
     selected_timeframe = timeframe_map[timeframe_label]
 
-    active_symbol = st.session_state.get("advanced_chart_selected_share", default_symbol)
+    if "advanced_chart_selected_share" not in st.session_state:
+        st.session_state["advanced_chart_selected_share"] = default_symbol
+    active_symbol = st.session_state["advanced_chart_selected_share"]
     chart_left, chart_right = st.columns([5, 1.3], gap="small")
 
     with chart_right:
@@ -89,12 +91,7 @@ else:
                 st.session_state["advanced_chart_selected_share"] = chosen
                 st.rerun()
 
-        selected_symbol = st.selectbox(
-            "Selected Share",
-            options=share_options,
-            index=share_options.index(active_symbol) if active_symbol in share_options else 0,
-            key="advanced_chart_selected_share",
-        )
+        selected_symbol = st.session_state["advanced_chart_selected_share"]
 
     with chart_left:
         st.subheader(f"{selected_symbol} — Advanced SMC Chart · {timeframe_label}")
