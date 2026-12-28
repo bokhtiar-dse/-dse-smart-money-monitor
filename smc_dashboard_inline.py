@@ -4480,21 +4480,6 @@ def show_formula_result_smc_analysis(symbol):
     try:
         with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
             stored_history = load_supabase_history(symbol)
-            # Provisional DSE candle is chart-only; EOD workflow persists final candles.
-            try:
-                live_candle = get_live_daily_candle(symbol)
-                if live_candle is not None and not live_candle.empty:
-                    stored_history = pd.concat(
-                        [stored_history, live_candle], ignore_index=True
-                    )
-                    stored_history = (
-                        stored_history.drop_duplicates(subset=["Date"], keep="last")
-                        .sort_values("Date")
-                        .reset_index(drop=True)
-                    )
-            except Exception:
-                # Missing, stale, or partial live data leaves stored history untouched.
-                pass
         if stored_history is None or stored_history.empty:
             st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
             return
@@ -4619,6 +4604,21 @@ def render_advanced_smc_chart_only(symbol):
             return
         with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
             stored_history = load_supabase_history(symbol)
+            # Provisional DSE candle is chart-only; EOD workflow persists final candles.
+            try:
+                live_candle = get_live_daily_candle(symbol)
+                if live_candle is not None and not live_candle.empty:
+                    stored_history = pd.concat(
+                        [stored_history, live_candle], ignore_index=True
+                    )
+                    stored_history = (
+                        stored_history.drop_duplicates(subset=["Date"], keep="last")
+                        .sort_values("Date")
+                        .reset_index(drop=True)
+                    )
+            except Exception:
+                # Missing, stale, or partial live data leaves stored history untouched.
+                pass
         if stored_history is None or stored_history.empty:
             st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
             return
