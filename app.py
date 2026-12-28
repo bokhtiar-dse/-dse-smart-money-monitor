@@ -750,6 +750,21 @@ else:
     if "main_app_advanced_smc_sidebar_open" not in st.session_state:
         st.session_state["main_app_advanced_smc_sidebar_open"] = True
 
+    # Hidden Streamlit event target controlled by the chart-toolbar button.
+    st.button("Toggle All Shares", key="main_app_advanced_smc_toolbar_toggle", help="Chart Toolbar থেকে All Shares খুলুন/বন্ধ করুন")
+    st.markdown(
+        """
+        <style>
+        div.st-key-main_app_advanced_smc_toolbar_toggle {
+            position: absolute !important;
+            width: 1px !important; height: 1px !important;
+            opacity: 0 !important; overflow: hidden !important;
+            pointer-events: none !important; z-index: -1 !important;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     if st.session_state["main_app_advanced_smc_sidebar_open"]:
         _chart_left, _chart_right = st.columns([5.2, 1.25], gap="small")
     else:
@@ -761,18 +776,9 @@ else:
         _main_advanced_smc_symbol = st.session_state[
             "main_app_advanced_smc_selected_share"
         ]
-        # Use a native Streamlit control: components.html runs in an isolated iframe
-        # and cannot reliably trigger a hidden parent-page Streamlit button.
-        _chart_title_col, _chart_toggle_col = st.columns([5, 1])
-        with _chart_title_col:
-            st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
-        with _chart_toggle_col:
-            st.write("")
-            _toggle_label = "☷ Hide Shares" if st.session_state["main_app_advanced_smc_sidebar_open"] else "☷ All Shares"
-            if st.button(_toggle_label, key="main_app_advanced_smc_sidebar_toggle", use_container_width=True):
-                st.session_state["main_app_advanced_smc_sidebar_open"] = not st.session_state["main_app_advanced_smc_sidebar_open"]
-                st.rerun()
+        st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
 
+        # Load selected share's provisional live candle, then render the existing
         # Load selected share's provisional live candle, then render the existing
         # Advanced SMC chart INSIDE the left column (not below both columns).
         _main_chart_live_candle = None
