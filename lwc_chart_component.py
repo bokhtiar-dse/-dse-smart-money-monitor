@@ -20,6 +20,13 @@ _HTML = r"""
 #lwc .workspace{display:flex;min-width:0;width:100%;height:560px}
 #lwc #chart-wrap{flex:1;min-width:0;height:100%}
 #lwc #chart{height:100%;width:100%}
+#lwc .workspace{position:relative}
+#lwc #performance-panel{display:none;position:absolute;z-index:12;top:8px;right:8px;width:270px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
+#lwc #performance-panel.open{display:block}
+#lwc #performance-panel header{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
+#lwc .perf-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #303a49}
+#lwc .perf-row span:last-child{font-variant-numeric:tabular-nums;color:#dbeafe;text-align:right}
+#lwc .perf-note{color:#9ca3af;font-size:10px;margin-top:7px;line-height:1.4}
 #lwc #shares-panel{display:none;flex:0 0 285px;min-width:220px;max-width:36vw;box-sizing:border-box;background:#151b25;border:1px solid #394456;border-radius:6px;margin-left:8px;overflow:hidden;flex-direction:column}
 #lwc #shares-panel.open{display:flex}
 #lwc #shares-panel header{padding:10px;border-bottom:1px solid #394456;font-weight:700}
@@ -40,6 +47,7 @@ _HTML = r"""
 </span>
 <button id="fullscreen" title="Toggle chart full screen">⛶ Full Screen</button>
 <button id="all-shares" title="Show or hide All Shares">☷ All Shares</button>
+<button id="performance-toggle" title="Show chart loading performance">◷ Performance</button>
 <select id="magnet"><option value="off">Magnet off</option><option value="weak" selected>Magnet weak</option><option value="strong">Magnet strong</option></select>
 <button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden>
 <button data-i="sma">SMA 20</button><button data-i="ema">EMA 20</button><button data-i="rsi">RSI 14</button><button data-i="macd">MACD</button><input id="ind-search" placeholder="Search 1,869 indicators" style="width:170px;padding:6px"><select id="ind-list" style="max-width:230px;padding:6px"><option value="">Load indicator catalogue</option></select><button id="ind-load">Add selected</button>
@@ -50,6 +58,19 @@ _HTML = r"""
     <header>All Shares <span id="share-count" style="float:right;color:#9ca3af;font-weight:400"></span></header>
     <input id="share-search" type="search" placeholder="Search share code…">
     <div id="share-list"></div>
+  </aside>
+  <aside id="performance-panel">
+    <header><span>Chart Performance</span><button id="performance-close" type="button">×</button></header>
+    <div class="perf-row"><span>Historical Cache</span><span id="perf-cache">—</span></div>
+    <div class="perf-row"><span>History Load</span><span id="perf-history">—</span></div>
+    <div class="perf-row"><span>Validation / Audit</span><span id="perf-validation">—</span></div>
+    <div class="perf-row"><span>SMC Engines</span><span id="perf-engine">—</span></div>
+    <div class="perf-row"><span>Confluence</span><span id="perf-confluence">—</span></div>
+    <div class="perf-row"><span>Multi-timeframe</span><span id="perf-mtf">—</span></div>
+    <div class="perf-row"><span>Chart Build</span><span id="perf-build">—</span></div>
+    <div class="perf-row"><span>Chart Init</span><span id="perf-init">—</span></div>
+    <div class="perf-row"><strong>Server Total</strong><strong id="perf-total">—</strong></div>
+    <div class="perf-note" id="perf-data-note"></div>
   </aside>
 </div>
 <small id="status">Loading…</small></div>
@@ -68,7 +89,21 @@ window.addEventListener("message",event=>{
 import {createChart,ColorType,CandlestickSeries,HistogramSeries,LineSeries,createSeriesMarkers} from "lightweight-charts";
 import {DrawingManager} from "lightweight-charts-drawing";
 const p=__PAYLOAD__, el=document.getElementById("chart"), status=document.getElementById("status");
+const chartInitStarted=performance.now();
 const shareRows=Array.isArray(p.shares)?p.shares:[];
+const perf=p.performance||{};
+const perfText=v=>Number.isFinite(Number(v))?Number(v).toFixed(2)+" s":"—";
+document.getElementById("performance-toggle").onclick=()=>document.getElementById("performance-panel").classList.toggle("open");
+document.getElementById("performance-close").onclick=()=>document.getElementById("performance-panel").classList.remove("open");
+document.getElementById("perf-cache").textContent=perf.cache_policy||"Symbol cache enabled";
+document.getElementById("perf-history").textContent=perfText(perf.history_load_seconds);
+document.getElementById("perf-validation").textContent=perfText(perf.validation_seconds);
+document.getElementById("perf-engine").textContent=perfText(perf.smc_engine_seconds);
+document.getElementById("perf-confluence").textContent=perfText(perf.confluence_seconds);
+document.getElementById("perf-mtf").textContent=perfText(perf.multi_timeframe_seconds);
+document.getElementById("perf-build").textContent=perfText(perf.chart_build_seconds);
+document.getElementById("perf-total").textContent=perfText(perf.server_total_seconds);
+document.getElementById("perf-data-note").textContent="Candles: "+(perf.valid_candles??"—")+" valid · "+(perf.invalid_excluded??"—")+" invalid excluded. History load time is measured at the loader boundary; it is not a guaranteed cache HIT/MISS indicator.";
 function sendShareSelection(symbol){
  window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:setComponentValue",value:{type:"select_share",symbol:String(symbol)},dataType:"json"},"*");
 }
@@ -99,6 +134,7 @@ for(const t of p.traces){if(t.type!=="scatter")continue;
 for(const s of p.shapes){if(s.type==="rect"&&s.x0&&s.x1&&s.y0!=null&&s.y1!=null){try{dm.add({kind:"rectangle",points:[{time:time(s.x0),price:+s.y0},{time:time(s.x1),price:+s.y1}]})}catch(e){}}}
 for(const a of p.annotations){if(a.x&&a.y!=null&&a.text)marks.push({time:time(a.x),position:"aboveBar",color:"#F59E0B",shape:"circle",text:String(a.text).slice(0,18)})}
 if(marks.length)createSeriesMarkers(candle,marks);
+document.getElementById("perf-init").textContent=perfText((performance.now()-chartInitStarted)/1000);
 const active=new Map();
 async function indicator(id,button){try{if(active.has(id)){active.get(id).clear();active.delete(id);button.classList.remove("active");return}
  status.textContent="Loading "+id;
@@ -230,7 +266,7 @@ def _as_values(value):
     return list(value)
 
 
-def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None):
+def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None, performance=None):
     if fig is None:
         return
 
@@ -298,6 +334,7 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         "shapes": spec.get("layout", {}).get("shapes", []),
         "annotations": spec.get("layout", {}).get("annotations", []),
         "shares": share_rows or [],
+        "performance": performance or {},
     }
     html = _HTML.replace(
         "__PAYLOAD__",
