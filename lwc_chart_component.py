@@ -159,11 +159,11 @@ const lines=[],marks=[];
 for(const t of p.traces){if(t.type!=="scatter")continue;
  const group=indicatorGroup(t.name);
  if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const s=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});s.setData(d);lines.push(s);if(group)indicatorSeries[group].push(s)}}
- if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:(t.name||"").slice(0,18)}));
+ if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:(t.name||"").slice(0,18),__group:group}));
 }
 for(const s of p.shapes){if(s.type==="rect"&&s.x0&&s.x1&&s.y0!=null&&s.y1!=null){try{dm.add({kind:"rectangle",points:[{time:time(s.x0),price:+s.y0},{time:time(s.x1),price:+s.y1}]})}catch(e){}}}
-for(const a of p.annotations){if(a.x&&a.y!=null&&a.text)marks.push({time:time(a.x),position:"aboveBar",color:"#F59E0B",shape:"circle",text:String(a.text).slice(0,18)})}
-if(marks.length)createSeriesMarkers(candle,marks);
+for(const a of p.annotations){if(a.x&&a.y!=null&&a.text)marks.push({time:time(a.x),position:"aboveBar",color:"#F59E0B",shape:"circle",text:String(a.text).slice(0,18),__group:indicatorGroup(a.name||a.text)})}
+const markerApi=marks.length?createSeriesMarkers(candle,marks.map(({__group,...m})=>m)):null;
 document.getElementById("perf-init").textContent=perfText((performance.now()-chartInitStarted)/1000);
 const active=new Map();
 async function indicator(id,button){try{if(active.has(id)){active.get(id).clear();active.delete(id);button.classList.remove("active");return}
@@ -225,6 +225,7 @@ document.querySelectorAll("[data-indicator]").forEach(input=>input.addEventListe
  const key=input.dataset.indicator, visible=input.checked;
  if(key==="volume"){vol.applyOptions({visible});chart.priceScale("volume").applyOptions({visible});return}
  (indicatorSeries[key]||[]).forEach(series=>series.applyOptions({visible}));
+ if(markerApi)markerApi.setMarkers(marks.filter(m=>!m.__group||m.__group===key).map(({__group,...m})=>m));
 }));
 document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>setTimeframe(b.dataset.tf));
 const allSharesBtn=document.getElementById("all-shares");
