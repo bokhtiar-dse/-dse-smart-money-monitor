@@ -790,51 +790,21 @@ else:
                 st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
                 st.rerun()
 
-    # Render directly inside the fragment. Writing the chart into a placeholder
-    # created outside the fragment can leave the fragment visually empty on reruns.
-    @st.fragment(run_every=5)
-    def _refresh_main_app_advanced_smc_chart(symbol, chart_timeframe):
-        try:
-            _live_candle = _get_main_chart_live_candle(symbol)
-            if _live_candle is not None and not _live_candle.empty:
-                _live_row = _live_candle.iloc[-1]
-                _quote_signature = (
-                    str(_live_row.get("Date")),
-                    float(_live_row["Open"]),
-                    float(_live_row["High"]),
-                    float(_live_row["Low"]),
-                    float(_live_row["Close"]),
-                    float(_live_row["Volume"]),
-                )
-            else:
-                _quote_signature = ("NO_FRESH_QUOTE",)
+    # Render once in the normal page flow first so the chart is visible
+    # independently of Streamlit fragment scheduling.
+    _main_chart_live_candle = None
+    try:
+        _main_chart_live_candle = _get_main_chart_live_candle(
+            _main_advanced_smc_symbol
+        )
+    except Exception as _main_live_error:
+        st.warning(
+            f"{_main_advanced_smc_symbol}: Live Feed পাওয়া যায়নি — {_main_live_error}"
+        )
 
-            _signature_key = f"_main_app_chart_signature_{symbol}"
-            _previous_signature = st.session_state.get(_signature_key)
-            _previous_symbol = st.session_state.get("_main_app_chart_active_symbol")
-            _previous_timeframe = st.session_state.get("_main_app_chart_active_timeframe")
-
-            if (
-                _previous_symbol != symbol
-                or _previous_timeframe != chart_timeframe
-                or _previous_signature != _quote_signature
-            ):
-                st.session_state["_main_app_chart_active_symbol"] = symbol
-                st.session_state["_main_app_chart_active_timeframe"] = chart_timeframe
-                st.session_state[_signature_key] = _quote_signature
-                _render_main_advanced_smc_chart(
-                    symbol,
-                    live_candle=_live_candle,
-                    timeframe=chart_timeframe,
-                )
-            else:
-                st.caption(
-                    f"{symbol}: নতুন OHLCV পরিবর্তন পাওয়া যায়নি · আগের Chart অপরিবর্তিত"
-                )
-        except Exception as _live_chart_error:
-            st.error(f"{symbol}: Live Feed পাওয়া যায়নি — {_live_chart_error}")
-
-    _refresh_main_app_advanced_smc_chart(
+    _render_main_advanced_smc_chart(
         _main_advanced_smc_symbol,
-        _chart_timeframe,
+        live_candle=_main_chart_live_candle,
+        timeframe=_chart_timeframe,
     )
+
