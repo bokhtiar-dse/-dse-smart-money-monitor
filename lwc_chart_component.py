@@ -73,7 +73,7 @@ _HTML = r"""
     <header><span>Daily Indicators — ON / OFF</span><button id="indicators-close" type="button">×</button></header>
     <label class="indicator-row">BOS <input type="checkbox" data-indicator="BOS" checked></label>
     <label class="indicator-row">CHoCH <input type="checkbox" data-indicator="CHoCH" checked></label>
-    <label class="indicator-row">Order Blocks <input type="checkbox" data-indicator="zones" checked></label>
+    <label class="indicator-row">Demand / Supply Zones <input type="checkbox" data-indicator="zones" checked></label>
     <label class="indicator-row">Swing High / Low <input type="checkbox" data-indicator="swings"></label>
     <label class="indicator-row">Fair Value Gaps (FVG) <input type="checkbox" data-indicator="fvg"></label>
     <label class="indicator-row">Liquidity Sweeps <input type="checkbox" data-indicator="liquidity"></label>
