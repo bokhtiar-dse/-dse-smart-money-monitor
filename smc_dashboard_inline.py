@@ -4678,22 +4678,13 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         df = analysis_history.copy()
         df["Date"] = pd.to_datetime(df["Date"], errors="coerce", utc=True).dt.tz_localize(None)
 
-        defaults = {
-            "BOS": timeframe == "Daily",
-            "CHoCH": timeframe == "Daily",
-            "Demand / Supply Zones": timeframe == "Daily",
-            "Swing High / Low": False,
-            "Fair Value Gaps (FVG)": False,
-            "Liquidity Sweeps": False,
-            "Volume": True
+        # Indicator visibility is controlled by the in-chart Custom Indicators panel.
+        # Build all overlays once so toggles do not trigger a Streamlit rerun.
+        selected = {
+            "BOS": True, "CHoCH": True, "Demand / Supply Zones": True,
+            "Swing High / Low": True, "Fair Value Gaps (FVG)": True,
+            "Liquidity Sweeps": True, "Volume": True
         }
-        st.markdown(f"**{timeframe} Indicators — ON / OFF**")
-        left, right = st.columns(2)
-        selected = {}
-        for i, (label, default) in enumerate(defaults.items()):
-            key_name = label.lower().replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
-            with (left if i < 4 else right):
-                selected[label] = st.checkbox(label, value=default, key=f"chart_only_{timeframe.lower()}_{key_name}")
 
         chart_bars = st.slider(
             "Visible chart candles (display only)", min_value=150, max_value=1500,
@@ -4755,13 +4746,10 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         chart_started = time.perf_counter()
         fig = create_smc_chart(
             chart_df, symbol, chart_structure, chart_advanced,
-            show_swings=selected["Swing High / Low"],
-            show_structure=selected["BOS"] or selected["CHoCH"],
-            show_bos=selected["BOS"], show_choch_mss=selected["CHoCH"],
-            show_order_blocks=selected["Demand / Supply Zones"],
-            show_fvg=selected["Fair Value Gaps (FVG)"],
-            show_liquidity=selected["Liquidity Sweeps"],
-            show_volume=selected["Volume"], htf_zones=None,
+            show_swings=True, show_structure=True,
+            show_bos=True, show_choch_mss=True,
+            show_order_blocks=True, show_fvg=True,
+            show_liquidity=True, show_volume=True, htf_zones=None,
             show_weekly_zones=False, show_monthly_zones=False,
             mtf_results=None, show_weekly_structure=False,
             show_monthly_structure=False, chart_timeframe=timeframe,
