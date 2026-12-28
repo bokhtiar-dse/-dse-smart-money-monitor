@@ -106,9 +106,17 @@ function setTimeframe(tf){
  status.textContent=p.symbol+" · "+tf+" · "+bars.length+" candles · Lightweight Charts v5";
 }
 document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>setTimeframe(b.dataset.tf));
-// All Shares is controlled by the native Streamlit button beside the chart title.
 const allSharesBtn=document.getElementById("all-shares");
-if(allSharesBtn) allSharesBtn.remove();
+allSharesBtn.onclick=()=>{
+ try{
+  const parentDoc=window.parent.document;
+  const bridge=parentDoc.querySelector('div.st-key-main_app_advanced_smc_toolbar_toggle button')
+    || [...parentDoc.querySelectorAll("button")].find(b=>(b.innerText||"").trim()==="Toggle All Shares");
+  if(!bridge)throw Error("Streamlit event button not found in parent page");
+  bridge.click();
+  status.textContent="All Shares toggle requested";
+ }catch(e){status.textContent="All Shares control unavailable: "+e.message}
+};
 const fullBtn=document.getElementById("fullscreen"), root=document.getElementById("lwc");
 fullBtn.onclick=async()=>{try{if(!document.fullscreenElement){await root.requestFullscreen();fullBtn.textContent="↙ Exit Full Screen"}else{await document.exitFullscreen();fullBtn.textContent="⛶ Full Screen"}}catch(e){status.textContent="Full Screen unavailable: "+e.message}};
 document.addEventListener("fullscreenchange",()=>{const on=!!document.fullscreenElement;fullBtn.textContent=on?"↙ Exit Full Screen":"⛶ Full Screen";root.style.height=on?"100vh":"";el.style.height=on?"calc(100vh - 95px)":"560px";chart.applyOptions({height:on?Math.max(420,window.innerHeight-115):560});});
