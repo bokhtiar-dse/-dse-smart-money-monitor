@@ -125,6 +125,10 @@ document.getElementById("perf-data-note").textContent="Candles: "+(perf.valid_ca
 function sendShareSelection(symbol){
  window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:setComponentValue",value:{type:"select_share",symbol:String(symbol)},dataType:"json"},"*");
 }
+function sendTimeframeSelection(tf){
+ status.textContent="Loading "+tf+" timeframe and recalculating SMC…";
+ window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:setComponentValue",value:{type:"select_timeframe",timeframe:String(tf)},dataType:"json"},"*");
+}
 const time=v=>typeof v==="number"?Math.floor(v):Math.floor(new Date(String(v).slice(0,10)+"T00:00:00Z").getTime()/1000);
 const baseBars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0})).filter(b=>[b.open,b.high,b.low,b.close].every(Number.isFinite));
 let bars=baseBars;
@@ -198,39 +202,21 @@ document.getElementById("ind-search").addEventListener("input",e=>fillIndicatorO
 document.getElementById("ind-load").onclick=async()=>{try{await loadIndicatorCatalog();const id=document.getElementById("ind-list").value;if(id)await indicator(id,document.getElementById("ind-load"))}catch(e){status.textContent=e.message}};
 
 new ResizeObserver(es=>es.forEach(e=>chart.applyOptions({width:Math.floor(e.contentRect.width)}))).observe(el);
-function aggregateBars(source,tf){
- if(tf==="D")return source;
- const groups=new Map();
- source.forEach(b=>{
-  const d=new Date(b.time*1000), y=d.getUTCFullYear(), m=d.getUTCMonth();
-  let key, stamp;
-  if(tf==="W"){const start=new Date(Date.UTC(y,m,d.getUTCDate()-d.getUTCDay()));stamp=Math.floor(start.getTime()/1000);key=String(stamp)}
-  else if(tf==="M"){stamp=Math.floor(Date.UTC(y,m,1)/1000);key=String(stamp)}
-  else {const half=m<6?0:6;stamp=Math.floor(Date.UTC(y,half,1)/1000);key=String(stamp)}
-  const g=groups.get(key);
-  if(!g)groups.set(key,{time:stamp,open:b.open,high:b.high,low:b.low,close:b.close,volume:b.volume});
-  else {g.high=Math.max(g.high,b.high);g.low=Math.min(g.low,b.low);g.close=b.close;g.volume+=b.volume}
- });
- return [...groups.values()];
-}
 function setTimeframe(tf){
- bars=aggregateBars(baseBars,tf);
- candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
- vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"})));
  document.querySelectorAll(".tf").forEach(b=>b.classList.toggle("active",b.dataset.tf===tf));
- const indicatorPeriod={D:"Daily",W:"Weekly",M:"Monthly","6M":"Half-Yearly"}[tf]||"Daily";
- document.querySelector("#indicators-panel header span").textContent=indicatorPeriod+" Indicators — ON / OFF";
- document.getElementById("indicators-toggle").textContent="☷ "+indicatorPeriod+" Indicators";
- chart.timeScale().fitContent();
- status.textContent=p.symbol+" · "+tf+" · "+bars.length+" candles · Lightweight Charts v5";
+ const label={D:"Daily",W:"Weekly",M:"Monthly","6M":"Half-Yearly"}[tf]||"Daily";
+ document.querySelector("#indicators-panel header span").textContent=label+" Indicators — ON / OFF";
+ document.getElementById("indicators-toggle").textContent="☷ "+label+" Indicators";
+ status.textContent=p.symbol+" · "+tf+" · "+bars.length+" server-calculated candles";
 }
+document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>sendTimeframeSelection(b.dataset.tf));
 document.querySelectorAll("[data-indicator]").forEach(input=>input.addEventListener("change",()=>{
  const key=input.dataset.indicator, visible=input.checked;
  if(key==="volume"){vol.applyOptions({visible});chart.priceScale("volume").applyOptions({visible});return}
  (indicatorSeries[key]||[]).forEach(series=>series.applyOptions({visible}));
  if(markerApi)markerApi.setMarkers(marks.filter(m=>!m.__group||m.__group===key).map(({__group,...m})=>m));
 }));
-document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>setTimeframe(b.dataset.tf));
+
 const allSharesBtn=document.getElementById("all-shares");
 const sharesPanel=document.getElementById("shares-panel");
 const shareList=document.getElementById("share-list");
@@ -271,7 +257,7 @@ allSharesBtn.onclick=()=>{
 const fullBtn=document.getElementById("fullscreen"), root=document.getElementById("lwc");
 fullBtn.onclick=async()=>{try{if(!document.fullscreenElement){await root.requestFullscreen();fullBtn.textContent="↙ Exit Full Screen"}else{await document.exitFullscreen();fullBtn.textContent="⛶ Full Screen"}}catch(e){status.textContent="Full Screen unavailable: "+e.message}};
 document.addEventListener("fullscreenchange",()=>{const on=!!document.fullscreenElement;fullBtn.textContent=on?"↙ Exit Full Screen":"⛶ Full Screen";root.style.height=on?"100vh":"";document.getElementById("workspace").style.height=on?"calc(100vh - 64px)":"560px";el.style.height="100%";chart.applyOptions({width:Math.floor(el.clientWidth),height:on?Math.max(420,window.innerHeight-64):560});});
-setTimeframe("D");chart.timeScale().fitContent();status.textContent=p.symbol+" · D · "+bars.length+" candles · Lightweight Charts v5";
+const initialTf=({Daily:"D",Weekly:"W",Monthly:"M","Half-Yearly":"6M"})[p.timeframe]||"D";setTimeframe(initialTf);chart.timeScale().fitContent();
 </script>
 """
 
