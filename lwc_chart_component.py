@@ -161,7 +161,7 @@ document.getElementById("export").onclick=()=>{const u=URL.createObjectURL(new B
 document.getElementById("import").onclick=()=>document.getElementById("file").click();
 document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{dm.importJSON(String(r.result));localStorage.setItem(key,dm.exportJSON());status.textContent="JSON imported"}catch(x){status.textContent=x.message}};r.readAsText(f)};
 const lines=[],marks=[],overlayLabels=[];
-const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("SUPPLY")?"#EF4444":"#22C55E"):"#F59E0B";
+const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("SUPPLY")?"#FCA5A5":"#86EFAC"):"#F59E0B";
 for(const t of p.traces){if(t.type!=="scatter")continue;
  const group=indicatorGroup(t.name);
  if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series)}}
