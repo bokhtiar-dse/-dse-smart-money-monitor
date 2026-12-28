@@ -72,21 +72,25 @@ def save_r2_history(symbol,df):
   c.put_object(Bucket=b,Key=key,Body=gzip.compress(merged.to_csv(index=False).encode()),ContentType="application/gzip")
  return len(d)
 @st.cache_data(ttl=86400, show_spinner=False)
-def load_supabase_history(symbol):
- """Load a symbol's permanent OHLCV history; cache it per symbol for 24 hours."""
- symbol = str(symbol).strip().upper()
- c=supabase_client()
- if c is None: return pd.DataFrame(columns=COLUMNS)
+def _load_supabase_history_cached(symbol):
+ """Fetch one symbol's permanent OHLCV history; cached for 24 hours."""
+ client=supabase_client()
+ if client is None: return pd.DataFrame(columns=COLUMNS)
  rows=[]
  start=0
  while True:
-  r=c.table("daily_candles").select("trade_date,open,high,low,close,volume").eq("symbol",symbol).order("trade_date").range(start,start+999).execute()
-  batch=r.data or []
+  response=client.table("daily_candles").select("trade_date,open,high,low,close,volume").eq("symbol",symbol).order("trade_date").range(start,start+999).execute()
+  batch=response.data or []
   rows.extend(batch)
   if len(batch)<1000: break
   start+=1000
  if not rows: return pd.DataFrame(columns=COLUMNS)
  return normalise(pd.DataFrame(rows).rename(columns={"trade_date":"Date","open":"Open","high":"High","low":"Low","close":"Close","volume":"Volume"}))
+
+def load_supabase_history(symbol):
+ """Return cached historical candles using a normalized symbol cache key."""
+ return _load_supabase_history_cached(str(symbol).strip().upper())
+
 def save_supabase_history(symbol,df):
  c=supabase_client()
  if c is None: return 0
@@ -96,7 +100,7 @@ def save_supabase_history(symbol,df):
  for i in range(0,len(records),500):
   c.table("daily_candles").upsert(records[i:i+500],on_conflict="symbol,trade_date").execute()
  # Invalidate only this symbol's cached history after a successful write.
- load_supabase_history.clear()
+ _load_supabase_history_cached.clear(symbol)
  return len(records)
 
 
