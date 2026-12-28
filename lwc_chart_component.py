@@ -433,11 +433,15 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
     zone_rectangles = []
     for shape in chart_shapes:
         group_name = str(shape.get("name") or "")
-        fill = str(shape.get("fillcolor") or "").lower()
+        fill = str(shape.get("fillcolor") or "").lower().replace(" ", "")
+        line = shape.get("line") or {}
+        line_color = str(line.get("color") or "").lower().replace(" ", "")
         is_zone = group_name == "Demand / Supply Zones" or (
             shape.get("type") == "rect" and (
                 "34,197,94" in fill or "239,68,68" in fill
                 or "#22c55e" in fill or "#ef4444" in fill
+                or "34,197,94" in line_color or "239,68,68" in line_color
+                or "#22c55e" in line_color or "#ef4444" in line_color
             )
         )
         is_fvg = group_name == "Fair Value Gaps (FVG)"
@@ -445,9 +449,16 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
             x0, x1 = shape.get("x0"), shape.get("x1")
             y0, y1 = shape.get("y0"), shape.get("y1")
             if None not in (x0, x1, y0, y1):
+                # Determine zone direction from both fill and outline colors;
+                # Plotly may serialize rgba colors with optional whitespace.
+                color_hint = fill + " " + line_color
+                is_supply = (
+                    "239,68,68" in color_hint or "#ef4444" in color_hint
+                    or "255,0,0" in color_hint
+                )
                 zone_rectangles.append({
                     "x0": x0, "x1": x1, "y0": y0, "y1": y1,
-                    "direction": "supply" if ("239,68,68" in fill or "#ef4444" in fill) else "demand",
+                    "direction": "supply" if is_supply else "demand",
                 })
         elif is_fvg:
             x0, x1 = shape.get("x0"), shape.get("x1")
