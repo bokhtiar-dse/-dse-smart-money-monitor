@@ -759,12 +759,8 @@ else:
         _chart_left, _chart_right = st.columns([5.2, 1.25], gap="small")
 
     with _chart_left:
-        _chart_timeframe = {
-            "D": "Daily",
-            "W": "Weekly",
-            "M": "Monthly",
-            "6M": "Half-Yearly",
-        }[_chart_timeframe_label]
+        # Initial data is Daily; D/W/M/6M switching is handled inside the chart toolbar.
+        _chart_timeframe = "Daily"
         _main_advanced_smc_symbol = st.session_state[
             "main_app_advanced_smc_selected_share"
         ]
