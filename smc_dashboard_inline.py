@@ -3336,7 +3336,8 @@ def create_smc_chart(
                     zone_end = end_date
                 zone_end = min(pd.to_datetime(zone_end), pd.to_datetime(end_date))
                 fig.add_shape(
-                    type="rect", x0=ob["Date"], x1=zone_end,
+                    type="rect", name="Demand / Supply Zones",
+                    x0=ob["Date"], x1=zone_end,
                     y0=ob["Zone Low"], y1=ob["Zone High"],
                     fillcolor=zone_fill,
                     line=dict(color=zone_color, width=1.5),
@@ -3406,7 +3407,8 @@ def create_smc_chart(
                     zone_end = end_date
                 zone_end = min(pd.to_datetime(zone_end), pd.to_datetime(end_date))
                 fig.add_shape(
-                    type="rect", x0=fvg["Date"], x1=zone_end,
+                    type="rect", name="Fair Value Gaps (FVG)",
+                    x0=fvg["Date"], x1=zone_end,
                     y0=fvg["Zone Low"], y1=fvg["Zone High"],
                     fillcolor="rgba(41,182,246,0.13)" if bullish else "rgba(255,167,38,0.13)",
                     line=dict(color="rgba(41,182,246,0.65)" if bullish else "rgba(255,167,38,0.65)", width=1),
