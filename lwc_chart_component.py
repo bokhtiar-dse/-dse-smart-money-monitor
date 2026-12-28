@@ -18,7 +18,8 @@ _HTML = r"""
 #lwc button.tf.active{background:#2563eb;border-color:#60a5fa}
 #lwc:fullscreen{padding:8px;box-sizing:border-box;width:100vw;height:100vh;overflow:hidden}
 #lwc .workspace{display:flex;min-width:0;width:100%;height:560px}
-#lwc #chart-wrap{flex:1;min-width:0;height:100%}
+#lwc #chart-wrap{position:relative;flex:1;min-width:0;height:100%}
+#lwc #chart-label-overlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:6;overflow:visible}
 #lwc #chart{height:100%;width:100%}
 #lwc .workspace{position:relative}
 #lwc #performance-panel{display:none;position:absolute;z-index:12;top:8px;right:8px;width:270px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);color:#f3f4f6;border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
@@ -159,15 +160,53 @@ document.getElementById("magnet").onchange=e=>dm.setMagnet(e.target.value);
 document.getElementById("export").onclick=()=>{const u=URL.createObjectURL(new Blob([dm.exportJSON()],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=p.symbol+"_drawings.json";a.click();URL.revokeObjectURL(u)};
 document.getElementById("import").onclick=()=>document.getElementById("file").click();
 document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{dm.importJSON(String(r.result));localStorage.setItem(key,dm.exportJSON());status.textContent="JSON imported"}catch(x){status.textContent=x.message}};r.readAsText(f)};
-const lines=[],marks=[];
+const lines=[],marks=[],overlayLabels=[];
+const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("SUPPLY")?"#EF4444":"#22C55E"):"#F59E0B";
 for(const t of p.traces){if(t.type!=="scatter")continue;
  const group=indicatorGroup(t.name);
- if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const s=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});s.setData(d);lines.push(s);if(group)indicatorSeries[group].push(s)}}
- if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:(t.name||"").slice(0,18),__group:group}));
+ if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series)}}
+ if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>{
+  const txt=Array.isArray(t.text)?t.text[i]:t.text;
+  if((t.mode||"").includes("text")&&txt&&Number.isFinite(Number(t.y[i])))overlayLabels.push({time:time(x),price:Number(t.y[i]),text:String(txt),group,color:labelColor(group,txt)});
+  else marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:"",__group:group});
+ });
 }
-for(const s of p.shapes){if(s.type==="rect"&&s.x0&&s.x1&&s.y0!=null&&s.y1!=null){try{dm.add({kind:"rectangle",points:[{time:time(s.x0),price:+s.y0},{time:time(s.x1),price:+s.y1}]})}catch(e){}}}
-for(const a of p.annotations){if(a.x&&a.y!=null&&a.text)marks.push({time:time(a.x),position:"aboveBar",color:"#F59E0B",shape:"circle",text:String(a.text).slice(0,18),__group:indicatorGroup(a.name||a.text)})}
+for(const shape of p.shapes){if(shape.type==="rect"&&shape.x0&&shape.x1&&shape.y0!=null&&shape.y1!=null){try{dm.add({kind:"rectangle",points:[{time:time(shape.x0),price:+shape.y0},{time:time(shape.x1),price:+shape.y1}]})}catch(e){}}}
+for(const a of p.annotations){if(a.x&&a.y!=null&&a.text){const group=indicatorGroup(a.name||a.text);overlayLabels.push({time:time(a.x),price:Number(a.y),text:String(a.text),group,color:labelColor(group,a.text)})}}
 const markerApi=marks.length?createSeriesMarkers(candle,marks.map(({__group,...m})=>m)):null;
+// Labels are painted separately at their real time/price coordinates, so zooming
+// cannot detach them from their BOS/CHoCH level or zone.
+const labelCanvas=document.createElement("canvas");
+labelCanvas.id="chart-label-overlay";
+document.getElementById("chart-wrap").appendChild(labelCanvas);
+const labelCtx=labelCanvas.getContext("2d");
+let labelFrame=0;
+function drawOverlayLabels(){
+ if(labelFrame)cancelAnimationFrame(labelFrame);
+ labelFrame=requestAnimationFrame(()=>{
+  labelFrame=0;
+  const rect=labelCanvas.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  const width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));
+  if(labelCanvas.width!==width||labelCanvas.height!==height){labelCanvas.width=width;labelCanvas.height=height}
+  labelCtx.setTransform(dpr,0,0,dpr,0,0);labelCtx.clearRect(0,0,rect.width,rect.height);
+  labelCtx.font="bold 11px Arial";labelCtx.textBaseline="middle";
+  for(const item of overlayLabels){
+   const x=chart.timeScale().timeToCoordinate(item.time),y=candle.priceToCoordinate(item.price);
+   if(x==null||y==null||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>rect.width||y<0||y>rect.height)continue;
+   const txt=item.text.slice(0,30),pad=5,boxH=18,boxW=labelCtx.measureText(txt).width+pad*2;
+   const left=Math.min(Math.max(2,x+5),Math.max(2,rect.width-boxW-2)),top=Math.min(Math.max(2,y-boxH-3),Math.max(2,rect.height-boxH-2));
+   labelCtx.fillStyle="rgba(15,23,42,.92)";labelCtx.strokeStyle=item.color||"#F59E0B";labelCtx.lineWidth=1;
+   labelCtx.beginPath();labelCtx.roundRect(left,top,boxW,boxH,3);labelCtx.fill();labelCtx.stroke();
+   labelCtx.fillStyle=item.color||"#F59E0B";labelCtx.fillText(txt,left+pad,top+boxH/2);
+  }
+ });
+}
+chart.timeScale().subscribeVisibleLogicalRangeChange(drawOverlayLabels);
+chart.timeScale().subscribeVisibleTimeRangeChange(drawOverlayLabels);
+if(chart.subscribeSizeChange)chart.subscribeSizeChange(drawOverlayLabels);
+["wheel","pointerdown","pointermove","pointerup","pointercancel"].forEach(ev=>el.addEventListener(ev,drawOverlayLabels,{passive:true}));
+new ResizeObserver(drawOverlayLabels).observe(document.getElementById("chart-wrap"));
+drawOverlayLabels();
 document.getElementById("perf-init").textContent=perfText((performance.now()-chartInitStarted)/1000);
 const active=new Map();
 async function indicator(id,button){try{if(active.has(id)){active.get(id).clear();active.delete(id);button.classList.remove("active");return}
