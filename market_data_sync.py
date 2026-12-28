@@ -89,7 +89,9 @@ def get_live_daily_candle(symbol):
 
     from bdshare import get_current_trade_data, get_historical_data, fetched_at
 
-    quote_frame = get_current_trade_data(symbol)
+    # bdshare exposes the current market snapshot as a no-argument call.
+    # Filter the returned all-market table to the requested symbol below.
+    quote_frame = get_current_trade_data()
     if quote_frame is None or len(quote_frame) == 0:
         return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
 
@@ -108,8 +110,13 @@ def get_live_daily_candle(symbol):
     quote = quote_frame.copy() if isinstance(quote_frame, pd.DataFrame) else pd.DataFrame(quote_frame)
     quote.columns = [str(column).strip().lower() for column in quote.columns]
     symbol_column = next((name for name in ("symbol", "code", "trading_code") if name in quote.columns), None)
-    if symbol_column:
-        quote = quote[quote[symbol_column].astype(str).str.strip().str.upper().eq(symbol)]
+    if symbol_column is None:
+        quote = quote.reset_index()
+        quote.columns = [str(column).strip().lower() for column in quote.columns]
+        symbol_column = next((name for name in ("symbol", "code", "trading_code") if name in quote.columns), None)
+    if symbol_column is None:
+        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+    quote = quote[quote[symbol_column].astype(str).str.strip().str.upper().eq(symbol)]
     if quote.empty:
         return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
     q = quote.iloc[0]
