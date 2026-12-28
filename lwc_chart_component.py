@@ -6,8 +6,13 @@ from plotly.utils import PlotlyJSONEncoder
 
 _HTML = r"""
 <div id="lwc" style="background:#0e1117;color:#ddd">
+<style>#lwc button{background:#202631;color:#eee;border:1px solid #465164;border-radius:4px;padding:6px 9px;cursor:pointer}#lwc button.tf.active{background:#2563eb;border-color:#60a5fa}#lwc:fullscreen{padding:8px;box-sizing:border-box}#lwc:fullscreen #chart{height:calc(100vh - 95px)!important}</style>
 <div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px">
 <select id="tool" style="background:#202631;color:#eee;padding:6px"><option value="">Cursor / Pan</option><optgroup label="Trend / Lines"><option value="trend-line">Trendline</option><option value="ray">Ray</option><option value="info-line">Info line</option><option value="extended-line">Extended line</option><option value="trend-angle">Trend angle</option><option value="horizontal-line">Horizontal line</option><option value="horizontal-ray">Horizontal ray</option><option value="vertical-line">Vertical line</option><option value="cross-line">Crossline</option></optgroup><optgroup label="Trend / Channels"><option value="parallel-channel">Parallel channel</option><option value="regression-trend">Regression trend</option><option value="flat-top-bottom">Flat top / bottom</option><option value="disjoint-channel">Disjoint channel</option></optgroup><optgroup label="Trend / Pitchforks"><option value="pitchfork">Pitchfork</option><option value="schiff-pitchfork">Schiff pitchfork</option><option value="modified-schiff-pitchfork">Modified Schiff pitchfork</option><option value="inside-pitchfork">Inside pitchfork</option></optgroup><optgroup label="Fibonacci"><option value="fib-retracement">Fib retracement</option><option value="trend-based-fib-extension">Trend-based fib extension</option><option value="fib-channel">Fib channel</option><option value="fib-time-zone">Fib time zone</option><option value="fib-speed-resistance-fan">Fib speed resistance fan</option><option value="trend-based-fib-time">Trend-based fib time</option><option value="fib-circles">Fib circles</option><option value="fib-spiral">Fib spiral</option><option value="fib-speed-resistance-arcs">Fib speed resistance arcs</option><option value="fib-wedge">Fib wedge</option><option value="pitchfan">Pitchfan</option></optgroup><optgroup label="Gann"><option value="gann-box">Gann box</option><option value="gann-square-fixed">Gann square fixed</option><option value="gann-square">Gann square</option><option value="gann-fan">Gann fan</option></optgroup><optgroup label="Chart patterns"><option value="xabcd-pattern">XABCD pattern</option><option value="cypher-pattern">Cypher pattern</option><option value="head-and-shoulders">Head and shoulders</option><option value="abcd-pattern">ABCD pattern</option><option value="triangle-pattern">Triangle pattern</option><option value="three-drives-pattern">Three drives pattern</option></optgroup><optgroup label="Elliott waves"><option value="elliott-impulse">Elliott impulse</option><option value="elliott-correction">Elliott correction</option><option value="elliott-triangle">Elliott triangle</option><option value="elliott-double-combo">Elliott double combination</option><option value="elliott-triple-combo">Elliott triple combination</option></optgroup><optgroup label="Cycles"><option value="cyclic-lines">Cyclic lines</option><option value="time-cycles">Time cycles</option><option value="sine-line">Sine line</option></optgroup><optgroup label="Forecasting"><option value="long-position">Long position</option><option value="short-position">Short position</option><option value="position-forecast">Position forecast</option><option value="bar-pattern">Bars pattern</option><option value="ghost-feed">Ghost feed</option><option value="sector">Sector</option></optgroup><optgroup label="Volume tools"><option value="anchored-vwap">Anchored VWAP</option><option value="fixed-range-volume-profile">Fixed range volume profile</option><option value="anchored-volume-profile">Anchored volume profile</option></optgroup><optgroup label="Measurements"><option value="price-range">Price range</option><option value="date-range">Date range</option><option value="date-and-price-range">Date and price range</option></optgroup><optgroup label="Brushes"><option value="brush">Brush</option><option value="highlighter">Highlighter</option></optgroup><optgroup label="Arrows"><option value="arrow-marker">Arrow marker</option><option value="arrow">Arrow</option><option value="arrow-mark-up">Arrow mark up</option><option value="arrow-mark-down">Arrow mark down</option></optgroup><optgroup label="Shapes"><option value="rectangle">Rectangle</option><option value="rotated-rectangle">Rotated rectangle</option><option value="path">Path</option><option value="circle">Circle</option><option value="ellipse">Ellipse</option><option value="polyline">Polyline</option><option value="triangle">Triangle</option><option value="arc">Arc</option><option value="curve">Curve</option><option value="double-curve">Double curve</option></optgroup><optgroup label="Text / Annotations"><option value="text">Text</option><option value="note">Note</option><option value="price-note">Price note</option><option value="pin">Pin</option><option value="table">Table</option><option value="callout">Callout</option><option value="comment">Comment</option><option value="price-label">Price label</option><option value="signpost">Signpost</option><option value="flag-mark">Flag mark</option></optgroup><optgroup label="Content"><option value="image">Image</option><option value="font-icon">Font icon</option></optgroup></select>
+<span id="timeframe-tools" style="display:inline-flex;gap:3px;align-items:center;border-left:1px solid #596273;padding-left:7px">
+<button class="tf active" data-tf="D">D</button><button class="tf" data-tf="W">W</button><button class="tf" data-tf="M">M</button><button class="tf" data-tf="6M">6M</button>
+</span>
+<button id="fullscreen" title="Toggle chart full screen">⛶ Full Screen</button>
 <select id="magnet"><option value="off">Magnet off</option><option value="weak" selected>Magnet weak</option><option value="strong">Magnet strong</option></select>
 <button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden>
 <button data-i="sma">SMA 20</button><button data-i="ema">EMA 20</button><button data-i="rsi">RSI 14</button><button data-i="macd">MACD</button><input id="ind-search" placeholder="Search 1,869 indicators" style="width:170px;padding:6px"><select id="ind-list" style="max-width:230px;padding:6px"><option value="">Load indicator catalogue</option></select><button id="ind-load">Add selected</button>
@@ -18,7 +23,8 @@ import {createChart,ColorType,CandlestickSeries,HistogramSeries,LineSeries,creat
 import {DrawingManager} from "lightweight-charts-drawing";
 const p=__PAYLOAD__, el=document.getElementById("chart"), status=document.getElementById("status");
 const time=v=>typeof v==="number"?Math.floor(v):Math.floor(new Date(String(v).slice(0,10)+"T00:00:00Z").getTime()/1000);
-const bars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0})).filter(b=>[b.open,b.high,b.low,b.close].every(Number.isFinite));
+const baseBars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0})).filter(b=>[b.open,b.high,b.low,b.close].every(Number.isFinite));
+let bars=baseBars;
 if(!bars.length)throw Error("No OHLC data");
 const chart=createChart(el,{width:el.clientWidth,height:560,layout:{background:{type:ColorType.Solid,color:"#0e1117"},textColor:"#d1d4dc"},grid:{vertLines:{color:"rgba(150,150,150,.1)"},horzLines:{color:"rgba(150,150,150,.1)"}},rightPriceScale:{visible:true,scaleMargins:{top:.06,bottom:.22}},leftPriceScale:{visible:false},timeScale:{timeVisible:false,rightOffset:8},localization:{priceFormatter:v=>Number(v).toFixed(2)}});
 const candle=chart.addSeries(CandlestickSeries,{upColor:"#00A878",downColor:"#D32F2F",borderUpColor:"#008F68",borderDownColor:"#C62828",wickUpColor:"#008F68",wickDownColor:"#C62828"});
@@ -76,7 +82,34 @@ document.getElementById("ind-search").addEventListener("input",e=>fillIndicatorO
 document.getElementById("ind-load").onclick=async()=>{try{await loadIndicatorCatalog();const id=document.getElementById("ind-list").value;if(id)await indicator(id,document.getElementById("ind-load"))}catch(e){status.textContent=e.message}};
 
 new ResizeObserver(es=>es.forEach(e=>chart.applyOptions({width:Math.floor(e.contentRect.width)}))).observe(el);
-chart.timeScale().fitContent();status.textContent=p.symbol+" · "+p.timeframe+" · "+bars.length+" candles · Lightweight Charts v5";
+function aggregateBars(source,tf){
+ if(tf==="D")return source;
+ const groups=new Map();
+ source.forEach(b=>{
+  const d=new Date(b.time*1000), y=d.getUTCFullYear(), m=d.getUTCMonth();
+  let key, stamp;
+  if(tf==="W"){const day=(d.getUTCDay()+6)%7;const start=new Date(Date.UTC(y,m,d.getUTCDate()-day));stamp=Math.floor(start.getTime()/1000);key=String(stamp)}
+  else if(tf==="M"){stamp=Math.floor(Date.UTC(y,m,1)/1000);key=String(stamp)}
+  else {const half=m<6?0:6;stamp=Math.floor(Date.UTC(y,half,1)/1000);key=String(stamp)}
+  const g=groups.get(key);
+  if(!g)groups.set(key,{time:stamp,open:b.open,high:b.high,low:b.low,close:b.close,volume:b.volume});
+  else {g.high=Math.max(g.high,b.high);g.low=Math.min(g.low,b.low);g.close=b.close;g.volume+=b.volume}
+ });
+ return [...groups.values()];
+}
+function setTimeframe(tf){
+ bars=aggregateBars(baseBars,tf);
+ candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
+ vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"})));
+ document.querySelectorAll(".tf").forEach(b=>b.classList.toggle("active",b.dataset.tf===tf));
+ chart.timeScale().fitContent();
+ status.textContent=p.symbol+" · "+tf+" · "+bars.length+" candles · Lightweight Charts v5";
+}
+document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>setTimeframe(b.dataset.tf));
+const fullBtn=document.getElementById("fullscreen"), root=document.getElementById("lwc");
+fullBtn.onclick=async()=>{try{if(!document.fullscreenElement){await root.requestFullscreen();fullBtn.textContent="↙ Exit Full Screen"}else{await document.exitFullscreen();fullBtn.textContent="⛶ Full Screen"}}catch(e){status.textContent="Full Screen unavailable: "+e.message}};
+document.addEventListener("fullscreenchange",()=>{const on=!!document.fullscreenElement;fullBtn.textContent=on?"↙ Exit Full Screen":"⛶ Full Screen";root.style.height=on?"100vh":"";el.style.height=on?"calc(100vh - 95px)":"560px";chart.applyOptions({height:on?Math.max(420,window.innerHeight-115):560});});
+setTimeframe("D");chart.timeScale().fitContent();status.textContent=p.symbol+" · D · "+bars.length+" candles · Lightweight Charts v5";
 </script>
 """
 
