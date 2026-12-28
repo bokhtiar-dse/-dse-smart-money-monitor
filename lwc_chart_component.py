@@ -204,7 +204,7 @@ function aggregateBars(source,tf){
  source.forEach(b=>{
   const d=new Date(b.time*1000), y=d.getUTCFullYear(), m=d.getUTCMonth();
   let key, stamp;
-  if(tf==="W"){const day=(d.getUTCDay()+6)%7;const start=new Date(Date.UTC(y,m,d.getUTCDate()-day));stamp=Math.floor(start.getTime()/1000);key=String(stamp)}
+  if(tf==="W"){const start=new Date(Date.UTC(y,m,d.getUTCDate()-d.getUTCDay()));stamp=Math.floor(start.getTime()/1000);key=String(stamp)}
   else if(tf==="M"){stamp=Math.floor(Date.UTC(y,m,1)/1000);key=String(stamp)}
   else {const half=m<6?0:6;stamp=Math.floor(Date.UTC(y,half,1)/1000);key=String(stamp)}
   const g=groups.get(key);
