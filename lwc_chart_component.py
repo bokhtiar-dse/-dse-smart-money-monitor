@@ -210,7 +210,7 @@ function drawOverlayLabels(){
      const top=Math.max(0,Math.min(y0,y1)),bottom=Math.min(rect.height,Math.max(y0,y1));
      if(right>left&&bottom>top){
       const supply=z.direction==="supply";
-      labelCtx.fillStyle=supply?"rgba(139,0,0,0.20)":"rgba(0,100,0,0.20)";
+      labelCtx.fillStyle=supply?"rgba(139,0,0,0.12)":"rgba(0,100,0,0.12)";
       labelCtx.strokeStyle=supply?"rgba(139,0,0,0.90)":"rgba(0,100,0,0.90)";
       labelCtx.lineWidth=1;
       labelCtx.fillRect(left,top,right-left,bottom-top);
