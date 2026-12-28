@@ -9,6 +9,10 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 import json
 import sys
+from pathlib import Path
+
+# Running this file directly puts scripts/ (not the repository root) on sys.path.
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import pandas as pd
 from bdshare import get_historical_data, get_market_status
