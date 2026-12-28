@@ -809,20 +809,22 @@ else:
             f"{_main_advanced_smc_symbol}: Live Feed পাওয়া যায়নি — {_main_live_error}"
         )
 
+    _chart_timeframe_options = {"D": "Daily", "W": "Weekly", "M": "Monthly", "6M": "Half-Yearly"}
+    _main_chart_timeframe = st.session_state.get("main_app_advanced_smc_timeframe", "Daily")
+    if _main_chart_timeframe not in _chart_timeframe_options.values():
+        _main_chart_timeframe = "Daily"
     _chart_event = _render_main_advanced_smc_chart(
-        _main_advanced_smc_symbol,
-        live_candle=_main_chart_live_candle,
-        timeframe="Daily",
-        share_rows=_chart_share_rows,
+        _main_advanced_smc_symbol, live_candle=_main_chart_live_candle,
+        timeframe=_main_chart_timeframe, share_rows=_chart_share_rows,
     )
-    if (
-        isinstance(_chart_event, dict)
-        and _chart_event.get("type") == "select_share"
-    ):
-        _chosen_main_share = str(_chart_event.get("symbol", "")).strip().upper()
-        if (
-            _chosen_main_share in _advanced_smc_share_options
-            and _chosen_main_share != _main_advanced_smc_symbol
-        ):
-            st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
-            st.rerun()
+    if isinstance(_chart_event, dict):
+        if _chart_event.get("type") == "select_share":
+            _chosen_main_share = str(_chart_event.get("symbol", "")).strip().upper()
+            if _chosen_main_share in _advanced_smc_share_options and _chosen_main_share != _main_advanced_smc_symbol:
+                st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
+                st.rerun()
+        elif _chart_event.get("type") == "select_timeframe":
+            _selected_tf = _chart_timeframe_options.get(str(_chart_event.get("timeframe", "")).upper())
+            if _selected_tf and _selected_tf != _main_chart_timeframe:
+                st.session_state["main_app_advanced_smc_timeframe"] = _selected_tf
+                st.rerun()
