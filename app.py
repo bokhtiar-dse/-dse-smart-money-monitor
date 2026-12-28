@@ -673,19 +673,20 @@ if _inline_smc_symbol:
 
 # ============================================================
 # MAIN APP — ADVANCED SMC CHART
-# Embedded in the root app; the standalone page remains available.
+# Embedded directly in the root app with chart-left / shares-right layout.
 # ============================================================
 st.divider()
 st.header("📈 Advanced SMC Chart")
 st.caption(
-    "Complete Smart Money Concepts Chart — একই Main App-এর মধ্যে। "
-    "Chart controls ও ৫ মিনিটের Auto-refresh আগের মতো থাকবে।"
+    "একই Main App-এর মধ্যে Advanced SMC Chart। ডান পাশ থেকে Share নির্বাচন "
+    "এবং উপরে D/W/M/6M Timeframe পরিবর্তন করুন।"
 )
 
 from smc_dashboard_inline import (
     get_dse_current_trading_codes as _get_chart_dse_codes,
     render_advanced_smc_chart_only as _render_main_advanced_smc_chart,
 )
+from market_data_sync import get_live_daily_candle as _get_main_chart_live_candle
 from storage import (
     get_share_universe as _get_chart_share_universe,
     get_symbols_with_history as _get_chart_symbols_with_history,
@@ -735,16 +736,108 @@ else:
             if "SQURPHARMA" in _advanced_smc_share_options
             else _advanced_smc_share_options[0]
         )
-    _main_advanced_smc_symbol = st.selectbox(
-        "Select Share — Advanced SMC Chart",
-        options=_advanced_smc_share_options,
-        index=_advanced_smc_share_options.index(_chart_default_symbol),
-        key="main_app_advanced_smc_selected_share",
+
+    if "main_app_advanced_smc_selected_share" not in st.session_state:
+        st.session_state["main_app_advanced_smc_selected_share"] = _chart_default_symbol
+
+    _chart_left, _chart_right = st.columns([5, 1.3], gap="small")
+
+    with _chart_left:
+        _chart_timeframe_label = st.radio(
+            "Timeframe",
+            options=["D", "W", "M", "6M"],
+            horizontal=True,
+            index=0,
+            key="main_app_advanced_smc_timeframe",
+            format_func=lambda value: {
+                "D": "D · Daily",
+                "W": "W · Weekly",
+                "M": "M · Monthly",
+                "6M": "6M · Half-Yearly",
+            }[value],
+        )
+        _chart_timeframe = {
+            "D": "Daily",
+            "W": "Weekly",
+            "M": "Monthly",
+            "6M": "Half-Yearly",
+        }[_chart_timeframe_label]
+        _main_advanced_smc_symbol = st.session_state[
+            "main_app_advanced_smc_selected_share"
+        ]
+        st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
+        _main_advanced_smc_chart_slot = st.empty()
+
+    with _chart_right:
+        st.markdown("### All Shares")
+        st.caption(f"{len(_advanced_smc_share_options)} Shares")
+        _main_share_selection = st.dataframe(
+            pd.DataFrame({"Code": _advanced_smc_share_options}),
+            hide_index=True,
+            height=690,
+            use_container_width=True,
+            on_select="rerun",
+            selection_mode="single-row",
+            key="main_app_advanced_smc_all_shares",
+        )
+        _selected_share_rows = (
+            _main_share_selection.selection.rows
+            if _main_share_selection is not None
+            else []
+        )
+        if _selected_share_rows:
+            _chosen_main_share = _advanced_smc_share_options[_selected_share_rows[0]]
+            if _chosen_main_share != _main_advanced_smc_symbol:
+                st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
+                st.rerun()
+
+    @st.fragment(run_every=5)
+    def _refresh_main_app_advanced_smc_chart(symbol, chart_timeframe):
+        try:
+            _live_candle = _get_main_chart_live_candle(symbol)
+            if _live_candle is not None and not _live_candle.empty:
+                _live_row = _live_candle.iloc[-1]
+                _quote_signature = (
+                    str(_live_row.get("Date")),
+                    float(_live_row["Open"]),
+                    float(_live_row["High"]),
+                    float(_live_row["Low"]),
+                    float(_live_row["Close"]),
+                    float(_live_row["Volume"]),
+                )
+            else:
+                _quote_signature = ("NO_FRESH_QUOTE",)
+
+            _signature_key = f"_main_app_chart_signature_{symbol}"
+            _previous_signature = st.session_state.get(_signature_key)
+            _previous_symbol = st.session_state.get("_main_app_chart_active_symbol")
+            _previous_timeframe = st.session_state.get("_main_app_chart_active_timeframe")
+
+            if (
+                _previous_symbol != symbol
+                or _previous_timeframe != chart_timeframe
+                or _previous_signature != _quote_signature
+            ):
+                st.session_state["_main_app_chart_active_symbol"] = symbol
+                st.session_state["_main_app_chart_active_timeframe"] = chart_timeframe
+                st.session_state[_signature_key] = _quote_signature
+                with _main_advanced_smc_chart_slot.container():
+                    _render_main_advanced_smc_chart(
+                        symbol,
+                        live_candle=_live_candle,
+                        timeframe=chart_timeframe,
+                    )
+                st.caption(
+                    f"{symbol}: Live Feed পরীক্ষা সম্পন্ন · Candle পরিবর্তন হলে Chart Update হবে"
+                )
+            else:
+                st.caption(
+                    f"{symbol}: নতুন OHLCV পরিবর্তন পাওয়া যায়নি · আগের Chart অপরিবর্তিত"
+                )
+        except Exception as _live_chart_error:
+            st.warning(f"{symbol}: Live Feed পাওয়া যায়নি — {_live_chart_error}")
+
+    _refresh_main_app_advanced_smc_chart(
+        _main_advanced_smc_symbol,
+        _chart_timeframe,
     )
-    st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
-
-    @st.fragment(run_every=300)
-    def _refresh_main_app_advanced_smc_chart(symbol):
-        _render_main_advanced_smc_chart(symbol)
-
-    _refresh_main_app_advanced_smc_chart(_main_advanced_smc_symbol)
