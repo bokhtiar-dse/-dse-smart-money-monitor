@@ -218,6 +218,9 @@ function setTimeframe(tf){
  candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
  vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"})));
  document.querySelectorAll(".tf").forEach(b=>b.classList.toggle("active",b.dataset.tf===tf));
+ const indicatorPeriod={D:"Daily",W:"Weekly",M:"Monthly","6M":"Half-Yearly"}[tf]||"Daily";
+ document.querySelector("#indicators-panel header span").textContent=indicatorPeriod+" Indicators — ON / OFF";
+ document.getElementById("indicators-toggle").textContent="☷ "+indicatorPeriod+" Indicators";
  chart.timeScale().fitContent();
  status.textContent=p.symbol+" · "+tf+" · "+bars.length+" candles · Lightweight Charts v5";
 }
