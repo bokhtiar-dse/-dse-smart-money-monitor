@@ -22,6 +22,11 @@ _HTML = r"""
 #lwc #chart{height:100%;width:100%}
 #lwc .workspace{position:relative}
 #lwc #performance-panel{display:none;position:absolute;z-index:12;top:8px;right:8px;width:270px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
+#lwc #indicators-panel{display:none;position:absolute;z-index:13;top:8px;left:8px;width:245px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
+#lwc #indicators-panel.open{display:block}
+#lwc #indicators-panel header{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
+#lwc .indicator-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px;border-top:1px solid #303a49}
+#lwc .indicator-row input{accent-color:#38bdf8;width:16px;height:16px}
 #lwc #performance-panel.open{display:block}
 #lwc #performance-panel header{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
 #lwc .perf-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid #303a49}
@@ -47,7 +52,7 @@ _HTML = r"""
 </span>
 <button id="fullscreen" title="Toggle chart full screen">⛶ Full Screen</button>
 <button id="all-shares" title="Show or hide All Shares">☷ All Shares</button>
-<button id="performance-toggle" title="Show chart loading performance">◷ Performance</button>
+<button id="performance-toggle" title="Show chart loading performance">◷ Performance</button><button id="indicators-toggle" title="Show or hide daily chart indicators">☷ Daily Indicators</button>
 <select id="magnet"><option value="off">Magnet off</option><option value="weak" selected>Magnet weak</option><option value="strong">Magnet strong</option></select>
 <button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden>
 <button data-i="sma">SMA 20</button><button data-i="ema">EMA 20</button><button data-i="rsi">RSI 14</button><button data-i="macd">MACD</button><input id="ind-search" placeholder="Search 1,869 indicators" style="width:170px;padding:6px"><select id="ind-list" style="max-width:230px;padding:6px"><option value="">Load indicator catalogue</option></select><button id="ind-load">Add selected</button>
@@ -58,6 +63,16 @@ _HTML = r"""
     <header>All Shares <span id="share-count" style="float:right;color:#9ca3af;font-weight:400"></span></header>
     <input id="share-search" type="search" placeholder="Search share code…">
     <div id="share-list"></div>
+  </aside>
+  <aside id="indicators-panel">
+    <header><span>Daily Indicators — ON / OFF</span><button id="indicators-close" type="button">×</button></header>
+    <label class="indicator-row">BOS <input type="checkbox" data-indicator="BOS" checked></label>
+    <label class="indicator-row">CHoCH <input type="checkbox" data-indicator="CHoCH" checked></label>
+    <label class="indicator-row">Demand / Supply Zones <input type="checkbox" data-indicator="zones" checked></label>
+    <label class="indicator-row">Swing High / Low <input type="checkbox" data-indicator="swings"></label>
+    <label class="indicator-row">Fair Value Gaps (FVG) <input type="checkbox" data-indicator="fvg"></label>
+    <label class="indicator-row">Liquidity Sweeps <input type="checkbox" data-indicator="liquidity"></label>
+    <label class="indicator-row">Volume <input type="checkbox" data-indicator="volume" checked></label>
   </aside>
   <aside id="performance-panel">
     <header><span>Chart Performance</span><button id="performance-close" type="button">×</button></header>
@@ -93,6 +108,9 @@ const chartInitStarted=performance.now();
 const shareRows=Array.isArray(p.shares)?p.shares:[];
 const perf=p.performance||{};
 const perfText=v=>Number.isFinite(Number(v))?Number(v).toFixed(2)+" s":"—";
+const indicatorsPanel=document.getElementById("indicators-panel");
+document.getElementById("indicators-toggle").onclick=()=>indicatorsPanel.classList.toggle("open");
+document.getElementById("indicators-close").onclick=()=>indicatorsPanel.classList.remove("open");
 document.getElementById("performance-toggle").onclick=()=>document.getElementById("performance-panel").classList.toggle("open");
 document.getElementById("performance-close").onclick=()=>document.getElementById("performance-panel").classList.remove("open");
 document.getElementById("perf-cache").textContent=perf.cache_policy||"Symbol cache enabled";
@@ -116,6 +134,17 @@ const candle=chart.addSeries(CandlestickSeries,{upColor:"#00A878",downColor:"#D3
 candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
 const vol=chart.addSeries(HistogramSeries,{priceScaleId:"volume",priceFormat:{type:"volume"},lastValueVisible:false,priceLineVisible:false});
 vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"})));
+const indicatorSeries={BOS:[],CHoCH:[],zones:[],swings:[],fvg:[],liquidity:[]};
+function indicatorGroup(name){
+ const n=String(name||"").toUpperCase();
+ if(n==="BOS"||n.startsWith("WEEKLY BOS")||n.startsWith("MONTHLY BOS"))return "BOS";
+ if(n==="CHOCH"||n.includes("CHOCH")||n.includes("MSS"))return "CHoCH";
+ if(n.includes("SWING HIGH")||n.includes("SWING LOW"))return "swings";
+ if(n.includes("LIQUIDITY SWEEP"))return "liquidity";
+ if(n.includes("FVG")||n.includes("FAIR VALUE GAP"))return "fvg";
+ if(n.includes("DEMAND")||n.includes("SUPPLY")||n.includes("ORDER BLOCK"))return "zones";
+ return null;
+}
 chart.priceScale("volume").applyOptions({scaleMargins:{top:.82,bottom:0}});
 const dm=new DrawingManager(chart,candle,{bars,magnet:"weak",touchHitTolerance:18});
 const key="dse-smc-drawings:"+p.symbol+":"+p.timeframe;
@@ -128,7 +157,8 @@ document.getElementById("import").onclick=()=>document.getElementById("file").cl
 document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{dm.importJSON(String(r.result));localStorage.setItem(key,dm.exportJSON());status.textContent="JSON imported"}catch(x){status.textContent=x.message}};r.readAsText(f)};
 const lines=[],marks=[];
 for(const t of p.traces){if(t.type!=="scatter")continue;
- if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const s=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});s.setData(d);lines.push(s)}}
+ const group=indicatorGroup(t.name);
+ if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const s=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});s.setData(d);lines.push(s);if(group)indicatorSeries[group].push(s)}}
  if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:(t.name||"").slice(0,18)}));
 }
 for(const s of p.shapes){if(s.type==="rect"&&s.x0&&s.x1&&s.y0!=null&&s.y1!=null){try{dm.add({kind:"rectangle",points:[{time:time(s.x0),price:+s.y0},{time:time(s.x1),price:+s.y1}]})}catch(e){}}}
@@ -191,6 +221,11 @@ function setTimeframe(tf){
  chart.timeScale().fitContent();
  status.textContent=p.symbol+" · "+tf+" · "+bars.length+" candles · Lightweight Charts v5";
 }
+document.querySelectorAll("[data-indicator]").forEach(input=>input.addEventListener("change",()=>{
+ const key=input.dataset.indicator, visible=input.checked;
+ if(key==="volume"){vol.applyOptions({visible});chart.priceScale("volume").applyOptions({visible});return}
+ (indicatorSeries[key]||[]).forEach(series=>series.applyOptions({visible}));
+}));
 document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>setTimeframe(b.dataset.tf));
 const allSharesBtn=document.getElementById("all-shares");
 const sharesPanel=document.getElementById("shares-panel");
