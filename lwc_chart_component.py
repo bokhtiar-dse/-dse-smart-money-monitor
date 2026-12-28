@@ -196,6 +196,25 @@ function drawOverlayLabels(){
   const width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));
   if(labelCanvas.width!==width||labelCanvas.height!==height){labelCanvas.width=width;labelCanvas.height=height}
   labelCtx.setTransform(dpr,0,0,dpr,0,0);labelCtx.clearRect(0,0,rect.width,rect.height);
+  const zoneToggle=document.querySelector('[data-indicator="zones"]');
+  if(!zoneToggle||zoneToggle.checked){
+   for(const z of (p.zones||[])){
+    const x0=chart.timeScale().timeToCoordinate(time(z.x0)),x1=chart.timeScale().timeToCoordinate(time(z.x1));
+    const y0=candle.priceToCoordinate(Number(z.y0)),y1=candle.priceToCoordinate(Number(z.y1));
+    if([x0,x1,y0,y1].every(Number.isFinite)){
+     const left=Math.max(0,Math.min(x0,x1)),right=Math.min(rect.width,Math.max(x0,x1));
+     const top=Math.max(0,Math.min(y0,y1)),bottom=Math.min(rect.height,Math.max(y0,y1));
+     if(right>left&&bottom>top){
+      const supply=z.direction==="supply";
+      labelCtx.fillStyle=supply?"rgba(248,113,113,0.18)":"rgba(74,222,128,0.18)";
+      labelCtx.strokeStyle=supply?"rgba(239,68,68,0.85)":"rgba(34,197,94,0.85)";
+      labelCtx.lineWidth=1;
+      labelCtx.fillRect(left,top,right-left,bottom-top);
+      labelCtx.strokeRect(left,top,right-left,bottom-top);
+     }
+    }
+   }
+  }
   labelCtx.font="bold 13px Arial";labelCtx.textBaseline="middle";
   for(const item of overlayLabels){
    if(item.group){const toggle=document.querySelector(`[data-indicator="${item.group}"]`);if(toggle&&!toggle.checked)continue}
@@ -408,12 +427,29 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
 
     chart_shapes = spec.get("layout", {}).get("shapes", [])
     overlay_traces = [t for t in traces if t.get("type") == "scatter"]
-    # Convert named Plotly zone rectangles to outline traces so the in-chart
-    # indicator panel can toggle them without rebuilding the chart.
+    # Keep SMC zones as translucent colored rectangles instead of sending them
+    # to the drawing library, whose default purple fill obscures the candles.
     passthrough_shapes = []
+    zone_rectangles = []
     for shape in chart_shapes:
-        group_name = shape.get("name")
-        if group_name in ("Demand / Supply Zones", "Fair Value Gaps (FVG)"):
+        group_name = str(shape.get("name") or "")
+        fill = str(shape.get("fillcolor") or "").lower()
+        is_zone = group_name == "Demand / Supply Zones" or (
+            shape.get("type") == "rect" and (
+                "34,197,94" in fill or "239,68,68" in fill
+                or "#22c55e" in fill or "#ef4444" in fill
+            )
+        )
+        is_fvg = group_name == "Fair Value Gaps (FVG)"
+        if is_zone:
+            x0, x1 = shape.get("x0"), shape.get("x1")
+            y0, y1 = shape.get("y0"), shape.get("y1")
+            if None not in (x0, x1, y0, y1):
+                zone_rectangles.append({
+                    "x0": x0, "x1": x1, "y0": y0, "y1": y1,
+                    "direction": "supply" if ("239,68,68" in fill or "#ef4444" in fill) else "demand",
+                })
+        elif is_fvg:
             x0, x1 = shape.get("x0"), shape.get("x1")
             y0, y1 = shape.get("y0"), shape.get("y1")
             if None not in (x0, x1, y0, y1):
@@ -433,6 +469,7 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         "bars": bars,
         "traces": overlay_traces,
         "shapes": passthrough_shapes,
+        "zones": zone_rectangles,
         "annotations": spec.get("layout", {}).get("annotations", []),
         "shares": share_rows or [],
         "performance": performance or {},
