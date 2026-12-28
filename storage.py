@@ -1,6 +1,7 @@
 """R2 archive and Supabase fast storage for daily DSE OHLCV."""
 import gzip, io, os
 import pandas as pd
+import streamlit as st
 COLUMNS=["Date","Open","High","Low","Close","Volume"]
 def setting(k):
  v=os.getenv(k)
@@ -70,13 +71,16 @@ def save_r2_history(symbol,df):
    merged=normalise(g[COLUMNS])
   c.put_object(Bucket=b,Key=key,Body=gzip.compress(merged.to_csv(index=False).encode()),ContentType="application/gzip")
  return len(d)
+@st.cache_data(ttl=86400, show_spinner=False)
 def load_supabase_history(symbol):
+ """Load a symbol's permanent OHLCV history; cache it per symbol for 24 hours."""
+ symbol = str(symbol).strip().upper()
  c=supabase_client()
  if c is None: return pd.DataFrame(columns=COLUMNS)
  rows=[]
  start=0
  while True:
-  r=c.table("daily_candles").select("trade_date,open,high,low,close,volume").eq("symbol",symbol.upper()).order("trade_date").range(start,start+999).execute()
+  r=c.table("daily_candles").select("trade_date,open,high,low,close,volume").eq("symbol",symbol).order("trade_date").range(start,start+999).execute()
   batch=r.data or []
   rows.extend(batch)
   if len(batch)<1000: break
@@ -86,10 +90,13 @@ def load_supabase_history(symbol):
 def save_supabase_history(symbol,df):
  c=supabase_client()
  if c is None: return 0
+ symbol = str(symbol).strip().upper()
  d=normalise(df)
- records=[{"symbol":symbol.upper(),"trade_date":r.Date.date().isoformat(),"open":float(r.Open),"high":float(r.High),"low":float(r.Low),"close":float(r.Close),"volume":float(r.Volume)} for r in d.itertuples(index=False)]
+ records=[{"symbol":symbol,"trade_date":r.Date.date().isoformat(),"open":float(r.Open),"high":float(r.High),"low":float(r.Low),"close":float(r.Close),"volume":float(r.Volume)} for r in d.itertuples(index=False)]
  for i in range(0,len(records),500):
   c.table("daily_candles").upsert(records[i:i+500],on_conflict="symbol,trade_date").execute()
+ # Invalidate only this symbol's cached history after a successful write.
+ load_supabase_history.clear()
  return len(records)
 
 
