@@ -73,7 +73,7 @@ _HTML = r"""
     <header><span>Daily Indicators — ON / OFF</span><button id="indicators-close" type="button">×</button></header>
     <label class="indicator-row">BOS <input type="checkbox" data-indicator="BOS" checked></label>
     <label class="indicator-row">CHoCH <input type="checkbox" data-indicator="CHoCH" checked></label>
-    <label class="indicator-row">Demand / Supply Zones <input type="checkbox" data-indicator="zones" checked></label>
+    <label class="indicator-row">Order Blocks <input type="checkbox" data-indicator="zones" checked></label>
     <label class="indicator-row">Swing High / Low <input type="checkbox" data-indicator="swings"></label>
     <label class="indicator-row">Fair Value Gaps (FVG) <input type="checkbox" data-indicator="fvg"></label>
     <label class="indicator-row">Liquidity Sweeps <input type="checkbox" data-indicator="liquidity"></label>
@@ -151,7 +151,7 @@ function indicatorGroup(name){
  if(n.includes("SWING HIGH")||n.includes("SWING LOW"))return "swings";
  if(n.includes("LIQUIDITY SWEEP"))return "liquidity";
  if(n.includes("FVG")||n.includes("FAIR VALUE GAP"))return "fvg";
- if(n.includes("DEMAND")||n.includes("SUPPLY")||n.includes("ORDER BLOCK"))return "zones";
+ if(n.includes("DEMAND")||n.includes("SUPPLY")||n.includes("ORDER BLOCK")||n.includes(" OB"))return "zones";
  return null;
 }
 chart.priceScale("volume").applyOptions({scaleMargins:{top:.82,bottom:0}});
@@ -178,7 +178,7 @@ document.getElementById("export").onclick=()=>{const u=URL.createObjectURL(new B
 document.getElementById("import").onclick=()=>document.getElementById("file").click();
 document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{dm.importJSON(String(r.result));localStorage.setItem(key,dm.exportJSON());status.textContent="JSON imported"}catch(x){status.textContent=x.message}};r.readAsText(f)};
 const lines=[],marks=[],overlayLabels=[],structureLines=[];
-const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("SUPPLY")?"#8B0000":"#006400"):"#F59E0B";
+const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("BEARISH OB")?"#F97316":String(name||"").toUpperCase().includes("BULLISH OB")?"#2563EB":String(name||"").toUpperCase().includes("SUPPLY")?"#8B0000":"#006400"):"#F59E0B";
 for(const t of p.traces){if(t.type!=="scatter")continue;
  const group=indicatorGroup(t.name);
  if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series);if(group==="BOS"||group==="CHoCH")structureLines.push({group,points:d})}}
@@ -215,6 +215,22 @@ function drawOverlayLabels(){
   labelCtx.setTransform(dpr,0,0,dpr,0,0);labelCtx.clearRect(0,0,rect.width,rect.height);
   const zoneToggle=document.querySelector('[data-indicator="zones"]');
   if(!zoneToggle||zoneToggle.checked){
+   for(const ob of (p.order_blocks||[])){
+    const x0=chart.timeScale().timeToCoordinate(time(ob.x0)),x1=chart.timeScale().timeToCoordinate(time(ob.x1));
+    const y0=candle.priceToCoordinate(Number(ob.y0)),y1=candle.priceToCoordinate(Number(ob.y1));
+    if([x0,x1,y0,y1].every(Number.isFinite)){
+     const left=Math.max(0,Math.min(x0,x1)),right=Math.min(rect.width,Math.max(x0,x1));
+     const top=Math.max(0,Math.min(y0,y1)),bottom=Math.min(rect.height,Math.max(y0,y1));
+     if(right>left&&bottom>top){
+      const bullish=ob.direction==="bullish";
+      labelCtx.fillStyle=bullish?"rgba(37,99,235,0.14)":"rgba(249,115,22,0.14)";
+      labelCtx.strokeStyle=bullish?"rgba(37,99,235,0.95)":"rgba(249,115,22,0.95)";
+      labelCtx.lineWidth=1.5;
+      labelCtx.fillRect(left,top,right-left,bottom-top);
+      labelCtx.strokeRect(left,top,right-left,bottom-top);
+     }
+    }
+   }
    for(const z of (p.zones||[])){
     const x0=chart.timeScale().timeToCoordinate(time(z.x0)),x1=chart.timeScale().timeToCoordinate(time(z.x1));
     const y0=candle.priceToCoordinate(Number(z.y0)),y1=candle.priceToCoordinate(Number(z.y1));
@@ -477,6 +493,7 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
     # some Plotly serialization paths omit a shape's custom name/fill metadata.
     passthrough_shapes = []
     zone_rectangles = []
+    order_block_rectangles = []
     for shape in chart_shapes:
         group_name = str(shape.get("name") or "")
         fill = str(shape.get("fillcolor") or "").lower().replace(" ", "")
@@ -519,19 +536,25 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
                 "rgb(128,0,128)", "rgba(128,0,128"
             )
         )
-        # All source chart rectangles in this SMC chart are zone rectangles.
-        # Route every rectangle to the translucent canvas renderer; never pass
-        # the original Plotly rectangle to DrawingManager (which paints purple).
-        is_zone = shape.get("type") == "rect" or group_name == "Demand / Supply Zones" or bool(zone_label)
+        # Keep Core SMC Order Blocks separate from Demand/Supply overlays.
+        # OB rectangles are rendered with their own bullish/bearish colors.
+        is_order_block = group_name.strip().upper() == "ORDER BLOCKS"
+        is_zone = group_name == "Demand / Supply Zones" or bool(zone_label)
         is_fvg = group_name == "Fair Value Gaps (FVG)"
-        if is_zone:
+        if is_order_block:
             if None not in (x0, x1, y0, y1):
-                is_supply = zone_label == "SUPPLY" or (
-                    not zone_label and any(token in color_hint for token in (
-                        "239,68,68", "#ef4444", "255,0,0", "128,0,128",
-                        "purple", "#800080", "147,51,234", "#9333ea"
-                    ))
-                )
+                is_bearish = any(token in color_hint for token in (
+                    "#f97316", "249,115,22", "rgb(249,115,22)"
+                ))
+                order_block_rectangles.append({
+                    "x0": x0, "x1": x1, "y0": y0, "y1": y1,
+                    "direction": "bearish" if is_bearish else "bullish",
+                })
+        elif is_zone:
+            if None not in (x0, x1, y0, y1):
+                is_supply = zone_label == "SUPPLY" or any(token in color_hint for token in (
+                    "139,0,0", "#8b0000", "rgba(139,0,0"
+                ))
                 zone_rectangles.append({
                     "x0": x0, "x1": x1, "y0": y0, "y1": y1,
                     "direction": "supply" if is_supply else "demand",
@@ -557,6 +580,7 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         "traces": overlay_traces,
         "shapes": passthrough_shapes,
         "zones": zone_rectangles,
+        "order_blocks": order_block_rectangles,
         "annotations": chart_annotations,
         "shares": share_rows or [],
         "performance": performance or {},
