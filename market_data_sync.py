@@ -63,7 +63,11 @@ def valid_ohlcv_mask(frame):
     if not set(required).issubset(frame.columns):
         return pd.Series(False, index=frame.index)
     numeric = frame[required].apply(pd.to_numeric, errors="coerce")
-    finite = numeric.applymap(lambda value: math.isfinite(float(value)) if pd.notna(value) else False).all(axis=1)
+    finite = numeric.apply(
+        lambda column: column.map(
+            lambda value: bool(pd.notna(value) and math.isfinite(float(value)))
+        )
+    ).all(axis=1)
     return (
         finite
         & (numeric[["Open", "High", "Low", "Close"]] > 0).all(axis=1)
