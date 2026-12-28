@@ -52,4 +52,8 @@ else:
         key="advanced_chart_selected_share",
     )
     st.subheader(f"{selected_symbol} — Advanced SMC Chart")
-    render_advanced_smc_chart_only(selected_symbol)
+    @st.fragment(run_every=300)
+    def refresh_selected_chart(symbol):
+        render_advanced_smc_chart_only(symbol)
+
+    refresh_selected_chart(selected_symbol)
