@@ -53,6 +53,16 @@ _HTML = r"""
   </aside>
 </div>
 <small id="status">Loading…</small></div>
+<script>
+/* Keep this listener in the chart document so later Streamlit rerenders
+   can refresh the chart without replacing the component iframe itself. */
+window.addEventListener("message",event=>{
+ const message=event.data||{};
+ if(message.type==="streamlit:render"&&message.args&&typeof message.args.html==="string"){
+  document.open();document.write(message.args.html);document.close();
+ }
+});
+</script>
 <script type="importmap">{"imports":{"lightweight-charts":"https://esm.sh/lightweight-charts@5.2.1","lightweight-charts-drawing":"https://esm.sh/lightweight-charts-drawing@0.12.2?external=lightweight-charts","lightweight-charts-indicators":"https://esm.sh/lightweight-charts-indicators@0.30.0?external=lightweight-charts,oakscriptjs","lightweight-charts-indicators/render":"https://esm.sh/lightweight-charts-indicators@0.30.0/render?external=lightweight-charts,oakscriptjs","oakscriptjs":"https://esm.sh/oakscriptjs@0.17.0","oakscriptjs/script":"https://esm.sh/oakscriptjs@0.17.0/script"}}</script>
 <script type="module">
 import {createChart,ColorType,CandlestickSeries,HistogramSeries,LineSeries,createSeriesMarkers} from "lightweight-charts";
