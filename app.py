@@ -839,103 +839,103 @@ else:
             unsafe_allow_html=True,
         )
 
-        with _chart_right:
-            if st.session_state["main_app_advanced_smc_fullscreen"] and not st.session_state["main_app_advanced_smc_sidebar_open"]:
-                if st.button("‹", key="main_app_advanced_smc_open_sidebar", help="All Shares খুলুন"):
-                    st.session_state["main_app_advanced_smc_sidebar_open"] = True
+    with _chart_right:
+        if st.session_state["main_app_advanced_smc_fullscreen"] and not st.session_state["main_app_advanced_smc_sidebar_open"]:
+            if st.button("‹", key="main_app_advanced_smc_open_sidebar", help="All Shares খুলুন"):
+                st.session_state["main_app_advanced_smc_sidebar_open"] = True
+                st.rerun()
+        else:
+            if st.session_state["main_app_advanced_smc_fullscreen"]:
+                if st.button("›", key="main_app_advanced_smc_close_sidebar", help="All Shares লুকান"):
+                    st.session_state["main_app_advanced_smc_sidebar_open"] = False
                     st.rerun()
-            else:
-                if st.session_state["main_app_advanced_smc_fullscreen"]:
-                    if st.button("›", key="main_app_advanced_smc_close_sidebar", help="All Shares লুকান"):
-                        st.session_state["main_app_advanced_smc_sidebar_open"] = False
-                        st.rerun()
-                with st.container(key="main_app_advanced_smc_sidebar"):
-                    st.markdown("### All Shares")
-                    st.selectbox(
-                        "Market",
-                        options=["All"],
-                        index=0,
-                        key="main_app_advanced_smc_market_filter",
-                        label_visibility="collapsed",
-                    )
+            with st.container(key="main_app_advanced_smc_sidebar"):
+                st.markdown("### All Shares")
+                st.selectbox(
+                    "Market",
+                    options=["All"],
+                    index=0,
+                    key="main_app_advanced_smc_market_filter",
+                    label_visibility="collapsed",
+                )
 
-                    # DSE quote columns vary slightly by bdshare version; resolve by aliases.
+                # DSE quote columns vary slightly by bdshare version; resolve by aliases.
+                _quote_frame = pd.DataFrame()
+                try:
+                    _quote_frame = load_dse_quotes()
+                except Exception:
                     _quote_frame = pd.DataFrame()
-                    try:
-                        _quote_frame = load_dse_quotes()
-                    except Exception:
-                        _quote_frame = pd.DataFrame()
 
-                    _code_col = find_col(
-                        _quote_frame,
-                        ["Trading Code", "Trading_Code", "Symbol", "Code", "Scrip"],
-                    ) if not _quote_frame.empty else None
-                    _last_col = find_col(
-                        _quote_frame,
-                        ["LTP", "Last", "Last Price", "Close", "Closing Price"],
-                    ) if not _quote_frame.empty else None
-                    _change_col = find_col(
-                        _quote_frame,
-                        ["Ch%", "Change %", "Percent Change", "Change Percent"],
-                    ) if not _quote_frame.empty else None
-                    _ycp_col = find_col(
-                        _quote_frame,
-                        ["YCP", "Yesterday Close", "Previous Close"],
-                    ) if not _quote_frame.empty else None
+                _code_col = find_col(
+                    _quote_frame,
+                    ["Trading Code", "Trading_Code", "Symbol", "Code", "Scrip"],
+                ) if not _quote_frame.empty else None
+                _last_col = find_col(
+                    _quote_frame,
+                    ["LTP", "Last", "Last Price", "Close", "Closing Price"],
+                ) if not _quote_frame.empty else None
+                _change_col = find_col(
+                    _quote_frame,
+                    ["Ch%", "Change %", "Percent Change", "Change Percent"],
+                ) if not _quote_frame.empty else None
+                _ycp_col = find_col(
+                    _quote_frame,
+                    ["YCP", "Yesterday Close", "Previous Close"],
+                ) if not _quote_frame.empty else None
 
-                    _quote_lookup = {}
-                    if _code_col:
-                        for _, _quote_row in _quote_frame.iterrows():
-                            _quote_code = str(_quote_row.get(_code_col, "")).strip().upper()
-                            if not _quote_code:
-                                continue
-                            _last_value = _quote_row.get(_last_col) if _last_col else None
-                            _last_number = as_number(_last_value) if _last_value is not None else np.nan
-                            _change_value = _quote_row.get(_change_col) if _change_col else None
-                            _change_number = as_number(_change_value) if _change_value is not None else np.nan
-                            if pd.isna(_change_number) and _ycp_col and not pd.isna(_last_number):
-                                _ycp_number = as_number(_quote_row.get(_ycp_col))
-                                if not pd.isna(_ycp_number) and _ycp_number > 0:
-                                    _change_number = (_last_number - _ycp_number) / _ycp_number * 100
-                            _quote_lookup[_quote_code] = {
-                                "Last": _last_number,
-                                "Ch%": _change_number,
-                            }
+                _quote_lookup = {}
+                if _code_col:
+                    for _, _quote_row in _quote_frame.iterrows():
+                        _quote_code = str(_quote_row.get(_code_col, "")).strip().upper()
+                        if not _quote_code:
+                            continue
+                        _last_value = _quote_row.get(_last_col) if _last_col else None
+                        _last_number = as_number(_last_value) if _last_value is not None else np.nan
+                        _change_value = _quote_row.get(_change_col) if _change_col else None
+                        _change_number = as_number(_change_value) if _change_value is not None else np.nan
+                        if pd.isna(_change_number) and _ycp_col and not pd.isna(_last_number):
+                            _ycp_number = as_number(_quote_row.get(_ycp_col))
+                            if not pd.isna(_ycp_number) and _ycp_number > 0:
+                                _change_number = (_last_number - _ycp_number) / _ycp_number * 100
+                        _quote_lookup[_quote_code] = {
+                            "Last": _last_number,
+                            "Ch%": _change_number,
+                        }
 
-                    _watch_rows = []
-                    for _share_code in _advanced_smc_share_options:
-                        _quote_values = _quote_lookup.get(_share_code, {})
-                        _watch_rows.append({
-                            "Code": _share_code,
-                            "Last": _quote_values.get("Last", np.nan),
-                            "Ch%": _quote_values.get("Ch%", np.nan),
-                        })
-                    _watch_frame = pd.DataFrame(_watch_rows, columns=["Code", "Last", "Ch%"])
+                _watch_rows = []
+                for _share_code in _advanced_smc_share_options:
+                    _quote_values = _quote_lookup.get(_share_code, {})
+                    _watch_rows.append({
+                        "Code": _share_code,
+                        "Last": _quote_values.get("Last", np.nan),
+                        "Ch%": _quote_values.get("Ch%", np.nan),
+                    })
+                _watch_frame = pd.DataFrame(_watch_rows, columns=["Code", "Last", "Ch%"])
 
-                    st.caption(f"{len(_watch_frame):,} Shares")
-                    _share_event = st.dataframe(
-                        _watch_frame,
-                        hide_index=True,
-                        height=650,
-                        use_container_width=True,
-                        on_select="rerun",
-                        selection_mode="single-row",
-                        key="main_app_advanced_smc_all_shares",
-                        column_config={
-                            "Code": st.column_config.TextColumn("Code", width="medium"),
-                            "Last": st.column_config.NumberColumn("Last", format="%.2f", width="small"),
-                            "Ch%": st.column_config.NumberColumn("Ch%", format="%.2f", width="small"),
-                        },
+                st.caption(f"{len(_watch_frame):,} Shares")
+                _share_event = st.dataframe(
+                    _watch_frame,
+                    hide_index=True,
+                    height=650,
+                    use_container_width=True,
+                    on_select="rerun",
+                    selection_mode="single-row",
+                    key="main_app_advanced_smc_all_shares",
+                    column_config={
+                        "Code": st.column_config.TextColumn("Code", width="medium"),
+                        "Last": st.column_config.NumberColumn("Last", format="%.2f", width="small"),
+                        "Ch%": st.column_config.NumberColumn("Ch%", format="%.2f", width="small"),
+                    },
+                )
+                _selected_share_rows = (
+                    _share_event.selection.rows
+                    if _share_event is not None
+                    else []
+                )
+                if _selected_share_rows:
+                    _chosen_main_share = str(
+                        _watch_frame.iloc[_selected_share_rows[0]]["Code"]
                     )
-                    _selected_share_rows = (
-                        _share_event.selection.rows
-                        if _share_event is not None
-                        else []
-                    )
-                    if _selected_share_rows:
-                        _chosen_main_share = str(
-                            _watch_frame.iloc[_selected_share_rows[0]]["Code"]
-                        )
-                        if _chosen_main_share != _main_advanced_smc_symbol:
-                            st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
-                            st.session_state["main_app_advanced_smc_sidebar_open"] = False
+                    if _chosen_main_share != _main_advanced_smc_symbol:
+                        st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
+                        st.session_state["main_app_advanced_smc_sidebar_open"] = False
