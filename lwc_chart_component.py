@@ -178,7 +178,7 @@ document.getElementById("export").onclick=()=>{const u=URL.createObjectURL(new B
 document.getElementById("import").onclick=()=>document.getElementById("file").click();
 document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{dm.importJSON(String(r.result));localStorage.setItem(key,dm.exportJSON());status.textContent="JSON imported"}catch(x){status.textContent=x.message}};r.readAsText(f)};
 const lines=[],marks=[],overlayLabels=[],structureLines=[];
-const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("BEARISH OB")?"#F97316":String(name||"").toUpperCase().includes("BULLISH OB")?"#2563EB":String(name||"").toUpperCase().includes("SUPPLY")?"#8B0000":"#006400"):"#F59E0B";
+const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("BEARISH OB")?"#F97316":String(name||"").toUpperCase().includes("BULLISH OB")?"#2563EB":String(name||"").toUpperCase().includes("SUPPLY")?"#C62828":"#2E8B57"):"#F59E0B";
 for(const t of p.traces){if(t.type!=="scatter")continue;
  const group=indicatorGroup(t.name);
  if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series);if(group==="BOS"||group==="CHoCH")structureLines.push({group,points:d})}}
@@ -239,8 +239,8 @@ function drawOverlayLabels(){
      const top=Math.max(0,Math.min(y0,y1)),bottom=Math.min(rect.height,Math.max(y0,y1));
      if(right>left&&bottom>top){
       const supply=z.direction==="supply";
-      labelCtx.fillStyle=supply?"rgba(139,0,0,0.12)":"rgba(0,100,0,0.12)";
-      labelCtx.strokeStyle=supply?"rgba(139,0,0,0.90)":"rgba(0,100,0,0.90)";
+      labelCtx.fillStyle=supply?"rgba(255,160,160,0.16)":"rgba(144,238,144,0.16)";
+      labelCtx.strokeStyle=supply?"rgba(198,40,40,0.90)":"rgba(46,139,87,0.90)";
       labelCtx.lineWidth=1;
       labelCtx.fillRect(left,top,right-left,bottom-top);
       labelCtx.strokeRect(left,top,right-left,bottom-top);
