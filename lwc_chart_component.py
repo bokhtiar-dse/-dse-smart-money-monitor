@@ -159,12 +159,18 @@ function renderShareRows(query=""){
   const row=document.createElement("button");
   row.type="button";row.className="share-row";
   const code=document.createElement("span");code.textContent=String(s.code||"");
-  const last=document.createElement("span");last.textContent=Number.isFinite(Number(s.last))?Number(s.last).toFixed(2):"—";
+  const last=document.createElement("span");last.textContent=s.last!==null&&s.last!==undefined&&Number.isFinite(Number(s.last))?Number(s.last).toFixed(2):"—";
   const change=document.createElement("span");
-  const ch=Number(s.change);change.textContent=Number.isFinite(ch)?((ch>0?"+":"")+ch.toFixed(2)+"%"):"—";
+  const ch=Number(s.change);change.textContent=s.change!==null&&s.change!==undefined&&Number.isFinite(ch)?((ch>0?"+":"")+ch.toFixed(2)+"%"):"—";
   change.className=Number.isFinite(ch)?(ch>=0?"share-positive":"share-negative"):"";
   row.append(code,last,change);
-  row.onclick=()=>{status.textContent="Loading "+s.code+"…";sendShareSelection(s.code)};
+  row.onclick=()=>{
+   status.textContent="Loading "+s.code+"…";
+   sharesPanel.classList.remove("open");
+   allSharesBtn.textContent="☷ All Shares";
+   requestAnimationFrame(()=>chart.applyOptions({width:Math.floor(el.clientWidth)}));
+   sendShareSelection(s.code);
+  };
   shareList.appendChild(row);
  });
  if(!matches.length){const empty=document.createElement("div");empty.style.padding="12px";empty.style.color="#9ca3af";empty.textContent="No matching shares";shareList.appendChild(empty)}
