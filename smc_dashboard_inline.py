@@ -4629,7 +4629,9 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             st.error("Supabase connection পাওয়া যায়নি। Historical Data Load করা সম্ভব হয়নি।")
             return
         with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
+            history_started = time.perf_counter()
             stored_history = load_supabase_history(symbol)
+            performance_metrics["history_load_seconds"] = time.perf_counter() - history_started
             # Provisional DSE candle is chart-only; EOD workflow persists final candles.
             if live_candle is not None and not live_candle.empty:
                 stored_history = pd.concat(
@@ -4643,6 +4645,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         if stored_history is None or stored_history.empty:
             st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
             return
+        validation_started = time.perf_counter()
         stored_history = stored_history.copy()
         if "Date" not in stored_history.columns:
             st.error("Supabase Data-তে Date column নেই।")
