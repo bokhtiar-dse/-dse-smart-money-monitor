@@ -144,18 +144,21 @@ def get_live_daily_candle(symbol):
     low = number("low", "day_low")
     volume = number("volume", "vol", "total_volume", "total_traded_volume")
 
-    # Live quote data does not provide a reliable Open. Obtain it only from
-    # DSE's historical OHLCV endpoint for this exact trading date and symbol.
-    history_raw = get_historical_data(
-        start=today.isoformat(),
-        end=today.isoformat(),
-        code=symbol,
-    )
-    history = normalize_dse_history(history_raw, default_symbol=symbol)
-    history = history[history["Date"].eq(today.isoformat())]
-    if history.empty:
-        return empty
-    opening = float(history.iloc[-1]["Open"])
+    # Prefer an explicitly published DSE live Open when present. Some quote
+    # responses omit it; in that case accept Open only from DSE history for
+    # this exact date and symbol. Never infer Open from LTP or yesterday's close.
+    opening = number("open", "day_open", "opening_price")
+    if opening is None:
+        history_raw = get_historical_data(
+            start=today.isoformat(),
+            end=today.isoformat(),
+            code=symbol,
+        )
+        history = normalize_dse_history(history_raw, default_symbol=symbol)
+        history = history[history["Date"].eq(today.isoformat())]
+        if history.empty:
+            return empty
+        opening = float(history.iloc[-1]["Open"])
 
     if any(value is None for value in (opening, ltp, high, low, volume)):
         return empty
