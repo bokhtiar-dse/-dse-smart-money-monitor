@@ -4,6 +4,7 @@ The live helper is read-only: provisional data is never written to Supabase.
 The scheduled EOD script is the only path that persists DSE-fetched candles.
 """
 from datetime import datetime, timezone
+from functools import lru_cache
 import math
 
 import pandas as pd
@@ -77,6 +78,23 @@ def valid_ohlcv_mask(frame):
     )
 
 
+@lru_cache(maxsize=512)
+def _get_verified_same_day_open(symbol, trade_date):
+    """Fetch the source-reported Open once per symbol and DSE trading date."""
+    from bdshare import get_historical_data
+
+    history_raw = get_historical_data(
+        start=trade_date,
+        end=trade_date,
+        code=symbol,
+    )
+    history = normalize_dse_history(history_raw, default_symbol=symbol)
+    history = history[history["Date"].eq(trade_date)]
+    if history.empty:
+        return None
+    return float(history.iloc[-1]["Open"])
+
+
 def get_live_daily_candle(symbol):
     """Build an in-memory provisional daily candle from a fresh DSE quote + verified same-day Open.
 
@@ -92,7 +110,7 @@ def get_live_daily_candle(symbol):
 
     from bdshare import get_current_trade_data, get_historical_data, fetched_at
 
-    quote_frame = get_current_trade_data()
+    quote_frame = get_current_trade_data(symbol)
     if quote_frame is None or len(quote_frame) == 0:
         return empty
 
@@ -102,9 +120,9 @@ def get_live_daily_candle(symbol):
     if fetched.tzinfo is None:
         fetched = fetched.replace(tzinfo=timezone.utc)
     age_seconds = (datetime.now(timezone.utc) - fetched.astimezone(timezone.utc)).total_seconds()
-    # The chart fragment refreshes every 300 seconds; allow one refresh interval
-    # plus a small transport margin, while still rejecting older snapshots.
-    if age_seconds < -30 or age_seconds > 360:
+    # The selected-symbol fragment polls every 5 seconds. Reject old snapshots;
+    # fetched_at is retrieval time, not the exchange's original tick time.
+    if age_seconds < -15 or age_seconds > 60:
         return empty
 
     today = datetime.now(timezone.utc).astimezone(
@@ -149,16 +167,9 @@ def get_live_daily_candle(symbol):
     # this exact date and symbol. Never infer Open from LTP or yesterday's close.
     opening = number("open", "day_open", "opening_price")
     if opening is None:
-        history_raw = get_historical_data(
-            start=today.isoformat(),
-            end=today.isoformat(),
-            code=symbol,
-        )
-        history = normalize_dse_history(history_raw, default_symbol=symbol)
-        history = history[history["Date"].eq(today.isoformat())]
-        if history.empty:
+        opening = _get_verified_same_day_open(symbol, today.isoformat())
+        if opening is None:
             return empty
-        opening = float(history.iloc[-1]["Open"])
 
     if any(value is None for value in (opening, ltp, high, low, volume)):
         return empty
