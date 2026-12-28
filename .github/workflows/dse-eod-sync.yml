@@ -2,12 +2,17 @@ name: DSE daily EOD OHLCV sync
 
 on:
   schedule:
-    # 15:00 Bangladesh time, Sunday to Thursday (UTC+6).
-    - cron: "0 9 * * 0-4"
+    # Bangladesh UTC+6: retry after close at 15:30, 16:30, 17:30 and 19:30.
+    # Sunday-Thursday only; holiday status is checked against DSE at runtime.
+    - cron: "30 9,10,11,13 * * 0-4"
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: dse-eod-sync
+  cancel-in-progress: false
 
 jobs:
   sync-eod:
@@ -27,5 +32,5 @@ jobs:
         run: python -m pip install --upgrade pip && python -m pip install -r requirements.txt
       - name: Compile sync modules
         run: python -m py_compile market_data_sync.py scripts/sync_dse_eod.py storage.py
-      - name: Fetch verified DSE EOD history and upsert Supabase
+      - name: Fetch verified DSE final candles and upsert Supabase
         run: python scripts/sync_dse_eod.py
