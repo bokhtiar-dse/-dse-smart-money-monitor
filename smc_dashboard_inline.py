@@ -3094,6 +3094,7 @@ def create_smc_chart(
     show_bos=True,
     show_choch_mss=True,
     show_order_blocks=True,
+    show_supply_demand_zones=True,
     show_fvg=True,
     show_liquidity=True,
     show_volume=True,
@@ -3288,37 +3289,37 @@ def create_smc_chart(
                 hovertemplate=label + "<br>Level: %{y:.2f}<extra></extra>"
             ), row=1, col=1)
 
-    if show_order_blocks and advanced_result:
-        obs = advanced_result.get("order_blocks", pd.DataFrame())
-        if not obs.empty:
-            visible_obs = obs[
-                obs["Date"].between(start_date, end_date)
-                & (obs["Status"] != "Invalidated")
-            ].tail(12)
-            for _, ob in visible_obs.iterrows():
-                bullish = ob["Direction"] == "Bullish"
-                # Keep Core SMC Order Blocks visually distinct from any Demand/Supply zones.
-                # Bullish OB = blue; Bearish OB = orange.
-                zone_color = "#2563EB" if bullish else "#F97316"
-                zone_fill = "rgba(37,99,235,0.14)" if bullish else "rgba(249,115,22,0.14)"
-                zone_end = ob.get("End Date")
-                if pd.isna(zone_end):
-                    zone_end = end_date
-                zone_end = min(pd.to_datetime(zone_end), pd.to_datetime(end_date))
+    # Supply/Demand comes directly from the existing Core SMC detector.
+    # This only renders its output; it does not alter Core SMC detection rules.
+    if show_supply_demand_zones:
+        core_zones = identify_supply_demand_zones(full_data)
+        if core_zones is not None and not core_zones.empty:
+            visible_core_zones = core_zones[
+                pd.to_datetime(core_zones["Zone Date"]).between(
+                    pd.to_datetime(start_date), pd.to_datetime(end_date)
+                )
+            ].tail(20)
+            for _, zone in visible_core_zones.iterrows():
+                is_demand = str(zone["Zone Type"]).strip().lower() == "demand"
+                zone_color = "#2E8B57" if is_demand else "#C62828"
+                zone_fill = "rgba(144,238,144,0.16)" if is_demand else "rgba(255,160,160,0.16)"
+                zone_start = max(pd.to_datetime(zone["Base Start"]), pd.to_datetime(start_date))
+                zone_low = min(float(zone["Proximal"]), float(zone["Distal"]))
+                zone_high = max(float(zone["Proximal"]), float(zone["Distal"]))
                 fig.add_shape(
-                    type="rect", name="Order Blocks",
-                    x0=ob["Date"], x1=zone_end,
-                    y0=ob["Zone Low"], y1=ob["Zone High"],
+                    type="rect", name="Demand / Supply Zones",
+                    x0=zone_start, x1=end_date,
+                    y0=zone_low, y1=zone_high,
                     fillcolor=zone_fill,
-                    line=dict(color=zone_color, width=1.6),
+                    line=dict(color=zone_color, width=1.2),
                     layer="below", row=1, col=1
                 )
                 fig.add_annotation(
-                    x=ob["Date"], y=(float(ob["Zone High"]) + float(ob["Zone Low"])) / 2,
-                    text="BULLISH OB" if bullish else "BEARISH OB",
+                    x=zone_start, y=(zone_low + zone_high) / 2,
+                    text="DEMAND" if is_demand else "SUPPLY",
                     showarrow=False, xanchor="left", yanchor="middle",
                     font=dict(color=zone_color, size=9),
-                    bgcolor="rgba(255,255,255,0.90)",
+                    bgcolor="rgba(255,255,255,0.82)",
                     bordercolor=zone_color, borderwidth=1, borderpad=2,
                     row=1, col=1
                 )
@@ -3823,7 +3824,7 @@ def run_final_smc_dashboard(df, symbol):
     indicator_defaults = {
         "BOS": False,
         "CHoCH": False,
-        "Order Blocks": False,
+        "Demand / Supply Zones": False,
         "Swing High / Low": False,
         "Fair Value Gaps (FVG)": False,
         "Liquidity Sweeps": False,
@@ -3832,7 +3833,7 @@ def run_final_smc_dashboard(df, symbol):
     daily_defaults = {
         "BOS": True,
         "CHoCH": True,
-        "Order Blocks": True,
+        "Demand / Supply Zones": True,
         "Swing High / Low": False,
         "Fair Value Gaps (FVG)": False,
         "Liquidity Sweeps": False,
@@ -3911,7 +3912,8 @@ def run_final_smc_dashboard(df, symbol):
         ),
         show_bos=selected_indicators["BOS"],
         show_choch_mss=selected_indicators["CHoCH"],
-        show_order_blocks=selected_indicators["Order Blocks"],
+        show_order_blocks=False,
+        show_supply_demand_zones=selected_indicators["Demand / Supply Zones"],
         show_fvg=selected_indicators["Fair Value Gaps (FVG)"],
         show_liquidity=selected_indicators["Liquidity Sweeps"],
         show_volume=selected_indicators["Volume"],
