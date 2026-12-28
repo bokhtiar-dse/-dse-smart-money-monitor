@@ -361,12 +361,33 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
             f"low={len(lows)}, close={len(closes)})"
         )
 
+    chart_shapes = spec.get("layout", {}).get("shapes", [])
+    overlay_traces = [t for t in traces if t.get("type") == "scatter"]
+    # Convert named Plotly zone rectangles to outline traces so the in-chart
+    # indicator panel can toggle them without rebuilding the chart.
+    passthrough_shapes = []
+    for shape in chart_shapes:
+        group_name = shape.get("name")
+        if group_name in ("Demand / Supply Zones", "Fair Value Gaps (FVG)"):
+            x0, x1 = shape.get("x0"), shape.get("x1")
+            y0, y1 = shape.get("y0"), shape.get("y1")
+            if None not in (x0, x1, y0, y1):
+                line = shape.get("line", {})
+                overlay_traces.append({
+                    "type": "scatter", "mode": "lines", "name": group_name,
+                    "x": [x0, x1, x1, x0, x0],
+                    "y": [y0, y0, y1, y1, y0],
+                    "line": {"color": line.get("color", "#38BDF8"), "width": line.get("width", 1)},
+                })
+        else:
+            passthrough_shapes.append(shape)
+
     payload = {
         "symbol": str(symbol),
         "timeframe": str(timeframe),
         "bars": bars,
-        "traces": [t for t in traces if t.get("type") == "scatter"],
-        "shapes": spec.get("layout", {}).get("shapes", []),
+        "traces": overlay_traces,
+        "shapes": passthrough_shapes,
         "annotations": spec.get("layout", {}).get("annotations", []),
         "shares": share_rows or [],
         "performance": performance or {},
