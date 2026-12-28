@@ -670,3 +670,81 @@ if _inline_smc_symbol:
     if st.button("✖ Close SMC Dashboard", key="close_inline_smc_dashboard"):
         st.session_state.pop("formula_run_smc_symbol", None)
         st.rerun()
+
+# ============================================================
+# MAIN APP — ADVANCED SMC CHART
+# Embedded in the root app; the standalone page remains available.
+# ============================================================
+st.divider()
+st.header("📈 Advanced SMC Chart")
+st.caption(
+    "Complete Smart Money Concepts Chart — একই Main App-এর মধ্যে। "
+    "Chart controls ও ৫ মিনিটের Auto-refresh আগের মতো থাকবে।"
+)
+
+from smc_dashboard_inline import (
+    get_dse_current_trading_codes as _get_chart_dse_codes,
+    render_advanced_smc_chart_only as _render_main_advanced_smc_chart,
+)
+from storage import (
+    get_share_universe as _get_chart_share_universe,
+    get_symbols_with_history as _get_chart_symbols_with_history,
+)
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def _load_main_advanced_smc_share_options():
+    _symbols = set()
+    try:
+        _symbols.update(_get_chart_dse_codes() or [])
+    except Exception:
+        pass
+    try:
+        _symbols.update(_get_chart_symbols_with_history() or [])
+    except Exception:
+        pass
+    try:
+        _universe = _get_chart_share_universe() or []
+        _symbols.update(
+            str(_row.get("symbol", "")).strip().upper()
+            for _row in _universe
+        )
+    except Exception:
+        pass
+    return sorted(
+        str(_symbol).strip().upper()
+        for _symbol in _symbols
+        if str(_symbol).strip()
+    )
+
+with st.spinner("Advanced SMC Chart-এর Share List Load হচ্ছে..."):
+    _advanced_smc_share_options = _load_main_advanced_smc_share_options()
+
+if not _advanced_smc_share_options:
+    st.error(
+        "Advanced SMC Chart-এর Share List পাওয়া যায়নি। "
+        "DSE source অথবা Supabase Share Universe যাচাই করুন।"
+    )
+else:
+    _chart_default_symbol = st.session_state.get(
+        "formula_run_smc_symbol",
+        st.session_state.get("selected_symbol", "SQURPHARMA"),
+    )
+    if _chart_default_symbol not in _advanced_smc_share_options:
+        _chart_default_symbol = (
+            "SQURPHARMA"
+            if "SQURPHARMA" in _advanced_smc_share_options
+            else _advanced_smc_share_options[0]
+        )
+    _main_advanced_smc_symbol = st.selectbox(
+        "Select Share — Advanced SMC Chart",
+        options=_advanced_smc_share_options,
+        index=_advanced_smc_share_options.index(_chart_default_symbol),
+        key="main_app_advanced_smc_selected_share",
+    )
+    st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
+
+    @st.fragment(run_every=300)
+    def _refresh_main_app_advanced_smc_chart(symbol):
+        _render_main_advanced_smc_chart(symbol)
+
+    _refresh_main_app_advanced_smc_chart(_main_advanced_smc_symbol)
