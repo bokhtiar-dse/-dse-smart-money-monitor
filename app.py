@@ -751,7 +751,11 @@ else:
         st.session_state["main_app_advanced_smc_sidebar_open"] = True
 
     # Hidden Streamlit event target controlled by the chart-toolbar button.
-    st.button("Toggle All Shares", key="main_app_advanced_smc_toolbar_toggle", help="Chart Toolbar থেকে All Shares খুলুন/বন্ধ করুন")
+    # The button result must be handled; otherwise Streamlit receives the click but
+    # the sidebar state never changes.
+    if st.button("Toggle All Shares", key="main_app_advanced_smc_toolbar_toggle", help="Chart Toolbar থেকে All Shares খুলুন/বন্ধ করুন"):
+        st.session_state["main_app_advanced_smc_sidebar_open"] = not st.session_state["main_app_advanced_smc_sidebar_open"]
+        st.rerun()
     st.markdown(
         """
         <style>
