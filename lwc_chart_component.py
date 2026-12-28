@@ -1,0 +1,76 @@
+import json
+import streamlit.components.v1 as components
+from plotly.utils import PlotlyJSONEncoder
+
+_HTML = r"""
+<div id="lwc" style="background:#0e1117;color:#ddd">
+<div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px">
+<select id="tool"><option value="">Cursor</option><option value="trend-line">Trendline</option><option value="horizontal-line">Horizontal line</option><option value="vertical-line">Vertical line</option><option value="ray">Ray</option><option value="rectangle">Rectangle</option><option value="fib-retracement">Fibonacci</option><option value="gann-fan">Gann fan</option><option value="elliott-impulse">Elliott wave</option><option value="text">Text</option><option value="long-position">Long position</option><option value="short-position">Short position</option><option value="fixed-range-volume-profile">Volume profile</option></select>
+<select id="magnet"><option value="off">Magnet off</option><option value="weak" selected>Magnet weak</option><option value="strong">Magnet strong</option></select>
+<button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden>
+<button data-i="sma">SMA 20</button><button data-i="ema">EMA 20</button><button data-i="rsi">RSI 14</button><button data-i="macd">MACD</button>
+</div><div id="chart" style="height:560px"></div><small id="status">Loading…</small></div>
+<script type="importmap">{"imports":{"lightweight-charts":"https://esm.sh/lightweight-charts@5.2.1","lightweight-charts-drawing":"https://esm.sh/lightweight-charts-drawing@0.12.2?external=lightweight-charts","lightweight-charts-indicators":"https://esm.sh/lightweight-charts-indicators@0.30.0?external=lightweight-charts,oakscriptjs","lightweight-charts-indicators/render":"https://esm.sh/lightweight-charts-indicators@0.30.0/render?external=lightweight-charts,oakscriptjs","oakscriptjs":"https://esm.sh/oakscriptjs@0.17.0"}}</script>
+<script type="module">
+import {createChart,ColorType,CandlestickSeries,HistogramSeries,LineSeries,createSeriesMarkers} from "lightweight-charts";
+import {DrawingManager} from "lightweight-charts-drawing";
+const p=__PAYLOAD__, el=document.getElementById("chart"), status=document.getElementById("status");
+const time=v=>typeof v==="number"?Math.floor(v):Math.floor(new Date(v).getTime()/1000);
+const bars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0})).filter(b=>[b.open,b.high,b.low,b.close].every(Number.isFinite));
+if(!bars.length)throw Error("No OHLC data");
+const chart=createChart(el,{width:el.clientWidth,height:560,layout:{background:{type:ColorType.Solid,color:"#0e1117"},textColor:"#d1d4dc"},grid:{vertLines:{color:"rgba(150,150,150,.1)"},horzLines:{color:"rgba(150,150,150,.1)"}},rightPriceScale:{visible:true,scaleMargins:{top:.06,bottom:.22}},leftPriceScale:{visible:false},timeScale:{timeVisible:false,rightOffset:8},localization:{priceFormatter:v=>Number(v).toFixed(2)}});
+const candle=chart.addSeries(CandlestickSeries,{upColor:"#00A878",downColor:"#D32F2F",borderUpColor:"#008F68",borderDownColor:"#C62828",wickUpColor:"#008F68",wickDownColor:"#C62828"});
+candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
+const vol=chart.addSeries(HistogramSeries,{priceScaleId:"volume",priceFormat:{type:"volume"},lastValueVisible:false,priceLineVisible:false});
+vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"})));
+chart.priceScale("volume").applyOptions({scaleMargins:{top:.82,bottom:0}});
+const dm=new DrawingManager(chart,candle,{bars,magnet:"weak",touchHitTolerance:18});
+const key="dse-smc-drawings:"+p.symbol+":"+p.timeframe;
+try{dm.importJSON(localStorage.getItem(key)||"[]")}catch(e){}
+dm.on("change",()=>{try{localStorage.setItem(key,dm.exportJSON())}catch(e){}});
+document.getElementById("tool").onchange=e=>dm.setTool(e.target.value||null);
+document.getElementById("magnet").onchange=e=>dm.setMagnet(e.target.value);
+document.getElementById("export").onclick=()=>{const u=URL.createObjectURL(new Blob([dm.exportJSON()],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=p.symbol+"_drawings.json";a.click();URL.revokeObjectURL(u)};
+document.getElementById("import").onclick=()=>document.getElementById("file").click();
+document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{dm.importJSON(String(r.result));localStorage.setItem(key,dm.exportJSON());status.textContent="JSON imported"}catch(x){status.textContent=x.message}};r.readAsText(f)};
+const lines=[],marks=[];
+for(const t of p.traces){if(t.type!=="scatter")continue;
+ if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const s=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});s.setData(d);lines.push(s)}}
+ if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:(t.name||"").slice(0,18)}));
+}
+for(const s of p.shapes){if(s.type==="rect"&&s.x0&&s.x1&&s.y0!=null&&s.y1!=null){try{dm.add({kind:"rectangle",points:[{time:time(s.x0),price:+s.y0},{time:time(s.x1),price:+s.y1}]})}catch(e){}}}
+for(const a of p.annotations){if(a.x&&a.y!=null&&a.text)marks.push({time:time(a.x),position:"aboveBar",color:"#F59E0B",shape:"circle",text:String(a.text).slice(0,18)})}
+if(marks.length)createSeriesMarkers(candle,marks);
+const active=new Map();
+async function indicator(id,button){try{if(active.has(id)){active.get(id).clear();active.delete(id);button.classList.remove("active");return}
+ status.textContent="Loading "+id;
+ const [{indicatorRegistry},{IndicatorRenderer}]=await Promise.all([import("lightweight-charts-indicators"),import("lightweight-charts-indicators/render")]);
+ const entry=indicatorRegistry.find(x=>x.id===id);if(!entry)throw Error("Indicator unavailable");
+ const inputs=id==="sma"||id==="ema"?{len:20,src:"close"}:id==="macd"?{fastLength:12,slowLength:26,signalLength:9}:{length:14,src:"close"};
+ const result=entry.calculate(bars,inputs,{timeframe:"1D",timezone:"Asia/Dhaka",symbolType:"stock",currency:"BDT",mintick:.01,lastBarConfirmed:true});
+ const renderer=new IndicatorRenderer(chart,{paneIndex:id==="rsi"||id==="macd"?1:0,mainSeries:candle});renderer.render(entry,result,bars,{inputs,reuseSeries:true});active.set(id,renderer);button.classList.add("active");status.textContent=id+" enabled";
+ }catch(e){status.textContent="Indicator error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>indicator(b.dataset.i,b));
+new ResizeObserver(es=>es.forEach(e=>chart.applyOptions({width:Math.floor(e.contentRect.width)}))).observe(el);
+chart.timeScale().fitContent();status.textContent=p.symbol+" · "+p.timeframe+" · "+bars.length+" candles · Lightweight Charts v5";
+</script>
+"""
+
+def render_lightweight_chart(fig, symbol, timeframe, height=680):
+    if fig is None:
+        return
+    spec = fig.to_plotly_json()
+    traces = spec.get("data", [])
+    candle = next((t for t in traces if t.get("type") == "candlestick"), None)
+    if candle is None:
+        return
+    volume = next((t for t in traces if t.get("type") == "bar" and t.get("name") == "Volume"), None)
+    volumes = {str(t): volume.get("y", [])[i] for i, t in enumerate(volume.get("x", [])) if i < len(volume.get("y", []))} if volume else {}
+    bars = []
+    for i, t in enumerate(candle.get("x", [])):
+        try:
+            bars.append({"time": str(t), "open": float(candle["open"][i]), "high": float(candle["high"][i]), "low": float(candle["low"][i]), "close": float(candle["close"][i]), "volume": float(volumes.get(str(t), 0) or 0)})
+        except (TypeError, ValueError, KeyError, IndexError):
+            continue
+    payload = {"symbol": str(symbol), "timeframe": str(timeframe), "bars": bars, "traces": [t for t in traces if t.get("type") == "scatter"], "shapes": spec.get("layout", {}).get("shapes", []), "annotations": spec.get("layout", {}).get("annotations", [])}
+    components.html(HTML.replace("__PAYLOAD__", json.dumps(payload, cls=PlotlyJSONEncoder, separators=(",", ":"))), height=height, scrolling=False)
