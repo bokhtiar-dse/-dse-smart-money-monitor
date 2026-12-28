@@ -1,0 +1,18 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
+<body style="margin:0;background:#0e1117">
+<script>
+(function(){
+  const send=(type,extra={})=>window.parent.postMessage({isStreamlitMessage:true,type,...extra},"*");
+  window.addEventListener("message",function(event){
+    const msg=event.data||{};
+    if(msg.type!=="streamlit:render"||!msg.args||typeof msg.args.html!=="string")return;
+    send("streamlit:setFrameHeight",{height:Number(msg.args.height)||690});
+    document.open();document.write(msg.args.html);document.close();
+  });
+  send("streamlit:componentReady",{apiVersion:1});
+})();
+</script>
+</body>
+</html>
