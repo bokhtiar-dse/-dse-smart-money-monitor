@@ -1,6 +1,12 @@
 name: DSE daily EOD OHLCV sync
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "market_data_sync.py"
+      - "scripts/sync_dse_eod.py"
+      - ".github/workflows/dse-eod-sync.yml"
   schedule:
     # Bangladesh UTC+6: retry after close at 15:30, 16:30, 17:30 and 19:30.
     # Sunday-Thursday only; holiday status is checked against DSE at runtime.
