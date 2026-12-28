@@ -4492,12 +4492,15 @@ def show_formula_result_smc_analysis(symbol):
         return
 
     try:
-        with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
+        history_started = time.perf_counter()
+        with st.spinner(f"{symbol}: Historical Data Load হচ্ছে..."):
             stored_history = load_supabase_history(symbol)
+            performance_metrics["history_load_seconds"] = time.perf_counter() - history_started
         if stored_history is None or stored_history.empty:
             st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
             return
 
+        validation_started = time.perf_counter()
         stored_history = stored_history.copy()
         if "Date" not in stored_history.columns:
             st.error("Supabase Data-তে Date column নেই; SMC Analysis বন্ধ রাখা হয়েছে।")
@@ -4615,6 +4618,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
     selected symbol's quote fingerprint has not changed.
     """
     symbol = normalize_symbol(symbol)
+    request_started = time.perf_counter()
+    performance_metrics = {"cache_policy": "Per-symbol history cache · 24h"}
     try:
         storage = storage_status()
         if not storage.get("supabase"):
@@ -4655,6 +4660,10 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         if not is_valid:
             st.error(f"Analysis Data validation failed: {validation_message}")
             return
+        performance_metrics["validation_seconds"] = time.perf_counter() - validation_started
+        performance_metrics["source_rows"] = int(len(stored_history))
+        performance_metrics["valid_candles"] = int(len(analysis_history))
+        performance_metrics["invalid_excluded"] = int(len(invalid_candles))
         st.success(
             f"Supabase থেকে {len(analysis_history):,} valid candles Load হয়েছে | "
             f"Source rows: {len(stored_history):,} | Invalid excluded: {len(invalid_candles):,}"
@@ -4710,15 +4719,18 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
                 displacement_multiplier=1.5
             )
         engine_seconds = time.perf_counter() - engine_started
+        performance_metrics["smc_engine_seconds"] = engine_seconds
         mtf_started = time.perf_counter()
         mtf_results = run_multi_timeframe_analysis(df)
         mtf_seconds = time.perf_counter() - mtf_started
+        performance_metrics["multi_timeframe_seconds"] = mtf_seconds
         confluence_started = time.perf_counter()
         calculate_smc_confluence(
             structure, advanced, float(df.iloc[-1]["Close"]),
             mtf_results=mtf_results, data=df
         )
         confluence_seconds = time.perf_counter() - confluence_started
+        performance_metrics["confluence_seconds"] = confluence_seconds
 
         chart_structure, chart_advanced = structure, advanced
         if timeframe != "Daily":
@@ -4750,6 +4762,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             chart_bars=chart_bars
         )
         chart_seconds = time.perf_counter() - chart_started
+        performance_metrics["chart_build_seconds"] = chart_seconds
+        performance_metrics["server_total_seconds"] = time.perf_counter() - request_started
         events = chart_structure.get("external_events", pd.DataFrame()) if chart_structure else pd.DataFrame()
         bos_count = int(events["Event Type"].astype(str).str.upper().str.contains("BOS", regex=False).sum()) if not events.empty and "Event Type" in events.columns else 0
         choch_count = int(events["Event Type"].astype(str).str.upper().str.contains("CHOCH|MSS", regex=True).sum()) if not events.empty and "Event Type" in events.columns else 0
@@ -4762,7 +4776,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         if fig is not None:
             try:
                 chart_event = render_lightweight_chart(
-                    fig, symbol, timeframe, height=690, share_rows=share_rows
+                    fig, symbol, timeframe, height=690, share_rows=share_rows,
+                    performance=performance_metrics
                 )
                 return chart_event
             except Exception as renderer_error:
