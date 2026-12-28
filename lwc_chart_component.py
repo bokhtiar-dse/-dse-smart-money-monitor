@@ -13,6 +13,7 @@ _HTML = r"""
 <button class="tf active" data-tf="D">D</button><button class="tf" data-tf="W">W</button><button class="tf" data-tf="M">M</button><button class="tf" data-tf="6M">6M</button>
 </span>
 <button id="fullscreen" title="Toggle chart full screen">⛶ Full Screen</button>
+<button id="all-shares" title="Show or hide All Shares">☷ All Shares</button>
 <select id="magnet"><option value="off">Magnet off</option><option value="weak" selected>Magnet weak</option><option value="strong">Magnet strong</option></select>
 <button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden>
 <button data-i="sma">SMA 20</button><button data-i="ema">EMA 20</button><button data-i="rsi">RSI 14</button><button data-i="macd">MACD</button><input id="ind-search" placeholder="Search 1,869 indicators" style="width:170px;padding:6px"><select id="ind-list" style="max-width:230px;padding:6px"><option value="">Load indicator catalogue</option></select><button id="ind-load">Add selected</button>
@@ -106,6 +107,16 @@ function setTimeframe(tf){
  status.textContent=p.symbol+" · "+tf+" · "+bars.length+" candles · Lightweight Charts v5";
 }
 document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>setTimeframe(b.dataset.tf));
+const allSharesBtn=document.getElementById("all-shares");
+allSharesBtn.onclick=()=>{
+ try{
+  const parentDoc=window.parent.document;
+  const bridge=parentDoc.querySelector("div.st-key-main_app_advanced_smc_toolbar_toggle button");
+  if(!bridge)throw Error("Streamlit toolbar bridge not found");
+  bridge.click();
+  status.textContent="All Shares panel toggled";
+ }catch(e){status.textContent="All Shares control unavailable: "+e.message}
+};
 const fullBtn=document.getElementById("fullscreen"), root=document.getElementById("lwc");
 fullBtn.onclick=async()=>{try{if(!document.fullscreenElement){await root.requestFullscreen();fullBtn.textContent="↙ Exit Full Screen"}else{await document.exitFullscreen();fullBtn.textContent="⛶ Full Screen"}}catch(e){status.textContent="Full Screen unavailable: "+e.message}};
 document.addEventListener("fullscreenchange",()=>{const on=!!document.fullscreenElement;fullBtn.textContent=on?"↙ Exit Full Screen":"⛶ Full Screen";root.style.height=on?"100vh":"";el.style.height=on?"calc(100vh - 95px)":"560px";chart.applyOptions({height:on?Math.max(420,window.innerHeight-115):560});});
