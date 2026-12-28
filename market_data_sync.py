@@ -78,47 +78,55 @@ def valid_ohlcv_mask(frame):
 
 
 def get_live_daily_candle(symbol):
-    """Build an in-memory provisional daily candle from DSE's current quote + today's OHLC.
+    """Build an in-memory provisional daily candle from a fresh DSE quote + verified same-day Open.
 
-    It intentionally returns no candle unless DSE provides today's opening price
-    and a fresh quote snapshot. This function never writes to persistent storage.
+    DSE's live quote feed supplies LTP, High, Low and Volume, but not a dependable
+    Open. The Open is therefore accepted only from DSE's same-day historical OHLCV
+    response. If any required source value is absent, no candle is returned.
+    This function never writes to persistent storage.
     """
     symbol = str(symbol).strip().upper()
+    empty = pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
     if not symbol:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+        return empty
 
     from bdshare import get_current_trade_data, get_historical_data, fetched_at
 
-    # bdshare exposes the current market snapshot as a no-argument call.
-    # Filter the returned all-market table to the requested symbol below.
     quote_frame = get_current_trade_data()
     if quote_frame is None or len(quote_frame) == 0:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+        return empty
 
     fetched = fetched_at(quote_frame)
     if fetched is None:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+        return empty
     if fetched.tzinfo is None:
         fetched = fetched.replace(tzinfo=timezone.utc)
     age_seconds = (datetime.now(timezone.utc) - fetched.astimezone(timezone.utc)).total_seconds()
-    if age_seconds < -30 or age_seconds > 180:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+    # The chart fragment refreshes every 300 seconds; allow one refresh interval
+    # plus a small transport margin, while still rejecting older snapshots.
+    if age_seconds < -30 or age_seconds > 360:
+        return empty
 
     today = datetime.now(timezone.utc).astimezone(
         __import__("zoneinfo").ZoneInfo("Asia/Dhaka")
     ).date()
+
     quote = quote_frame.copy() if isinstance(quote_frame, pd.DataFrame) else pd.DataFrame(quote_frame)
-    quote.columns = [str(column).strip().lower() for column in quote.columns]
-    symbol_column = next((name for name in ("symbol", "code", "trading_code") if name in quote.columns), None)
+    quote.columns = [str(column).strip().lower().replace(" ", "_") for column in quote.columns]
+    symbol_aliases = ("symbol", "code", "trading_code", "tradingcode", "instrument_code")
+    symbol_column = next((name for name in symbol_aliases if name in quote.columns), None)
     if symbol_column is None:
         quote = quote.reset_index()
-        quote.columns = [str(column).strip().lower() for column in quote.columns]
-        symbol_column = next((name for name in ("symbol", "code", "trading_code") if name in quote.columns), None)
+        quote.columns = [str(column).strip().lower().replace(" ", "_") for column in quote.columns]
+        symbol_column = next((name for name in symbol_aliases if name in quote.columns), None)
     if symbol_column is None:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
-    quote = quote[quote[symbol_column].astype(str).str.strip().str.upper().eq(symbol)]
+        return empty
+
+    quote = quote[
+        quote[symbol_column].astype(str).str.strip().str.upper().eq(symbol)
+    ]
     if quote.empty:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+        return empty
     q = quote.iloc[0]
 
     def number(*names):
@@ -134,23 +142,30 @@ def get_live_daily_candle(symbol):
     ltp = number("ltp", "last_price", "last")
     high = number("high", "day_high")
     low = number("low", "day_low")
-    volume = number("volume", "vol", "total_volume")
-    opening = number("open", "day_open")
+    volume = number("volume", "vol", "total_volume", "total_traded_volume")
 
-    # Some live quote payloads omit Open. In that case, use only the
-    # exchange's same-day historical Open; never substitute YCP or infer it.
-    if opening is None:
-        history_raw = get_historical_data(today.isoformat(), today.isoformat(), symbol)
-        history = normalize_dse_history(history_raw, default_symbol=symbol)
-        history = history[history["Date"].eq(today.isoformat())]
-        if history.empty:
-            return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
-        opening = float(history.iloc[-1]["Open"])
+    # Live quote data does not provide a reliable Open. Obtain it only from
+    # DSE's historical OHLCV endpoint for this exact trading date and symbol.
+    history_raw = get_historical_data(
+        start=today.isoformat(),
+        end=today.isoformat(),
+        code=symbol,
+    )
+    history = normalize_dse_history(history_raw, default_symbol=symbol)
+    history = history[history["Date"].eq(today.isoformat())]
+    if history.empty:
+        return empty
+    opening = float(history.iloc[-1]["Open"])
 
     if any(value is None for value in (opening, ltp, high, low, volume)):
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
-    if opening <= 0 or ltp <= 0 or high < max(opening, ltp) or low > min(opening, ltp) or high < low or volume < 0:
-        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+        return empty
+    if (
+        opening <= 0 or ltp <= 0
+        or high < max(opening, ltp)
+        or low > min(opening, ltp)
+        or high < low or volume < 0
+    ):
+        return empty
 
     return pd.DataFrame([{
         "Date": pd.Timestamp(today.isoformat(), tz="UTC"),
