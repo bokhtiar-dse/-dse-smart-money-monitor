@@ -3832,7 +3832,7 @@ def run_final_smc_dashboard(df, symbol):
     daily_defaults = {
         "BOS": True,
         "CHoCH": True,
-        "Demand / Supply Zones": True,
+        "Order Blocks": True,
         "Swing High / Low": False,
         "Fair Value Gaps (FVG)": False,
         "Liquidity Sweeps": False,
@@ -4653,7 +4653,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         # Indicator visibility is controlled by the in-chart Custom Indicators panel.
         # Build all overlays once so toggles do not trigger a Streamlit rerun.
         selected = {
-            "BOS": True, "CHoCH": True, "Demand / Supply Zones": True,
+            "BOS": True, "CHoCH": True, "Order Blocks": True,
             "Swing High / Low": True, "Fair Value Gaps (FVG)": True,
             "Liquidity Sweeps": True, "Volume": True
         }
