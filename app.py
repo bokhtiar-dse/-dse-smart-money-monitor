@@ -766,7 +766,6 @@ else:
             "main_app_advanced_smc_selected_share"
         ]
         st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
-        _main_advanced_smc_chart_slot = st.empty()
 
     with _chart_right:
         st.markdown("### All Shares")
@@ -791,6 +790,8 @@ else:
                 st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
                 st.rerun()
 
+    # Render directly inside the fragment. Writing the chart into a placeholder
+    # created outside the fragment can leave the fragment visually empty on reruns.
     @st.fragment(run_every=5)
     def _refresh_main_app_advanced_smc_chart(symbol, chart_timeframe):
         try:
@@ -821,21 +822,17 @@ else:
                 st.session_state["_main_app_chart_active_symbol"] = symbol
                 st.session_state["_main_app_chart_active_timeframe"] = chart_timeframe
                 st.session_state[_signature_key] = _quote_signature
-                with _main_advanced_smc_chart_slot.container():
-                    _render_main_advanced_smc_chart(
-                        symbol,
-                        live_candle=_live_candle,
-                        timeframe=chart_timeframe,
-                    )
-                st.caption(
-                    f"{symbol}: Live Feed পরীক্ষা সম্পন্ন · Candle পরিবর্তন হলে Chart Update হবে"
+                _render_main_advanced_smc_chart(
+                    symbol,
+                    live_candle=_live_candle,
+                    timeframe=chart_timeframe,
                 )
             else:
                 st.caption(
                     f"{symbol}: নতুন OHLCV পরিবর্তন পাওয়া যায়নি · আগের Chart অপরিবর্তিত"
                 )
         except Exception as _live_chart_error:
-            st.warning(f"{symbol}: Live Feed পাওয়া যায়নি — {_live_chart_error}")
+            st.error(f"{symbol}: Live Feed পাওয়া যায়নি — {_live_chart_error}")
 
     _refresh_main_app_advanced_smc_chart(
         _main_advanced_smc_symbol,
