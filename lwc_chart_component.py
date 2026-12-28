@@ -167,8 +167,15 @@ for(const t of p.traces){if(t.type!=="scatter")continue;
  if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series)}}
  if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>{
   const txt=Array.isArray(t.text)?t.text[i]:t.text;
-  if((t.mode||"").includes("text")&&txt&&Number.isFinite(Number(t.y[i])))overlayLabels.push({time:time(x),price:Number(t.y[i]),text:String(txt),group,color:labelColor(group,txt)});
-  else marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:"",__group:group});
+  const markerLabel=txt||(
+   group==="BOS"?"BOS":
+   group==="CHoCH"?"CHoCH":
+   group==="swings"?(String(t.name||"").toUpperCase().includes("HIGH")?"Swing High":"Swing Low"):
+   group==="zones"?(String(t.name||"").toUpperCase().includes("SUPPLY")?"SUPPLY":"DEMAND"):
+   null
+  );
+  if(group&&markerLabel&&Number.isFinite(Number(t.y[i])))overlayLabels.push({time:time(x),price:Number(t.y[i]),text:String(markerLabel),group,color:labelColor(group,markerLabel)});
+  else if(!group)marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:""});
  });
 }
 for(const shape of p.shapes){if(shape.type==="rect"&&shape.x0&&shape.x1&&shape.y0!=null&&shape.y1!=null){try{dm.add({kind:"rectangle",points:[{time:time(shape.x0),price:+shape.y0},{time:time(shape.x1),price:+shape.y1}]})}catch(e){}}}
@@ -189,15 +196,15 @@ function drawOverlayLabels(){
   const width=Math.max(1,Math.round(rect.width*dpr)),height=Math.max(1,Math.round(rect.height*dpr));
   if(labelCanvas.width!==width||labelCanvas.height!==height){labelCanvas.width=width;labelCanvas.height=height}
   labelCtx.setTransform(dpr,0,0,dpr,0,0);labelCtx.clearRect(0,0,rect.width,rect.height);
-  labelCtx.font="bold 11px Arial";labelCtx.textBaseline="middle";
+  labelCtx.font="bold 13px Arial";labelCtx.textBaseline="middle";
   for(const item of overlayLabels){
    if(item.group){const toggle=document.querySelector(`[data-indicator="${item.group}"]`);if(toggle&&!toggle.checked)continue}
    const x=chart.timeScale().timeToCoordinate(item.time),y=candle.priceToCoordinate(item.price);
    if(x==null||y==null||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>rect.width||y<0||y>rect.height)continue;
-   const txt=item.text.slice(0,30),pad=5,boxH=18,boxW=labelCtx.measureText(txt).width+pad*2;
+   const txt=item.text.slice(0,30),pad=7,boxH=22,boxW=labelCtx.measureText(txt).width+pad*2;
    const left=Math.min(Math.max(2,x+5),Math.max(2,rect.width-boxW-2)),top=Math.min(Math.max(2,y-boxH-3),Math.max(2,rect.height-boxH-2));
    labelCtx.fillStyle="rgba(15,23,42,.92)";labelCtx.strokeStyle=item.color||"#F59E0B";labelCtx.lineWidth=1;
-   labelCtx.beginPath();labelCtx.roundRect(left,top,boxW,boxH,3);labelCtx.fill();labelCtx.stroke();
+   labelCtx.fillRect(left,top,boxW,boxH);labelCtx.strokeRect(left,top,boxW,boxH);
    labelCtx.fillStyle=item.color||"#F59E0B";labelCtx.fillText(txt,left+pad,top+boxH/2);
   }
  });
