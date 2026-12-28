@@ -51,34 +51,45 @@ else:
     default_symbol = "SQURPHARMA" if "SQURPHARMA" in share_options else share_options[0]
     active_symbol = st.session_state.get("advanced_chart_selected_share", default_symbol)
 
-    # StockNow-inspired timeframe selector above the chart.
-    timeframe_label = st.radio(
-        "Timeframe",
-        options=["D", "W", "M", "6M"],
-        horizontal=True,
-        index=0,
-        key="advanced_chart_timeframe_selector",
-        format_func=lambda value: {
-            "D": "D · Daily",
-            "W": "W · Weekly",
-            "M": "M · Monthly",
-            "6M": "6M · Half-Yearly",
-        }[value],
-    )
-    timeframe_map = {"D": "Daily", "W": "Weekly", "M": "Monthly", "6M": "Half-Yearly"}
-    selected_timeframe = timeframe_map[timeframe_label]
-
     if "advanced_chart_selected_share" not in st.session_state:
         st.session_state["advanced_chart_selected_share"] = default_symbol
     active_symbol = st.session_state["advanced_chart_selected_share"]
+
+    # Main chart occupies the left; the persistent share-selection panel stays on the right.
     chart_left, chart_right = st.columns([5, 1.3], gap="small")
+
+    with chart_left:
+        timeframe_label = st.radio(
+            "Timeframe",
+            options=["D", "W", "M", "6M"],
+            horizontal=True,
+            index=0,
+            key="advanced_chart_timeframe_selector",
+            format_func=lambda value: {
+                "D": "D · Daily",
+                "W": "W · Weekly",
+                "M": "M · Monthly",
+                "6M": "6M · Half-Yearly",
+            }[value],
+        )
+        timeframe_map = {
+            "D": "Daily",
+            "W": "Weekly",
+            "M": "Monthly",
+            "6M": "Half-Yearly",
+        }
+        selected_timeframe = timeframe_map[timeframe_label]
+        selected_symbol = st.session_state["advanced_chart_selected_share"]
+        st.subheader(f"{selected_symbol} — Advanced SMC Chart")
+        chart_slot = st.empty()
 
     with chart_right:
         st.markdown("### All Shares")
+        st.caption(f"{len(share_options)} Shares")
         share_event = st.dataframe(
             pd.DataFrame({"Code": share_options}),
             hide_index=True,
-            height=620,
+            height=690,
             use_container_width=True,
             on_select="rerun",
             selection_mode="single-row",
@@ -90,12 +101,6 @@ else:
             if chosen != active_symbol:
                 st.session_state["advanced_chart_selected_share"] = chosen
                 st.rerun()
-
-        selected_symbol = st.session_state["advanced_chart_selected_share"]
-
-    with chart_left:
-        st.subheader(f"{selected_symbol} — Advanced SMC Chart · {timeframe_label}")
-        chart_slot = st.empty()
 
     @st.fragment(run_every=5)
     def refresh_selected_chart(symbol, chart_timeframe):
