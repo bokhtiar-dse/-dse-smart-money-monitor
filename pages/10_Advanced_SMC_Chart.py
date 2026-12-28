@@ -51,30 +51,30 @@ else:
     default_symbol = "SQURPHARMA" if "SQURPHARMA" in share_options else share_options[0]
     active_symbol = st.session_state.get("advanced_chart_selected_share", default_symbol)
 
-    # StockNow-inspired controls: timeframe row above chart, All Shares on the right.
-    top_left, top_right = st.columns([5, 1.3], gap="small")
-    with top_left:
-        timeframe_label = st.radio(
-            "Timeframe",
-            options=["D", "W", "M", "6M"],
-            horizontal=True,
-            index=0,
-            key="advanced_chart_timeframe_selector",
-            format_func=lambda value: {
-                "D": "D · Daily",
-                "W": "W · Weekly",
-                "M": "M · Monthly",
-                "6M": "6M · Half-Yearly",
-            }[value],
-        )
+    # StockNow-inspired timeframe selector above the chart.
+    timeframe_label = st.radio(
+        "Timeframe",
+        options=["D", "W", "M", "6M"],
+        horizontal=True,
+        index=0,
+        key="advanced_chart_timeframe_selector",
+        format_func=lambda value: {
+            "D": "D · Daily",
+            "W": "W · Weekly",
+            "M": "M · Monthly",
+            "6M": "6M · Half-Yearly",
+        }[value],
+    )
     timeframe_map = {"D": "Daily", "W": "Weekly", "M": "Monthly", "6M": "Half-Yearly"}
     selected_timeframe = timeframe_map[timeframe_label]
 
-    with top_right:
+    active_symbol = st.session_state.get("advanced_chart_selected_share", default_symbol)
+    chart_left, chart_right = st.columns([5, 1.3], gap="small")
+
+    with chart_right:
         st.markdown("### All Shares")
-        share_table = pd.DataFrame({"Code": share_options})
         share_event = st.dataframe(
-            share_table,
+            pd.DataFrame({"Code": share_options}),
             hide_index=True,
             height=620,
             use_container_width=True,
@@ -89,15 +89,13 @@ else:
                 st.session_state["advanced_chart_selected_share"] = chosen
                 st.rerun()
 
-    # Keep a synchronized searchable selector for keyboard/mobile use.
-    selected_symbol = st.selectbox(
-        "Selected Share",
-        options=share_options,
-        index=share_options.index(active_symbol) if active_symbol in share_options else 0,
-        key="advanced_chart_selected_share",
-    )
+        selected_symbol = st.selectbox(
+            "Selected Share",
+            options=share_options,
+            index=share_options.index(active_symbol) if active_symbol in share_options else 0,
+            key="advanced_chart_selected_share",
+        )
 
-    chart_left, chart_right = st.columns([5, 1.3], gap="small")
     with chart_left:
         st.subheader(f"{selected_symbol} — Advanced SMC Chart · {timeframe_label}")
         chart_slot = st.empty()
