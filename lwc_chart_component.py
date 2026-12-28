@@ -177,11 +177,11 @@ document.getElementById("magnet").onchange=e=>dm.setMagnet(e.target.value);
 document.getElementById("export").onclick=()=>{const u=URL.createObjectURL(new Blob([dm.exportJSON()],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=p.symbol+"_drawings.json";a.click();URL.revokeObjectURL(u)};
 document.getElementById("import").onclick=()=>document.getElementById("file").click();
 document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{dm.importJSON(String(r.result));localStorage.setItem(key,dm.exportJSON());status.textContent="JSON imported"}catch(x){status.textContent=x.message}};r.readAsText(f)};
-const lines=[],marks=[],overlayLabels=[];
+const lines=[],marks=[],overlayLabels=[],structureLines=[];
 const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("SUPPLY")?"#8B0000":"#006400"):"#F59E0B";
 for(const t of p.traces){if(t.type!=="scatter")continue;
  const group=indicatorGroup(t.name);
- if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series)}}
+ if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series);if(group==="BOS"||group==="CHoCH")structureLines.push({group,points:d})}}
  if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>{
   const txt=Array.isArray(t.text)?t.text[i]:t.text;
   const markerLabel=txt||(
@@ -239,9 +239,35 @@ function drawOverlayLabels(){
    if(x==null||y==null||!Number.isFinite(x)||!Number.isFinite(y)||x<0||x>rect.width||y<0||y>rect.height)continue;
    const txt=item.text.slice(0,30);
    const isStructureLabel=item.group==="BOS"||item.group==="CHoCH";
-   const labelX=isStructureLabel?x:Math.min(Math.max(2,x+5),Math.max(2,rect.width-labelCtx.measureText(txt).width-2));
-   const labelY=Math.min(Math.max(12,y-(isStructureLabel?10:8)),Math.max(12,rect.height-4));
-   // Center BOS/CHoCH text directly over its own break-point marking.
+   let labelX=Math.min(Math.max(2,x+5),Math.max(2,rect.width-labelCtx.measureText(txt).width-2));
+   let labelY=Math.min(Math.max(12,y-8),Math.max(12,rect.height-4));
+   if(isStructureLabel){
+    // Find this label's nearest matching BOS/CHoCH line, then place the text
+    // above that line's horizontal midpoint, with a small gap so it never
+    // sits on or inside the marking itself.
+    let best=null,bestDistance=Infinity;
+    for(const entry of structureLines){
+     if(entry.group!==item.group)continue;
+     const first=entry.points[0],last=entry.points[entry.points.length-1];
+     const ax=chart.timeScale().timeToCoordinate(first.time),ay=candle.priceToCoordinate(first.value);
+     const bx=chart.timeScale().timeToCoordinate(last.time),by=candle.priceToCoordinate(last.value);
+     if(![ax,ay,bx,by].every(Number.isFinite))continue;
+     const dx=bx-ax,dy=by-ay,len2=dx*dx+dy*dy;
+     const t=len2?Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/len2)):0;
+     const dist=Math.hypot(x-(ax+t*dx),y-(ay+t*dy));
+     if(dist<bestDistance){bestDistance=dist;best={ax,ay,bx,by}}
+    }
+    if(best){
+     labelX=(best.ax+best.bx)/2+4;
+     labelY=(best.ay+best.by)/2-15;
+    }else{
+     labelX=x+4;
+     labelY=y-15;
+    }
+    labelX=Math.min(Math.max(2,labelX),Math.max(2,rect.width-labelCtx.measureText(txt).width-2));
+    labelY=Math.min(Math.max(12,labelY),Math.max(12,rect.height-4));
+   }
+   // BOS/CHoCH text sits just above the midpoint of its own marking.
    labelCtx.save();
    labelCtx.font="bold 13px Arial";
    labelCtx.textBaseline="middle";
