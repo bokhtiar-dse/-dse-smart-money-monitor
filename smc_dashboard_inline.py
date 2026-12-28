@@ -2436,6 +2436,9 @@ def resample_ohlcv(df, timeframe="Weekly"):
     elif timeframe == "Quarterly":
         rule = "QE-DEC"
 
+    elif timeframe == "Half-Yearly":
+        rule = "2QE-DEC"
+
     else:
         return data.reset_index()
 
@@ -2467,6 +2470,15 @@ def resample_ohlcv(df, timeframe="Weekly"):
 
         elif timeframe == "Quarterly":
             result = data.resample("Q-DEC").agg({
+                "Open": "first",
+                "High": "max",
+                "Low": "min",
+                "Close": "last",
+                "Volume": "sum"
+            })
+
+        elif timeframe == "Half-Yearly":
+            result = data.resample("2Q-DEC").agg({
                 "Open": "first",
                 "High": "max",
                 "Low": "min",
@@ -4596,7 +4608,7 @@ def render_inline_smc_dashboard(symbol):
         st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
 
 
-def render_advanced_smc_chart_only(symbol, live_candle=None):
+def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily"):
     """Render the Advanced SMC Chart with a caller-supplied provisional candle.
 
     The caller owns live-feed polling so chart rendering is skipped when the
@@ -4651,10 +4663,6 @@ def render_advanced_smc_chart_only(symbol, live_candle=None):
         df = analysis_history.copy()
         df["Date"] = pd.to_datetime(df["Date"], errors="coerce", utc=True).dt.tz_localize(None)
 
-        timeframe = st.radio(
-            "Chart timeframe", ["Daily", "Weekly", "Monthly", "Quarterly"],
-            horizontal=True, index=0, key="chart_only_timeframe"
-        )
         defaults = {
             "BOS": timeframe == "Daily",
             "CHoCH": timeframe == "Daily",
@@ -4682,6 +4690,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None):
             "Daily": df.copy(),
             "Weekly": resample_ohlcv(df, "Weekly"),
             "Monthly": resample_ohlcv(df, "Monthly"),
+            "Half-Yearly": resample_ohlcv(df, "Half-Yearly"),
             "Quarterly": resample_ohlcv(df, "Quarterly")
         }
         chart_df = chart_map[timeframe]
