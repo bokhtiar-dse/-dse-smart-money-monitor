@@ -1,0 +1,98 @@
+import json
+import streamlit.components.v1 as components
+from plotly.utils import PlotlyJSONEncoder
+
+_HTML = r"""
+<div id="lwc" style="background:#0e1117;color:#ddd">
+<div style="display:flex;gap:6px;flex-wrap:wrap;padding:8px">
+<select id="tool" style="background:#202631;color:#eee;padding:6px"><option value="">Cursor / Pan</option><optgroup label="Trend / Lines"><option value="trend-line">Trendline</option><option value="ray">Ray</option><option value="info-line">Info line</option><option value="extended-line">Extended line</option><option value="trend-angle">Trend angle</option><option value="horizontal-line">Horizontal line</option><option value="horizontal-ray">Horizontal ray</option><option value="vertical-line">Vertical line</option><option value="cross-line">Crossline</option></optgroup><optgroup label="Trend / Channels"><option value="parallel-channel">Parallel channel</option><option value="regression-trend">Regression trend</option><option value="flat-top-bottom">Flat top / bottom</option><option value="disjoint-channel">Disjoint channel</option></optgroup><optgroup label="Trend / Pitchforks"><option value="pitchfork">Pitchfork</option><option value="schiff-pitchfork">Schiff pitchfork</option><option value="modified-schiff-pitchfork">Modified Schiff pitchfork</option><option value="inside-pitchfork">Inside pitchfork</option></optgroup><optgroup label="Fibonacci"><option value="fib-retracement">Fib retracement</option><option value="trend-based-fib-extension">Trend-based fib extension</option><option value="fib-channel">Fib channel</option><option value="fib-time-zone">Fib time zone</option><option value="fib-speed-resistance-fan">Fib speed resistance fan</option><option value="trend-based-fib-time">Trend-based fib time</option><option value="fib-circles">Fib circles</option><option value="fib-spiral">Fib spiral</option><option value="fib-speed-resistance-arcs">Fib speed resistance arcs</option><option value="fib-wedge">Fib wedge</option><option value="pitchfan">Pitchfan</option></optgroup><optgroup label="Gann"><option value="gann-box">Gann box</option><option value="gann-square-fixed">Gann square fixed</option><option value="gann-square">Gann square</option><option value="gann-fan">Gann fan</option></optgroup><optgroup label="Chart patterns"><option value="xabcd-pattern">XABCD pattern</option><option value="cypher-pattern">Cypher pattern</option><option value="head-and-shoulders">Head and shoulders</option><option value="abcd-pattern">ABCD pattern</option><option value="triangle-pattern">Triangle pattern</option><option value="three-drives-pattern">Three drives pattern</option></optgroup><optgroup label="Elliott waves"><option value="elliott-impulse">Elliott impulse</option><option value="elliott-correction">Elliott correction</option><option value="elliott-triangle">Elliott triangle</option><option value="elliott-double-combo">Elliott double combination</option><option value="elliott-triple-combo">Elliott triple combination</option></optgroup><optgroup label="Cycles"><option value="cyclic-lines">Cyclic lines</option><option value="time-cycles">Time cycles</option><option value="sine-line">Sine line</option></optgroup><optgroup label="Forecasting"><option value="long-position">Long position</option><option value="short-position">Short position</option><option value="position-forecast">Position forecast</option><option value="bar-pattern">Bars pattern</option><option value="ghost-feed">Ghost feed</option><option value="sector">Sector</option></optgroup><optgroup label="Volume tools"><option value="anchored-vwap">Anchored VWAP</option><option value="fixed-range-volume-profile">Fixed range volume profile</option><option value="anchored-volume-profile">Anchored volume profile</option></optgroup><optgroup label="Measurements"><option value="price-range">Price range</option><option value="date-range">Date range</option><option value="date-and-price-range">Date and price range</option></optgroup><optgroup label="Brushes"><option value="brush">Brush</option><option value="highlighter">Highlighter</option></optgroup><optgroup label="Arrows"><option value="arrow-marker">Arrow marker</option><option value="arrow">Arrow</option><option value="arrow-mark-up">Arrow mark up</option><option value="arrow-mark-down">Arrow mark down</option></optgroup><optgroup label="Shapes"><option value="rectangle">Rectangle</option><option value="rotated-rectangle">Rotated rectangle</option><option value="path">Path</option><option value="circle">Circle</option><option value="ellipse">Ellipse</option><option value="polyline">Polyline</option><option value="triangle">Triangle</option><option value="arc">Arc</option><option value="curve">Curve</option><option value="double-curve">Double curve</option></optgroup><optgroup label="Text / Annotations"><option value="text">Text</option><option value="note">Note</option><option value="price-note">Price note</option><option value="pin">Pin</option><option value="table">Table</option><option value="callout">Callout</option><option value="comment">Comment</option><option value="price-label">Price label</option><option value="signpost">Signpost</option><option value="flag-mark">Flag mark</option></optgroup><optgroup label="Content"><option value="image">Image</option><option value="font-icon">Font icon</option></optgroup></select>
+<select id="magnet"><option value="off">Magnet off</option><option value="weak" selected>Magnet weak</option><option value="strong">Magnet strong</option></select>
+<button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden>
+<button data-i="sma">SMA 20</button><button data-i="ema">EMA 20</button><button data-i="rsi">RSI 14</button><button data-i="macd">MACD</button><input id="ind-search" placeholder="Search 1,869 indicators" style="width:170px;padding:6px"><select id="ind-list" style="max-width:230px;padding:6px"><option value="">Load indicator catalogue</option></select><button id="ind-load">Add selected</button>
+</div><div id="chart" style="height:560px"></div><small id="status">Loading…</small></div>
+<script type="importmap">{"imports":{"lightweight-charts":"https://esm.sh/lightweight-charts@5.2.1","lightweight-charts-drawing":"https://esm.sh/lightweight-charts-drawing@0.12.2?external=lightweight-charts","lightweight-charts-indicators":"https://esm.sh/lightweight-charts-indicators@0.30.0?external=lightweight-charts,oakscriptjs","lightweight-charts-indicators/render":"https://esm.sh/lightweight-charts-indicators@0.30.0/render?external=lightweight-charts,oakscriptjs","oakscriptjs":"https://esm.sh/oakscriptjs@0.17.0"}}</script>
+<script type="module">
+import {createChart,ColorType,CandlestickSeries,HistogramSeries,LineSeries,createSeriesMarkers} from "lightweight-charts";
+import {DrawingManager} from "lightweight-charts-drawing";
+const p=__PAYLOAD__, el=document.getElementById("chart"), status=document.getElementById("status");
+const time=v=>typeof v==="number"?Math.floor(v):Math.floor(new Date(String(v).slice(0,10)+"T00:00:00Z").getTime()/1000);
+const bars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0})).filter(b=>[b.open,b.high,b.low,b.close].every(Number.isFinite));
+if(!bars.length)throw Error("No OHLC data");
+const chart=createChart(el,{width:el.clientWidth,height:560,layout:{background:{type:ColorType.Solid,color:"#0e1117"},textColor:"#d1d4dc"},grid:{vertLines:{color:"rgba(150,150,150,.1)"},horzLines:{color:"rgba(150,150,150,.1)"}},rightPriceScale:{visible:true,scaleMargins:{top:.06,bottom:.22}},leftPriceScale:{visible:false},timeScale:{timeVisible:false,rightOffset:8},localization:{priceFormatter:v=>Number(v).toFixed(2)}});
+const candle=chart.addSeries(CandlestickSeries,{upColor:"#00A878",downColor:"#D32F2F",borderUpColor:"#008F68",borderDownColor:"#C62828",wickUpColor:"#008F68",wickDownColor:"#C62828"});
+candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
+const vol=chart.addSeries(HistogramSeries,{priceScaleId:"volume",priceFormat:{type:"volume"},lastValueVisible:false,priceLineVisible:false});
+vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"})));
+chart.priceScale("volume").applyOptions({scaleMargins:{top:.82,bottom:0}});
+const dm=new DrawingManager(chart,candle,{bars,magnet:"weak",touchHitTolerance:18});
+const key="dse-smc-drawings:"+p.symbol+":"+p.timeframe;
+try{dm.importJSON(localStorage.getItem(key)||"[]")}catch(e){}
+dm.on("change",()=>{try{localStorage.setItem(key,dm.exportJSON())}catch(e){}});
+document.getElementById("tool").onchange=e=>dm.setTool(e.target.value||null);
+document.getElementById("magnet").onchange=e=>dm.setMagnet(e.target.value);
+document.getElementById("export").onclick=()=>{const u=URL.createObjectURL(new Blob([dm.exportJSON()],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=p.symbol+"_drawings.json";a.click();URL.revokeObjectURL(u)};
+document.getElementById("import").onclick=()=>document.getElementById("file").click();
+document.getElementById("file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{dm.importJSON(String(r.result));localStorage.setItem(key,dm.exportJSON());status.textContent="JSON imported"}catch(x){status.textContent=x.message}};r.readAsText(f)};
+const lines=[],marks=[];
+for(const t of p.traces){if(t.type!=="scatter")continue;
+ if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const s=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});s.setData(d);lines.push(s)}}
+ if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>marks.push({time:time(x),position:"aboveBar",color:(t.marker&&t.marker.color)||"#29B6F6",shape:"circle",text:(t.name||"").slice(0,18)}));
+}
+for(const s of p.shapes){if(s.type==="rect"&&s.x0&&s.x1&&s.y0!=null&&s.y1!=null){try{dm.add({kind:"rectangle",points:[{time:time(s.x0),price:+s.y0},{time:time(s.x1),price:+s.y1}]})}catch(e){}}}
+for(const a of p.annotations){if(a.x&&a.y!=null&&a.text)marks.push({time:time(a.x),position:"aboveBar",color:"#F59E0B",shape:"circle",text:String(a.text).slice(0,18)})}
+if(marks.length)createSeriesMarkers(candle,marks);
+const active=new Map();
+async function indicator(id,button){try{if(active.has(id)){active.get(id).clear();active.delete(id);button.classList.remove("active");return}
+ status.textContent="Loading "+id;
+ const [{indicatorRegistry},{IndicatorRenderer}]=await Promise.all([import("lightweight-charts-indicators"),import("lightweight-charts-indicators/render")]);
+ const entry=indicatorRegistry.find(x=>x.id===id);if(!entry)throw Error("Indicator unavailable");
+ const inputs=id==="sma"||id==="ema"?{len:20,src:"close"}:id==="macd"?{fastLength:12,slowLength:26,signalLength:9}:id==="rsi"?{length:14,src:"close"}:{...(entry.defaultInputs||{})};
+ const result=entry.calculate(bars,inputs,{timeframe:"1D",timezone:"Asia/Dhaka",symbolType:"stock",currency:"BDT",mintick:.01,lastBarConfirmed:true});
+ const renderer=new IndicatorRenderer(chart,{paneIndex:entry.metadata&&entry.metadata.overlay?0:1,mainSeries:candle});renderer.render(entry,result,bars,{inputs,reuseSeries:true});active.set(id,renderer);button.classList.add("active");status.textContent=id+" enabled";
+ }catch(e){status.textContent="Indicator error: "+e.message}}
+document.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>indicator(b.dataset.i,b));
+let registryCache=null;
+async function loadIndicatorCatalog(){
+ if(registryCache)return registryCache;
+ status.textContent="Loading indicator catalogue…";
+ const lib=await import("lightweight-charts-indicators");
+ registryCache=lib.indicatorRegistry||[];
+ fillIndicatorOptions(document.getElementById("ind-search").value);
+ status.textContent=registryCache.length+" indicators available for research.";
+ return registryCache;
+}
+function fillIndicatorOptions(query){
+ const select=document.getElementById("ind-list"), q=(query||"").trim().toLowerCase();
+ if(!registryCache)return;
+ const matches=registryCache.filter(x=>((x.name||"")+" "+(x.category||"")+" "+(x.id||"")).toLowerCase().includes(q)).slice(0,250);
+ select.innerHTML="";
+ matches.forEach(x=>{const o=document.createElement("option");o.value=x.id;o.textContent=(x.name||x.id)+" · "+(x.category||"");select.appendChild(o)});
+ if(!matches.length){const o=document.createElement("option");o.value="";o.textContent="No matching indicator";select.appendChild(o)}
+}
+document.getElementById("ind-search").addEventListener("focus",()=>loadIndicatorCatalog().catch(e=>status.textContent="Catalogue load failed: "+e.message));
+document.getElementById("ind-search").addEventListener("input",e=>fillIndicatorOptions(e.target.value));
+document.getElementById("ind-load").onclick=async()=>{try{await loadIndicatorCatalog();const id=document.getElementById("ind-list").value;if(id)await indicator(id,document.getElementById("ind-load"))}catch(e){status.textContent=e.message}};
+
+new ResizeObserver(es=>es.forEach(e=>chart.applyOptions({width:Math.floor(e.contentRect.width)}))).observe(el);
+chart.timeScale().fitContent();status.textContent=p.symbol+" · "+p.timeframe+" · "+bars.length+" candles · Lightweight Charts v5";
+</script>
+"""
+
+def render_lightweight_chart(fig, symbol, timeframe, height=680):
+    if fig is None:
+        return
+    spec = fig.to_plotly_json()
+    traces = spec.get("data", [])
+    candle = next((t for t in traces if t.get("type") == "candlestick"), None)
+    if candle is None:
+        return
+    volume = next((t for t in traces if t.get("type") == "bar" and t.get("name") == "Volume"), None)
+    volumes = {str(t): volume.get("y", [])[i] for i, t in enumerate(volume.get("x", [])) if i < len(volume.get("y", []))} if volume else {}
+    bars = []
+    for i, t in enumerate(candle.get("x", [])):
+        try:
+            bars.append({"time": str(t), "open": float(candle["open"][i]), "high": float(candle["high"][i]), "low": float(candle["low"][i]), "close": float(candle["close"][i]), "volume": float(volumes.get(str(t), 0) or 0)})
+        except (TypeError, ValueError, KeyError, IndexError):
+            continue
+    payload = {"symbol": str(symbol), "timeframe": str(timeframe), "bars": bars, "traces": [t for t in traces if t.get("type") == "scatter"], "shapes": spec.get("layout", {}).get("shapes", []), "annotations": spec.get("layout", {}).get("annotations", [])}
+    components.html(HTML.replace("__PAYLOAD__", json.dumps(payload, cls=PlotlyJSONEncoder, separators=(",", ":"))), height=height, scrolling=False)
