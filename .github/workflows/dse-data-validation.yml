@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "market_data_sync.py"
+      - "requirements.txt"
       - "scripts/sync_dse_eod.py"
       - "tests/test_market_data_sync.py"
       - "pages/10_Advanced_SMC_Chart.py"
