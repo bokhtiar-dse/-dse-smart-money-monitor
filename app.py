@@ -744,34 +744,8 @@ else:
     if "main_app_advanced_smc_fullscreen" not in st.session_state:
         st.session_state["main_app_advanced_smc_fullscreen"] = False
 
-    # Chart controls are placed in a dedicated row ABOVE the chart,
-    # not inside the chart column/plot area.
-    _control_timeframe_col, _control_fullscreen_col, _control_spacer_col = st.columns([4, 1.5, 5])
-    with _control_timeframe_col:
-        _chart_timeframe_label = st.radio(
-            "Timeframe",
-            options=["D", "W", "M", "6M"],
-            horizontal=True,
-            index=0,
-            key="main_app_advanced_smc_timeframe",
-            format_func=lambda value: value,
-        )
-    with _control_fullscreen_col:
-        _fullscreen_button_label = (
-            "↙ Exit Full Screen"
-            if st.session_state["main_app_advanced_smc_fullscreen"]
-            else "⛶ Full Screen"
-        )
-        if st.button(
-            _fullscreen_button_label,
-            key="main_app_advanced_smc_fullscreen_button",
-            help="Chart বড় করে দেখুন; Full Screen বন্ধ করলে All Shares Sidebar ফিরবে।",
-            use_container_width=True,
-        ):
-            st.session_state["main_app_advanced_smc_fullscreen"] = (
-                not st.session_state["main_app_advanced_smc_fullscreen"]
-            )
-            st.rerun()
+    # Timeframe and Full Screen controls are rendered inside the chart's own drawing toolbar.
+    _chart_timeframe = "Daily"
 
     if "main_app_advanced_smc_sidebar_open" not in st.session_state:
         st.session_state["main_app_advanced_smc_sidebar_open"] = False
