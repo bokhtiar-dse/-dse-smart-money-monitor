@@ -4501,6 +4501,7 @@ def show_formula_result_smc_analysis(symbol):
             return
 
         validation_started = time.perf_counter()
+        validation_started = time.perf_counter()
         stored_history = stored_history.copy()
         if "Date" not in stored_history.columns:
             st.error("Supabase Data-তে Date column নেই; SMC Analysis বন্ধ রাখা হয়েছে।")
@@ -4562,8 +4563,10 @@ def render_inline_smc_dashboard(symbol):
         st.error("Supabase connection পাওয়া যায়নি। Historical Data সরাসরি Supabase থেকে Load করা সম্ভব হয়নি।")
         return
     try:
+        history_started = time.perf_counter()
         with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
             stored_history = load_supabase_history(symbol)
+            performance_metrics["history_load_seconds"] = time.perf_counter() - history_started
         if stored_history is None or stored_history.empty:
             st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
             return
