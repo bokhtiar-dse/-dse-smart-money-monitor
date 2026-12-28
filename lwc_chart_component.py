@@ -78,21 +78,92 @@ chart.timeScale().fitContent();status.textContent=p.symbol+" · "+p.timeframe+" 
 </script>
 """
 
+def _as_values(value):
+    """Convert Plotly/Pandas/NumPy sequences to positional Python lists."""
+    if value is None:
+        return []
+    if hasattr(value, "tolist"):
+        value = value.tolist()
+    if isinstance(value, dict):
+        # Plotly may encode typed arrays as {dtype, bdata}; fail clearly rather
+        # than indexing the metadata dictionary as if it were a sequence.
+        raise TypeError("Unsupported encoded Plotly array")
+    return list(value)
+
+
 def render_lightweight_chart(fig, symbol, timeframe, height=680):
     if fig is None:
         return
+
     spec = fig.to_plotly_json()
     traces = spec.get("data", [])
     candle = next((t for t in traces if t.get("type") == "candlestick"), None)
     if candle is None:
         return
-    volume = next((t for t in traces if t.get("type") == "bar" and t.get("name") == "Volume"), None)
-    volumes = {str(t): volume.get("y", [])[i] for i, t in enumerate(volume.get("x", [])) if i < len(volume.get("y", []))} if volume else {}
+
+    # Plotly may retain pandas Series in to_plotly_json(). Convert every
+    # sequence first: Series[i] can be label-based and raise KeyError: 0.
+    candle_x = _as_values(candle.get("x"))
+    opens = _as_values(candle.get("open"))
+    highs = _as_values(candle.get("high"))
+    lows = _as_values(candle.get("low"))
+    closes = _as_values(candle.get("close"))
+
+    volume_trace = next(
+        (t for t in traces if t.get("type") == "bar" and t.get("name") == "Volume"),
+        None,
+    )
+    volumes = {}
+    if volume_trace is not None:
+        volume_x = _as_values(volume_trace.get("x"))
+        volume_y = _as_values(volume_trace.get("y"))
+        for stamp, amount in zip(volume_x, volume_y):
+            volumes[str(stamp)] = amount
+
     bars = []
-    for i, t in enumerate(candle.get("x", [])):
+    for i, stamp in enumerate(candle_x):
         try:
-            bars.append({"time": str(t), "open": float(candle["open"][i]), "high": float(candle["high"][i]), "low": float(candle["low"][i]), "close": float(candle["close"][i]), "volume": float(volumes.get(str(t), 0) or 0)})
-        except (TypeError, ValueError, KeyError, IndexError):
+            op, hi, lo, cl = (
+                float(opens[i]), float(highs[i]), float(lows[i]), float(closes[i])
+            )
+            if not all(__import__("math").isfinite(v) for v in (op, hi, lo, cl)):
+                continue
+            raw_volume = volumes.get(str(stamp), 0)
+            try:
+                vol = float(raw_volume or 0)
+            except (TypeError, ValueError):
+                vol = 0.0
+            bars.append({
+                "time": str(stamp),
+                "open": op,
+                "high": hi,
+                "low": lo,
+                "close": cl,
+                "volume": vol,
+            })
+        except (TypeError, ValueError, IndexError):
             continue
-    payload = {"symbol": str(symbol), "timeframe": str(timeframe), "bars": bars, "traces": [t for t in traces if t.get("type") == "scatter"], "shapes": spec.get("layout", {}).get("shapes", []), "annotations": spec.get("layout", {}).get("annotations", [])}
-    components.html(_HTML.replace("__PAYLOAD__", json.dumps(payload, cls=PlotlyJSONEncoder, separators=(",", ":"))), height=height, scrolling=False)
+
+    if not bars:
+        raise ValueError(
+            "No valid OHLC bars extracted "
+            f"(x={len(candle_x)}, open={len(opens)}, high={len(highs)}, "
+            f"low={len(lows)}, close={len(closes)})"
+        )
+
+    payload = {
+        "symbol": str(symbol),
+        "timeframe": str(timeframe),
+        "bars": bars,
+        "traces": [t for t in traces if t.get("type") == "scatter"],
+        "shapes": spec.get("layout", {}).get("shapes", []),
+        "annotations": spec.get("layout", {}).get("annotations", []),
+    }
+    components.html(
+        _HTML.replace(
+            "__PAYLOAD__",
+            json.dumps(payload, cls=PlotlyJSONEncoder, separators=(",", ":")),
+        ),
+        height=height,
+        scrolling=False,
+    )
