@@ -1,4 +1,6 @@
+import base64
 import json
+import numpy as np
 import streamlit.components.v1 as components
 from plotly.utils import PlotlyJSONEncoder
 
@@ -79,15 +81,32 @@ chart.timeScale().fitContent();status.textContent=p.symbol+" · "+p.timeframe+" 
 """
 
 def _as_values(value):
-    """Convert Plotly/Pandas/NumPy sequences to positional Python lists."""
+    """Decode Plotly arrays, including its base64 typed-array JSON form."""
     if value is None:
         return []
     if hasattr(value, "tolist"):
-        value = value.tolist()
+        return value.tolist()
     if isinstance(value, dict):
-        # Plotly may encode typed arrays as {dtype, bdata}; fail clearly rather
-        # than indexing the metadata dictionary as if it were a sequence.
-        raise TypeError("Unsupported encoded Plotly array")
+        # Plotly 6 can serialize NumPy arrays as:
+        # {"dtype": "f8", "bdata": "<base64>", "shape": "N"}
+        if "bdata" in value and "dtype" in value:
+            raw = base64.b64decode(value["bdata"])
+            array = np.frombuffer(raw, dtype=np.dtype(value["dtype"]))
+            shape = value.get("shape")
+            if shape:
+                if isinstance(shape, str):
+                    dims = tuple(int(part.strip()) for part in shape.split(",") if part.strip())
+                else:
+                    dims = tuple(int(part) for part in shape)
+                if dims:
+                    array = array.reshape(dims)
+            return array.tolist()
+        # Also accept Plotly's explicit array wrapper when values are present.
+        if "values" in value:
+            return _as_values(value["values"])
+        raise TypeError(
+            "Unsupported Plotly array encoding; keys=" + ",".join(sorted(map(str, value.keys())))
+        )
     return list(value)
 
 
