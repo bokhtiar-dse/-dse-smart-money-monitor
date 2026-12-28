@@ -1,0 +1,39 @@
+name: DSE data pipeline validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "market_data_sync.py"
+      - "scripts/sync_dse_eod.py"
+      - "tests/test_market_data_sync.py"
+      - "pages/10_Advanced_SMC_Chart.py"
+      - "smc_dashboard_inline.py"
+      - ".github/workflows/dse-data-validation.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "market_data_sync.py"
+      - "scripts/sync_dse_eod.py"
+      - "tests/test_market_data_sync.py"
+      - "pages/10_Advanced_SMC_Chart.py"
+      - "smc_dashboard_inline.py"
+      - ".github/workflows/dse-data-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install --upgrade pip pandas numpy pytest streamlit bdshare supabase
+      - name: Compile changed Python modules
+        run: python -m py_compile market_data_sync.py scripts/sync_dse_eod.py smc_dashboard_inline.py pages/10_Advanced_SMC_Chart.py storage.py
+      - name: Run data pipeline unit tests
+        run: python -m pytest -q tests/test_market_data_sync.py
