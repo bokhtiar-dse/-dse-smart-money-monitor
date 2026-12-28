@@ -426,9 +426,10 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         )
 
     chart_shapes = spec.get("layout", {}).get("shapes", [])
+    chart_annotations = spec.get("layout", {}).get("annotations", [])
     overlay_traces = [t for t in traces if t.get("type") == "scatter"]
-    # Keep SMC zones as translucent colored rectangles instead of sending them
-    # to the drawing library, whose default purple fill obscures the candles.
+    # Match zone rectangles to their DEMAND/SUPPLY annotations as a fallback:
+    # some Plotly serialization paths omit a shape's custom name/fill metadata.
     passthrough_shapes = []
     zone_rectangles = []
     for shape in chart_shapes:
@@ -436,23 +437,42 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         fill = str(shape.get("fillcolor") or "").lower().replace(" ", "")
         line = shape.get("line") or {}
         line_color = str(line.get("color") or "").lower().replace(" ", "")
-        is_zone = group_name == "Demand / Supply Zones" or (
+        x0, x1 = shape.get("x0"), shape.get("x1")
+        y0, y1 = shape.get("y0"), shape.get("y1")
+        zone_label = ""
+        if shape.get("type") == "rect" and None not in (x0, x1, y0, y1):
+            mid_y = (float(y0) + float(y1)) / 2
+            for annotation in chart_annotations:
+                label = str(annotation.get("text") or "").strip().upper()
+                if label not in ("DEMAND", "SUPPLY"):
+                    continue
+                same_start = str(annotation.get("x")) == str(x0)
+                try:
+                    same_start = same_start or (
+                        pd.to_datetime(annotation.get("x")) == pd.to_datetime(x0)
+                    )
+                except (TypeError, ValueError):
+                    pass
+                try:
+                    near_mid = abs(float(annotation.get("y")) - mid_y) <= max(
+                        abs(float(y1) - float(y0)) * 0.15, 0.000001
+                    )
+                except (TypeError, ValueError):
+                    near_mid = False
+                if same_start and near_mid:
+                    zone_label = label
+                    break
+        color_hint = fill + " " + line_color
+        is_zone = group_name == "Demand / Supply Zones" or bool(zone_label) or (
             shape.get("type") == "rect" and (
-                "34,197,94" in fill or "239,68,68" in fill
-                or "#22c55e" in fill or "#ef4444" in fill
-                or "34,197,94" in line_color or "239,68,68" in line_color
-                or "#22c55e" in line_color or "#ef4444" in line_color
+                "34,197,94" in color_hint or "239,68,68" in color_hint
+                or "#22c55e" in color_hint or "#ef4444" in color_hint
             )
         )
         is_fvg = group_name == "Fair Value Gaps (FVG)"
         if is_zone:
-            x0, x1 = shape.get("x0"), shape.get("x1")
-            y0, y1 = shape.get("y0"), shape.get("y1")
             if None not in (x0, x1, y0, y1):
-                # Determine zone direction from both fill and outline colors;
-                # Plotly may serialize rgba colors with optional whitespace.
-                color_hint = fill + " " + line_color
-                is_supply = (
+                is_supply = zone_label == "SUPPLY" or (
                     "239,68,68" in color_hint or "#ef4444" in color_hint
                     or "255,0,0" in color_hint
                 )
@@ -481,7 +501,7 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         "traces": overlay_traces,
         "shapes": passthrough_shapes,
         "zones": zone_rectangles,
-        "annotations": spec.get("layout", {}).get("annotations", []),
+        "annotations": chart_annotations,
         "shares": share_rows or [],
         "performance": performance or {},
     }
