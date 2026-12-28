@@ -2417,85 +2417,53 @@ def run_advanced_smc_engine(
     return result
 
 def resample_ohlcv(df, timeframe="Weekly"):
+    """Aggregate verified DSE daily candles on exchange calendar boundaries.
 
+    DSE trading week is Sunday through Thursday. The weekly label is Thursday.
+    Half-year periods are Jan-Jun and Jul-Dec (calendar half-years).
+    No missing or synthetic candles are introduced.
+    """
     if df is None or df.empty:
         return pd.DataFrame()
 
     data = df.copy()
+    data["Date"] = pd.to_datetime(data["Date"], errors="coerce")
+    data = data.dropna(subset=["Date"]).sort_values("Date")
+    if data.empty:
+        return pd.DataFrame()
 
-    data["Date"] = pd.to_datetime(data["Date"])
-
-    data = data.set_index("Date").sort_index()
+    data = data.set_index("Date")
+    agg = {
+        "Open": "first",
+        "High": "max",
+        "Low": "min",
+        "Close": "last",
+        "Volume": "sum",
+    }
 
     if timeframe == "Weekly":
-        rule = "W-FRI"
-
+        # W-THU closes the DSE Sunday-Thursday trading week on Thursday.
+        result = data.resample("W-THU", label="right", closed="right").agg(agg)
     elif timeframe == "Monthly":
-        rule = "ME"
-
+        result = data.resample("ME", label="right", closed="right").agg(agg)
     elif timeframe == "Quarterly":
-        rule = "QE-DEC"
-
+        result = data.resample("QE-DEC", label="right", closed="right").agg(agg)
     elif timeframe == "Half-Yearly":
-        rule = "2QE-DEC"
-
+        # Explicit calendar halves avoid ambiguous 2-quarter anchor behavior.
+        period_key = pd.MultiIndex.from_arrays(
+            [data.index.year, ((data.index.month - 1) // 6) + 1],
+            names=["year", "half"],
+        )
+        result = data.groupby(period_key, sort=True).agg(agg)
+        result.index = pd.DatetimeIndex([
+            pd.Timestamp(int(year), 6 if int(half) == 1 else 12, 30 if int(half) == 1 else 31)
+            for year, half in result.index
+        ], name="Date")
     else:
         return data.reset_index()
 
-    try:
-
-        result = data.resample(rule).agg({
-
-            "Open": "first",
-            "High": "max",
-            "Low": "min",
-            "Close": "last",
-            "Volume": "sum"
-
-        })
-
-    except ValueError:
-
-        if timeframe == "Monthly":
-
-            result = data.resample("M").agg({
-
-                "Open": "first",
-                "High": "max",
-                "Low": "min",
-                "Close": "last",
-                "Volume": "sum"
-
-            })
-
-        elif timeframe == "Quarterly":
-            result = data.resample("Q-DEC").agg({
-                "Open": "first",
-                "High": "max",
-                "Low": "min",
-                "Close": "last",
-                "Volume": "sum"
-            })
-
-        elif timeframe == "Half-Yearly":
-            result = data.resample("2Q-DEC").agg({
-                "Open": "first",
-                "High": "max",
-                "Low": "min",
-                "Close": "last",
-                "Volume": "sum"
-            })
-
-        else:
-            raise
-
-    result = result.dropna(
-        subset=["Open", "High", "Low", "Close"]
-    )
-
-    result = result.reset_index()
-
-    return result
+    result = result.dropna(subset=["Open", "High", "Low", "Close"])
+    return result.reset_index()
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def run_multi_timeframe_analysis(df):
