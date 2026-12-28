@@ -26,6 +26,7 @@ from smc_luxalgo_engine import EngineConfig, run_luxalgo_smc_engine
 from smc_core import identify_supply_demand_zones
 from smc_bos_choch_head_to_head import run_bos_choch_head_to_head
 from market_data_sync import get_live_daily_candle
+from lwc_chart_component import render_lightweight_chart
 
 
 
@@ -4751,14 +4752,18 @@ def render_advanced_smc_chart_only(symbol):
             f"Multi-timeframe {mtf_seconds:.2f}s | Chart build {chart_seconds:.2f}s"
         )
         if fig is not None:
-            st.plotly_chart(
-                fig, use_container_width=True,
-                config={
-                    "scrollZoom": True, "displayModeBar": True,
-                    "displaylogo": False, "responsive": True,
-                    "doubleClick": "reset",
-                    "modeBarButtonsToAdd": ["zoomIn2d", "zoomOut2d", "autoScale2d"]
-                }
-            )
+            try:
+                render_lightweight_chart(fig, symbol, timeframe, height=690)
+            except Exception as renderer_error:
+                st.warning(f"Lightweight Charts load হয়নি; legacy chart fallback দেখানো হচ্ছে: {renderer_error}")
+                st.plotly_chart(
+                    fig, use_container_width=True,
+                    config={
+                        "scrollZoom": True, "displayModeBar": True,
+                        "displaylogo": False, "responsive": True,
+                        "doubleClick": "reset",
+                        "modeBarButtonsToAdd": ["zoomIn2d", "zoomOut2d", "autoScale2d"]
+                    }
+                )
     except Exception as chart_error:
         st.error(f"{symbol}: Advanced SMC Chart চালানো যায়নি — {chart_error}")
