@@ -740,7 +740,8 @@ else:
     if "main_app_advanced_smc_selected_share" not in st.session_state:
         st.session_state["main_app_advanced_smc_selected_share"] = _chart_default_symbol
 
-    _chart_left, _chart_right = st.columns([5, 1.3], gap="small")
+    # StockNow-style workspace: chart and share watchlist stay side by side.
+    _chart_left, _chart_right = st.columns([5.2, 1.25], gap="small")
 
     with _chart_left:
         _chart_timeframe_label = st.radio(
@@ -750,10 +751,10 @@ else:
             index=0,
             key="main_app_advanced_smc_timeframe",
             format_func=lambda value: {
-                "D": "D · Daily",
-                "W": "W · Weekly",
-                "M": "M · Monthly",
-                "6M": "6M · Half-Yearly",
+                "D": "D",
+                "W": "W",
+                "M": "M",
+                "6M": "6M",
             }[value],
         )
         _chart_timeframe = {
@@ -767,44 +768,103 @@ else:
         ]
         st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
 
+        # Load selected share's provisional live candle, then render the existing
+        # Advanced SMC chart INSIDE the left column (not below both columns).
+        _main_chart_live_candle = None
+        try:
+            _main_chart_live_candle = _get_main_chart_live_candle(
+                _main_advanced_smc_symbol
+            )
+        except Exception as _main_live_error:
+            st.warning(
+                f"{_main_advanced_smc_symbol}: Live Feed পাওয়া যায়নি — {_main_live_error}"
+            )
+
+        _render_main_advanced_smc_chart(
+            _main_advanced_smc_symbol,
+            live_candle=_main_chart_live_candle,
+            timeframe=_chart_timeframe,
+        )
+
     with _chart_right:
         st.markdown("### All Shares")
-        st.caption(f"{len(_advanced_smc_share_options)} Shares")
-        _main_share_selection = st.dataframe(
-            pd.DataFrame({"Code": _advanced_smc_share_options}),
+        st.selectbox(
+            "Market",
+            options=["All"],
+            index=0,
+            key="main_app_advanced_smc_market_filter",
+            label_visibility="collapsed",
+        )
+
+        # DSE quote columns vary slightly by bdshare version; resolve by aliases.
+        _quote_frame = pd.DataFrame()
+        try:
+            _quote_frame = load_dse_quotes()
+        except Exception:
+            _quote_frame = pd.DataFrame()
+
+        _code_col = find_col(
+            _quote_frame,
+            ["Trading Code", "Trading_Code", "Symbol", "Code", "Scrip"],
+        ) if not _quote_frame.empty else None
+        _last_col = find_col(
+            _quote_frame,
+            ["LTP", "Last", "Last Price", "Close", "Closing Price"],
+        ) if not _quote_frame.empty else None
+        _change_col = find_col(
+            _quote_frame,
+            ["Change", "Ch%", "Change %", "Percent Change", "Change Percent"],
+        ) if not _quote_frame.empty else None
+
+        _quote_lookup = {}
+        if _code_col:
+            for _, _quote_row in _quote_frame.iterrows():
+                _quote_code = str(_quote_row.get(_code_col, "")).strip().upper()
+                if not _quote_code:
+                    continue
+                _last_value = _quote_row.get(_last_col) if _last_col else None
+                _change_value = _quote_row.get(_change_col) if _change_col else None
+                _quote_lookup[_quote_code] = {
+                    "Last": as_number(_last_value) if _last_value is not None else np.nan,
+                    "Ch%": as_number(_change_value) if _change_value is not None else np.nan,
+                }
+
+        _watch_rows = []
+        for _share_code in _advanced_smc_share_options:
+            _quote_values = _quote_lookup.get(_share_code, {})
+            _watch_rows.append({
+                "Code": _share_code,
+                "Last": _quote_values.get("Last", np.nan),
+                "Ch%": _quote_values.get("Ch%", np.nan),
+            })
+        _watch_frame = pd.DataFrame(_watch_rows, columns=["Code", "Last", "Ch%"])
+
+        st.caption(f"{len(_watch_frame):,} Shares")
+        _share_event = st.dataframe(
+            _watch_frame,
             hide_index=True,
-            height=690,
+            height=650,
             use_container_width=True,
             on_select="rerun",
             selection_mode="single-row",
             key="main_app_advanced_smc_all_shares",
+            column_config={
+                "Code": st.column_config.TextColumn("Code", width="medium"),
+                "Last": st.column_config.NumberColumn("Last", format="%.2f", width="small"),
+                "Ch%": st.column_config.NumberColumn("Ch%", format="%.2f", width="small"),
+            },
         )
         _selected_share_rows = (
-            _main_share_selection.selection.rows
-            if _main_share_selection is not None
+            _share_event.selection.rows
+            if _share_event is not None
             else []
         )
         if _selected_share_rows:
-            _chosen_main_share = _advanced_smc_share_options[_selected_share_rows[0]]
+            _chosen_main_share = str(
+                _watch_frame.iloc[_selected_share_rows[0]]["Code"]
+            )
             if _chosen_main_share != _main_advanced_smc_symbol:
                 st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
                 st.rerun()
 
-    # Render once in the normal page flow first so the chart is visible
-    # independently of Streamlit fragment scheduling.
-    _main_chart_live_candle = None
-    try:
-        _main_chart_live_candle = _get_main_chart_live_candle(
-            _main_advanced_smc_symbol
-        )
-    except Exception as _main_live_error:
-        st.warning(
-            f"{_main_advanced_smc_symbol}: Live Feed পাওয়া যায়নি — {_main_live_error}"
-        )
-
-    _render_main_advanced_smc_chart(
-        _main_advanced_smc_symbol,
-        live_candle=_main_chart_live_candle,
-        timeframe=_chart_timeframe,
-    )
 
