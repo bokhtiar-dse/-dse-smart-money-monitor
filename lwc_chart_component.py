@@ -95,4 +95,4 @@ def render_lightweight_chart(fig, symbol, timeframe, height=680):
         except (TypeError, ValueError, KeyError, IndexError):
             continue
     payload = {"symbol": str(symbol), "timeframe": str(timeframe), "bars": bars, "traces": [t for t in traces if t.get("type") == "scatter"], "shapes": spec.get("layout", {}).get("shapes", []), "annotations": spec.get("layout", {}).get("annotations", [])}
-    components.html(HTML.replace("__PAYLOAD__", json.dumps(payload, cls=PlotlyJSONEncoder, separators=(",", ":"))), height=height, scrolling=False)
+    components.html(_HTML.replace("__PAYLOAD__", json.dumps(payload, cls=PlotlyJSONEncoder, separators=(",", ":"))), height=height, scrolling=False)
