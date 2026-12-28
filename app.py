@@ -939,6 +939,3 @@ else:
                         if _chosen_main_share != _main_advanced_smc_symbol:
                             st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
                             st.session_state["main_app_advanced_smc_sidebar_open"] = False
-st.rerun()
-
-
