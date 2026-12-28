@@ -4608,7 +4608,7 @@ def render_inline_smc_dashboard(symbol):
         st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
 
 
-def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily"):
+def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None):
     """Render the Advanced SMC Chart with a caller-supplied provisional candle.
 
     The caller owns live-feed polling so chart rendering is skipped when the
@@ -4761,7 +4761,10 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily"):
         )
         if fig is not None:
             try:
-                render_lightweight_chart(fig, symbol, timeframe, height=690)
+                chart_event = render_lightweight_chart(
+                    fig, symbol, timeframe, height=690, share_rows=share_rows
+                )
+                return chart_event
             except Exception as renderer_error:
                 st.warning(f"Lightweight Charts load হয়নি; legacy chart fallback দেখানো হচ্ছে: {renderer_error}")
                 st.plotly_chart(
