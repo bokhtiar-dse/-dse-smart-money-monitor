@@ -135,9 +135,29 @@ function sendTimeframeSelection(tf){
  status.textContent="Loading "+tf+" timeframe and recalculating SMC…";
  window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:setComponentValue",value:{type:"select_timeframe",timeframe:String(tf)},dataType:"json"},"*");
 }
-const time=v=>typeof v==="number"?Math.floor(v):Math.floor(new Date(String(v).slice(0,10)+"T00:00:00Z").getTime()/1000);
-const baseBars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0})).filter(b=>[b.open,b.high,b.low,b.close].every(Number.isFinite));
-let bars=baseBars;
+// Accept ISO dates, date-time strings, YYYYMMDD strings, and Unix seconds/milliseconds.
+function time(v){
+ if(v==null)return NaN;
+ if(typeof v==="number"&&Number.isFinite(v))return Math.floor(Math.abs(v)>=1e12?v/1000:v);
+ const s=String(v).trim();
+ if(/^\d{8}$/.test(s)){
+  const iso=s.slice(0,4)+"-"+s.slice(4,6)+"-"+s.slice(6,8)+"T00:00:00Z";
+  const ms=Date.parse(iso);return Number.isFinite(ms)?Math.floor(ms/1000):NaN;
+ }
+ if(/^\d{10,13}$/.test(s)){
+  const n=Number(s);return Math.floor(s.length>=13?n/1000:n);
+ }
+ const normalized=/^\d{4}-\d{2}-\d{2}$/.test(s)?s+"T00:00:00Z":s;
+ const ms=Date.parse(normalized);
+ return Number.isFinite(ms)?Math.floor(ms/1000):NaN;
+}
+const parsedBars=p.bars.map(b=>({time:time(b.time),open:+b.open,high:+b.high,low:+b.low,close:+b.close,volume:+b.volume||0}));
+const validBars=parsedBars.filter(b=>Number.isFinite(b.time)&&[b.open,b.high,b.low,b.close].every(Number.isFinite));
+validBars.sort((a,b)=>a.time-b.time);
+// Lightweight Charts requires strictly ascending, unique timestamps.
+const uniqueBars=new Map();
+for(const bar of validBars)uniqueBars.set(bar.time,bar);
+let bars=Array.from(uniqueBars.values());
 if(!bars.length)throw Error("No OHLC data");
 const chart=createChart(el,{width:el.clientWidth,height:560,layout:{background:{type:ColorType.Solid,color:"#ffffff"},textColor:"#222222"},grid:{vertLines:{color:"rgba(0,0,0,.08)"},horzLines:{color:"rgba(0,0,0,.08)"}},rightPriceScale:{visible:true,scaleMargins:{top:.06,bottom:.22}},leftPriceScale:{visible:false},timeScale:{timeVisible:false,rightOffset:8},localization:{priceFormatter:v=>Number(v).toFixed(2)}});
 const candle=chart.addSeries(CandlestickSeries,{upColor:"#00A878",downColor:"#D32F2F",borderUpColor:"#008F68",borderDownColor:"#C62828",wickUpColor:"#008F68",wickDownColor:"#C62828"});
