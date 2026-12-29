@@ -3190,6 +3190,12 @@ def create_smc_chart(
             chart_start = _chart_naive_date(start_date)
             chart_end = _chart_naive_date(end_date)
 
+            # Batch BOS and CHoCH segments into a small number of Plotly traces.
+            # Adding one subplot trace per event becomes extremely expensive on long history.
+            event_x = {"BOS": [], "CHoCH": []}
+            event_y = {"BOS": [], "CHoCH": []}
+            label_x = {"BOS": [], "CHoCH": []}
+            label_y = {"BOS": [], "CHoCH": []}
             for _, event in events.iterrows():
                 event_type = str(event.get("Event Type", "")).upper()
                 is_choch = ("CHOCH" in event_type) or ("MSS" in event_type)
@@ -3198,7 +3204,6 @@ def create_smc_chart(
                     continue
                 if (is_bos and not show_bos) or (is_choch and not show_choch_mss):
                     continue
-
                 level = pd.to_numeric(
                     pd.Series([event.get("Break Level", event.get("Break Price"))]),
                     errors="coerce"
@@ -3211,44 +3216,40 @@ def create_smc_chart(
                     continue
                 if break_date < chart_start or swing_date > chart_end:
                     continue
-
                 visible_start = max(swing_date, chart_start)
                 visible_end = min(break_date, chart_end)
                 if visible_end <= visible_start:
                     continue
+                label = "CHoCH" if is_choch else "BOS"
+                event_x[label].extend([visible_start, visible_end, None])
+                event_y[label].extend([float(level), float(level), None])
+                label_x[label].append(visible_end)
+                label_y[label].append(float(level))
 
-                event_label = "CHoCH" if is_choch else "BOS"
-                line_color = "#F59E0B" if is_choch else "#38BDF8"
-                line_dash = "dash" if is_choch else "solid"
-
-                # Use a scatter trace on the chart's date axis; this is robust
-                # across Plotly subplot axis references.
+            for label in ("BOS", "CHoCH"):
+                if not event_x[label]:
+                    continue
+                line_color = "#38BDF8" if label == "BOS" else "#F59E0B"
+                line_dash = "solid" if label == "BOS" else "dash"
                 fig.add_trace(
                     go.Scatter(
-                        x=[visible_start, visible_end],
-                        y=[float(level), float(level)],
-                        mode="lines",
-                        line=dict(color=line_color, width=3, dash=line_dash),
-                        name=event_label,
-                        showlegend=False,
-                        connectgaps=False,
-                        hovertemplate=(
-                            event_label + "<br>Level: %{y:.2f}<extra></extra>"
-                        )
+                        x=event_x[label], y=event_y[label], mode="lines",
+                        line=dict(color=line_color, width=2, dash=line_dash),
+                        name=label, showlegend=False, connectgaps=False,
+                        hovertemplate=label + "<br>Level: %{y:.2f}<extra></extra>"
                     ),
-                    row=1,
-                    col=1
+                    row=1, col=1
                 )
-                fig.add_annotation(
-                    x=visible_end,
-                    y=float(level),
-                    text=event_label,
-                    showarrow=False,
-                    xanchor="left",
-                    yanchor="bottom",
-                    font=dict(color=line_color, size=10),
-                    row=1,
-                    col=1
+                fig.add_trace(
+                    go.Scatter(
+                        x=label_x[label], y=label_y[label], mode="text",
+                        text=[label] * len(label_x[label]),
+                        textposition="top center",
+                        textfont=dict(color=line_color, size=9),
+                        name=label + " Labels", showlegend=False,
+                        hovertemplate=label + "<br>Level: %{y:.2f}<extra></extra>"
+                    ),
+                    row=1, col=1
                 )
 
             st.caption(
@@ -3310,6 +3311,12 @@ def create_smc_chart(
                     visible_core_zones["Test Status"].isin(zone_test_statuses)
                 ]
             visible_core_zones = visible_core_zones.tail(20)
+            candle_dates_utc = pd.to_datetime(
+                full_data["Date"], utc=True
+            ).dt.tz_convert(None)
+            full_close = pd.to_numeric(full_data["Close"], errors="coerce")
+            full_low = pd.to_numeric(full_data["Low"], errors="coerce")
+            full_high = pd.to_numeric(full_data["High"], errors="coerce")
             for _, zone in visible_core_zones.iterrows():
                 is_demand = str(zone["Zone Type"]).strip().lower() == "demand"
                 zone_color = "#2E8B57" if is_demand else "#C62828"
@@ -3321,28 +3328,23 @@ def create_smc_chart(
 
                 # Chart-only endpoint: reuse the existing Order Block
                 # first-touch/invalidation semantics. Core SMC is unchanged.
-                candle_dates_utc = pd.to_datetime(
-                    full_data["Date"], utc=True
-                ).dt.tz_convert(None)
                 zone_date_utc = pd.to_datetime(
                     zone["Zone Date"], utc=True
                 ).tz_convert(None)
                 future_mask = candle_dates_utc > zone_date_utc
                 future_dates = candle_dates_utc.loc[future_mask]
-                future_candles = full_data.loc[future_mask]
                 zone_end = chart_end_utc
 
-                # Vectorized first-touch lookup avoids Python row iteration
-                # across the full historical dataset for every displayed zone.
+                # Reuse numeric/date arrays prepared once for all visible zones.
                 if is_demand:
                     endpoint_mask = (
-                        (pd.to_numeric(future_candles["Close"], errors="coerce") < zone_low)
-                        | (pd.to_numeric(future_candles["Low"], errors="coerce") <= zone_high)
+                        (full_close.loc[future_mask] < zone_low)
+                        | (full_low.loc[future_mask] <= zone_high)
                     )
                 else:
                     endpoint_mask = (
-                        (pd.to_numeric(future_candles["Close"], errors="coerce") > zone_high)
-                        | (pd.to_numeric(future_candles["High"], errors="coerce") >= zone_low)
+                        (full_close.loc[future_mask] > zone_high)
+                        | (full_high.loc[future_mask] >= zone_low)
                     )
                 matching_dates = future_dates.loc[endpoint_mask]
                 if not matching_dates.empty:
