@@ -155,7 +155,7 @@ function indicatorGroup(name){
  return null;
 }
 chart.priceScale("volume").applyOptions({scaleMargins:{top:.82,bottom:0}});
-const dm=new DrawingManager(chart,candle,{bars,magnet:"weak",touchHitTolerance:18});
+const dm=new DrawingManager(chart,candle,{bars,magnet:"weak",touchHitTolerance:18,interactive:true,dragToPlace:true,stayInDrawingMode:true});
 const key="dse-smc-drawings:"+p.symbol+":"+p.timeframe;
 try{dm.importJSON(localStorage.getItem(key)||"[]")}catch(e){}
 // Older builds stored auto-generated SMC zone rectangles as manual drawings.
