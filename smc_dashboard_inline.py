@@ -9,6 +9,7 @@ from datetime import datetime, date, timedelta, timezone
 from functools import lru_cache
 import json
 import time
+import logging
 import uuid
 
 from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats, get_symbols_with_history, analysis_data_fingerprint, load_persistent_analysis_cache, save_persistent_analysis_cache)
@@ -2473,13 +2474,19 @@ def run_multi_timeframe_analysis(df):
     if df is None or df.empty:
         return results
 
+    _fingerprint_t0 = time.perf_counter()
     data_hash = analysis_data_fingerprint(df)
+    _fingerprint_s = time.perf_counter() - _fingerprint_t0
+    _cache_t0 = time.perf_counter()
     cached = load_persistent_analysis_cache(
         "multi_timeframe_analysis", "*", "Daily-Weekly-Monthly",
         data_hash, "mtf-structure-5-5-2-2-close-v1"
     )
+    _cache_s = time.perf_counter() - _cache_t0
     if cached is not None:
+        logging.info("SMC_DIAG stage=multi_timeframe cache=HIT fingerprint_s=%.3f cache_read_s=%.3f", _fingerprint_s, _cache_s)
         return cached
+    logging.info("SMC_DIAG stage=multi_timeframe cache=MISS fingerprint_s=%.3f cache_read_s=%.3f", _fingerprint_s, _cache_s)
 
     timeframe_data = {
 
@@ -2509,6 +2516,7 @@ def run_multi_timeframe_analysis(df):
 
             continue
 
+        _mtf_structure_t0 = time.perf_counter()
         structure = run_market_structure_engine(
 
             timeframe_df,
@@ -2525,6 +2533,7 @@ def run_multi_timeframe_analysis(df):
 
         )
 
+        logging.info("SMC_DIAG stage=mtf_structure timeframe=%s rows=%s calculate_s=%.3f", timeframe, len(timeframe_df), time.perf_counter()-_mtf_structure_t0)
         external_events = structure.get(
             "external_events",
             pd.DataFrame()
@@ -2548,10 +2557,12 @@ def run_multi_timeframe_analysis(df):
 
         }
 
+    _mtf_save_t0 = time.perf_counter()
     save_persistent_analysis_cache(
         "multi_timeframe_analysis", "*", "Daily-Weekly-Monthly",
         data_hash, results, "mtf-structure-5-5-2-2-close-v1"
     )
+    logging.info("SMC_DIAG stage=multi_timeframe cache_write_s=%.3f", time.perf_counter()-_mtf_save_t0)
     return results
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -4697,32 +4708,50 @@ def _load_prepared_smc_history_cached(symbol, raw):
 @st.cache_data(show_spinner=False)
 def _cached_resample_ohlcv(df, timeframe):
     """Reuse persistent resampled candles for the exact prepared source frame."""
+    _t0 = time.perf_counter()
     data_hash = analysis_data_fingerprint(df)
+    _fingerprint_s = time.perf_counter() - _t0
+    _cache_t0 = time.perf_counter()
     cached = load_persistent_analysis_cache(
         "resampled_ohlcv", "*", timeframe, data_hash, "resample-v1"
     )
+    _cache_s = time.perf_counter() - _cache_t0
     if cached is not None:
+        logging.info("SMC_DIAG stage=resample cache=HIT fingerprint_s=%.3f cache_read_s=%.3f rows=%s", _fingerprint_s, _cache_s, len(cached))
         return cached
+    _calc_t0 = time.perf_counter()
     result = resample_ohlcv(df, timeframe)
+    _calc_s = time.perf_counter() - _calc_t0
+    _save_t0 = time.perf_counter()
     save_persistent_analysis_cache(
         "resampled_ohlcv", "*", timeframe, data_hash, result, "resample-v1"
     )
+    logging.info("SMC_DIAG stage=resample cache=MISS fingerprint_s=%.3f cache_read_s=%.3f calculate_s=%.3f cache_write_s=%.3f rows=%s", _fingerprint_s, _cache_s, _calc_s, time.perf_counter()-_save_t0, len(result))
     return result
 
 
 @st.cache_data(show_spinner=False)
 def _cached_core_smc_zones(df):
     """Persist the unchanged Core SMC detector output; detection rules are untouched."""
+    _t0 = time.perf_counter()
     data_hash = analysis_data_fingerprint(df)
+    _fingerprint_s = time.perf_counter() - _t0
+    _cache_t0 = time.perf_counter()
     cached = load_persistent_analysis_cache(
         "core_smc_zones", "*", "Daily", data_hash, "core-detector-current-v1"
     )
+    _cache_s = time.perf_counter() - _cache_t0
     if cached is not None:
+        logging.info("SMC_DIAG stage=core_zones cache=HIT fingerprint_s=%.3f cache_read_s=%.3f zones=%s", _fingerprint_s, _cache_s, len(cached))
         return cached
+    _calc_t0 = time.perf_counter()
     result = identify_supply_demand_zones(df)
+    _calc_s = time.perf_counter() - _calc_t0
+    _save_t0 = time.perf_counter()
     save_persistent_analysis_cache(
         "core_smc_zones", "*", "Daily", data_hash, result, "core-detector-current-v1"
     )
+    logging.info("SMC_DIAG stage=core_zones cache=MISS fingerprint_s=%.3f cache_read_s=%.3f detect_s=%.3f cache_write_s=%.3f zones=%s", _fingerprint_s, _cache_s, _calc_s, time.perf_counter()-_save_t0, len(result))
     return result
 
 
@@ -4730,26 +4759,37 @@ def _cached_core_smc_zones(df):
 def _cached_smc_engine_pair(symbol, timeframe, df):
     """Persist unchanged SMC engine outputs by symbol, timeframe and exact candle content."""
     symbol = normalize_symbol(symbol)
+    _t0 = time.perf_counter()
     data_hash = analysis_data_fingerprint(df)
+    _fingerprint_s = time.perf_counter() - _t0
     settings_hash = "structure-5-5-2-2-close-1.5|advanced-ob10-full-fvg0-eq0.15-disp1.5-v1"
+    _cache_t0 = time.perf_counter()
     cached = load_persistent_analysis_cache(
         "smc_engine_pair", symbol, timeframe, data_hash, settings_hash
     )
+    _cache_s = time.perf_counter() - _cache_t0
     if cached is not None:
+        logging.info("SMC_DIAG stage=smc_engine_pair symbol=%s timeframe=%s cache=HIT fingerprint_s=%.3f cache_read_s=%.3f", symbol, timeframe, _fingerprint_s, _cache_s)
         return cached
+    _structure_t0 = time.perf_counter()
     structure = run_market_structure_engine(
         df, external_left=5, external_right=5, internal_left=2,
         internal_right=2, break_method="Close", displacement_multiplier=1.5
     )
+    _structure_s = time.perf_counter() - _structure_t0
+    _advanced_t0 = time.perf_counter()
     advanced = run_advanced_smc_engine(
         df, structure, ob_lookback=10, ob_zone_method="Full Candle",
         fvg_minimum_percent=0.0, equal_tolerance=0.15,
         displacement_multiplier=1.5
     )
+    _advanced_s = time.perf_counter() - _advanced_t0
     result = (structure, advanced)
+    _save_t0 = time.perf_counter()
     save_persistent_analysis_cache(
         "smc_engine_pair", symbol, timeframe, data_hash, result, settings_hash
     )
+    logging.info("SMC_DIAG stage=smc_engine_pair symbol=%s timeframe=%s cache=MISS fingerprint_s=%.3f cache_read_s=%.3f structure_s=%.3f advanced_s=%.3f cache_write_s=%.3f", symbol, timeframe, _fingerprint_s, _cache_s, _structure_s, _advanced_s, time.perf_counter()-_save_t0)
     return result
 
 
