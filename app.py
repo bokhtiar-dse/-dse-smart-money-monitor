@@ -686,7 +686,18 @@ from smc_dashboard_inline import (
     get_dse_current_trading_codes as _get_chart_dse_codes,
     render_advanced_smc_chart_only as _render_main_advanced_smc_chart,
 )
-from market_data_sync import get_live_daily_candle as _get_main_chart_live_candle
+from market_data_sync import get_live_daily_candle as _get_main_chart_live_candle_raw
+
+@st.cache_data(ttl=30, show_spinner=False)
+def _get_main_chart_live_candle(symbol):
+    """Throttle optional live-feed retries; Supabase history remains independent."""
+    import logging
+    try:
+        return _get_main_chart_live_candle_raw(str(symbol).strip().upper())
+    except Exception:
+        logging.exception("Optional DSE live-candle fetch failed for %s", symbol)
+        return pd.DataFrame(columns=["Date", "Open", "High", "Low", "Close", "Volume"])
+
 from storage import (
     get_share_universe as _get_chart_share_universe,
     get_symbols_with_history as _get_chart_symbols_with_history,
@@ -799,15 +810,11 @@ else:
     ]
     st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
 
-    _main_chart_live_candle = None
-    try:
-        _main_chart_live_candle = _get_main_chart_live_candle(
-            _main_advanced_smc_symbol
-        )
-    except Exception as _main_live_error:
-        st.warning(
-            f"{_main_advanced_smc_symbol}: Live Feed পাওয়া যায়নি — {_main_live_error}"
-        )
+    # Live data is optional. A missing DSE provisional candle must not block
+    # the independent Supabase historical chart or emit a warning on every rerun.
+    _main_chart_live_candle = _get_main_chart_live_candle(
+        _main_advanced_smc_symbol
+    )
 
     _chart_timeframe_options = {"D": "Daily", "W": "Weekly", "M": "Monthly", "6M": "Half-Yearly"}
     _main_chart_timeframe = st.session_state.get("main_app_advanced_smc_timeframe", "Daily")
