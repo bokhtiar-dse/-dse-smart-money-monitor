@@ -2465,7 +2465,6 @@ def resample_ohlcv(df, timeframe="Weekly"):
     result = result.dropna(subset=["Open", "High", "Low", "Close"])
     return result.reset_index()
 
-@st.cache_data(ttl=3600, show_spinner=False)
 @st.cache_data(ttl=86400, show_spinner=False)
 def run_multi_timeframe_analysis(df):
 
