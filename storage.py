@@ -1,5 +1,5 @@
 """R2 archive and Supabase fast storage for daily DSE OHLCV."""
-import base64, gzip, hashlib, io, json, logging, os
+import base64, gzip, hashlib, io, json, logging, math, os
 import pandas as pd
 import streamlit as st
 COLUMNS=["Date","Open","High","Low","Close","Volume"]
@@ -257,6 +257,8 @@ def _pack_cache_value(value):
             return _pack_cache_value(value.item())
         except Exception:
             pass
+    if isinstance(value, float) and not math.isfinite(value):
+        return None
     if value is None or isinstance(value, (str, int, float, bool)):
         return value
     try:
@@ -295,9 +297,11 @@ def _unpack_cache_value(value):
 
 
 def _analysis_cache_key(cache_type, symbol, timeframe, data_hash, settings_hash="v1"):
+    # One current payload per result type/symbol/timeframe/settings avoids
+    # accumulating obsolete data versions indefinitely.
     raw = "|".join((
         str(cache_type), str(symbol or "*").strip().upper(),
-        str(timeframe or "ALL"), str(data_hash), str(settings_hash)
+        str(timeframe or "ALL"), str(settings_hash)
     ))
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
@@ -311,7 +315,7 @@ def load_persistent_analysis_cache(cache_type, symbol, timeframe, data_hash, set
     try:
         response = client.table("smc_persistent_cache").select(
             "payload_gzip_b64"
-        ).eq("cache_key", key).limit(1).execute()
+        ).eq("cache_key", key).eq("data_hash", str(data_hash)).limit(1).execute()
         rows = response.data or []
         if not rows:
             return None
