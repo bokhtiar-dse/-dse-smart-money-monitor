@@ -171,6 +171,8 @@ def get_live_daily_candle(symbol):
     high = number("high", "day_high")
     low = number("low", "day_low")
     volume = number("volume", "vol", "total_volume", "total_traded_volume")
+    trade_count = number("trade", "trades", "number_of_trades")
+    traded_value = number("value", "total_value", "traded_value")
 
     # Prefer an explicitly published DSE live Open when present. Some quote
     # responses omit it; in that case accept Open only from DSE history for
@@ -185,8 +187,8 @@ def get_live_daily_candle(symbol):
             # line without fabricating an OHLC candle.
             quote_values_valid = (
                 ltp is not None and high is not None and low is not None
-                and volume is not None and ltp > 0 and high >= ltp
-                and low <= ltp and high >= low and volume >= 0
+                and ltp > 0 and high >= ltp and low <= ltp and high >= low
+                and (volume is None or volume >= 0)
             )
             if quote_values_valid:
                 empty.attrs["live_status"] = (
@@ -199,7 +201,9 @@ def get_live_daily_candle(symbol):
                     "ltp": float(ltp),
                     "high": float(high),
                     "low": float(low),
-                    "volume": float(volume),
+                    "volume": float(volume) if volume is not None else None,
+                    "trade_count": int(trade_count) if trade_count is not None else None,
+                    "traded_value": float(traded_value) if traded_value is not None else None,
                 }
             else:
                 empty.attrs["live_status"] = (
