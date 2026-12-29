@@ -189,7 +189,31 @@ const lines=[],marks=[],overlayLabels=[],structureLines=[];
 const labelColor=(group,name)=>group==="BOS"?"#38BDF8":group==="CHoCH"?"#F59E0B":group==="zones"?(String(name||"").toUpperCase().includes("BEARISH OB")?"#F97316":String(name||"").toUpperCase().includes("BULLISH OB")?"#2563EB":String(name||"").toUpperCase().includes("SUPPLY")?"#C62828":"#2E8B57"):"#F59E0B";
 for(const t of p.traces){if(t.type!=="scatter")continue;
  const group=indicatorGroup(t.name);
- if((t.mode||"").includes("lines")){const d=t.x.map((x,i)=>({time:time(x),value:+t.y[i]})).filter(x=>Number.isFinite(x.value));if(d.length>1){const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series);if(group==="BOS"||group==="CHoCH")structureLines.push({group,points:d})}}
+ if((t.mode||"").includes("lines")){
+  // Plotly uses null separators between independent BOS/CHoCH segments.
+  // Never pass those nulls to Lightweight Charts as epoch/zero points:
+  // invalid or out-of-order times can abort the overlay renderer.
+  let segment=[];
+  const flushSegment=()=>{
+   if(segment.length>1){
+    const d=segment;
+    const series=chart.addSeries(LineSeries,{color:(t.line&&t.line.color)||"#38BDF8",lineWidth:2,priceLineVisible:false,lastValueVisible:false});
+    series.setData(d);lines.push(series);if(group)indicatorSeries[group].push(series);
+    if(group==="BOS"||group==="CHoCH")structureLines.push({group,points:d});
+   }
+   segment=[];
+  };
+  for(let i=0;i<t.x.length;i++){
+   const rawX=t.x[i],rawY=t.y[i];
+   if(rawX==null||rawY==null||rawX===""||rawY===""){flushSegment();continue}
+   const stamp=time(rawX),value=Number(rawY);
+   if(!Number.isFinite(stamp)||!Number.isFinite(value)){flushSegment();continue}
+   const point={time:stamp,value};
+   if(segment.length&&stamp<=segment[segment.length-1].time)flushSegment();
+   segment.push(point);
+  }
+  flushSegment();
+ }
  if((t.mode||"").includes("markers"))t.x.forEach((x,i)=>{
   const txt=Array.isArray(t.text)?t.text[i]:t.text;
   const markerLabel=txt||(
