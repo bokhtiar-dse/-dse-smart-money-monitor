@@ -345,8 +345,10 @@ def _analysis_cache_key(cache_type, symbol, timeframe, data_hash, settings_hash=
 
 def load_persistent_analysis_cache(cache_type, symbol, timeframe, data_hash, settings_hash="v1"):
     """Read an exact-version cached result from Supabase; misses safely fall back to calculation."""
+    _started = time.perf_counter()
     client = supabase_client()
     if client is None:
+        logging.info("SMC_DIAG persistent_cache type=%s status=NO_CLIENT elapsed_s=%.3f", cache_type, time.perf_counter()-_started)
         return None
     key = _analysis_cache_key(cache_type, symbol, timeframe, data_hash, settings_hash)
     try:
@@ -355,27 +357,37 @@ def load_persistent_analysis_cache(cache_type, symbol, timeframe, data_hash, set
         ).eq("cache_key", key).eq("data_hash", str(data_hash)).limit(1).execute()
         rows = response.data or []
         if not rows:
+            logging.info("SMC_DIAG persistent_cache type=%s status=MISS elapsed_s=%.3f", cache_type, time.perf_counter()-_started)
             return None
+        _decode_started = time.perf_counter()
         compressed = base64.b64decode(rows[0]["payload_gzip_b64"])
         payload = gzip.decompress(compressed).decode("utf-8")
-        return _unpack_cache_value(json.loads(payload))
+        value = _unpack_cache_value(json.loads(payload))
+        logging.info("SMC_DIAG persistent_cache type=%s status=HIT elapsed_s=%.3f decode_unpack_s=%.3f compressed_bytes=%s", cache_type, time.perf_counter()-_started, time.perf_counter()-_decode_started, len(compressed))
+        return value
     except Exception as error:
         logging.warning("Persistent SMC cache read skipped (%s): %s", cache_type, error)
+        logging.info("SMC_DIAG persistent_cache type=%s status=ERROR elapsed_s=%.3f", cache_type, time.perf_counter()-_started)
         return None
 
 
 def save_persistent_analysis_cache(cache_type, symbol, timeframe, data_hash, value, settings_hash="v1"):
     """Persist a compressed result; failures never block live calculation or chart rendering."""
+    _started = time.perf_counter()
     client = supabase_client()
     if client is None:
+        logging.info("SMC_DIAG persistent_cache_write type=%s status=NO_CLIENT elapsed_s=%.3f", cache_type, time.perf_counter()-_started)
         return False
     key = _analysis_cache_key(cache_type, symbol, timeframe, data_hash, settings_hash)
     try:
+        _pack_started = time.perf_counter()
         payload = json.dumps(
             _pack_cache_value(value), ensure_ascii=False,
             separators=(",", ":"), allow_nan=False
         ).encode("utf-8")
         compressed = gzip.compress(payload, compresslevel=6)
+        encoded = base64.b64encode(compressed).decode("ascii")
+        _pack_s = time.perf_counter() - _pack_started
         record = {
             "cache_key": key,
             "cache_type": str(cache_type),
@@ -383,11 +395,14 @@ def save_persistent_analysis_cache(cache_type, symbol, timeframe, data_hash, val
             "timeframe": str(timeframe or "ALL"),
             "data_hash": str(data_hash),
             "settings_hash": str(settings_hash),
-            "payload_gzip_b64": base64.b64encode(compressed).decode("ascii"),
+            "payload_gzip_b64": encoded,
             "payload_bytes": len(compressed),
         }
+        _upsert_started = time.perf_counter()
         client.table("smc_persistent_cache").upsert(record, on_conflict="cache_key").execute()
+        logging.info("SMC_DIAG persistent_cache_write type=%s status=OK pack_compress_s=%.3f supabase_upsert_s=%.3f raw_bytes=%s compressed_bytes=%s", cache_type, _pack_s, time.perf_counter()-_upsert_started, len(payload), len(compressed))
         return True
     except Exception as error:
         logging.warning("Persistent SMC cache write skipped (%s): %s", cache_type, error)
+        logging.info("SMC_DIAG persistent_cache_write type=%s status=ERROR elapsed_s=%.3f", cache_type, time.perf_counter()-_started)
         return False
