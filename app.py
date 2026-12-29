@@ -810,8 +810,57 @@ else:
     ]
     st.subheader(f"{_main_advanced_smc_symbol} — Advanced SMC Chart")
 
-    # Live data is optional. A missing DSE provisional candle must not block
-    # the independent Supabase historical chart or emit a warning on every rerun.
+    # Poll only the selected symbol in an isolated Streamlit fragment. The
+    # chart iframe receives quote updates over BroadcastChannel, so the 5-second
+    # poll does not rerun SMC engines or rebuild/reset the chart and drawings.
+    import json as _live_json
+    import streamlit.components.v1 as _components
+    from datetime import datetime as _live_datetime
+    from zoneinfo import ZoneInfo as _ZoneInfo
+
+    @st.fragment(run_every="5s")
+    def _poll_selected_chart_live_feed(_symbol):
+        _feed_error = None
+        _feed = pd.DataFrame()
+        try:
+            _feed = _get_main_chart_live_candle_raw(str(_symbol).strip().upper())
+        except Exception as _exc:
+            _feed_error = str(_exc)[:180]
+
+        _checked_at = _live_datetime.now(_ZoneInfo("Asia/Dhaka")).strftime("%Y-%m-%d %H:%M:%S")
+        if _feed_error:
+            st.caption(f"Live Feed · {_symbol} · Error: {_feed_error} · Checked {_checked_at} (Dhaka)")
+        elif _feed is None or _feed.empty:
+            st.caption(f"Live Feed · {_symbol} · No verified live quote / same-day Open · Checked {_checked_at} (Dhaka)")
+        else:
+            _row = _feed.iloc[-1]
+            _live_record = {
+                "symbol": str(_symbol).strip().upper(),
+                "date": pd.to_datetime(_row.get("Date"), utc=True, errors="coerce").strftime("%Y-%m-%d"),
+                "open": float(_row["Open"]),
+                "high": float(_row["High"]),
+                "low": float(_row["Low"]),
+                "close": float(_row["Close"]),
+                "volume": float(_row["Volume"]),
+                "updated_at": _checked_at,
+            }
+            _live_payload = _live_json.dumps(_live_record, separators=(",", ":"))
+            _channel = "dse-smc-live-" + str(_symbol).strip().upper()
+            _components.html(
+                "<script>(function(){try{const c=new BroadcastChannel("
+                + _live_json.dumps(_channel)
+                + ");c.postMessage("
+                + _live_payload
+                + ");c.close();}catch(e){}})();</script>",
+                height=1,
+                scrolling=False,
+            )
+            st.caption(f"Live Feed · {_symbol} · LTP {_live_record['close']:.2f} · High {_live_record['high']:.2f} · Low {_live_record['low']:.2f} · Volume {_live_record['volume']:,.0f} · Updated {_checked_at} (Dhaka)")
+
+    _poll_selected_chart_live_feed(_main_advanced_smc_symbol)
+
+    # Initial render gets one provisional candle; subsequent 5-second updates
+    # are applied inside the existing chart iframe without rebuilding the chart.
     _main_chart_live_candle = _get_main_chart_live_candle(
         _main_advanced_smc_symbol
     )
