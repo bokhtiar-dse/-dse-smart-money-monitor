@@ -4853,7 +4853,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
                 chart_event = render_lightweight_chart(
                     fig, symbol, timeframe, height=690, share_rows=share_rows,
                     performance=performance_metrics,
-                    saved_drawings_json=saved_drawings_json
+                    saved_drawings_json=saved_drawings_json,
+                    live_candle=live_candle
                 )
                 return chart_event
             except Exception as renderer_error:
