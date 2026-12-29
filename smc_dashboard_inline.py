@@ -4810,7 +4810,7 @@ def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, 
     return figure
 
 
-def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None):
+def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None, diagnostics_callback=None):
     """Render the Advanced SMC Chart with a caller-supplied provisional candle.
 
     The caller owns live-feed polling so chart rendering is skipped when the
@@ -4819,15 +4819,27 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
     symbol = normalize_symbol(symbol)
     request_started = time.perf_counter()
     performance_metrics = {"cache_policy": "Supabase persistent + Streamlit memory cache · exact data fingerprint · no time expiry"}
+    def _diag(stage, status, elapsed=None, detail=""):
+        if diagnostics_callback:
+            try:
+                diagnostics_callback(stage, status, elapsed, detail)
+            except Exception:
+                pass
     try:
+        _stage_started = time.perf_counter()
+        _diag("Supabase Connection", "RUNNING", None, "Storage credentials and connection")
         storage = storage_status()
         if not storage.get("supabase"):
+            _diag("Supabase Connection", "FAILED", time.perf_counter() - _stage_started, "Supabase unavailable")
             st.error("Supabase connection পাওয়া যায়নি। Historical Data Load করা সম্ভব হয়নি।")
             return
+        _diag("Supabase Connection", "COMPLETED", time.perf_counter() - _stage_started, "Connected")
         history_started = time.perf_counter()
+        _diag("Historical Data + Prepared Cache", "RUNNING", None, "Supabase history + prepared-history cache")
         raw_history = load_supabase_history(symbol)
         analysis_history, invalid_candles, data_warning, source_rows = _load_prepared_smc_history_cached(symbol, raw_history)
         performance_metrics["history_load_and_prepare_seconds"] = time.perf_counter() - history_started
+        _diag("Historical Data + Prepared Cache", "COMPLETED", performance_metrics["history_load_and_prepare_seconds"], f"{len(raw_history):,} source rows · {len(analysis_history):,} valid")
         if analysis_history is None or analysis_history.empty:
             st.error(f"{symbol}: {data_warning or 'Supabase-এ Historical OHLCV Data পাওয়া যায়নি।'}")
             return
@@ -4844,10 +4856,14 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
                 live = live.dropna(subset=["Date"])
                 df = pd.concat([df, live], ignore_index=True)
                 df = df.drop_duplicates(subset=["Date"], keep="last").sort_values("Date").reset_index(drop=True)
+        _validation_started = time.perf_counter()
+        _diag("OHLCV Validation", "RUNNING", None, "Existing validation rules")
         is_valid, validation_message = validate_ohlcv_data(df)
         if not is_valid:
+            _diag("OHLCV Validation", "FAILED", time.perf_counter() - _validation_started, validation_message)
             st.error(f"Chart Data validation failed: {validation_message}")
             return
+        _diag("OHLCV Validation", "COMPLETED", time.perf_counter() - _validation_started, "Valid")
         performance_metrics["source_rows"] = int(source_rows)
         performance_metrics["valid_candles"] = int(len(analysis_history))
         performance_metrics["invalid_excluded"] = int(len(invalid_candles))
@@ -4873,6 +4889,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             help="SMC calculations use the full available history; this only limits chart rendering.",
             key="chart_only_visible_candles"
         )
+        _resample_started = time.perf_counter()
+        _diag("Timeframe Resampling", "RUNNING", None, f"{timeframe} candle preparation + persistent cache")
         chart_map = {
             "Daily": df.copy(),
             "Weekly": _cached_resample_ohlcv(df, "Weekly"),
@@ -4881,28 +4899,33 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             "Quarterly": _cached_resample_ohlcv(df, "Quarterly")
         }
         chart_df = chart_map[timeframe]
+        _diag("Timeframe Resampling", "COMPLETED", time.perf_counter() - _resample_started, f"{len(chart_df):,} candles")
         if chart_df is None or chart_df.empty or len(chart_df) < 15:
             st.warning(f"{timeframe} timeframe-এ পর্যাপ্ত candle নেই। অন্য timeframe নির্বাচন করুন।")
             return
 
         engine_started = time.perf_counter()
+        _diag("SMC Engine + Persistent Cache", "RUNNING", None, "Daily SMC result lookup / calculation")
         with st.spinner("Loading cached SMC results or calculating updated data..."):
-            structure, advanced = _cached_smc_engine_pair(
-                symbol, "Daily", df
-            )
+            structure, advanced = _cached_smc_engine_pair(symbol, "Daily", df)
         engine_seconds = time.perf_counter() - engine_started
+        _diag("SMC Engine + Persistent Cache", "COMPLETED", engine_seconds, "Daily SMC result ready")
         performance_metrics["smc_engine_seconds"] = engine_seconds
         mtf_started = time.perf_counter()
+        _diag("Multi-Timeframe Analysis", "RUNNING", None, "Existing MTF analysis")
         mtf_results = run_multi_timeframe_analysis(df)
         mtf_seconds = time.perf_counter() - mtf_started
+        _diag("Multi-Timeframe Analysis", "COMPLETED", mtf_seconds, "MTF result ready")
         performance_metrics["multi_timeframe_seconds"] = mtf_seconds
         confluence_started = time.perf_counter()
+        _diag("Confluence + Cache", "RUNNING", None, "Confluence lookup / calculation")
         _cached_smc_confluence(
             symbol, timeframe, structure, advanced, float(df.iloc[-1]["Close"]),
             mtf_results=mtf_results, data=df
         )
         confluence_seconds = time.perf_counter() - confluence_started
         performance_metrics["confluence_seconds"] = confluence_seconds
+        _diag("Confluence + Cache", "COMPLETED", confluence_seconds, "Confluence ready")
 
         chart_structure, chart_advanced = structure, advanced
         if timeframe != "Daily":
@@ -4917,7 +4940,10 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         _internal_events = structure.get("internal_events", pd.DataFrame()) if structure else pd.DataFrame()
         _order_blocks = chart_advanced.get("order_blocks", pd.DataFrame()) if chart_advanced else pd.DataFrame()
         _fvgs = chart_advanced.get("fvgs", pd.DataFrame()) if chart_advanced else pd.DataFrame()
+        _zones_started = time.perf_counter()
+        _diag("Core Zone Diagnostics", "RUNNING", None, "Read-only existing Core zone output")
         _core_zone_diagnostics = _cached_core_smc_zones(df)
+        _diag("Core Zone Diagnostics", "COMPLETED", time.perf_counter() - _zones_started, f"{len(_core_zone_diagnostics) if _core_zone_diagnostics is not None else 0:,} zones")
         st.caption(
             "SMC Core diagnostics — "
             f"External structure events: {len(_external_events):,} | "
@@ -4928,6 +4954,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         )
 
         chart_started = time.perf_counter()
+        _diag("Chart Figure Build + Cache", "RUNNING", None, "Figure cache lookup / Plotly build")
         fig = _cached_smc_chart_figure(
             symbol, timeframe, df, chart_df,
             chart_structure, chart_advanced, chart_bars,
@@ -4935,6 +4962,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         )
         chart_seconds = time.perf_counter() - chart_started
         performance_metrics["chart_build_seconds"] = chart_seconds
+        _diag("Chart Figure Build + Cache", "COMPLETED", chart_seconds, "Figure ready" if fig is not None else "Figure is empty")
         performance_metrics["server_total_seconds"] = time.perf_counter() - request_started
         events = chart_structure.get("external_events", pd.DataFrame()) if chart_structure else pd.DataFrame()
         bos_count = int(events["Event Type"].astype(str).str.upper().str.contains("BOS", regex=False).sum()) if not events.empty and "Event Type" in events.columns else 0
@@ -4953,12 +4981,16 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
                 except Exception as drawing_load_error:
                     saved_drawings_json = None
                     st.warning(f"Supabase Drawing Load হয়নি: {drawing_load_error}")
+                _render_started = time.perf_counter()
+                _diag("Drawing Load + Chart Render", "RUNNING", None, "Supabase drawings + browser chart component")
                 chart_event = render_lightweight_chart(
                     fig, symbol, timeframe, height=690, share_rows=share_rows,
                     performance=performance_metrics,
                     saved_drawings_json=saved_drawings_json,
                     live_candle=live_candle
                 )
+                _diag("Drawing Load + Chart Render", "COMPLETED", time.perf_counter() - _render_started, "Chart component emitted; browser display may continue")
+                _diag("Advanced SMC Chart", "COMPLETED", time.perf_counter() - request_started, "Server-side chart preparation completed")
                 return chart_event
             except Exception as renderer_error:
                 st.warning(f"Lightweight Charts load হয়নি; legacy chart fallback দেখানো হচ্ছে: {renderer_error}")
@@ -4972,4 +5004,5 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
                     }
                 )
     except Exception as chart_error:
+        _diag("Advanced SMC Chart", "FAILED", time.perf_counter() - request_started, str(chart_error)[:180])
         st.error(f"{symbol}: Advanced SMC Chart চালানো যায়নি — {chart_error}")
