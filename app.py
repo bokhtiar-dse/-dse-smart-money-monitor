@@ -728,8 +728,34 @@ def _load_main_advanced_smc_share_options():
         if str(_symbol).strip()
     )
 
-with st.spinner("Advanced SMC Chart-এর Share List Load হচ্ছে..."):
+# Visible diagnostics stay on screen while the chart is loading.
+import time as _loading_time
+_loading_diag_placeholder = st.empty()
+_loading_diag_rows = []
+
+def _update_chart_loading_diagnostics(stage, status, elapsed=None, detail=""):
+    _existing = next((i for i, row in enumerate(_loading_diag_rows) if row["stage"] == stage), None)
+    _row = {"stage": stage, "status": status, "elapsed": elapsed, "detail": detail}
+    if _existing is None:
+        _loading_diag_rows.append(_row)
+    else:
+        _loading_diag_rows[_existing] = _row
+    _lines = ["| ধাপ | অবস্থা | সময় | বিস্তারিত |", "|---|---|---:|---|"]
+    for _item in _loading_diag_rows:
+        _icon = "⏳" if _item["status"] == "RUNNING" else ("✅" if _item["status"] == "COMPLETED" else "❌")
+        _duration = f'{_item["elapsed"]:.2f}s' if isinstance(_item["elapsed"], (int, float)) else "—"
+        _detail = str(_item["detail"]).replace("|", "/").replace("\n", " ")[:180]
+        _lines.append(f'| {_item["stage"]} | {_icon} {_item["status"]} | {_duration} | {_detail} |')
+    _loading_diag_placeholder.markdown("**⏱️ Loading Diagnostics**\n\n" + "\n".join(_lines))
+
+_update_chart_loading_diagnostics("Share List Load", "RUNNING", None, "DSE + Supabase Share Universe")
+_share_list_started = _loading_time.perf_counter()
+try:
     _advanced_smc_share_options = _load_main_advanced_smc_share_options()
+    _update_chart_loading_diagnostics("Share List Load", "COMPLETED", _loading_time.perf_counter() - _share_list_started, f"{len(_advanced_smc_share_options):,}টি Share")
+except Exception as _share_list_error:
+    _update_chart_loading_diagnostics("Share List Load", "FAILED", _loading_time.perf_counter() - _share_list_started, str(_share_list_error)[:180])
+    raise
 
 if not _advanced_smc_share_options:
     st.error(
@@ -755,10 +781,13 @@ else:
     # The All Shares panel itself is rendered inside the chart, so it remains
     # part of the same fullscreen surface.
     _chart_quote_frame = pd.DataFrame()
+    _quote_load_started = _loading_time.perf_counter()
+    _update_chart_loading_diagnostics("Market Quote Load", "RUNNING", None, "Quote snapshot")
     try:
         _chart_quote_frame = load_dse_quotes()
-    except Exception:
-        pass
+        _update_chart_loading_diagnostics("Market Quote Load", "COMPLETED", _loading_time.perf_counter() - _quote_load_started, f"{len(_chart_quote_frame):,}টি quote row")
+    except Exception as _quote_load_error:
+        _update_chart_loading_diagnostics("Market Quote Load", "FAILED", _loading_time.perf_counter() - _quote_load_started, str(_quote_load_error)[:180])
 
     _quote_code_col = find_col(
         _chart_quote_frame,
@@ -882,17 +911,20 @@ else:
 
     # Initial render gets one provisional candle; subsequent 5-second updates
     # are applied inside the existing chart iframe without rebuilding the chart.
-    _main_chart_live_candle = _get_main_chart_live_candle(
-        _main_advanced_smc_symbol
-    )
+    _live_candle_started = _loading_time.perf_counter()
+    _update_chart_loading_diagnostics("Initial Live Candle", "RUNNING", None, "ঐচ্ছিক live candle fetch")
+    _main_chart_live_candle = _get_main_chart_live_candle(_main_advanced_smc_symbol)
+    _update_chart_loading_diagnostics("Initial Live Candle", "COMPLETED", _loading_time.perf_counter() - _live_candle_started, f"{len(_main_chart_live_candle):,} row" if _main_chart_live_candle is not None else "কোনো live candle নেই")
 
     _chart_timeframe_options = {"D": "Daily", "W": "Weekly", "M": "Monthly", "6M": "Half-Yearly"}
     _main_chart_timeframe = st.session_state.get("main_app_advanced_smc_timeframe", "Daily")
     if _main_chart_timeframe not in _chart_timeframe_options.values():
         _main_chart_timeframe = "Daily"
+    _update_chart_loading_diagnostics("Advanced SMC Chart", "RUNNING", None, f"{_main_advanced_smc_symbol} · {_main_chart_timeframe}")
     _chart_event = _render_main_advanced_smc_chart(
         _main_advanced_smc_symbol, live_candle=_main_chart_live_candle,
         timeframe=_main_chart_timeframe, share_rows=_chart_share_rows,
+        diagnostics_callback=_update_chart_loading_diagnostics,
     )
     if isinstance(_chart_event, dict):
         if _chart_event.get("type") == "save_drawings":
