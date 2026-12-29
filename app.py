@@ -686,7 +686,7 @@ from smc_dashboard_inline import (
     get_dse_current_trading_codes as _get_chart_dse_codes,
     render_advanced_smc_chart_only as _render_main_advanced_smc_chart,
 )
-from market_data_sync import get_live_daily_candle as _get_main_chart_live_candle_raw
+from market_data_sync import get_live_daily_candle as _get_main_chart_live_candle_raw, get_live_quote as _get_main_chart_live_quote
 
 @st.cache_data(ttl=30, show_spinner=False)
 def _get_main_chart_live_candle(symbol):
@@ -820,78 +820,41 @@ else:
 
     @st.fragment(run_every="5s")
     def _poll_selected_chart_live_feed(_symbol):
-        _feed_error = None
-        _feed = pd.DataFrame()
-        try:
-            _feed = _get_main_chart_live_candle_raw(str(_symbol).strip().upper())
-        except Exception as _exc:
-            _feed_error = str(_exc)[:180]
-
+        _symbol = str(_symbol).strip().upper()
         _checked_at = _live_datetime.now(_ZoneInfo("Asia/Dhaka")).strftime("%Y-%m-%d %H:%M:%S")
-        if _feed_error:
-            st.caption(f"Live Feed · {_symbol} · Error: {_feed_error} · Checked {_checked_at} (Dhaka)")
-        elif _feed is None or _feed.empty:
-            _attrs = getattr(_feed, "attrs", {}) if _feed is not None else {}
-            _quote = _attrs.get("live_quote")
-            _live_status = _attrs.get("live_status", "No verified live quote is available.")
-            if _quote:
-                _quote_record = {
-                    "type": "quote",
-                    "symbol": str(_symbol).strip().upper(),
-                    "date": str(_quote["date"]),
-                    "ltp": float(_quote["ltp"]),
-                    "high": float(_quote["high"]),
-                    "low": float(_quote["low"]),
-                    "volume": float(_quote["volume"]) if _quote.get("volume") is not None else None,
-                    "trade_count": _quote.get("trade_count"),
-                    "traded_value": _quote.get("traded_value"),
-                    "updated_at": _checked_at,
-                }
-                _quote_payload = _live_json.dumps(_quote_record, separators=(",", ":"))
-                _channel = "dse-smc-live-" + str(_symbol).strip().upper()
-                _components.html(
-                    "<script>(function(){try{const c=new BroadcastChannel("
-                    + _live_json.dumps(_channel)
-                    + ");c.postMessage("
-                    + _quote_payload
-                    + ");c.close();}catch(e){}})();</script>",
-                    height=1,
-                    scrolling=False,
-                )
-                st.caption(
-                    f"Live Quote · {_symbol} · LTP {_quote_record['ltp']:.2f} · "
-                    f"High {_quote_record['high']:.2f} · Low {_quote_record['low']:.2f} · "
-                    + (f"Volume {_quote_record['volume']:,.0f} · " if _quote_record["volume"] is not None else "")
-                    + (f"Trades {_quote_record['trade_count']} · " if _quote_record["trade_count"] is not None else "")
-                    + (f"Traded Value {_quote_record['traded_value']:,.0f} · " if _quote_record["traded_value"] is not None else "")
-                    + f"{_live_status} · Checked {_checked_at} (Dhaka)"
-                )
-            else:
-                st.caption(f"Live Feed · {_symbol} · {_live_status} · Checked {_checked_at} (Dhaka)")
-        else:
-            _row = _feed.iloc[-1]
-            _live_record = {
-                "symbol": str(_symbol).strip().upper(),
-                "date": pd.to_datetime(_row.get("Date"), utc=True, errors="coerce").strftime("%Y-%m-%d"),
-                "open": float(_row["Open"]),
-                "high": float(_row["High"]),
-                "low": float(_row["Low"]),
-                "close": float(_row["Close"]),
-                "volume": float(_row["Volume"]),
-                "updated_at": _checked_at,
-            }
-            _live_payload = _live_json.dumps(_live_record, separators=(",", ":"))
-            _channel = "dse-smc-live-" + str(_symbol).strip().upper()
-            _components.html(
-                "<script>(function(){try{const c=new BroadcastChannel("
-                + _live_json.dumps(_channel)
-                + ");c.postMessage("
-                + _live_payload
-                + ");c.close();}catch(e){}})();</script>",
-                height=1,
-                scrolling=False,
+        try:
+            _quote = _get_main_chart_live_quote(_symbol)
+        except Exception as _exc:
+            _quote = {"symbol": _symbol, "status": "UNAVAILABLE", "reason": str(_exc)[:160]}
+        _quote = _quote or {"symbol": _symbol, "status": "UNAVAILABLE", "reason": "No quote returned"}
+        _status = str(_quote.get("status", "UNAVAILABLE")).upper()
+        _record = {
+            "type": "quote", "symbol": _symbol,
+            "date": _live_datetime.now(_ZoneInfo("Asia/Dhaka")).strftime("%Y-%m-%d"),
+            "ltp": _quote.get("ltp"), "high": _quote.get("high"), "low": _quote.get("low"),
+            "volume": _quote.get("volume"), "trade_count": _quote.get("trade_count"),
+            "traded_value": _quote.get("traded_value"), "source": _quote.get("source"),
+            "status": _status, "reason": _quote.get("reason", ""),
+            "age_seconds": _quote.get("age_seconds"), "updated_at": _checked_at,
+        }
+        _channel = "dse-smc-live-" + _symbol
+        _payload = _live_json.dumps(_record, separators=(",", ":"))
+        _components.html(
+            "<script>(function(){try{const c=new BroadcastChannel("
+            + _live_json.dumps(_channel) + ");c.postMessage(" + _payload
+            + ");c.close();}catch(e){}})();</script>", height=1, scrolling=False,
+        )
+        if _status in ("LIVE", "MARKET CLOSED", "STALE") and _record["ltp"] is not None:
+            _age_text = f"{float(_record['age_seconds']):.0f}s old" if _record["age_seconds"] is not None else "age unknown"
+            st.caption(
+                f"{_status} · {_symbol} · Tk {float(_record['ltp']):.2f} · "
+                f"Source: {_record['source']} · {_age_text} · Checked {_checked_at} (Dhaka)"
             )
-            st.caption(f"Live Feed · {_symbol} · LTP {_live_record['close']:.2f} · High {_live_record['high']:.2f} · Low {_live_record['low']:.2f} · Volume {_live_record['volume']:,.0f} · Updated {_checked_at} (Dhaka)")
+        else:
+            st.warning(
+                f"UNAVAILABLE · {_symbol} · DSE ও AmarStock—দুই উৎস থেকেই যাচাইকৃত LTP পাওয়া যায়নি। "
+                f"{_record['reason']} · Checked {_checked_at} (Dhaka)"
+            )
 
     _poll_selected_chart_live_feed(_main_advanced_smc_symbol)
 
