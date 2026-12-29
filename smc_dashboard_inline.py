@@ -4759,6 +4759,28 @@ def _cached_smc_engine_pair(symbol, timeframe, df):
     return result
 
 
+
+@st.cache_data(show_spinner=False)
+def _cached_smc_confluence(symbol, timeframe, structure, advanced, current_price, mtf_results, data):
+    """Persist the derived confluence result for the exact source candles and price."""
+    data_hash = analysis_data_fingerprint(data)
+    settings_hash = f"confluence-v1|price={float(current_price):.10g}"
+    cached = load_persistent_analysis_cache(
+        "smc_confluence", normalize_symbol(symbol), timeframe, data_hash, settings_hash
+    )
+    if cached is not None:
+        return cached
+    result = calculate_smc_confluence(
+        structure, advanced, float(current_price),
+        mtf_results=mtf_results, data=data
+    )
+    save_persistent_analysis_cache(
+        "smc_confluence", normalize_symbol(symbol), timeframe,
+        data_hash, result, settings_hash
+    )
+    return result
+
+
 def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, advanced, chart_bars):
     """Persist the expensive Plotly chart build for an exact data/version/settings combination."""
     import plotly.io as pio
@@ -4880,8 +4902,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         mtf_seconds = time.perf_counter() - mtf_started
         performance_metrics["multi_timeframe_seconds"] = mtf_seconds
         confluence_started = time.perf_counter()
-        calculate_smc_confluence(
-            structure, advanced, float(df.iloc[-1]["Close"]),
+        _cached_smc_confluence(
+            symbol, timeframe, structure, advanced, float(df.iloc[-1]["Close"]),
             mtf_results=mtf_results, data=df
         )
         confluence_seconds = time.perf_counter() - confluence_started
