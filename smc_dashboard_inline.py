@@ -2485,15 +2485,9 @@ def run_multi_timeframe_analysis(df):
 
         "Daily": df.copy(),
 
-        "Weekly": resample_ohlcv(
-            df,
-            "Weekly"
-        ),
+        "Weekly": _cached_resample_ohlcv(df, "Weekly"),
 
-        "Monthly": resample_ohlcv(
-            df,
-            "Monthly"
-        )
+        "Monthly": _cached_resample_ohlcv(df, "Monthly")
 
     }
 
@@ -2572,7 +2566,7 @@ def run_higher_timeframe_zone_analysis(df, ob_lookback=10, ob_zone_method="Full 
     today = pd.Timestamp(current_bd_time().date())
 
     for timeframe in ("Weekly", "Monthly"):
-        tf_df = resample_ohlcv(df, timeframe)
+        tf_df = _cached_resample_ohlcv(df, timeframe)
         if tf_df is None or tf_df.empty:
             output[timeframe] = pd.DataFrame()
             continue
