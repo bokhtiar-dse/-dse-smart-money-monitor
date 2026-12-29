@@ -28,3 +28,6 @@ for each row execute function public.set_chart_drawings_updated_at();
 
 -- The app accesses this table only from Python on the server using the
 -- existing SUPABASE_KEY Streamlit secret; no key is sent to the chart iframe.
+
+-- Keep drawings private; the server-side service-role key bypasses RLS.
+alter table public.chart_drawings enable row level security;
