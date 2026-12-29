@@ -3328,27 +3328,25 @@ def create_smc_chart(
                     zone["Zone Date"], utc=True
                 ).tz_convert(None)
                 future_mask = candle_dates_utc > zone_date_utc
-                future_candles = full_data.loc[future_mask]
                 future_dates = candle_dates_utc.loc[future_mask]
+                future_candles = full_data.loc[future_mask]
                 zone_end = chart_end_utc
-                for candle_idx, candle in future_candles.iterrows():
-                    candle_high = float(candle["High"])
-                    candle_low = float(candle["Low"])
-                    candle_close = float(candle["Close"])
-                    if is_demand:
-                        if candle_close < zone_low:
-                            zone_end = future_dates.loc[candle_idx]
-                            break
-                        if candle_low <= zone_high:
-                            zone_end = future_dates.loc[candle_idx]
-                            break
-                    else:
-                        if candle_close > zone_high:
-                            zone_end = future_dates.loc[candle_idx]
-                            break
-                        if candle_high >= zone_low:
-                            zone_end = future_dates.loc[candle_idx]
-                            break
+
+                # Vectorized first-touch lookup avoids Python row iteration
+                # across the full historical dataset for every displayed zone.
+                if is_demand:
+                    endpoint_mask = (
+                        (pd.to_numeric(future_candles["Close"], errors="coerce") < zone_low)
+                        | (pd.to_numeric(future_candles["Low"], errors="coerce") <= zone_high)
+                    )
+                else:
+                    endpoint_mask = (
+                        (pd.to_numeric(future_candles["Close"], errors="coerce") > zone_high)
+                        | (pd.to_numeric(future_candles["High"], errors="coerce") >= zone_low)
+                    )
+                matching_dates = future_dates.loc[endpoint_mask]
+                if not matching_dates.empty:
+                    zone_end = matching_dates.iloc[0]
 
                 fig.add_shape(
                     type="rect", name="Demand / Supply Zones",
