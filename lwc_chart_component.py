@@ -165,17 +165,21 @@ if(liveChannel){
  liveChannel.onmessage=event=>{
   const row=event.data||{};
   if(String(row.symbol||"").toUpperCase()!==String(p.symbol).toUpperCase())return;
-  if(row.type==="quote"){
-   const quoteValues=[row.ltp,row.high,row.low].map(Number);
-   if(!Number.isFinite(time(row.date))||!quoteValues.every(Number.isFinite)||quoteValues[0]<=0||quoteValues[1]<quoteValues[0]||quoteValues[2]>quoteValues[0]||quoteValues[1]<quoteValues[2])return;
-   if(liveQuoteLine)candle.removePriceLine(liveQuoteLine);
-   liveQuoteLine=candle.createPriceLine({
-    price:quoteValues[0],color:"#1565C0",lineWidth:2,lineStyle:2,
-    axisLabelVisible:true,title:"LIVE LTP"
-   });
-   status.textContent=String(p.symbol)+" · Live Quote "+String(row.date)+" · LTP "+quoteValues[0].toFixed(2)+" · "+String(row.updated_at||"updated");
-   return;
-  }
+   if(row.type==="quote"){
+    const ltp=Number(row.ltp), high=row.high==null?null:Number(row.high), low=row.low==null?null:Number(row.low);
+    const quoteStatus=String(row.status||"UNAVAILABLE").toUpperCase();
+    if(!Number.isFinite(ltp)||ltp<=0)return;
+    if(high!==null&&(!Number.isFinite(high)||high<ltp))return;
+    if(low!==null&&(!Number.isFinite(low)||low>ltp))return;
+    if(liveQuoteLine)candle.removePriceLine(liveQuoteLine);
+    const isLive=quoteStatus==="LIVE";
+    liveQuoteLine=candle.createPriceLine({
+     price:ltp,color:isLive?"#1565C0":"#8A6D3B",lineWidth:2,lineStyle:2,
+     axisLabelVisible:true,title:(quoteStatus==="MARKET CLOSED"?"LAST LTP":quoteStatus+" LTP")
+    });
+    status.textContent=String(p.symbol)+" · "+quoteStatus+" · "+String(row.source||"No source")+" · Tk "+ltp.toFixed(2)+" · "+String(row.updated_at||"updated")+(row.reason?" · "+String(row.reason):"");
+    return;
+   }
   if(liveQuoteLine){candle.removePriceLine(liveQuoteLine);liveQuoteLine=null;}
   const t=time(row.date), values=[row.open,row.high,row.low,row.close,row.volume].map(Number);
   if(!Number.isFinite(t)||!values.every(Number.isFinite)||values[0]<=0||values[1]<Math.max(values[0],values[3])||values[2]>Math.min(values[0],values[3])||values[4]<0)return;
