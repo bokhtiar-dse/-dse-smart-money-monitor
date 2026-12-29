@@ -3312,9 +3312,41 @@ def create_smc_chart(
                 zone_start = max(base_start_utc, chart_start_utc)
                 zone_low = min(float(zone["Proximal"]), float(zone["Distal"]))
                 zone_high = max(float(zone["Proximal"]), float(zone["Distal"]))
+
+                # Chart-only endpoint: reuse the existing Order Block
+                # first-touch/invalidation semantics. Core SMC is unchanged.
+                candle_dates_utc = pd.to_datetime(
+                    full_data["Date"], utc=True
+                ).dt.tz_convert(None)
+                zone_date_utc = pd.to_datetime(
+                    zone["Zone Date"], utc=True
+                ).tz_convert(None)
+                future_mask = candle_dates_utc > zone_date_utc
+                future_candles = full_data.loc[future_mask]
+                future_dates = candle_dates_utc.loc[future_mask]
+                zone_end = chart_end_utc
+                for candle_idx, candle in future_candles.iterrows():
+                    candle_high = float(candle["High"])
+                    candle_low = float(candle["Low"])
+                    candle_close = float(candle["Close"])
+                    if is_demand:
+                        if candle_close < zone_low:
+                            zone_end = future_dates.loc[candle_idx]
+                            break
+                        if candle_low <= zone_high:
+                            zone_end = future_dates.loc[candle_idx]
+                            break
+                    else:
+                        if candle_close > zone_high:
+                            zone_end = future_dates.loc[candle_idx]
+                            break
+                        if candle_high >= zone_low:
+                            zone_end = future_dates.loc[candle_idx]
+                            break
+
                 fig.add_shape(
                     type="rect", name="Demand / Supply Zones",
-                    x0=zone_start, x1=end_date,
+                    x0=zone_start, x1=zone_end,
                     y0=zone_low, y1=zone_high,
                     fillcolor=zone_fill,
                     line=dict(color=zone_color, width=1.2),
