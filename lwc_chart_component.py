@@ -58,6 +58,7 @@ _HTML = r"""
 <button id="fullscreen" title="Toggle chart full screen">⛶ Full Screen</button>
 <button id="all-shares" title="Show or hide All Shares">☷ All Shares</button>
 <button id="performance-toggle" title="Show chart loading performance">◷ Performance</button><button id="indicators-toggle" title="Show or hide daily chart indicators">☷ Daily Indicators</button>
+ <button id="undo-drawing" title="Undo last drawing action" disabled>↶ Undo</button><button id="redo-drawing" title="Redo drawing action" disabled>↷ Redo</button><button id="select-drawing" title="Select and move existing drawings">Select</button><button id="delete-drawing" title="Delete selected drawing(s)" disabled>Delete selected</button><button id="clear-drawings" title="Remove all manual drawings">Clear all</button>
 <select id="magnet"><option value="off">Magnet off</option><option value="weak" selected>Magnet weak</option><option value="strong">Magnet strong</option></select>
 <button id="export">Export JSON</button><button id="import">Import JSON</button><input id="file" type="file" accept=".json" hidden>
 <button data-i="sma">SMA 20</button><button data-i="ema">EMA 20</button><button data-i="rsi">RSI 14</button><button data-i="macd">MACD</button><input id="ind-search" placeholder="Search 1,869 indicators" style="width:170px;padding:6px"><select id="ind-list" style="max-width:230px;padding:6px"><option value="">Load indicator catalogue</option></select><button id="ind-load">Add selected</button>
@@ -185,6 +186,80 @@ const toolName=()=>toolSelect.options[toolSelect.selectedIndex]?.text||"Cursor /
 dm.on("tool",()=>{status.textContent="Drawing tool: "+toolName()+" · Ready — click/drag on chart";});
 dm.on("add",()=>{status.textContent="Drawing added · "+dm.drawings().length+" total";});
 dm.on("remove",()=>{status.textContent="Drawing removed · "+dm.drawings().length+" remaining";});
+
+let historyApplying=false,historyTimer=null;
+const undoStack=[dm.exportJSON()],redoStack=[];
+const undoBtn=document.getElementById("undo-drawing"),redoBtn=document.getElementById("redo-drawing");
+const deleteBtn=document.getElementById("delete-drawing");
+function updateHistoryButtons(){
+ undoBtn.disabled=undoStack.length<2;
+ redoBtn.disabled=redoStack.length===0;
+ const selected=dm.selection();
+ deleteBtn.disabled=!Array.isArray(selected)||selected.length===0;
+}
+function commitDrawingHistory(){
+ if(historyApplying)return;
+ const snapshot=dm.exportJSON();
+ if(snapshot!==undoStack[undoStack.length-1]){
+  undoStack.push(snapshot);
+  if(undoStack.length>100)undoStack.shift();
+  redoStack.length=0;
+ }
+ updateHistoryButtons();
+}
+function scheduleDrawingHistory(){
+ if(historyApplying)return;
+ if(historyTimer)clearTimeout(historyTimer);
+ historyTimer=setTimeout(()=>{historyTimer=null;commitDrawingHistory()},280);
+}
+dm.on("change",scheduleDrawingHistory);
+dm.on("gestureEnd",()=>{if(historyTimer){clearTimeout(historyTimer);historyTimer=null}commitDrawingHistory()});
+dm.on("selection",updateHistoryButtons);
+dm.on("add",scheduleDrawingHistory);
+dm.on("remove",scheduleDrawingHistory);
+function restoreDrawingSnapshot(snapshot){
+ historyApplying=true;
+ try{
+  dm.importJSON(snapshot);
+  localStorage.setItem(key,dm.exportJSON());
+ }finally{historyApplying=false;updateHistoryButtons()}
+}
+undoBtn.onclick=()=>{
+ if(undoStack.length<2)return;
+ const current=undoStack.pop();redoStack.push(current);
+ restoreDrawingSnapshot(undoStack[undoStack.length-1]);
+ status.textContent="Undo · "+dm.drawings().length+" drawing(s)";
+};
+redoBtn.onclick=()=>{
+ if(!redoStack.length)return;
+ const next=redoStack.pop();undoStack.push(next);
+ restoreDrawingSnapshot(next);
+ status.textContent="Redo · "+dm.drawings().length+" drawing(s)";
+};
+document.getElementById("select-drawing").onclick=()=>{
+ dm.setTool(null);
+ toolSelect.value="";
+ status.textContent="Select mode · click a drawing to select, drag to move; Ctrl/Cmd-click for multi-select";
+};
+deleteBtn.onclick=()=>{
+ const selected=dm.selection();
+ const ids=Array.isArray(selected)?selected.map(x=>typeof x==="string"?x:x&&x.id).filter(Boolean):[];
+ if(!ids.length){status.textContent="Select a drawing first";return}
+ ids.forEach(id=>dm.remove(id));
+ if(historyTimer){clearTimeout(historyTimer);historyTimer=null}
+ commitDrawingHistory();
+ status.textContent=ids.length+" selected drawing(s) deleted";
+};
+document.getElementById("clear-drawings").onclick=()=>{
+ if(!dm.drawings().length){status.textContent="No drawings to clear";return}
+ if(!window.confirm("Delete all manual drawings for this share and timeframe?"))return;
+ dm.clear();
+ if(historyTimer){clearTimeout(historyTimer);historyTimer=null}
+ commitDrawingHistory();
+ status.textContent="All manual drawings cleared";
+};
+updateHistoryButtons();
+
 let lastPointerAt=0;
 el.addEventListener("pointerdown",e=>{lastPointerAt=performance.now();status.textContent="Chart pointer received ("+e.pointerType+") · "+toolName()+" · "+dm.drawings().length+" drawing(s)";},true);
 el.addEventListener("pointerup",()=>{if(lastPointerAt)status.textContent="Pointer released · "+toolName()+" · "+dm.drawings().length+" drawing(s)";},true);
