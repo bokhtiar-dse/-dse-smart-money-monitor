@@ -2466,6 +2466,7 @@ def resample_ohlcv(df, timeframe="Weekly"):
     return result.reset_index()
 
 @st.cache_data(ttl=3600, show_spinner=False)
+@st.cache_data(ttl=86400, show_spinner=False)
 def run_multi_timeframe_analysis(df):
 
     results = {}
@@ -3293,7 +3294,7 @@ def create_smc_chart(
     # Supply/Demand comes directly from the existing Core SMC detector.
     # This only renders its output; it does not alter Core SMC detection rules.
     if show_supply_demand_zones:
-        core_zones = identify_supply_demand_zones(full_data)
+        core_zones = _cached_core_smc_zones(full_data)
         if core_zones is not None and not core_zones.empty:
             # Normalize detector dates to timezone-naive UTC before comparing
             # them with the chart's (timezone-naive) candle dates.
@@ -3913,9 +3914,9 @@ def run_final_smc_dashboard(df, symbol):
 
     chart_data_map = {
         "Daily": df.copy(),
-        "Weekly": resample_ohlcv(df, "Weekly"),
-        "Monthly": resample_ohlcv(df, "Monthly"),
-        "Quarterly": resample_ohlcv(df, "Quarterly")
+        "Weekly": _cached_resample_ohlcv(df, "Weekly"),
+        "Monthly": _cached_resample_ohlcv(df, "Monthly"),
+        "Quarterly": _cached_resample_ohlcv(df, "Quarterly")
     }
     chart_df = chart_data_map[selected_chart_timeframe]
     chart_bars = st.slider(
@@ -4650,6 +4651,43 @@ def render_inline_smc_dashboard(symbol):
         st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
 
 
+@st.cache_data(ttl=86400, show_spinner=False)
+def _load_prepared_smc_history_cached(symbol):
+    """Cache immutable Supabase history after validation and verified adjustments."""
+    symbol = normalize_symbol(symbol)
+    raw = load_supabase_history(symbol)
+    if raw is None or raw.empty:
+        return pd.DataFrame(), pd.DataFrame(), "No historical data available.", 0
+    source_rows = int(len(raw))
+    data = raw.copy()
+    if "Date" not in data.columns:
+        return pd.DataFrame(), pd.DataFrame(), "Supabase Data-তে Date column নেই।", source_rows
+    data["Date"] = pd.to_datetime(data["Date"], utc=True, errors="coerce")
+    data = data.sort_values("Date").reset_index(drop=True)
+    valid, invalid, error = separate_invalid_ohlc_candles(data)
+    if error:
+        return pd.DataFrame(), invalid, error, source_rows
+    if valid.empty:
+        return pd.DataFrame(), invalid, "কোনো structurally valid OHLCV candle পাওয়া যায়নি।", source_rows
+    prepared, _, warning = apply_verified_data_rules(valid, symbol)
+    is_valid, message = validate_ohlcv_data(prepared)
+    if not is_valid:
+        return pd.DataFrame(), invalid, f"Analysis Data validation failed: {message}", source_rows
+    return prepared, invalid, warning, source_rows
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def _cached_resample_ohlcv(df, timeframe):
+    """Cache deterministic chart resampling for unchanged prepared history."""
+    return resample_ohlcv(df, timeframe)
+
+
+@st.cache_data(ttl=86400, show_spinner=False)
+def _cached_core_smc_zones(df):
+    """Cache existing Core SMC detector output without changing its rules."""
+    return identify_supply_demand_zones(df)
+
+
 def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None):
     """Render the Advanced SMC Chart with a caller-supplied provisional candle.
 
@@ -4664,54 +4702,38 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         if not storage.get("supabase"):
             st.error("Supabase connection পাওয়া যায়নি। Historical Data Load করা সম্ভব হয়নি।")
             return
-        with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
-            history_started = time.perf_counter()
-            stored_history = load_supabase_history(symbol)
-            performance_metrics["history_load_seconds"] = time.perf_counter() - history_started
-            # Provisional DSE candle is chart-only; EOD workflow persists final candles.
-            if live_candle is not None and not live_candle.empty:
-                stored_history = pd.concat(
-                    [stored_history, live_candle], ignore_index=True
-                )
-                stored_history = (
-                    stored_history.drop_duplicates(subset=["Date"], keep="last")
-                    .sort_values("Date")
-                    .reset_index(drop=True)
-                )
-        if stored_history is None or stored_history.empty:
-            st.error(f"{symbol}: Supabase-এ Historical OHLCV Data পাওয়া যায়নি।")
+        history_started = time.perf_counter()
+        analysis_history, invalid_candles, data_warning, source_rows = _load_prepared_smc_history_cached(symbol)
+        performance_metrics["history_load_and_prepare_seconds"] = time.perf_counter() - history_started
+        if analysis_history is None or analysis_history.empty:
+            st.error(f"{symbol}: {data_warning or 'Supabase-এ Historical OHLCV Data পাওয়া যায়নি।'}")
             return
-        validation_started = time.perf_counter()
-        stored_history = stored_history.copy()
-        if "Date" not in stored_history.columns:
-            st.error("Supabase Data-তে Date column নেই।")
-            return
-        stored_history["Date"] = pd.to_datetime(stored_history["Date"], utc=True, errors="coerce")
-        stored_history = stored_history.sort_values("Date").reset_index(drop=True)
-        valid_history, invalid_candles, separation_error = separate_invalid_ohlc_candles(stored_history)
-        if separation_error:
-            st.error(f"Historical Data validation failed: {separation_error}")
-            return
-        if valid_history.empty:
-            st.error("কোনো structurally valid OHLCV candle পাওয়া যায়নি।")
-            return
-        analysis_history, _, data_warning = apply_verified_data_rules(valid_history, symbol)
         if data_warning:
             st.warning(data_warning)
-        is_valid, validation_message = validate_ohlcv_data(analysis_history)
+
+        # Historical preparation is cached separately. A provisional live candle
+        # is appended only to this chart request and never enters the history cache.
+        df = analysis_history.copy()
+        if live_candle is not None and not live_candle.empty:
+            live = live_candle.copy()
+            if "Date" in live.columns:
+                live["Date"] = pd.to_datetime(live["Date"], utc=True, errors="coerce")
+                live = live.dropna(subset=["Date"])
+                df = pd.concat([df, live], ignore_index=True)
+                df = df.drop_duplicates(subset=["Date"], keep="last").sort_values("Date").reset_index(drop=True)
+        is_valid, validation_message = validate_ohlcv_data(df)
         if not is_valid:
-            st.error(f"Analysis Data validation failed: {validation_message}")
+            st.error(f"Chart Data validation failed: {validation_message}")
             return
-        performance_metrics["validation_seconds"] = time.perf_counter() - validation_started
-        performance_metrics["source_rows"] = int(len(stored_history))
+        performance_metrics["source_rows"] = int(source_rows)
         performance_metrics["valid_candles"] = int(len(analysis_history))
         performance_metrics["invalid_excluded"] = int(len(invalid_candles))
-        st.success(
-            f"Supabase থেকে {len(analysis_history):,} valid candles Load হয়েছে | "
-            f"Source rows: {len(stored_history):,} | Invalid excluded: {len(invalid_candles):,}"
+        st.caption(
+            f"Historical source: Supabase · Server cache (24h) | "
+            f"{len(analysis_history):,} valid candles | "
+            f"{len(invalid_candles):,} invalid excluded"
         )
-        st.caption(f"Date range: {analysis_history['Date'].min().date()} to {analysis_history['Date'].max().date()}")
-        df = analysis_history.copy()
+        st.caption(f"Date range: {df['Date'].min().date()} to {df['Date'].max().date()}")
         df["Date"] = pd.to_datetime(df["Date"], errors="coerce", utc=True).dt.tz_localize(None)
 
         # Indicator visibility is controlled by the in-chart Custom Indicators panel.
@@ -4732,7 +4754,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             "Daily": df.copy(),
             "Weekly": resample_ohlcv(df, "Weekly"),
             "Monthly": resample_ohlcv(df, "Monthly"),
-            "Half-Yearly": resample_ohlcv(df, "Half-Yearly"),
+            "Half-Yearly": _cached_resample_ohlcv(df, "Half-Yearly"),
             "Quarterly": resample_ohlcv(df, "Quarterly")
         }
         chart_df = chart_map[timeframe]
