@@ -4756,12 +4756,14 @@ def _cached_core_smc_zones(df):
 
 
 @st.cache_data(show_spinner=False)
-def _cached_smc_engine_pair(symbol, timeframe, df):
-    """Persist unchanged SMC engine outputs by symbol, timeframe and exact candle content."""
+def _streamlit_cached_smc_engine_pair(symbol, timeframe, df):
+    """Cache unchanged SMC outputs in Streamlit memory and Supabase persistent storage."""
     symbol = normalize_symbol(symbol)
+    _started = time.perf_counter()
     _t0 = time.perf_counter()
     data_hash = analysis_data_fingerprint(df)
     _fingerprint_s = time.perf_counter() - _t0
+    # These settings exactly match the parameters passed to both engines below.
     settings_hash = "structure-5-5-2-2-close-1.5|advanced-ob10-full-fvg0-eq0.15-disp1.5-v1"
     _cache_t0 = time.perf_counter()
     cached = load_persistent_analysis_cache(
@@ -4769,8 +4771,16 @@ def _cached_smc_engine_pair(symbol, timeframe, df):
     )
     _cache_s = time.perf_counter() - _cache_t0
     if cached is not None:
-        logging.info("SMC_DIAG stage=smc_engine_pair symbol=%s timeframe=%s cache=HIT fingerprint_s=%.3f cache_read_s=%.3f", symbol, timeframe, _fingerprint_s, _cache_s)
-        return cached
+        _execution_s = time.perf_counter() - _started
+        return cached[0], cached[1], {
+            "persistent_cache": "HIT",
+            "fingerprint_s": _fingerprint_s,
+            "persistent_read_s": _cache_s,
+            "structure_s": 0.0,
+            "advanced_s": 0.0,
+            "persistent_write_s": 0.0,
+            "inner_execution_s": _execution_s,
+        }
     _structure_t0 = time.perf_counter()
     structure = run_market_structure_engine(
         df, external_left=5, external_right=5, internal_left=2,
@@ -4789,8 +4799,40 @@ def _cached_smc_engine_pair(symbol, timeframe, df):
     save_persistent_analysis_cache(
         "smc_engine_pair", symbol, timeframe, data_hash, result, settings_hash
     )
-    logging.info("SMC_DIAG stage=smc_engine_pair symbol=%s timeframe=%s cache=MISS fingerprint_s=%.3f cache_read_s=%.3f structure_s=%.3f advanced_s=%.3f cache_write_s=%.3f", symbol, timeframe, _fingerprint_s, _cache_s, _structure_s, _advanced_s, time.perf_counter()-_save_t0)
-    return result
+    _write_s = time.perf_counter() - _save_t0
+    _execution_s = time.perf_counter() - _started
+    return structure, advanced, {
+        "persistent_cache": "MISS",
+        "fingerprint_s": _fingerprint_s,
+        "persistent_read_s": _cache_s,
+        "structure_s": _structure_s,
+        "advanced_s": _advanced_s,
+        "persistent_write_s": _write_s,
+        "inner_execution_s": _execution_s,
+    }
+
+
+def _cached_smc_engine_pair(symbol, timeframe, df):
+    """Expose whether the current request reused Streamlit memory or Supabase cache."""
+    _call_started = time.perf_counter()
+    structure, advanced, diag = _streamlit_cached_smc_engine_pair(symbol, timeframe, df)
+    _call_s = time.perf_counter() - _call_started
+    diag = dict(diag)
+    # A fast return carrying a much longer original execution time means
+    # Streamlit returned its in-memory cached result without executing the body.
+    if diag.get("inner_execution_s", 0.0) > max(1.0, _call_s * 5.0):
+        diag["cache_layer"] = "STREAMLIT_MEMORY_HIT"
+    else:
+        diag["cache_layer"] = "SUPABASE_" + str(diag.get("persistent_cache", "UNKNOWN"))
+    diag["request_seconds"] = _call_s
+    logging.info(
+        "SMC_DIAG stage=smc_engine_pair symbol=%s timeframe=%s layer=%s persistent=%s request_s=%.3f fingerprint_s=%.3f persistent_read_s=%.3f structure_s=%.3f advanced_s=%.3f persistent_write_s=%.3f",
+        normalize_symbol(symbol), timeframe, diag["cache_layer"], diag.get("persistent_cache"),
+        _call_s, diag.get("fingerprint_s", 0.0), diag.get("persistent_read_s", 0.0),
+        diag.get("structure_s", 0.0), diag.get("advanced_s", 0.0),
+        diag.get("persistent_write_s", 0.0)
+    )
+    return structure, advanced, diag
 
 
 
@@ -4952,10 +4994,11 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         engine_started = time.perf_counter()
         _diag("SMC Engine + Persistent Cache", "RUNNING", None, "Daily SMC result lookup / calculation")
         with st.spinner("Loading cached SMC results or calculating updated data..."):
-            structure, advanced = _cached_smc_engine_pair(symbol, "Daily", df)
+            structure, advanced, engine_cache_diag = _cached_smc_engine_pair(symbol, "Daily", df)
         engine_seconds = time.perf_counter() - engine_started
         _diag("SMC Engine + Persistent Cache", "COMPLETED", engine_seconds, "Daily SMC result ready")
         performance_metrics["smc_engine_seconds"] = engine_seconds
+        performance_metrics["smc_engine_cache"] = engine_cache_diag
         mtf_started = time.perf_counter()
         _diag("Multi-Timeframe Analysis", "RUNNING", None, "Existing MTF analysis")
         mtf_results = run_multi_timeframe_analysis(df)
@@ -4975,7 +5018,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         chart_structure, chart_advanced = structure, advanced
         if timeframe != "Daily":
             with st.spinner(f"Loading cached {timeframe} SMC results or calculating updated data..."):
-                chart_structure, chart_advanced = _cached_smc_engine_pair(
+                chart_structure, chart_advanced, chart_cache_diag = _cached_smc_engine_pair(
                     symbol, timeframe, chart_df
                 )
 
@@ -5007,6 +5050,31 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         )
         chart_seconds = time.perf_counter() - chart_started
         performance_metrics["chart_build_seconds"] = chart_seconds
+        _cache_rows = [{
+            "Calculation": "Daily SMC Engine",
+            "Cache Layer": engine_cache_diag.get("cache_layer", "UNKNOWN"),
+            "Persistent Cache": engine_cache_diag.get("persistent_cache", "UNKNOWN"),
+            "Request": f'{engine_cache_diag.get("request_seconds", 0.0):.2f}s',
+            "Fingerprint": f'{engine_cache_diag.get("fingerprint_s", 0.0):.2f}s',
+            "Supabase Read": f'{engine_cache_diag.get("persistent_read_s", 0.0):.2f}s',
+            "Structure": f'{engine_cache_diag.get("structure_s", 0.0):.2f}s',
+            "Advanced": f'{engine_cache_diag.get("advanced_s", 0.0):.2f}s',
+            "Supabase Write": f'{engine_cache_diag.get("persistent_write_s", 0.0):.2f}s',
+        }]
+        if timeframe != "Daily":
+            _cache_rows.append({
+                "Calculation": f"{timeframe} SMC Engine",
+                "Cache Layer": chart_cache_diag.get("cache_layer", "UNKNOWN"),
+                "Persistent Cache": chart_cache_diag.get("persistent_cache", "UNKNOWN"),
+                "Request": f'{chart_cache_diag.get("request_seconds", 0.0):.2f}s',
+                "Fingerprint": f'{chart_cache_diag.get("fingerprint_s", 0.0):.2f}s',
+                "Supabase Read": f'{chart_cache_diag.get("persistent_read_s", 0.0):.2f}s',
+                "Structure": f'{chart_cache_diag.get("structure_s", 0.0):.2f}s',
+                "Advanced": f'{chart_cache_diag.get("advanced_s", 0.0):.2f}s',
+                "Supabase Write": f'{chart_cache_diag.get("persistent_write_s", 0.0):.2f}s',
+            })
+        with st.expander("SMC Cache Diagnostics", expanded=True):
+            st.dataframe(pd.DataFrame(_cache_rows), use_container_width=True, hide_index=True)
         _diag("Chart Figure Build + Cache", "COMPLETED", chart_seconds, "Figure ready" if fig is not None else "Figure is empty")
         performance_metrics["server_total_seconds"] = time.perf_counter() - request_started
         events = chart_structure.get("external_events", pd.DataFrame()) if chart_structure else pd.DataFrame()
