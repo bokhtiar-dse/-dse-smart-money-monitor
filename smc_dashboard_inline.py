@@ -11,7 +11,7 @@ import json
 import time
 import uuid
 
-from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats, get_symbols_with_history)
+from storage import (storage_status, get_priority_symbols, set_priority_symbols, load_r2_history, save_r2_history, load_supabase_history, save_supabase_history, get_share_universe, upsert_share_universe, set_share_status, get_supabase_storage_stats, get_symbols_with_history, analysis_data_fingerprint, load_persistent_analysis_cache, save_persistent_analysis_cache)
 from data_quality import prepare_analysis_data, audit_trading_gaps
 from corporate_action_engine import adjust_ohlcv
 from strategy_engine import evaluate_symbol, rank_opportunities
@@ -4652,12 +4652,18 @@ def render_inline_smc_dashboard(symbol):
         st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
 
 
-@st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(show_spinner=False)
 def _load_prepared_smc_history_cached(symbol, raw):
-    """Cache validation and verified adjustments against the exact cached history frame."""
+    """Reuse validated/adjusted history from Supabase when the source candles match exactly."""
     symbol = normalize_symbol(symbol)
     if raw is None or raw.empty:
         return pd.DataFrame(), pd.DataFrame(), "No historical data available.", 0
+    data_hash = analysis_data_fingerprint(raw)
+    cached = load_persistent_analysis_cache(
+        "prepared_history", symbol, "Daily", data_hash, "verified-adjustments-v1"
+    )
+    if cached is not None:
+        return cached
     source_rows = int(len(raw))
     data = raw.copy()
     if "Date" not in data.columns:
@@ -4666,36 +4672,65 @@ def _load_prepared_smc_history_cached(symbol, raw):
     data = data.sort_values("Date").reset_index(drop=True)
     valid, invalid, error = separate_invalid_ohlc_candles(data)
     if error:
-        return pd.DataFrame(), invalid, error, source_rows
-    if valid.empty:
-        return pd.DataFrame(), invalid, "কোনো structurally valid OHLCV candle পাওয়া যায়নি।", source_rows
-    prepared, _, warning = apply_verified_data_rules(valid, symbol)
-    is_valid, message = validate_ohlcv_data(prepared)
-    if not is_valid:
-        return pd.DataFrame(), invalid, f"Analysis Data validation failed: {message}", source_rows
-    return prepared, invalid, warning, source_rows
+        result = (pd.DataFrame(), invalid, error, source_rows)
+    elif valid.empty:
+        result = (pd.DataFrame(), invalid, "কোনো structurally valid OHLCV candle পাওয়া যায়নি।", source_rows)
+    else:
+        prepared, _, warning = apply_verified_data_rules(valid, symbol)
+        is_valid, message = validate_ohlcv_data(prepared)
+        if not is_valid:
+            result = (pd.DataFrame(), invalid, f"Analysis Data validation failed: {message}", source_rows)
+        else:
+            result = (prepared, invalid, warning, source_rows)
+    save_persistent_analysis_cache(
+        "prepared_history", symbol, "Daily", data_hash, result, "verified-adjustments-v1"
+    )
+    return result
 
 
-@st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(show_spinner=False)
 def _cached_resample_ohlcv(df, timeframe):
-    """Cache deterministic chart resampling for unchanged prepared history."""
-    return resample_ohlcv(df, timeframe)
+    """Reuse persistent resampled candles for the exact prepared source frame."""
+    data_hash = analysis_data_fingerprint(df)
+    cached = load_persistent_analysis_cache(
+        "resampled_ohlcv", "*", timeframe, data_hash, "resample-v1"
+    )
+    if cached is not None:
+        return cached
+    result = resample_ohlcv(df, timeframe)
+    save_persistent_analysis_cache(
+        "resampled_ohlcv", "*", timeframe, data_hash, result, "resample-v1"
+    )
+    return result
 
 
-@st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(show_spinner=False)
 def _cached_core_smc_zones(df):
-    """Cache existing Core SMC detector output without changing its rules."""
-    return identify_supply_demand_zones(df)
+    """Persist the unchanged Core SMC detector output; detection rules are untouched."""
+    data_hash = analysis_data_fingerprint(df)
+    cached = load_persistent_analysis_cache(
+        "core_smc_zones", "*", "Daily", data_hash, "core-detector-current-v1"
+    )
+    if cached is not None:
+        return cached
+    result = identify_supply_demand_zones(df)
+    save_persistent_analysis_cache(
+        "core_smc_zones", "*", "Daily", data_hash, result, "core-detector-current-v1"
+    )
+    return result
 
 
-@st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(show_spinner=False)
 def _cached_smc_engine_pair(symbol, timeframe, df):
-    """Cache unchanged SMC engine outputs by symbol, timeframe, and exact OHLCV content.
-
-    Streamlit hashes the complete DataFrame argument. Any added, removed, or
-    modified candle therefore produces a new cache key automatically.
-    """
+    """Persist unchanged SMC engine outputs by symbol, timeframe and exact candle content."""
     symbol = normalize_symbol(symbol)
+    data_hash = analysis_data_fingerprint(df)
+    settings_hash = "structure-5-5-2-2-close-1.5|advanced-ob10-full-fvg0-eq0.15-disp1.5-v1"
+    cached = load_persistent_analysis_cache(
+        "smc_engine_pair", symbol, timeframe, data_hash, settings_hash
+    )
+    if cached is not None:
+        return cached
     structure = run_market_structure_engine(
         df, external_left=5, external_right=5, internal_left=2,
         internal_right=2, break_method="Close", displacement_multiplier=1.5
@@ -4705,7 +4740,11 @@ def _cached_smc_engine_pair(symbol, timeframe, df):
         fvg_minimum_percent=0.0, equal_tolerance=0.15,
         displacement_multiplier=1.5
     )
-    return structure, advanced
+    result = (structure, advanced)
+    save_persistent_analysis_cache(
+        "smc_engine_pair", symbol, timeframe, data_hash, result, settings_hash
+    )
+    return result
 
 
 def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None):
@@ -4716,7 +4755,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
     """
     symbol = normalize_symbol(symbol)
     request_started = time.perf_counter()
-    performance_metrics = {"cache_policy": "History + SMC cache · symbol/timeframe/data fingerprint · 24h"}
+    performance_metrics = {"cache_policy": "Supabase persistent + Streamlit memory cache · exact data fingerprint · no time expiry"}
     try:
         storage = storage_status()
         if not storage.get("supabase"):
@@ -4750,7 +4789,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         performance_metrics["valid_candles"] = int(len(analysis_history))
         performance_metrics["invalid_excluded"] = int(len(invalid_candles))
         st.caption(
-            f"Historical source: Supabase · History + SMC result cache (24h, automatic data-change refresh) | "
+            f"Historical source: Supabase · persistent analysis cache (data-change refresh, no TTL) | "
             f"{len(analysis_history):,} valid candles | "
             f"{len(invalid_candles):,} invalid excluded"
         )
