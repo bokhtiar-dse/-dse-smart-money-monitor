@@ -4652,10 +4652,9 @@ def render_inline_smc_dashboard(symbol):
 
 
 @st.cache_data(ttl=86400, show_spinner=False)
-def _load_prepared_smc_history_cached(symbol):
-    """Cache immutable Supabase history after validation and verified adjustments."""
+def _load_prepared_smc_history_cached(symbol, raw):
+    """Cache validation and verified adjustments against the exact cached history frame."""
     symbol = normalize_symbol(symbol)
-    raw = load_supabase_history(symbol)
     if raw is None or raw.empty:
         return pd.DataFrame(), pd.DataFrame(), "No historical data available.", 0
     source_rows = int(len(raw))
@@ -4703,7 +4702,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             st.error("Supabase connection পাওয়া যায়নি। Historical Data Load করা সম্ভব হয়নি।")
             return
         history_started = time.perf_counter()
-        analysis_history, invalid_candles, data_warning, source_rows = _load_prepared_smc_history_cached(symbol)
+        raw_history = load_supabase_history(symbol)
+        analysis_history, invalid_candles, data_warning, source_rows = _load_prepared_smc_history_cached(symbol, raw_history)
         performance_metrics["history_load_and_prepare_seconds"] = time.perf_counter() - history_started
         if analysis_history is None or analysis_history.empty:
             st.error(f"{symbol}: {data_warning or 'Supabase-এ Historical OHLCV Data পাওয়া যায়নি।'}")
@@ -4752,10 +4752,10 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         )
         chart_map = {
             "Daily": df.copy(),
-            "Weekly": resample_ohlcv(df, "Weekly"),
-            "Monthly": resample_ohlcv(df, "Monthly"),
+            "Weekly": _cached_resample_ohlcv(df, "Weekly"),
+            "Monthly": _cached_resample_ohlcv(df, "Monthly"),
             "Half-Yearly": _cached_resample_ohlcv(df, "Half-Yearly"),
-            "Quarterly": resample_ohlcv(df, "Quarterly")
+            "Quarterly": _cached_resample_ohlcv(df, "Quarterly")
         }
         chart_df = chart_map[timeframe]
         if chart_df is None or chart_df.empty or len(chart_df) < 15:
