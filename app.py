@@ -831,7 +831,39 @@ else:
         if _feed_error:
             st.caption(f"Live Feed · {_symbol} · Error: {_feed_error} · Checked {_checked_at} (Dhaka)")
         elif _feed is None or _feed.empty:
-            st.caption(f"Live Feed · {_symbol} · No verified live quote / same-day Open · Checked {_checked_at} (Dhaka)")
+            _attrs = getattr(_feed, "attrs", {}) if _feed is not None else {}
+            _quote = _attrs.get("live_quote")
+            _live_status = _attrs.get("live_status", "No verified live quote is available.")
+            if _quote:
+                _quote_record = {
+                    "type": "quote",
+                    "symbol": str(_symbol).strip().upper(),
+                    "date": str(_quote["date"]),
+                    "ltp": float(_quote["ltp"]),
+                    "high": float(_quote["high"]),
+                    "low": float(_quote["low"]),
+                    "volume": float(_quote["volume"]),
+                    "updated_at": _checked_at,
+                }
+                _quote_payload = _live_json.dumps(_quote_record, separators=(",", ":"))
+                _channel = "dse-smc-live-" + str(_symbol).strip().upper()
+                _components.html(
+                    "<script>(function(){try{const c=new BroadcastChannel("
+                    + _live_json.dumps(_channel)
+                    + ");c.postMessage("
+                    + _quote_payload
+                    + ");c.close();}catch(e){}})();</script>",
+                    height=1,
+                    scrolling=False,
+                )
+                st.caption(
+                    f"Live Quote · {_symbol} · LTP {_quote_record['ltp']:.2f} · "
+                    f"High {_quote_record['high']:.2f} · Low {_quote_record['low']:.2f} · "
+                    f"Volume {_quote_record['volume']:,.0f} · {_live_status} · "
+                    f"Checked {_checked_at} (Dhaka)"
+                )
+            else:
+                st.caption(f"Live Feed · {_symbol} · {_live_status} · Checked {_checked_at} (Dhaka)")
         else:
             _row = _feed.iloc[-1]
             _live_record = {
