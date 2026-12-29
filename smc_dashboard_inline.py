@@ -4835,11 +4835,16 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             return
         _diag("Supabase Connection", "COMPLETED", time.perf_counter() - _stage_started, "Connected")
         history_started = time.perf_counter()
-        _diag("Historical Data + Prepared Cache", "RUNNING", None, "Supabase history + prepared-history cache")
+        _diag("Supabase Historical Fetch", "RUNNING", None, "Permanent OHLCV history + source revision check")
         raw_history = load_supabase_history(symbol)
+        _history_seconds = time.perf_counter() - history_started
+        _diag("Supabase Historical Fetch", "COMPLETED", _history_seconds, f"{len(raw_history):,} source rows")
+        prepared_started = time.perf_counter()
+        _diag("Prepared History Cache", "RUNNING", None, "Fingerprint lookup / validation / adjustment")
         analysis_history, invalid_candles, data_warning, source_rows = _load_prepared_smc_history_cached(symbol, raw_history)
-        performance_metrics["history_load_and_prepare_seconds"] = time.perf_counter() - history_started
-        _diag("Historical Data + Prepared Cache", "COMPLETED", performance_metrics["history_load_and_prepare_seconds"], f"{len(raw_history):,} source rows · {len(analysis_history):,} valid")
+        _prepared_seconds = time.perf_counter() - prepared_started
+        performance_metrics["history_load_and_prepare_seconds"] = _history_seconds + _prepared_seconds
+        _diag("Prepared History Cache", "COMPLETED", _prepared_seconds, f"{len(analysis_history):,} valid · {len(invalid_candles):,} excluded")
         if analysis_history is None or analysis_history.empty:
             st.error(f"{symbol}: {data_warning or 'Supabase-এ Historical OHLCV Data পাওয়া যায়নি।'}")
             return
@@ -4976,20 +4981,24 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         if fig is not None:
             try:
                 from storage import get_chart_drawings
+                _drawing_started = time.perf_counter()
+                _diag("Drawing Load", "RUNNING", None, "Supabase saved drawings")
                 try:
                     saved_drawings_json = get_chart_drawings(symbol, timeframe)
+                    _diag("Drawing Load", "COMPLETED", time.perf_counter() - _drawing_started, "Saved drawings fetched")
                 except Exception as drawing_load_error:
                     saved_drawings_json = None
+                    _diag("Drawing Load", "FAILED", time.perf_counter() - _drawing_started, str(drawing_load_error)[:180])
                     st.warning(f"Supabase Drawing Load হয়নি: {drawing_load_error}")
                 _render_started = time.perf_counter()
-                _diag("Drawing Load + Chart Render", "RUNNING", None, "Supabase drawings + browser chart component")
+                _diag("Chart Component Render", "RUNNING", None, "Emitting chart component to browser")
                 chart_event = render_lightweight_chart(
                     fig, symbol, timeframe, height=690, share_rows=share_rows,
                     performance=performance_metrics,
                     saved_drawings_json=saved_drawings_json,
                     live_candle=live_candle
                 )
-                _diag("Drawing Load + Chart Render", "COMPLETED", time.perf_counter() - _render_started, "Chart component emitted; browser display may continue")
+                _diag("Chart Component Render", "COMPLETED", time.perf_counter() - _render_started, "Component emitted; browser display may continue")
                 _diag("Advanced SMC Chart", "COMPLETED", time.perf_counter() - request_started, "Server-side chart preparation completed")
                 return chart_event
             except Exception as renderer_error:
