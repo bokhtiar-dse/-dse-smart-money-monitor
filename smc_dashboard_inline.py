@@ -3105,7 +3105,8 @@ def create_smc_chart(
     show_weekly_structure=False,
     show_monthly_structure=False,
     chart_timeframe="Daily",
-    chart_bars=None
+    chart_bars=None,
+    zone_test_statuses=None
 ):
     """Render a readable chart; calculations still use the full history."""
     if df is None or df.empty:
@@ -3303,7 +3304,12 @@ def create_smc_chart(
             ).dt.tz_convert(None)
             visible_core_zones = core_zones[
                 zone_dates_utc.between(chart_start_utc, chart_end_utc)
-            ].tail(20)
+            ]
+            if zone_test_statuses is not None:
+                visible_core_zones = visible_core_zones[
+                    visible_core_zones["Test Status"].isin(zone_test_statuses)
+                ]
+            visible_core_zones = visible_core_zones.tail(20)
             for _, zone in visible_core_zones.iterrows():
                 is_demand = str(zone["Zone Type"]).strip().lower() == "demand"
                 zone_color = "#2E8B57" if is_demand else "#C62828"
@@ -3890,6 +3896,22 @@ def run_final_smc_dashboard(df, symbol):
                 value=default_value,
                 key=f"chart_{selected_chart_timeframe.lower()}_{key_name}"
             )
+            if label == "Demand / Supply Zones" and selected_indicators[label]:
+                st.caption("Zone Test Status — show")
+                zone_status_options = [
+                    "Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"
+                ]
+                selected_zone_statuses = [
+                    status for status in zone_status_options
+                    if st.checkbox(
+                        status,
+                        value=True,
+                        key=(
+                            f"chart_{selected_chart_timeframe.lower()}_zone_status_"
+                            f"{status.lower().replace(' ', '_')}"
+                        )
+                    )
+                ]
 
     chart_data_map = {
         "Daily": df.copy(),
@@ -3962,7 +3984,11 @@ def run_final_smc_dashboard(df, symbol):
         show_weekly_structure=False,
         show_monthly_structure=False,
         chart_timeframe=selected_chart_timeframe,
-        chart_bars=chart_bars
+        chart_bars=chart_bars,
+        zone_test_statuses=(
+            selected_zone_statuses
+            if selected_indicators["Demand / Supply Zones"] else None
+        )
     )
 
     smc_chart_seconds = time.perf_counter() - smc_chart_started
