@@ -2465,13 +2465,21 @@ def resample_ohlcv(df, timeframe="Weekly"):
     result = result.dropna(subset=["Open", "High", "Low", "Close"])
     return result.reset_index()
 
-@st.cache_data(ttl=86400, show_spinner=False)
+@st.cache_data(show_spinner=False)
 def run_multi_timeframe_analysis(df):
 
     results = {}
 
     if df is None or df.empty:
         return results
+
+    data_hash = analysis_data_fingerprint(df)
+    cached = load_persistent_analysis_cache(
+        "multi_timeframe_analysis", "*", "Daily-Weekly-Monthly",
+        data_hash, "mtf-structure-5-5-2-2-close-v1"
+    )
+    if cached is not None:
+        return cached
 
     timeframe_data = {
 
@@ -2546,6 +2554,10 @@ def run_multi_timeframe_analysis(df):
 
         }
 
+    save_persistent_analysis_cache(
+        "multi_timeframe_analysis", "*", "Daily-Weekly-Monthly",
+        data_hash, results, "mtf-structure-5-5-2-2-close-v1"
+    )
     return results
 
 @st.cache_data(ttl=3600, show_spinner=False)
@@ -4747,6 +4759,40 @@ def _cached_smc_engine_pair(symbol, timeframe, df):
     return result
 
 
+def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, advanced, chart_bars):
+    """Persist the expensive Plotly chart build for an exact data/version/settings combination."""
+    import plotly.io as pio
+    source_hash = analysis_data_fingerprint(source_df)
+    chart_hash = analysis_data_fingerprint(chart_df)
+    data_hash = f"{source_hash}:{chart_hash}"
+    settings_hash = f"plotly-chart-v1|{timeframe}|bars={int(chart_bars)}"
+    cached_json = load_persistent_analysis_cache(
+        "chart_figure", normalize_symbol(symbol), timeframe, data_hash, settings_hash
+    )
+    if cached_json is not None:
+        try:
+            return pio.from_json(cached_json)
+        except Exception:
+            pass
+    figure = create_smc_chart(
+        chart_df, symbol, structure, advanced,
+        show_swings=True, show_structure=True,
+        show_bos=True, show_choch_mss=True,
+        show_order_blocks=True, show_fvg=True,
+        show_liquidity=True, show_volume=True, htf_zones=None,
+        show_weekly_zones=False, show_monthly_zones=False,
+        mtf_results=None, show_weekly_structure=False,
+        show_monthly_structure=False, chart_timeframe=timeframe,
+        chart_bars=chart_bars
+    )
+    if figure is not None:
+        save_persistent_analysis_cache(
+            "chart_figure", normalize_symbol(symbol), timeframe,
+            data_hash, figure.to_json(), settings_hash
+        )
+    return figure
+
+
 def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None):
     """Render the Advanced SMC Chart with a caller-supplied provisional candle.
 
@@ -4865,16 +4911,9 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         )
 
         chart_started = time.perf_counter()
-        fig = create_smc_chart(
-            chart_df, symbol, chart_structure, chart_advanced,
-            show_swings=True, show_structure=True,
-            show_bos=True, show_choch_mss=True,
-            show_order_blocks=True, show_fvg=True,
-            show_liquidity=True, show_volume=True, htf_zones=None,
-            show_weekly_zones=False, show_monthly_zones=False,
-            mtf_results=None, show_weekly_structure=False,
-            show_monthly_structure=False, chart_timeframe=timeframe,
-            chart_bars=chart_bars
+        fig = _cached_smc_chart_figure(
+            symbol, timeframe, df, chart_df,
+            chart_structure, chart_advanced, chart_bars
         )
         chart_seconds = time.perf_counter() - chart_started
         performance_metrics["chart_build_seconds"] = chart_seconds
