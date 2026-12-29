@@ -4775,21 +4775,22 @@ def _cached_smc_confluence(symbol, timeframe, structure, advanced, current_price
     return result
 
 
-def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, advanced, chart_bars):
-    """Persist the expensive Plotly chart build for an exact data/version/settings combination."""
+def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, advanced, chart_bars, persist=True):
+    """Persist stable Plotly chart builds; skip persistence for changing provisional live candles."""
     import plotly.io as pio
     source_hash = analysis_data_fingerprint(source_df)
     chart_hash = analysis_data_fingerprint(chart_df)
     data_hash = f"{source_hash}:{chart_hash}"
     settings_hash = f"plotly-chart-v1|{timeframe}|bars={int(chart_bars)}"
-    cached_json = load_persistent_analysis_cache(
-        "chart_figure", normalize_symbol(symbol), timeframe, data_hash, settings_hash
-    )
-    if cached_json is not None:
-        try:
-            return pio.from_json(cached_json)
-        except Exception:
-            pass
+    if persist:
+        cached_json = load_persistent_analysis_cache(
+            "chart_figure", normalize_symbol(symbol), timeframe, data_hash, settings_hash
+        )
+        if cached_json is not None:
+            try:
+                return pio.from_json(cached_json)
+            except Exception:
+                pass
     figure = create_smc_chart(
         chart_df, symbol, structure, advanced,
         show_swings=True, show_structure=True,
@@ -4801,7 +4802,7 @@ def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, 
         show_monthly_structure=False, chart_timeframe=timeframe,
         chart_bars=chart_bars
     )
-    if figure is not None:
+    if figure is not None and persist:
         save_persistent_analysis_cache(
             "chart_figure", normalize_symbol(symbol), timeframe,
             data_hash, figure.to_json(), settings_hash
@@ -4929,7 +4930,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         chart_started = time.perf_counter()
         fig = _cached_smc_chart_figure(
             symbol, timeframe, df, chart_df,
-            chart_structure, chart_advanced, chart_bars
+            chart_structure, chart_advanced, chart_bars,
+            persist=(live_candle is None or live_candle.empty)
         )
         chart_seconds = time.perf_counter() - chart_started
         performance_metrics["chart_build_seconds"] = chart_seconds
