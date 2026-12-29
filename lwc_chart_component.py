@@ -27,7 +27,7 @@ _HTML = r"""
 #lwc #chart{height:100%;width:100%}
 #lwc .workspace{position:relative}
 #lwc #performance-panel{display:none;position:absolute;z-index:12;top:8px;right:8px;width:270px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);color:#f3f4f6;border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
-#lwc #indicators-panel{display:none;position:absolute;z-index:13;top:8px;left:8px;width:245px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
+#lwc #indicators-panel{display:none;position:absolute;z-index:13;top:8px;left:8px;width:245px;max-width:calc(100% - 16px);box-sizing:border-box;background:rgba(21,27,37,.97);color:#f3f4f6;border:1px solid #465164;border-radius:7px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);font-size:12px}
 #lwc #indicators-panel.open{display:block}
 #lwc #indicators-panel header{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:8px}
 #lwc .indicator-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px;border-top:1px solid #303a49}
