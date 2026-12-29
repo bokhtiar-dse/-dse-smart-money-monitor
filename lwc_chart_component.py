@@ -148,6 +148,7 @@ vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba
 // chart instance is updated in place; historical candles and SMC overlays stay intact.
 const liveChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("dse-smc-live-"+String(p.symbol).toUpperCase()):null;
 let previousLive=p.live_candle?{...p.live_candle}:null;
+let liveQuoteLine=null;
 function livePeriodKey(stamp,tf){
  const d=new Date(time(stamp)*1000);
  if(!Number.isFinite(d.getTime()))return "";
@@ -164,6 +165,18 @@ if(liveChannel){
  liveChannel.onmessage=event=>{
   const row=event.data||{};
   if(String(row.symbol||"").toUpperCase()!==String(p.symbol).toUpperCase())return;
+  if(row.type==="quote"){
+   const quoteValues=[row.ltp,row.high,row.low,row.volume].map(Number);
+   if(!Number.isFinite(time(row.date))||!quoteValues.every(Number.isFinite)||quoteValues[0]<=0||quoteValues[1]<quoteValues[0]||quoteValues[2]>quoteValues[0]||quoteValues[1]<quoteValues[2]||quoteValues[3]<0)return;
+   if(liveQuoteLine)candle.removePriceLine(liveQuoteLine);
+   liveQuoteLine=candle.createPriceLine({
+    price:quoteValues[0],color:"#1565C0",lineWidth:2,lineStyle:2,
+    axisLabelVisible:true,title:"LIVE LTP"
+   });
+   status.textContent=String(p.symbol)+" · Live Quote "+String(row.date)+" · LTP "+quoteValues[0].toFixed(2)+" · "+String(row.updated_at||"updated");
+   return;
+  }
+  if(liveQuoteLine){candle.removePriceLine(liveQuoteLine);liveQuoteLine=null;}
   const t=time(row.date), values=[row.open,row.high,row.low,row.close,row.volume].map(Number);
   if(!Number.isFinite(t)||!values.every(Number.isFinite)||values[0]<=0||values[1]<Math.max(values[0],values[3])||values[2]>Math.min(values[0],values[3])||values[4]<0)return;
   const last=bars[bars.length-1], targetKey=livePeriodKey(t,p.timeframe);
