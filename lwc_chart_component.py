@@ -158,7 +158,8 @@ function indicatorGroup(name){
 chart.priceScale("volume").applyOptions({scaleMargins:{top:.82,bottom:0}});
 const dm=new DrawingManager(chart,candle,{bars:()=>bars,magnet:"weak",touchHitTolerance:18,interactive:true,dragToPlace:true,stayInDrawingMode:true});
 const key="dse-smc-drawings:"+p.symbol+":"+p.timeframe;
-try{dm.importJSON(localStorage.getItem(key)||"[]")}catch(e){}
+const serverDrawings=p.saved_drawings_json;
+try{dm.importJSON(serverDrawings!==null&&serverDrawings!==undefined?serverDrawings:(localStorage.getItem(key)||"[]"))}catch(e){try{dm.importJSON("[]")}catch(ignore){}}
 // Older builds stored auto-generated SMC zone rectangles as manual drawings.
 // Remove only rectangles matching current zone coordinates; keep user drawings.
 try{
@@ -180,7 +181,17 @@ try{
  stale.forEach(d=>dm.remove(d.id));
  if(stale.length)localStorage.setItem(key,dm.exportJSON());
 }catch(e){}
-dm.on("change",()=>{try{localStorage.setItem(key,dm.exportJSON())}catch(e){};status.textContent="Drawing saved · "+dm.drawings().length+" drawing(s)";});
+let saveTimer=null;
+function queueSupabaseDrawingSave(){
+ const snapshot=dm.exportJSON();
+ try{localStorage.setItem(key,snapshot)}catch(e){}
+ if(saveTimer)clearTimeout(saveTimer);
+ saveTimer=setTimeout(()=>{
+  window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:setComponentValue",value:{type:"save_drawings",symbol:String(p.symbol).toUpperCase(),timeframe:String(p.timeframe),drawing_json:snapshot,save_id:String(Date.now())+"-"+Math.random().toString(36).slice(2)},dataType:"json"},"*");
+  status.textContent="Saving drawings to Supabase…";
+ },700);
+}
+dm.on("change",()=>{queueSupabaseDrawingSave();status.textContent="Drawing changed · "+dm.drawings().length+" drawing(s)";});
 const toolSelect=document.getElementById("tool");
 const toolName=()=>toolSelect.options[toolSelect.selectedIndex]?.text||"Cursor / Pan";
 dm.on("tool",()=>{status.textContent="Drawing tool: "+toolName()+" · Ready — click/drag on chart";});
@@ -222,6 +233,7 @@ function restoreDrawingSnapshot(snapshot){
  try{
   dm.importJSON(snapshot);
   localStorage.setItem(key,dm.exportJSON());
+  queueSupabaseDrawingSave();
  }finally{historyApplying=false;updateHistoryButtons()}
 }
 undoBtn.onclick=()=>{
@@ -541,7 +553,7 @@ def _as_values(value):
     return list(value)
 
 
-def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None, performance=None):
+def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None, performance=None, saved_drawings_json=None):
     if fig is None:
         return
 
@@ -699,6 +711,7 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         "annotations": chart_annotations,
         "shares": share_rows or [],
         "performance": performance or {},
+        "saved_drawings_json": saved_drawings_json,
     }
     html = _HTML.replace(
         "__PAYLOAD__",
