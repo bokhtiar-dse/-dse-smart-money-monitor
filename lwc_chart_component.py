@@ -695,7 +695,7 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
             except (TypeError, ValueError):
                 vol = 0.0
             bars.append({
-                "time": str(stamp),
+                "time": pd.to_datetime(stamp, errors="raise").strftime("%Y-%m-%d"),
                 "open": op,
                 "high": hi,
                 "low": lo,
