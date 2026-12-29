@@ -147,7 +147,12 @@ function time(v){
  if(/^\d{10,13}$/.test(s)){
   const n=Number(s);return Math.floor(s.length>=13?n/1000:n);
  }
- const normalized=/^\d{4}-\d{2}-\d{2}$/.test(s)?s+"T00:00:00Z":s;
+ // Python/pandas timestamps commonly arrive as "YYYY-MM-DD HH:mm:ss".
+ // Firefox may reject that space-separated form even though Chromium accepts it.
+ let normalized=/^\d{4}-\d{2}-\d{2}$/.test(s)?s+"T00:00:00Z":s;
+ normalized=normalized.replace(/^(\d{4}-\d{2}-\d{2})\s+(\d{2}:\d{2}:\d{2}(?:\.\d+)?)/,"$1T$2");
+ // Treat timezone-naive ISO date-times as UTC, matching the date-only path above.
+ if(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(normalized))normalized+="Z";
  const ms=Date.parse(normalized);
  return Number.isFinite(ms)?Math.floor(ms/1000):NaN;
 }
