@@ -842,7 +842,9 @@ else:
                     "ltp": float(_quote["ltp"]),
                     "high": float(_quote["high"]),
                     "low": float(_quote["low"]),
-                    "volume": float(_quote["volume"]),
+                    "volume": float(_quote["volume"]) if _quote.get("volume") is not None else None,
+                    "trade_count": _quote.get("trade_count"),
+                    "traded_value": _quote.get("traded_value"),
                     "updated_at": _checked_at,
                 }
                 _quote_payload = _live_json.dumps(_quote_record, separators=(",", ":"))
@@ -859,8 +861,10 @@ else:
                 st.caption(
                     f"Live Quote · {_symbol} · LTP {_quote_record['ltp']:.2f} · "
                     f"High {_quote_record['high']:.2f} · Low {_quote_record['low']:.2f} · "
-                    f"Volume {_quote_record['volume']:,.0f} · {_live_status} · "
-                    f"Checked {_checked_at} (Dhaka)"
+                    + (f"Volume {_quote_record['volume']:,.0f} · " if _quote_record["volume"] is not None else "")
+                    + (f"Trades {_quote_record['trade_count']} · " if _quote_record["trade_count"] is not None else "")
+                    + (f"Traded Value {_quote_record['traded_value']:,.0f} · " if _quote_record["traded_value"] is not None else "")
+                    + f"{_live_status} · Checked {_checked_at} (Dhaka)"
                 )
             else:
                 st.caption(f"Live Feed · {_symbol} · {_live_status} · Checked {_checked_at} (Dhaka)")
