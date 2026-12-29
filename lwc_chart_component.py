@@ -144,6 +144,26 @@ const candle=chart.addSeries(CandlestickSeries,{upColor:"#00A878",downColor:"#D3
 candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
 const vol=chart.addSeries(HistogramSeries,{priceScaleId:"volume",priceFormat:{type:"volume"},lastValueVisible:false,priceLineVisible:false});
 vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"})));
+// Live quote updates arrive independently of Streamlit reruns. This updates
+// only the provisional Daily candle; historical bars and SMC overlays stay intact.
+const liveChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("dse-smc-live-"+String(p.symbol).toUpperCase()):null;
+if(liveChannel){
+ liveChannel.onmessage=event=>{
+  const row=event.data||{};
+  if(String(row.symbol||"").toUpperCase()!==String(p.symbol).toUpperCase())return;
+  if(String(p.timeframe)!=="Daily")return;
+  const t=time(row.date), values=[row.open,row.high,row.low,row.close,row.volume].map(Number);
+  if(!Number.isFinite(t)||!values.every(Number.isFinite)||values[0]<=0||values[1]<Math.max(values[0],values[3])||values[2]>Math.min(values[0],values[3])||values[4]<0)return;
+  const liveBar={time:t,open:values[0],high:values[1],low:values[2],close:values[3],volume:values[4]};
+  const last=bars[bars.length-1];
+  if(last&&t<last.time)return;
+  if(last&&t===last.time)bars[bars.length-1]=liveBar;else bars.push(liveBar);
+  candle.update({time:t,open:liveBar.open,high:liveBar.high,low:liveBar.low,close:liveBar.close});
+  vol.update({time:t,value:liveBar.volume,color:liveBar.close>=liveBar.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"});
+  status.textContent=String(p.symbol)+" · Live · "+String(row.updated_at||"updated");
+  if(typeof drawOverlayLabels==="function")drawOverlayLabels();
+ };
+}
 const indicatorSeries={BOS:[],CHoCH:[],zones:[],swings:[],fvg:[],liquidity:[]};
 function indicatorGroup(name){
  const n=String(name||"").toUpperCase();
@@ -555,7 +575,7 @@ def _as_values(value):
     return list(value)
 
 
-def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None, performance=None, saved_drawings_json=None):
+def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None, performance=None, saved_drawings_json=None, live_candle=None):
     if fig is None:
         return
 
@@ -702,9 +722,27 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         else:
             passthrough_shapes.append(shape)
 
+    live_candle_payload = None
+    if live_candle is not None and not live_candle.empty:
+        try:
+            _live_row = live_candle.iloc[-1]
+            _live_date = pd.to_datetime(_live_row.get("Date"), utc=True, errors="coerce")
+            if pd.notna(_live_date):
+                live_candle_payload = {
+                    "date": _live_date.strftime("%Y-%m-%d"),
+                    "open": float(_live_row["Open"]),
+                    "high": float(_live_row["High"]),
+                    "low": float(_live_row["Low"]),
+                    "close": float(_live_row["Close"]),
+                    "volume": float(_live_row["Volume"]),
+                }
+        except (KeyError, TypeError, ValueError):
+            live_candle_payload = None
+
     payload = {
         "symbol": str(symbol),
         "timeframe": str(timeframe),
+        "live_candle": live_candle_payload,
         "bars": bars,
         "traces": overlay_traces,
         "shapes": passthrough_shapes,
