@@ -166,8 +166,8 @@ if(liveChannel){
   const row=event.data||{};
   if(String(row.symbol||"").toUpperCase()!==String(p.symbol).toUpperCase())return;
   if(row.type==="quote"){
-   const quoteValues=[row.ltp,row.high,row.low,row.volume].map(Number);
-   if(!Number.isFinite(time(row.date))||!quoteValues.every(Number.isFinite)||quoteValues[0]<=0||quoteValues[1]<quoteValues[0]||quoteValues[2]>quoteValues[0]||quoteValues[1]<quoteValues[2]||quoteValues[3]<0)return;
+   const quoteValues=[row.ltp,row.high,row.low].map(Number);
+   if(!Number.isFinite(time(row.date))||!quoteValues.every(Number.isFinite)||quoteValues[0]<=0||quoteValues[1]<quoteValues[0]||quoteValues[2]>quoteValues[0]||quoteValues[1]<quoteValues[2])return;
    if(liveQuoteLine)candle.removePriceLine(liveQuoteLine);
    liveQuoteLine=candle.createPriceLine({
     price:quoteValues[0],color:"#1565C0",lineWidth:2,lineStyle:2,
