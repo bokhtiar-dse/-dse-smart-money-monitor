@@ -136,7 +136,8 @@ def save_supabase_history(symbol,df):
  for i in range(0,len(records),500):
   c.table("daily_candles").upsert(records[i:i+500],on_conflict="symbol,trade_date").execute()
  # Invalidate only this symbol's cached history after a successful write.
- _load_supabase_history_cached.clear()\n _supabase_history_source_version.clear()
+ _load_supabase_history_cached.clear()
+ _supabase_history_source_version.clear()
  return len(records)
 
 
