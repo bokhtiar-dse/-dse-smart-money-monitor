@@ -72,8 +72,8 @@ def save_r2_history(symbol,df):
   c.put_object(Bucket=b,Key=key,Body=gzip.compress(merged.to_csv(index=False).encode()),ContentType="application/gzip")
  return len(d)
 @st.cache_data(ttl=86400, show_spinner=False)
-def _load_supabase_history_cached(symbol):
- """Fetch one symbol's permanent OHLCV history; cached for 24 hours."""
+def _load_supabase_history_cached(symbol, source_version):
+ """Fetch permanent OHLCV history; a changed source signature creates a fresh cache key."""
  client=supabase_client()
  if client is None: return pd.DataFrame(columns=COLUMNS)
  rows=[]
@@ -87,9 +87,35 @@ def _load_supabase_history_cached(symbol):
  if not rows: return pd.DataFrame(columns=COLUMNS)
  return normalise(pd.DataFrame(rows).rename(columns={"trade_date":"Date","open":"Open","high":"High","low":"Low","close":"Close","volume":"Volume"}))
 
+
+@st.cache_data(ttl=30, show_spinner=False)
+def _supabase_history_source_version(symbol):
+ """Cheap source signature: exact row count plus latest stored candle values/date."""
+ client=supabase_client()
+ if client is None:
+  return "supabase-unavailable"
+ try:
+  latest=client.table("daily_candles").select(
+   "trade_date,open,high,low,close,volume"
+  ).eq("symbol",symbol).order("trade_date",desc=True).limit(1).execute()
+  count=client.table("daily_candles").select(
+   "trade_date",count="exact",head=True
+  ).eq("symbol",symbol).execute()
+  row=(latest.data or [{}])[0]
+  return json.dumps({
+   "count":getattr(count,"count",None),
+   "latest":{k:row.get(k) for k in ("trade_date","open","high","low","close","volume")}
+  },sort_keys=True,default=str,separators=(",",":"))
+ except Exception as error:
+  logging.warning("Supabase history version check skipped for %s: %s",symbol,error)
+  return "version-check-unavailable"
+
+
 def load_supabase_history(symbol):
- """Return cached historical candles using a normalized symbol cache key."""
- return _load_supabase_history_cached(str(symbol).strip().upper())
+ """Reuse history until its source signature changes; check for new/changed latest candles every 30s."""
+ normalized=str(symbol).strip().upper()
+ version=_supabase_history_source_version(normalized)
+ return _load_supabase_history_cached(normalized,version)
 
 def save_supabase_history(symbol,df):
  c=supabase_client()
@@ -100,7 +126,7 @@ def save_supabase_history(symbol,df):
  for i in range(0,len(records),500):
   c.table("daily_candles").upsert(records[i:i+500],on_conflict="symbol,trade_date").execute()
  # Invalidate only this symbol's cached history after a successful write.
- _load_supabase_history_cached.clear(symbol)
+ _load_supabase_history_cached.clear()\n _supabase_history_source_version.clear()
  return len(records)
 
 
