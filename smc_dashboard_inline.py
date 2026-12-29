@@ -4802,6 +4802,22 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
                     equal_tolerance=0.15, displacement_multiplier=1.5
                 )
 
+        # Diagnostics separate Core SMC detection from chart rendering.
+        # These counts are read-only and do not modify any detector rules.
+        _external_events = structure.get("external_events", pd.DataFrame()) if structure else pd.DataFrame()
+        _internal_events = structure.get("internal_events", pd.DataFrame()) if structure else pd.DataFrame()
+        _order_blocks = chart_advanced.get("order_blocks", pd.DataFrame()) if chart_advanced else pd.DataFrame()
+        _fvgs = chart_advanced.get("fvgs", pd.DataFrame()) if chart_advanced else pd.DataFrame()
+        _core_zone_diagnostics = _cached_core_smc_zones(df)
+        st.caption(
+            "SMC Core diagnostics — "
+            f"External structure events: {len(_external_events):,} | "
+            f"Internal structure events: {len(_internal_events):,} | "
+            f"Order Blocks: {len(_order_blocks):,} | "
+            f"FVG: {len(_fvgs):,} | "
+            f"Core Demand/Supply zones: {len(_core_zone_diagnostics) if _core_zone_diagnostics is not None else 0:,}"
+        )
+
         chart_started = time.perf_counter()
         fig = create_smc_chart(
             chart_df, symbol, chart_structure, chart_advanced,
