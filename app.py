@@ -828,6 +828,28 @@ else:
             _quote = {"symbol": _symbol, "status": "UNAVAILABLE", "reason": str(_exc)[:160]}
         _quote = _quote or {"symbol": _symbol, "status": "UNAVAILABLE", "reason": "No quote returned"}
         _status = str(_quote.get("status", "UNAVAILABLE")).upper()
+        _today_key = _live_datetime.now(_ZoneInfo("Asia/Dhaka")).strftime("%Y-%m-%d")
+        _last_key = "advanced_smc_last_quote_" + _symbol
+        if _status in ("LIVE", "MARKET CLOSED") and _quote.get("ltp") is not None:
+            _quote = dict(_quote)
+            _quote["local_received_at"] = _live_datetime.now(_ZoneInfo("Asia/Dhaka")).isoformat()
+            _quote["local_trade_date"] = _today_key
+            st.session_state[_last_key] = _quote
+        elif _status == "UNAVAILABLE" or _status == "STALE":
+            _previous = st.session_state.get(_last_key)
+            if _previous and _previous.get("local_trade_date") == _today_key:
+                try:
+                    _age = (_live_datetime.now(_ZoneInfo("Asia/Dhaka")) -
+                            _live_datetime.fromisoformat(_previous["local_received_at"])).total_seconds()
+                except Exception:
+                    _age = 999999
+                if 0 <= _age <= 600:
+                    _quote = dict(_previous)
+                    _quote.update({
+                        "status": "STALE", "age_seconds": _age,
+                        "reason": "Both live sources currently unavailable; showing last verified quote",
+                    })
+                    _status = "STALE"
         _record = {
             "type": "quote", "symbol": _symbol,
             "date": _live_datetime.now(_ZoneInfo("Asia/Dhaka")).strftime("%Y-%m-%d"),
