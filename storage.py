@@ -95,6 +95,13 @@ def _supabase_history_source_version(symbol):
  if client is None:
   return "supabase-unavailable"
  try:
+  revision=client.table("daily_candles_cache_revision").select(
+   "revision"
+  ).eq("symbol",symbol).limit(1).execute()
+  revision_rows=revision.data or []
+  if revision_rows:
+   return "revision:" + str(revision_rows[0].get("revision"))
+  # Compatibility fallback until the revision-trigger migration is applied.
   latest=client.table("daily_candles").select(
    "trade_date,open,high,low,close,volume"
   ).eq("symbol",symbol).order("trade_date",desc=True).limit(1).execute()
