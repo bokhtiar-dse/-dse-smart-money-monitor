@@ -172,9 +172,35 @@ def get_live_daily_candle(symbol):
         try:
             opening = _get_verified_same_day_open(symbol, today.isoformat())
         except LookupError:
+            # The DSE live quote has no verified Open field. Preserve the
+            # independently verified quote so the chart can show a live-price
+            # line without fabricating an OHLC candle.
+            quote_values_valid = (
+                ltp is not None and high is not None and low is not None
+                and volume is not None and ltp > 0 and high >= ltp
+                and low <= ltp and high >= low and volume >= 0
+            )
+            if quote_values_valid:
+                empty.attrs["live_status"] = (
+                    f"Live quote available for {today.isoformat()}, "
+                    "but DSE has not published a verified same-day Open."
+                )
+                empty.attrs["live_quote"] = {
+                    "symbol": symbol,
+                    "date": today.isoformat(),
+                    "ltp": float(ltp),
+                    "high": float(high),
+                    "low": float(low),
+                    "volume": float(volume),
+                }
+            else:
+                empty.attrs["live_status"] = (
+                    "Live quote is incomplete or failed OHLC/volume validation."
+                )
             return empty
 
     if any(value is None for value in (opening, ltp, high, low, volume)):
+        empty.attrs["live_status"] = "Live quote is missing a required OHLCV value."
         return empty
     if (
         opening <= 0 or ltp <= 0
