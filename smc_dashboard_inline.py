@@ -4844,9 +4844,16 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         )
         if fig is not None:
             try:
+                from storage import get_chart_drawings
+                try:
+                    saved_drawings_json = get_chart_drawings(symbol, timeframe)
+                except Exception as drawing_load_error:
+                    saved_drawings_json = None
+                    st.warning(f"Supabase Drawing Load হয়নি: {drawing_load_error}")
                 chart_event = render_lightweight_chart(
                     fig, symbol, timeframe, height=690, share_rows=share_rows,
-                    performance=performance_metrics
+                    performance=performance_metrics,
+                    saved_drawings_json=saved_drawings_json
                 )
                 return chart_event
             except Exception as renderer_error:
