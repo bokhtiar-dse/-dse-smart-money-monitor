@@ -26,6 +26,5 @@ create trigger chart_drawings_updated_at
 before update on public.chart_drawings
 for each row execute function public.set_chart_drawings_updated_at();
 
--- Access is through the server-side Supabase key configured in Streamlit secrets.
--- Do not expose the service-role key in browser code.
-alter table public.chart_drawings enable row level security;
+-- The app accesses this table only from Python on the server using the
+-- existing SUPABASE_KEY Streamlit secret; no key is sent to the chart iframe.
