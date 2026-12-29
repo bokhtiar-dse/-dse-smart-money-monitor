@@ -4716,7 +4716,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
     """
     symbol = normalize_symbol(symbol)
     request_started = time.perf_counter()
-    performance_metrics = {"cache_policy": "Per-symbol history cache · 24h"}
+    performance_metrics = {"cache_policy": "History + SMC cache · symbol/timeframe/data fingerprint · 24h"}
     try:
         storage = storage_status()
         if not storage.get("supabase"):
@@ -4750,7 +4750,7 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         performance_metrics["valid_candles"] = int(len(analysis_history))
         performance_metrics["invalid_excluded"] = int(len(invalid_candles))
         st.caption(
-            f"Historical source: Supabase · Server cache (24h) | "
+            f"Historical source: Supabase · History + SMC result cache (24h, automatic data-change refresh) | "
             f"{len(analysis_history):,} valid candles | "
             f"{len(invalid_candles):,} invalid excluded"
         )
