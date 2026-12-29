@@ -234,6 +234,12 @@ def get_live_daily_candle(symbol):
 
 def _normalize_live_quote_row(row, symbol, source):
     """Normalize one source row into a quote without fabricating OHLC values."""
+    if hasattr(row, "to_dict"):
+        row = row.to_dict()
+    row = {
+        str(key).strip().lower().replace(" ", "_"): value
+        for key, value in dict(row).items()
+    }
     def pick(*names):
         for name in names:
             value = row.get(name) if hasattr(row, "get") else None
