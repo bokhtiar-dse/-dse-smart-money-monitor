@@ -1,5 +1,5 @@
 """R2 archive and Supabase fast storage for daily DSE OHLCV."""
-import gzip, io, os
+import base64, gzip, hashlib, io, json, logging, os
 import pandas as pd
 import streamlit as st
 COLUMNS=["Date","Open","High","Low","Close","Volume"]
@@ -210,3 +210,143 @@ def get_supabase_storage_stats():
         raise RuntimeError("Supabase credentials missing.")
     r = c.table("daily_candles_storage_stats").select("*").limit(1).execute()
     return (r.data or [{}])[0]
+
+
+# ---------------------------------------------------------------------
+# PERMANENT, DATA-FINGERPRINTED ANALYSIS CACHE
+# ---------------------------------------------------------------------
+def analysis_data_fingerprint(df):
+    """Stable SHA-256 fingerprint for the exact DataFrame content and schema."""
+    if df is None:
+        return hashlib.sha256(b"<NONE>").hexdigest()
+    digest = hashlib.sha256()
+    digest.update(json.dumps(
+        [(str(column), str(dtype)) for column, dtype in zip(df.columns, df.dtypes)],
+        ensure_ascii=False, separators=(",", ":")
+    ).encode("utf-8"))
+    digest.update(pd.util.hash_pandas_object(df, index=True).values.tobytes())
+    return digest.hexdigest()
+
+
+def _pack_cache_value(value):
+    """Encode nested DataFrames/scalars as compact JSON-safe tagged values."""
+    if isinstance(value, pd.DataFrame):
+        return {
+            "__type__": "dataframe",
+            "orient": "table",
+            "value": value.to_json(orient="table", date_format="iso", date_unit="ns")
+        }
+    if isinstance(value, pd.Series):
+        return {
+            "__type__": "series",
+            "name": str(value.name) if value.name is not None else None,
+            "value": value.to_json(date_format="iso", date_unit="ns")
+        }
+    if isinstance(value, tuple):
+        return {"__type__": "tuple", "value": [_pack_cache_value(x) for x in value]}
+    if isinstance(value, list):
+        return [_pack_cache_value(x) for x in value]
+    if isinstance(value, dict):
+        return {str(k): _pack_cache_value(v) for k, v in value.items()}
+    if value is pd.NaT:
+        return {"__type__": "nat"}
+    if isinstance(value, (pd.Timestamp,)):
+        return {"__type__": "timestamp", "value": value.isoformat()}
+    if hasattr(value, "item") and callable(value.item):
+        try:
+            return _pack_cache_value(value.item())
+        except Exception:
+            pass
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    try:
+        import numpy as np
+        if isinstance(value, np.ndarray):
+            return {"__type__": "ndarray", "value": value.tolist()}
+    except Exception:
+        pass
+    return {"__type__": "string", "value": str(value)}
+
+
+def _unpack_cache_value(value):
+    if isinstance(value, list):
+        return [_unpack_cache_value(x) for x in value]
+    if not isinstance(value, dict):
+        return value
+    kind = value.get("__type__")
+    if kind == "dataframe":
+        return pd.read_json(io.StringIO(value["value"]), orient="table")
+    if kind == "series":
+        result = pd.read_json(io.StringIO(value["value"]), typ="series")
+        result.name = value.get("name")
+        return result
+    if kind == "tuple":
+        return tuple(_unpack_cache_value(x) for x in value.get("value", []))
+    if kind == "timestamp":
+        return pd.Timestamp(value["value"])
+    if kind == "nat":
+        return pd.NaT
+    if kind == "ndarray":
+        import numpy as np
+        return np.asarray(value.get("value", []))
+    if kind == "string":
+        return value.get("value")
+    return {k: _unpack_cache_value(v) for k, v in value.items()}
+
+
+def _analysis_cache_key(cache_type, symbol, timeframe, data_hash, settings_hash="v1"):
+    raw = "|".join((
+        str(cache_type), str(symbol or "*").strip().upper(),
+        str(timeframe or "ALL"), str(data_hash), str(settings_hash)
+    ))
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()
+
+
+def load_persistent_analysis_cache(cache_type, symbol, timeframe, data_hash, settings_hash="v1"):
+    """Read an exact-version cached result from Supabase; misses safely fall back to calculation."""
+    client = supabase_client()
+    if client is None:
+        return None
+    key = _analysis_cache_key(cache_type, symbol, timeframe, data_hash, settings_hash)
+    try:
+        response = client.table("smc_persistent_cache").select(
+            "payload_gzip_b64"
+        ).eq("cache_key", key).limit(1).execute()
+        rows = response.data or []
+        if not rows:
+            return None
+        compressed = base64.b64decode(rows[0]["payload_gzip_b64"])
+        payload = gzip.decompress(compressed).decode("utf-8")
+        return _unpack_cache_value(json.loads(payload))
+    except Exception as error:
+        logging.warning("Persistent SMC cache read skipped (%s): %s", cache_type, error)
+        return None
+
+
+def save_persistent_analysis_cache(cache_type, symbol, timeframe, data_hash, value, settings_hash="v1"):
+    """Persist a compressed result; failures never block live calculation or chart rendering."""
+    client = supabase_client()
+    if client is None:
+        return False
+    key = _analysis_cache_key(cache_type, symbol, timeframe, data_hash, settings_hash)
+    try:
+        payload = json.dumps(
+            _pack_cache_value(value), ensure_ascii=False,
+            separators=(",", ":"), allow_nan=False
+        ).encode("utf-8")
+        compressed = gzip.compress(payload, compresslevel=6)
+        record = {
+            "cache_key": key,
+            "cache_type": str(cache_type),
+            "symbol": str(symbol or "*").strip().upper(),
+            "timeframe": str(timeframe or "ALL"),
+            "data_hash": str(data_hash),
+            "settings_hash": str(settings_hash),
+            "payload_gzip_b64": base64.b64encode(compressed).decode("ascii"),
+            "payload_bytes": len(compressed),
+        }
+        client.table("smc_persistent_cache").upsert(record, on_conflict="cache_key").execute()
+        return True
+    except Exception as error:
+        logging.warning("Persistent SMC cache write skipped (%s): %s", cache_type, error)
+        return False
