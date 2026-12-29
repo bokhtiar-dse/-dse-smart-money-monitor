@@ -144,22 +144,53 @@ const candle=chart.addSeries(CandlestickSeries,{upColor:"#00A878",downColor:"#D3
 candle.setData(bars.map(({time,open,high,low,close})=>({time,open,high,low,close})));
 const vol=chart.addSeries(HistogramSeries,{priceScaleId:"volume",priceFormat:{type:"volume"},lastValueVisible:false,priceLineVisible:false});
 vol.setData(bars.map(b=>({time:b.time,value:b.volume,color:b.close>=b.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"})));
-// Live quote updates arrive independently of Streamlit reruns. This updates
-// only the provisional Daily candle; historical bars and SMC overlays stay intact.
+// Live quote updates arrive independently of Streamlit reruns. The existing
+// chart instance is updated in place; historical candles and SMC overlays stay intact.
 const liveChannel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel("dse-smc-live-"+String(p.symbol).toUpperCase()):null;
+let previousLive=p.live_candle?{...p.live_candle}:null;
+function livePeriodKey(stamp,tf){
+ const d=new Date(time(stamp)*1000);
+ if(!Number.isFinite(d.getTime()))return "";
+ const y=d.getUTCFullYear(),m=d.getUTCMonth()+1;
+ if(tf==="Weekly"){
+  d.setUTCDate(d.getUTCDate()+((4-d.getUTCDay()+7)%7));
+  return d.toISOString().slice(0,10);
+ }
+ if(tf==="Monthly")return y+"-"+String(m).padStart(2,"0");
+ if(tf==="Half-Yearly")return y+"-H"+(m<=6?"1":"2");
+ return d.toISOString().slice(0,10);
+}
 if(liveChannel){
  liveChannel.onmessage=event=>{
   const row=event.data||{};
   if(String(row.symbol||"").toUpperCase()!==String(p.symbol).toUpperCase())return;
-  if(String(p.timeframe)!=="Daily")return;
   const t=time(row.date), values=[row.open,row.high,row.low,row.close,row.volume].map(Number);
   if(!Number.isFinite(t)||!values.every(Number.isFinite)||values[0]<=0||values[1]<Math.max(values[0],values[3])||values[2]>Math.min(values[0],values[3])||values[4]<0)return;
-  const liveBar={time:t,open:values[0],high:values[1],low:values[2],close:values[3],volume:values[4]};
-  const last=bars[bars.length-1];
-  if(last&&t<last.time)return;
-  if(last&&t===last.time)bars[bars.length-1]=liveBar;else bars.push(liveBar);
-  candle.update({time:t,open:liveBar.open,high:liveBar.high,low:liveBar.low,close:liveBar.close});
-  vol.update({time:t,value:liveBar.volume,color:liveBar.close>=liveBar.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"});
+  const last=bars[bars.length-1], targetKey=livePeriodKey(t,p.timeframe);
+  if(!targetKey)return;
+  if(p.timeframe==="Daily"){
+   if(last&&t<last.time)return;
+   const dailyBar={time:t,open:values[0],high:values[1],low:values[2],close:values[3],volume:values[4]};
+   if(last&&t===last.time)bars[bars.length-1]=dailyBar;else bars.push(dailyBar);
+   candle.update({time:t,open:dailyBar.open,high:dailyBar.high,low:dailyBar.low,close:dailyBar.close});
+   vol.update({time:t,value:dailyBar.volume,color:dailyBar.close>=dailyBar.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"});
+  }else{
+   // Aggregate only when this period already exists in verified chart history.
+   // Never invent a weekly/monthly/half-yearly Open for a missing period.
+   if(!last||livePeriodKey(last.time,p.timeframe)!==targetKey)return;
+   const previousInPeriod=previousLive&&livePeriodKey(previousLive.date,p.timeframe)===targetKey;
+   const sameLiveDate=previousLive&&String(previousLive.date)===String(row.date);
+   const volumeDelta=previousInPeriod?(sameLiveDate?values[4]-Number(previousLive.volume||0):values[4]):values[4];
+   const aggregateBar={
+    time:last.time,open:last.open,high:Math.max(last.high,values[1]),
+    low:Math.min(last.low,values[2]),close:values[3],
+    volume:Math.max(0,Number(last.volume||0)+volumeDelta)
+   };
+   bars[bars.length-1]=aggregateBar;
+   candle.update({time:aggregateBar.time,open:aggregateBar.open,high:aggregateBar.high,low:aggregateBar.low,close:aggregateBar.close});
+   vol.update({time:aggregateBar.time,value:aggregateBar.volume,color:aggregateBar.close>=aggregateBar.open?"rgba(0,179,134,.55)":"rgba(239,83,80,.55)"});
+  }
+  previousLive={date:String(row.date),open:values[0],high:values[1],low:values[2],close:values[3],volume:values[4]};
   status.textContent=String(p.symbol)+" · Live · "+String(row.updated_at||"updated");
   if(typeof drawOverlayLabels==="function")drawOverlayLabels();
  };
