@@ -161,11 +161,19 @@ try{dm.importJSON(localStorage.getItem(key)||"[]")}catch(e){}
 // Older builds stored auto-generated SMC zone rectangles as manual drawings.
 // Remove only rectangles matching current zone coordinates; keep user drawings.
 try{
- const samePoint=(a,b)=>a&&b&&Math.abs(Number(a.time)-Number(b.time))<=86400&&Math.abs(Number(a.price)-Number(b.price))<=1e-6;
+ const closePrice=(a,b)=>Number.isFinite(Number(a))&&Number.isFinite(Number(b))&&Math.abs(Number(a)-Number(b))<=Math.max(0.01,Math.max(Math.abs(Number(a)),Math.abs(Number(b)))*0.0001);
  const matchesZone=(d,z)=>{
   if(!d||d.kind!=="rectangle"||!Array.isArray(d.points)||d.points.length<2)return false;
-  const a=d.points[0],b=d.points[1],z1={time:time(z.x0),price:Number(z.y0)},z2={time:time(z.x1),price:Number(z.y1)};
-  return (samePoint(a,z1)&&samePoint(b,z2))||(samePoint(a,z2)&&samePoint(b,z1));
+  const a=d.points[0],b=d.points[1];
+  const zoneStart=time(z.x0),zoneLow=Math.min(Number(z.y0),Number(z.y1)),zoneHigh=Math.max(Number(z.y0),Number(z.y1));
+  if(![Number(a.time),Number(b.time),Number(a.price),Number(b.price),zoneStart,zoneLow,zoneHigh].every(Number.isFinite))return false;
+  // Legacy auto-generated S/D rectangles can retain an old endpoint after the
+  // zone lifecycle endpoint changes. Match only the same zone start and both
+  // price boundaries; do not require the obsolete right endpoint to match.
+  const startMatches=[a,b].some(p=>Math.abs(Number(p.time)-zoneStart)<=7*86400);
+  const priceBoundsMatch=(closePrice(a.price,zoneLow)&&closePrice(b.price,zoneHigh))||
+                         (closePrice(a.price,zoneHigh)&&closePrice(b.price,zoneLow));
+  return startMatches&&priceBoundsMatch;
  };
  const stale=dm.drawings().filter(d=>(p.zones||[]).some(z=>matchesZone(d,z)));
  stale.forEach(d=>dm.remove(d.id));
