@@ -90,7 +90,7 @@ def _load_supabase_history_cached(symbol, source_version):
 
 @st.cache_data(ttl=30, show_spinner=False)
 def _supabase_history_source_version(symbol):
- """Cheap source signature: exact row count plus latest stored candle values/date."""
+ """Read a tiny per-symbol revision; fall back to latest-row signature before migration."""
  client=supabase_client()
  if client is None:
   return "supabase-unavailable"
@@ -101,7 +101,10 @@ def _supabase_history_source_version(symbol):
   revision_rows=revision.data or []
   if revision_rows:
    return "revision:" + str(revision_rows[0].get("revision"))
-  # Compatibility fallback until the revision-trigger migration is applied.
+ except Exception:
+  # Migration may not have been run yet; keep the app usable with a weaker signature.
+  pass
+ try:
   latest=client.table("daily_candles").select(
    "trade_date,open,high,low,close,volume"
   ).eq("symbol",symbol).order("trade_date",desc=True).limit(1).execute()
