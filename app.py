@@ -825,7 +825,22 @@ else:
         timeframe=_main_chart_timeframe, share_rows=_chart_share_rows,
     )
     if isinstance(_chart_event, dict):
-        if _chart_event.get("type") == "select_share":
+        if _chart_event.get("type") == "save_drawings":
+            _save_id = str(_chart_event.get("save_id", ""))
+            _last_save_id = st.session_state.get("last_chart_drawing_save_id")
+            if _save_id and _save_id != _last_save_id:
+                try:
+                    from storage import save_chart_drawings as _save_chart_drawings
+                    _saved_count = _save_chart_drawings(
+                        _chart_event.get("symbol", _main_advanced_smc_symbol),
+                        _chart_event.get("timeframe", _main_chart_timeframe),
+                        _chart_event.get("drawing_json", "[]"),
+                    )
+                    st.session_state["last_chart_drawing_save_id"] = _save_id
+                    st.toast(f"Supabase-এ {_saved_count}টি Drawing স্থায়ীভাবে Save হয়েছে।", icon="☁️")
+                except Exception as _drawing_save_error:
+                    st.error(f"Drawing Supabase-এ Save হয়নি: {_drawing_save_error}")
+        elif _chart_event.get("type") == "select_share":
             _chosen_main_share = str(_chart_event.get("symbol", "")).strip().upper()
             if _chosen_main_share in _advanced_smc_share_options and _chosen_main_share != _main_advanced_smc_symbol:
                 st.session_state["main_app_advanced_smc_selected_share"] = _chosen_main_share
