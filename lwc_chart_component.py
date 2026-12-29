@@ -159,7 +159,8 @@ chart.priceScale("volume").applyOptions({scaleMargins:{top:.82,bottom:0}});
 const dm=new DrawingManager(chart,candle,{bars:()=>bars,magnet:"weak",touchHitTolerance:18,interactive:true,dragToPlace:true,stayInDrawingMode:true});
 const key="dse-smc-drawings:"+p.symbol+":"+p.timeframe;
 const serverDrawings=p.saved_drawings_json;
-try{dm.importJSON(serverDrawings!==null&&serverDrawings!==undefined?serverDrawings:(localStorage.getItem(key)||"[]"))}catch(e){try{dm.importJSON("[]")}catch(ignore){}}
+const legacyDrawings=serverDrawings===null||serverDrawings===undefined?localStorage.getItem(key):null;
+try{dm.importJSON(serverDrawings!==null&&serverDrawings!==undefined?serverDrawings:(legacyDrawings||"[]"))}catch(e){try{dm.importJSON("[]")}catch(ignore){}}
 // Older builds stored auto-generated SMC zone rectangles as manual drawings.
 // Remove only rectangles matching current zone coordinates; keep user drawings.
 try{
@@ -191,6 +192,7 @@ function queueSupabaseDrawingSave(){
   status.textContent="Saving drawings to Supabase…";
  },700);
 }
+if((serverDrawings===null||serverDrawings===undefined)&&legacyDrawings&&legacyDrawings!== "[]")queueSupabaseDrawingSave();
 dm.on("change",()=>{queueSupabaseDrawingSave();status.textContent="Drawing changed · "+dm.drawings().length+" drawing(s)";});
 const toolSelect=document.getElementById("tool");
 const toolName=()=>toolSelect.options[toolSelect.selectedIndex]?.text||"Cursor / Pan";
