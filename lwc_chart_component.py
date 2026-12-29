@@ -179,8 +179,16 @@ try{
  stale.forEach(d=>dm.remove(d.id));
  if(stale.length)localStorage.setItem(key,dm.exportJSON());
 }catch(e){}
-dm.on("change",()=>{try{localStorage.setItem(key,dm.exportJSON())}catch(e){}});
-document.getElementById("tool").onchange=e=>dm.setTool(e.target.value||null);
+dm.on("change",()=>{try{localStorage.setItem(key,dm.exportJSON())}catch(e){};status.textContent="Drawing saved · "+dm.drawings().length+" drawing(s)";});
+const toolSelect=document.getElementById("tool");
+const toolName=()=>toolSelect.options[toolSelect.selectedIndex]?.text||"Cursor / Pan";
+dm.on("tool",()=>{status.textContent="Drawing tool: "+toolName()+" · Ready — click/drag on chart";});
+dm.on("add",()=>{status.textContent="Drawing added · "+dm.drawings().length+" total";});
+dm.on("remove",()=>{status.textContent="Drawing removed · "+dm.drawings().length+" remaining";});
+let lastPointerAt=0;
+el.addEventListener("pointerdown",e=>{lastPointerAt=performance.now();status.textContent="Chart pointer received ("+e.pointerType+") · "+toolName()+" · "+dm.drawings().length+" drawing(s)";},true);
+el.addEventListener("pointerup",()=>{if(lastPointerAt)status.textContent="Pointer released · "+toolName()+" · "+dm.drawings().length+" drawing(s)";},true);
+toolSelect.onchange=e=>{try{dm.setTool(e.target.value||null);status.textContent=e.target.value?"Selected: "+toolName()+" · click/drag on chart":"Cursor / Pan";}catch(err){status.textContent="Drawing tool error: "+(err?.message||String(err));console.error("Drawing tool activation failed",err);}};
 document.getElementById("magnet").onchange=e=>dm.setMagnet(e.target.value);
 document.getElementById("export").onclick=()=>{const u=URL.createObjectURL(new Blob([dm.exportJSON()],{type:"application/json"}));const a=document.createElement("a");a.href=u;a.download=p.symbol+"_drawings.json";a.click();URL.revokeObjectURL(u)};
 document.getElementById("import").onclick=()=>document.getElementById("file").click();
