@@ -172,6 +172,37 @@ def get_symbol_history_stats():
     return r.data or []
 
 
+def get_chart_drawings(symbol, timeframe):
+    """Load a user's chart drawings for one symbol and timeframe."""
+    c = supabase_client()
+    if c is None:
+        raise RuntimeError("Supabase credentials missing.")
+    response = c.table("chart_drawings").select("drawing_json").eq(
+        "symbol", str(symbol).strip().upper()
+    ).eq("timeframe", str(timeframe).strip()).limit(1).execute()
+    rows = response.data or []
+    return rows[0].get("drawing_json") if rows else None
+
+
+def save_chart_drawings(symbol, timeframe, drawing_json):
+    """Persist a complete drawing snapshot; empty snapshots are valid saves."""
+    c = supabase_client()
+    if c is None:
+        raise RuntimeError("Supabase credentials missing.")
+    if isinstance(drawing_json, str):
+        import json
+        drawing_json = json.loads(drawing_json)
+    if not isinstance(drawing_json, list):
+        raise ValueError("Drawing JSON must be an array.")
+    record = {
+        "symbol": str(symbol).strip().upper(),
+        "timeframe": str(timeframe).strip(),
+        "drawing_json": drawing_json,
+    }
+    c.table("chart_drawings").upsert(record, on_conflict="symbol,timeframe").execute()
+    return len(drawing_json)
+
+
 def get_supabase_storage_stats():
     """Read physical table size and row coverage from a SQL view."""
     c = supabase_client()
