@@ -4688,6 +4688,26 @@ def _cached_core_smc_zones(df):
     return identify_supply_demand_zones(df)
 
 
+@st.cache_data(ttl=86400, show_spinner=False)
+def _cached_smc_engine_pair(symbol, timeframe, df):
+    """Cache unchanged SMC engine outputs by symbol, timeframe, and exact OHLCV content.
+
+    Streamlit hashes the complete DataFrame argument. Any added, removed, or
+    modified candle therefore produces a new cache key automatically.
+    """
+    symbol = normalize_symbol(symbol)
+    structure = run_market_structure_engine(
+        df, external_left=5, external_right=5, internal_left=2,
+        internal_right=2, break_method="Close", displacement_multiplier=1.5
+    )
+    advanced = run_advanced_smc_engine(
+        df, structure, ob_lookback=10, ob_zone_method="Full Candle",
+        fvg_minimum_percent=0.0, equal_tolerance=0.15,
+        displacement_multiplier=1.5
+    )
+    return structure, advanced
+
+
 def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None):
     """Render the Advanced SMC Chart with a caller-supplied provisional candle.
 
@@ -4764,15 +4784,9 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             return
 
         engine_started = time.perf_counter()
-        with st.spinner("Calculating Smart Money Structure and chart indicators..."):
-            structure = run_market_structure_engine(
-                df, external_left=5, external_right=5, internal_left=2,
-                internal_right=2, break_method="Close", displacement_multiplier=1.5
-            )
-            advanced = run_advanced_smc_engine(
-                df, structure, ob_lookback=10, ob_zone_method="Full Candle",
-                fvg_minimum_percent=0.0, equal_tolerance=0.15,
-                displacement_multiplier=1.5
+        with st.spinner("Loading cached SMC results or calculating updated data..."):
+            structure, advanced = _cached_smc_engine_pair(
+                symbol, "Daily", df
             )
         engine_seconds = time.perf_counter() - engine_started
         performance_metrics["smc_engine_seconds"] = engine_seconds
@@ -4790,16 +4804,9 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
 
         chart_structure, chart_advanced = structure, advanced
         if timeframe != "Daily":
-            with st.spinner(f"Calculating {timeframe} SMC indicators..."):
-                chart_structure = run_market_structure_engine(
-                    chart_df, external_left=5, external_right=5,
-                    internal_left=2, internal_right=2, break_method="Close",
-                    displacement_multiplier=1.5
-                )
-                chart_advanced = run_advanced_smc_engine(
-                    chart_df, chart_structure, ob_lookback=10,
-                    ob_zone_method="Full Candle", fvg_minimum_percent=0.0,
-                    equal_tolerance=0.15, displacement_multiplier=1.5
+            with st.spinner(f"Loading cached {timeframe} SMC results or calculating updated data..."):
+                chart_structure, chart_advanced = _cached_smc_engine_pair(
+                    symbol, timeframe, chart_df
                 )
 
         # Diagnostics separate Core SMC detection from chart rendering.
