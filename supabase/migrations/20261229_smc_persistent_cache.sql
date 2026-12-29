@@ -50,6 +50,13 @@ create table if not exists public.daily_candles_cache_revision (
     updated_at timestamptz not null default now()
 );
 
+-- Seed a revision row for every symbol already in the permanent archive.
+insert into public.daily_candles_cache_revision (symbol, revision)
+select distinct upper(symbol), 1
+from public.daily_candles
+where symbol is not null
+on conflict (symbol) do nothing;
+
 create or replace function public.bump_daily_candles_cache_revision()
 returns trigger language plpgsql as $$
 begin
