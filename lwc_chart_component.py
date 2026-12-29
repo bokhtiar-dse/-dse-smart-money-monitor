@@ -168,7 +168,11 @@ if(liveChannel){
    if(row.type==="quote"){
     const ltp=Number(row.ltp), high=row.high==null?null:Number(row.high), low=row.low==null?null:Number(row.low);
     const quoteStatus=String(row.status||"UNAVAILABLE").toUpperCase();
-    if(!Number.isFinite(ltp)||ltp<=0)return;
+    if(quoteStatus==="UNAVAILABLE"||!Number.isFinite(ltp)||ltp<=0){
+     if(liveQuoteLine){candle.removePriceLine(liveQuoteLine);liveQuoteLine=null;}
+     status.textContent=String(p.symbol)+" · UNAVAILABLE · "+String(row.reason||"No verified current quote");
+     return;
+    }
     if(high!==null&&(!Number.isFinite(high)||high<ltp))return;
     if(low!==null&&(!Number.isFinite(low)||low>ltp))return;
     if(liveQuoteLine)candle.removePriceLine(liveQuoteLine);
