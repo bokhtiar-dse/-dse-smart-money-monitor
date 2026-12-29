@@ -81,13 +81,21 @@ def valid_ohlcv_mask(frame):
 @lru_cache(maxsize=512)
 def _get_verified_same_day_open(symbol, trade_date):
     """Fetch the source-reported Open once per symbol and DSE trading date."""
-    from bdshare import get_historical_data
+    from bdshare import get_historical_data, BDShareError
 
-    history_raw = get_historical_data(
-        start=trade_date,
-        end=trade_date,
-        code=symbol,
-    )
+    try:
+        history_raw = get_historical_data(
+            start=trade_date,
+            end=trade_date,
+            code=symbol,
+        )
+    except BDShareError as exc:
+        # DSE's historical endpoint is a day-end archive and may not yet
+        # contain today's row. Treat that as "Open not published yet" so
+        # the separately verified live quote can still be displayed.
+        raise LookupError(
+            f"No verified same-day Open for {symbol} on {trade_date}: {exc}"
+        ) from exc
     history = normalize_dse_history(history_raw, default_symbol=symbol)
     history = history[history["Date"].eq(trade_date)]
     if history.empty:
