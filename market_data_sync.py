@@ -230,3 +230,144 @@ def get_live_daily_candle(symbol):
         "Close": ltp,
         "Volume": volume,
     }])
+
+
+def _normalize_live_quote_row(row, symbol, source):
+    """Normalize one source row into a quote without fabricating OHLC values."""
+    def pick(*names):
+        for name in names:
+            value = row.get(name) if hasattr(row, "get") else None
+            try:
+                number = float(str(value).replace(",", "").strip())
+                if math.isfinite(number):
+                    return number
+            except (TypeError, ValueError):
+                pass
+        return None
+    code = None
+    for name in ("symbol", "code", "trading_code", "tradingcode", "instrument_code", "scrip", "st"):
+        value = row.get(name) if hasattr(row, "get") else None
+        if value is not None and str(value).strip():
+            code = str(value).strip().upper()
+            break
+    if code != str(symbol).strip().upper():
+        return None
+    ltp = pick("ltp", "lastprice", "last_price", "last", "close", "closeprice")
+    high = pick("high", "day_high")
+    low = pick("low", "day_low")
+    if ltp is None or ltp <= 0 or (high is not None and high < ltp) or (low is not None and low > ltp):
+        return None
+    if high is not None and low is not None and high < low:
+        return None
+    return {
+        "symbol": str(symbol).strip().upper(), "ltp": float(ltp),
+        "high": float(high) if high is not None else None,
+        "low": float(low) if low is not None else None,
+        "volume": pick("volume", "vol", "total_volume", "totaltradedvolume"),
+        "trade_count": pick("trade", "trades", "totaltrades", "number_of_trades"),
+        "traded_value": pick("value", "val", "total_value", "traded_value", "valuemn"),
+        "source": source,
+    }
+
+
+def _quote_freshness_status(fetched_at):
+    """Classify quote freshness and regular DSE trading-session state."""
+    from zoneinfo import ZoneInfo
+    now_utc = datetime.now(timezone.utc)
+    if fetched_at is None:
+        return "STALE", None, "Source timestamp unavailable"
+    if fetched_at.tzinfo is None:
+        fetched_at = fetched_at.replace(tzinfo=timezone.utc)
+    age = max(0.0, (now_utc - fetched_at.astimezone(timezone.utc)).total_seconds())
+    bd_now = now_utc.astimezone(ZoneInfo("Asia/Dhaka"))
+    market_open = (
+        bd_now.weekday() in (6, 0, 1, 2, 3)
+        and (bd_now.hour, bd_now.minute) >= (10, 0)
+        and (bd_now.hour, bd_now.minute) <= (14, 30)
+    )
+    if age > 60:
+        return "STALE", age, "Quote older than 60 seconds"
+    if not market_open:
+        return "MARKET CLOSED", age, "Outside regular DSE trading hours"
+    return "LIVE", age, "Fresh source response"
+
+
+def get_live_quote(symbol):
+    """Selected-symbol quote: DSE primary, AmarStock backup; read-only, never persisted."""
+    import logging
+    from zoneinfo import ZoneInfo
+    symbol = str(symbol).strip().upper()
+    if not symbol:
+        return {"symbol": symbol, "status": "UNAVAILABLE", "reason": "Empty symbol"}
+    errors = []
+    try:
+        from bdshare import get_current_trade_data, fetched_at
+        frame = get_current_trade_data(symbol)
+        if frame is not None and len(frame):
+            quote_frame = frame.copy() if isinstance(frame, pd.DataFrame) else pd.DataFrame(frame)
+            quote_frame.columns = [str(c).strip().lower().replace(" ", "_") for c in quote_frame.columns]
+            code_col = next((c for c in ("symbol", "code", "trading_code", "tradingcode", "instrument_code") if c in quote_frame.columns), None)
+            if code_col is None:
+                quote_frame = quote_frame.reset_index()
+                quote_frame.columns = [str(c).strip().lower().replace(" ", "_") for c in quote_frame.columns]
+                code_col = next((c for c in ("symbol", "code", "trading_code", "tradingcode", "instrument_code") if c in quote_frame.columns), None)
+            matched = quote_frame[quote_frame[code_col].astype(str).str.strip().str.upper().eq(symbol)] if code_col else pd.DataFrame()
+            if not matched.empty:
+                quote = _normalize_live_quote_row(matched.iloc[0], symbol, "DSE")
+                stamp = fetched_at(frame)
+                if quote:
+                    status, age, reason = _quote_freshness_status(stamp)
+                    if status != "STALE":
+                        quote.update({"status": status, "age_seconds": age, "reason": reason,
+                                      "fetched_at": stamp.isoformat() if stamp else None})
+                        return quote
+                    errors.append("DSE quote stale")
+                else:
+                    errors.append("DSE quote failed price validation")
+            else:
+                errors.append("DSE symbol missing from quote response")
+        else:
+            errors.append("DSE returned no quote")
+    except Exception as exc:
+        logging.warning("DSE live quote failed for %s: %s", symbol, exc)
+        errors.append("DSE: " + str(exc)[:120])
+
+    try:
+        import requests
+        from datetime import datetime
+        response = requests.get(
+            "https://www.amarstock.com/LatestPrice",
+            headers={"User-Agent": "Mozilla/5.0", "Accept": "application/json, text/plain, */*"},
+            timeout=8,
+        )
+        response.raise_for_status()
+        payload = response.json()
+        items = payload if isinstance(payload, list) else payload.get("data", []) if isinstance(payload, dict) else []
+        if isinstance(items, dict):
+            items = items.get("data", items.get("items", []))
+        match = next((item for item in items if isinstance(item, dict) and str(
+            item.get("Code") or item.get("st") or item.get("trading_code") or item.get("Symbol") or item.get("symbol") or ""
+        ).strip().upper() == symbol), None)
+        if match:
+            quote = _normalize_live_quote_row(match, symbol, "AmarStock")
+            if quote:
+                stamp = None
+                try:
+                    from email.utils import parsedate_to_datetime
+                    if response.headers.get("Date"):
+                        stamp = parsedate_to_datetime(response.headers["Date"])
+                except Exception:
+                    stamp = None
+                if stamp is None:
+                    stamp = datetime.now(timezone.utc)
+                status, age, reason = _quote_freshness_status(stamp)
+                quote.update({"status": status, "age_seconds": age, "reason": reason,
+                              "fetched_at": stamp.isoformat()})
+                return quote
+        errors.append("AmarStock quote missing or invalid")
+    except Exception as exc:
+        logging.warning("AmarStock live quote failed for %s: %s", symbol, exc)
+        errors.append("AmarStock: " + str(exc)[:120])
+    return {"symbol": symbol, "status": "UNAVAILABLE",
+            "reason": " | ".join(errors) or "No verified quote from either source",
+            "source": None}
