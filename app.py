@@ -8,6 +8,9 @@ def _begin_stock_summary_load(loading_key, request_key, selected_symbol_key=None
     if selected_symbol_key and not st.session_state.get(selected_symbol_key):
         st.session_state[f"{loading_key}_missing_selection"] = True
         return
+    if request_key == "advanced_smc_summary_analysis_requested":
+        st.session_state.pop("all_stock_core_smc_summary", None)
+        st.session_state.pop("all_stock_core_smc_diag", None)
     st.session_state[loading_key] = True
     st.session_state[request_key] = True
     st.session_state.pop(f"{loading_key}_missing_selection", None)
@@ -181,8 +184,7 @@ if st.button(
     on_click=_begin_stock_summary_load,
     args=("advanced_summary_loading", "advanced_smc_summary_analysis_requested"),
 ):
-    st.session_state.pop("all_stock_core_smc_summary", None)
-    st.session_state.pop("all_stock_core_smc_diag", None)
+    pass
 
 st.markdown("**Market Summary**")
 _market_status_slot = st.empty()
@@ -873,8 +875,15 @@ _zone_detector_table["Share Count"] = [
 ]
 if st.session_state.get("manual_zone_detector_analysis_loaded", False):
     _zone_detector_result_slot.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
+    if st.session_state.get("manual_detector_loading", False):
+        _finish_stock_summary_load("manual_detector_loading", "manual_detector_completed", "manual_detector_loaded_at")
+        _stock_summary_should_refresh = True
 else:
     _zone_detector_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
+if st.session_state.get("manual_detector_completed", False):
+    _all_manual_status_slot.success(_stock_summary_loaded_text("manual_detector_completed", "manual_detector_loaded_at"))
+
+_stock_summary_should_refresh = False
 
 # Run the Advanced SMC aggregate only after its own Load Analysis button is clicked.
 # The cached builder reuses prepared history, resampled candles and Core-zone results.
@@ -903,6 +912,11 @@ elif st.session_state.get("advanced_smc_summary_analysis_requested", False):
     st.warning(f"Advanced SMC data load হয়নি। History missing/error: {_diag.get('missing', 0)} share(s). {_diag.get('error', 'Supabase historical data/cache যাচাই প্রয়োজন।')}")
 else:
     _advanced_smc_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
+if st.session_state.get("advanced_smc_summary_analysis_requested", False) and st.session_state.get("advanced_summary_loading", False):
+    _finish_stock_summary_load("advanced_summary_loading", "advanced_summary_completed", "advanced_summary_loaded_at")
+    _stock_summary_should_refresh = True
+if st.session_state.get("advanced_summary_completed", False):
+    _all_advanced_status_slot.success(_stock_summary_loaded_text("advanced_summary_completed", "advanced_summary_loaded_at"))
 
 # Individual Stock Summary results: manual-entry detector and unchanged Core SMC output.
 # Each result has its own button/state and is scoped to the selected share.
