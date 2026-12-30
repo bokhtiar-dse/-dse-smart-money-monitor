@@ -149,17 +149,6 @@ with _all_summary_col3:
 st.caption("প্রতিটি Load Analysis বাটন শুধু তার নিজের Result চালু করবে। Detector Result শুধু Manual Zone Entry ব্যবহার করে; Advanced SMC Result বিদ্যমান Core SMC Engine ব্যবহার করে।")
 
 st.markdown("### Individual Stock Summary")
-_individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
-with _individual_summary_col1:
-    st.markdown("**Demand/Supply Zone Result — Individual**")
-    if st.button("📥 Load Analysis", key="load_individual_manual_zone_result", use_container_width=True):
-        st.session_state["individual_manual_zone_result_requested"] = True
-with _individual_summary_col2:
-    st.markdown("**Advanced SMC Chart Result — Individual**")
-    if st.button("📥 Load Analysis", key="load_individual_core_zone_result", use_container_width=True):
-        st.session_state["individual_core_zone_result_requested"] = True
-with _individual_summary_col3:
-    st.markdown("**Complete SMC Analysis Result — Individual**")
 try:
     _stock_summary_symbols = load_dse_symbols()
 except Exception:
@@ -172,6 +161,17 @@ _selected_stock_summary_symbol = st.selectbox(
     key="individual_stock_summary_symbol",
     disabled=not bool(_stock_summary_symbols),
 )
+_individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
+with _individual_summary_col1:
+    st.markdown("**Demand/Supply Zone Result — Individual**")
+    if st.button("📥 Load Analysis", key="load_individual_manual_zone_result", use_container_width=True):
+        st.session_state["individual_manual_zone_result_requested"] = True
+with _individual_summary_col2:
+    st.markdown("**Advanced SMC Chart Result — Individual**")
+    if st.button("📥 Load Analysis", key="load_individual_core_zone_result", use_container_width=True):
+        st.session_state["individual_core_zone_result_requested"] = True
+with _individual_summary_col3:
+    st.markdown("**Complete SMC Analysis Result — Individual**")
 
 st.title("📊 DSE Live Market Dashboard")
 st.caption("Excel-এর Market sheet অনুযায়ী Live Market Data + Manual Zone Input + Formula-based Monitoring.")
