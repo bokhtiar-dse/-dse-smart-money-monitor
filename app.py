@@ -13,6 +13,8 @@ def _begin_stock_summary_load(loading_key, request_key, selected_symbol_key=None
         st.session_state.pop("all_stock_core_smc_diag", None)
     st.session_state[loading_key] = True
     st.session_state[request_key] = True
+    if selected_symbol_key:
+        st.session_state["formula_run_smc_symbol"] = st.session_state[selected_symbol_key]
     st.session_state.pop(f"{loading_key}_missing_selection", None)
 
 
@@ -871,9 +873,10 @@ def _manual_count(label, tf=None):
         return sum("Supply Breakout" in x for x in _manual_status["Monthly"].values())
     return "—"
 _stock_summary_should_refresh = False
-_zone_detector_table["Share Count"] = [
-    _manual_count(row["Indicator"]) for _, row in _zone_detector_table.iterrows()
-]
+with (st.spinner("Manual Zone Detector Result তৈরি হচ্ছে...") if st.session_state.get("manual_detector_loading", False) else nullcontext()):
+    _zone_detector_table["Share Count"] = [
+        _manual_count(row["Indicator"]) for _, row in _zone_detector_table.iterrows()
+    ]
 if st.session_state.get("manual_zone_detector_analysis_loaded", False):
     _zone_detector_result_slot.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
     if st.session_state.get("manual_detector_loading", False):
