@@ -4598,6 +4598,78 @@ def _cached_core_smc_zones(df):
 
 
 @st.cache_data(show_spinner=False)
+def build_all_stock_core_zone_summary(symbols):
+    """Aggregate existing automatic Core SMC zone outputs for D/W/M without changing detector rules."""
+    result = {}
+    diagnostics = {"completed": 0, "missing": 0}
+    timeframes = ("Daily", "Weekly", "Monthly")
+    zone_frames = {}
+    for timeframe in timeframes:
+        zone_frames[timeframe] = {}
+    for symbol in symbols:
+        symbol = normalize_symbol(symbol)
+        try:
+            raw = load_supabase_history(symbol)
+            if raw is None or raw.empty:
+                diagnostics["missing"] += 1
+                continue
+            prepared, invalid, warning, source_rows = _load_prepared_smc_history_cached(symbol, raw)
+            if prepared is None or prepared.empty:
+                diagnostics["missing"] += 1
+                continue
+            for timeframe in timeframes:
+                frame = prepared if timeframe == "Daily" else _cached_resample_ohlcv(prepared, timeframe)
+                if frame is None or frame.empty:
+                    continue
+                zones = _cached_core_smc_zones(frame)
+                if zones is not None and not zones.empty:
+                    zone_frames[timeframe][symbol] = zones.copy()
+            diagnostics["completed"] += 1
+        except Exception:
+            logging.exception("All-share Core SMC zone summary failed for %s", symbol)
+            diagnostics["missing"] += 1
+
+    def members(timeframe, side):
+        return {symbol for symbol, frame in zone_frames[timeframe].items()
+                if "Zone Type" in frame.columns and (frame["Zone Type"] == side).any()}
+
+    demand = {tf: members(tf, "Demand") for tf in timeframes}
+    supply = {tf: members(tf, "Supply") for tf in timeframes}
+    result.update({
+        "Daily Demand Zone": len(demand["Daily"]),
+        "Weekly Demand Zone": len(demand["Weekly"]),
+        "Monthly Demand Zone": len(demand["Monthly"]),
+        "Daily + Weekly Demand": len(demand["Daily"] & demand["Weekly"]),
+        "Daily + Monthly Demand": len(demand["Daily"] & demand["Monthly"]),
+        "Weekly + Monthly Demand": len(demand["Weekly"] & demand["Monthly"]),
+        "All 3 Demand Timeframes": len(demand["Daily"] & demand["Weekly"] & demand["Monthly"]),
+        "Daily Supply Zone": len(supply["Daily"]),
+        "Weekly Supply Zone": len(supply["Weekly"]),
+        "Monthly Supply Zone": len(supply["Monthly"]),
+        "Weekly Support Zone": len(demand["Weekly"]),
+        "Monthly Support Zone": len(demand["Monthly"]),
+        "Weekly + Monthly Support": len(demand["Weekly"] & demand["Monthly"]),
+    })
+    for side, label in (("Demand", "Demand"), ("Supply", "Supply")):
+        for status, suffix in (("Fresh", "Fresh"), ("Tested Once", "Tested Once"),
+                               ("Repeatedly Tested", "Repeatedly Tested"), ("Pending Test", "Pending")):
+            symbols_with_status = set()
+            for timeframe in timeframes:
+                for symbol, frame in zone_frames[timeframe].items():
+                    if "Zone Type" not in frame.columns or "Test Status" not in frame.columns:
+                        continue
+                    selected = frame[(frame["Zone Type"] == side) & (frame["Test Status"] == status)]
+                    if not selected.empty:
+                        symbols_with_status.add(symbol)
+            result[f"{suffix} {label}"] = len(symbols_with_status)
+    # Core zone output does not expose linked break-event counts; don't infer them.
+    for key in ("Daily Demand Break ↓", "Weekly Demand Break ↓", "Monthly Demand Break ↓",
+                "Daily Supply Break ↑", "Weekly Supply Break ↑", "Monthly Supply Break ↑"):
+        result[key] = "—"
+    return result, diagnostics
+
+
+@st.cache_data(show_spinner=False)
 def _streamlit_cached_smc_engine_pair(symbol, timeframe, df):
     """Cache unchanged SMC outputs in Streamlit memory and Supabase persistent storage."""
     symbol = normalize_symbol(symbol)
