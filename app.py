@@ -130,20 +130,26 @@ _all_stock_smc_table = pd.DataFrame([
 # Keep each All Stock Summary result full-width and vertically stacked.
 st.markdown("**Demand/Supply Zone Detector Result**")
 _zone_detector_result_slot = st.empty()
-if st.button("📥 Load Analysis", key="load_manual_zone_detector_analysis", use_container_width=True):
+_manual_detector_label = "✓ Click Received — Click Again" if st.session_state.get("manual_zone_detector_click_received", False) else "📥 Load Analysis"
+if st.button(_manual_detector_label, key="load_manual_zone_detector_analysis", use_container_width=True):
     st.session_state["manual_zone_detector_analysis_loaded"] = True
+    st.session_state["manual_zone_detector_click_received"] = True
 
 st.markdown("**Advanced SMC Chart Result**")
 _advanced_smc_result_slot = st.empty()
-if st.button("📥 Load Analysis", key="load_advanced_smc_summary_analysis", use_container_width=True):
+_advanced_summary_label = "✓ Click Received — Click Again" if st.session_state.get("advanced_smc_summary_click_received", False) else "📥 Load Analysis"
+if st.button(_advanced_summary_label, key="load_advanced_smc_summary_analysis", use_container_width=True):
     st.session_state.pop("all_stock_core_smc_summary", None)
     st.session_state.pop("all_stock_core_smc_diag", None)
     st.session_state["advanced_smc_summary_analysis_requested"] = True
+    st.session_state["advanced_smc_summary_click_received"] = True
 
 st.markdown("**Market Summary**")
 _market_summary_result_slot = st.empty()
-if st.button("📥 Load Analysis", key="load_market_summary_analysis", use_container_width=True):
+_market_summary_label = "✓ Click Received — Click Again" if st.session_state.get("market_summary_click_received", False) else "📥 Load Analysis"
+if st.button(_market_summary_label, key="load_market_summary_analysis", use_container_width=True):
     st.session_state["market_summary_analysis_requested"] = True
+    st.session_state["market_summary_click_received"] = True
 
 st.caption("প্রতিটি Load Analysis বাটন শুধু তার নিজের Result চালু করবে। Detector Result শুধু Manual Zone Entry ব্যবহার করে; Advanced SMC Result বিদ্যমান Core SMC Engine ব্যবহার করে।")
 
@@ -162,18 +168,24 @@ _selected_stock_summary_symbol = st.selectbox(
 )
 # Keep each Individual Stock Summary result full-width and vertically stacked.
 st.markdown("**Demand/Supply Zone Result — Individual**")
-if st.button("📥 Load Analysis", key="load_individual_manual_zone_result", use_container_width=True):
+_individual_manual_label = "✓ Click Received — Click Again" if st.session_state.get("individual_manual_zone_click_received", False) else "📥 Load Analysis"
+if st.button(_individual_manual_label, key="load_individual_manual_zone_result", use_container_width=True):
     st.session_state["individual_manual_zone_result_requested"] = True
+    st.session_state["individual_manual_zone_click_received"] = True
 
 st.markdown("**Advanced SMC Chart Result — Individual**")
-if st.button("📥 Load Analysis", key="load_individual_core_zone_result", use_container_width=True):
+_individual_core_label = "✓ Click Received — Click Again" if st.session_state.get("individual_core_zone_click_received", False) else "📥 Load Analysis"
+if st.button(_individual_core_label, key="load_individual_core_zone_result", use_container_width=True):
     st.session_state["individual_core_zone_result_requested"] = True
+    st.session_state["individual_core_zone_click_received"] = True
 
 st.markdown("**Complete SMC Analysis Result — Individual**")
-if st.button("📥 Load Analysis", key="load_individual_complete_smc_result", use_container_width=True):
+_individual_complete_label = "✓ Click Received — Click Again" if st.session_state.get("individual_complete_smc_click_received", False) else "📥 Load Analysis"
+if st.button(_individual_complete_label, key="load_individual_complete_smc_result", use_container_width=True):
     if _selected_stock_summary_symbol:
         st.session_state["formula_run_smc_symbol"] = _selected_stock_summary_symbol
         st.session_state["individual_complete_smc_result_requested"] = True
+        st.session_state["individual_complete_smc_click_received"] = True
     else:
         st.warning("আগে একটি Share নির্বাচন করুন।")
 
