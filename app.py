@@ -139,6 +139,15 @@ with _all_summary_col3:
 
 st.caption("Detector Result uses only your manually entered zones. Advanced SMC Chart Result uses automatically detected Core SMC zones; unavailable break-event counts remain blank rather than being inferred.")
 
+_all_summary_load_col1, _all_summary_load_col2, _all_summary_load_col3 = st.columns([1, 2, 1])
+with _all_summary_load_col2:
+    if st.button("📥 Load / Refresh All Summary Data", key="load_all_stock_summary_data", type="primary", use_container_width=True):
+        # Rebuild the summary from the current manual Zone Entry and existing Core SMC outputs.
+        # Prepared history and lower-level SMC caches remain reusable.
+        st.session_state.pop("all_stock_core_smc_summary", None)
+        st.session_state.pop("all_stock_core_smc_diag", None)
+        st.rerun()
+
 st.markdown("### Individual Stock Summary")
 _individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
 with _individual_summary_col1:
