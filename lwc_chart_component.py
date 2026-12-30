@@ -77,10 +77,16 @@ _HTML = r"""
     <label class="indicator-row">Demand / Supply Zones <input type="checkbox" data-indicator="zones" checked></label>
     <label class="indicator-row">Swing High / Low <input type="checkbox" data-indicator="swings"></label>
     <div style="padding:7px 2px 3px;border-top:1px solid #303a49;font-weight:700;color:#93c5fd">Zone Test Status</div>
-    <label class="indicator-row">Fresh <input type="checkbox" data-zone-status="Fresh" checked></label>
-    <label class="indicator-row">Tested Once <input type="checkbox" data-zone-status="Tested Once" checked></label>
-    <label class="indicator-row">Repeatedly Tested <input type="checkbox" data-zone-status="Repeatedly Tested" checked></label>
-    <label class="indicator-row">Pending Test <input type="checkbox" data-zone-status="Pending Test" checked></label>
+    <div style="padding:4px 2px 1px;color:#86efac;font-weight:600">Demand Zone</div>
+    <label class="indicator-row">Fresh <input type="checkbox" data-zone-type="Demand" data-zone-status="Fresh" checked></label>
+    <label class="indicator-row">Tested Once <input type="checkbox" data-zone-type="Demand" data-zone-status="Tested Once" checked></label>
+    <label class="indicator-row">Repeatedly Tested <input type="checkbox" data-zone-type="Demand" data-zone-status="Repeatedly Tested" checked></label>
+    <label class="indicator-row">Pending Test <input type="checkbox" data-zone-type="Demand" data-zone-status="Pending Test" checked></label>
+    <div style="padding:6px 2px 1px;color:#fca5a5;font-weight:600">Supply Zone</div>
+    <label class="indicator-row">Fresh <input type="checkbox" data-zone-type="Supply" data-zone-status="Fresh" checked></label>
+    <label class="indicator-row">Tested Once <input type="checkbox" data-zone-type="Supply" data-zone-status="Tested Once" checked></label>
+    <label class="indicator-row">Repeatedly Tested <input type="checkbox" data-zone-type="Supply" data-zone-status="Repeatedly Tested" checked></label>
+    <label class="indicator-row">Pending Test <input type="checkbox" data-zone-type="Supply" data-zone-status="Pending Test" checked></label>
     <label class="indicator-row">Fair Value Gaps (FVG) <input type="checkbox" data-indicator="fvg"></label>
     <label class="indicator-row">Liquidity Sweeps <input type="checkbox" data-indicator="liquidity"></label>
     <label class="indicator-row">Volume <input type="checkbox" data-indicator="volume" checked></label>
@@ -575,12 +581,16 @@ function setTimeframe(tf){
  status.textContent=p.symbol+" · "+tf+" · "+bars.length+" server-calculated candles";
 }
 document.querySelectorAll(".tf").forEach(b=>b.onclick=()=>sendTimeframeSelection(b.dataset.tf));
-const initialZoneStatuses=Array.isArray(p.zone_test_statuses)?p.zone_test_statuses:["Fresh","Tested Once","Repeatedly Tested","Pending Test"];
-document.querySelectorAll("[data-zone-status]").forEach(input=>{
- input.checked=initialZoneStatuses.includes(input.dataset.zoneStatus);
+const allZoneStatuses=["Fresh","Tested Once","Repeatedly Tested","Pending Test"];
+const initialDemandStatuses=Array.isArray(p.demand_zone_statuses)?p.demand_zone_statuses:allZoneStatuses;
+const initialSupplyStatuses=Array.isArray(p.supply_zone_statuses)?p.supply_zone_statuses:allZoneStatuses;
+document.querySelectorAll("[data-zone-type][data-zone-status]").forEach(input=>{
+ const initial=input.dataset.zoneType==="Supply"?initialSupplyStatuses:initialDemandStatuses;
+ input.checked=initial.includes(input.dataset.zoneStatus);
  input.addEventListener("change",()=>{
-  const statuses=Array.from(document.querySelectorAll("[data-zone-status]:checked")).map(x=>x.dataset.zoneStatus);
-  window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:setComponentValue",value:{type:"zone_status_filter",statuses}}, "*");
+  const demand_statuses=Array.from(document.querySelectorAll('[data-zone-type="Demand"][data-zone-status]:checked')).map(x=>x.dataset.zoneStatus);
+  const supply_statuses=Array.from(document.querySelectorAll('[data-zone-type="Supply"][data-zone-status]:checked')).map(x=>x.dataset.zoneStatus);
+  window.parent.postMessage({isStreamlitMessage:true,type:"streamlit:setComponentValue",value:{type:"zone_status_filter",demand_statuses,supply_statuses}}, "*");
  });
 });
 document.querySelectorAll("[data-indicator]").forEach(input=>input.addEventListener("change",()=>{
@@ -665,7 +675,7 @@ def _as_values(value):
     return list(value)
 
 
-def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None, performance=None, saved_drawings_json=None, live_candle=None, zone_test_statuses=None):
+def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None, performance=None, saved_drawings_json=None, live_candle=None, demand_zone_statuses=None, supply_zone_statuses=None):
     if fig is None:
         return
 
@@ -842,7 +852,8 @@ def render_lightweight_chart(fig, symbol, timeframe, height=690, share_rows=None
         "shares": share_rows or [],
         "performance": performance or {},
         "saved_drawings_json": saved_drawings_json,
-        "zone_test_statuses": list(zone_test_statuses or ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]),
+        "demand_zone_statuses": list(demand_zone_statuses or ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]),
+        "supply_zone_statuses": list(supply_zone_statuses or ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]),
     }
     html = _HTML.replace(
         "__PAYLOAD__",
