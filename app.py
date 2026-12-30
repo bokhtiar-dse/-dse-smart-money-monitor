@@ -131,13 +131,13 @@ _all_stock_smc_table = pd.DataFrame([
 
 _all_summary_col1, _all_summary_col2, _all_summary_col3 = st.columns(3)
 with _all_summary_col1:
-    st.markdown("**Demand/Supply Zone Detector**")
+    st.markdown("**Demand/Supply Zone Detector Result**")
     st.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
 with _all_summary_col2:
-    st.markdown("**Advanced SMC Chart**")
+    st.markdown("**Advanced SMC Chart Result**")
     st.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
 with _all_summary_col3:
-    st.markdown("**Complete SMC Analysis**")
+    st.markdown("**Complete SMC Analysis Result**")
 
 st.caption("Share counts are placeholders until connected to existing Core SMC engine results. Break rows use only existing SMC break logic; no new break rule or synthetic count is used.")
 
