@@ -141,10 +141,10 @@ with _all_summary_col2:
         st.session_state.pop("all_stock_core_smc_diag", None)
         st.session_state["advanced_smc_summary_analysis_requested"] = True
 with _all_summary_col3:
-    st.markdown("**Complete SMC Analysis Result**")
-    _complete_smc_result_slot = st.empty()
-    if st.button("📥 Load Analysis", key="load_complete_smc_summary_analysis", use_container_width=True):
-        st.session_state["complete_smc_summary_analysis_requested"] = True
+    st.markdown("**Market Summary**")
+    _market_summary_result_slot = st.empty()
+    if st.button("📥 Load Analysis", key="load_market_summary_analysis", use_container_width=True):
+        st.session_state["market_summary_analysis_requested"] = True
 
 st.caption("প্রতিটি Load Analysis বাটন শুধু তার নিজের Result চালু করবে। Detector Result শুধু Manual Zone Entry ব্যবহার করে; Advanced SMC Result বিদ্যমান Core SMC Engine ব্যবহার করে।")
 
@@ -828,10 +828,80 @@ elif st.session_state.get("advanced_smc_summary_analysis_requested", False):
 else:
     _advanced_smc_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
 
-if st.session_state.get("complete_smc_summary_analysis_requested", False):
-    _complete_smc_result_slot.info("Complete SMC Analysis Result-এর নির্দিষ্ট output এখনো নির্ধারণ করা হয়নি। Output নির্ধারিত হলে এই বাটনের সঙ্গে সেটি যুক্ত হবে।")
+# Market Summary is intentionally isolated from the two SMC result loaders.
+# Until verified DSEX index history and company EPS/market-cap data are connected,
+# show explicit unavailable states rather than substituting market breadth or
+# unweighted quote averages for trend, RSI, or PE.
+if st.session_state.get("market_summary_analysis_requested", False):
+    _market_summary_rows = []
+    for _tf in ("Daily", "Weekly", "Monthly"):
+        _market_summary_rows.append({
+            "Level": "Market — DSEX Index",
+            "Indicator": "Trend",
+            "Daily": "Data source unavailable" if _tf == "Daily" else "—",
+            "Weekly": "Data source unavailable" if _tf == "Weekly" else "—",
+            "Monthly": "Data source unavailable" if _tf == "Monthly" else "—",
+            "PE": "—",
+        })
+        _market_summary_rows.append({
+            "Level": "Market — DSEX Index",
+            "Indicator": "RSI (14)",
+            "Daily": "Data source unavailable" if _tf == "Daily" else "—",
+            "Weekly": "Data source unavailable" if _tf == "Weekly" else "—",
+            "Monthly": "Data source unavailable" if _tf == "Monthly" else "—",
+            "PE": "—",
+        })
+    _market_summary_rows.append({
+        "Level": "Market",
+        "Indicator": "Aggregate PE",
+        "Daily": "—", "Weekly": "—", "Monthly": "—",
+        "PE": "Verified EPS + market-cap source unavailable",
+    })
+    for _sector_name in sorted(SECTOR_MAP):
+        _market_summary_rows.extend([
+            {
+                "Level": _sector_name,
+                "Indicator": "Sector Trend",
+                "Daily": "Historical sector data unavailable",
+                "Weekly": "Historical sector data unavailable",
+                "Monthly": "Historical sector data unavailable",
+                "PE": "—",
+            },
+            {
+                "Level": _sector_name,
+                "Indicator": "Sector RSI (14)",
+                "Daily": "Historical sector data unavailable",
+                "Weekly": "Historical sector data unavailable",
+                "Monthly": "Historical sector data unavailable",
+                "PE": "—",
+            },
+            {
+                "Level": _sector_name,
+                "Indicator": "Strength vs DSEX",
+                "Daily": "DSEX comparison data unavailable",
+                "Weekly": "DSEX comparison data unavailable",
+                "Monthly": "DSEX comparison data unavailable",
+                "PE": "—",
+            },
+            {
+                "Level": _sector_name,
+                "Indicator": "Aggregate PE",
+                "Daily": "—", "Weekly": "—", "Monthly": "—",
+                "PE": "Verified EPS + market-cap source unavailable",
+            },
+        ])
+    _market_summary_frame = pd.DataFrame(_market_summary_rows)
+    _market_summary_result_slot.dataframe(
+        _market_summary_frame, use_container_width=True, hide_index=True
+    )
+    st.warning(
+        "Market Summary layout is ready, but verified DSEX historical index data, "
+        "sector historical price series, and company EPS/market-cap data are not "
+        "currently connected. Trend, RSI, relative strength, and PE are therefore "
+        "not calculated; no Market Breadth or simple-average substitute is used."
+    )
 else:
-    _complete_smc_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
+    _market_summary_result_slot.info("Market Summary দেখতে এই কলামের নিজস্ব Load Analysis বাটনে ক্লিক করুন।")
 
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে。")
 
