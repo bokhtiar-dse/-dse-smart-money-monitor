@@ -172,6 +172,12 @@ with _individual_summary_col2:
         st.session_state["individual_core_zone_result_requested"] = True
 with _individual_summary_col3:
     st.markdown("**Complete SMC Analysis Result — Individual**")
+    if st.button("📥 Load Analysis", key="load_individual_complete_smc_result", use_container_width=True):
+        if _selected_stock_summary_symbol:
+            st.session_state["formula_run_smc_symbol"] = _selected_stock_summary_symbol
+            st.session_state["individual_complete_smc_result_requested"] = True
+        else:
+            st.warning("আগে একটি Share নির্বাচন করুন।")
 
 st.title("📊 DSE Live Market Dashboard")
 st.caption("Excel-এর Market sheet অনুযায়ী Live Market Data + Manual Zone Input + Formula-based Monitoring.")
