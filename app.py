@@ -94,8 +94,6 @@ _zone_detector_table = pd.DataFrame([
     {"Category": category, "Indicator": indicator, "Share Count": "—", "Description": description}
     for category, indicator, description in _zone_detector_rows
 ])
-_zone_detector_result_slot = st.empty()
-
 _all_stock_smc_rows = [
     ("Demand Zone", "Daily Demand Zone", "Daily demand-zone membership"),
     ("Demand Zone", "Weekly Demand Zone", "Weekly demand-zone membership"),
@@ -129,15 +127,13 @@ _all_stock_smc_table = pd.DataFrame([
     {"Category": category, "Statistic": statistic, "Share Count": "—", "Description": help_text}
     for category, statistic, help_text in _all_stock_smc_rows
 ])
-_advanced_smc_result_slot = st.empty()
-
 _all_summary_col1, _all_summary_col2, _all_summary_col3 = st.columns(3)
 with _all_summary_col1:
     st.markdown("**Demand/Supply Zone Detector Result**")
-    _zone_detector_result_slot.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
+    _zone_detector_result_slot = st.empty()
 with _all_summary_col2:
     st.markdown("**Advanced SMC Chart Result**")
-    _advanced_smc_result_slot.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
+    _advanced_smc_result_slot = st.empty()
 with _all_summary_col3:
     st.markdown("**Complete SMC Analysis Result**")
 
@@ -792,26 +788,31 @@ _zone_detector_table["Share Count"] = [
 ]
 _zone_detector_result_slot.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
 
-# Advanced SMC is generated automatically by the unchanged Core SMC detector.
-# The batch function reuses Supabase prepared-history, resample and zone caches.
-if st.button("🔄 Generate / Refresh Advanced SMC Chart Result", key="generate_all_stock_core_smc_result"):
-    from smc_dashboard_inline import build_all_stock_core_zone_summary
-    with st.spinner("Supabase history ও cached Core SMC Zone ফলাফল যাচাই হচ্ছে..."):
-        _core_summary, _core_diag = build_all_stock_core_zone_summary(tuple(formula_symbols))
-    st.session_state["all_stock_core_smc_summary"] = _core_summary
-    st.session_state["all_stock_core_smc_diag"] = _core_diag
-
+# Automatically build the Advanced SMC aggregate from unchanged Core SMC outputs.
+# The cached builder reuses prepared history, resampled candles and Core-zone results.
 _core_summary = st.session_state.get("all_stock_core_smc_summary")
+if _core_summary is None:
+    try:
+        from smc_dashboard_inline import build_all_stock_core_zone_summary
+        with st.spinner("Advanced SMC: Supabase-এর সংরক্ষিত History ও Core SMC Cache থেকে শেয়ারভিত্তিক Zone তৈরি হচ্ছে..."):
+            _core_summary, _core_diag = build_all_stock_core_zone_summary(tuple(formula_symbols))
+        st.session_state["all_stock_core_smc_summary"] = _core_summary
+        st.session_state["all_stock_core_smc_diag"] = _core_diag
+    except Exception as _core_load_error:
+        st.session_state["all_stock_core_smc_summary"] = {}
+        st.session_state["all_stock_core_smc_diag"] = {"completed": 0, "missing": len(formula_symbols), "error": str(_core_load_error)[:300]}
+
+_core_summary = st.session_state.get("all_stock_core_smc_summary") or {}
 if _core_summary:
-    _smc_count_map = _core_summary
     _all_stock_smc_table["Share Count"] = [
-        _smc_count_map.get(row["Statistic"], "—") for _, row in _all_stock_smc_table.iterrows()
+        _core_summary.get(row["Statistic"], "—") for _, row in _all_stock_smc_table.iterrows()
     ]
     _advanced_smc_result_slot.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
     _diag = st.session_state.get("all_stock_core_smc_diag", {})
     st.caption(f"Advanced SMC Core Zone summary: {_diag.get('completed', 0)} shares completed, {_diag.get('missing', 0)} shares without usable history. Break-event rows remain unavailable unless the existing Core output explicitly supplies linked break events.")
 else:
-    st.caption("Advanced SMC Chart Result এখনো তৈরি হয়নি। Generate / Refresh চাপলে Supabase-এর সংরক্ষিত OHLCV ও existing Core SMC detector থেকে স্বয়ংক্রিয় Zone Summary তৈরি হবে।")
+    _diag = st.session_state.get("all_stock_core_smc_diag", {})
+    st.warning(f"Advanced SMC data load হয়নি। History missing/error: {_diag.get('missing', 0)} share(s). {_diag.get('error', 'Supabase historical data/cache যাচাই প্রয়োজন।')}")
 
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে。")
 
