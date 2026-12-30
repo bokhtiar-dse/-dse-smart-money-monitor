@@ -48,9 +48,6 @@ else:
 # ============================================================
 
 st.divider()
-st.header("📊 DSE Live Market Dashboard")
-st.caption("Excel-এর Market sheet অনুযায়ী Live Market Data + Manual Zone Input + Formula-based Monitoring.")
-
 import numpy as np
 import re
 import requests
