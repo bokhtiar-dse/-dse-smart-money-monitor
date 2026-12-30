@@ -3123,7 +3123,8 @@ def create_smc_chart(
     show_monthly_structure=False,
     chart_timeframe="Daily",
     chart_bars=None,
-    zone_test_statuses=None
+    demand_zone_statuses=None,
+    supply_zone_statuses=None
 ):
     """Render a readable chart; calculations still use the full history."""
     if df is None or df.empty:
@@ -3323,9 +3324,15 @@ def create_smc_chart(
             visible_core_zones = core_zones[
                 zone_dates_utc.between(chart_start_utc, chart_end_utc)
             ]
-            if zone_test_statuses is not None:
+            if demand_zone_statuses is not None:
                 visible_core_zones = visible_core_zones[
-                    visible_core_zones["Test Status"].isin(zone_test_statuses)
+                    ~visible_core_zones["Zone Type"].astype(str).str.lower().eq("demand")
+                    | visible_core_zones["Test Status"].isin(demand_zone_statuses)
+                ]
+            if supply_zone_statuses is not None:
+                visible_core_zones = visible_core_zones[
+                    ~visible_core_zones["Zone Type"].astype(str).str.lower().eq("supply")
+                    | visible_core_zones["Test Status"].isin(supply_zone_statuses)
                 ]
             visible_core_zones = visible_core_zones.tail(20)
             candle_dates_utc = pd.to_datetime(
@@ -4692,14 +4699,15 @@ def _cached_smc_confluence(symbol, timeframe, structure, advanced, current_price
     return result
 
 
-def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, advanced, chart_bars, persist=True, zone_test_statuses=None):
+def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, advanced, chart_bars, persist=True, demand_zone_statuses=None, supply_zone_statuses=None):
     """Persist stable Plotly chart builds; skip persistence for changing provisional live candles."""
     import plotly.io as pio
     source_hash = analysis_data_fingerprint(source_df)
     chart_hash = analysis_data_fingerprint(chart_df)
     data_hash = f"{source_hash}:{chart_hash}"
-    _status_key = ",".join(sorted(str(x) for x in (zone_test_statuses or [])))
-    settings_hash = f"plotly-chart-v2|{timeframe}|bars={int(chart_bars)}|zone_status={_status_key}"
+    _demand_status_key = ",".join(sorted(str(x) for x in (demand_zone_statuses or [])))
+    _supply_status_key = ",".join(sorted(str(x) for x in (supply_zone_statuses or [])))
+    settings_hash = f"plotly-chart-v3|{timeframe}|bars={int(chart_bars)}|demand_status={_demand_status_key}|supply_status={_supply_status_key}"
     if persist:
         cached_json = load_persistent_analysis_cache(
             "chart_figure", normalize_symbol(symbol), timeframe, data_hash, settings_hash
@@ -4718,7 +4726,7 @@ def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, 
         show_weekly_zones=False, show_monthly_zones=False,
         mtf_results=None, show_weekly_structure=False,
         show_monthly_structure=False, chart_timeframe=timeframe,
-        chart_bars=chart_bars, zone_test_statuses=zone_test_statuses
+        chart_bars=chart_bars, demand_zone_statuses=demand_zone_statuses, supply_zone_statuses=supply_zone_statuses
     )
     if figure is not None and persist:
         save_persistent_analysis_cache(
@@ -4728,7 +4736,7 @@ def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, 
     return figure
 
 
-def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None, diagnostics_callback=None, zone_test_statuses=None):
+def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None, diagnostics_callback=None, demand_zone_statuses=None, supply_zone_statuses=None):
     """Render the Advanced SMC Chart with a caller-supplied provisional candle.
 
     The caller owns live-feed polling so chart rendering is skipped when the
@@ -4883,7 +4891,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
             symbol, timeframe, df, chart_df,
             chart_structure, chart_advanced, chart_bars,
             persist=(live_candle is None or live_candle.empty),
-            zone_test_statuses=zone_test_statuses
+            demand_zone_statuses=demand_zone_statuses,
+            supply_zone_statuses=supply_zone_statuses
         )
         chart_seconds = time.perf_counter() - chart_started
         performance_metrics["chart_build_seconds"] = chart_seconds
@@ -4942,7 +4951,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
                     performance=performance_metrics,
                     saved_drawings_json=saved_drawings_json,
                     live_candle=live_candle,
-                    zone_test_statuses=zone_test_statuses
+                    demand_zone_statuses=demand_zone_statuses,
+                    supply_zone_statuses=supply_zone_statuses
                 )
                 _diag("Chart Component Render", "COMPLETED", time.perf_counter() - _render_started, "Component emitted; browser display may continue")
                 _diag("Advanced SMC Chart", "COMPLETED", time.perf_counter() - request_started, "Server-side chart preparation completed")
