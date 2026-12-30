@@ -66,17 +66,35 @@ def load_dse_symbols():
 
 st.subheader("📋 Stock Summary")
 st.markdown("### All Stock Summary")
-_all_summary_col1, _all_summary_col2, _all_summary_col3 = st.columns(3)
-with _all_summary_col1:
-    st.markdown("**Demand/Supply Zone Detector**")
-with _all_summary_col2:
-    st.markdown("**Advanced SMC Chart**")
-with _all_summary_col3:
-    st.markdown("**Complete SMC Analysis**")
 
-# All-share SMC Zone Statistics table under All Stock Summary → Advanced SMC Chart.
-# Values remain unavailable until connected to the existing Core SMC engine output;
-# no substitute/manual break rules are introduced here.
+# Separate indicator tables: Zone Detector table and Advanced SMC Chart summary table.
+# Both use placeholders until connected to existing Core SMC engine results.
+_zone_detector_rows = [
+    ("Demand Zone", "Daily Demand Zone", "Daily demand-zone membership"),
+    ("Demand Zone", "Weekly Demand Zone", "Weekly demand-zone membership"),
+    ("Demand Zone", "Monthly Demand Zone", "Monthly demand-zone membership"),
+    ("Demand Zone", "Daily + Weekly Demand", "Shares present in both demand timeframes"),
+    ("Demand Zone", "Daily + Monthly Demand", "Shares present in both demand timeframes"),
+    ("Demand Zone", "Weekly + Monthly Demand", "Shares present in both demand timeframes"),
+    ("Demand Zone", "All 3 Demand Timeframes", "Shares present in all demand timeframes"),
+    ("Demand Break", "Daily Demand Break ↓", "Existing SMC downward demand-break events"),
+    ("Demand Break", "Weekly Demand Break ↓", "Existing SMC downward demand-break events"),
+    ("Demand Break", "Monthly Demand Break ↓", "Existing SMC downward demand-break events"),
+    ("Supply Zone", "Daily Supply Zone", "Daily supply-zone membership"),
+    ("Supply Zone", "Weekly Supply Zone", "Weekly supply-zone membership"),
+    ("Supply Zone", "Monthly Supply Zone", "Monthly supply-zone membership"),
+    ("Supply Breakout", "Daily Supply Break ↑", "Existing SMC upward supply-break events"),
+    ("Supply Breakout", "Weekly Supply Break ↑", "Existing SMC upward supply-break events"),
+    ("Supply Breakout", "Monthly Supply Break ↑", "Existing SMC upward supply-break events"),
+    ("Weekly & Monthly Support", "Weekly Support Zone", "Weekly support-zone membership"),
+    ("Weekly & Monthly Support", "Monthly Support Zone", "Monthly support-zone membership"),
+    ("Weekly & Monthly Support", "Weekly + Monthly Support", "Shares present in both support timeframes"),
+]
+_zone_detector_table = pd.DataFrame([
+    {"Category": category, "Indicator": indicator, "Share Count": "—", "Description": description}
+    for category, indicator, description in _zone_detector_rows
+])
+
 _all_stock_smc_rows = [
     ("Demand Zone", "Daily Demand Zone", "Daily demand-zone membership"),
     ("Demand Zone", "Weekly Demand Zone", "Weekly demand-zone membership"),
@@ -106,14 +124,22 @@ _all_stock_smc_rows = [
     ("Zone Test Status — Supply", "Repeatedly Tested Supply", "Repeatedly tested supply zones"),
     ("Zone Test Status — Supply", "Pending Supply", "Supply zones with pending test"),
 ]
-_all_stock_smc_table = pd.DataFrame(
-    [
-        {"Category": category, "Statistic": statistic, "Share Count": "—", "Description": help_text}
-        for category, statistic, help_text in _all_stock_smc_rows
-    ]
-)
-st.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
-st.caption("Share counts are placeholders until connected to existing Core SMC engine results. Break rows are reserved for existing SMC break logic; no new break rule or synthetic count is used.")
+_all_stock_smc_table = pd.DataFrame([
+    {"Category": category, "Statistic": statistic, "Share Count": "—", "Description": help_text}
+    for category, statistic, help_text in _all_stock_smc_rows
+])
+
+_all_summary_col1, _all_summary_col2, _all_summary_col3 = st.columns(3)
+with _all_summary_col1:
+    st.markdown("**Demand/Supply Zone Detector**")
+    st.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
+with _all_summary_col2:
+    st.markdown("**Advanced SMC Chart**")
+    st.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
+with _all_summary_col3:
+    st.markdown("**Complete SMC Analysis**")
+
+st.caption("Share counts are placeholders until connected to existing Core SMC engine results. Break rows use only existing SMC break logic; no new break rule or synthetic count is used.")
 
 st.markdown("### Individual Stock Summary")
 _individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
