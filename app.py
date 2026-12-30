@@ -151,11 +151,11 @@ st.caption("প্রতিটি Load Analysis বাটন শুধু তা
 st.markdown("### Individual Stock Summary")
 _individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
 with _individual_summary_col1:
-    st.markdown("**Demand/Supply Zone Detector**")
+    st.markdown("**Demand/Supply Zone Result — Individual**")
 with _individual_summary_col2:
-    st.markdown("**Advanced SMC Chart**")
+    st.markdown("**Advanced SMC Chart Result — Individual**")
 with _individual_summary_col3:
-    st.markdown("**Complete SMC Analysis**")
+    st.markdown("**Complete SMC Analysis Result — Individual**")
 try:
     _stock_summary_symbols = load_dse_symbols()
 except Exception:
