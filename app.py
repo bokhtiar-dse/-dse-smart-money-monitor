@@ -1,5 +1,38 @@
 import streamlit as st
 import pandas as pd
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+
+def _begin_stock_summary_load(loading_key, request_key, selected_symbol_key=None):
+    if selected_symbol_key and not st.session_state.get(selected_symbol_key):
+        st.session_state[f"{loading_key}_missing_selection"] = True
+        return
+    st.session_state[loading_key] = True
+    st.session_state[request_key] = True
+    st.session_state.pop(f"{loading_key}_missing_selection", None)
+
+
+def _stock_summary_button_label(loading_key, completed_key):
+    if st.session_state.get(loading_key, False):
+        return "⏳ Loading..."
+    if st.session_state.get(completed_key, False):
+        return "↻ Reload Analysis"
+    return "📥 Load Analysis"
+
+
+def _stock_summary_loaded_text(completed_key, loaded_at_key):
+    if st.session_state.get(completed_key, False):
+        return f"✅ Analysis Loaded · {st.session_state.get(loaded_at_key, 'সময় পাওয়া যায়নি')}"
+    return ""
+
+
+def _finish_stock_summary_load(loading_key, completed_key, loaded_at_key):
+    st.session_state[loading_key] = False
+    st.session_state[completed_key] = True
+    st.session_state[loaded_at_key] = datetime.now(
+        ZoneInfo("Asia/Dhaka")
+    ).strftime("%d %b %Y, %I:%M:%S %p")
 
 st.set_page_config(
     page_title="DSE Smart Money Monitor",
@@ -129,27 +162,38 @@ _all_stock_smc_table = pd.DataFrame([
 ])
 # Keep each All Stock Summary result full-width and vertically stacked.
 st.markdown("**Demand/Supply Zone Detector Result**")
+_all_manual_status_slot = st.empty()
 _zone_detector_result_slot = st.empty()
-_manual_detector_label = "✓ Click Received — Click Again" if st.session_state.get("manual_zone_detector_click_received", False) else "📥 Load Analysis"
-if st.button(_manual_detector_label, key="load_manual_zone_detector_analysis", use_container_width=True):
-    st.session_state["manual_zone_detector_analysis_loaded"] = True
-    st.session_state["manual_zone_detector_click_received"] = True
+if st.button(
+    _stock_summary_button_label("manual_detector_loading", "manual_detector_completed"),
+    key="load_manual_zone_detector_analysis", use_container_width=True,
+    on_click=_begin_stock_summary_load,
+    args=("manual_detector_loading", "manual_zone_detector_analysis_loaded"),
+):
+    pass
 
 st.markdown("**Advanced SMC Chart Result**")
+_all_advanced_status_slot = st.empty()
 _advanced_smc_result_slot = st.empty()
-_advanced_summary_label = "✓ Click Received — Click Again" if st.session_state.get("advanced_smc_summary_click_received", False) else "📥 Load Analysis"
-if st.button(_advanced_summary_label, key="load_advanced_smc_summary_analysis", use_container_width=True):
+if st.button(
+    _stock_summary_button_label("advanced_summary_loading", "advanced_summary_completed"),
+    key="load_advanced_smc_summary_analysis", use_container_width=True,
+    on_click=_begin_stock_summary_load,
+    args=("advanced_summary_loading", "advanced_smc_summary_analysis_requested"),
+):
     st.session_state.pop("all_stock_core_smc_summary", None)
     st.session_state.pop("all_stock_core_smc_diag", None)
-    st.session_state["advanced_smc_summary_analysis_requested"] = True
-    st.session_state["advanced_smc_summary_click_received"] = True
 
 st.markdown("**Market Summary**")
+_market_status_slot = st.empty()
 _market_summary_result_slot = st.empty()
-_market_summary_label = "✓ Click Received — Click Again" if st.session_state.get("market_summary_click_received", False) else "📥 Load Analysis"
-if st.button(_market_summary_label, key="load_market_summary_analysis", use_container_width=True):
-    st.session_state["market_summary_analysis_requested"] = True
-    st.session_state["market_summary_click_received"] = True
+if st.button(
+    _stock_summary_button_label("market_summary_loading", "market_summary_completed"),
+    key="load_market_summary_analysis", use_container_width=True,
+    on_click=_begin_stock_summary_load,
+    args=("market_summary_loading", "market_summary_analysis_requested"),
+):
+    pass
 
 st.caption("প্রতিটি Load Analysis বাটন শুধু তার নিজের Result চালু করবে। Detector Result শুধু Manual Zone Entry ব্যবহার করে; Advanced SMC Result বিদ্যমান Core SMC Engine ব্যবহার করে।")
 
@@ -168,26 +212,38 @@ _selected_stock_summary_symbol = st.selectbox(
 )
 # Keep each Individual Stock Summary result full-width and vertically stacked.
 st.markdown("**Demand/Supply Zone Result — Individual**")
-_individual_manual_label = "✓ Click Received — Click Again" if st.session_state.get("individual_manual_zone_click_received", False) else "📥 Load Analysis"
-if st.button(_individual_manual_label, key="load_individual_manual_zone_result", use_container_width=True):
-    st.session_state["individual_manual_zone_result_requested"] = True
-    st.session_state["individual_manual_zone_click_received"] = True
+_individual_manual_status_slot = st.empty()
+if st.button(
+    _stock_summary_button_label("individual_manual_loading", "individual_manual_completed"),
+    key="load_individual_manual_zone_result", use_container_width=True,
+    on_click=_begin_stock_summary_load,
+    args=("individual_manual_loading", "individual_manual_zone_result_requested"),
+):
+    pass
 
 st.markdown("**Advanced SMC Chart Result — Individual**")
-_individual_core_label = "✓ Click Received — Click Again" if st.session_state.get("individual_core_zone_click_received", False) else "📥 Load Analysis"
-if st.button(_individual_core_label, key="load_individual_core_zone_result", use_container_width=True):
-    st.session_state["individual_core_zone_result_requested"] = True
-    st.session_state["individual_core_zone_click_received"] = True
+_individual_core_status_slot = st.empty()
+if st.button(
+    _stock_summary_button_label("individual_core_loading", "individual_core_completed"),
+    key="load_individual_core_zone_result", use_container_width=True,
+    on_click=_begin_stock_summary_load,
+    args=("individual_core_loading", "individual_core_zone_result_requested"),
+):
+    pass
 
 st.markdown("**Complete SMC Analysis Result — Individual**")
-_individual_complete_label = "✓ Click Received — Click Again" if st.session_state.get("individual_complete_smc_click_received", False) else "📥 Load Analysis"
-if st.button(_individual_complete_label, key="load_individual_complete_smc_result", use_container_width=True):
+_individual_complete_status_slot = st.empty()
+if st.button(
+    _stock_summary_button_label("individual_complete_loading", "individual_complete_completed"),
+    key="load_individual_complete_smc_result", use_container_width=True,
+    on_click=_begin_stock_summary_load,
+    args=("individual_complete_loading", "individual_complete_smc_result_requested", "individual_stock_summary_symbol"),
+):
     if _selected_stock_summary_symbol:
         st.session_state["formula_run_smc_symbol"] = _selected_stock_summary_symbol
-        st.session_state["individual_complete_smc_result_requested"] = True
-        st.session_state["individual_complete_smc_click_received"] = True
-    else:
-        st.warning("আগে একটি Share নির্বাচন করুন।")
+
+if st.session_state.get("individual_complete_loading_missing_selection", False):
+    st.warning("আগে একটি Share নির্বাচন করুন।")
 
 st.title("📊 DSE Live Market Dashboard")
 st.caption("Excel-এর Market sheet অনুযায়ী Live Market Data + Manual Zone Input + Formula-based Monitoring.")
