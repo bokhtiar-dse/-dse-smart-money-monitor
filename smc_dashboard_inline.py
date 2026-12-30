@@ -4546,6 +4546,7 @@ def show_formula_result_smc_analysis(symbol):
         st.error("Supabase connection পাওয়া যায়নি। Historical Data সরাসরি Supabase থেকে Load করা সম্ভব হয়নি।")
         return
 
+    performance_metrics = {}
     try:
         history_started = time.perf_counter()
         with st.spinner(f"{symbol}: Historical Data Load হচ্ছে..."):
@@ -4617,6 +4618,7 @@ def render_inline_smc_dashboard(symbol):
     if not storage.get("supabase"):
         st.error("Supabase connection পাওয়া যায়নি। Historical Data সরাসরি Supabase থেকে Load করা সম্ভব হয়নি।")
         return
+    performance_metrics = {}
     try:
         history_started = time.perf_counter()
         with st.spinner(f"{symbol}: Supabase Historical Data Load হচ্ছে..."):
