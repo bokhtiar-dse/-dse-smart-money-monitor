@@ -952,3 +952,31 @@ else:
             if _selected_tf and _selected_tf != _main_chart_timeframe:
                 st.session_state["main_app_advanced_smc_timeframe"] = _selected_tf
                 st.rerun()
+
+# ============================================================
+# COMPLETE SMC ANALYSIS — MAIN APP BOTTOM LAUNCHER
+# Uses the existing Complete SMC dashboard renderer and Supabase history.
+# ============================================================
+st.divider()
+st.header("🚀 Run Complete SMC Analysis")
+st.caption(
+    f"Selected Share: {_main_advanced_smc_symbol if '_main_advanced_smc_symbol' in locals() else 'Unavailable'} · "
+    "Supabase Historical OHLCV দিয়ে একই Complete SMC Analysis চালানো হবে।"
+)
+if "_advanced_smc_share_options" in locals() and _advanced_smc_share_options:
+    if st.button(
+        "🚀 Run Complete SMC Analysis",
+        type="primary",
+        use_container_width=True,
+        key="main_app_run_complete_smc_analysis",
+    ):
+        st.session_state["main_app_complete_smc_run_symbol"] = _main_advanced_smc_symbol
+    _complete_smc_symbol = st.session_state.get("main_app_complete_smc_run_symbol")
+    if _complete_smc_symbol == _main_advanced_smc_symbol:
+        from smc_dashboard_inline import render_inline_smc_dashboard
+        render_inline_smc_dashboard(_complete_smc_symbol)
+        if st.button("✖ Close Complete SMC Analysis", key="main_app_close_complete_smc_analysis"):
+            st.session_state.pop("main_app_complete_smc_run_symbol", None)
+            st.rerun()
+else:
+    st.info("Complete SMC Analysis চালানোর জন্য Main App-এর Share List পাওয়া যায়নি।")
