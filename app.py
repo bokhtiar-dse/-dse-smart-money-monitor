@@ -52,6 +52,15 @@ import numpy as np
 import re
 import requests
 
+st.subheader("📋 Stock Summary")
+_summary_col1, _summary_col2, _summary_col3 = st.columns(3)
+with _summary_col1:
+    st.markdown("**Demand/Supply Zone Detector**")
+with _summary_col2:
+    st.markdown("**Advanced SMC Chart**")
+with _summary_col3:
+    st.markdown("**Complete SMC Analysis**")
+
 st.title("📊 DSE Live Market Dashboard")
 st.caption("Excel-এর Market sheet অনুযায়ী Live Market Data + Manual Zone Input + Formula-based Monitoring.")
 
