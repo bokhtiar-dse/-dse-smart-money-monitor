@@ -921,18 +921,10 @@ else:
     if _main_chart_timeframe not in _chart_timeframe_options.values():
         _main_chart_timeframe = "Daily"
     _update_chart_loading_diagnostics("Advanced SMC Chart", "RUNNING", None, f"{_main_advanced_smc_symbol} · {_main_chart_timeframe}")
-    with st.expander("🎛️ Zone Test Status", expanded=True):
-        st.caption("Chart-এ কোন Test Status-এর Demand / Supply Zone দেখাবেন তা নির্বাচন করুন।")
-        _zone_status_options = ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]
-        _zone_status_cols = st.columns(4)
-        _main_chart_zone_statuses = []
-        for _status_index, _status_name in enumerate(_zone_status_options):
-            with _zone_status_cols[_status_index]:
-                if st.checkbox(
-                    _status_name, value=True,
-                    key=f"main_chart_zone_status_{_status_name.lower().replace(' ', '_')}"
-                ):
-                    _main_chart_zone_statuses.append(_status_name)
+    _zone_status_options = ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]
+    _main_chart_zone_statuses = st.session_state.get(
+        "main_chart_zone_statuses", list(_zone_status_options)
+    )
 
     _chart_event = _render_main_advanced_smc_chart(
         _main_advanced_smc_symbol, live_candle=_main_chart_live_candle,
@@ -941,7 +933,14 @@ else:
         zone_test_statuses=_main_chart_zone_statuses,
     )
     if isinstance(_chart_event, dict):
-        if _chart_event.get("type") == "save_drawings":
+        if _chart_event.get("type") == "zone_status_filter":
+            _requested_statuses = _chart_event.get("statuses", [])
+            st.session_state["main_chart_zone_statuses"] = [
+                _name for _name in ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]
+                if _name in _requested_statuses
+            ]
+            st.rerun()
+        elif _chart_event.get("type") == "save_drawings":
             _save_id = str(_chart_event.get("save_id", ""))
             _last_save_id = st.session_state.get("last_chart_drawing_save_id")
             if _save_id and _save_id != _last_save_id:
