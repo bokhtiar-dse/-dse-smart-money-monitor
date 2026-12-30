@@ -993,18 +993,6 @@ with st.expander("Original Google Sheets Script Logic Reference"):
 # ============================================================
 # INLINE COMPLETE SMC DASHBOARD — RENDERED BELOW THE MAIN APP
 # ============================================================
-_inline_smc_symbol = st.session_state.get("formula_run_smc_symbol")
-if _inline_smc_symbol:
-    st.divider()
-    st.header(f"🧠 {_inline_smc_symbol} — Complete Smart Money Concepts Dashboard")
-    st.caption("এই Dashboard একই Main App-এর নিচে দেখানো হচ্ছে; আলাদা Page-এ যাওয়া হবে না।")
-    from smc_dashboard_inline import render_inline_smc_dashboard
-    render_inline_smc_dashboard(_inline_smc_symbol)
-
-    if st.button("✖ Close SMC Dashboard", key="close_inline_smc_dashboard"):
-        st.session_state.pop("formula_run_smc_symbol", None)
-        st.rerun()
-
 # ============================================================
 # MAIN APP — ADVANCED SMC CHART
 # Embedded directly in the root app with chart-left / shares-right layout.
@@ -1307,6 +1295,19 @@ else:
             if _selected_tf and _selected_tf != _main_chart_timeframe:
                 st.session_state["main_app_advanced_smc_timeframe"] = _selected_tf
                 st.rerun()
+
+
+_inline_smc_symbol = st.session_state.get("formula_run_smc_symbol")
+if _inline_smc_symbol:
+    st.divider()
+    st.header(f"🧠 {_inline_smc_symbol} — Complete Smart Money Concepts Dashboard")
+    st.caption("এই Dashboard একই Main App-এর নিচে দেখানো হচ্ছে; আলাদা Page-এ যাওয়া হবে না।")
+    from smc_dashboard_inline import render_inline_smc_dashboard
+    render_inline_smc_dashboard(_inline_smc_symbol)
+
+    if st.button("✖ Close SMC Dashboard", key="close_inline_smc_dashboard"):
+        st.session_state.pop("formula_run_smc_symbol", None)
+        st.rerun()
 
 # ============================================================
 # COMPLETE SMC ANALYSIS — MAIN APP BOTTOM LAUNCHER
