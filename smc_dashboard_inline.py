@@ -4941,7 +4941,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
                     fig, symbol, timeframe, height=690, share_rows=share_rows,
                     performance=performance_metrics,
                     saved_drawings_json=saved_drawings_json,
-                    live_candle=live_candle
+                    live_candle=live_candle,
+                    zone_test_statuses=zone_test_statuses
                 )
                 _diag("Chart Component Render", "COMPLETED", time.perf_counter() - _render_started, "Component emitted; browser display may continue")
                 _diag("Advanced SMC Chart", "COMPLETED", time.perf_counter() - request_started, "Server-side chart preparation completed")
