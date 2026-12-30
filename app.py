@@ -887,8 +887,6 @@ else:
 if st.session_state.get("manual_detector_completed", False):
     _all_manual_status_slot.success(_stock_summary_loaded_text("manual_detector_completed", "manual_detector_loaded_at"))
 
-_stock_summary_should_refresh = False
-
 # Run the Advanced SMC aggregate only after its own Load Analysis button is clicked.
 # The cached builder reuses prepared history, resampled candles and Core-zone results.
 _core_summary = st.session_state.get("all_stock_core_smc_summary")
