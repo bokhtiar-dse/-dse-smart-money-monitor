@@ -52,24 +52,6 @@ import numpy as np
 import re
 import requests
 
-st.subheader("📋 Stock Summary")
-_summary_col1, _summary_col2, _summary_col3 = st.columns(3)
-with _summary_col1:
-    st.markdown("**Demand/Supply Zone Detector**")
-with _summary_col2:
-    st.markdown("**Advanced SMC Chart**")
-with _summary_col3:
-    st.markdown("**Complete SMC Analysis**")
-
-st.title("📊 DSE Live Market Dashboard")
-st.caption("Excel-এর Market sheet অনুযায়ী Live Market Data + Manual Zone Input + Formula-based Monitoring.")
-
-@st.cache_data(ttl=60, show_spinner=False)
-def load_dse_quotes():
-    from bdshare import get_current_trade_data
-    data = get_current_trade_data()
-    return data if isinstance(data, pd.DataFrame) else pd.DataFrame(data) if data is not None else pd.DataFrame()
-
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_dse_symbols():
     from bdshare import get_current_trading_code
@@ -81,6 +63,47 @@ def load_dse_symbols():
         if str(col).strip().lower() in {"trading code", "trading_code", "symbol", "code"}:
             return sorted(frame[col].dropna().astype(str).str.strip().str.upper().unique().tolist())
     return []
+
+st.subheader("📋 Stock Summary")
+st.markdown("### All Stock Summary")
+_all_summary_col1, _all_summary_col2, _all_summary_col3 = st.columns(3)
+with _all_summary_col1:
+    st.markdown("**Demand/Supply Zone Detector**")
+with _all_summary_col2:
+    st.markdown("**Advanced SMC Chart**")
+with _all_summary_col3:
+    st.markdown("**Complete SMC Analysis**")
+
+st.markdown("### Individual Stock Summary")
+_individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
+with _individual_summary_col1:
+    st.markdown("**Demand/Supply Zone Detector**")
+with _individual_summary_col2:
+    st.markdown("**Advanced SMC Chart**")
+with _individual_summary_col3:
+    st.markdown("**Complete SMC Analysis**")
+try:
+    _stock_summary_symbols = load_dse_symbols()
+except Exception:
+    _stock_summary_symbols = []
+_selected_stock_summary_symbol = st.selectbox(
+    "Select Share",
+    options=_stock_summary_symbols,
+    index=0 if _stock_summary_symbols else None,
+    placeholder="Share নির্বাচন করুন",
+    key="individual_stock_summary_symbol",
+    disabled=not bool(_stock_summary_symbols),
+)
+
+st.title("📊 DSE Live Market Dashboard")
+st.caption("Excel-এর Market sheet অনুযায়ী Live Market Data + Manual Zone Input + Formula-based Monitoring.")
+
+@st.cache_data(ttl=60, show_spinner=False)
+def load_dse_quotes():
+    from bdshare import get_current_trade_data
+    data = get_current_trade_data()
+    return data if isinstance(data, pd.DataFrame) else pd.DataFrame(data) if data is not None else pd.DataFrame()
+
 
 def norm_col(value):
     return "".join(ch for ch in str(value).lower() if ch.isalnum())
