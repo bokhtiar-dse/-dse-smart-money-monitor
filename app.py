@@ -131,22 +131,22 @@ _all_summary_col1, _all_summary_col2, _all_summary_col3 = st.columns(3)
 with _all_summary_col1:
     st.markdown("**Demand/Supply Zone Detector Result**")
     _zone_detector_result_slot = st.empty()
+    if st.button("📥 Load Analysis", key="load_manual_zone_detector_analysis", use_container_width=True):
+        st.session_state["manual_zone_detector_analysis_loaded"] = True
 with _all_summary_col2:
     st.markdown("**Advanced SMC Chart Result**")
     _advanced_smc_result_slot = st.empty()
-with _all_summary_col3:
-    st.markdown("**Complete SMC Analysis Result**")
-
-st.caption("Detector Result uses only your manually entered zones. Advanced SMC Chart Result uses automatically detected Core SMC zones; unavailable break-event counts remain blank rather than being inferred.")
-
-_all_summary_load_col1, _all_summary_load_col2, _all_summary_load_col3 = st.columns([1, 2, 1])
-with _all_summary_load_col2:
-    if st.button("📥 Load / Refresh All Summary Data", key="load_all_stock_summary_data", type="primary", use_container_width=True):
-        # Rebuild the summary from the current manual Zone Entry and existing Core SMC outputs.
-        # Prepared history and lower-level SMC caches remain reusable.
+    if st.button("📥 Load Analysis", key="load_advanced_smc_summary_analysis", use_container_width=True):
         st.session_state.pop("all_stock_core_smc_summary", None)
         st.session_state.pop("all_stock_core_smc_diag", None)
-        st.rerun()
+        st.session_state["advanced_smc_summary_analysis_requested"] = True
+with _all_summary_col3:
+    st.markdown("**Complete SMC Analysis Result**")
+    _complete_smc_result_slot = st.empty()
+    if st.button("📥 Load Analysis", key="load_complete_smc_summary_analysis", use_container_width=True):
+        st.session_state["complete_smc_summary_analysis_requested"] = True
+
+st.caption("প্রতিটি Load Analysis বাটন শুধু তার নিজের Result চালু করবে। Detector Result শুধু Manual Zone Entry ব্যবহার করে; Advanced SMC Result বিদ্যমান Core SMC Engine ব্যবহার করে।")
 
 st.markdown("### Individual Stock Summary")
 _individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
@@ -795,12 +795,15 @@ def _manual_count(label, tf=None):
 _zone_detector_table["Share Count"] = [
     _manual_count(row["Indicator"]) for _, row in _zone_detector_table.iterrows()
 ]
-_zone_detector_result_slot.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
+if st.session_state.get("manual_zone_detector_analysis_loaded", False):
+    _zone_detector_result_slot.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
+else:
+    _zone_detector_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
 
-# Automatically build the Advanced SMC aggregate from unchanged Core SMC outputs.
+# Run the Advanced SMC aggregate only after its own Load Analysis button is clicked.
 # The cached builder reuses prepared history, resampled candles and Core-zone results.
 _core_summary = st.session_state.get("all_stock_core_smc_summary")
-if _core_summary is None:
+if st.session_state.get("advanced_smc_summary_analysis_requested", False) and _core_summary is None:
     try:
         from smc_dashboard_inline import build_all_stock_core_zone_summary
         with st.spinner("Advanced SMC: Supabase-এর সংরক্ষিত History ও Core SMC Cache থেকে শেয়ারভিত্তিক Zone তৈরি হচ্ছে..."):
@@ -812,16 +815,23 @@ if _core_summary is None:
         st.session_state["all_stock_core_smc_diag"] = {"completed": 0, "missing": len(formula_symbols), "error": str(_core_load_error)[:300]}
 
 _core_summary = st.session_state.get("all_stock_core_smc_summary") or {}
-if _core_summary:
+if _core_summary and st.session_state.get("advanced_smc_summary_analysis_requested", False):
     _all_stock_smc_table["Share Count"] = [
         _core_summary.get(row["Statistic"], "—") for _, row in _all_stock_smc_table.iterrows()
     ]
     _advanced_smc_result_slot.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
     _diag = st.session_state.get("all_stock_core_smc_diag", {})
     st.caption(f"Advanced SMC Core Zone summary: {_diag.get('completed', 0)} shares completed, {_diag.get('missing', 0)} shares without usable history. Break-event rows remain unavailable unless the existing Core output explicitly supplies linked break events.")
-else:
+elif st.session_state.get("advanced_smc_summary_analysis_requested", False):
     _diag = st.session_state.get("all_stock_core_smc_diag", {})
     st.warning(f"Advanced SMC data load হয়নি। History missing/error: {_diag.get('missing', 0)} share(s). {_diag.get('error', 'Supabase historical data/cache যাচাই প্রয়োজন।')}")
+else:
+    _advanced_smc_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
+
+if st.session_state.get("complete_smc_summary_analysis_requested", False):
+    _complete_smc_result_slot.info("Complete SMC Analysis Result-এর নির্দিষ্ট output এখনো নির্ধারণ করা হয়নি। Output নির্ধারিত হলে এই বাটনের সঙ্গে সেটি যুক্ত হবে।")
+else:
+    _complete_smc_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
 
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে。")
 
