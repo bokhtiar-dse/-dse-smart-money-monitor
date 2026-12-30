@@ -152,8 +152,12 @@ st.markdown("### Individual Stock Summary")
 _individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
 with _individual_summary_col1:
     st.markdown("**Demand/Supply Zone Result — Individual**")
+    if st.button("📥 Load Analysis", key="load_individual_manual_zone_result", use_container_width=True):
+        st.session_state["individual_manual_zone_result_requested"] = True
 with _individual_summary_col2:
     st.markdown("**Advanced SMC Chart Result — Individual**")
+    if st.button("📥 Load Analysis", key="load_individual_core_zone_result", use_container_width=True):
+        st.session_state["individual_core_zone_result_requested"] = True
 with _individual_summary_col3:
     st.markdown("**Complete SMC Analysis Result — Individual**")
 try:
@@ -827,6 +831,69 @@ elif st.session_state.get("advanced_smc_summary_analysis_requested", False):
     st.warning(f"Advanced SMC data load হয়নি। History missing/error: {_diag.get('missing', 0)} share(s). {_diag.get('error', 'Supabase historical data/cache যাচাই প্রয়োজন।')}")
 else:
     _advanced_smc_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
+
+# Individual Stock Summary results: manual-entry detector and unchanged Core SMC output.
+# Each result has its own button/state and is scoped to the selected share.
+if _selected_stock_summary_symbol:
+    _individual_symbol = _selected_stock_summary_symbol
+    if st.session_state.get("individual_manual_zone_result_requested", False):
+        st.markdown(f"#### {_individual_symbol} — Manual Demand/Supply Zone Result")
+        _manual_individual_rows = []
+        _individual_quote = quote_map.get(_individual_symbol)
+        _individual_price = np.nan if _individual_quote is None or price_col is None else as_number(_individual_quote[price_col])
+        for _tf in TIMEFRAMES:
+            _zones = all_zone_data.get((_individual_symbol, _tf), {"demand": [], "supply": []})
+            for _side in ("demand", "supply"):
+                for _idx, _zone in enumerate(_zones.get(_side, []), start=1):
+                    _low, _high = _zone.get("low"), _zone.get("high")
+                    _inside = pd.notna(_individual_price) and _low <= _individual_price <= _high
+                    _broken = pd.notna(_individual_price) and ((_side == "demand" and _individual_price < _low) or (_side == "supply" and _individual_price > _high))
+                    _manual_individual_rows.append({
+                        "Timeframe": _tf, "Zone Type": _side.title(), "Zone #": _idx,
+                        "Low": _low, "High": _high,
+                        "Current Price": _individual_price if pd.notna(_individual_price) else "Unavailable",
+                        "Status": "Inside Zone" if _inside else "Demand Break" if _side == "demand" and _broken else "Supply Breakout" if _side == "supply" and _broken else "Not Inside / Not Broken",
+                    })
+        if _manual_individual_rows:
+            st.dataframe(pd.DataFrame(_manual_individual_rows), use_container_width=True, hide_index=True)
+        else:
+            st.info("এই Share-এর জন্য Zone Entry-তে কোনো valid Manual Demand/Supply Zone সংরক্ষিত নেই।")
+    else:
+        st.info("Manual Zone Entry-ভিত্তিক এই Share-এর ফলাফল দেখতে এই কলামের Load Analysis চাপুন।")
+
+    if st.session_state.get("individual_core_zone_result_requested", False):
+        st.markdown(f"#### {_individual_symbol} — Core SMC Advanced Zone Result")
+        try:
+            from smc_dashboard_inline import (
+                load_supabase_history as _load_individual_supabase_history,
+                _load_prepared_smc_history_cached as _prepare_individual_smc_history,
+                _cached_resample_ohlcv as _resample_individual_smc_history,
+                _cached_core_smc_zones as _get_individual_core_zones,
+            )
+            _raw_individual_history = _load_individual_supabase_history(_individual_symbol)
+            if _raw_individual_history is None or _raw_individual_history.empty:
+                st.warning("Supabase Historical OHLCV পাওয়া যায়নি; Core SMC Result তৈরি করা যায়নি।")
+            else:
+                _prepared_individual, _invalid_individual, _warning_individual, _source_rows_individual = _prepare_individual_smc_history(_individual_symbol, _raw_individual_history)
+                _individual_core_frames = []
+                if _prepared_individual is not None and not _prepared_individual.empty:
+                    for _tf in TIMEFRAMES:
+                        _tf_frame = _prepared_individual if _tf == "Daily" else _resample_individual_smc_history(_prepared_individual, _tf)
+                        if _tf_frame is None or _tf_frame.empty:
+                            continue
+                        _zones_frame = _get_individual_core_zones(_tf_frame)
+                        if _zones_frame is not None and not _zones_frame.empty:
+                            _display_zones = _zones_frame.copy()
+                            _display_zones.insert(0, "Timeframe", _tf)
+                            _individual_core_frames.append(_display_zones)
+                if _individual_core_frames:
+                    st.dataframe(pd.concat(_individual_core_frames, ignore_index=True), use_container_width=True, hide_index=True)
+                else:
+                    st.info("Core SMC Engine এই Share-এর জন্য কোনো Zone Result দেয়নি।")
+        except Exception as _individual_core_error:
+            st.error(f"Core SMC Result load করা যায়নি: {str(_individual_core_error)[:250]}")
+    else:
+        st.info("বিদ্যমান Core SMC Engine-এর স্বয়ংক্রিয় Zone Result দেখতে এই কলামের Load Analysis চাপুন।")
 
 # Market Summary is intentionally isolated from the two SMC result loaders.
 # Until verified DSEX index history and company EPS/market-cap data are connected,
