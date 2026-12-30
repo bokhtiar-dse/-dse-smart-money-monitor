@@ -922,22 +922,29 @@ else:
         _main_chart_timeframe = "Daily"
     _update_chart_loading_diagnostics("Advanced SMC Chart", "RUNNING", None, f"{_main_advanced_smc_symbol} · {_main_chart_timeframe}")
     _zone_status_options = ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]
-    _main_chart_zone_statuses = st.session_state.get(
-        "main_chart_zone_statuses", list(_zone_status_options)
+    _main_chart_demand_statuses = st.session_state.get(
+        "main_chart_demand_zone_statuses", list(_zone_status_options)
+    )
+    _main_chart_supply_statuses = st.session_state.get(
+        "main_chart_supply_zone_statuses", list(_zone_status_options)
     )
 
     _chart_event = _render_main_advanced_smc_chart(
         _main_advanced_smc_symbol, live_candle=_main_chart_live_candle,
         timeframe=_main_chart_timeframe, share_rows=_chart_share_rows,
         diagnostics_callback=_update_chart_loading_diagnostics,
-        zone_test_statuses=_main_chart_zone_statuses,
+        demand_zone_statuses=_main_chart_demand_statuses,
+        supply_zone_statuses=_main_chart_supply_statuses,
     )
     if isinstance(_chart_event, dict):
         if _chart_event.get("type") == "zone_status_filter":
-            _requested_statuses = _chart_event.get("statuses", [])
-            st.session_state["main_chart_zone_statuses"] = [
-                _name for _name in ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]
-                if _name in _requested_statuses
+            _requested_demand = _chart_event.get("demand_statuses", [])
+            _requested_supply = _chart_event.get("supply_statuses", [])
+            st.session_state["main_chart_demand_zone_statuses"] = [
+                _name for _name in _zone_status_options if _name in _requested_demand
+            ]
+            st.session_state["main_chart_supply_zone_statuses"] = [
+                _name for _name in _zone_status_options if _name in _requested_supply
             ]
             # The custom component event already triggers Streamlit's rerun.
             # Avoid a second explicit rerun, which can cause repeated loading.
