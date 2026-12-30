@@ -976,7 +976,7 @@ else:
 # Uses the existing Complete SMC dashboard renderer and Supabase history.
 # ============================================================
 st.divider()
-st.header("🚀 Run Complete SMC Analysis")
+st.header("🚀 Complete SMC Analysis")
 if "_advanced_smc_share_options" in locals() and _advanced_smc_share_options:
     _complete_default_symbol = (
         _main_advanced_smc_symbol
@@ -996,7 +996,7 @@ if "_advanced_smc_share_options" in locals() and _advanced_smc_share_options:
         "Supabase Historical OHLCV দিয়ে একই Complete SMC Analysis চালানো হবে।"
     )
     if st.button(
-        "🚀 Run Complete SMC Analysis",
+        "🚀 Complete SMC Analysis",
         type="primary",
         use_container_width=True,
         key="main_app_run_complete_smc_analysis",
