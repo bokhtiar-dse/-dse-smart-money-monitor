@@ -74,71 +74,46 @@ with _all_summary_col2:
 with _all_summary_col3:
     st.markdown("**Complete SMC Analysis**")
 
-# All-share SMC Zone Statistics dashboard scaffold.
+# All-share SMC Zone Statistics table under All Stock Summary → Advanced SMC Chart.
 # Values remain unavailable until connected to the existing Core SMC engine output;
 # no substitute/manual break rules are introduced here.
-st.markdown("#### Demand Zone — Share Statistics")
-_demand_stats = [
-    ("Daily Demand Zone", "Daily demand-zone membership"),
-    ("Weekly Demand Zone", "Weekly demand-zone membership"),
-    ("Monthly Demand Zone", "Monthly demand-zone membership"),
-    ("Daily + Weekly", "Shares present in both demand timeframes"),
-    ("Daily + Monthly", "Shares present in both demand timeframes"),
-    ("Weekly + Monthly", "Shares present in both demand timeframes"),
-    ("All 3 Timeframes", "Shares present in all demand timeframes"),
+_all_stock_smc_rows = [
+    ("Demand Zone", "Daily Demand Zone", "Daily demand-zone membership"),
+    ("Demand Zone", "Weekly Demand Zone", "Weekly demand-zone membership"),
+    ("Demand Zone", "Monthly Demand Zone", "Monthly demand-zone membership"),
+    ("Demand Zone", "Daily + Weekly Demand", "Shares present in both demand timeframes"),
+    ("Demand Zone", "Daily + Monthly Demand", "Shares present in both demand timeframes"),
+    ("Demand Zone", "Weekly + Monthly Demand", "Shares present in both demand timeframes"),
+    ("Demand Zone", "All 3 Demand Timeframes", "Shares present in all demand timeframes"),
+    ("Demand Break", "Daily Demand Break ↓", "Existing SMC downward demand-break events"),
+    ("Demand Break", "Weekly Demand Break ↓", "Existing SMC downward demand-break events"),
+    ("Demand Break", "Monthly Demand Break ↓", "Existing SMC downward demand-break events"),
+    ("Supply Zone", "Daily Supply Zone", "Daily supply-zone membership"),
+    ("Supply Zone", "Weekly Supply Zone", "Weekly supply-zone membership"),
+    ("Supply Zone", "Monthly Supply Zone", "Monthly supply-zone membership"),
+    ("Supply Breakout", "Daily Supply Break ↑", "Existing SMC upward supply-break events"),
+    ("Supply Breakout", "Weekly Supply Break ↑", "Existing SMC upward supply-break events"),
+    ("Supply Breakout", "Monthly Supply Break ↑", "Existing SMC upward supply-break events"),
+    ("Weekly & Monthly Support", "Weekly Support Zone", "Weekly support-zone membership"),
+    ("Weekly & Monthly Support", "Monthly Support Zone", "Monthly support-zone membership"),
+    ("Weekly & Monthly Support", "Weekly + Monthly Support", "Shares present in both support timeframes"),
+    ("Zone Test Status — Demand", "Fresh Demand", "Fresh demand zones"),
+    ("Zone Test Status — Demand", "Tested Once Demand", "Demand zones tested once"),
+    ("Zone Test Status — Demand", "Repeatedly Tested Demand", "Repeatedly tested demand zones"),
+    ("Zone Test Status — Demand", "Pending Demand", "Demand zones with pending test"),
+    ("Zone Test Status — Supply", "Fresh Supply", "Fresh supply zones"),
+    ("Zone Test Status — Supply", "Tested Once Supply", "Supply zones tested once"),
+    ("Zone Test Status — Supply", "Repeatedly Tested Supply", "Repeatedly tested supply zones"),
+    ("Zone Test Status — Supply", "Pending Supply", "Supply zones with pending test"),
 ]
-for _start in range(0, len(_demand_stats), 4):
-    _cols = st.columns(min(4, len(_demand_stats) - _start))
-    for _col, (_label, _help) in zip(_cols, _demand_stats[_start:_start + 4]):
-        _col.metric(_label, "—", help=_help)
-
-st.markdown("#### Demand Zone Breakdown")
-_demand_break_stats = [("Daily Demand Break ↓", "Pending Core SMC break-event integration"),
-                       ("Weekly Demand Break ↓", "Pending Core SMC break-event integration"),
-                       ("Monthly Demand Break ↓", "Pending Core SMC break-event integration")]
-_cols = st.columns(3)
-for _col, (_label, _help) in zip(_cols, _demand_break_stats):
-    _col.metric(_label, "—", help=_help)
-
-st.markdown("#### Supply Zone — Share Statistics")
-_supply_stats = [("Daily Supply Zone", "Daily supply-zone membership"),
-                 ("Weekly Supply Zone", "Weekly supply-zone membership"),
-                 ("Monthly Supply Zone", "Monthly supply-zone membership")]
-_cols = st.columns(3)
-for _col, (_label, _help) in zip(_cols, _supply_stats):
-    _col.metric(_label, "—", help=_help)
-
-st.markdown("#### Supply Zone Breakout ↑")
-_supply_break_stats = [("Daily Supply Break ↑", "Pending Core SMC break-event integration"),
-                       ("Weekly Supply Break ↑", "Pending Core SMC break-event integration"),
-                       ("Monthly Supply Break ↑", "Pending Core SMC break-event integration")]
-_cols = st.columns(3)
-for _col, (_label, _help) in zip(_cols, _supply_break_stats):
-    _col.metric(_label, "—", help=_help)
-
-st.markdown("#### Weekly & Monthly Support")
-_support_stats = [("Weekly Support Zone", "Weekly support-zone membership"),
-                  ("Monthly Support Zone", "Monthly support-zone membership"),
-                  ("Weekly + Monthly", "Shares present in both support timeframes")]
-_cols = st.columns(3)
-for _col, (_label, _help) in zip(_cols, _support_stats):
-    _col.metric(_label, "—", help=_help)
-
-st.markdown("#### Zone Test Status")
-_zone_test_stats = [("Fresh Demand", "Fresh demand zones"),
-                    ("Tested Once Demand", "Demand zones tested once"),
-                    ("Repeated Demand", "Repeatedly tested demand zones"),
-                    ("Pending Demand", "Demand zones with pending test"),
-                    ("Fresh Supply", "Fresh supply zones"),
-                    ("Tested Once Supply", "Supply zones tested once"),
-                    ("Repeated Supply", "Repeatedly tested supply zones"),
-                    ("Pending Supply", "Supply zones with pending test")]
-for _start in range(0, len(_zone_test_stats), 4):
-    _cols = st.columns(min(4, len(_zone_test_stats) - _start))
-    for _col, (_label, _help) in zip(_cols, _zone_test_stats[_start:_start + 4]):
-        _col.metric(_label, "—", help=_help)
-
-st.caption("Statistics are placeholders until connected to the existing Core SMC engine results. Break-event slots are reserved for the existing SMC break logic; no new break rule or synthetic count is used.")
+_all_stock_smc_table = pd.DataFrame(
+    [
+        {"Category": category, "Statistic": statistic, "Share Count": "—", "Description": help_text}
+        for category, statistic, help_text in _all_stock_smc_rows
+    ]
+)
+st.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
+st.caption("Share counts are placeholders until connected to existing Core SMC engine results. Break rows are reserved for existing SMC break logic; no new break rule or synthetic count is used.")
 
 st.markdown("### Individual Stock Summary")
 _individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
