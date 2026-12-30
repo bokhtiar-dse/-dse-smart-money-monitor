@@ -939,7 +939,8 @@ else:
                 _name for _name in ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]
                 if _name in _requested_statuses
             ]
-            st.rerun()
+            # The custom component event already triggers Streamlit's rerun.
+            # Avoid a second explicit rerun, which can cause repeated loading.
         elif _chart_event.get("type") == "save_drawings":
             _save_id = str(_chart_event.get("save_id", ""))
             _last_save_id = st.session_state.get("last_chart_drawing_save_id")
