@@ -575,7 +575,7 @@ def show_zone_entry(symbol):
             st.rerun()
 
 
-st.subheader("Formula Results — Daily / Weekly / Monthly")
+st.subheader("Demand/Supply Zone Detector")
 
 # Open Zone Entry only after a row-level Edit action.
 active_zone_symbol = st.session_state.get("zone_entry_symbol")
