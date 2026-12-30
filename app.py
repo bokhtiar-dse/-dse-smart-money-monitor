@@ -870,6 +870,7 @@ def _manual_count(label, tf=None):
     if label == "Monthly Supply Break ↑":
         return sum("Supply Breakout" in x for x in _manual_status["Monthly"].values())
     return "—"
+_stock_summary_should_refresh = False
 _zone_detector_table["Share Count"] = [
     _manual_count(row["Indicator"]) for _, row in _zone_detector_table.iterrows()
 ]
@@ -920,141 +921,160 @@ if st.session_state.get("advanced_summary_completed", False):
 
 # Individual Stock Summary results: manual-entry detector and unchanged Core SMC output.
 # Each result has its own button/state and is scoped to the selected share.
-if _selected_stock_summary_symbol:
-    _individual_symbol = _selected_stock_summary_symbol
-    if st.session_state.get("individual_manual_zone_result_requested", False):
-        st.markdown(f"#### {_individual_symbol} — Manual Demand/Supply Zone Result")
-        _manual_individual_rows = []
-        _individual_quote = quote_map.get(_individual_symbol)
-        _individual_price = np.nan if _individual_quote is None or price_col is None else as_number(_individual_quote[price_col])
-        for _tf in TIMEFRAMES:
-            _zones = all_zone_data.get((_individual_symbol, _tf), {"demand": [], "supply": []})
-            for _side in ("demand", "supply"):
-                for _idx, _zone in enumerate(_zones.get(_side, []), start=1):
-                    _low, _high = _zone.get("low"), _zone.get("high")
-                    _inside = pd.notna(_individual_price) and _low <= _individual_price <= _high
-                    _broken = pd.notna(_individual_price) and ((_side == "demand" and _individual_price < _low) or (_side == "supply" and _individual_price > _high))
-                    _manual_individual_rows.append({
-                        "Timeframe": _tf, "Zone Type": _side.title(), "Zone #": _idx,
-                        "Low": _low, "High": _high,
-                        "Current Price": _individual_price if pd.notna(_individual_price) else "Unavailable",
-                        "Status": "Inside Zone" if _inside else "Demand Break" if _side == "demand" and _broken else "Supply Breakout" if _side == "supply" and _broken else "Not Inside / Not Broken",
-                    })
-        if _manual_individual_rows:
-            st.dataframe(pd.DataFrame(_manual_individual_rows), use_container_width=True, hide_index=True)
-        else:
-            st.info("এই Share-এর জন্য Zone Entry-তে কোনো valid Manual Demand/Supply Zone সংরক্ষিত নেই।")
-    else:
-        st.info("Manual Zone Entry-ভিত্তিক এই Share-এর ফলাফল দেখতে এই কলামের Load Analysis চাপুন।")
-
-    if st.session_state.get("individual_core_zone_result_requested", False):
-        st.markdown(f"#### {_individual_symbol} — Core SMC Advanced Zone Result")
-        try:
-            from smc_dashboard_inline import (
-                load_supabase_history as _load_individual_supabase_history,
-                _load_prepared_smc_history_cached as _prepare_individual_smc_history,
-                _cached_resample_ohlcv as _resample_individual_smc_history,
-                _cached_core_smc_zones as _get_individual_core_zones,
-            )
-            _raw_individual_history = _load_individual_supabase_history(_individual_symbol)
-            if _raw_individual_history is None or _raw_individual_history.empty:
-                st.warning("Supabase Historical OHLCV পাওয়া যায়নি; Core SMC Result তৈরি করা যায়নি।")
+with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.session_state.get("individual_manual_loading", False) or st.session_state.get("individual_core_loading", False)) else nullcontext()):
+    if _selected_stock_summary_symbol:
+        _individual_symbol = _selected_stock_summary_symbol
+        if st.session_state.get("individual_manual_zone_result_requested", False):
+            st.markdown(f"#### {_individual_symbol} — Manual Demand/Supply Zone Result")
+            _manual_individual_rows = []
+            _individual_quote = quote_map.get(_individual_symbol)
+            _individual_price = np.nan if _individual_quote is None or price_col is None else as_number(_individual_quote[price_col])
+            for _tf in TIMEFRAMES:
+                _zones = all_zone_data.get((_individual_symbol, _tf), {"demand": [], "supply": []})
+                for _side in ("demand", "supply"):
+                    for _idx, _zone in enumerate(_zones.get(_side, []), start=1):
+                        _low, _high = _zone.get("low"), _zone.get("high")
+                        _inside = pd.notna(_individual_price) and _low <= _individual_price <= _high
+                        _broken = pd.notna(_individual_price) and ((_side == "demand" and _individual_price < _low) or (_side == "supply" and _individual_price > _high))
+                        _manual_individual_rows.append({
+                            "Timeframe": _tf, "Zone Type": _side.title(), "Zone #": _idx,
+                            "Low": _low, "High": _high,
+                            "Current Price": _individual_price if pd.notna(_individual_price) else "Unavailable",
+                            "Status": "Inside Zone" if _inside else "Demand Break" if _side == "demand" and _broken else "Supply Breakout" if _side == "supply" and _broken else "Not Inside / Not Broken",
+                        })
+            if _manual_individual_rows:
+                st.dataframe(pd.DataFrame(_manual_individual_rows), use_container_width=True, hide_index=True)
             else:
-                _prepared_individual, _invalid_individual, _warning_individual, _source_rows_individual = _prepare_individual_smc_history(_individual_symbol, _raw_individual_history)
-                _individual_core_frames = []
-                if _prepared_individual is not None and not _prepared_individual.empty:
-                    for _tf in TIMEFRAMES:
-                        _tf_frame = _prepared_individual if _tf == "Daily" else _resample_individual_smc_history(_prepared_individual, _tf)
-                        if _tf_frame is None or _tf_frame.empty:
-                            continue
-                        _zones_frame = _get_individual_core_zones(_tf_frame)
-                        if _zones_frame is not None and not _zones_frame.empty:
-                            _display_zones = _zones_frame.copy()
-                            _display_zones.insert(0, "Timeframe", _tf)
-                            _individual_core_frames.append(_display_zones)
-                if _individual_core_frames:
-                    st.dataframe(pd.concat(_individual_core_frames, ignore_index=True), use_container_width=True, hide_index=True)
+                st.info("এই Share-এর জন্য Zone Entry-তে কোনো valid Manual Demand/Supply Zone সংরক্ষিত নেই।")
+        else:
+            st.info("Manual Zone Entry-ভিত্তিক এই Share-এর ফলাফল দেখতে এই কলামের Load Analysis চাপুন।")
+    
+        if st.session_state.get("individual_core_zone_result_requested", False):
+            st.markdown(f"#### {_individual_symbol} — Core SMC Advanced Zone Result")
+            try:
+                from smc_dashboard_inline import (
+                    load_supabase_history as _load_individual_supabase_history,
+                    _load_prepared_smc_history_cached as _prepare_individual_smc_history,
+                    _cached_resample_ohlcv as _resample_individual_smc_history,
+                    _cached_core_smc_zones as _get_individual_core_zones,
+                )
+                _raw_individual_history = _load_individual_supabase_history(_individual_symbol)
+                if _raw_individual_history is None or _raw_individual_history.empty:
+                    st.warning("Supabase Historical OHLCV পাওয়া যায়নি; Core SMC Result তৈরি করা যায়নি।")
                 else:
-                    st.info("Core SMC Engine এই Share-এর জন্য কোনো Zone Result দেয়নি।")
-        except Exception as _individual_core_error:
-            st.error(f"Core SMC Result load করা যায়নি: {str(_individual_core_error)[:250]}")
-    else:
-        st.info("বিদ্যমান Core SMC Engine-এর স্বয়ংক্রিয় Zone Result দেখতে এই কলামের Load Analysis চাপুন।")
+                    _prepared_individual, _invalid_individual, _warning_individual, _source_rows_individual = _prepare_individual_smc_history(_individual_symbol, _raw_individual_history)
+                    _individual_core_frames = []
+                    if _prepared_individual is not None and not _prepared_individual.empty:
+                        for _tf in TIMEFRAMES:
+                            _tf_frame = _prepared_individual if _tf == "Daily" else _resample_individual_smc_history(_prepared_individual, _tf)
+                            if _tf_frame is None or _tf_frame.empty:
+                                continue
+                            _zones_frame = _get_individual_core_zones(_tf_frame)
+                            if _zones_frame is not None and not _zones_frame.empty:
+                                _display_zones = _zones_frame.copy()
+                                _display_zones.insert(0, "Timeframe", _tf)
+                                _individual_core_frames.append(_display_zones)
+                    if _individual_core_frames:
+                        st.dataframe(pd.concat(_individual_core_frames, ignore_index=True), use_container_width=True, hide_index=True)
+                    else:
+                        st.info("Core SMC Engine এই Share-এর জন্য কোনো Zone Result দেয়নি।")
+            except Exception as _individual_core_error:
+                st.error(f"Core SMC Result load করা যায়নি: {str(_individual_core_error)[:250]}")
+        else:
+            st.info("বিদ্যমান Core SMC Engine-এর স্বয়ংক্রিয় Zone Result দেখতে এই কলামের Load Analysis চাপুন।")
+    
+    
+if st.session_state.get("individual_manual_loading", False):
+    _finish_stock_summary_load("individual_manual_loading", "individual_manual_completed", "individual_manual_loaded_at")
+    _stock_summary_should_refresh = True
+if st.session_state.get("individual_manual_completed", False):
+    _individual_manual_status_slot.success(_stock_summary_loaded_text("individual_manual_completed", "individual_manual_loaded_at"))
+if st.session_state.get("individual_core_loading", False):
+    _finish_stock_summary_load("individual_core_loading", "individual_core_completed", "individual_core_loaded_at")
+    _stock_summary_should_refresh = True
+if st.session_state.get("individual_core_completed", False):
+    _individual_core_status_slot.success(_stock_summary_loaded_text("individual_core_completed", "individual_core_loaded_at"))
 
 # Market Summary is intentionally isolated from the two SMC result loaders.
 # Until verified DSEX index history and company EPS/market-cap data are connected,
 # show explicit unavailable states rather than substituting market breadth or
 # unweighted quote averages for trend, RSI, or PE.
-if st.session_state.get("market_summary_analysis_requested", False):
-    _market_summary_rows = []
-    for _tf in ("Daily", "Weekly", "Monthly"):
+with (st.spinner("Market Summary তৈরি হচ্ছে...") if st.session_state.get("market_summary_loading", False) else nullcontext()):
+    if st.session_state.get("market_summary_analysis_requested", False):
+        _market_summary_rows = []
+        for _tf in ("Daily", "Weekly", "Monthly"):
+            _market_summary_rows.append({
+                "Level": "Market — DSEX Index",
+                "Indicator": "Trend",
+                "Daily": "Data source unavailable" if _tf == "Daily" else "—",
+                "Weekly": "Data source unavailable" if _tf == "Weekly" else "—",
+                "Monthly": "Data source unavailable" if _tf == "Monthly" else "—",
+                "PE": "—",
+            })
+            _market_summary_rows.append({
+                "Level": "Market — DSEX Index",
+                "Indicator": "RSI (14)",
+                "Daily": "Data source unavailable" if _tf == "Daily" else "—",
+                "Weekly": "Data source unavailable" if _tf == "Weekly" else "—",
+                "Monthly": "Data source unavailable" if _tf == "Monthly" else "—",
+                "PE": "—",
+            })
         _market_summary_rows.append({
-            "Level": "Market — DSEX Index",
-            "Indicator": "Trend",
-            "Daily": "Data source unavailable" if _tf == "Daily" else "—",
-            "Weekly": "Data source unavailable" if _tf == "Weekly" else "—",
-            "Monthly": "Data source unavailable" if _tf == "Monthly" else "—",
-            "PE": "—",
+            "Level": "Market",
+            "Indicator": "Aggregate PE",
+            "Daily": "—", "Weekly": "—", "Monthly": "—",
+            "PE": "Verified EPS + market-cap source unavailable",
         })
-        _market_summary_rows.append({
-            "Level": "Market — DSEX Index",
-            "Indicator": "RSI (14)",
-            "Daily": "Data source unavailable" if _tf == "Daily" else "—",
-            "Weekly": "Data source unavailable" if _tf == "Weekly" else "—",
-            "Monthly": "Data source unavailable" if _tf == "Monthly" else "—",
-            "PE": "—",
-        })
-    _market_summary_rows.append({
-        "Level": "Market",
-        "Indicator": "Aggregate PE",
-        "Daily": "—", "Weekly": "—", "Monthly": "—",
-        "PE": "Verified EPS + market-cap source unavailable",
-    })
-    for _sector_name in sorted(SECTOR_MAP):
-        _market_summary_rows.extend([
-            {
-                "Level": _sector_name,
-                "Indicator": "Sector Trend",
-                "Daily": "Historical sector data unavailable",
-                "Weekly": "Historical sector data unavailable",
-                "Monthly": "Historical sector data unavailable",
-                "PE": "—",
-            },
-            {
-                "Level": _sector_name,
-                "Indicator": "Sector RSI (14)",
-                "Daily": "Historical sector data unavailable",
-                "Weekly": "Historical sector data unavailable",
-                "Monthly": "Historical sector data unavailable",
-                "PE": "—",
-            },
-            {
-                "Level": _sector_name,
-                "Indicator": "Strength vs DSEX",
-                "Daily": "DSEX comparison data unavailable",
-                "Weekly": "DSEX comparison data unavailable",
-                "Monthly": "DSEX comparison data unavailable",
-                "PE": "—",
-            },
-            {
-                "Level": _sector_name,
-                "Indicator": "Aggregate PE",
-                "Daily": "—", "Weekly": "—", "Monthly": "—",
-                "PE": "Verified EPS + market-cap source unavailable",
-            },
-        ])
-    _market_summary_frame = pd.DataFrame(_market_summary_rows)
-    _market_summary_result_slot.dataframe(
-        _market_summary_frame, use_container_width=True, hide_index=True
-    )
-    st.warning(
-        "Market Summary layout is ready, but verified DSEX historical index data, "
-        "sector historical price series, and company EPS/market-cap data are not "
-        "currently connected. Trend, RSI, relative strength, and PE are therefore "
-        "not calculated; no Market Breadth or simple-average substitute is used."
-    )
-else:
-    _market_summary_result_slot.info("Market Summary দেখতে এই কলামের নিজস্ব Load Analysis বাটনে ক্লিক করুন।")
+        for _sector_name in sorted(SECTOR_MAP):
+            _market_summary_rows.extend([
+                {
+                    "Level": _sector_name,
+                    "Indicator": "Sector Trend",
+                    "Daily": "Historical sector data unavailable",
+                    "Weekly": "Historical sector data unavailable",
+                    "Monthly": "Historical sector data unavailable",
+                    "PE": "—",
+                },
+                {
+                    "Level": _sector_name,
+                    "Indicator": "Sector RSI (14)",
+                    "Daily": "Historical sector data unavailable",
+                    "Weekly": "Historical sector data unavailable",
+                    "Monthly": "Historical sector data unavailable",
+                    "PE": "—",
+                },
+                {
+                    "Level": _sector_name,
+                    "Indicator": "Strength vs DSEX",
+                    "Daily": "DSEX comparison data unavailable",
+                    "Weekly": "DSEX comparison data unavailable",
+                    "Monthly": "DSEX comparison data unavailable",
+                    "PE": "—",
+                },
+                {
+                    "Level": _sector_name,
+                    "Indicator": "Aggregate PE",
+                    "Daily": "—", "Weekly": "—", "Monthly": "—",
+                    "PE": "Verified EPS + market-cap source unavailable",
+                },
+            ])
+        _market_summary_frame = pd.DataFrame(_market_summary_rows)
+        _market_summary_result_slot.dataframe(
+            _market_summary_frame, use_container_width=True, hide_index=True
+        )
+        st.warning(
+            "Market Summary layout is ready, but verified DSEX historical index data, "
+            "sector historical price series, and company EPS/market-cap data are not "
+            "currently connected. Trend, RSI, relative strength, and PE are therefore "
+            "not calculated; no Market Breadth or simple-average substitute is used."
+        )
+    else:
+        _market_summary_result_slot.info("Market Summary দেখতে এই কলামের নিজস্ব Load Analysis বাটনে ক্লিক করুন।")
+if st.session_state.get("market_summary_loading", False):
+    _finish_stock_summary_load("market_summary_loading", "market_summary_completed", "market_summary_loaded_at")
+    _stock_summary_should_refresh = True
+if st.session_state.get("market_summary_completed", False):
+    _market_status_slot.success(_stock_summary_loaded_text("market_summary_completed", "market_summary_loaded_at"))
 
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে。")
 
@@ -1383,7 +1403,13 @@ if _inline_smc_symbol:
     st.header(f"🧠 {_inline_smc_symbol} — Complete Smart Money Concepts Dashboard")
     st.caption("এই Dashboard একই Main App-এর নিচে দেখানো হচ্ছে; আলাদা Page-এ যাওয়া হবে না।")
     from smc_dashboard_inline import render_inline_smc_dashboard
-    render_inline_smc_dashboard(_inline_smc_symbol)
+    with (st.spinner("Complete SMC Analysis চলছে...") if st.session_state.get("individual_complete_loading", False) else nullcontext()):
+        render_inline_smc_dashboard(_inline_smc_symbol)
+    if st.session_state.get("individual_complete_loading", False):
+        _finish_stock_summary_load("individual_complete_loading", "individual_complete_completed", "individual_complete_loaded_at")
+        _stock_summary_should_refresh = True
+    if st.session_state.get("individual_complete_completed", False):
+        _individual_complete_status_slot.success(_stock_summary_loaded_text("individual_complete_completed", "individual_complete_loaded_at"))
 
     if st.button("✖ Close SMC Dashboard", key="close_inline_smc_dashboard"):
         st.session_state.pop("formula_run_smc_symbol", None)
@@ -1430,3 +1456,8 @@ if "_advanced_smc_share_options" in locals() and _advanced_smc_share_options:
             st.rerun()
 else:
     st.info("Complete SMC Analysis চালানোর জন্য Main App-এর Share List পাওয়া যায়নি।")
+
+
+# Refresh once after completion so the button label changes to Reload Analysis.
+if _stock_summary_should_refresh:
+    st.rerun()
