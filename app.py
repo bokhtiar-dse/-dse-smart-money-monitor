@@ -94,6 +94,7 @@ _zone_detector_table = pd.DataFrame([
     {"Category": category, "Indicator": indicator, "Share Count": "—", "Description": description}
     for category, indicator, description in _zone_detector_rows
 ])
+_zone_detector_result_slot = st.empty()
 
 _all_stock_smc_rows = [
     ("Demand Zone", "Daily Demand Zone", "Daily demand-zone membership"),
@@ -128,18 +129,19 @@ _all_stock_smc_table = pd.DataFrame([
     {"Category": category, "Statistic": statistic, "Share Count": "—", "Description": help_text}
     for category, statistic, help_text in _all_stock_smc_rows
 ])
+_advanced_smc_result_slot = st.empty()
 
 _all_summary_col1, _all_summary_col2, _all_summary_col3 = st.columns(3)
 with _all_summary_col1:
     st.markdown("**Demand/Supply Zone Detector Result**")
-    st.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
+    _zone_detector_result_slot.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
 with _all_summary_col2:
     st.markdown("**Advanced SMC Chart Result**")
-    st.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
+    _advanced_smc_result_slot.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
 with _all_summary_col3:
     st.markdown("**Complete SMC Analysis Result**")
 
-st.caption("Share counts are placeholders until connected to existing Core SMC engine results. Break rows use only existing SMC break logic; no new break rule or synthetic count is used.")
+st.caption("Detector Result uses only your manually entered zones. Advanced SMC Chart Result uses automatically detected Core SMC zones; unavailable break-event counts remain blank rather than being inferred.")
 
 st.markdown("### Individual Stock Summary")
 _individual_summary_col1, _individual_summary_col2, _individual_summary_col3 = st.columns(3)
@@ -737,6 +739,79 @@ else:
         "dse_market_dashboard.csv",
         "text/csv",
     )
+
+# Populate the All Stock manual Detector summary from the same editable zone state
+# used by Formula Results. No automatic zone detection is used in this section.
+_manual_members = {
+    tf: {
+        side: {sym for sym in formula_symbols if all_zone_data.get((sym, tf), {}).get(side.lower())}
+        for side in ("Demand", "Supply")
+    } for tf in TIMEFRAMES
+}
+_manual_status = {tf: {} for tf in TIMEFRAMES}
+for _tf in TIMEFRAMES:
+    for _sym in formula_symbols:
+        _q = quote_map.get(_sym)
+        _p = np.nan if _q is None or price_col is None else as_number(_q[price_col])
+        _z = all_zone_data.get((_sym, _tf), {"demand": [], "supply": []})
+        _manual_status[_tf][_sym] = multi_zone_status(_p, _z["demand"], _z["supply"]) if pd.notna(_p) else ""
+def _manual_count(label, tf=None):
+    if label == "Daily + Weekly Demand":
+        return len(_manual_members["Daily"]["Demand"] & _manual_members["Weekly"]["Demand"])
+    if label == "Daily + Monthly Demand":
+        return len(_manual_members["Daily"]["Demand"] & _manual_members["Monthly"]["Demand"])
+    if label == "Weekly + Monthly Demand":
+        return len(_manual_members["Weekly"]["Demand"] & _manual_members["Monthly"]["Demand"])
+    if label == "All 3 Demand Timeframes":
+        return len(set.intersection(*[_manual_members[x]["Demand"] for x in TIMEFRAMES])) if formula_symbols else 0
+    if label == "Weekly + Monthly Support":
+        return len(_manual_members["Weekly"]["Demand"] & _manual_members["Monthly"]["Demand"])
+    if label == "Weekly Support Zone":
+        return len(_manual_members["Weekly"]["Demand"])
+    if label == "Monthly Support Zone":
+        return len(_manual_members["Monthly"]["Demand"])
+    if label in ("Daily Demand Zone", "Weekly Demand Zone", "Monthly Demand Zone"):
+        return len(_manual_members[label.split()[0]]["Demand"])
+    if label in ("Daily Supply Zone", "Weekly Supply Zone", "Monthly Supply Zone"):
+        return len(_manual_members[label.split()[0]]["Supply"])
+    if label == "Daily Demand Break ↓":
+        return sum("Demand Breakdown" in x for x in _manual_status["Daily"].values())
+    if label == "Weekly Demand Break ↓":
+        return sum("Demand Breakdown" in x for x in _manual_status["Weekly"].values())
+    if label == "Monthly Demand Break ↓":
+        return sum("Demand Breakdown" in x for x in _manual_status["Monthly"].values())
+    if label == "Daily Supply Break ↑":
+        return sum("Supply Breakout" in x for x in _manual_status["Daily"].values())
+    if label == "Weekly Supply Break ↑":
+        return sum("Supply Breakout" in x for x in _manual_status["Weekly"].values())
+    if label == "Monthly Supply Break ↑":
+        return sum("Supply Breakout" in x for x in _manual_status["Monthly"].values())
+    return "—"
+_zone_detector_table["Share Count"] = [
+    _manual_count(row["Indicator"]) for _, row in _zone_detector_table.iterrows()
+]
+_zone_detector_result_slot.dataframe(_zone_detector_table, use_container_width=True, hide_index=True)
+
+# Advanced SMC is generated automatically by the unchanged Core SMC detector.
+# The batch function reuses Supabase prepared-history, resample and zone caches.
+if st.button("🔄 Generate / Refresh Advanced SMC Chart Result", key="generate_all_stock_core_smc_result"):
+    from smc_dashboard_inline import build_all_stock_core_zone_summary
+    with st.spinner("Supabase history ও cached Core SMC Zone ফলাফল যাচাই হচ্ছে..."):
+        _core_summary, _core_diag = build_all_stock_core_zone_summary(tuple(formula_symbols))
+    st.session_state["all_stock_core_smc_summary"] = _core_summary
+    st.session_state["all_stock_core_smc_diag"] = _core_diag
+
+_core_summary = st.session_state.get("all_stock_core_smc_summary")
+if _core_summary:
+    _smc_count_map = _core_summary
+    _all_stock_smc_table["Share Count"] = [
+        _smc_count_map.get(row["Statistic"], "—") for _, row in _all_stock_smc_table.iterrows()
+    ]
+    _advanced_smc_result_slot.dataframe(_all_stock_smc_table, use_container_width=True, hide_index=True)
+    _diag = st.session_state.get("all_stock_core_smc_diag", {})
+    st.caption(f"Advanced SMC Core Zone summary: {_diag.get('completed', 0)} shares completed, {_diag.get('missing', 0)} shares without usable history. Break-event rows remain unavailable unless the existing Core output explicitly supplies linked break events.")
+else:
+    st.caption("Advanced SMC Chart Result এখনো তৈরি হয়নি। Generate / Refresh চাপলে Supabase-এর সংরক্ষিত OHLCV ও existing Core SMC detector থেকে স্বয়ংক্রিয় Zone Summary তৈরি হবে।")
 
 st.caption("একাধিক Zone থাকলে নিকটতম Zone-এর ভিত্তিতে Distance/Proximity দেখাবে। যেকোনো Zone-এর ভিতরে Price থাকলে Inside Zone দেখাবে। Risk/Reward-এর জন্য Current Price-এর নিচের নিকটতম Demand ও উপরের নিকটতম Supply ব্যবহৃত হবে。")
 
