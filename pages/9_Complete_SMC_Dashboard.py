@@ -5388,34 +5388,7 @@ def show_formula_result_smc_analysis(symbol):
         st.error(f"{symbol}: Complete SMC Analysis চালানো যায়নি — {analysis_error}")
 
 
-st.divider()
-
-st.header(
-    "🚀 Run Complete SMC Analysis"
-)
-
-_pending_formula_smc_symbol = st.session_state.pop("formula_run_smc_symbol", None)
-if _pending_formula_smc_symbol:
-    show_formula_result_smc_analysis(str(_pending_formula_smc_symbol).strip().upper())
-elif not st.session_state.historical_data.empty:
-
-    final_symbol = st.session_state.selected_symbol
-
-    run_final_smc_dashboard(
-
-        st.session_state.historical_data,
-
-        final_symbol
-
-    )
-
-else:
-
-    st.info(
-        "প্রথমে উপরের Historical Market Data অংশ থেকে "
-        "একটি Share-এর Historical Data Load করুন। "
-        "তারপর Complete SMC Dashboard চালু হবে।"
-    )
+# Run Complete SMC Analysis launcher moved to the bottom of the main app.
 
 
 # APPLICATION FOOTER
