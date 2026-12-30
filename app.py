@@ -959,20 +959,34 @@ else:
 # ============================================================
 st.divider()
 st.header("🚀 Run Complete SMC Analysis")
-st.caption(
-    f"Selected Share: {_main_advanced_smc_symbol if '_main_advanced_smc_symbol' in locals() else 'Unavailable'} · "
-    "Supabase Historical OHLCV দিয়ে একই Complete SMC Analysis চালানো হবে।"
-)
 if "_advanced_smc_share_options" in locals() and _advanced_smc_share_options:
+    _complete_default_symbol = (
+        _main_advanced_smc_symbol
+        if "_main_advanced_smc_symbol" in locals() and _main_advanced_smc_symbol in _advanced_smc_share_options
+        else _advanced_smc_share_options[0]
+    )
+    if "main_app_complete_smc_selected_share" not in st.session_state:
+        st.session_state["main_app_complete_smc_selected_share"] = _complete_default_symbol
+    _complete_smc_selected_symbol = st.selectbox(
+        "Select Share for Complete SMC Analysis",
+        options=_advanced_smc_share_options,
+        key="main_app_complete_smc_selected_share",
+        help="যে Share নির্বাচন করবেন, তার Supabase Historical OHLCV দিয়ে Complete SMC Analysis চলবে।",
+    )
+    st.caption(
+        f"Selected Share: {_complete_smc_selected_symbol} · "
+        "Supabase Historical OHLCV দিয়ে একই Complete SMC Analysis চালানো হবে।"
+    )
     if st.button(
         "🚀 Run Complete SMC Analysis",
         type="primary",
         use_container_width=True,
         key="main_app_run_complete_smc_analysis",
     ):
-        st.session_state["main_app_complete_smc_run_symbol"] = _main_advanced_smc_symbol
+        st.session_state["main_app_complete_smc_run_symbol"] = _complete_smc_selected_symbol
     _complete_smc_symbol = st.session_state.get("main_app_complete_smc_run_symbol")
-    if _complete_smc_symbol == _main_advanced_smc_symbol:
+    if _complete_smc_symbol:
+        st.subheader(f"{_complete_smc_symbol} — Complete SMC Analysis")
         from smc_dashboard_inline import render_inline_smc_dashboard
         render_inline_smc_dashboard(_complete_smc_symbol)
         if st.button("✖ Close Complete SMC Analysis", key="main_app_close_complete_smc_analysis"):
