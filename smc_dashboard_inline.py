@@ -3865,173 +3865,6 @@ def run_final_smc_dashboard(df, symbol):
         "Weekly = blue/pink; Monthly = purple/orange. These are rule-based Order Block zones."
     )
 
-    # MAIN CHART
-
-    st.divider()
-
-    st.subheader(
-        "📈 Advanced SMC Chart"
-    )
-
-    # A horizontal radio selector behaves like tabs and directly controls the chart.
-    selected_chart_timeframe = st.radio(
-        "Chart timeframe",
-        ["Daily", "Weekly", "Monthly", "Quarterly"],
-        horizontal=True,
-        index=0,
-        key="selected_smc_chart_timeframe"
-    )
-
-    indicator_defaults = {
-        "BOS": False,
-        "CHoCH": False,
-        "Demand / Supply Zones": False,
-        "Swing High / Low": False,
-        "Fair Value Gaps (FVG)": False,
-        "Liquidity Sweeps": False,
-        "Volume": True
-    }
-    daily_defaults = {
-        "BOS": True,
-        "CHoCH": True,
-        "Demand / Supply Zones": True,
-        "Swing High / Low": False,
-        "Fair Value Gaps (FVG)": False,
-        "Liquidity Sweeps": False,
-        "Volume": True
-    }
-    defaults = daily_defaults if selected_chart_timeframe == "Daily" else indicator_defaults
-    st.markdown(f"**{selected_chart_timeframe} Indicators — ON / OFF**")
-    left, right = st.columns(2)
-    selected_indicators = {}
-    for index, (label, default_value) in enumerate(defaults.items()):
-        column = left if index < 4 else right
-        key_name = label.lower().replace(" ", "_").replace("/", "_").replace("(", "").replace(")", "")
-        with column:
-            selected_indicators[label] = st.checkbox(
-                label,
-                value=default_value,
-                key=f"chart_{selected_chart_timeframe.lower()}_{key_name}"
-            )
-            if label == "Demand / Supply Zones" and selected_indicators[label]:
-                st.caption("Zone Test Status — show")
-                zone_status_options = [
-                    "Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"
-                ]
-                selected_zone_statuses = [
-                    status for status in zone_status_options
-                    if st.checkbox(
-                        status,
-                        value=True,
-                        key=(
-                            f"chart_{selected_chart_timeframe.lower()}_zone_status_"
-                            f"{status.lower().replace(' ', '_')}"
-                        )
-                    )
-                ]
-
-    chart_data_map = {
-        "Daily": df.copy(),
-        "Weekly": _cached_resample_ohlcv(df, "Weekly"),
-        "Monthly": _cached_resample_ohlcv(df, "Monthly"),
-        "Quarterly": _cached_resample_ohlcv(df, "Quarterly")
-    }
-    chart_df = chart_data_map[selected_chart_timeframe]
-    chart_bars = st.slider(
-        "Visible chart candles (display only)",
-        min_value=150, max_value=1500, value=600, step=50,
-        help="SMC calculations still use the full available history; this only limits chart rendering."
-    )
-
-    if chart_df is None or chart_df.empty or len(chart_df) < 15:
-        st.warning(
-            f"{selected_chart_timeframe} timeframe-এ SMC analysis-এর জন্য "
-            "পর্যাপ্ত candle নেই। অন্য timeframe নির্বাচন করুন।"
-        )
-        return
-
-    # Reuse the existing Daily engine results; independently calculate other
-    # timeframe structures and indicators from their own aggregated candles.
-    if selected_chart_timeframe == "Daily":
-        chart_structure_result = structure_result
-        chart_advanced_result = advanced_result
-    else:
-        with st.spinner(f"Calculating {selected_chart_timeframe} SMC indicators..."):
-            chart_structure_result = run_market_structure_engine(
-                chart_df,
-                external_left=5,
-                external_right=5,
-                internal_left=2,
-                internal_right=2,
-                break_method="Close",
-                displacement_multiplier=displacement_multiplier
-            )
-            chart_advanced_result = run_advanced_smc_engine(
-                chart_df,
-                chart_structure_result,
-                ob_lookback=ob_lookback,
-                ob_zone_method=ob_zone_method,
-                fvg_minimum_percent=fvg_minimum_percent,
-                equal_tolerance=equal_tolerance,
-                displacement_multiplier=displacement_multiplier
-            )
-
-    smc_chart_started = time.perf_counter()
-
-    fig = create_smc_chart(
-        chart_df,
-        symbol,
-        chart_structure_result,
-        chart_advanced_result,
-        show_swings=selected_indicators["Swing High / Low"],
-        show_structure=(
-            selected_indicators["BOS"] or selected_indicators["CHoCH"]
-        ),
-        show_bos=selected_indicators["BOS"],
-        show_choch_mss=selected_indicators["CHoCH"],
-        show_order_blocks=False,
-        show_supply_demand_zones=selected_indicators["Demand / Supply Zones"],
-        show_fvg=selected_indicators["Fair Value Gaps (FVG)"],
-        show_liquidity=selected_indicators["Liquidity Sweeps"],
-        show_volume=selected_indicators["Volume"],
-        htf_zones=None,
-        show_weekly_zones=False,
-        show_monthly_zones=False,
-        mtf_results=None,
-        show_weekly_structure=False,
-        show_monthly_structure=False,
-        chart_timeframe=selected_chart_timeframe,
-        chart_bars=chart_bars,
-        zone_test_statuses=(
-            selected_zone_statuses
-            if selected_indicators["Demand / Supply Zones"] else None
-        )
-    )
-
-    smc_chart_seconds = time.perf_counter() - smc_chart_started
-
-    st.caption(
-        f"Performance: SMC Engines {smc_engine_seconds:.2f}s | "
-        f"Confluence {smc_confluence_seconds:.2f}s | "
-        f"Multi-timeframe {smc_mtf_seconds:.2f}s | "
-        f"Chart build {smc_chart_seconds:.2f}s"
-    )
-
-    if fig is not None:
-
-        st.plotly_chart(
-            fig,
-            use_container_width=True,
-            config={
-                "scrollZoom": True,
-                "displayModeBar": True,
-                "displaylogo": False,
-                "responsive": True,
-                "doubleClick": "reset",
-                "modeBarButtonsToAdd": ["zoomIn2d", "zoomOut2d", "autoScale2d"]
-            }
-        )
-
     # ORDER BLOCK TABLE
 
     st.divider()
@@ -4859,13 +4692,14 @@ def _cached_smc_confluence(symbol, timeframe, structure, advanced, current_price
     return result
 
 
-def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, advanced, chart_bars, persist=True):
+def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, advanced, chart_bars, persist=True, zone_test_statuses=None):
     """Persist stable Plotly chart builds; skip persistence for changing provisional live candles."""
     import plotly.io as pio
     source_hash = analysis_data_fingerprint(source_df)
     chart_hash = analysis_data_fingerprint(chart_df)
     data_hash = f"{source_hash}:{chart_hash}"
-    settings_hash = f"plotly-chart-v1|{timeframe}|bars={int(chart_bars)}"
+    _status_key = ",".join(sorted(str(x) for x in (zone_test_statuses or [])))
+    settings_hash = f"plotly-chart-v2|{timeframe}|bars={int(chart_bars)}|zone_status={_status_key}"
     if persist:
         cached_json = load_persistent_analysis_cache(
             "chart_figure", normalize_symbol(symbol), timeframe, data_hash, settings_hash
@@ -4884,7 +4718,7 @@ def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, 
         show_weekly_zones=False, show_monthly_zones=False,
         mtf_results=None, show_weekly_structure=False,
         show_monthly_structure=False, chart_timeframe=timeframe,
-        chart_bars=chart_bars
+        chart_bars=chart_bars, zone_test_statuses=zone_test_statuses
     )
     if figure is not None and persist:
         save_persistent_analysis_cache(
@@ -4894,7 +4728,7 @@ def _cached_smc_chart_figure(symbol, timeframe, source_df, chart_df, structure, 
     return figure
 
 
-def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None, diagnostics_callback=None):
+def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", share_rows=None, diagnostics_callback=None, zone_test_statuses=None):
     """Render the Advanced SMC Chart with a caller-supplied provisional candle.
 
     The caller owns live-feed polling so chart rendering is skipped when the
@@ -5048,7 +4882,8 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         fig = _cached_smc_chart_figure(
             symbol, timeframe, df, chart_df,
             chart_structure, chart_advanced, chart_bars,
-            persist=(live_candle is None or live_candle.empty)
+            persist=(live_candle is None or live_candle.empty),
+            zone_test_statuses=zone_test_statuses
         )
         chart_seconds = time.perf_counter() - chart_started
         performance_metrics["chart_build_seconds"] = chart_seconds
