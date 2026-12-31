@@ -25,6 +25,7 @@ from indicator_engines import run_indicator_engine_suite
 from market_universe import extract_symbols, quote_lookup
 from smc_luxalgo_engine import EngineConfig, run_luxalgo_smc_engine
 from smc_core import identify_supply_demand_zones
+from zone_lifecycle import apply_zone_lifecycle
 from smc_bos_choch_head_to_head import run_bos_choch_head_to_head
 from market_data_sync import get_live_daily_candle
 from lwc_chart_component import render_lightweight_chart
@@ -3314,6 +3315,8 @@ def create_smc_chart(
     if show_supply_demand_zones:
         core_zones = _cached_core_smc_zones(full_data)
         if core_zones is not None and not core_zones.empty:
+            core_zones = apply_zone_lifecycle(core_zones, full_data)
+            core_zones = core_zones[core_zones["Lifecycle Status"] == "Active"]
             # Normalize detector dates to timezone-naive UTC before comparing
             # them with the chart's (timezone-naive) candle dates.
             chart_start_utc = pd.to_datetime(start_date, utc=True).tz_convert(None)
@@ -4574,13 +4577,13 @@ def _cached_resample_ohlcv(df, timeframe):
 
 @st.cache_data(show_spinner=False)
 def _cached_core_smc_zones(df):
-    """Persist the unchanged Core SMC detector output; detection rules are untouched."""
+    """Persist pure Core SMC detector output; lifecycle is evaluated separately."""
     _t0 = time.perf_counter()
     data_hash = analysis_data_fingerprint(df)
     _fingerprint_s = time.perf_counter() - _t0
     _cache_t0 = time.perf_counter()
     cached = load_persistent_analysis_cache(
-        "core_smc_zones", "*", "Daily", data_hash, "core-detector-lifecycle-v2"
+        "core_smc_zones", "*", "Daily", data_hash, "core-detector-pure-v1"
     )
     _cache_s = time.perf_counter() - _cache_t0
     if cached is not None:
@@ -4591,7 +4594,7 @@ def _cached_core_smc_zones(df):
     _calc_s = time.perf_counter() - _calc_t0
     _save_t0 = time.perf_counter()
     save_persistent_analysis_cache(
-        "core_smc_zones", "*", "Daily", data_hash, result, "core-detector-lifecycle-v2"
+        "core_smc_zones", "*", "Daily", data_hash, result, "core-detector-pure-v1"
     )
     logging.info("SMC_DIAG stage=core_zones cache=MISS fingerprint_s=%.3f cache_read_s=%.3f detect_s=%.3f cache_write_s=%.3f zones=%s", _fingerprint_s, _cache_s, _calc_s, time.perf_counter()-_save_t0, len(result))
     return result
@@ -4623,7 +4626,7 @@ def build_all_stock_core_zone_summary(symbols):
                     continue
                 zones = _cached_core_smc_zones(frame)
                 if zones is not None and not zones.empty:
-                    zone_frames[timeframe][symbol] = zones.copy()
+                    zone_frames[timeframe][symbol] = apply_zone_lifecycle(zones, frame)
             diagnostics["completed"] += 1
         except Exception:
             logging.exception("All-share Core SMC zone summary failed for %s", symbol)
@@ -4954,23 +4957,18 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         _zones_started = time.perf_counter()
         _diag("Core Zone Diagnostics", "RUNNING", None, "Read-only existing Core zone output")
         _core_zone_diagnostics = _cached_core_smc_zones(df)
-        _diag("Core Zone Diagnostics", "COMPLETED", time.perf_counter() - _zones_started, f"{len(_core_zone_diagnostics) if _core_zone_diagnostics is not None else 0:,} zones")
+        _lifecycle_diagnostics = apply_zone_lifecycle(_core_zone_diagnostics, df)
+        _diag("Core Zone Diagnostics", "COMPLETED", time.perf_counter() - _zones_started, f"{len(_core_zone_diagnostics) if _core_zone_diagnostics is not None else 0:,} Core zones")
         _core_zone_total = len(_core_zone_diagnostics) if _core_zone_diagnostics is not None else 0
-        _core_active_zones = (
-            int((_core_zone_diagnostics["Lifecycle Status"] == "Active").sum())
-            if _core_zone_diagnostics is not None and "Lifecycle Status" in _core_zone_diagnostics.columns else 0
-        )
-        _core_invalidated_zones = (
-            int((_core_zone_diagnostics["Lifecycle Status"] == "Invalidated").sum())
-            if _core_zone_diagnostics is not None and "Lifecycle Status" in _core_zone_diagnostics.columns else 0
-        )
+        _core_active_zones = int((_lifecycle_diagnostics["Lifecycle Status"] == "Active").sum()) if not _lifecycle_diagnostics.empty else 0
+        _core_invalidated_zones = int((_lifecycle_diagnostics["Lifecycle Status"] == "Invalidated").sum()) if not _lifecycle_diagnostics.empty else 0
         st.caption(
             "SMC Core diagnostics — "
             f"External structure events: {len(_external_events):,} | "
             f"Internal structure events: {len(_internal_events):,} | "
             f"Order Blocks: {len(_order_blocks):,} | "
             f"FVG: {len(_fvgs):,} | "
-            f"Core Zones: {_core_zone_total:,} (Active: {_core_active_zones:,} · Invalidated: {_core_invalidated_zones:,})"
+            f"Core Zones: {_core_zone_total:,} | Separate Lifecycle Check: Active {_core_active_zones:,} · Invalidated {_core_invalidated_zones:,}"
         )
 
         chart_started = time.perf_counter()
