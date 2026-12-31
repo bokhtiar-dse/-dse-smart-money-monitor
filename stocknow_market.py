@@ -163,7 +163,18 @@ def _to_date(value):
 
 
 def _history_rows(payload):
-    # TradingView-style column arrays.
+    # StockNow daily history is six parallel arrays:
+    # [opens, highs, lows, closes, volumes, unix_timestamps(seconds)].
+    if isinstance(payload, list) and len(payload) >= 6 and all(
+        isinstance(x, (list, tuple)) for x in payload[:6]
+    ):
+        opens, highs, lows, closes, volumes, times = payload[:6]
+        n = min(len(opens), len(highs), len(lows), len(closes), len(volumes), len(times))
+        return [
+            {"time": times[i], "open": opens[i], "high": highs[i],
+             "low": lows[i], "close": closes[i], "volume": volumes[i]}
+            for i in range(n)
+        ]
     if isinstance(payload, dict):
         root = payload.get("data", payload)
         if isinstance(root, dict) and all(k in root for k in ("t", "o", "h", "l", "c")):
@@ -178,17 +189,7 @@ def _history_rows(payload):
                 for i in range(min(len(times), len(opens), len(highs), len(lows), len(closes)))
             ]
     rows = _unwrap_rows(payload)
-    result = []
-    for row in rows:
-        if isinstance(row, dict):
-            result.append(row)
-        elif isinstance(row, (list, tuple)) and len(row) >= 5:
-            result.append({
-                "time": row[0], "open": row[1], "high": row[2],
-                "low": row[3], "close": row[4],
-                "volume": row[5] if len(row) > 5 else None,
-            })
-    return result
+    return [row for row in rows if isinstance(row, dict)]
 
 
 def _normalise_history(payload):
@@ -279,8 +280,9 @@ def _trend_and_rsi(frame, timeframe):
     delta = close.diff()
     gain = delta.clip(lower=0).ewm(alpha=1 / 14, adjust=False, min_periods=14).mean()
     loss = (-delta.clip(upper=0)).ewm(alpha=1 / 14, adjust=False, min_periods=14).mean()
-    rs = gain / loss.replace(0, pd.NA)
+    rs = gain / loss.replace(0, float("nan"))
     rsi = 100 - (100 / (1 + rs))
+    rsi = rsi.where(loss != 0, 100.0)
     ema20 = close.ewm(span=20, adjust=False).mean()
     if close.iloc[-1] > ema20.iloc[-1] and ema20.iloc[-1] > ema20.iloc[-2]:
         trend = "Bullish"
@@ -314,16 +316,30 @@ def _fundamental_rows(payload):
     return []
 
 
+def _fundamental_value(row, names):
+    value = _pick(row, names)
+    if isinstance(value, list):
+        if not value:
+            return None
+        latest = value[-1]
+        if isinstance(latest, dict):
+            return latest.get("meta_value", latest.get("value"))
+        return latest
+    if isinstance(value, dict):
+        return value.get("meta_value", value.get("value"))
+    return value
+
+
 def _market_cap_and_earnings(fund_row, instrument_row):
-    eps = _as_number(_pick(fund_row, (
+    eps = _as_number(_fundamental_value(fund_row, (
         "earning_per_share", "annual_eps", "eps", "basic_eps"
     )))
-    shares = _as_number(_pick(fund_row, (
+    shares = _as_number(_fundamental_value(fund_row, (
         "total_no_securities", "total_securities", "total_shares",
         "number_of_shares", "shares_outstanding"
     )))
     price = _as_number(_pick(instrument_row, (
-        "ltp", "last_price", "last_traded_price", "close", "price"
+        "close", "ltp", "last_price", "last_traded_price", "price"
     )))
     market_cap = _as_number(_pick(fund_row, ("market_cap", "market_capitalization")))
     if market_cap is None and price is not None and shares is not None:
@@ -358,15 +374,18 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
     reference_symbols = {"DSEX"}
     sector_index_symbols = {}
     for row in instrument_rows:
-        symbol = _symbol(row)
-        name = str(_pick(row, ("name", "company_name", "instrument_name", "sector")) or "").strip()
+        raw_symbol = str(row.get("symbol") or _pick(
+            row, ("ticker", "trading_code", "tradingCode", "code", "instrument")
+        ) or "").strip()
+        symbol = raw_symbol.upper()
+        name = str(_pick(row, ("name", "company_name", "instrument_name", "sector")) or raw_symbol).strip()
         kind = str(_pick(row, ("type", "instrument_type", "category", "market_type")) or "").lower()
         matched_sector = next((s for s in sector_names if symbol.casefold() == s.casefold()
                                or name.casefold() in {s.casefold(), f"{s} sector".casefold()}), None)
         if matched_sector or "sector" in kind:
-            if symbol:
-                sector_index_symbols[matched_sector or name or symbol] = symbol
-                reference_symbols.add(symbol)
+            if raw_symbol:
+                sector_index_symbols[matched_sector or name or symbol] = raw_symbol
+                reference_symbols.add(raw_symbol)
 
     # Fetch historical DSEX and sector-index candles once per day; do not touch Core SMC candles.
     history_errors = []
