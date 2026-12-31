@@ -4591,7 +4591,7 @@ def _cached_core_smc_zones(df):
     _calc_s = time.perf_counter() - _calc_t0
     _save_t0 = time.perf_counter()
     save_persistent_analysis_cache(
-        "core_smc_zones", "*", "Daily", data_hash, result, "core-detector-current-v1"
+        "core_smc_zones", "*", "Daily", data_hash, result, "core-detector-lifecycle-v2"
     )
     logging.info("SMC_DIAG stage=core_zones cache=MISS fingerprint_s=%.3f cache_read_s=%.3f detect_s=%.3f cache_write_s=%.3f zones=%s", _fingerprint_s, _cache_s, _calc_s, time.perf_counter()-_save_t0, len(result))
     return result
