@@ -1042,10 +1042,26 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
 
                             st.markdown("#### Filtered Demand/Supply Zone Table")
                             if _individual_zone_detail_rows:
-                                st.dataframe(
-                                    pd.DataFrame(_individual_zone_detail_rows),
-                                    use_container_width=True, hide_index=True
+                                _zone_selection_table = pd.DataFrame(_individual_zone_detail_rows)
+                                _zone_selection_table.insert(0, "Select", False)
+                                _zone_selection_key = f"individual_zone_selection_{_individual_symbol}"
+                                _zone_selection_result = st.data_editor(
+                                    _zone_selection_table,
+                                    use_container_width=True,
+                                    hide_index=True,
+                                    num_rows="fixed",
+                                    key=_zone_selection_key,
+                                    disabled=[_column for _column in _zone_selection_table.columns if _column != "Select"],
+                                    column_config={
+                                        "Select": st.column_config.CheckboxColumn(
+                                            "Select",
+                                            help="এই Zone-টি নির্বাচন করুন",
+                                            default=False,
+                                        )
+                                    },
                                 )
+                                _selected_zone_count = int(_zone_selection_result["Select"].fillna(False).astype(bool).sum())
+                                st.caption(f"নির্বাচিত Zone: {_selected_zone_count}")
                             else:
                                 st.info("নির্বাচিত Status অনুযায়ী কোনো Core SMC Zone পাওয়া যায়নি। Checkbox নির্বাচন পরিবর্তন করে দেখুন।")
 
