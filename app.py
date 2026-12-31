@@ -1041,22 +1041,46 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                                 _lifecycle_options = sorted(_zone_selection_table["Lifecycle Status"].dropna().astype(str).unique().tolist()) if "Lifecycle Status" in _zone_selection_table.columns else []
 
                                 _filter_cols = st.columns(4)
-                                _selected_timeframes = _filter_cols[0].multiselect(
-                                    "Timeframe", _timeframe_options, default=_timeframe_options,
-                                    key=f"individual_zone_tf_filter_{_individual_symbol}",
-                                )
-                                _selected_zone_types = _filter_cols[1].multiselect(
-                                    "Zone Type", _zone_type_options, default=_zone_type_options,
-                                    key=f"individual_zone_type_filter_{_individual_symbol}",
-                                )
-                                _selected_test_statuses = _filter_cols[2].multiselect(
-                                    "Test Status", _test_status_options, default=_test_status_options,
-                                    key=f"individual_zone_test_filter_{_individual_symbol}",
-                                )
-                                _selected_lifecycle_statuses = _filter_cols[3].multiselect(
-                                    "Lifecycle Status", _lifecycle_options, default=_lifecycle_options,
-                                    key=f"individual_zone_lifecycle_filter_{_individual_symbol}",
-                                )
+                                _selected_timeframes = []
+                                _selected_zone_types = []
+                                _selected_test_statuses = []
+                                _selected_lifecycle_statuses = []
+
+                                with _filter_cols[0]:
+                                    st.markdown("**Timeframe**")
+                                    for _option in _timeframe_options:
+                                        if st.checkbox(
+                                            _option, value=True,
+                                            key=f"individual_zone_tf_filter_{_individual_symbol}_{_option}",
+                                        ):
+                                            _selected_timeframes.append(_option)
+
+                                with _filter_cols[1]:
+                                    st.markdown("**Zone Type**")
+                                    for _option in _zone_type_options:
+                                        if st.checkbox(
+                                            _option, value=True,
+                                            key=f"individual_zone_type_filter_{_individual_symbol}_{_option}",
+                                        ):
+                                            _selected_zone_types.append(_option)
+
+                                with _filter_cols[2]:
+                                    st.markdown("**Test Status**")
+                                    for _option in _test_status_options:
+                                        if st.checkbox(
+                                            _option, value=True,
+                                            key=f"individual_zone_test_filter_{_individual_symbol}_{_option}",
+                                        ):
+                                            _selected_test_statuses.append(_option)
+
+                                with _filter_cols[3]:
+                                    st.markdown("**Lifecycle Status**")
+                                    for _option in _lifecycle_options:
+                                        if st.checkbox(
+                                            _option, value=True,
+                                            key=f"individual_zone_lifecycle_filter_{_individual_symbol}_{_option}",
+                                        ):
+                                            _selected_lifecycle_statuses.append(_option)
 
                                 _visible_zones = _zone_selection_table[
                                     _zone_selection_table["Timeframe"].astype(str).isin(_selected_timeframes)
