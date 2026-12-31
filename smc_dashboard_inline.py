@@ -4580,7 +4580,7 @@ def _cached_core_smc_zones(df):
     _fingerprint_s = time.perf_counter() - _t0
     _cache_t0 = time.perf_counter()
     cached = load_persistent_analysis_cache(
-        "core_smc_zones", "*", "Daily", data_hash, "core-detector-current-v1"
+        "core_smc_zones", "*", "Daily", data_hash, "core-detector-lifecycle-v2"
     )
     _cache_s = time.perf_counter() - _cache_t0
     if cached is not None:
