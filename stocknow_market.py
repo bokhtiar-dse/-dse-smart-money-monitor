@@ -507,6 +507,36 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
                 sector_index_symbols[matched_sector or name or symbol] = raw_symbol
                 reference_symbols.add(raw_symbol)
 
+    # Merge the latest StockNow OHLC snapshot for DSEX and sector indices.
+    # This only writes real source OHLC values; it does not synthesize missing sessions.
+    live_reference_symbols = {"DSEX": "DSEX"}
+    live_reference_symbols.update(sector_index_symbols)
+    live_records = []
+    for sector_or_index, raw_symbol in live_reference_symbols.items():
+        instrument = instrument_by_symbol.get(str(raw_symbol).upper(), {})
+        updated_at = _pick(instrument, ("updated_at", "updatedAt"))
+        day = _to_date(updated_at)
+        open_ = _as_number(_pick(instrument, ("open", "openp")))
+        high = _as_number(_pick(instrument, ("high",)))
+        low = _as_number(_pick(instrument, ("low",)))
+        close = _as_number(_pick(instrument, ("close", "closep")))
+        volume = _as_number(_pick(instrument, ("volume",)))
+        if day and None not in (open_, high, low, close):
+            if high >= max(open_, low, close) and low <= min(open_, high, close):
+                live_records.append({
+                    "symbol": raw_symbol,
+                    "trade_date": day,
+                    "open": open_, "high": high, "low": low,
+                    "close": close, "volume": volume,
+                    "instrument_type": "index" if str(raw_symbol).upper() == "DSEX" else "sector",
+                    "source": "StockNow live snapshot",
+                    "fetched_at": datetime.now(timezone.utc).isoformat(),
+                })
+    for start in range(0, len(live_records), 500):
+        client.table("market_reference_candles").upsert(
+            live_records[start:start + 500], on_conflict="symbol,trade_date"
+        ).execute()
+
     # Fetch historical DSEX and sector-index candles once per day; do not touch Core SMC candles.
     history_errors = []
     for symbol in sorted(reference_symbols):
