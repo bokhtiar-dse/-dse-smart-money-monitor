@@ -243,6 +243,16 @@ def _history_rows(payload):
         ]
     if isinstance(payload, dict):
         root = payload.get("data", payload)
+        if isinstance(root, list) and len(root) >= 6 and all(
+            isinstance(x, (list, tuple)) for x in root[:6]
+        ):
+            opens, highs, lows, closes, volumes, times = root[:6]
+            n = min(len(opens), len(highs), len(lows), len(closes), len(volumes), len(times))
+            return [
+                {"time": times[i], "open": opens[i], "high": highs[i],
+                 "low": lows[i], "close": closes[i], "volume": volumes[i]}
+                for i in range(n)
+            ]
         if isinstance(root, dict) and all(k in root for k in ("t", "o", "h", "l", "c")):
             times = root.get("t") or []
             opens, highs = root.get("o") or [], root.get("h") or []
