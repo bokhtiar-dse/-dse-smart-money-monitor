@@ -1010,8 +1010,7 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                             st.markdown(f"#### {_individual_symbol} — Core SMC Indicator Summary")
                             st.dataframe(_individual_indicator_table, use_container_width=True, hide_index=True)
 
-                            # Display detected Core SMC zones filtered only by the user's
-                            # independent Demand/Supply status checkboxes. Core detection is unchanged.
+                            # Build the complete detected-zone list. UI filters below do not alter Core SMC detection.
                             _individual_zone_detail_rows = []
                             _zone_detail_columns = [
                                 "Pattern", "Base Start", "Base End", "Proximal", "Distal",
@@ -1020,21 +1019,14 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                                 "Invalidation Date", "Invalidation Reason",
                             ]
                             for _tf_name, _tf_zone_frame in _individual_core_frames_by_tf.items():
-                                if _tf_zone_frame is None or _tf_zone_frame.empty:
+                                if _tf_zone_frame is None or _tf_zone_frame.empty or "Zone Type" not in _tf_zone_frame.columns:
                                     continue
                                 for _zone_side in ("Demand", "Supply"):
-                                    _allowed_statuses = _individual_selected_zone_statuses[_zone_side]
-                                    if not _allowed_statuses or "Zone Type" not in _tf_zone_frame.columns or "Test Status" not in _tf_zone_frame.columns:
-                                        continue
                                     _filtered_zones = _tf_zone_frame[
-                                        (_tf_zone_frame["Zone Type"].astype(str) == _zone_side)
-                                        & (_tf_zone_frame["Test Status"].astype(str).isin(_allowed_statuses))
+                                        _tf_zone_frame["Zone Type"].astype(str) == _zone_side
                                     ]
                                     for _, _zone_record in _filtered_zones.iterrows():
-                                        _zone_detail = {
-                                            "Timeframe": _tf_name,
-                                            "Zone Type": _zone_side,
-                                        }
+                                        _zone_detail = {"Timeframe": _tf_name, "Zone Type": _zone_side}
                                         for _column in _zone_detail_columns:
                                             if _column in _filtered_zones.columns:
                                                 _zone_detail[_column] = _zone_record.get(_column)
@@ -1043,15 +1035,52 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                             st.markdown("#### Filtered Demand/Supply Zone Table")
                             if _individual_zone_detail_rows:
                                 _zone_selection_table = pd.DataFrame(_individual_zone_detail_rows)
-                                _zone_selection_table.insert(0, "Select", False)
-                                _zone_selection_key = f"individual_zone_selection_{_individual_symbol}"
+                                _timeframe_options = sorted(_zone_selection_table["Timeframe"].dropna().astype(str).unique().tolist())
+                                _zone_type_options = ["Demand", "Supply"]
+                                _test_status_options = sorted(_zone_selection_table["Test Status"].dropna().astype(str).unique().tolist()) if "Test Status" in _zone_selection_table.columns else []
+                                _lifecycle_options = sorted(_zone_selection_table["Lifecycle Status"].dropna().astype(str).unique().tolist()) if "Lifecycle Status" in _zone_selection_table.columns else []
+
+                                _filter_cols = st.columns(4)
+                                _selected_timeframes = _filter_cols[0].multiselect(
+                                    "Timeframe", _timeframe_options, default=_timeframe_options,
+                                    key=f"individual_zone_tf_filter_{_individual_symbol}",
+                                )
+                                _selected_zone_types = _filter_cols[1].multiselect(
+                                    "Zone Type", _zone_type_options, default=_zone_type_options,
+                                    key=f"individual_zone_type_filter_{_individual_symbol}",
+                                )
+                                _selected_test_statuses = _filter_cols[2].multiselect(
+                                    "Test Status", _test_status_options, default=_test_status_options,
+                                    key=f"individual_zone_test_filter_{_individual_symbol}",
+                                )
+                                _selected_lifecycle_statuses = _filter_cols[3].multiselect(
+                                    "Lifecycle Status", _lifecycle_options, default=_lifecycle_options,
+                                    key=f"individual_zone_lifecycle_filter_{_individual_symbol}",
+                                )
+
+                                _visible_zones = _zone_selection_table[
+                                    _zone_selection_table["Timeframe"].astype(str).isin(_selected_timeframes)
+                                    & _zone_selection_table["Zone Type"].astype(str).isin(_selected_zone_types)
+                                ]
+                                if "Test Status" in _visible_zones.columns:
+                                    _visible_zones = _visible_zones[_visible_zones["Test Status"].astype(str).isin(_selected_test_statuses)]
+                                if "Lifecycle Status" in _visible_zones.columns:
+                                    _visible_zones = _visible_zones[_visible_zones["Lifecycle Status"].astype(str).isin(_selected_lifecycle_statuses)]
+
+                                _visible_zones = _visible_zones.reset_index(drop=True)
+                                _visible_zones.insert(0, "Select", False)
+                                _zone_selection_key = (
+                                    f"individual_zone_selection_{_individual_symbol}_"
+                                    f"{'_'.join(_selected_timeframes)}_{'_'.join(_selected_zone_types)}_"
+                                    f"{'_'.join(_selected_test_statuses)}_{'_'.join(_selected_lifecycle_statuses)}"
+                                )
                                 _zone_selection_result = st.data_editor(
-                                    _zone_selection_table,
+                                    _visible_zones,
                                     use_container_width=True,
                                     hide_index=True,
                                     num_rows="fixed",
                                     key=_zone_selection_key,
-                                    disabled=[_column for _column in _zone_selection_table.columns if _column != "Select"],
+                                    disabled=[_column for _column in _visible_zones.columns if _column != "Select"],
                                     column_config={
                                         "Select": st.column_config.CheckboxColumn(
                                             "Select",
@@ -1061,9 +1090,13 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                                     },
                                 )
                                 _selected_zone_count = int(_zone_selection_result["Select"].fillna(False).astype(bool).sum())
-                                st.caption(f"নির্বাচিত Zone: {_selected_zone_count}")
+                                st.caption(
+                                    f"মোট Zone: {len(_zone_selection_table)} · "
+                                    f"Filter-এর পর: {len(_visible_zones)} · "
+                                    f"নির্বাচিত: {_selected_zone_count}"
+                                )
                             else:
-                                st.info("নির্বাচিত Status অনুযায়ী কোনো Core SMC Zone পাওয়া যায়নি। Checkbox নির্বাচন পরিবর্তন করে দেখুন।")
+                                st.info("এই Share-এর জন্য কোনো Core SMC Zone পাওয়া যায়নি।")
 
                             if _individual_core_warning_message:
                                 st.warning(_individual_core_warning_message)
