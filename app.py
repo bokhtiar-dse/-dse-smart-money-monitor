@@ -959,6 +959,12 @@ if st.session_state.get("market_scan_requested", False):
 
         _market_scan_progress = st.progress(0.0)
         _market_scan_progress_text = st.empty()
+        _market_scan_live_table = st.empty()
+        _market_scan_live_columns = [
+            "Share", "Current Price", "Demand TF", "Demand Zone",
+            "Supply TF", "Supply Zone", "Entry", "Target",
+            "Risk %", "Reward %", "Risk:Reward", "Scan Status",
+        ]
         _market_scan_progress_text.caption(
             f"SMC Scan প্রস্তুত: 0/{len(_market_scan_symbols):,} shares checked · 0 result rows"
         )
@@ -969,6 +975,17 @@ if st.session_state.get("market_scan_requested", False):
                 f"SMC Scan: {_completed:,}/{_total:,} shares checked · "
                 f"{len(_market_scan_records):,} result rows"
             )
+            # Table redraw in small batches to show incremental results without
+            # forcing a full dataframe render after every single ticker.
+            if _completed % 5 == 0 or _completed >= _total:
+                if _market_scan_records:
+                    _market_scan_live_table.dataframe(
+                        pd.DataFrame(_market_scan_records).reindex(columns=_market_scan_live_columns),
+                        use_container_width=True,
+                        hide_index=True,
+                    )
+                else:
+                    _market_scan_live_table.info("প্রথম Share-এর ফলাফলের অপেক্ষায়...")
 
         for _scan_index, _scan_symbol in enumerate(_market_scan_symbols):
             _scan_quote = quote_map.get(_scan_symbol)
@@ -979,6 +996,15 @@ if st.session_state.get("market_scan_requested", False):
             )
             if pd.isna(_scan_price) or _scan_price <= 0:
                 _market_scan_no_quote += 1
+                _market_scan_records.append({
+                    "Share": _scan_symbol, "Current Price": np.nan,
+                    "Demand TF": "—", "Demand Zone": "—",
+                    "Supply TF": "—", "Supply Zone": "—",
+                    "Entry": np.nan, "Target": np.nan,
+                    "Risk %": np.nan, "Reward %": np.nan,
+                    "Risk:Reward": np.nan, "Scan Status": "Live Price নেই",
+                    "_Core Qualified": False,
+                })
                 _report_market_scan_progress(_scan_index + 1, len(_market_scan_symbols))
                 continue
 
@@ -986,6 +1012,15 @@ if st.session_state.get("market_scan_requested", False):
                 _scan_raw_history = _load_market_scan_history(_scan_symbol)
                 if _scan_raw_history is None or _scan_raw_history.empty:
                     _market_scan_no_history += 1
+                    _market_scan_records.append({
+                        "Share": _scan_symbol, "Current Price": float(_scan_price),
+                        "Demand TF": "—", "Demand Zone": "—",
+                        "Supply TF": "—", "Supply Zone": "—",
+                        "Entry": np.nan, "Target": np.nan,
+                        "Risk %": np.nan, "Reward %": np.nan,
+                        "Risk:Reward": np.nan, "Scan Status": "Historical Data নেই",
+                        "_Core Qualified": False,
+                    })
                     _report_market_scan_progress(_scan_index + 1, len(_market_scan_symbols))
                     continue
 
@@ -994,6 +1029,15 @@ if st.session_state.get("market_scan_requested", False):
                 )
                 if _scan_prepared is None or _scan_prepared.empty:
                     _market_scan_no_history += 1
+                    _market_scan_records.append({
+                        "Share": _scan_symbol, "Current Price": float(_scan_price),
+                        "Demand TF": "—", "Demand Zone": "—",
+                        "Supply TF": "—", "Supply Zone": "—",
+                        "Entry": np.nan, "Target": np.nan,
+                        "Risk %": np.nan, "Reward %": np.nan,
+                        "Risk:Reward": np.nan, "Scan Status": "Valid History নেই",
+                        "_Core Qualified": False,
+                    })
                     _report_market_scan_progress(_scan_index + 1, len(_market_scan_symbols))
                     continue
 
@@ -1123,6 +1167,7 @@ if st.session_state.get("market_scan_requested", False):
                         else np.nan
                     ),
                     "Risk:Reward": _scan_rr,
+                    "Scan Status": "Complete",
                     "_Core Qualified": bool(
                         _scan_demand
                         and str(_scan_demand.get("Core Qualification", "")) == "7/7 Qualified"
@@ -1131,6 +1176,16 @@ if st.session_state.get("market_scan_requested", False):
 
             except Exception as _scan_error:
                 _market_scan_errors.append(f"{_scan_symbol}: {str(_scan_error)[:160]}")
+                _market_scan_records.append({
+                    "Share": _scan_symbol, "Current Price": float(_scan_price),
+                    "Demand TF": "—", "Demand Zone": "—",
+                    "Supply TF": "—", "Supply Zone": "—",
+                    "Entry": np.nan, "Target": np.nan,
+                    "Risk %": np.nan, "Reward %": np.nan,
+                    "Risk:Reward": np.nan,
+                    "Scan Status": f"Error: {str(_scan_error)[:100]}",
+                    "_Core Qualified": False,
+                })
 
             _report_market_scan_progress(_scan_index + 1, len(_market_scan_symbols))
 
@@ -1185,7 +1240,7 @@ if _market_scan_raw_results:
         "Core Qualification", "Test Status", "Entry",
         "Stop Loss Reference (Distal)", "Entry Distance %",
         "Supply TF", "Supply Zone", "Target", "Risk %",
-        "Reward %", "Risk:Reward",
+        "Reward %", "Risk:Reward", "Scan Status",
     ]
     with _market_scan_result_slot.container():
         st.markdown("**Top 20 — Low Risk / High Reward Opportunities**")
