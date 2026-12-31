@@ -977,6 +977,9 @@ if st.session_state.get("manual_detector_completed", False):
 # of the worker process. Closing this browser does not stop GitHub Actions.
 @st.fragment(run_every="10s")
 def _render_market_smc_background_scan():
+    # Auto-refresh every 10 seconds; this button refreshes immediately without creating a job.
+    if st.button("↻ Refresh Now", key="refresh_market_smc_background_scan_status"):
+        pass
     try:
         from storage import supabase_client as _market_scan_read_client
         _client = _market_scan_read_client()
@@ -998,7 +1001,8 @@ def _render_market_smc_background_scan():
         st.caption(
             f"Status: {_job.get('status', 'unknown').upper()} · "
             f"Progress: {_completed:,}/{_total:,} shares · "
-            f"Started: {_job.get('started_at') or 'Worker-এর অপেক্ষায়'}"
+            f"Started: {_job.get('started_at') or 'Worker-এর অপেক্ষায়'} · "
+            f"Last updated: {_job.get('updated_at') or _job.get('heartbeat_at') or 'সময় পাওয়া যায়নি'}"
         )
         if _job.get("status") == "queued":
             st.info(
