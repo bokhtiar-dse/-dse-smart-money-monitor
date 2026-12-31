@@ -228,6 +228,7 @@ if st.button(
 
 st.markdown("**Advanced SMC Chart Result — Individual**")
 _individual_core_status_slot = st.empty()
+_individual_core_result_slot = st.empty()
 if st.button(
     _stock_summary_button_label("individual_core_loading", "individual_core_completed"),
     key="load_individual_core_zone_result", use_container_width=True,
@@ -952,7 +953,10 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
             st.info("Manual Zone Entry-ভিত্তিক এই Share-এর ফলাফল দেখতে এই কলামের Load Analysis চাপুন।")
     
         if st.session_state.get("individual_core_zone_result_requested", False):
-            st.markdown(f"#### {_individual_symbol} — Core SMC Advanced Zone Result")
+            _individual_core_analysis_succeeded = False
+            _individual_core_error_message = None
+            _individual_core_warning_message = None
+            _individual_core_frames_by_tf = {}
             try:
                 from smc_dashboard_inline import (
                     load_supabase_history as _load_individual_supabase_history,
@@ -962,28 +966,78 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                 )
                 _raw_individual_history = _load_individual_supabase_history(_individual_symbol)
                 if _raw_individual_history is None or _raw_individual_history.empty:
-                    st.warning("Supabase Historical OHLCV পাওয়া যায়নি; Core SMC Result তৈরি করা যায়নি।")
+                    _individual_core_result_slot.warning("Supabase Historical OHLCV পাওয়া যায়নি; Core SMC Result তৈরি করা যায়নি।")
                 else:
                     _prepared_individual, _invalid_individual, _warning_individual, _source_rows_individual = _prepare_individual_smc_history(_individual_symbol, _raw_individual_history)
-                    _individual_core_frames = []
-                    if _prepared_individual is not None and not _prepared_individual.empty:
+                    _individual_core_warning_message = _warning_individual
+                    if _prepared_individual is None or _prepared_individual.empty:
+                        _individual_core_result_slot.warning("Historical OHLCV পাওয়া গেছে, কিন্তু যাচাইয়ের পর ব্যবহারযোগ্য candle পাওয়া যায়নি।")
+                    else:
                         for _tf in TIMEFRAMES:
                             _tf_frame = _prepared_individual if _tf == "Daily" else _resample_individual_smc_history(_prepared_individual, _tf)
                             if _tf_frame is None or _tf_frame.empty:
+                                _individual_core_frames_by_tf[_tf] = pd.DataFrame()
                                 continue
                             _zones_frame = _get_individual_core_zones(_tf_frame)
-                            if _zones_frame is not None and not _zones_frame.empty:
-                                _display_zones = _zones_frame.copy()
-                                _display_zones.insert(0, "Timeframe", _tf)
-                                _individual_core_frames.append(_display_zones)
-                    if _individual_core_frames:
-                        st.dataframe(pd.concat(_individual_core_frames, ignore_index=True), use_container_width=True, hide_index=True)
-                    else:
-                        st.info("Core SMC Engine এই Share-এর জন্য কোনো Zone Result দেয়নি।")
+                            _individual_core_frames_by_tf[_tf] = _zones_frame.copy() if _zones_frame is not None else pd.DataFrame()
+
+                        def _individual_has_zone(_timeframe, _side):
+                            _frame = _individual_core_frames_by_tf.get(_timeframe, pd.DataFrame())
+                            return bool(
+                                not _frame.empty
+                                and "Zone Type" in _frame.columns
+                                and (_frame["Zone Type"].astype(str) == _side).any()
+                            )
+
+                        _individual_indicator_values = {
+                            "Daily Demand Zone": "Yes" if _individual_has_zone("Daily", "Demand") else "No",
+                            "Weekly Demand Zone": "Yes" if _individual_has_zone("Weekly", "Demand") else "No",
+                            "Monthly Demand Zone": "Yes" if _individual_has_zone("Monthly", "Demand") else "No",
+                            "Daily + Weekly Demand": "Yes" if _individual_has_zone("Daily", "Demand") and _individual_has_zone("Weekly", "Demand") else "No",
+                            "Daily + Monthly Demand": "Yes" if _individual_has_zone("Daily", "Demand") and _individual_has_zone("Monthly", "Demand") else "No",
+                            "Weekly + Monthly Demand": "Yes" if _individual_has_zone("Weekly", "Demand") and _individual_has_zone("Monthly", "Demand") else "No",
+                            "All 3 Demand Timeframes": "Yes" if all(_individual_has_zone(_tf, "Demand") for _tf in ("Daily", "Weekly", "Monthly")) else "No",
+                            "Daily Demand Break ↓": "Unavailable — Core SMC zone output has no linked break-event field",
+                            "Weekly Demand Break ↓": "Unavailable — Core SMC zone output has no linked break-event field",
+                            "Monthly Demand Break ↓": "Unavailable — Core SMC zone output has no linked break-event field",
+                            "Daily Supply Zone": "Yes" if _individual_has_zone("Daily", "Supply") else "No",
+                            "Weekly Supply Zone": "Yes" if _individual_has_zone("Weekly", "Supply") else "No",
+                            "Monthly Supply Zone": "Yes" if _individual_has_zone("Monthly", "Supply") else "No",
+                            "Daily Supply Break ↑": "Unavailable — Core SMC zone output has no linked break-event field",
+                            "Weekly Supply Break ↑": "Unavailable — Core SMC zone output has no linked break-event field",
+                            "Monthly Supply Break ↑": "Unavailable — Core SMC zone output has no linked break-event field",
+                            "Weekly Support Zone": "Yes" if _individual_has_zone("Weekly", "Demand") else "No",
+                            "Monthly Support Zone": "Yes" if _individual_has_zone("Monthly", "Demand") else "No",
+                            "Weekly + Monthly Support": "Yes" if _individual_has_zone("Weekly", "Demand") and _individual_has_zone("Monthly", "Demand") else "No",
+                        }
+                        _individual_indicator_table = pd.DataFrame([
+                            {
+                                "Category": _category,
+                                "Indicator": _indicator,
+                                "Result": _individual_indicator_values.get(_indicator, "Unavailable"),
+                                "Description": _description,
+                            }
+                            for _category, _indicator, _description in _all_stock_smc_rows[:19]
+                        ])
+                        with _individual_core_result_slot.container():
+                            st.markdown(f"#### {_individual_symbol} — Core SMC Indicator Summary")
+                            st.dataframe(_individual_indicator_table, use_container_width=True, hide_index=True)
+                            if _individual_core_warning_message:
+                                st.warning(_individual_core_warning_message)
+                            st.caption("Zone membership is calculated from the existing Core SMC Engine output. Break-event indicators remain unavailable because the Core zone output does not provide linked break-event records.")
+                        _individual_core_analysis_succeeded = True
             except Exception as _individual_core_error:
-                st.error(f"Core SMC Result load করা যায়নি: {str(_individual_core_error)[:250]}")
+                _individual_core_error_message = str(_individual_core_error)[:250]
+                _individual_core_result_slot.error(f"Core SMC Result load করা যায়নি: {_individual_core_error_message}")
+            if _individual_core_analysis_succeeded:
+                st.session_state["individual_core_analysis_success"] = True
+                st.session_state.pop("individual_core_analysis_error", None)
+            else:
+                st.session_state["individual_core_analysis_success"] = False
+                if _individual_core_error_message:
+                    st.session_state["individual_core_analysis_error"] = _individual_core_error_message
         else:
-            st.info("বিদ্যমান Core SMC Engine-এর স্বয়ংক্রিয় Zone Result দেখতে এই কলামের Load Analysis চাপুন।")
+            _individual_core_result_slot.info("বিদ্যমান Core SMC Engine-এর স্বয়ংক্রিয় ১৯টি Indicator Result দেখতে এই কলামের Load Analysis চাপুন।")
     
     
 if st.session_state.get("individual_manual_loading", False):
@@ -992,10 +1046,16 @@ if st.session_state.get("individual_manual_loading", False):
 if st.session_state.get("individual_manual_completed", False):
     _individual_manual_status_slot.success(_stock_summary_loaded_text("individual_manual_completed", "individual_manual_loaded_at"))
 if st.session_state.get("individual_core_loading", False):
-    _finish_stock_summary_load("individual_core_loading", "individual_core_completed", "individual_core_loaded_at")
-    _stock_summary_should_refresh = True
-if st.session_state.get("individual_core_completed", False):
+    if st.session_state.get("individual_core_analysis_success", False):
+        _finish_stock_summary_load("individual_core_loading", "individual_core_completed", "individual_core_loaded_at")
+        _stock_summary_should_refresh = True
+    else:
+        st.session_state["individual_core_loading"] = False
+        st.session_state["individual_core_completed"] = False
+if st.session_state.get("individual_core_completed", False) and st.session_state.get("individual_core_analysis_success", False):
     _individual_core_status_slot.success(_stock_summary_loaded_text("individual_core_completed", "individual_core_loaded_at"))
+elif st.session_state.get("individual_core_zone_result_requested", False) and not st.session_state.get("individual_core_analysis_success", False):
+    _individual_core_status_slot.warning("Analysis সম্পূর্ণ হয়নি — Result panel-এর error/warning দেখুন।")
 
 # Market Summary is intentionally isolated from the two SMC result loaders.
 # Until verified DSEX index history and company EPS/market-cap data are connected,
