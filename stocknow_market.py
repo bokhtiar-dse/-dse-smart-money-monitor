@@ -477,12 +477,32 @@ def _format_pe(rows):
     return f"{total_cap / total_earnings:.2f}x (loss-making: {losses})"
 
 
-def build_market_summary(client, sector_map, instruments_payload, fundamentals_payload):
+def build_market_summary(client, sector_map, sectors_payload, instruments_payload, fundamentals_payload):
+    # Prefer StockNow's current sector catalog and per-instrument sector_id;
+    # keep the app's historical sector map only as a fallback for missing IDs.
     sector_by_symbol = {
         ticker: sector for sector, tickers in sector_map.items()
         for ticker in tickers.split()
     }
+    sector_catalog_rows = _unwrap_rows(sectors_payload)
+    sector_by_id = {
+        str(_pick(row, ("id", "sector_id", "sectorId"))): str(_pick(row, ("name", "sector", "sector_name")))
+        for row in sector_catalog_rows
+        if _pick(row, ("id", "sector_id", "sectorId")) is not None
+        and _pick(row, ("name", "sector", "sector_name"))
+    }
+    excluded_non_equity_sectors = {"Corporate Bond", "Debenture", "Treasury Bond"}
+    sector_names = {
+        name for name in sector_by_id.values()
+        if name not in excluded_non_equity_sectors
+    } or set(sector_map)
     instrument_rows, instrument_by_symbol = _instrument_maps(instruments_payload)
+    for row in instrument_rows:
+        ticker = _symbol(row)
+        sector_id = _pick(row, ("sector_id", "sectorId"))
+        sector_name = sector_by_id.get(str(sector_id)) if sector_id is not None else None
+        if ticker and sector_name in sector_names:
+            sector_by_symbol[ticker] = sector_name
     quote_updates = [
         str(_pick(row, ("updated_at", "updatedAt")))
         for row in instrument_rows
@@ -493,7 +513,6 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
     fund_by_symbol = {_symbol(row): row for row in fundamental_rows if _symbol(row)}
 
     # Find DSEX and StockNow sector-index instruments from the live instrument universe.
-    sector_names = set(sector_map)
     reference_symbols = {"DSEX"}
     sector_index_symbols = {}
     for row in instrument_rows:
@@ -629,7 +648,7 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
         "PE": _format_pe(market_pe_rows),
     })
 
-    for sector in sorted(sector_map):
+    for sector in sorted(sector_names):
         sector_symbol = sector_index_symbols.get(sector)
         sector_frame = history.get(sector_symbol) if sector_symbol else None
         trend_values, rsi_values, relative_values = {}, {}, {}
@@ -685,7 +704,7 @@ def sync_stocknow_market_summary(sector_map):
     )
     fundamentals, fundamentals_source, fundamentals_age = _fetch_fundamentals_snapshot(client)
     frame, meta = build_market_summary(
-        client, sector_map, instruments, fundamentals
+        client, sector_map, sectors, instruments, fundamentals
     )
     meta.update({
         "sectors_source": sectors_source,
