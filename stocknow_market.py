@@ -294,7 +294,7 @@ def _normalise_history(payload):
     return frame.sort_values("trade_date").to_dict("records")
 
 
-def _save_reference_history(client, symbol, instrument_type, payload):
+def _save_reference_history(client, symbol, instrument_type, payload, source="StockNow"):
     rows = _normalise_history(payload)
     if not rows:
         # Keep the raw source response for diagnosis; never persist malformed candles.
@@ -305,7 +305,7 @@ def _save_reference_history(client, symbol, instrument_type, payload):
             "symbol": symbol,
             **row,
             "instrument_type": instrument_type,
-            "source": "StockNow",
+            "source": source,
             "fetched_at": datetime.now(timezone.utc).isoformat(),
         }
         for row in rows
@@ -315,6 +315,37 @@ def _save_reference_history(client, symbol, instrument_type, payload):
             records[start:start + 500], on_conflict="symbol,trade_date"
         ).execute()
     return len(records)
+
+
+def _fetch_dsex_history_from_dse():
+    """Fallback to DSE's historical archive through the installed bdshare client."""
+    from bdshare import get_historical_data
+    end_date = pd.Timestamp.now(tz="Asia/Dhaka").date().isoformat()
+    frame = get_historical_data(
+        start="2010-01-01", end=end_date, code="DSEX"
+    )
+    if frame is None or frame.empty:
+        return []
+    data = frame.reset_index()
+    date_col = next((c for c in data.columns if str(c).lower() in ("date", "index")), data.columns[0])
+    rename = {
+        "open": "open", "high": "high", "low": "low", "close": "close",
+        "volume": "volume", "trade_date": "date",
+    }
+    data = data.rename(columns=rename)
+    if date_col not in data.columns:
+        date_col = data.columns[0]
+    records = []
+    for _, row in data.iterrows():
+        records.append({
+            "date": row.get(date_col),
+            "open": row.get("open"),
+            "high": row.get("high"),
+            "low": row.get("low"),
+            "close": row.get("close"),
+            "volume": row.get("volume"),
+        })
+    return records
 
 
 def _load_reference_history(client, symbols):
@@ -502,6 +533,15 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
                 "sector" if symbol in sector_index_symbols.values() else "index",
                 payload,
             )
+            if saved == 0 and symbol == "DSEX":
+                try:
+                    dsex_fallback = _fetch_dsex_history_from_dse()
+                    saved = _save_reference_history(
+                        client, symbol, "index", dsex_fallback,
+                        source="DSE official archive via bdshare",
+                    )
+                except Exception as fallback_error:
+                    history_errors.append(f"DSEX fallback: {str(fallback_error)[:160]}")
             if saved == 0:
                 history_errors.append(f"{symbol}: StockNow returned no parseable daily candles")
         except Exception as exc:
