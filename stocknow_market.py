@@ -540,21 +540,15 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
     # Fetch historical DSEX and sector-index candles once per day; do not touch Core SMC candles.
     history_errors = []
     for symbol in sorted(reference_symbols):
-        cached = client.table("market_reference_candles").select(
-            "trade_date,fetched_at"
-        ).eq("symbol", symbol).order("trade_date", desc=True).limit(1).execute()
-        latest_rows = cached.data or []
+        history_sync = _read_snapshot(client, "history_sync", symbol)
         stale = True
-        if latest_rows:
+        if history_sync:
             try:
-                latest_date = pd.Timestamp(latest_rows[0]["trade_date"]).date()
-                fetched_at = pd.Timestamp(latest_rows[0]["fetched_at"])
-                age_seconds = (pd.Timestamp.now(tz="UTC") - fetched_at.tz_convert("UTC")).total_seconds()
-                stale = (
-                    latest_date > pd.Timestamp.now(tz="UTC").date()
-                    or latest_date < pd.Timestamp("2000-01-01").date()
-                    or age_seconds > HISTORY_TTL
-                )
+                sync_age = (
+                    pd.Timestamp.now(tz="UTC")
+                    - pd.Timestamp(history_sync["fetched_at"]).tz_convert("UTC")
+                ).total_seconds()
+                stale = sync_age > HISTORY_TTL
             except Exception:
                 stale = True
         if not stale:
@@ -569,6 +563,7 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
                 "sector" if symbol in sector_index_symbols.values() else "index",
                 payload,
             )
+            sync_source = "StockNow"
             if saved == 0 and symbol == "DSEX":
                 try:
                     dsex_fallback = _fetch_dsex_history_from_dse()
@@ -576,9 +571,16 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
                         client, symbol, "index", dsex_fallback,
                         source="DSE official archive via bdshare",
                     )
+                    sync_source = "DSE official archive via bdshare"
                 except Exception as fallback_error:
                     history_errors.append(f"DSEX fallback: {str(fallback_error)[:160]}")
-            if saved == 0:
+            if saved > 0:
+                _save_snapshot(
+                    client, "history_sync",
+                    {"rows_saved": saved, "source": sync_source},
+                    symbol,
+                )
+            else:
                 history_errors.append(f"{symbol}: StockNow returned no parseable daily candles")
         except Exception as exc:
             history_errors.append(f"{symbol}: {str(exc)[:160]}")
