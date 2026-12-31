@@ -1040,48 +1040,86 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                                 _test_status_options = sorted(_zone_selection_table["Test Status"].dropna().astype(str).unique().tolist()) if "Test Status" in _zone_selection_table.columns else []
                                 _lifecycle_options = sorted(_zone_selection_table["Lifecycle Status"].dropna().astype(str).unique().tolist()) if "Lifecycle Status" in _zone_selection_table.columns else []
 
-                                _filter_cols = st.columns(4)
-                                _selected_timeframes = []
-                                _selected_zone_types = []
-                                _selected_test_statuses = []
-                                _selected_lifecycle_statuses = []
+                                _filter_form_key = f"individual_zone_filter_form_{_individual_symbol}"
+                                with st.form(key=_filter_form_key):
+                                    _filter_cols = st.columns(4)
+                                    _pending_timeframes = []
+                                    _pending_zone_types = []
+                                    _pending_test_statuses = []
+                                    _pending_lifecycle_statuses = []
 
-                                with _filter_cols[0]:
-                                    st.markdown("**Timeframe**")
-                                    for _option in _timeframe_options:
-                                        if st.checkbox(
-                                            _option, value=True,
-                                            key=f"individual_zone_tf_filter_{_individual_symbol}_{_option}",
-                                        ):
-                                            _selected_timeframes.append(_option)
+                                    with _filter_cols[0]:
+                                        st.markdown("**Timeframe**")
+                                        for _option in _timeframe_options:
+                                            if st.checkbox(
+                                                _option,
+                                                value=_option in st.session_state.get(
+                                                    f"individual_zone_applied_tf_{_individual_symbol}", _timeframe_options
+                                                ),
+                                                key=f"individual_zone_tf_filter_{_individual_symbol}_{_option}",
+                                            ):
+                                                _pending_timeframes.append(_option)
 
-                                with _filter_cols[1]:
-                                    st.markdown("**Zone Type**")
-                                    for _option in _zone_type_options:
-                                        if st.checkbox(
-                                            _option, value=True,
-                                            key=f"individual_zone_type_filter_{_individual_symbol}_{_option}",
-                                        ):
-                                            _selected_zone_types.append(_option)
+                                    with _filter_cols[1]:
+                                        st.markdown("**Zone Type**")
+                                        for _option in _zone_type_options:
+                                            if st.checkbox(
+                                                _option,
+                                                value=_option in st.session_state.get(
+                                                    f"individual_zone_applied_type_{_individual_symbol}", _zone_type_options
+                                                ),
+                                                key=f"individual_zone_type_filter_{_individual_symbol}_{_option}",
+                                            ):
+                                                _pending_zone_types.append(_option)
 
-                                with _filter_cols[2]:
-                                    st.markdown("**Test Status**")
-                                    for _option in _test_status_options:
-                                        if st.checkbox(
-                                            _option, value=True,
-                                            key=f"individual_zone_test_filter_{_individual_symbol}_{_option}",
-                                        ):
-                                            _selected_test_statuses.append(_option)
+                                    with _filter_cols[2]:
+                                        st.markdown("**Test Status**")
+                                        for _option in _test_status_options:
+                                            if st.checkbox(
+                                                _option,
+                                                value=_option in st.session_state.get(
+                                                    f"individual_zone_applied_test_{_individual_symbol}", _test_status_options
+                                                ),
+                                                key=f"individual_zone_test_filter_{_individual_symbol}_{_option}",
+                                            ):
+                                                _pending_test_statuses.append(_option)
 
-                                with _filter_cols[3]:
-                                    st.markdown("**Lifecycle Status**")
-                                    for _option in _lifecycle_options:
-                                        if st.checkbox(
-                                            _option, value=True,
-                                            key=f"individual_zone_lifecycle_filter_{_individual_symbol}_{_option}",
-                                        ):
-                                            _selected_lifecycle_statuses.append(_option)
+                                    with _filter_cols[3]:
+                                        st.markdown("**Lifecycle Status**")
+                                        for _option in _lifecycle_options:
+                                            if st.checkbox(
+                                                _option,
+                                                value=_option in st.session_state.get(
+                                                    f"individual_zone_applied_lifecycle_{_individual_symbol}", _lifecycle_options
+                                                ),
+                                                key=f"individual_zone_lifecycle_filter_{_individual_symbol}_{_option}",
+                                            ):
+                                                _pending_lifecycle_statuses.append(_option)
 
+                                    _apply_zone_filters = st.form_submit_button(
+                                        "Apply Filters / Reload Table",
+                                        type="primary",
+                                        use_container_width=True,
+                                    )
+
+                                if _apply_zone_filters:
+                                    st.session_state[f"individual_zone_applied_tf_{_individual_symbol}"] = _pending_timeframes
+                                    st.session_state[f"individual_zone_applied_type_{_individual_symbol}"] = _pending_zone_types
+                                    st.session_state[f"individual_zone_applied_test_{_individual_symbol}"] = _pending_test_statuses
+                                    st.session_state[f"individual_zone_applied_lifecycle_{_individual_symbol}"] = _pending_lifecycle_statuses
+
+                                _selected_timeframes = st.session_state.get(
+                                    f"individual_zone_applied_tf_{_individual_symbol}", _timeframe_options
+                                )
+                                _selected_zone_types = st.session_state.get(
+                                    f"individual_zone_applied_type_{_individual_symbol}", _zone_type_options
+                                )
+                                _selected_test_statuses = st.session_state.get(
+                                    f"individual_zone_applied_test_{_individual_symbol}", _test_status_options
+                                )
+                                _selected_lifecycle_statuses = st.session_state.get(
+                                    f"individual_zone_applied_lifecycle_{_individual_symbol}", _lifecycle_options
+                                )
                                 _visible_zones = _zone_selection_table[
                                     _zone_selection_table["Timeframe"].astype(str).isin(_selected_timeframes)
                                     & _zone_selection_table["Zone Type"].astype(str).isin(_selected_zone_types)
