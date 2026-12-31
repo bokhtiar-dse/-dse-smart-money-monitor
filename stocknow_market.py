@@ -456,9 +456,12 @@ def _market_cap_and_earnings(fund_row, instrument_row):
         "close", "ltp", "last_price", "last_traded_price", "price"
     )))
     market_cap = _as_number(_pick(fund_row, ("market_cap", "market_capitalization")))
-    if market_cap is None and price is not None and shares is not None:
+    if market_cap is None and price is not None and price > 0 and shares is not None and shares > 0:
         market_cap = price * shares
-    if eps is None or shares is None or market_cap is None:
+    if (
+        eps is None or shares is None or shares <= 0
+        or market_cap is None or market_cap <= 0
+    ):
         return None, None, eps
     return market_cap, eps * shares, eps
 
