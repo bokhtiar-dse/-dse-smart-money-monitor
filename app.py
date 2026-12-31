@@ -2,6 +2,7 @@ import streamlit as st
 import pandas as pd
 from datetime import datetime
 from zoneinfo import ZoneInfo
+from contextlib import nullcontext
 
 
 def _begin_stock_summary_load(loading_key, request_key, selected_symbol_key=None):
