@@ -213,6 +213,27 @@ if st.button(
     pass
 
 st.markdown("**Advanced SMC Chart Result — Individual**")
+_zone_test_status_options = ["Fresh", "Tested Once", "Repeatedly Tested", "Pending Test"]
+st.markdown("**Demand Zone**")
+_demand_status_cols = st.columns(4)
+_individual_demand_statuses = []
+for _idx, _status in enumerate(_zone_test_status_options):
+    if _demand_status_cols[_idx].checkbox(
+        _status, value=True, key=f"individual_demand_zone_status_{_idx}"
+    ):
+        _individual_demand_statuses.append(_status)
+st.markdown("**Supply Zone**")
+_supply_status_cols = st.columns(4)
+_individual_supply_statuses = []
+for _idx, _status in enumerate(_zone_test_status_options):
+    if _supply_status_cols[_idx].checkbox(
+        _status, value=True, key=f"individual_supply_zone_status_{_idx}"
+    ):
+        _individual_supply_statuses.append(_status)
+_individual_selected_zone_statuses = {
+    "Demand": _individual_demand_statuses,
+    "Supply": _individual_supply_statuses,
+}
 _individual_core_status_slot = st.empty()
 _individual_core_result_slot = st.empty()
 if st.button(
@@ -982,6 +1003,45 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                         with _individual_core_result_slot.container():
                             st.markdown(f"#### {_individual_symbol} — Core SMC Indicator Summary")
                             st.dataframe(_individual_indicator_table, use_container_width=True, hide_index=True)
+
+                            # Display detected Core SMC zones filtered only by the user's
+                            # independent Demand/Supply status checkboxes. Core detection is unchanged.
+                            _individual_zone_detail_rows = []
+                            _zone_detail_columns = [
+                                "Pattern", "Base Start", "Base End", "Proximal", "Distal",
+                                "Test Count", "Test Status", "Last Test Date",
+                                "Freshness Score", "Strength Score",
+                            ]
+                            for _tf_name, _tf_zone_frame in _individual_core_frames_by_tf.items():
+                                if _tf_zone_frame is None or _tf_zone_frame.empty:
+                                    continue
+                                for _zone_side in ("Demand", "Supply"):
+                                    _allowed_statuses = _individual_selected_zone_statuses[_zone_side]
+                                    if not _allowed_statuses or "Zone Type" not in _tf_zone_frame.columns or "Test Status" not in _tf_zone_frame.columns:
+                                        continue
+                                    _filtered_zones = _tf_zone_frame[
+                                        (_tf_zone_frame["Zone Type"].astype(str) == _zone_side)
+                                        & (_tf_zone_frame["Test Status"].astype(str).isin(_allowed_statuses))
+                                    ]
+                                    for _, _zone_record in _filtered_zones.iterrows():
+                                        _zone_detail = {
+                                            "Timeframe": _tf_name,
+                                            "Zone Type": _zone_side,
+                                        }
+                                        for _column in _zone_detail_columns:
+                                            if _column in _filtered_zones.columns:
+                                                _zone_detail[_column] = _zone_record.get(_column)
+                                        _individual_zone_detail_rows.append(_zone_detail)
+
+                            st.markdown("#### Filtered Demand/Supply Zone Table")
+                            if _individual_zone_detail_rows:
+                                st.dataframe(
+                                    pd.DataFrame(_individual_zone_detail_rows),
+                                    use_container_width=True, hide_index=True
+                                )
+                            else:
+                                st.info("নির্বাচিত Status অনুযায়ী কোনো Core SMC Zone পাওয়া যায়নি। Checkbox নির্বাচন পরিবর্তন করে দেখুন।")
+
                             if _individual_core_warning_message:
                                 st.warning(_individual_core_warning_message)
                             st.caption("Zone membership is calculated from the existing Core SMC Engine output. Break-event indicators remain unavailable because the Core zone output does not provide linked break-event records.")
