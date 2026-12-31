@@ -162,6 +162,72 @@ def _to_date(value):
         return None
 
 
+def _fetch_fundamentals_snapshot(client):
+    """Store fundamentals per ticker so the bulk JSON never exceeds API body limits."""
+    cached_rows, offset = [], 0
+    while True:
+        response = client.table("market_data_snapshots").select(
+            "symbol,payload,fetched_at"
+        ).eq("data_type", "fundamentals").order("symbol").range(
+            offset, offset + 999
+        ).execute()
+        batch = response.data or []
+        cached_rows.extend(batch)
+        if len(batch) < 1000:
+            break
+        offset += 1000
+    if cached_rows:
+        try:
+            age = time.time() - max(
+                pd.Timestamp(row["fetched_at"]).timestamp() for row in cached_rows
+            )
+        except Exception:
+            age = FUNDAMENTALS_TTL + 1
+        if age <= FUNDAMENTALS_TTL:
+            return {row["symbol"]: row["payload"] for row in cached_rows}, "Supabase cache", age
+
+    try:
+        payload = _get_json("fundamentals")
+        if isinstance(payload, dict) and isinstance(payload.get("data"), dict):
+            payload = payload["data"]
+        if isinstance(payload, dict):
+            mapping = {
+                str(symbol).strip().upper(): fields
+                for symbol, fields in payload.items() if isinstance(fields, dict)
+            }
+        else:
+            mapping = {
+                _symbol(row): row for row in _unwrap_rows(payload)
+                if isinstance(row, dict) and _symbol(row)
+            }
+        if not mapping:
+            raise RuntimeError("StockNow fundamentals response had no ticker records.")
+        fetched_at = datetime.now(timezone.utc).isoformat()
+        records = [
+            {
+                "cache_key": _cache_key("fundamentals", symbol),
+                "data_type": "fundamentals",
+                "symbol": symbol,
+                "payload": fields,
+                "fetched_at": fetched_at,
+                "data_hash": hashlib.sha256(
+                    json.dumps(fields, ensure_ascii=False, sort_keys=True, default=str).encode("utf-8")
+                ).hexdigest(),
+            }
+            for symbol, fields in mapping.items()
+        ]
+        for start in range(0, len(records), 100):
+            client.table("market_data_snapshots").upsert(
+                records[start:start + 100], on_conflict="cache_key"
+            ).execute()
+        return mapping, "StockNow live API", 0
+    except Exception:
+        if cached_rows:
+            logging.exception("StockNow fundamentals refresh failed; using persisted per-symbol cache")
+            return {row["symbol"]: row["payload"] for row in cached_rows}, "Supabase stale cache", age
+        raise
+
+
 def _history_rows(payload):
     # StockNow daily history is six parallel arrays:
     # [opens, highs, lows, closes, volumes, unix_timestamps(seconds)].
@@ -511,9 +577,7 @@ def sync_stocknow_market_summary(sector_map):
     instruments, instruments_source, instruments_age = _fetch_snapshot(
         client, "instruments", "instruments", LIVE_TTL
     )
-    fundamentals, fundamentals_source, fundamentals_age = _fetch_snapshot(
-        client, "fundamentals", "fundamentals", FUNDAMENTALS_TTL
-    )
+    fundamentals, fundamentals_source, fundamentals_age = _fetch_fundamentals_snapshot(client)
     frame, meta = build_market_summary(
         client, sector_map, instruments, fundamentals
     )
