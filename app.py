@@ -188,6 +188,39 @@ if st.button(
 
 st.caption("প্রতিটি Load Analysis বাটন শুধু তার নিজের Result চালু করবে। Detector Result শুধু Manual Zone Entry ব্যবহার করে।")
 
+
+st.markdown("### Market-wide SMC Opportunity Scanner")
+st.caption(
+    "প্রতিটি Share-এর Current Price-এর নিচে সবচেয়ে কাছের Active Demand Zone এবং "
+    "উপরে সবচেয়ে কাছের Active Supply Zone খুঁজে Risk–Reward হিসাব করে Top 20 দেখাবে।"
+)
+_market_scan_status_slot = st.empty()
+_market_scan_result_slot = st.empty()
+
+with st.form(key="market_wide_smc_opportunity_filter_form"):
+    _market_scan_include_nonqualified_input = st.checkbox(
+        "Top 20-এ 7/7 Core Qualified না হলেও Closest Demand Zone অন্তর্ভুক্ত করো",
+        value=st.session_state.get("market_scan_include_nonqualified", True),
+        key="market_scan_include_nonqualified_input",
+        help="বন্ধ করলে Closest Demand Zone-এর তথ্য থাকবে, কিন্তু 7/7 নয় এমন Zone Top 20 Ranking-এ আসবে না।",
+    )
+    _market_scan_apply_filters = st.form_submit_button(
+        "Apply Filter",
+        use_container_width=True,
+    )
+if _market_scan_apply_filters:
+    st.session_state["market_scan_include_nonqualified"] = bool(
+        _market_scan_include_nonqualified_input
+    )
+
+if st.button(
+    "🔎 Run / Refresh All-Share SMC Scan",
+    key="run_market_wide_smc_opportunity_scan",
+    use_container_width=True,
+    type="primary",
+):
+    st.session_state["market_scan_requested"] = True
+
 st.markdown("### Individual Stock Summary")
 try:
     _stock_summary_symbols = load_dse_symbols()
@@ -895,6 +928,294 @@ else:
     _zone_detector_result_slot.info("এই Result দেখতে উপরের Load Analysis বাটনে ক্লিক করুন।")
 if st.session_state.get("manual_detector_completed", False):
     _all_manual_status_slot.success(_stock_summary_loaded_text("manual_detector_completed", "manual_detector_loaded_at"))
+
+
+# Market-wide opportunity scan uses the existing Core SMC zone detector,
+# prepared Supabase history, timeframe resampling and lifecycle validation.
+# It does not modify the Core SMC engine or any existing analysis result.
+if st.session_state.get("market_scan_requested", False):
+    _market_scan_symbols = list(dict.fromkeys(
+        str(_symbol).strip().upper() for _symbol in symbols if str(_symbol).strip()
+    ))
+    _market_scan_records = []
+    _market_scan_errors = []
+    _market_scan_no_history = 0
+    _market_scan_no_quote = 0
+    _market_scan_history_count = 0
+
+    try:
+        from smc_dashboard_inline import (
+            load_supabase_history as _load_market_scan_history,
+            _load_prepared_smc_history_cached as _prepare_market_scan_history,
+            _cached_resample_ohlcv as _resample_market_scan_history,
+            _cached_core_smc_zones as _get_market_scan_core_zones,
+        )
+        from zone_lifecycle import apply_zone_lifecycle as _apply_market_scan_lifecycle
+
+        _market_scan_progress = st.progress(0.0)
+        _market_scan_progress_text = st.empty()
+        for _scan_index, _scan_symbol in enumerate(_market_scan_symbols):
+            _scan_quote = quote_map.get(_scan_symbol)
+            _scan_price = (
+                np.nan
+                if _scan_quote is None or price_col is None
+                else as_number(_scan_quote[price_col])
+            )
+            if pd.isna(_scan_price) or _scan_price <= 0:
+                _market_scan_no_quote += 1
+                _market_scan_progress.progress((_scan_index + 1) / max(1, len(_market_scan_symbols)))
+                continue
+
+            try:
+                _scan_raw_history = _load_market_scan_history(_scan_symbol)
+                if _scan_raw_history is None or _scan_raw_history.empty:
+                    _market_scan_no_history += 1
+                    _market_scan_progress.progress((_scan_index + 1) / max(1, len(_market_scan_symbols)))
+                    continue
+
+                _scan_prepared, _scan_invalid, _scan_warning, _scan_source_rows = (
+                    _prepare_market_scan_history(_scan_symbol, _scan_raw_history)
+                )
+                if _scan_prepared is None or _scan_prepared.empty:
+                    _market_scan_no_history += 1
+                    _market_scan_progress.progress((_scan_index + 1) / max(1, len(_market_scan_symbols)))
+                    continue
+
+                _market_scan_history_count += 1
+                _scan_demand_candidates = []
+                _scan_supply_candidates = []
+
+                for _scan_tf in TIMEFRAMES:
+                    _scan_tf_frame = (
+                        _scan_prepared
+                        if _scan_tf == "Daily"
+                        else _resample_market_scan_history(_scan_prepared, _scan_tf)
+                    )
+                    if _scan_tf_frame is None or _scan_tf_frame.empty:
+                        continue
+
+                    _scan_zones = _get_market_scan_core_zones(_scan_tf_frame)
+                    if _scan_zones is None or _scan_zones.empty:
+                        continue
+                    _scan_zones = _apply_market_scan_lifecycle(_scan_zones, _scan_tf_frame)
+
+                    for _, _scan_zone in _scan_zones.iterrows():
+                        if str(_scan_zone.get("Lifecycle Status", "Active")) != "Active":
+                            continue
+                        _scan_side = str(_scan_zone.get("Zone Type", "")).strip().title()
+                        _scan_proximal = as_number(_scan_zone.get("Proximal"))
+                        _scan_distal = as_number(_scan_zone.get("Distal"))
+                        if (
+                            pd.isna(_scan_proximal)
+                            or pd.isna(_scan_distal)
+                            or _scan_proximal <= 0
+                            or _scan_distal <= 0
+                        ):
+                            continue
+
+                        _scan_candidate = {
+                            "Timeframe": _scan_tf,
+                            "Proximal": float(_scan_proximal),
+                            "Distal": float(_scan_distal),
+                            "Freshness Score": _scan_zone.get(
+                                "Forward Freshness Score",
+                                _scan_zone.get("Freshness Score"),
+                            ),
+                            "Strength Score": _scan_zone.get("Strength Score"),
+                            "Core Score": _scan_zone.get(
+                                "Forward Core Score",
+                                _scan_zone.get("Core Score"),
+                            ),
+                            "Core Qualification": _scan_zone.get(
+                                "Forward Core Qualification",
+                                _scan_zone.get("Core Qualification", "Not 7/7"),
+                            ),
+                            "Test Status": _scan_zone.get("Test Status", "Unavailable"),
+                            "Pattern": _scan_zone.get("Pattern", ""),
+                            "Zone Date": _scan_zone.get("Zone Date"),
+                        }
+                        if _scan_side == "Demand" and _scan_distal < _scan_proximal < _scan_price:
+                            _scan_candidate["Distance %"] = (
+                                (_scan_price - _scan_proximal) / _scan_price * 100.0
+                            )
+                            _scan_demand_candidates.append(_scan_candidate)
+                        elif _scan_side == "Supply" and _scan_price < _scan_proximal < _scan_distal:
+                            _scan_candidate["Distance %"] = (
+                                (_scan_proximal - _scan_price) / _scan_price * 100.0
+                            )
+                            _scan_supply_candidates.append(_scan_candidate)
+
+                _scan_demand = (
+                    min(_scan_demand_candidates, key=lambda _z: _z["Distance %"])
+                    if _scan_demand_candidates else None
+                )
+                _scan_supply = (
+                    min(_scan_supply_candidates, key=lambda _z: _z["Distance %"])
+                    if _scan_supply_candidates else None
+                )
+
+                _scan_entry = _scan_demand["Proximal"] if _scan_demand else np.nan
+                _scan_stop = _scan_demand["Distal"] if _scan_demand else np.nan
+                _scan_target = _scan_supply["Proximal"] if _scan_supply else np.nan
+                _scan_risk = (
+                    _scan_entry - _scan_stop
+                    if pd.notna(_scan_entry) and pd.notna(_scan_stop)
+                    else np.nan
+                )
+                _scan_reward = (
+                    _scan_target - _scan_entry
+                    if pd.notna(_scan_entry) and pd.notna(_scan_target)
+                    else np.nan
+                )
+                _scan_rr = (
+                    _scan_reward / _scan_risk
+                    if pd.notna(_scan_risk) and pd.notna(_scan_reward)
+                    and _scan_risk > 0 and _scan_reward > 0
+                    else np.nan
+                )
+
+                _market_scan_records.append({
+                    "Share": _scan_symbol,
+                    "Current Price": float(_scan_price),
+                    "Demand TF": _scan_demand["Timeframe"] if _scan_demand else "Not Found",
+                    "Demand Zone": (
+                        f'{_scan_demand["Distal"]:.2f} – {_scan_demand["Proximal"]:.2f}'
+                        if _scan_demand else "Not Found"
+                    ),
+                    "Freshness Score": _scan_demand.get("Freshness Score") if _scan_demand else None,
+                    "Strength Score": _scan_demand.get("Strength Score") if _scan_demand else None,
+                    "Core Score": _scan_demand.get("Core Score") if _scan_demand else None,
+                    "Core Qualification": _scan_demand.get("Core Qualification") if _scan_demand else "No Demand Zone",
+                    "Test Status": _scan_demand.get("Test Status") if _scan_demand else None,
+                    "Entry": _scan_entry,
+                    "Stop Loss Reference (Distal)": _scan_stop,
+                    "Entry Distance %": _scan_demand.get("Distance %") if _scan_demand else np.nan,
+                    "Supply TF": _scan_supply["Timeframe"] if _scan_supply else "Not Found",
+                    "Supply Zone": (
+                        f'{_scan_supply["Proximal"]:.2f} – {_scan_supply["Distal"]:.2f}'
+                        if _scan_supply else "Not Found"
+                    ),
+                    "Target": _scan_target,
+                    "Risk %": (
+                        _scan_risk / _scan_entry * 100.0
+                        if pd.notna(_scan_risk) and pd.notna(_scan_entry) and _scan_entry > 0
+                        else np.nan
+                    ),
+                    "Reward %": (
+                        _scan_reward / _scan_entry * 100.0
+                        if pd.notna(_scan_reward) and pd.notna(_scan_entry) and _scan_entry > 0
+                        else np.nan
+                    ),
+                    "Risk:Reward": _scan_rr,
+                    "_Core Qualified": bool(
+                        _scan_demand
+                        and str(_scan_demand.get("Core Qualification", "")) == "7/7 Qualified"
+                    ),
+                })
+
+            except Exception as _scan_error:
+                _market_scan_errors.append(f"{_scan_symbol}: {str(_scan_error)[:160]}")
+
+            _market_scan_progress.progress((_scan_index + 1) / max(1, len(_market_scan_symbols)))
+            _market_scan_progress_text.caption(
+                f"SMC Scan: {_scan_index + 1:,}/{len(_market_scan_symbols):,} shares checked · "
+                f"{len(_market_scan_records):,} result rows"
+            )
+
+        st.session_state["market_scan_raw_results"] = _market_scan_records
+        st.session_state["market_scan_summary"] = {
+            "universe": len(_market_scan_symbols),
+            "history": _market_scan_history_count,
+            "no_history": _market_scan_no_history,
+            "no_quote": _market_scan_no_quote,
+            "errors": len(_market_scan_errors),
+            "error_examples": _market_scan_errors[:5],
+        }
+        st.session_state["market_scan_requested"] = False
+        _market_scan_status_slot.success(
+            f"Scan সম্পন্ন: {_market_scan_history_count:,}/{len(_market_scan_symbols):,} shares-এর "
+            f"Supabase Historical Data পরীক্ষা হয়েছে। History নেই: {_market_scan_no_history:,} · "
+            f"Live Price নেই: {_market_scan_no_quote:,} · Error: {len(_market_scan_errors):,}"
+        )
+        if _market_scan_errors:
+            _market_scan_status_slot.warning(
+                "কিছু Share-এর SMC Scan সম্পন্ন হয়নি। উদাহরণ: "
+                + " | ".join(_market_scan_errors[:5])
+            )
+    except Exception as _market_scan_setup_error:
+        st.session_state["market_scan_requested"] = False
+        _market_scan_status_slot.error(
+            f"Market-wide SMC Scan চালানো যায়নি: {str(_market_scan_setup_error)[:300]}"
+        )
+
+_market_scan_raw_results = st.session_state.get("market_scan_raw_results", [])
+_market_scan_summary = st.session_state.get("market_scan_summary", {})
+if _market_scan_raw_results:
+    _market_scan_frame = pd.DataFrame(_market_scan_raw_results)
+    _include_nonqualified = st.session_state.get("market_scan_include_nonqualified", True)
+    _market_scan_candidates = _market_scan_frame[
+        _market_scan_frame["Risk:Reward"].notna()
+        & (_market_scan_frame["Risk:Reward"] > 0)
+        & (_market_scan_frame["Risk %"].notna())
+        & (_market_scan_frame["Reward %"].notna())
+    ].copy()
+    if not _include_nonqualified:
+        _market_scan_candidates = _market_scan_candidates[
+            _market_scan_candidates["_Core Qualified"] == True
+        ]
+    _market_scan_top20 = _market_scan_candidates.sort_values(
+        ["Risk:Reward", "Risk %", "Entry Distance %"],
+        ascending=[False, True, True],
+    ).head(20)
+    _market_scan_display_columns = [
+        "Share", "Current Price", "Demand TF", "Demand Zone",
+        "Freshness Score", "Strength Score", "Core Score",
+        "Core Qualification", "Test Status", "Entry",
+        "Stop Loss Reference (Distal)", "Entry Distance %",
+        "Supply TF", "Supply Zone", "Target", "Risk %",
+        "Reward %", "Risk:Reward",
+    ]
+    with _market_scan_result_slot.container():
+        st.markdown("**Top 20 — Low Risk / High Reward Opportunities**")
+        st.caption(
+            f"যোগ্য Opportunity: {_market_scan_candidates.shape[0]:,} · "
+            f"দেখানো হচ্ছে: {min(20, _market_scan_top20.shape[0]):,}টি · "
+            f"7/7-এর বাইরে Zone অন্তর্ভুক্ত: {'হ্যাঁ' if _include_nonqualified else 'না'}"
+        )
+        if _market_scan_top20.empty:
+            st.info("এই Scan-এ শর্ত পূরণ করা Risk–Reward Opportunity পাওয়া যায়নি।")
+        else:
+            st.dataframe(
+                _market_scan_top20[_market_scan_display_columns].reset_index(drop=True),
+                use_container_width=True,
+                hide_index=True,
+            )
+        with st.expander("সব Scanned Share-এর Closest Zone Result"):
+            st.dataframe(
+                _market_scan_frame[_market_scan_display_columns].reset_index(drop=True),
+                use_container_width=True,
+                hide_index=True,
+            )
+        if _market_scan_summary:
+            st.caption(
+                f"Universe: {_market_scan_summary.get('universe', 0):,} · "
+                f"History checked: {_market_scan_summary.get('history', 0):,} · "
+                f"No history: {_market_scan_summary.get('no_history', 0):,} · "
+                f"No live quote: {_market_scan_summary.get('no_quote', 0):,}"
+            )
+        st.caption(
+            "Calculation: Entry = Demand Proximal; Risk reference = Demand Distal; "
+            "Target = Closest Supply Proximal. Stop-loss buffer is not added because "
+            "no approved buffer/tick rule was specified."
+        )
+else:
+    if st.session_state.get("market_scan_summary"):
+        _market_scan_status_slot.info(
+            "Scan হয়েছে, কিন্তু Ranking-এর জন্য দুই পাশের Zone ও positive Risk–Reward "
+            "একসঙ্গে পাওয়া যায়নি।"
+        )
+    else:
+        _market_scan_result_slot.info("All Share-এর Market-wide SMC Scan চালাতে উপরের বাটনে ক্লিক করুন।")
 
 # Individual Stock Summary results: manual-entry detector and unchanged Core SMC output.
 # Each result has its own button/state and is scoped to the selected share.
