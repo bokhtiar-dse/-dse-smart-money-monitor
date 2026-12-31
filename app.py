@@ -1021,12 +1021,14 @@ elif st.session_state.get("individual_core_zone_result_requested", False) and no
 # Its raw snapshots and reference candles are persisted separately from Core SMC data.
 with (st.spinner("StockNow থেকে Market Summary data সংগ্রহ ও Supabase-এ সংরক্ষণ হচ্ছে...") if st.session_state.get("market_summary_loading", False) else nullcontext()):
     if st.session_state.get("market_summary_analysis_requested", False):
+        st.session_state["market_summary_analysis_success"] = False
         try:
             from stocknow_market import sync_stocknow_market_summary
             _market_summary_frame, _market_sync_meta = sync_stocknow_market_summary(SECTOR_MAP)
             _market_summary_result_slot.dataframe(
                 _market_summary_frame, use_container_width=True, hide_index=True
             )
+            st.session_state["market_summary_analysis_success"] = True
             st.caption(
                 "Source: StockNow | Instruments: "
                 f"{_market_sync_meta.get('instruments_source')} | Fundamentals: "
@@ -1043,6 +1045,7 @@ with (st.spinner("StockNow থেকে Market Summary data সংগ্রহ �
             if "DSEX" not in _market_sync_meta.get("index_symbols", []):
                 st.warning("StockNow instrument list-এ DSEX history শনাক্ত হয়নি; DSEX Trend/RSI unavailable থাকতে পারে।")
         except Exception as _market_error:
+            st.session_state["market_summary_analysis_success"] = False
             _market_summary_result_slot.error(
                 f"StockNow Market Summary data load failed: {str(_market_error)[:500]}"
             )
@@ -1052,8 +1055,12 @@ with (st.spinner("StockNow থেকে Market Summary data সংগ্রহ �
     else:
         _market_summary_result_slot.info("Market Summary দেখতে এই কলামের নিজস্ব Load Analysis বাটনে ক্লিক করুন।")
 if st.session_state.get("market_summary_loading", False):
-    _finish_stock_summary_load("market_summary_loading", "market_summary_completed", "market_summary_loaded_at")
-    _stock_summary_should_refresh = True
+    if st.session_state.get("market_summary_analysis_success", False):
+        _finish_stock_summary_load("market_summary_loading", "market_summary_completed", "market_summary_loaded_at")
+        _stock_summary_should_refresh = True
+    else:
+        st.session_state["market_summary_loading"] = False
+        st.session_state["market_summary_completed"] = False
 if st.session_state.get("market_summary_completed", False):
     _market_status_slot.success(_stock_summary_loaded_text("market_summary_completed", "market_summary_loaded_at"))
 
