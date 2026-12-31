@@ -1035,7 +1035,8 @@ with (st.spinner("StockNow থেকে Market Summary data সংগ্রহ �
                 f"{_market_sync_meta.get('fundamentals_source')} | "
                 f"Instrument records: {_market_sync_meta.get('instrument_count', 0)} | "
                 f"Fundamental records: {_market_sync_meta.get('fundamental_count', 0)} | "
-                f"PE companies: {_market_sync_meta.get('pe_companies', 0)}"
+                f"PE companies: {_market_sync_meta.get('pe_companies', 0)} | "
+                f"Latest StockNow quote update: {_market_sync_meta.get('latest_stocknow_quote_update') or 'timestamp unavailable'}"
             )
             if _market_sync_meta.get("history_errors"):
                 st.warning(
