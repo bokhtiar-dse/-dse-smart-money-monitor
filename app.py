@@ -981,34 +981,41 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                             _zones_frame = _get_individual_core_zones(_tf_frame)
                             _individual_core_frames_by_tf[_tf] = _zones_frame.copy() if _zones_frame is not None else pd.DataFrame()
 
-                        def _individual_has_zone(_timeframe, _side):
+                        def _individual_zone_count(_timeframe, _side):
                             _frame = _individual_core_frames_by_tf.get(_timeframe, pd.DataFrame())
-                            return bool(
-                                not _frame.empty
-                                and "Zone Type" in _frame.columns
-                                and (_frame["Zone Type"].astype(str) == _side).any()
-                            )
+                            if _frame.empty or "Zone Type" not in _frame.columns:
+                                return 0
+                            return int((_frame["Zone Type"].astype(str) == _side).sum())
+
+                        # Combination rows show the total number of detected zones
+                        # across the named timeframes for this selected share.
+                        _daily_demand_count = _individual_zone_count("Daily", "Demand")
+                        _weekly_demand_count = _individual_zone_count("Weekly", "Demand")
+                        _monthly_demand_count = _individual_zone_count("Monthly", "Demand")
+                        _daily_supply_count = _individual_zone_count("Daily", "Supply")
+                        _weekly_supply_count = _individual_zone_count("Weekly", "Supply")
+                        _monthly_supply_count = _individual_zone_count("Monthly", "Supply")
 
                         _individual_indicator_values = {
-                            "Daily Demand Zone": "Yes" if _individual_has_zone("Daily", "Demand") else "No",
-                            "Weekly Demand Zone": "Yes" if _individual_has_zone("Weekly", "Demand") else "No",
-                            "Monthly Demand Zone": "Yes" if _individual_has_zone("Monthly", "Demand") else "No",
-                            "Daily + Weekly Demand": "Yes" if _individual_has_zone("Daily", "Demand") and _individual_has_zone("Weekly", "Demand") else "No",
-                            "Daily + Monthly Demand": "Yes" if _individual_has_zone("Daily", "Demand") and _individual_has_zone("Monthly", "Demand") else "No",
-                            "Weekly + Monthly Demand": "Yes" if _individual_has_zone("Weekly", "Demand") and _individual_has_zone("Monthly", "Demand") else "No",
-                            "All 3 Demand Timeframes": "Yes" if all(_individual_has_zone(_tf, "Demand") for _tf in ("Daily", "Weekly", "Monthly")) else "No",
+                            "Daily Demand Zone": _daily_demand_count,
+                            "Weekly Demand Zone": _weekly_demand_count,
+                            "Monthly Demand Zone": _monthly_demand_count,
+                            "Daily + Weekly Demand": _daily_demand_count + _weekly_demand_count,
+                            "Daily + Monthly Demand": _daily_demand_count + _monthly_demand_count,
+                            "Weekly + Monthly Demand": _weekly_demand_count + _monthly_demand_count,
+                            "All 3 Demand Timeframes": _daily_demand_count + _weekly_demand_count + _monthly_demand_count,
                             "Daily Demand Break ↓": "Unavailable — Core SMC zone output has no linked break-event field",
                             "Weekly Demand Break ↓": "Unavailable — Core SMC zone output has no linked break-event field",
                             "Monthly Demand Break ↓": "Unavailable — Core SMC zone output has no linked break-event field",
-                            "Daily Supply Zone": "Yes" if _individual_has_zone("Daily", "Supply") else "No",
-                            "Weekly Supply Zone": "Yes" if _individual_has_zone("Weekly", "Supply") else "No",
-                            "Monthly Supply Zone": "Yes" if _individual_has_zone("Monthly", "Supply") else "No",
+                            "Daily Supply Zone": _daily_supply_count,
+                            "Weekly Supply Zone": _weekly_supply_count,
+                            "Monthly Supply Zone": _monthly_supply_count,
                             "Daily Supply Break ↑": "Unavailable — Core SMC zone output has no linked break-event field",
                             "Weekly Supply Break ↑": "Unavailable — Core SMC zone output has no linked break-event field",
                             "Monthly Supply Break ↑": "Unavailable — Core SMC zone output has no linked break-event field",
-                            "Weekly Support Zone": "Yes" if _individual_has_zone("Weekly", "Demand") else "No",
-                            "Monthly Support Zone": "Yes" if _individual_has_zone("Monthly", "Demand") else "No",
-                            "Weekly + Monthly Support": "Yes" if _individual_has_zone("Weekly", "Demand") and _individual_has_zone("Monthly", "Demand") else "No",
+                            "Weekly Support Zone": _weekly_demand_count,
+                            "Monthly Support Zone": _monthly_demand_count,
+                            "Weekly + Monthly Support": _weekly_demand_count + _monthly_demand_count,
                         }
                         _individual_indicator_table = pd.DataFrame([
                             {
