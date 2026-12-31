@@ -954,10 +954,10 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                                 continue
                             _zones_frame = _get_individual_core_zones(_tf_frame)
                             if _zones_frame is not None and not _zones_frame.empty:
-                        from zone_lifecycle import apply_zone_lifecycle as _apply_individual_zone_lifecycle
-                        _individual_core_frames_by_tf[_tf] = _apply_individual_zone_lifecycle(_zones_frame, _tf_frame)
-                    else:
-                        _individual_core_frames_by_tf[_tf] = pd.DataFrame()
+                                from zone_lifecycle import apply_zone_lifecycle as _apply_individual_zone_lifecycle
+                                _individual_core_frames_by_tf[_tf] = _apply_individual_zone_lifecycle(_zones_frame, _tf_frame)
+                            else:
+                                _individual_core_frames_by_tf[_tf] = pd.DataFrame()
 
                         def _individual_zone_count(_timeframe, _side):
                             _frame = _individual_core_frames_by_tf.get(_timeframe, pd.DataFrame())
