@@ -278,7 +278,12 @@ def _normalise_history(payload):
         low = _as_number(_pick(row, ("low", "l")))
         close = _as_number(_pick(row, ("close", "c", "ltp")))
         volume = _as_number(_pick(row, ("volume", "v")))
-        if day and None not in (open_, high, low, close):
+        if day and "2000-01-01" <= day <= "2035-12-31" and None not in (open_, high, low, close):
+            # Reject malformed bars (e.g. epoch timestamps accidentally parsed as prices).
+            if high < max(open_, low, close) or low > min(open_, high, close):
+                continue
+            if max(abs(open_), abs(high), abs(low), abs(close)) > 100000:
+                continue
             records.append({
                 "trade_date": day, "open": open_, "high": high,
                 "low": low, "close": close, "volume": volume,
@@ -292,6 +297,8 @@ def _normalise_history(payload):
 def _save_reference_history(client, symbol, instrument_type, payload):
     rows = _normalise_history(payload)
     if not rows:
+        # Keep the raw source response for diagnosis; never persist malformed candles.
+        _save_snapshot(client, "history_raw", payload, symbol)
         return 0
     records = [
         {
@@ -467,13 +474,20 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
     history_errors = []
     for symbol in sorted(reference_symbols):
         cached = client.table("market_reference_candles").select(
-            "trade_date"
+            "trade_date,fetched_at"
         ).eq("symbol", symbol).order("trade_date", desc=True).limit(1).execute()
         latest_rows = cached.data or []
         stale = True
         if latest_rows:
             try:
-                stale = (pd.Timestamp.now(tz="UTC") - pd.Timestamp(latest_rows[0]["trade_date"], tz="UTC")).total_seconds() > HISTORY_TTL
+                latest_date = pd.Timestamp(latest_rows[0]["trade_date"]).date()
+                fetched_at = pd.Timestamp(latest_rows[0]["fetched_at"])
+                age_seconds = (pd.Timestamp.now(tz="UTC") - fetched_at.tz_convert("UTC")).total_seconds()
+                stale = (
+                    latest_date > pd.Timestamp.now(tz="UTC").date()
+                    or latest_date < pd.Timestamp("2000-01-01").date()
+                    or age_seconds > HISTORY_TTL
+                )
             except Exception:
                 stale = True
         if not stale:
