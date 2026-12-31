@@ -953,12 +953,18 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                                 _individual_core_frames_by_tf[_tf] = pd.DataFrame()
                                 continue
                             _zones_frame = _get_individual_core_zones(_tf_frame)
-                            _individual_core_frames_by_tf[_tf] = _zones_frame.copy() if _zones_frame is not None else pd.DataFrame()
+                            if _zones_frame is not None and not _zones_frame.empty:
+                        from zone_lifecycle import apply_zone_lifecycle as _apply_individual_zone_lifecycle
+                        _individual_core_frames_by_tf[_tf] = _apply_individual_zone_lifecycle(_zones_frame, _tf_frame)
+                    else:
+                        _individual_core_frames_by_tf[_tf] = pd.DataFrame()
 
                         def _individual_zone_count(_timeframe, _side):
                             _frame = _individual_core_frames_by_tf.get(_timeframe, pd.DataFrame())
                             if _frame.empty or "Zone Type" not in _frame.columns:
                                 return 0
+                            if "Lifecycle Status" in _frame.columns:
+                                _frame = _frame[_frame["Lifecycle Status"] == "Active"]
                             return int((_frame["Zone Type"].astype(str) == _side).sum())
 
                         # Combination rows show the total number of detected zones
@@ -1010,7 +1016,8 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
                             _zone_detail_columns = [
                                 "Pattern", "Base Start", "Base End", "Proximal", "Distal",
                                 "Test Count", "Test Status", "Last Test Date",
-                                "Freshness Score", "Strength Score",
+                                "Freshness Score", "Strength Score", "Lifecycle Status",
+                                "Invalidation Date", "Invalidation Reason",
                             ]
                             for _tf_name, _tf_zone_frame in _individual_core_frames_by_tf.items():
                                 if _tf_zone_frame is None or _tf_zone_frame.empty:
@@ -1044,7 +1051,7 @@ with (st.spinner("Individual Stock Summary Analysis চলছে...") if (st.ses
 
                             if _individual_core_warning_message:
                                 st.warning(_individual_core_warning_message)
-                            st.caption("Zone membership is calculated from the existing Core SMC Engine output. Break-event indicators remain unavailable because the Core zone output does not provide linked break-event records.")
+                            st.caption("Lifecycle Status আলাদা validation layer থেকে এসেছে; Core SMC Detection, Test Status, Freshness ও Strength অপরিবর্তিত। Invalidated Zone history table-এ থাকবে, কিন্তু Active Zone count-এ ধরা হবে না. Break-event indicators remain unavailable because the Core zone output does not provide linked break-event records.")
                         _individual_core_analysis_succeeded = True
             except Exception as _individual_core_error:
                 _individual_core_error_message = str(_individual_core_error)[:250]
