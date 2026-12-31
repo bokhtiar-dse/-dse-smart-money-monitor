@@ -206,7 +206,8 @@ def identify_supply_demand_zones(data):
         "Zone Type", "Pattern", "Base Start", "Base End", "Leg-in Date",
         "Leg-out Date", "Zone Date", "Base Candle Count", "Proximal",
         "Distal", "Leg-out Price Achievement", "Test Count",
-        "Test Status", "Last Test Date", "Freshness Score", "Strength Score",
+        "Test Status", "Last Test Date", "Lifecycle Status", "Invalidation Date",
+        "Invalidation Reason", "Freshness Score", "Strength Score",
         "Time at Base Score", "Core Score", "Core Qualification", "Forward Test Count", "Forward Freshness Score", "Forward Core Score",
         "Forward Core Qualification", "Forward Max Favorable Move %", "Forward Max Adverse Move %",
     ]
@@ -280,12 +281,31 @@ def identify_supply_demand_zones(data):
         core_qualification = "7/7 Qualified" if core_score == 7 else "Not 7/7"
         zone_confirm_idx = next_idx if strength_score == 2 else leg_out_idx
 
-        # Count completed tests: proximal touched, then a later close exits away
-        # from the zone. Merely entering the zone is not a completed test.
+        # Standard close-based SMC invalidation: a close beyond the distal
+        # boundary invalidates the zone; a wick alone does not.
+        invalidation_idx = None
+        invalidation_reason = None
+        for k in range(zone_confirm_idx + 1, len(x)):
+            candle = x.iloc[k]
+            if zone_type == "Demand" and float(candle.Close) < distal:
+                invalidation_idx = k
+                invalidation_reason = "Close below Distal"
+                break
+            if zone_type == "Supply" and float(candle.Close) > distal:
+                invalidation_idx = k
+                invalidation_reason = "Close above Distal"
+                break
+
+        lifecycle_status = "Invalidated" if invalidation_idx is not None else "Active"
+        invalidation_date = x.Date.iloc[invalidation_idx] if invalidation_idx is not None else None
+
+        # Count completed tests only while the zone remains valid. Merely
+        # entering the zone is not a completed test.
         test_count = 0
         pending_touch = False
         last_test_date = None
-        for k in range(zone_confirm_idx + 1, len(x)):
+        lifecycle_end = invalidation_idx if invalidation_idx is not None else len(x)
+        for k in range(zone_confirm_idx + 1, lifecycle_end):
             candle = x.iloc[k]
             if zone_type == "Demand":
                 if pending_touch:
@@ -345,6 +365,9 @@ def identify_supply_demand_zones(data):
             "Test Count": test_count,
             "Test Status": test_status,
             "Last Test Date": last_test_date,
+            "Lifecycle Status": lifecycle_status,
+            "Invalidation Date": invalidation_date,
+            "Invalidation Reason": invalidation_reason,
             "Freshness Score": freshness_score,
             "Strength Score": strength_score,
             "Time at Base Score": time_at_base_score,
