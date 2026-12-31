@@ -480,6 +480,12 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
         for ticker in tickers.split()
     }
     instrument_rows, instrument_by_symbol = _instrument_maps(instruments_payload)
+    quote_updates = [
+        str(_pick(row, ("updated_at", "updatedAt")))
+        for row in instrument_rows
+        if _pick(row, ("updated_at", "updatedAt"))
+    ]
+    latest_quote_update = max(quote_updates) if quote_updates else None
     fundamental_rows = _fundamental_rows(fundamentals_payload)
     fund_by_symbol = {_symbol(row): row for row in fundamental_rows if _symbol(row)}
 
@@ -628,6 +634,7 @@ def build_market_summary(client, sector_map, instruments_payload, fundamentals_p
         "sector_index_symbols": sector_index_symbols,
         "history_errors": history_errors,
         "pe_companies": len(market_pe_rows),
+        "latest_stocknow_quote_update": latest_quote_update,
     }
 
 
