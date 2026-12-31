@@ -4630,8 +4630,11 @@ def build_all_stock_core_zone_summary(symbols):
             diagnostics["missing"] += 1
 
     def members(timeframe, side):
-        return {symbol for symbol, frame in zone_frames[timeframe].items()
-                if "Zone Type" in frame.columns and (frame["Zone Type"] == side).any()}
+        return {
+            symbol for symbol, frame in zone_frames[timeframe].items()
+            if {"Zone Type", "Lifecycle Status"}.issubset(frame.columns)
+            and ((frame["Zone Type"] == side) & (frame["Lifecycle Status"] == "Active")).any()
+        }
 
     demand = {tf: members(tf, "Demand") for tf in timeframes}
     supply = {tf: members(tf, "Supply") for tf in timeframes}
@@ -4656,9 +4659,13 @@ def build_all_stock_core_zone_summary(symbols):
             symbols_with_status = set()
             for timeframe in timeframes:
                 for symbol, frame in zone_frames[timeframe].items():
-                    if "Zone Type" not in frame.columns or "Test Status" not in frame.columns:
+                    if not {"Zone Type", "Test Status", "Lifecycle Status"}.issubset(frame.columns):
                         continue
-                    selected = frame[(frame["Zone Type"] == side) & (frame["Test Status"] == status)]
+                    selected = frame[
+                        (frame["Zone Type"] == side)
+                        & (frame["Test Status"] == status)
+                        & (frame["Lifecycle Status"] == "Active")
+                    ]
                     if not selected.empty:
                         symbols_with_status.add(symbol)
             result[f"{suffix} {label}"] = len(symbols_with_status)
@@ -4948,13 +4955,22 @@ def render_advanced_smc_chart_only(symbol, live_candle=None, timeframe="Daily", 
         _diag("Core Zone Diagnostics", "RUNNING", None, "Read-only existing Core zone output")
         _core_zone_diagnostics = _cached_core_smc_zones(df)
         _diag("Core Zone Diagnostics", "COMPLETED", time.perf_counter() - _zones_started, f"{len(_core_zone_diagnostics) if _core_zone_diagnostics is not None else 0:,} zones")
+        _core_zone_total = len(_core_zone_diagnostics) if _core_zone_diagnostics is not None else 0
+        _core_active_zones = (
+            int((_core_zone_diagnostics["Lifecycle Status"] == "Active").sum())
+            if _core_zone_diagnostics is not None and "Lifecycle Status" in _core_zone_diagnostics.columns else 0
+        )
+        _core_invalidated_zones = (
+            int((_core_zone_diagnostics["Lifecycle Status"] == "Invalidated").sum())
+            if _core_zone_diagnostics is not None and "Lifecycle Status" in _core_zone_diagnostics.columns else 0
+        )
         st.caption(
             "SMC Core diagnostics — "
             f"External structure events: {len(_external_events):,} | "
             f"Internal structure events: {len(_internal_events):,} | "
             f"Order Blocks: {len(_order_blocks):,} | "
             f"FVG: {len(_fvgs):,} | "
-            f"Core Demand/Supply zones: {len(_core_zone_diagnostics) if _core_zone_diagnostics is not None else 0:,}"
+            f"Core Zones: {_core_zone_total:,} (Active: {_core_active_zones:,} · Invalidated: {_core_invalidated_zones:,})"
         )
 
         chart_started = time.perf_counter()
