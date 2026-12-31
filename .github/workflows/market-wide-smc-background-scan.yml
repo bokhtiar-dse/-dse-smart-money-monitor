@@ -1,0 +1,44 @@
+name: Market-wide SMC Background Scanner
+
+on:
+  # Poll the durable Supabase queue; scans run only when the user presses Run in Streamlit.
+  # GitHub Actions scheduled workflows have a 5-minute minimum interval.
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/market_wide_smc_background_scanner.py"
+      - ".github/workflows/market-wide-smc-background-scan.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: market-wide-smc-background-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install project dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+      - name: Validate background scanner modules
+        run: |
+          python -m py_compile scripts/market_wide_smc_background_scanner.py storage.py smc_core.py zone_lifecycle.py data_quality.py corporate_action_engine.py
+      - name: Process one queued SMC scan
+        run: python scripts/market_wide_smc_background_scanner.py
