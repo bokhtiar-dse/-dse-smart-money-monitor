@@ -214,12 +214,17 @@ if _market_scan_apply_filters:
     )
 
 if st.button(
-    "🔎 Run / Refresh All-Share SMC Scan",
+    "⏳ Scan চলছে..." if st.session_state.get("market_scan_requested", False) else "🔎 Run / Refresh All-Share SMC Scan",
     key="run_market_wide_smc_opportunity_scan",
     use_container_width=True,
     type="primary",
+    disabled=st.session_state.get("market_scan_requested", False),
 ):
     st.session_state["market_scan_requested"] = True
+    _market_scan_status_slot.info("⏳ All-Share SMC Scan-এর অনুরোধ গ্রহণ করা হয়েছে। প্রস্তুতি চলছে...")
+
+if st.session_state.get("market_scan_requested", False):
+    _market_scan_status_slot.info("⏳ All-Share SMC Scan শুরু হচ্ছে... Historical Data ও Zone পরীক্ষা প্রস্তুত করা হচ্ছে।")
 
 st.markdown("### Individual Stock Summary")
 try:
@@ -954,6 +959,17 @@ if st.session_state.get("market_scan_requested", False):
 
         _market_scan_progress = st.progress(0.0)
         _market_scan_progress_text = st.empty()
+        _market_scan_progress_text.caption(
+            f"SMC Scan প্রস্তুত: 0/{len(_market_scan_symbols):,} shares checked · 0 result rows"
+        )
+
+        def _report_market_scan_progress(_completed, _total):
+            _market_scan_progress.progress(_completed / max(1, _total))
+            _market_scan_progress_text.caption(
+                f"SMC Scan: {_completed:,}/{_total:,} shares checked · "
+                f"{len(_market_scan_records):,} result rows"
+            )
+
         for _scan_index, _scan_symbol in enumerate(_market_scan_symbols):
             _scan_quote = quote_map.get(_scan_symbol)
             _scan_price = (
@@ -963,14 +979,14 @@ if st.session_state.get("market_scan_requested", False):
             )
             if pd.isna(_scan_price) or _scan_price <= 0:
                 _market_scan_no_quote += 1
-                _market_scan_progress.progress((_scan_index + 1) / max(1, len(_market_scan_symbols)))
+                _report_market_scan_progress(_scan_index + 1, len(_market_scan_symbols))
                 continue
 
             try:
                 _scan_raw_history = _load_market_scan_history(_scan_symbol)
                 if _scan_raw_history is None or _scan_raw_history.empty:
                     _market_scan_no_history += 1
-                    _market_scan_progress.progress((_scan_index + 1) / max(1, len(_market_scan_symbols)))
+                    _report_market_scan_progress(_scan_index + 1, len(_market_scan_symbols))
                     continue
 
                 _scan_prepared, _scan_invalid, _scan_warning, _scan_source_rows = (
@@ -978,7 +994,7 @@ if st.session_state.get("market_scan_requested", False):
                 )
                 if _scan_prepared is None or _scan_prepared.empty:
                     _market_scan_no_history += 1
-                    _market_scan_progress.progress((_scan_index + 1) / max(1, len(_market_scan_symbols)))
+                    _report_market_scan_progress(_scan_index + 1, len(_market_scan_symbols))
                     continue
 
                 _market_scan_history_count += 1
@@ -1116,11 +1132,7 @@ if st.session_state.get("market_scan_requested", False):
             except Exception as _scan_error:
                 _market_scan_errors.append(f"{_scan_symbol}: {str(_scan_error)[:160]}")
 
-            _market_scan_progress.progress((_scan_index + 1) / max(1, len(_market_scan_symbols)))
-            _market_scan_progress_text.caption(
-                f"SMC Scan: {_scan_index + 1:,}/{len(_market_scan_symbols):,} shares checked · "
-                f"{len(_market_scan_records):,} result rows"
-            )
+            _report_market_scan_progress(_scan_index + 1, len(_market_scan_symbols))
 
         st.session_state["market_scan_raw_results"] = _market_scan_records
         st.session_state["market_scan_summary"] = {
