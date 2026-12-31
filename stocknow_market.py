@@ -543,17 +543,24 @@ def build_market_summary(client, sector_map, sectors_payload, instruments_payloa
         low = _as_number(_pick(instrument, ("low",)))
         close = _as_number(_pick(instrument, ("close", "closep")))
         volume = _as_number(_pick(instrument, ("volume",)))
-        if day and None not in (open_, high, low, close):
-            if high >= max(open_, low, close) and low <= min(open_, high, close):
-                live_records.append({
-                    "symbol": raw_symbol,
-                    "trade_date": day,
-                    "open": open_, "high": high, "low": low,
-                    "close": close, "volume": volume,
-                    "instrument_type": "index" if str(raw_symbol).upper() == "DSEX" else "sector",
-                    "source": "StockNow live snapshot",
-                    "fetched_at": datetime.now(timezone.utc).isoformat(),
-                })
+        if day and close is not None:
+            valid_ohlc = (
+                None not in (open_, high, low)
+                and high >= max(open_, low, close)
+                and low <= min(open_, high, close)
+            )
+            live_records.append({
+                "symbol": raw_symbol,
+                "trade_date": day,
+                "open": open_ if valid_ohlc else None,
+                "high": high if valid_ohlc else None,
+                "low": low if valid_ohlc else None,
+                "close": close,
+                "volume": volume,
+                "instrument_type": "index" if str(raw_symbol).upper() == "DSEX" else "sector",
+                "source": "StockNow live snapshot" if valid_ohlc else "StockNow live snapshot (close-only; OHLC inconsistent)",
+                "fetched_at": datetime.now(timezone.utc).isoformat(),
+            })
     for start in range(0, len(live_records), 500):
         client.table("market_reference_candles").upsert(
             live_records[start:start + 500], on_conflict="symbol,trade_date"
