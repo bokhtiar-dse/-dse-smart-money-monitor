@@ -40,6 +40,6 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Validate background scanner modules
         run: |
-          python -m py_compile scripts/market_wide_smc_background_scanner.py storage.py smc_core.py zone_lifecycle.py data_quality.py corporate_action_engine.py
+          python -m py_compile app.py scripts/market_wide_smc_background_scanner.py storage.py smc_core.py zone_lifecycle.py data_quality.py corporate_action_engine.py
       - name: Process one queued SMC scan
         run: python scripts/market_wide_smc_background_scanner.py
