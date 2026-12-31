@@ -19,7 +19,7 @@ def apply_zone_lifecycle(zones: pd.DataFrame, ohlcv: pd.DataFrame) -> pd.DataFra
         return pd.DataFrame()
     result = zones.copy()
     result["Lifecycle Status"] = "Not Evaluated"
-    result["Invalidation Date"] = pd.NaT
+    result["Invalidation Date"] = pd.Series(index=result.index, dtype="datetime64[ns, UTC]")
     result["Invalidation Reason"] = None
 
     required_zone = {"Zone Type", "Zone Date", "Distal"}
