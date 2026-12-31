@@ -1017,79 +1017,38 @@ if st.session_state.get("individual_core_completed", False) and st.session_state
 elif st.session_state.get("individual_core_zone_result_requested", False) and not st.session_state.get("individual_core_analysis_success", False):
     _individual_core_status_slot.warning("Analysis সম্পূর্ণ হয়নি — Result panel-এর error/warning দেখুন।")
 
-# Market Summary is intentionally isolated from the two SMC result loaders.
-# Until verified DSEX index history and company EPS/market-cap data are connected,
-# show explicit unavailable states rather than substituting market breadth or
-# unweighted quote averages for trend, RSI, or PE.
-with (st.spinner("Market Summary তৈরি হচ্ছে...") if st.session_state.get("market_summary_loading", False) else nullcontext()):
+# StockNow is the upstream source for DSEX, sector-index history and fundamentals.
+# Its raw snapshots and reference candles are persisted separately from Core SMC data.
+with (st.spinner("StockNow থেকে Market Summary data সংগ্রহ ও Supabase-এ সংরক্ষণ হচ্ছে...") if st.session_state.get("market_summary_loading", False) else nullcontext()):
     if st.session_state.get("market_summary_analysis_requested", False):
-        _market_summary_rows = []
-        for _tf in ("Daily", "Weekly", "Monthly"):
-            _market_summary_rows.append({
-                "Level": "Market — DSEX Index",
-                "Indicator": "Trend",
-                "Daily": "Data source unavailable" if _tf == "Daily" else "—",
-                "Weekly": "Data source unavailable" if _tf == "Weekly" else "—",
-                "Monthly": "Data source unavailable" if _tf == "Monthly" else "—",
-                "PE": "—",
-            })
-            _market_summary_rows.append({
-                "Level": "Market — DSEX Index",
-                "Indicator": "RSI (14)",
-                "Daily": "Data source unavailable" if _tf == "Daily" else "—",
-                "Weekly": "Data source unavailable" if _tf == "Weekly" else "—",
-                "Monthly": "Data source unavailable" if _tf == "Monthly" else "—",
-                "PE": "—",
-            })
-        _market_summary_rows.append({
-            "Level": "Market",
-            "Indicator": "Aggregate PE",
-            "Daily": "—", "Weekly": "—", "Monthly": "—",
-            "PE": "Verified EPS + market-cap source unavailable",
-        })
-        for _sector_name in sorted(SECTOR_MAP):
-            _market_summary_rows.extend([
-                {
-                    "Level": _sector_name,
-                    "Indicator": "Sector Trend",
-                    "Daily": "Historical sector data unavailable",
-                    "Weekly": "Historical sector data unavailable",
-                    "Monthly": "Historical sector data unavailable",
-                    "PE": "—",
-                },
-                {
-                    "Level": _sector_name,
-                    "Indicator": "Sector RSI (14)",
-                    "Daily": "Historical sector data unavailable",
-                    "Weekly": "Historical sector data unavailable",
-                    "Monthly": "Historical sector data unavailable",
-                    "PE": "—",
-                },
-                {
-                    "Level": _sector_name,
-                    "Indicator": "Strength vs DSEX",
-                    "Daily": "DSEX comparison data unavailable",
-                    "Weekly": "DSEX comparison data unavailable",
-                    "Monthly": "DSEX comparison data unavailable",
-                    "PE": "—",
-                },
-                {
-                    "Level": _sector_name,
-                    "Indicator": "Aggregate PE",
-                    "Daily": "—", "Weekly": "—", "Monthly": "—",
-                    "PE": "Verified EPS + market-cap source unavailable",
-                },
-            ])
-        _market_summary_frame = pd.DataFrame(_market_summary_rows)
-        _market_summary_result_slot.dataframe(
-            _market_summary_frame, use_container_width=True, hide_index=True
-        )
-        st.warning(
-            "Market Summary layout is ready, but verified DSEX historical index data, "
-            "sector historical price series, and company EPS/market-cap data are not "
-            "currently connected. Trend, RSI, relative strength, and PE are therefore "
-            "not calculated; no Market Breadth or simple-average substitute is used."
-        )
+        try:
+            from stocknow_market import sync_stocknow_market_summary
+            _market_summary_frame, _market_sync_meta = sync_stocknow_market_summary(SECTOR_MAP)
+            _market_summary_result_slot.dataframe(
+                _market_summary_frame, use_container_width=True, hide_index=True
+            )
+            st.caption(
+                "Source: StockNow | Instruments: "
+                f"{_market_sync_meta.get('instruments_source')} | Fundamentals: "
+                f"{_market_sync_meta.get('fundamentals_source')} | "
+                f"Instrument records: {_market_sync_meta.get('instrument_count', 0)} | "
+                f"Fundamental records: {_market_sync_meta.get('fundamental_count', 0)} | "
+                f"PE companies: {_market_sync_meta.get('pe_companies', 0)}"
+            )
+            if _market_sync_meta.get("history_errors"):
+                st.warning(
+                    "কিছু Index/Sector History পাওয়া যায়নি: "
+                    + " | ".join(_market_sync_meta["history_errors"][:8])
+                )
+            if "DSEX" not in _market_sync_meta.get("index_symbols", []):
+                st.warning("StockNow instrument list-এ DSEX history শনাক্ত হয়নি; DSEX Trend/RSI unavailable থাকতে পারে।")
+        except Exception as _market_error:
+            _market_summary_result_slot.error(
+                f"StockNow Market Summary data load failed: {str(_market_error)[:500]}"
+            )
+            st.warning(
+                "StockNow API বা Supabase connection ব্যর্থ হয়েছে। আগের সংরক্ষিত snapshot থাকলে সেটি ব্যবহার করার চেষ্টা করা হয়েছে।"
+            )
     else:
         _market_summary_result_slot.info("Market Summary দেখতে এই কলামের নিজস্ব Load Analysis বাটনে ক্লিক করুন।")
 if st.session_state.get("market_summary_loading", False):
