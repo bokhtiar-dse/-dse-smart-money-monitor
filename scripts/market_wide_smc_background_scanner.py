@@ -473,7 +473,7 @@ def scan_symbol(symbol, price, client):
         timeframe_atr(weekly_frame),
     )
     monthly_location = higher_timeframe_location(
-        demand if demand and demand.get("Timeframe") == "Daily" else None,
+        daily_demand,
         zones_by_tf.get("Monthly", []),
         timeframe_atr(monthly_frame),
     )
