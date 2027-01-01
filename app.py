@@ -1021,7 +1021,7 @@ def _render_market_smc_background_scan():
         _frame = pd.DataFrame(_records)
         for _column in (
             "Risk:Reward", "Risk %", "Reward %", "Entry Distance %",
-            "Demand Distance (%)", "Demand Distance (ATR)",
+            "Demand Distance (%)", "Demand Distance (ATR)", "EMA 20", "RSI 14",
         ):
             if _column in _frame.columns:
                 _frame[_column] = pd.to_numeric(_frame[_column], errors="coerce")
@@ -1030,6 +1030,8 @@ def _render_market_smc_background_scan():
             ("Demand Distance (%)", np.nan),
             ("Demand Distance (ATR)", np.nan),
             ("Demand Proximity", "Unavailable"),
+            ("EMA 20", np.nan),
+            ("RSI 14", np.nan),
         ):
             if _column not in _frame.columns:
                 _frame[_column] = _default
@@ -1071,7 +1073,7 @@ def _render_market_smc_background_scan():
 
         _display_columns = [
             "Share", "Current Price", "Demand TF", "Demand Zone",
-            "Demand Distance (%)", "Demand Distance (ATR)", "Demand Proximity", "Price Position",
+            "Demand Distance (%)", "Demand Distance (ATR)", "Demand Proximity", "EMA 20", "RSI 14", "Price Position",
             "Freshness Score", "Strength Score", "Core Score", "Core Qualification",
             "Demand Test Status", "Weekly Location", "Monthly Location",
             "Overall Location Assessment", "Weekly Demand Distance (ATR)",
