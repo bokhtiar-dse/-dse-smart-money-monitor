@@ -306,6 +306,96 @@ def empty_result(symbol, price, status):
     }
 
 
+
+def zone_gap(first, second):
+    """Absolute price gap between two zone ranges; zero means overlap."""
+    first_low, first_high = sorted((float(first["Distal"]), float(first["Proximal"])))
+    second_low, second_high = sorted((float(second["Distal"]), float(second["Proximal"])))
+    if first_high >= second_low and second_high >= first_low:
+        return 0.0
+    return max(second_low - first_high, first_low - second_high, 0.0)
+
+
+def timeframe_atr(frame, period=14):
+    """ATR(14) from the selected higher-timeframe OHLC candles."""
+    if frame is None or frame.empty or not {"High", "Low", "Close"}.issubset(frame.columns):
+        return np.nan
+    high = pd.to_numeric(frame["High"], errors="coerce")
+    low = pd.to_numeric(frame["Low"], errors="coerce")
+    close = pd.to_numeric(frame["Close"], errors="coerce")
+    previous_close = close.shift(1)
+    true_range = pd.concat(
+        [(high - low).abs(), (high - previous_close).abs(), (low - previous_close).abs()],
+        axis=1,
+    ).max(axis=1)
+    atr = true_range.rolling(period, min_periods=period).mean()
+    value = atr.iloc[-1] if len(atr) else np.nan
+    if pd.isna(value) or value <= 0:
+        value = true_range.tail(period).mean()
+    return float(value) if pd.notna(value) and value > 0 else np.nan
+
+
+def higher_timeframe_location(daily_demand, higher_zones, atr):
+    """Describe a Daily demand zone relative to active higher-timeframe demand/supply."""
+    if daily_demand is None:
+        return {"Location": "No Daily Demand", "Demand Distance ATR": None, "Supply Distance ATR": None}
+    demand_zones = [z for z in higher_zones if z.get("Zone Type") == "Demand"]
+    supply_zones = [z for z in higher_zones if z.get("Zone Type") == "Supply"]
+    demand_gaps = [zone_gap(daily_demand, z) for z in demand_zones]
+    supply_gaps = [zone_gap(daily_demand, z) for z in supply_zones]
+    demand_gap = min(demand_gaps) if demand_gaps else np.nan
+    supply_gap = min(supply_gaps) if supply_gaps else np.nan
+    demand_overlap = pd.notna(demand_gap) and demand_gap == 0
+    supply_overlap = pd.notna(supply_gap) and supply_gap == 0
+    demand_atr = demand_gap / atr if pd.notna(demand_gap) and pd.notna(atr) else np.nan
+    supply_atr = supply_gap / atr if pd.notna(supply_gap) and pd.notna(atr) else np.nan
+
+    if demand_overlap and supply_overlap:
+        label = "Overlap Demand & Supply"
+    elif demand_overlap:
+        label = "Inside/Overlap Demand"
+    elif supply_overlap:
+        label = "Inside/Overlap Supply"
+    elif pd.notna(demand_atr) and demand_atr <= 1.0 and (
+        pd.isna(supply_atr) or demand_atr <= supply_atr
+    ):
+        label = "Near Demand"
+    elif pd.notna(supply_atr) and supply_atr <= 1.0 and (
+        pd.isna(demand_atr) or supply_atr < demand_atr
+    ):
+        label = "Near Supply"
+    elif pd.notna(demand_atr) and pd.notna(supply_atr):
+        label = "Between Zones"
+    elif pd.notna(demand_atr):
+        label = "Demand Side"
+    elif pd.notna(supply_atr):
+        label = "Supply Side"
+    else:
+        label = "No Relevant Zone"
+    return {
+        "Location": label,
+        "Demand Distance ATR": round(float(demand_atr), 3) if pd.notna(demand_atr) else None,
+        "Supply Distance ATR": round(float(supply_atr), 3) if pd.notna(supply_atr) else None,
+    }
+
+
+def overall_location_assessment(weekly_location, monthly_location):
+    demand_side = {"Inside/Overlap Demand", "Near Demand", "Demand Side"}
+    supply_side = {"Inside/Overlap Supply", "Near Supply", "Supply Side"}
+    if weekly_location in demand_side and monthly_location in demand_side:
+        return "Strong Location"
+    if weekly_location in supply_side and monthly_location in supply_side:
+        return "High Risk"
+    if (weekly_location in demand_side and monthly_location not in supply_side) or (
+        monthly_location in demand_side and weekly_location not in supply_side
+    ):
+        return "Favorable"
+    if weekly_location == "No Daily Demand" and monthly_location == "No Daily Demand":
+        return "Unavailable"
+    return "Mixed"
+
+
+
 def scan_symbol(symbol, price, client):
     if pd.isna(price) or price <= 0:
         return empty_result(symbol, None, "Live Price নেই")
@@ -320,6 +410,7 @@ def scan_symbol(symbol, price, client):
 
     demand_candidates = []
     supply_candidates = []
+    zones_by_tf = {timeframe: [] for timeframe in TIMEFRAMES}
     for timeframe in TIMEFRAMES:
         frame = prepared if timeframe == "Daily" else get_resampled(prepared, timeframe)
         if frame is None or frame.empty:
@@ -349,7 +440,9 @@ def scan_symbol(symbol, price, client):
                 "Test Status": zone.get("Test Status", "Unavailable"),
                 "Pattern": zone.get("Pattern", ""),
                 "Zone Date": zone.get("Zone Date"),
+                "Zone Type": side,
             }
+            zones_by_tf[timeframe].append(candidate)
             if side == "Demand" and distal < proximal:
                 # Keep both approaching zones and zones currently containing price.
                 # Pending Test zones must remain visible because an entry can be taken inside the zone.
@@ -370,6 +463,21 @@ def scan_symbol(symbol, price, client):
 
     demand = min(demand_candidates, key=lambda zone: zone["Distance %"]) if demand_candidates else None
     supply = min(supply_candidates, key=lambda zone: zone["Distance %"]) if supply_candidates else None
+    weekly_frame = get_resampled(prepared, "Weekly")
+    monthly_frame = get_resampled(prepared, "Monthly")
+    weekly_location = higher_timeframe_location(
+        demand if demand and demand.get("Timeframe") == "Daily" else None,
+        zones_by_tf.get("Weekly", []),
+        timeframe_atr(weekly_frame),
+    )
+    monthly_location = higher_timeframe_location(
+        demand if demand and demand.get("Timeframe") == "Daily" else None,
+        zones_by_tf.get("Monthly", []),
+        timeframe_atr(monthly_frame),
+    )
+    overall_location = overall_location_assessment(
+        weekly_location["Location"], monthly_location["Location"]
+    )
     entry = demand["Entry Price"] if demand else np.nan
     stop = demand["Distal"] if demand else np.nan
     target = supply["Proximal"] if supply else np.nan
@@ -384,6 +492,13 @@ def scan_symbol(symbol, price, client):
         "Demand Zone": f'{demand["Distal"]:.2f} – {demand["Proximal"]:.2f}' if demand else "Not Found",
         "Price Position": demand.get("Price Position") if demand else "No Demand Zone",
         "Demand Test Status": demand.get("Test Status") if demand else "No Demand Zone",
+        "Weekly Location": weekly_location["Location"],
+        "Weekly Demand Distance (ATR)": weekly_location["Demand Distance ATR"],
+        "Weekly Supply Distance (ATR)": weekly_location["Supply Distance ATR"],
+        "Monthly Location": monthly_location["Location"],
+        "Monthly Demand Distance (ATR)": monthly_location["Demand Distance ATR"],
+        "Monthly Supply Distance (ATR)": monthly_location["Supply Distance ATR"],
+        "Overall Location Assessment": overall_location,
         "Supply Test Status": supply.get("Test Status") if supply else "No Supply Zone",
         "Freshness Score": demand.get("Freshness Score") if demand else None,
         "Strength Score": demand.get("Strength Score") if demand else None,
