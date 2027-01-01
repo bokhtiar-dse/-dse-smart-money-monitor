@@ -294,6 +294,9 @@ def empty_result(symbol, price, status):
         "Current Price": price,
         "Demand TF": "—",
         "Demand Zone": "—",
+        "Demand Distance (%)": None,
+        "Demand Distance (ATR)": None,
+        "Demand Proximity": "Unavailable",
         "Supply TF": "—",
         "Supply Zone": "—",
         "Entry": None,
@@ -462,6 +465,37 @@ def scan_symbol(symbol, price, client):
                 supply_candidates.append(candidate)
 
     demand = min(demand_candidates, key=lambda zone: zone["Distance %"]) if demand_candidates else None
+    daily_atr = timeframe_atr(prepared)
+    if demand is None:
+        demand_distance_pct = None
+        demand_distance_atr = None
+        demand_proximity = "No Demand Zone"
+    elif demand.get("Price Position") == "Inside Demand Zone":
+        demand_distance_pct = 0.0
+        demand_distance_atr = 0.0
+        demand_proximity = "Inside Demand"
+    else:
+        _distance_price = max(float(price) - float(demand["Proximal"]), 0.0)
+        demand_distance_pct = (
+            _distance_price / float(demand["Proximal"]) * 100.0
+            if float(demand["Proximal"]) > 0 else None
+        )
+        demand_distance_atr = (
+            _distance_price / daily_atr
+            if pd.notna(daily_atr) and daily_atr > 0 else None
+        )
+        if demand_distance_atr is None:
+            demand_proximity = "Unavailable"
+        elif demand_distance_atr <= 0.5:
+            demand_proximity = "Very Near"
+        elif demand_distance_atr <= 1.0:
+            demand_proximity = "Near"
+        elif demand_distance_atr <= 2.0:
+            demand_proximity = "Moderate"
+        elif demand_distance_atr <= 3.0:
+            demand_proximity = "Far"
+        else:
+            demand_proximity = "Very Far"
     daily_demand_candidates = [zone for zone in demand_candidates if zone.get("Timeframe") == "Daily"]
     daily_demand = min(daily_demand_candidates, key=lambda zone: zone["Distance %"]) if daily_demand_candidates else None
     supply = min(supply_candidates, key=lambda zone: zone["Distance %"]) if supply_candidates else None
@@ -492,6 +526,9 @@ def scan_symbol(symbol, price, client):
         "Current Price": float(price),
         "Demand TF": demand["Timeframe"] if demand else "Not Found",
         "Demand Zone": f'{demand["Distal"]:.2f} – {demand["Proximal"]:.2f}' if demand else "Not Found",
+        "Demand Distance (%)": round(float(demand_distance_pct), 2) if demand_distance_pct is not None else None,
+        "Demand Distance (ATR)": round(float(demand_distance_atr), 3) if demand_distance_atr is not None else None,
+        "Demand Proximity": demand_proximity,
         "Price Position": demand.get("Price Position") if demand else "No Demand Zone",
         "Demand Test Status": demand.get("Test Status") if demand else "No Demand Zone",
         "Weekly Location": weekly_location["Location"],
