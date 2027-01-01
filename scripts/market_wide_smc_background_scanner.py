@@ -462,11 +462,13 @@ def scan_symbol(symbol, price, client):
                 supply_candidates.append(candidate)
 
     demand = min(demand_candidates, key=lambda zone: zone["Distance %"]) if demand_candidates else None
+    daily_demand_candidates = [zone for zone in demand_candidates if zone.get("Timeframe") == "Daily"]
+    daily_demand = min(daily_demand_candidates, key=lambda zone: zone["Distance %"]) if daily_demand_candidates else None
     supply = min(supply_candidates, key=lambda zone: zone["Distance %"]) if supply_candidates else None
     weekly_frame = get_resampled(prepared, "Weekly")
     monthly_frame = get_resampled(prepared, "Monthly")
     weekly_location = higher_timeframe_location(
-        demand if demand and demand.get("Timeframe") == "Daily" else None,
+        daily_demand,
         zones_by_tf.get("Weekly", []),
         timeframe_atr(weekly_frame),
     )
