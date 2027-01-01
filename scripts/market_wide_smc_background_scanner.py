@@ -297,6 +297,8 @@ def empty_result(symbol, price, status):
         "Demand Distance (%)": None,
         "Demand Distance (ATR)": None,
         "Demand Proximity": "Unavailable",
+        "EMA 20": None,
+        "RSI 14": None,
         "Supply TF": "—",
         "Supply Zone": "—",
         "Entry": None,
@@ -308,6 +310,37 @@ def empty_result(symbol, price, status):
         "_Core Qualified": False,
     }
 
+
+
+def ema_value(close_series, period=20):
+    """Latest EMA seeded with the first-period SMA; uses Daily Close prices."""
+    close = pd.to_numeric(close_series, errors="coerce").dropna()
+    if len(close) < period:
+        return np.nan
+    alpha = 2.0 / (period + 1.0)
+    ema = float(close.iloc[:period].mean())
+    for value in close.iloc[period:]:
+        ema = float(value) * alpha + ema * (1.0 - alpha)
+    return ema
+
+
+def rsi_value(close_series, period=14):
+    """Latest Wilder RSI from Daily Close prices."""
+    close = pd.to_numeric(close_series, errors="coerce").dropna()
+    if len(close) < period + 1:
+        return np.nan
+    changes = close.diff().dropna()
+    gains = changes.clip(lower=0.0)
+    losses = -changes.clip(upper=0.0)
+    avg_gain = float(gains.iloc[:period].mean())
+    avg_loss = float(losses.iloc[:period].mean())
+    for index in range(period, len(changes)):
+        avg_gain = ((avg_gain * (period - 1)) + float(gains.iloc[index])) / period
+        avg_loss = ((avg_loss * (period - 1)) + float(losses.iloc[index])) / period
+    if avg_loss == 0:
+        return 50.0 if avg_gain == 0 else 100.0
+    rs = avg_gain / avg_loss
+    return 100.0 - (100.0 / (1.0 + rs))
 
 
 def zone_gap(first, second):
@@ -466,6 +499,8 @@ def scan_symbol(symbol, price, client):
 
     demand = min(demand_candidates, key=lambda zone: zone["Distance %"]) if demand_candidates else None
     daily_atr = timeframe_atr(prepared)
+    daily_ema20 = ema_value(prepared["Close"], 20)
+    daily_rsi14 = rsi_value(prepared["Close"], 14)
     if demand is None:
         demand_distance_pct = None
         demand_distance_atr = None
@@ -529,6 +564,8 @@ def scan_symbol(symbol, price, client):
         "Demand Distance (%)": round(float(demand_distance_pct), 2) if demand_distance_pct is not None else None,
         "Demand Distance (ATR)": round(float(demand_distance_atr), 3) if demand_distance_atr is not None else None,
         "Demand Proximity": demand_proximity,
+        "EMA 20": round(float(daily_ema20), 4) if pd.notna(daily_ema20) else None,
+        "RSI 14": round(float(daily_rsi14), 2) if pd.notna(daily_rsi14) else None,
         "Price Position": demand.get("Price Position") if demand else "No Demand Zone",
         "Demand Test Status": demand.get("Test Status") if demand else "No Demand Zone",
         "Weekly Location": weekly_location["Location"],
