@@ -1006,8 +1006,9 @@ def _render_market_smc_background_scan():
         )
         if _job.get("status") == "queued":
             st.info(
-                "Scan Queue-তে আছে। GitHub Actions Worker সর্বোচ্চ ৫ মিনিটের মধ্যে "
-                "Queue পরীক্ষা করে কাজ শুরু করবে।"
+                "Scan Queue-তে আছে। GitHub Actions Worker নির্ধারিত সময়ে Queue পরীক্ষা করবে; "
+                "GitHub-এর scheduled run দেরি হতে পারে। Refresh Now শুধু Status আপডেট করে, "
+                "Worker চালু করে না।"
             )
         elif _job.get("status") == "running":
             st.info("Background Scan চলছে। Browser বন্ধ করলেও Worker চলতে থাকবে।")
