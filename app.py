@@ -191,27 +191,11 @@ st.caption("প্রতিটি Load Analysis বাটন শুধু তা
 
 st.markdown("### Market-wide SMC Opportunity Scanner")
 st.caption(
-    "প্রতিটি Share-এর Current Price-এর নিচে সবচেয়ে কাছের Active Demand Zone এবং "
-    "উপরে সবচেয়ে কাছের Active Supply Zone খুঁজে Risk–Reward হিসাব করে Top 20 দেখাবে।"
+    "সব Scanned Share-এর ফলাফল একটি পূর্ণ টেবিলে দেখাবে। উপরের checkbox দিয়ে "
+    "Demand/Supply Zone Status, Core Qualification ও Timeframe অনুযায়ী Share Filter করা যাবে।"
 )
 _market_scan_status_slot = st.empty()
 _market_scan_result_slot = st.empty()
-
-with st.form(key="market_wide_smc_opportunity_filter_form"):
-    _market_scan_include_nonqualified_input = st.checkbox(
-        "Top 20-এ 7/7 Core Qualified না হলেও Closest Demand Zone অন্তর্ভুক্ত করো",
-        value=st.session_state.get("market_scan_include_nonqualified", True),
-        key="market_scan_include_nonqualified_input",
-        help="বন্ধ করলে Closest Demand Zone-এর তথ্য থাকবে, কিন্তু 7/7 নয় এমন Zone Top 20 Ranking-এ আসবে না।",
-    )
-    _market_scan_apply_filters = st.form_submit_button(
-        "Apply Filter",
-        use_container_width=True,
-    )
-if _market_scan_apply_filters:
-    st.session_state["market_scan_include_nonqualified"] = bool(
-        _market_scan_include_nonqualified_input
-    )
 
 if st.button(
     "🔎 Run / Refresh All-Share SMC Scan",
@@ -1038,44 +1022,116 @@ def _render_market_smc_background_scan():
         for _column in ("Risk:Reward", "Risk %", "Reward %", "Entry Distance %"):
             if _column in _frame.columns:
                 _frame[_column] = pd.to_numeric(_frame[_column], errors="coerce")
+        # Backward compatibility for rows saved before Demand/Supply status fields were added.
+        if "Demand Test Status" not in _frame.columns:
+            _frame["Demand Test Status"] = _frame.get(
+                "Test Status", pd.Series(index=_frame.index, dtype="object")
+            )
+        if "Supply Test Status" not in _frame.columns:
+            _frame["Supply Test Status"] = "Unavailable"
+        if "Price Position" not in _frame.columns:
+            _frame["Price Position"] = "Unavailable"
+        _frame["Demand Test Status"] = _frame["Demand Test Status"].fillna("").astype(str)
+        _frame.loc[
+            _frame["Demand Test Status"].isin(["", "None", "nan"]),
+            "Demand Test Status",
+        ] = _frame.loc[
+            _frame["Demand Test Status"].isin(["", "None", "nan"]),
+            "Demand TF",
+        ].map(lambda value: "No Demand Zone" if str(value) == "Not Found" else "Unavailable")
+        _frame["Supply Test Status"] = _frame["Supply Test Status"].fillna("").astype(str)
+        _frame.loc[
+            _frame["Supply Test Status"].isin(["", "None", "nan"]),
+            "Supply Test Status",
+        ] = _frame.loc[
+            _frame["Supply Test Status"].isin(["", "None", "nan"]),
+            "Supply TF",
+        ].map(lambda value: "No Supply Zone" if str(value) == "Not Found" else "Unavailable")
+        for _column in ("Price Position", "Core Qualification", "Demand TF", "Supply TF", "Scan Status"):
+            if _column in _frame.columns:
+                _frame[_column] = _frame[_column].fillna("Unavailable").astype(str)
+
         _display_columns = [
             "Share", "Current Price", "Demand TF", "Demand Zone", "Price Position",
-            "Freshness Score", "Strength Score", "Core Score",
-            "Core Qualification", "Test Status", "Entry",
-            "Stop Loss Reference (Distal)", "Entry Distance %",
-            "Supply TF", "Supply Zone", "Target", "Risk %",
-            "Reward %", "Risk:Reward", "Scan Status",
+            "Freshness Score", "Strength Score", "Core Score", "Core Qualification",
+            "Demand Test Status", "Supply TF", "Supply Zone", "Supply Test Status",
+            "Entry", "Stop Loss Reference (Distal)", "Entry Distance %",
+            "Target", "Risk %", "Reward %", "Risk:Reward", "Scan Status",
         ]
-        _include_nonqualified = bool(_job.get("include_nonqualified", True))
-        _candidates = _frame[
-            _frame["Risk:Reward"].notna()
-            & (_frame["Risk:Reward"] > 0)
-            & _frame["Risk %"].notna()
-            & _frame["Reward %"].notna()
-        ].copy()
-        if not _include_nonqualified:
-            _candidates = _candidates[_candidates["_Core Qualified"] == True]
-        _top20 = _candidates.sort_values(
+
+        st.markdown("**ফলাফল Filter করুন**")
+        _row_limit = st.radio(
+            "একই টেবিলে কতটি Share দেখাব?",
+            ["সব Share", "Top 20", "Top 10", "Top 5"],
+            horizontal=True,
+            key="market_smc_result_row_limit",
+        )
+
+        def _market_smc_checkbox_filter(_label, _column, _key):
+            st.markdown(f"**{_label}**")
+            _values = sorted(
+                set(_frame[_column].fillna("Unavailable").astype(str).tolist()),
+                key=lambda value: value.casefold(),
+            )
+            if not _values:
+                st.caption("কোনো Filter Value পাওয়া যায়নি।")
+                return []
+            _filter_cols = st.columns(min(4, len(_values)))
+            _selected = []
+            for _index, _value in enumerate(_values):
+                _slug = re.sub(r"[^a-zA-Z0-9]+", "_", _value).strip("_").lower()[:36]
+                with _filter_cols[_index % len(_filter_cols)]:
+                    if st.checkbox(
+                        _value,
+                        value=True,
+                        key=f"market_smc_filter_{_key}_{_slug or _index}",
+                    ):
+                        _selected.append(_value)
+            return _selected
+
+        _filter_specs = [
+            ("Demand Test Status", "Demand Test Status", "demand_status"),
+            ("Supply Test Status", "Supply Test Status", "supply_status"),
+            ("Core Qualification", "Core Qualification", "core_qualification"),
+            ("Demand Timeframe", "Demand TF", "demand_tf"),
+            ("Supply Timeframe", "Supply TF", "supply_tf"),
+            ("Price Position", "Price Position", "price_position"),
+            ("Scan Status", "Scan Status", "scan_status"),
+        ]
+        _active_filters = []
+        for _filter_label, _filter_column, _filter_key in _filter_specs:
+            _selected_values = _market_smc_checkbox_filter(
+                _filter_label, _filter_column, _filter_key
+            )
+            _active_filters.append((_filter_column, _selected_values))
+
+        _filtered_frame = _frame.copy()
+        for _filter_column, _selected_values in _active_filters:
+            _filtered_frame = _filtered_frame[
+                _filtered_frame[_filter_column].fillna("Unavailable").astype(str).isin(_selected_values)
+            ]
+
+        _filtered_frame = _filtered_frame.sort_values(
             ["Risk:Reward", "Risk %", "Entry Distance %"],
             ascending=[False, True, True],
-        ).head(20)
-        st.markdown("**Top 20 — Low Risk / High Reward Opportunities**")
-        st.caption(
-            f"যোগ্য Opportunity: {_candidates.shape[0]:,} · "
-            f"দেখানো হচ্ছে: {min(20, _top20.shape[0]):,}টি · "
-            f"7/7-এর বাইরে Zone অন্তর্ভুক্ত: {'হ্যাঁ' if _include_nonqualified else 'না'}"
+            na_position="last",
         )
-        if _top20.empty:
-            st.info("এখন পর্যন্ত শর্ত পূরণ করা Risk–Reward Opportunity পাওয়া যায়নি।")
+        _row_limit_map = {"Top 20": 20, "Top 10": 10, "Top 5": 5}
+        if _row_limit in _row_limit_map:
+            _table_frame = _filtered_frame.head(_row_limit_map[_row_limit])
+        else:
+            _table_frame = _filtered_frame
+
+        st.caption(
+            f"মোট Scanned Share: {len(_frame):,} · "
+            f"Filter-এর পর: {len(_filtered_frame):,} · "
+            f"টেবিলে দেখানো হচ্ছে: {len(_table_frame):,}"
+        )
+        if _table_frame.empty:
+            st.info("নির্বাচিত checkbox অনুযায়ী কোনো Share পাওয়া যায়নি। Filter পরিবর্তন করুন।")
         else:
             st.dataframe(
-                _top20.reindex(columns=_display_columns).reset_index(drop=True),
-                use_container_width=True,
-                hide_index=True,
-            )
-        with st.expander("সব Scanned Share-এর Closest Zone Result"):
-            st.dataframe(
-                _frame.reindex(columns=_display_columns).reset_index(drop=True),
+                _table_frame.reindex(columns=_display_columns).reset_index(drop=True),
                 use_container_width=True,
                 hide_index=True,
             )
