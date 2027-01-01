@@ -350,8 +350,19 @@ def scan_symbol(symbol, price, client):
                 "Pattern": zone.get("Pattern", ""),
                 "Zone Date": zone.get("Zone Date"),
             }
-            if side == "Demand" and distal < proximal < price:
-                candidate["Distance %"] = (price - proximal) / price * 100.0
+            if side == "Demand" and distal < proximal:
+                # Keep both approaching zones and zones currently containing price.
+                # Pending Test zones must remain visible because an entry can be taken inside the zone.
+                if distal <= price <= proximal:
+                    candidate["Distance %"] = 0.0
+                    candidate["Price Position"] = "Inside Demand Zone"
+                    candidate["Entry Price"] = float(price)
+                elif proximal < price:
+                    candidate["Distance %"] = (price - proximal) / price * 100.0
+                    candidate["Price Position"] = "Above Demand Zone"
+                    candidate["Entry Price"] = float(proximal)
+                else:
+                    continue
                 demand_candidates.append(candidate)
             elif side == "Supply" and price < proximal < distal:
                 candidate["Distance %"] = (proximal - price) / price * 100.0
@@ -359,7 +370,7 @@ def scan_symbol(symbol, price, client):
 
     demand = min(demand_candidates, key=lambda zone: zone["Distance %"]) if demand_candidates else None
     supply = min(supply_candidates, key=lambda zone: zone["Distance %"]) if supply_candidates else None
-    entry = demand["Proximal"] if demand else np.nan
+    entry = demand["Entry Price"] if demand else np.nan
     stop = demand["Distal"] if demand else np.nan
     target = supply["Proximal"] if supply else np.nan
     risk = entry - stop if pd.notna(entry) and pd.notna(stop) else np.nan
