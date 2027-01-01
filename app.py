@@ -1031,6 +1031,13 @@ def _render_market_smc_background_scan():
             _frame["Supply Test Status"] = "Unavailable"
         if "Price Position" not in _frame.columns:
             _frame["Price Position"] = "Unavailable"
+        for _location_column in (
+            "Weekly Location", "Monthly Location", "Overall Location Assessment",
+            "Weekly Demand Distance (ATR)", "Weekly Supply Distance (ATR)",
+            "Monthly Demand Distance (ATR)", "Monthly Supply Distance (ATR)",
+        ):
+            if _location_column not in _frame.columns:
+                _frame[_location_column] = "Unavailable"
         _frame["Demand Test Status"] = _frame["Demand Test Status"].fillna("").astype(str)
         _frame.loc[
             _frame["Demand Test Status"].isin(["", "None", "nan"]),
@@ -1054,7 +1061,10 @@ def _render_market_smc_background_scan():
         _display_columns = [
             "Share", "Current Price", "Demand TF", "Demand Zone", "Price Position",
             "Freshness Score", "Strength Score", "Core Score", "Core Qualification",
-            "Demand Test Status", "Supply TF", "Supply Zone", "Supply Test Status",
+            "Demand Test Status", "Weekly Location", "Monthly Location",
+            "Overall Location Assessment", "Weekly Demand Distance (ATR)",
+            "Weekly Supply Distance (ATR)", "Monthly Demand Distance (ATR)",
+            "Monthly Supply Distance (ATR)", "Supply TF", "Supply Zone", "Supply Test Status",
             "Entry", "Stop Loss Reference (Distal)", "Entry Distance %",
             "Target", "Risk %", "Reward %", "Risk:Reward", "Scan Status",
         ]
@@ -1091,6 +1101,9 @@ def _render_market_smc_background_scan():
 
         _filter_specs = [
             ("Demand Test Status", "Demand Test Status", "demand_status"),
+            ("Weekly Location", "Weekly Location", "weekly_location"),
+            ("Monthly Location", "Monthly Location", "monthly_location"),
+            ("Overall Location Assessment", "Overall Location Assessment", "overall_location"),
             ("Supply Test Status", "Supply Test Status", "supply_status"),
             ("Core Qualification", "Core Qualification", "core_qualification"),
             ("Demand Timeframe", "Demand TF", "demand_tf"),
