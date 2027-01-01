@@ -1019,9 +1019,20 @@ def _render_market_smc_background_scan():
             return
 
         _frame = pd.DataFrame(_records)
-        for _column in ("Risk:Reward", "Risk %", "Reward %", "Entry Distance %"):
+        for _column in (
+            "Risk:Reward", "Risk %", "Reward %", "Entry Distance %",
+            "Demand Distance (%)", "Demand Distance (ATR)",
+        ):
             if _column in _frame.columns:
                 _frame[_column] = pd.to_numeric(_frame[_column], errors="coerce")
+        # Older scan jobs do not contain the demand-distance metrics.
+        for _column, _default in (
+            ("Demand Distance (%)", np.nan),
+            ("Demand Distance (ATR)", np.nan),
+            ("Demand Proximity", "Unavailable"),
+        ):
+            if _column not in _frame.columns:
+                _frame[_column] = _default
         # Backward compatibility for rows saved before Demand/Supply status fields were added.
         if "Demand Test Status" not in _frame.columns:
             _frame["Demand Test Status"] = _frame.get(
@@ -1059,7 +1070,8 @@ def _render_market_smc_background_scan():
                 _frame[_column] = _frame[_column].fillna("Unavailable").astype(str)
 
         _display_columns = [
-            "Share", "Current Price", "Demand TF", "Demand Zone", "Price Position",
+            "Share", "Current Price", "Demand TF", "Demand Zone",
+            "Demand Distance (%)", "Demand Distance (ATR)", "Demand Proximity", "Price Position",
             "Freshness Score", "Strength Score", "Core Score", "Core Qualification",
             "Demand Test Status", "Weekly Location", "Monthly Location",
             "Overall Location Assessment", "Weekly Demand Distance (ATR)",
