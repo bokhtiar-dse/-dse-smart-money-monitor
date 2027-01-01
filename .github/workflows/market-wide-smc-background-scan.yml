@@ -2,6 +2,7 @@ name: Market-wide SMC Background Scanner
 
 on:
   # Poll the durable Supabase queue; scans run only when the user presses Run in Streamlit.
+  # A workflow-file push also wakes the worker immediately to pick up an already queued job.
   # GitHub Actions scheduled workflows have a 5-minute minimum interval.
   # The worker claims one durable job and writes resumable per-share results.
   schedule:
