@@ -1039,7 +1039,7 @@ def _render_market_smc_background_scan():
             if _column in _frame.columns:
                 _frame[_column] = pd.to_numeric(_frame[_column], errors="coerce")
         _display_columns = [
-            "Share", "Current Price", "Demand TF", "Demand Zone",
+            "Share", "Current Price", "Demand TF", "Demand Zone", "Price Position",
             "Freshness Score", "Strength Score", "Core Score",
             "Core Qualification", "Test Status", "Entry",
             "Stop Loss Reference (Distal)", "Entry Distance %",
